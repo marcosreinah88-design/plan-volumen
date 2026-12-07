@@ -39,7 +39,7 @@ Archivos de esta carpeta:
 
 ### 1. Antes de cerrar la cuenta vieja
 
-1. Abre cada Claude Doc de apoyo (links en `ARTEFACTOS.md`) y usa su menú **Exportar → Markdown o PDF**. Guárdalos en `~/Desktop/migracion-plan-volumen/privado/docs-de-claude/`. Son Docs, no se pueden copiar como código.
+1. Los 3 Claude Docs de apoyo ya están exportados (PDF, y Word en dos de ellos) en `~/Desktop/migracion-plan-volumen/privado/docs-de-claude/`.
 2. Revisa que la carpeta `~/Desktop/migracion-plan-volumen/` de tu Mac tenga todo (ver `LEEME.md` de esa carpeta).
 3. No borres nada de GitHub: el repo, el gist, los secretos y Pages siguen funcionando sin Claude.
 
@@ -73,8 +73,7 @@ Sube a los archivos del proyecto nuevo solo lo imprescindible (lista en `ARCHIVO
 
 El link viejo `https://claude.ai/artifact/Rk2qXH6zwGc8jRwbc142mK` aparece en:
 
-- **App de Medicina** (repo `medicina-udlap-app`): `tools-portadas/src/core.js` → `CROWN_URL` (la corona de la página de Medicina) y `main.js` (reconoce ese link para abrir la app Plan de Volumen). Cambia los dos.
-  - Recomendado: que la corona apunte a **https://marcosreinah88-design.github.io/plan-volumen/** en vez de a un artefacto. Esa URL no cambia aunque cambies de cuenta otra vez.
+- **App de Medicina** (repo `medicina-udlap-app`): **resuelto** en su PR #114 (6 dic 2026). La corona (`CROWN_URL` en `tools-portadas/src/core.js` y el enlace fijo de `site/index.html`/`app.html`) apunta a **https://marcosreinah88-design.github.io/plan-volumen/**, que no cambia aunque cambies de cuenta. `main.js` ya reconoce esa URL. Ese PR necesita la firma del manifiesto antes de fusionarse.
 - **Obsidian** (bóveda CASA › Proyectos › GYM › "Ubicaciones de archivos"): fila "Artefacto viejo de Claude".
 - **Este paquete** (`ARTEFACTOS.md`).
 
@@ -86,11 +85,10 @@ Lee `SECRETOS.md`. Ninguna clave va en GitHub ni en el proyecto de Claude. Casi 
 
 ## Resumen: lo que tienes que hacer a mano
 
-1. Exportar los 3 Claude Docs (Revisión, Plan anti-abandono, Análisis Tanita) a Markdown/PDF antes de dejar la cuenta vieja.
 2. Crear el proyecto nuevo y pegar las instrucciones de `CONTEXTO-MEMORIA.md`.
 3. Conectar GitHub en https://claude.ai/connect-github y agregar el repo `plan-volumen`.
 4. Pegar el prompt de `PROMPT-CUENTA-NUEVA.md`.
 5. Subir los archivos imprescindibles de `~/Desktop/migracion-plan-volumen/`.
 6. Aprobar el acceso a tu Mac (carpeta `~/Desktop/Personal/CASA` y `~/Desktop/migracion-plan-volumen`) cuando Claude lo pida.
-7. Cambiar el link de la corona en `medicina-udlap-app` (`core.js` y `main.js`) al link nuevo o, mejor, a la URL de GitHub Pages.
+7. Firmar y fusionar el PR #114 de `medicina-udlap-app` (corona → GitHub Pages).
 8. Recordatorio: el token `avisos-cron` de cron-job.org vence el **8 nov 2027**.
