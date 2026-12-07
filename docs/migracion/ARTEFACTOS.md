@@ -11,9 +11,9 @@ Revisado el 7 dic 2026. Todos los links son de la cuenta vieja: en la cuenta nue
 | Rutina Brazos 6 Días (original, ya no se edita) | Página HTML | https://claude.ai/artifact/EyaMHErrvhwZsURU6epmkg | Copia en la Mac: `privado/artefactos/rutina-brazos-6-dias.html` | Opcional: solo si quieres el historial | |
 | Plan SMAE de volumen (original, ya no se edita) | Página HTML | https://claude.ai/artifact/WkcgNA9p8djNkmg2e8Rhak | Copia en la Mac: `privado/artefactos/plan-smae-volumen.html` (también en archivos del proyecto `nutricion/dieta-smae-hipertrofia.html`) | Opcional | |
 | Calculadora GEB y GET | Página HTML | https://claude.ai/artifact/2iJRdA88WsdWfUQtGBkpf9 | Copia en la Mac: `privado/artefactos/calculadora-geb-get.html` (archivos del proyecto `nutricion/calculadora-kcal.html`) | Publicar el HTML tal cual | |
-| Revisión de tu rutina y dieta | Claude Doc | https://claude.ai/artifact/57xKFGHyso7QN54FAEyfPA | Solo en Claude | Exportar a Markdown/PDF desde el menú del Doc **antes** de dejar la cuenta vieja; en la nueva, pedirle a Claude que cree un Doc con ese texto | |
-| Plan anti-abandono: gym y dieta | Claude Doc | https://claude.ai/artifact/Msr2xrUVmVwiedsQ6XuGB8 | Solo en Claude (sus reglas están en `CONTEXTO-MEMORIA.md` §5) | Igual que el anterior | |
-| Análisis de composición corporal (Tanita, jul 2026) | Claude Doc | https://claude.ai/artifact/Qt5NCCqwu3KDPucHeUfEfz | Solo en Claude (datos personales) | Igual que el anterior; guardarlo solo en privado | |
+| Revisión de tu rutina y dieta | Claude Doc | https://claude.ai/artifact/57xKFGHyso7QN54FAEyfPA | Exportado (PDF y Word) en la Mac: `privado/docs-de-claude/` | En la nueva, pedirle a Claude que cree un Doc con ese texto | |
+| Plan anti-abandono: gym y dieta | Claude Doc | https://claude.ai/artifact/Msr2xrUVmVwiedsQ6XuGB8 | Exportado (PDF y Word) en la Mac: `privado/docs-de-claude/`; reglas en `CONTEXTO-MEMORIA.md` §5 | Igual que el anterior | |
+| Análisis de composición corporal (Tanita, jul 2026) | Claude Doc | https://claude.ai/artifact/Qt5NCCqwu3KDPucHeUfEfz | Exportado (PDF) en la Mac: `privado/docs-de-claude/` (datos personales) | Igual que el anterior; guardarlo solo en privado | |
 
 ## De otros temas del mismo proyecto (Medicina, docencia, personal)
 
@@ -57,9 +57,8 @@ Si el link cambia, actualizar:
 
 | Dónde | Qué cambiar |
 |---|---|
-| Repo `medicina-udlap-app`, `tools-portadas/src/core.js` | `CROWN_URL` (la corona de la página de Medicina) |
-| Repo `medicina-udlap-app`, `main.js` | El reconocimiento de `Rk2qXH6zwGc8jRwbc142mK` para abrir la app Plan de Volumen |
+| Repo `medicina-udlap-app` (corona) | Ya no depende: PR #114 la manda a GitHub Pages |
 | Obsidian CASA › Proyectos › GYM › "Ubicaciones de archivos" | Fila "Artefacto viejo de Claude" |
 | Este archivo | Columna "Link nuevo" |
 
-Recomendación: que la corona y `main.js` usen **https://marcosreinah88-design.github.io/plan-volumen/**. Es la app vigente, no depende de ninguna cuenta de Claude y no vuelve a cambiar.
+La corona de Medicina ya usa **https://marcosreinah88-design.github.io/plan-volumen/** (PR #114 de `medicina-udlap-app`), así que cambiar el link del artefacto ya no la afecta.
