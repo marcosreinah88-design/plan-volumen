@@ -13,6 +13,7 @@ Contexto completo (decisiones, historial, reglas de rutina y dieta): vault de Ob
 | `build.py` | Arma `index.html`, `sw.js`, `manifest.webmanifest` e `icons/` en la raíz (GitHub Pages) |
 | `avisos/` + `.github/workflows/avisos.yml` | Envío de notificaciones push cada 10 min (GitHub Actions) |
 | `mac/` | Envoltura Electron de la app de Mac; `build_mac.js` arma los zips |
+| `docs/migracion/` | Paquete para mover el proyecto de Claude a otra cuenta (pasos, contexto, artefactos, secretos por nombre) |
 
 ## Cómo se publica un cambio
 1. Editar solo `src/` (nunca `index.html` ni `sw.js` a mano).
