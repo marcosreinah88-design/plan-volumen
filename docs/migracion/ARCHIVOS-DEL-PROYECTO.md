@@ -8,7 +8,7 @@ El proyecto viejo mezclaba temas (gym, Medicina, horarios, visión 2027). Aquí 
 
 | Archivo | Tamaño | Qué es | En la Mac |
 |---|---|---|---|
-| `gym/mac/Plan-de-Volumen-Mac-Apple-M.zip` | 115 MB | App de Mac v2 (Electron) para Apple Silicon, ya armada y verificada | `app-mac/` en pedazos de 24 MB, juntado y verificado con sha256 |
+| `gym/mac/Plan-de-Volumen-Mac-Apple-M.zip` | 115 MB | App de Mac v2 (Electron) para Apple Silicon, ya armada y verificada | `app-mac/` en pedazos de 20 MB, juntado y verificado con sha256 |
 | `gym/plan-volumen-respaldo-2026-11-07.json` | 12 KB | Respaldo de tus registros hasta el 7 nov 2026 (datos personales). Se carga en Ajustes → Respaldo | `privado/` |
 | `nutricion/calculadora-kcal.html` | 39 KB | Fuente del artefacto "Calculadora GEB y GET" | `privado/artefactos/` (copia del artefacto vivo) |
 | `nutricion/resumen-plan-volumen.html` | 20 KB | Fuente del artefacto "Resumen Plan de Volumen" | `privado/artefactos/` |
