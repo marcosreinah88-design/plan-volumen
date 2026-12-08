@@ -974,3 +974,7 @@ label.btn{position:relative;cursor:pointer}
 .ftg{background:var(--line)}
 .ftg span{background:var(--surface)}
 .ftg img:not([src]),.ftimg img:not([src]){opacity:0}
+/* vacaciones (Ajustes) */
+.vacf{display:flex;flex-wrap:wrap;gap:10px}
+.vacf label{display:grid;gap:3px;font-size:.72rem;color:var(--muted)}
+.vacf input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--mono);padding:7px 9px;min-height:40px}
