@@ -358,6 +358,8 @@ td small{color:var(--muted);font-size:.8rem}
 .chart .area{fill:url(#ga)}
 .chart .pt{fill:var(--surface);stroke:var(--gym);stroke-width:2}
 .chart .pt.last{fill:var(--gym)}
+.chart .pt.og{stroke:var(--c-lg);stroke-dasharray:2.5 2}
+.chart .pt.og.last{fill:var(--c-lg)}
 .chart .base{fill:var(--food)}
 .chart .lbl{fill:var(--fg);font-family:var(--mono);font-size:10.5px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -736,6 +738,9 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .swt{font-style:normal;font-size:.62rem;font-weight:600;color:var(--food);letter-spacing:.05em;margin-left:4px;vertical-align:1px}
 .wmode{display:grid;gap:6px;margin-bottom:12px}
 .wmode p{margin:0}
+.wgym .seg button[aria-pressed="true"][data-og="1"]{color:var(--c-lg)}
+.ogl b{color:var(--c-lg)}
+.ogeq{margin:6px 0 0}
 .chip.dim{opacity:.55}
 :root{--d-sup:var(--ok)}
 .jug .jl{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin-top:4px}
