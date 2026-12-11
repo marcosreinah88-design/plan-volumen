@@ -34,7 +34,13 @@ if (!av || !push || !subs.length || typeof push.pub !== 'string' || typeof push.
 const desde = Math.max(est.last, now - 45 * 60000);
 const sent = new Set(est.sent || []);
 const items = Array.isArray(av.items) ? av.items.slice(0, 500) : [];
-const toca = items.filter(x => x && typeof x.at === 'number' && typeof x.tag === 'string' && x.at > desde - 60000 && x.at <= now + 60000 && !sent.has(x.tag)).slice(0, 10);
+const pend = items.filter(x => x && typeof x.at === 'number' && typeof x.tag === 'string' && x.at > desde - 60000 && x.at <= now + 60000 && !sent.has(x.tag));
+// Si la corrida llegó tarde (GitHub a veces retrasa los disparos), un aviso con más de 15 min de retraso ya no sirve
+// ("En 30 min: gym" cuando ya deberías estar ahí): no se manda, se marca como visto y solo se cuenta.
+const TARDE = 15 * 60000;
+const vencidos = pend.filter(x => x.at < now - TARDE);
+for (const x of vencidos) sent.add(x.tag);
+const toca = pend.filter(x => x.at >= now - TARDE).slice(0, 10);
 webpush.setVapidDetails('https://marcosreinah88-design.github.io/plan-volumen/', push.pub, push.priv);
 let ok = 0, fail = 0;
 for (const x of toca) {
@@ -44,7 +50,7 @@ for (const x of toca) {
   }
   sent.add(x.tag);
 }
-console.log(`Avisos revisados: ${items.length}; enviados: ${ok}; fallidos: ${fail}.`);
+console.log(`Avisos revisados: ${items.length}; enviados: ${ok}; fallidos: ${fail}; vencidos sin mandar: ${vencidos.length}.`);
 const keep = [...sent].filter(t => t >= new Date(now - 2 * 864e5).toISOString().slice(0, 10)).slice(-300);
 fs.mkdirSync('estado', { recursive: true });
 fs.writeFileSync(EST, JSON.stringify({ last: now + 60000, sent: keep }));
