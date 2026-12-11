@@ -37,6 +37,7 @@ jobs:
         run: node avisos/enviar.mjs
         env:
           AVISOS_GIST: ${{ secrets.AVISOS_GIST }}
+          AVISOS_KEY: ${{ secrets.AVISOS_KEY }}
           GH_TOKEN: ${{ github.token }}
       - name: Guardar estado
         if: always()

@@ -10,6 +10,17 @@ const EST = 'estado/avisos.json';
 const now = Date.now();
 let est = { last: now - 15 * 60000, sent: [] };
 try { const e = JSON.parse(fs.readFileSync(EST, 'utf8')); if (typeof e.last === 'number' && Array.isArray(e.sent)) est = e; } catch {}
+// Avisos cifrados: la app los guarda con AES-256-GCM y la llave llega por el secreto AVISOS_KEY (32 bytes en base64url).
+const KEYB64 = (process.env.AVISOS_KEY || '').trim();
+let LLAVE = null;
+if (/^[A-Za-z0-9_-]{43}$/.test(KEYB64)) LLAVE = await crypto.subtle.importKey('raw', Buffer.from(KEYB64, 'base64url'), 'AES-GCM', false, ['decrypt']);
+async function abrir(nombre, t) {
+  const E = JSON.parse(t);
+  if (!E || E.enc !== 'aes-256-gcm') return E; // formato viejo, sin cifrar
+  if (!LLAVE) throw new Error('faltaLlave');
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: Buffer.from(E.iv, 'base64url'), additionalData: new TextEncoder().encode('plan-volumen/' + nombre) }, LLAVE, Buffer.from(E.ct, 'base64url'));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
 const txt = (s, n) => String(s ?? '').replace(/[\u0000-\u001f<>]/g, '').slice(0, n);
 async function leer() {
   const h = { 'Accept': 'application/vnd.github+json', 'User-Agent': 'plan-volumen-avisos' };
@@ -23,12 +34,16 @@ async function leer() {
     let t = f.content;
     if (f.truncated) { const u = new URL(f.raw_url); if (u.protocol !== 'https:' || u.hostname !== 'gist.githubusercontent.com') return null; t = await (await fetch(u)).text(); }
     if (t.length > 2_000_000) return null;
-    return JSON.parse(t);
+    return abrir(n, t);
   };
   return { av: await file('avisos.json'), push: await file('avisos-push.json') };
 }
 let av, push;
-try { ({ av, push } = await leer()); } catch (e) { console.log('No pude leer los avisos (' + (e.message || 'error') + ').'); process.exit(0); }
+try { ({ av, push } = await leer()); } catch (e) {
+  if (e.message === 'faltaLlave') { console.log('Los avisos están cifrados pero falta el secreto AVISOS_KEY (o no es válido).'); process.exit(1); }
+  console.log('No pude leer los avisos (' + (e.name === 'OperationError' ? 'la llave AVISOS_KEY no abre los avisos' : e.message || 'error') + ').');
+  process.exit(e.name === 'OperationError' ? 1 : 0);
+}
 const subs = (push?.subs || []).filter(s => { try { const u = new URL(s.endpoint); return u.protocol === 'https:' && /(^|\.)push\.apple\.com$|(^|\.)googleapis\.com$|(^|\.)mozilla\.com$|(^|\.)notify\.windows\.com$/.test(u.hostname) && s.keys?.p256dh && s.keys?.auth; } catch { return false; } }).slice(0, 4);
 if (!av || !push || !subs.length || typeof push.pub !== 'string' || typeof push.priv !== 'string') { console.log('Todavía no hay avisos activados.'); process.exit(0); }
 const desde = Math.max(est.last, now - 45 * 60000);
