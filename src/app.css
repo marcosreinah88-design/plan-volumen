@@ -1008,3 +1008,14 @@ label.btn{position:relative;cursor:pointer}
 .wlg .wlt{color:var(--muted)}
 .dall{justify-self:center}
 .hr2{white-space:nowrap}
+/* pausas (finales) */
+#pgdias .dc.pz{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--line2) 70%,transparent) 0 2px,transparent 2px 6px);border-style:dashed;border-color:var(--line2)}
+#pgdias .dc.pz span{color:var(--muted)}
+#pgdias .dgrid.sm .dc.pz{background:repeating-linear-gradient(45deg,var(--line2) 0 1px,transparent 1px 3px)}
+#pgdias .dleg i.kp{background:repeating-linear-gradient(45deg,var(--line2) 0 2px,transparent 2px 4px);border:1px solid var(--line2)}
+#pgdias .dmode.pzm{color:var(--muted)}
+#dtip .tp i{background:repeating-linear-gradient(45deg,var(--line2) 0 2px,transparent 2px 4px);border:1px solid var(--line2)}
+.chart .pzb rect{fill:var(--line);opacity:.55}
+.chart .pzb text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
+.rec li.pzl{color:var(--muted);font-size:.75rem;border-style:dashed}
+.pzrec{color:var(--muted)}.pzrec b{color:var(--fg)}
