@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-OugjDwrfoCK3Mw9ob5aEChsL40L0pfYopdSHKicXX4U=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-fFR6p0dq83ZoyQNGnqSglh1tIZxJSRYsjz9fwEKQAqE=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1353,24 +1353,24 @@ var IMG=PD.img, GD=PD.days, FR=PD.frag;
 
   var HRS={
     LM:{des:"6:15",pre:"10:30",com:"13:45",col:"17:00",cen:"20:30"},
-    MJ:{des:"6:15",pre:"8:45",com:"12:15",col:"16:00",cen:"19:30"},
+    MJ:{des:"6:15",pre:"8:45",com:"12:15",col:"18:15",cen:"20:00"},
     V:{des:"7:00",pre:"8:30",com:"12:00",col:"16:00",cen:"20:00"},
     S:{des:"8:00",col:"11:45",com:"14:30",pre:"17:30",cen:"20:30"},
     D:{des:"9:00",col:"11:30",com:"14:30",pre:"17:30",cen:"20:30"},
     /* vacaciones (8 dic 2026): VL lun–jue, VV viernes (rancho 9–13, gym 17:00), VS sábado (abuelos 13–20), VD domingo */
     VL:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:30"},
-    VV:{des:"8:15",col:"11:30",com:"14:00",pre:"16:00",cen:"19:30"},
+    VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30",col:"21:30"},
     VS:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:45"},
     VD:{des:"8:30",col:"11:30",com:"14:00",pre:"17:30",cen:"20:30"}
   };
   var HNOTE={
     LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno",col:"tarde libre",cen:"después de Gastro"},
-    MJ:{pre:"entre Oftalmología y Psiquiatría, 90 min antes del gym",com:"post-entreno, antes de Campos",col:"pausa en Campos: llévala lista",cen:"después de Campos"},
+    MJ:{pre:"entre Oftalmología y Psiquiatría, 90 min antes del gym",com:"post-entreno, antes de Campos",col:"al salir de Campos",cen:"en casa"},
     V:{pre:"90 min antes del gym",com:"post-entreno, antes de Anfiteatro",col:"después de Anfiteatro"},
     S:{des:"también es tu pre-entreno",col:"post-entreno",pre:"hoy no hay gym en la tarde"},
     D:{},
     VL:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno",com:"comida familiar: sirve tus porciones de arroz o papa y proteína",pre:"hoy no hay gym en la tarde"},
-    VV:{des:"antes de irte al rancho a las 9:00",col:"en el rancho: llévala lista",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
+    VV:{des:"antes de irte al rancho a las 9:00",col:"antes de dormir",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
     VS:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno, antes de irte con tus abuelos a la 1:00",com:"con tus abuelos: sirve tus porciones de arroz o papa y proteína",pre:"con tus abuelos: llévala",cen:"de regreso a casa"},
     VD:{com:"comida familiar: sirve tus porciones de arroz o papa y proteína"}
   };
@@ -1549,7 +1549,9 @@ var VSUE={dom:["8:00","23:30","Tu hora de vacaciones, igual que entre semana, pa
   lun:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],mar:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],
   mie:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],jue:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],
   vie:["8:00","23:30","Desayuno 8:15 y a las 9:00 te vas al rancho con tu mamá"],sab:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"]};
-var VCLS={vie:[["9:00","13:00","Rancho con tu mamá"]],sab:[["13:00","20:00","Con tus abuelos"]]};
+/* bloques ocupados: [inicio, fin, qué, se puede comer ahí]. Sin el 4.º valor no se come (clase, trabajo, rancho).
+   Con los abuelos sí se come: la comida del sábado es allá. */
+var VCLS={vie:[["9:00","13:00","Rancho con tu mamá"]],sab:[["13:00","20:00","Con tus abuelos",true]]};
 var VHK={dom:"VD",lun:"VL",mar:"VL",mie:"VL",jue:"VL",vie:"VV",sab:"VS"};
 function vacR(){var v=(sget("cfg")||{}).vac;return v&&v.i&&v.f?v:VAC0;}
 function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
@@ -2011,6 +2013,13 @@ function dayItems(d){
   it.push({type:"wake",s:mins(SU[0]),e:mins(SU[0])+1,a:SU[0]});it.push({type:"sleep",s:mins(SU[1]),e:mins(SU[1])+1,a:SU[1]});
   if(k==="mie")it.push({type:"prep",s:mins(V.wedH),e:mins(V.wedH)+V.wedMin,a:V.wedH});
   if(k==="dom")it.push({type:"batch",s:mins("12:00"),e:mins("12:00")+V.batchMin,a:"12:00"});
+  /* regla de Marcos (10 dic 2026): ninguna comida dentro de un bloque ocupado (clase, campos, trabajo, rancho, gym).
+     Las horas de HRS ya respetan los bloques; si un cambio de horario deja una comida dentro de uno,
+     aquí se recorre al final del bloque para que nunca aparezca ahí, y se avisa en la consola para corregir HRS. */
+  var busy=clsOf(d).filter(function(c){return !c[3];}).map(function(c){return [mins(c[0]),mins(c[1]),c[2]];});
+  it.forEach(function(x){if(x.type==="gym"&&!x.cl)busy.push([x.s,x.e,"el gym"]);});
+  it.forEach(function(x){if(x.type!=="meal")return;for(var n=0,mv=true;mv&&n<5;n++){mv=false;busy.forEach(function(b){if(x.s>=b[0]&&x.s<b[1]){x.s=b[1]+10;x.e=x.s+30;x.a=hm(x.s);x.mv=b[2];mv=true;}});}
+    if(x.mv&&window.console)console.warn("Comida dentro de un bloque ocupado ("+x.mv+"), recorrida a las "+x.a+": corrige HRS",iso(d),x.k);});
   it.sort(function(x,y){return x.s-y.s||(x.type==="cls"?-1:1);});
   return it;
 }
@@ -3731,7 +3740,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.11-d191f0";
+var APPV="2026.12.11-00e4a6";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Batch y prep","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}

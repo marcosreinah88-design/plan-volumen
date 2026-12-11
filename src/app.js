@@ -32,7 +32,9 @@ var VSUE={dom:["8:00","23:30","Tu hora de vacaciones, igual que entre semana, pa
   lun:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],mar:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],
   mie:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],jue:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],
   vie:["8:00","23:30","Desayuno 8:15 y a las 9:00 te vas al rancho con tu mamá"],sab:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"]};
-var VCLS={vie:[["9:00","13:00","Rancho con tu mamá"]],sab:[["13:00","20:00","Con tus abuelos"]]};
+/* bloques ocupados: [inicio, fin, qué, se puede comer ahí]. Sin el 4.º valor no se come (clase, trabajo, rancho).
+   Con los abuelos sí se come: la comida del sábado es allá. */
+var VCLS={vie:[["9:00","13:00","Rancho con tu mamá"]],sab:[["13:00","20:00","Con tus abuelos",true]]};
 var VHK={dom:"VD",lun:"VL",mar:"VL",mie:"VL",jue:"VL",vie:"VV",sab:"VS"};
 function vacR(){var v=(sget("cfg")||{}).vac;return v&&v.i&&v.f?v:VAC0;}
 function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
@@ -494,6 +496,13 @@ function dayItems(d){
   it.push({type:"wake",s:mins(SU[0]),e:mins(SU[0])+1,a:SU[0]});it.push({type:"sleep",s:mins(SU[1]),e:mins(SU[1])+1,a:SU[1]});
   if(k==="mie")it.push({type:"prep",s:mins(V.wedH),e:mins(V.wedH)+V.wedMin,a:V.wedH});
   if(k==="dom")it.push({type:"batch",s:mins("12:00"),e:mins("12:00")+V.batchMin,a:"12:00"});
+  /* regla de Marcos (10 dic 2026): ninguna comida dentro de un bloque ocupado (clase, campos, trabajo, rancho, gym).
+     Las horas de HRS ya respetan los bloques; si un cambio de horario deja una comida dentro de uno,
+     aquí se recorre al final del bloque para que nunca aparezca ahí, y se avisa en la consola para corregir HRS. */
+  var busy=clsOf(d).filter(function(c){return !c[3];}).map(function(c){return [mins(c[0]),mins(c[1]),c[2]];});
+  it.forEach(function(x){if(x.type==="gym"&&!x.cl)busy.push([x.s,x.e,"el gym"]);});
+  it.forEach(function(x){if(x.type!=="meal")return;for(var n=0,mv=true;mv&&n<5;n++){mv=false;busy.forEach(function(b){if(x.s>=b[0]&&x.s<b[1]){x.s=b[1]+10;x.e=x.s+30;x.a=hm(x.s);x.mv=b[2];mv=true;}});}
+    if(x.mv&&window.console)console.warn("Comida dentro de un bloque ocupado ("+x.mv+"), recorrida a las "+x.a+": corrige HRS",iso(d),x.k);});
   it.sort(function(x,y){return x.s-y.s||(x.type==="cls"?-1:1);});
   return it;
 }
