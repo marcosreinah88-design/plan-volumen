@@ -199,24 +199,24 @@
 
   var HRS={
     LM:{des:"6:15",pre:"10:30",com:"13:45",col:"17:00",cen:"20:30"},
-    MJ:{des:"6:15",pre:"8:45",com:"12:15",col:"16:00",cen:"19:30"},
+    MJ:{des:"6:15",pre:"8:45",com:"12:15",col:"18:15",cen:"20:00"},
     V:{des:"7:00",pre:"8:30",com:"12:00",col:"16:00",cen:"20:00"},
     S:{des:"8:00",col:"11:45",com:"14:30",pre:"17:30",cen:"20:30"},
     D:{des:"9:00",col:"11:30",com:"14:30",pre:"17:30",cen:"20:30"},
     /* vacaciones (8 dic 2026): VL lun–jue, VV viernes (rancho 9–13, gym 17:00), VS sábado (abuelos 13–20), VD domingo */
     VL:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:30"},
-    VV:{des:"8:15",col:"11:30",com:"14:00",pre:"16:00",cen:"19:30"},
+    VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30",col:"21:30"},
     VS:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:45"},
     VD:{des:"8:30",col:"11:30",com:"14:00",pre:"17:30",cen:"20:30"}
   };
   var HNOTE={
     LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno",col:"tarde libre",cen:"después de Gastro"},
-    MJ:{pre:"entre Oftalmología y Psiquiatría, 90 min antes del gym",com:"post-entreno, antes de Campos",col:"pausa en Campos: llévala lista",cen:"después de Campos"},
+    MJ:{pre:"entre Oftalmología y Psiquiatría, 90 min antes del gym",com:"post-entreno, antes de Campos",col:"al salir de Campos",cen:"en casa"},
     V:{pre:"90 min antes del gym",com:"post-entreno, antes de Anfiteatro",col:"después de Anfiteatro"},
     S:{des:"también es tu pre-entreno",col:"post-entreno",pre:"hoy no hay gym en la tarde"},
     D:{},
     VL:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno",com:"comida familiar: sirve tus porciones de arroz o papa y proteína",pre:"hoy no hay gym en la tarde"},
-    VV:{des:"antes de irte al rancho a las 9:00",col:"en el rancho: llévala lista",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
+    VV:{des:"antes de irte al rancho a las 9:00",col:"antes de dormir",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
     VS:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno, antes de irte con tus abuelos a la 1:00",com:"con tus abuelos: sirve tus porciones de arroz o papa y proteína",pre:"con tus abuelos: llévala",cen:"de regreso a casa"},
     VD:{com:"comida familiar: sirve tus porciones de arroz o papa y proteína"}
   };
