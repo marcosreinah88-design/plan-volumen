@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-sLXyYHTM/cqg2Ckt0O4fmltOSDlO2L6YgRbqxHwrHHo=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-e7MTZH0m4HcBvFgi3GED3Zr9bR6szrJR4hcsvj+zWtM=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -2841,8 +2841,8 @@ function renderProgreso(){pgSegUI();
   var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
 }
 var fmtI=new Intl.NumberFormat("es-MX",{maximumFractionDigits:0});
-/* ===== composición corporal (Tanita): la primera medición viene del reporte de julio; las nuevas se guardan en el doc "tanita" ===== */
-var TAN0={d:"2026-07-04"};
+/* ===== composición corporal (Tanita): todas las mediciones viven en el doc "tanita" (cifrado al sincronizar).
+   Ninguna medición va escrita en el código: el repo es público. La primera de la lista es el punto de partida. ===== */
 var TGOAL={kg:[72,74],mm:[57,58],gp:[15,18]};
 var tanSel=null,tanForm=false;
 /* cómo fue la medición: afecta la comparación (agua, comida y ejercicio mueven la bioimpedancia) */
@@ -2864,7 +2864,7 @@ function tanNoteView(c){var parts=[];if(c.h)parts.push('<span class="tn-h">'+hm1
   return '<div class="tnv">'+(parts.length?'<div class="tn-l">'+parts.join("")+'</div>':'')+(c.nota?'<p class="small">'+esc(c.nota)+'</p>':'')+
     (risk.length?'<p class="small muted">Ojo al comparar ('+risk.map(function(k){return TCOND[k].toLowerCase();}).join(", ")+'): eso cambia el agua del cuerpo y puede mover la grasa y el músculo unos puntos.</p>':'')+'</div>';}
 var SEGN={bi:"Brazo izq.",bd:"Brazo der.",tr:"Tronco",pi:"Pierna izq.",pd:"Pierna der."};
-function tanList(){var T=sget("tanita"),m={};m[TAN0.d]=TAN0;if(T&&T.e)Object.keys(T.e).forEach(function(d){var x=T.e[d];if(x&&x.del)delete m[d];else if(x)m[d]=x;});
+function tanList(){var T=sget("tanita"),m={};if(T&&T.e)Object.keys(T.e).forEach(function(d){var x=T.e[d];if(x&&x.del)delete m[d];else if(x)m[d]=x;});
   return Object.keys(m).sort().map(function(d){var x=JSON.parse(JSON.stringify(m[d]));x.d=d;return x;});}
 function tanSave(d,x){var T=JSON.parse(JSON.stringify(sget("tanita")||{e:{}}));if(!T.e)T.e={};x._t=Date.now();T.e[d]=x;sput("tanita",T);}
 function tanW(kg){return bw(kg)+' <small>'+bwU()+'</small>';}
@@ -2878,10 +2878,11 @@ function tanBar(lbl,from,cur,g,kgUnit,unit){
   function F(v){return kgUnit?bw(v):fmt1.format(v);}
   var inG=cur>=g[0]&&cur<=g[1];
   return '<div class="tbar"><div class="tbh"><span>'+lbl+'</span><b>'+F(cur)+' '+unit+'</b><span class="muted">meta '+F(g[0])+'–'+F(g[1])+'</span></div>'+
-   '<div class="tbt"><i class="tg" style="left:'+P(g[0])+'%;width:'+(P(g[1])-P(g[0]))+'%"></i><i class="tf" style="left:'+Math.min(P(from),P(cur))+'%;width:'+Math.abs(P(cur)-P(from))+'%"></i><i class="t0" style="left:'+P(from)+'%" title="julio"></i><i class="tc'+(inG?' in':'')+'" style="left:'+P(cur)+'%"></i></div></div>';}
+   '<div class="tbt"><i class="tg" style="left:'+P(g[0])+'%;width:'+(P(g[1])-P(g[0]))+'%"></i><i class="tf" style="left:'+Math.min(P(from),P(cur))+'%;width:'+Math.abs(P(cur)-P(from))+'%"></i><i class="t0" style="left:'+P(from)+'%" title="primera medición"></i><i class="tc'+(inG?' in':'')+'" style="left:'+P(cur)+'%"></i></div></div>';}
 function renderTanita(){
-  var L=tanList(),i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=L[i],p=i>0?L[i-1]:null,b=L[0],dd=fromIso(c.d),dl=ddiff(TANITA,TODAY);
-  var h='<div class="sec-h"><h3 style="font-size:1.05rem">Composición corporal</h3><span class="r eyebrow">Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span></div>';
+  var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=ddiff(TANITA,TODAY);
+  var h='<div class="sec-h"><h3 style="font-size:1.05rem">Composición corporal</h3>'+(dd?'<span class="r eyebrow">Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
+  if(none&&!tanForm)h+='<p class="empty">Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu avance contra la meta.</p>';
   if(L.length>1)h+='<div class="seg tsel" role="group" aria-label="Medición">'+L.map(function(x,j){var q=fromIso(x.d);return '<button type="button" data-tsel="'+j+'" aria-pressed="'+(j===i)+'"'+(x.h||x.cond||x.nota?' class="hasn" title="Tiene nota"':'')+'>'+q.getDate()+' '+MES3[q.getMonth()]+(q.getFullYear()!==TODAY.getFullYear()?' '+String(q.getFullYear()).slice(2):'')+'</button>';}).join("")+'</div>';
   if(tanNote&&!tanForm)h+='<form class="tform" id="tnf">'+tanNoteFields(c)+'<div class="wide" style="display:flex;gap:8px"><button class="btn pri" type="submit">Guardar nota</button><button class="btn ghost" type="button" data-tnote="0">Cancelar</button></div></form>';
   else h+=tanNoteView(c);
@@ -2900,13 +2901,13 @@ function renderTanita(){
   h+='<div class="tgrid">'+T.map(function(t){return '<div class="tcell"><span class="tl">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[3]||"")+(t[2]?'<span class="ts">'+t[2]+'</span>':'')+'</div>';}).join("")+'</div>';
   if(c.cx)h+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
   if(c.seg){h+='<div class="tseg"><span class="tl">Músculo por segmento <small>(0 = promedio)</small></span><div>'+["bd","tr","bi","pd","pi"].map(function(k){var v=c.seg[k];return '<div class="sg '+(v==null?"":v<0?"neg":v>0?"pos":"zer")+'"><b>'+(v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v))+'</b><span>'+SEGN[k]+'</span></div>';}).join("")+'</div></div>';}
-  h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = julio)</small></span>'+
+  if(!none)h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = primera medición)</small></span>'+
     (c.kg!=null?tanBar("Peso",b.kg,c.kg,TGOAL.kg,true,bwU()):"")+(c.mm!=null?tanBar("Masa muscular",b.mm,c.mm,TGOAL.mm,true,bwU()):"")+(c.gp!=null?tanBar("Grasa",b.gp,c.gp,TGOAL.gp,false,"%"):"")+'</div>';
   h+='<div class="cd-bar tcd"><b class="disp" style="font-size:2.2rem;color:var(--food)">'+Math.max(0,dl)+'</b><p class="small muted">días para la próxima Tanita ('+TANITA.getDate()+' '+MES3[TANITA.getMonth()]+' '+TANITA.getFullYear()+'). Ve en ayunas, sin entrenar antes y a la misma hora que la anterior para poder compararlas.</p></div>';
-  if(!tanForm)h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'+(PWA?(gemKey()?'<label class="btn pri sm">Escanear hoja con IA<input type="file" class="fpick" accept="image/*,application/pdf" data-tscan></label>':'<button type="button" class="btn pri sm" data-tadd="1">Escanear hoja con IA</button>'):'')+'<button type="button" class="btn ghost sm" data-tadd="1">Agregar medición nueva</button>'+(tanNote?'':'<button type="button" class="btn ghost sm" data-tnote="1">'+(c.h||c.cond||c.nota?'Editar nota':'Agregar nota')+'</button>')+(c.d!==TAN0.d?'<button type="button" class="btn ghost sm" data-tdel="'+c.d+'">Borrar esta medición</button>':'')+'</div>';
-  else{var u=bwU();function F(id,l,un,st,ph){return '<label><span>'+l+'</span><input type="number" inputmode="decimal" step="'+st+'" id="'+id+'" placeholder="'+ph+'"><em>'+un+'</em></label>';}
+  if(!tanForm)h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'+(PWA?(gemKey()?'<label class="btn pri sm">Escanear hoja con IA<input type="file" class="fpick" accept="image/*,application/pdf" data-tscan></label>':'<button type="button" class="btn pri sm" data-tadd="1">Escanear hoja con IA</button>'):'')+'<button type="button" class="btn ghost sm" data-tadd="1">Agregar medición nueva</button>'+(tanNote||none?'':'<button type="button" class="btn ghost sm" data-tnote="1">'+(c.h||c.cond||c.nota?'Editar nota':'Agregar nota')+'</button>')+(c.d?'<button type="button" class="btn ghost sm" data-tdel="'+c.d+'">Borrar esta medición</button>':'')+'</div>';
+  else{var u=bwU();function pk(v){return v!=null?bw(v):"";}function pn(v){return v!=null?v:"";}function F(id,l,un,st,ph){return '<label><span>'+l+'</span><input type="number" inputmode="decimal" step="'+st+'" id="'+id+'" placeholder="'+ph+'"><em>'+un+'</em></label>';}
     h+='<form class="tform" id="tf">'+(PWA?'<div class="wide tai" id="t_ai">'+tanAiBox()+'</div>':'')+'<label class="wide"><span>Fecha</span><input type="date" id="t_d" value="'+iso(TODAY)+'" max="'+iso(TODAY)+'"></label>'+
-     F("t_kg","Peso",u,"0.1",bw(c.kg))+F("t_gp","Grasa","%","0.1",c.gp)+F("t_gk","Masa grasa",u,"0.1",bw(c.gk))+F("t_mm","Masa muscular",u,"0.1",bw(c.mm))+F("t_mg","Masa magra",u,"0.1",bw(c.mg))+F("t_vis","Grasa visceral","nivel","1",c.vis)+F("t_bmr","Metabolismo basal","kcal","1",c.bmr)+F("t_tbw","Agua total","%","0.1",c.tbw)+F("t_ecw","ECW/TBW","%","0.1",c.ecw)+F("t_os","Masa ósea",u,"0.1",bw(c.os))+
+     F("t_kg","Peso",u,"0.1",pk(c.kg))+F("t_gp","Grasa","%","0.1",pn(c.gp))+F("t_gk","Masa grasa",u,"0.1",pk(c.gk))+F("t_mm","Masa muscular",u,"0.1",pk(c.mm))+F("t_mg","Masa magra",u,"0.1",pk(c.mg))+F("t_vis","Grasa visceral","nivel","1",pn(c.vis))+F("t_bmr","Metabolismo basal","kcal","1",pn(c.bmr))+F("t_tbw","Agua total","%","0.1",pn(c.tbw))+F("t_ecw","ECW/TBW","%","0.1",pn(c.ecw))+F("t_os","Masa ósea",u,"0.1",pk(c.os))+
      '<fieldset class="wide"><legend>Músculo por segmento (opcional)</legend>'+["bd","tr","bi","pd","pi"].map(function(k){return '<label><span>'+SEGN[k]+'</span><select id="t_s_'+k+'"><option value="">—</option>'+[-4,-3,-2,-1,0,1,2,3,4].map(function(v){return '<option value="'+v+'">'+(v>0?"+":"")+v+'</option>';}).join("")+'</select></label>';}).join("")+'</fieldset>'+
      '<label class="wide"><span>Complexión que marca</span><input type="text" id="t_cx" maxlength="40" placeholder="'+esc(c.cx||"")+'"></label>'+tanNoteFields(null)+
      '<div class="wide" style="display:flex;gap:8px"><button class="btn pri" type="submit">Guardar medición</button><button class="btn ghost" type="button" data-tadd="0">Cancelar</button></div><p class="small muted wide">Llena lo que traiga tu hoja. Lo que dejes vacío no se guarda.</p></form>';}
@@ -3492,7 +3493,8 @@ function ghSync(manual){
     if(RD.plain)files[GH.fname]=null;
     var go=(push||!RD.enc||RD.plain)?ghSeal(out).then(function(c){files[GH.fenc]={content:c};}):Promise.resolve();
     return go.then(function(){
-      if(!Object.keys(files).length)return changed;
+      /* si esta vuelta ya se dio por perdida y empezó otra, no escribe: la nueva trae datos más frescos */
+      if(run!==GH.run||!Object.keys(files).length)return changed;
       return ghApi("/gists/"+ghGet("id"),"PATCH",{files:files}).then(function(){return changed;});});
   }).then(function(changed){
     if(run!==GH.run)return;
@@ -3821,7 +3823,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.11-bdf08c";
+var APPV="2026.12.11-188baf";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Batch y prep","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -3929,7 +3931,7 @@ function mdStats(){
   /* cuerpo */
   v.pes=(getDoc("weights",{e:[]}).e||[]).length;
   var TL=tanList();v.tan=Math.max(0,TL.length-1);
-  var lt=TL[TL.length-1];if(lt&&lt.d!==TAN0.d&&typeof lt.mm==="number")v.mus=Math.max(0,Math.round((lt.mm-TAN0.mm)*10)/10);
+  var lt=TL[TL.length-1],t0=TL[0];if(lt&&t0&&lt.d!==t0.d&&typeof lt.mm==="number"&&typeof t0.mm==="number")v.mus=Math.max(0,Math.round((lt.mm-t0.mm)*10)/10);
   return v;
 }
 var MD1={bloques:"bloque",semanas:"semana",mediciones:"medición"};
