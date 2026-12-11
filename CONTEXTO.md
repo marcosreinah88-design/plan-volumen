@@ -1,6 +1,6 @@
 # Contexto rápido — Plan de Volumen
 
-App personal de gym + dieta de Marcos David Reinah Guzmán. Lee esto antes de cambiar algo.
+App personal de gym + dieta de Marcos. Lee esto antes de cambiar algo.
 Contexto completo (decisiones, historial, reglas de rutina y dieta): vault de Obsidian **CASA › Proyectos › GYM**.
 
 ## Estructura

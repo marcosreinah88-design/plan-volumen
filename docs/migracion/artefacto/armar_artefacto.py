@@ -17,7 +17,10 @@ AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.abspath(os.path.join(AQUI, '..', '..', '..'))
 SRC = os.path.join(RAIZ, 'src')
 DIST = os.path.join(AQUI, 'dist')
-EN_VIVO = os.path.join(AQUI, 'plan-volumen-claude-en-vivo.html')
+# La copia exacta del artefacto viejo trae datos personales, así que ya no vive en este repo (es público):
+# está en la Mac, en privado/artefactos/. Otra ruta: variable PV_EN_VIVO.
+EN_VIVO = os.environ.get('PV_EN_VIVO') or os.path.expanduser(
+    '~/Desktop/migracion-plan-volumen/privado/artefactos/plan-volumen-marcos-en-vivo.html')
 MANIFIESTO = os.path.join(AQUI, 'MANIFIESTO.sha256')
 
 
@@ -32,7 +35,8 @@ def verificar():
         if not linea or linea.startswith('#'):
             continue
         h, nombre = linea.split(None, 1)
-        p = os.path.join(AQUI, nombre.lstrip('*'))
+        nombre = nombre.lstrip('*')
+        p = EN_VIVO if nombre == 'plan-volumen-claude-en-vivo.html' else os.path.join(AQUI, nombre)
         real = sha(p) if os.path.exists(p) else 'NO EXISTE'
         bien = real == h
         ok = ok and bien

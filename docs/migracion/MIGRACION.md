@@ -1,6 +1,6 @@
 # Migrar el Plan de Volumen a una cuenta nueva de Claude
 
-Material de Marcos David Reinah Guzmán. Paquete armado el 7 dic 2026 y actualizado el 10 dic 2026 (vacaciones, modo casa y opciones de horario de enero).
+Material de Marcos. Paquete armado el 7 dic 2026 y actualizado el 10 dic 2026 (vacaciones, modo casa y opciones de horario de enero).
 
 Este paquete sirve para mover **el proyecto de Claude** del Plan de Volumen a otra cuenta. La app en sí casi no depende de Claude: vive en GitHub y en tus aparatos.
 

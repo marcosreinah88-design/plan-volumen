@@ -1,6 +1,6 @@
 # Contexto y memoria del proyecto Plan de Volumen
 
-Material de Marcos David Reinah Guzmán. Sacado el 7 dic 2026 (actualizado el 10 dic 2026) de la memoria del proyecto de Claude (índice `MEMORY.md` y todas sus notas) y de `CONTEXTO.md` de este repo.
+Material de Marcos. Sacado el 7 dic 2026 (actualizado el 10 dic 2026) de la memoria del proyecto de Claude (índice `MEMORY.md` y todas sus notas) y de `CONTEXTO.md` de este repo.
 
 Este archivo es público: no trae medidas corporales, claves ni datos de contacto. Las medidas (Tanita, peso) están en la copia privada `~/Desktop/migracion-plan-volumen/privado/CONTEXTO-MEMORIA-PRIVADO.md` de la Mac. Guarda las dos en la memoria del proyecto nuevo.
 
