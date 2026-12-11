@@ -1,6 +1,6 @@
 # Artefactos de la cuenta vieja
 
-Revisado el 7 dic 2026. Todos los links son de la cuenta vieja: en la cuenta nueva cada artefacto que se republique tendrá un link nuevo. Anótalo en la columna "Link nuevo".
+Revisado el 7 dic 2026 y otra vez el 10 dic 2026 (sin artefactos nuevos). Todos los links son de la cuenta vieja: en la cuenta nueva cada artefacto que se republique tendrá un link nuevo. Anótalo en la columna "Link nuevo".
 
 ## Del Plan de Volumen
 
@@ -33,7 +33,7 @@ No son del Plan de Volumen. Si ya los moviste con el proyecto de Medicina, ignó
 
 Hay dos opciones; la recomendada es la primera.
 
-1. **Versión actual desde el repo (recomendada).** Mismo código que la app de GitHub, en modo Claude (`PWA=false`: guarda en el almacenamiento del artefacto, sin respaldo, sin sincronización por gist, sin IA de la Tanita).
+1. **Versión actual desde el repo (recomendada).** Incluye todo lo fusionado después de la copia vieja (vacaciones, modo casa, etc.). Mismo código que la app de GitHub, en modo Claude (`PWA=false`: guarda en el almacenamiento del artefacto, sin respaldo, sin sincronización por gist, sin IA de la Tanita).
    ```
    python3 docs/migracion/artefacto/armar_artefacto.py
    ```
