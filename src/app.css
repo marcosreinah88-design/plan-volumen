@@ -981,3 +981,15 @@ label.btn{position:relative;cursor:pointer}
 .vacf{display:flex;flex-wrap:wrap;gap:10px}
 .vacf label{display:grid;gap:3px;font-size:.72rem;color:var(--muted)}
 .vacf input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--mono);padding:7px 9px;min-height:40px}
+
+/* pausas (finales) */
+#pgdias .dc.pz{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--line2) 70%,transparent) 0 2px,transparent 2px 6px);border-style:dashed;border-color:var(--line2)}
+#pgdias .dc.pz span{color:var(--muted)}
+#pgdias .dgrid.sm .dc.pz{background:repeating-linear-gradient(45deg,var(--line2) 0 1px,transparent 1px 3px)}
+#pgdias .dleg i.kp{background:repeating-linear-gradient(45deg,var(--line2) 0 2px,transparent 2px 4px);border:1px solid var(--line2)}
+#pgdias .dmode.pzm{color:var(--muted)}
+#dtip .tp i{background:repeating-linear-gradient(45deg,var(--line2) 0 2px,transparent 2px 4px);border:1px solid var(--line2)}
+.chart .pzb rect{fill:var(--line);opacity:.55}
+.chart .pzb text{fill:var(--muted);font-size:10px;font-family:var(--mono)}
+.rec li.pzl{color:var(--muted);font-size:.74rem;border-style:dashed}
+.pzrec{color:var(--muted)}.pzrec b{color:var(--fg)}
