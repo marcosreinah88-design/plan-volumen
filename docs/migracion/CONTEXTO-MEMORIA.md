@@ -1,6 +1,6 @@
 # Contexto y memoria del proyecto Plan de Volumen
 
-Material de Marcos. Sacado el 7 dic 2026 de la memoria del proyecto de Claude (índice `MEMORY.md` y todas sus notas) y de `CONTEXTO.md` de este repo.
+Material de Marcos. Sacado el 7 dic 2026 (actualizado el 10 dic 2026) de la memoria del proyecto de Claude (índice `MEMORY.md` y todas sus notas) y de `CONTEXTO.md` de este repo.
 
 Este archivo es público: no trae medidas corporales, claves ni datos de contacto. Las medidas (Tanita, peso) están en la copia privada `~/Desktop/migracion-plan-volumen/privado/CONTEXTO-MEMORIA-PRIVADO.md` de la Mac. Guarda las dos en la memoria del proyecto nuevo.
 
@@ -58,6 +58,8 @@ Este archivo es público: no trae medidas corporales, claves ni datos de contact
 - **Modo de semana** en Entreno (completo / ocupado / supervivencia), ver sección 5.
 - **Avisos push** al iPhone: la app arma 7 días de avisos (comidas, creatina, gym −30 min, medicamento, pésate, dormir) en el gist; los manda GitHub Actions (`avisos.yml`, cada 10 min) y **cron-job.org** lo dispara cada 5 min porque el cron de GitHub casi no corría. Interruptores por tipo en Ajustes.
 - **Despertar y dormir** sugeridos por día (`SUE`): lun–jue 5:45/22:00, vie 6:30/23:00, sáb 7:30/23:00, dom 7:30/22:00, con aviso "Dormir" 30 min antes.
+- **Vacaciones con fechas** (PR #29, 8 dic 2026): horario aparte en `cfg.vac {i,f}` (por defecto `VAC0` = 8 dic 2026 – 10 ene 2027, último día incluido), editable en Ajustes → Vacaciones con el botón "Ya regresé a la universidad". Dentro de esas fechas `gymT()`, `sueOf()`, `clsOf()` y `hk()` usan `VGYMT`, `VSUE`, `VCLS` y `HRS.VL/VV/VS/VD`; fuera, el horario de la universidad. Siempre leer el horario con esas funciones por fecha, nunca `GYMT[k]`/`SUE[k]` directo. La última noche de vacaciones ya se duerme a la hora de la universidad.
+- **Modo casa / otro gym** (PR #30, 8 dic 2026): en vacaciones entrena en otro gym cuyas máquinas pesan distinto. Arriba de cada entreno, "¿Dónde entrenas?" (Gym de la uni / Otro gym (casa)); el día guarda `og` y `cfg.og` es la fecha desde la que los días nuevos salen en casa. Las sesiones de casa no tocan `last`, `best`, la comparación, la "última vez" ni los récords. Equivalencia por ejercicio `ogFactor()` = 1RM est. uni / 1RM est. casa en el cambio de gym más reciente; en casa muestra "En la uni equivale a ≈X lb" y al volver `eqvSug()` sugiere el peso equivalente solo en la primera sesión. Progreso → Ejercicios: "Uni + casa convertida", "Solo casa" y la lista "Equivalencias casa → uni". Los entrenos en casa de antes del PR se marcan a mano con el interruptor (también en semanas pasadas).
 - Descartado por Marcos: registro de horas de sueño. No volver a proponerlo salvo que lo pida.
 - Pendientes ofrecidos sin respuesta: yogur griego de desayuno; fondos y face pull del viernes de 2 a 3 series; cifrar `avisos.json` y la llave VAPID privada del gist.
 
@@ -94,15 +96,22 @@ Es su 5.º intento en 6 años de volver al gym. Reglas (úsalas en cualquier aju
 - Clases (otoño 2026): lun/mié temprano y Gastroenterología en la noche; mar/jue Oftalmología, Psiquiatría y Campos Clínicos; viernes da Anfiteatro 13:30–15:00. El detalle está en `CLS` de `app.js`.
 - Pendiente de confirmar: si sigue yendo a Honores mar/jue 10:30–12 (choca con el gym; se quitó de la app).
 - Tutorías que ofrece (L–V 10–12, mar/jue/vie 16–18) se recalculan si cambian clases o gym.
-- Si cambian clases o gym, revisar `GYMT`, `HRS` y `SUE`.
+- Si cambian clases o gym, revisar `GYMT`, `HRS` y `SUE` (y `VGYMT`, `VSUE`, `VCLS` para vacaciones).
+- **Vacaciones de invierno 2026** (en su pueblo, sin clases, hasta el 10 ene 2027 por defecto, fecha de regreso sin confirmar): despertar 8:00, gym 10:00 (viernes 17:00), comida familiar 14:00, dormir 23:30; viernes en la mañana y sábado en la tarde ocupados con la familia.
+- **Siguiente semestre (enero 2027)**: hay 3 opciones de horario sin decidir, cada una con y sin gym (imágenes en `horarios/` de los archivos del proyecto; en la Mac en `privado/horarios/`). Las tres de lunes a sábado con Salud Pública, Casos Clínicos y Temas Selectos además de las demás materias y 10 h de campos (20 h 10 min de clase por semana). Algunas horas se dedujeron de la cuadrícula y faltan por confirmar: Opción 1 Temas Selectos lun/mié 16:00–17:15; Opción 2 Temas Selectos lun/mié 17:30–18:45; Opción 3 Salud Pública lun/mié 14:30–15:45 y Temas Selectos vie/sáb 7:00–8:15. Ninguna trae salón.
+- **En enero**: confirmar la fecha de regreso (Ajustes → Vacaciones), elegir "Gym de la uni" en el primer entreno de vuelta y, cuando elija opción de horario, pasarla a `CLS`, `GYMT`, `HRS` y `SUE` (rama y PR).
 
-## 8. Cosas que saber del entorno de Claude
+## 8. Migración y Medicina
+
+- La corona de la página de Medicina (`medicina-udlap-app`) apunta desde el 6 dic 2026 a https://marcosreinah88-design.github.io/plan-volumen/ (PR #114 de ese repo, firmado y fusionado). Ya no depende del artefacto de Claude. Un cambio a `site/` de Medicina siempre necesita rehacer y firmar `site/manifest.json` + `manifest.sig` con su clave Ed25519, que vive solo en la Mac. Si la Mac no tiene Node, `firmar.py` (Python puro) de `~/Desktop/migracion-plan-volumen/firma-temporal/` firma igual.
+
+## 9. Cosas que saber del entorno de Claude
 
 - El contenedor de Claude no puede bajar imágenes de Wikimedia/Wikipedia/radiopaedia ni jsdelivr; sí GitHub y raw.githubusercontent.com. Imágenes de ejercicios: Free Exercise DB (`yuhonas/free-exercise-db`, dominio público).
 - huggingface.co y openaipublic.azureedge.net están bloqueados: no se puede transcribir audio con Whisper en la nube.
 - Para escribir en la bóveda CASA de la Mac: pedir acceso a la carpeta `~/Desktop/Personal/CASA` (o usar Remote Control si el acceso directo no conecta). Solo tocar `Proyectos/GYM`; en GYM los enlaces llevan ruta `[[GYM/...]]` porque Medicina tiene notas con los mismos nombres.
 
-## 9. Otros temas que vivían en este mismo proyecto (no son del Plan de Volumen)
+## 10. Otros temas que vivían en este mismo proyecto (no son del Plan de Volumen)
 
 - Marcos también es **profesor de anatomía**. Cuando comparte un examen o un mazo de preguntas para material de sus alumnos, es su examen real: preparar a los alumnos para esos temas pero **nunca** poner las preguntas ni respuestas literales en flashcards, modo examen ni en ningún lado; escribir preguntas nuevas equivalentes.
 - Una "página" de estudio = artefacto web estilo "Imagenología 5º semestre" (pestañas Resumen / Flashcards / Examen / Tablas rápidas, temas plegables, búsqueda, "Lo domino", pensado para iPhone), no Notion.
