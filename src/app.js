@@ -44,6 +44,19 @@ function sueOf(d){var k=KEYS[d.getDay()];if(!vacOn(d))return SUE[k];var n=addD(d
   if(!vacOn(n))return [VSUE[k][0],SUE[k][1],"Último día de vacaciones: mañana te levantas a las "+SUE[KEYS[n.getDay()]][0]];return VSUE[k];}
 function clsOf(d){var k=KEYS[d.getDay()];return (vacOn(d)?VCLS:CLS)[k]||[];}
 function hk(d){return vacOn(d)?VHK[KEYS[d.getDay()]]:DAYS[d.getDay()].h;}
+/* ===== pausas (pedido el 11 dic 2026): días sin gym ni dieta por algo de fuerza mayor (finales del 22 nov al 6 dic 2026).
+   Se ven en el calendario y en las gráficas de cada ejercicio (franja), para que la baja de pesos al volver tenga contexto.
+   No cuentan en contra ni a favor: fuera de días cumplidos, rachas, medallas, semanas ganadas y bloques.
+   med:1 = sí se tomó el medicamento todos esos días. Al volver, sugFor() aplica la regla del plan anti-abandono. ===== */
+var PAUSAS=[{i:"2026-11-22",f:"2026-12-06",t:"Finales",med:1}];
+function pzOf(d){var x=iso(d);for(var i=0;i<PAUSAS.length;i++)if(x>=PAUSAS[i].i&&x<=PAUSAS[i].f)return PAUSAS[i];return null;}
+function pzTx(p){var a=fromIso(p.i),b=fromIso(p.f);return a.getDate()+(a.getMonth()!==b.getMonth()?' '+MES3[a.getMonth()]:'')+'–'+b.getDate()+' '+MES3[b.getMonth()];}
+function medOn(d,dd){return !!(dd&&dd.med)||!!(pzOf(d)||{}).med;}
+/* pausa entre la última sesión (a) y hoy (b), en días; la más reciente */
+function pzBetween(a,b){var r=null;PAUSAS.forEach(function(p){if(p.i>a&&p.f<b){var n=ddiff(fromIso(p.f),fromIso(p.i))+1;r={p:p,n:n};}});return r;}
+/* meta de sesiones de la semana: los días de pausa de lunes a sábado no se piden */
+function wkGoal(mon){var wm=modeOf(mon),g=wm==="full"?6:wm==="ocu"?4:2,pz=0,pzs=0,p=null;for(var i=0;i<7;i++){var q=pzOf(addD(mon,i));if(q){pz++;if(i<6)pzs++;if(!p)p=q;}}
+  if(pzs)g=Math.max(0,Math.round(g*(6-pzs)/6));return {goal:g,pz:pz,p:p};}
 var START=new Date(2026,10,2);
 var RIRW=[["RIR 3","Aprende técnica y pesos"],["RIR 2","Sube reps o carga"],["RIR 2","Sube reps o carga"],["RIR 1","Aislamientos casi al fallo"],["RIR 0–1","Aislamientos al fallo; básicos a RIR 1"],["Descarga","Mitad de series, mismo peso, RIR 3+"]];
 var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
@@ -447,6 +460,7 @@ function renderHero(){
   var gymTag=rk?'<span class="tag" style="--tc:var(--gym)"><i></i>'+GD[rk].t+' <small class="chg">cambiada</small></span>':md==="sup"?'<span class="tag" style="--tc:var(--gym)"><i></i>Supervivencia · 2–3 sesiones cortas</span>':pk?'<span class="tag" style="--tc:var(--gym)"><i></i>'+GD[k].t+' · '+gymT(d,k)+(md==="ocu"?' · 2 series':'')+'</span>':'<span class="tag" style="--tc:var(--muted)"><i></i>Descanso'+(md==="ocu"&&GD[k]?' · semana ocupada':'')+'</span>';
   if(gymClosed(d))gymTag='<span class="tag" style="--tc:var(--muted)"><i></i>Gimnasio cerrado</span>';
   var vt=vacOn(d)?'<span class="tag" style="--tc:var(--ok)"><i></i>Vacaciones · hasta el '+(function(f){return f.getDate()+' '+MES3[f.getMonth()];})(fromIso(vacR().f))+'</span>':'';
+  var pzd=pzOf(d);if(pzd)vt='<span class="tag" style="--tc:var(--muted)"><i></i>Pausa · '+esc(pzd.t.toLowerCase())+' ('+pzTx(pzd)+')</span>'+vt;
   $("hero").style.setProperty("--dc",dcol(k));
   $("hero").innerHTML='<div class="hero-top"><div class="bigdate"><span class="n">'+d.getDate()+'</span><div class="w"><b>'+DY.n+'</b><span>'+MES[d.getMonth()]+' '+d.getFullYear()+(rel?' · '+rel:'')+'</span></div></div></div>'+
     '<div class="hero-tags">'+gymTag.replace('<span class="tag"','<button type="button" class="tag mtag'+(rk?' chg':'')+'" data-rpick aria-expanded="'+rpick+'"').replace(/<\/span>$/,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>')+
@@ -644,11 +658,11 @@ function waterMl(dd){return dd.ml!=null?dd.ml:(dd.w||0)*375;}
 var WGOAL=3000;
 /* medicamento de la mañana: se guarda en el día como la hora en que lo marcaste */
 function renderMed(){
-  var d=selDay,dd=dayDoc(d),fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY),on=!!dd.med,el=$("med");if(!el)return;
+  var d=selDay,dd=dayDoc(d),fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY),pzm=!dd.med&&!fut&&medOn(d,dd),on=!!dd.med||pzm,el=$("med");if(!el)return;
   el.hidden=false;
   var t=on&&dd.med>1?new Date(dd.med):null,ts=t&&sameDay(day0(t),d)?pad(t.getHours())+":"+pad(t.getMinutes()):"";
   el.className="med"+(on?" on":"")+(fut?" fut":"");
-  el.innerHTML='<button type="button" class="medb" data-med="1" aria-pressed="'+on+'"'+(fut||locked(d)?' disabled':'')+'><span class="mck">'+(on?ic("check"):"")+'</span><span class="mtx"><b>Medicamento de la mañana</b><span>'+(on?(isT?"Ya te lo tomaste":"Te lo tomaste")+(ts?" · "+ts:""):fut?"Lo podrás marcar ese día en la mañana":(isT?"¿Ya te lo tomaste? Toca para marcarlo":"No quedó marcado ese día"+(locked(d)?"":". Toca si sí te lo tomaste")))+'</span></span>'+(on&&!locked(d)?'<span class="mun">Quitar</span>':'')+'</button>';
+  el.innerHTML='<button type="button" class="medb" data-med="1" aria-pressed="'+on+'"'+(fut||locked(d)?' disabled':'')+'><span class="mck">'+(on?ic("check"):"")+'</span><span class="mtx"><b>Medicamento de la mañana</b><span>'+(on?(isT?"Ya te lo tomaste":"Te lo tomaste")+(ts?" · "+ts:"")+(pzm?" · todos los días de "+pzOf(d).t.toLowerCase():""):fut?"Lo podrás marcar ese día en la mañana":(isT?"¿Ya te lo tomaste? Toca para marcarlo":"No quedó marcado ese día"+(locked(d)?"":". Toca si sí te lo tomaste")))+'</span></span>'+(on&&!pzm&&!locked(d)?'<span class="mun">Quitar</span>':'')+'</button>';
 }
 $("med").addEventListener("click",function(e){var b=e.target.closest("[data-med]");if(!b)return;var d=selDay;if(ddiff(d,TODAY)>0)return;var dd=dayDoc(d);
   if(dd.med){delete dd.med;dd._auth=Date.now();}else{dd.med=sameDay(d,TODAY)?Date.now():1;if(navigator.vibrate)try{navigator.vibrate(15);}catch(er){}}
@@ -690,7 +704,7 @@ function renderHabits(){
 }
 /* ===== resumen de la semana: domingo (esta semana) y lunes (la que acaba de pasar) ===== */
 function wsumData(mon){
-  var sun=addD(mon,6),end=ddiff(sun,TODAY)>0?TODAY:sun,c=dcount(mon,end),wm=modeOf(mon),goal=wm==="full"?6:wm==="ocu"?4:2;
+  var sun=addD(mon,6),end=ddiff(sun,TODAY)>0?TODAY:sun,c=dcount(mon,end),wm=modeOf(mon),WG0=wkGoal(mon),goal=WG0.goal;
   var W=getDoc("weights",{e:[]}).e,wa=function(a,b){return avg(W.filter(function(r){var d=fromIso(r[0]);return ddiff(d,a)>=0&&ddiff(d,b)<=0;}).map(function(r){return r[1];}));};
   var a=wa(mon,sun),p=wa(addD(mon,-7),addD(mon,-1));
   var D=collectDays(),from=iso(mon),to=iso(sun),names={},up=[];
@@ -699,7 +713,7 @@ function wsumData(mon){
     if(!wk.length||!pre.length)return;var b=wk.reduce(function(x,y){return (y.top[0]>x.top[0]||(y.top[0]===x.top[0]&&y.top[1]>x.top[1]))?y:x;}),q=pre[pre.length-1];
     if(b.top[0]>q.top[0])up.push([names[id],"+"+kgs(b.top[0]-q.top[0])+" lb"]);else if(b.top[0]===q.top[0]&&b.top[1]>q.top[1])up.push([names[id],"+"+(b.top[1]-q.top[1])+" rep"]);});});
   var rod=Object.keys(D).filter(function(dt){return dt>=from&&dt<=to&&typeof D[dt].rod==="number";}).sort().map(function(dt){return D[dt].rod;});
-  return {c:c,goal:goal,wm:wm,a:a,p:p,up:up,rod:rod,mon:mon,sun:sun};
+  return {c:c,goal:goal,wm:wm,a:a,p:p,up:up,rod:rod,mon:mon,sun:sun,pz:WG0};
 }
 function renderWsum(){var el=$("wsum");if(!el)return;var dw=TODAY.getDay();
   if(!sameDay(selDay,TODAY)||(dw!==0&&dw!==1)){el.hidden=true;el.innerHTML="";return;}
@@ -708,6 +722,8 @@ function renderWsum(){var el=$("wsum");if(!el)return;var dw=TODAY.getDay();
   var wtx=wd==null?(x.a!=null?bw(x.a)+' '+bwU():'—'):(wd>=0?'+':'')+fmt1.format(Math.round(toU(wd)*10)/10)+' '+bwU();
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">'+(dw===0?'Tu semana':'La semana pasada')+'</h3><span class="r eyebrow">'+x.mon.getDate()+'–'+x.sun.getDate()+' '+MES3[x.sun.getMonth()]+' · '+MODES[x.wm].n.toLowerCase()+'</span></div>';
   h+='<div class="kpis"><div class="stat'+(won?' ok':'')+'"><b>'+x.c.g+'<small>/'+x.goal+'</small></b><span>sesiones</span></div><div class="stat'+(x.c.fp&&x.c.f*10>=x.c.fp*8?' ok':'')+'"><b>'+dw0+'</b><span>días de dieta</span></div><div class="stat'+(wd!=null&&wd>=0.1&&wd<=0.4?' ok':'')+'"><b>'+wtx+'</b><span>'+(wd==null?'promedio de peso':'peso vs semana anterior')+'</span></div></div>';
+  if(x.pz.pz>=7){h+='<p class="small"><b>Semana en pausa por '+esc(x.pz.p.t.toLowerCase())+'.</b> No cuenta en contra; tu racha sigue donde la dejaste.</p>';el.hidden=false;el.className="card wsum";el.innerHTML=h;return;}
+  if(x.pz.pz)h+='<p class="small muted">'+x.pz.pz+(x.pz.pz===1?' día fue':' días fueron')+' de pausa ('+esc(x.pz.p.t.toLowerCase())+'): la meta se ajustó a '+x.goal+' sesiones.</p>';
   h+='<p class="small">'+(won?'<b>Semana ganada.</b> Cumpliste el modo que elegiste.':'Te faltaron '+(x.goal-x.c.g)+' de '+x.goal+' sesiones. Lo faltado no se repone: la regla es no faltar dos veces seguidas.')+'</p>';
   if(x.up.length)h+='<p class="small muted">Subiste en '+x.up.length+': '+x.up.slice(0,6).map(function(u){return '<b style="color:var(--fg)">'+esc(u[0].split(" (")[0])+'</b> '+u[1];}).join(' · ')+(x.up.length>6?' y '+(x.up.length-6)+' más':'')+'</p>';
   else h+='<p class="small muted">Esta semana no subiste peso ni reps. En Entreno, cada ejercicio te dice qué toca hoy.</p>';
@@ -799,6 +815,10 @@ function sugFor(e,last,n){
   var S=last.s.filter(function(x){return +x[0]>0&&+x[1]>0;});if(!S.length)return null;
   var top=Math.max.apply(null,S.map(function(x){return +x[0];})),T=S.filter(function(x){return +x[0]===top;}),minR=Math.min.apply(null,T.map(function(x){return +x[1];}));
   var bi=blockInfo(woDate());
+  /* regreso tras pausa (plan anti-abandono): ≤1 sem mismo peso; 2–3 sem −10 %; ≥4 sem −20 %. Solo la primera vez después de la pausa */
+  var pb=pzBetween(last.d||"",iso(woDate()));
+  if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
+    return {k:"eq",w:wr,r:rr[0],t:'Vuelves de la pausa ('+esc(pb.p.t.toLowerCase())+', '+pb.n+' días): <b>'+kgs(wr)+' lb</b> × '+rr[0]+'–'+rr[1]+' (−'+Math.round(cut*100)+' %), lejos del fallo. Si sale fácil, la próxima regresas a '+kgs(top)+' lb.'};}
   if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,t:'Descarga: <b>'+kgs(top)+' lb</b>, mitad de series y lejos del fallo.'};
   if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],t:'Hoy: <b>'+kgs(top+STEP)+' lb</b> × '+rr[0]+'+ reps'+(e.bwx?' (5 lb menos de ayuda)':'')+'. La vez pasada llegaste a '+rr[1]+' en todas.'};
   if(minR<rr[0])return {k:"eq",w:top,t:'Hoy: <b>'+kgs(top)+' lb</b> otra vez, hasta sacar '+rr[0]+' reps en todas. Si vuelves a quedar corto, baja '+STEP+' lb.'};
@@ -1550,27 +1570,29 @@ function gymOk(d){var tot=planTotal(d);return tot>0&&doneSets(d)*2>=tot;}
 /* dieta cumplida: todas las comidas menos una (4 de 5 en el plan 1, 3 de 4 en el plan 2) */
 function dietOk(d){var m=mealsDone(d);return m.n>=m.of-1;}
 function dayStat(d){var k=KEYS[d.getDay()],gd=ddiff(d,TODAY)>0?!!planKey(d)||modeOf(d)==="sup"&&false:planTotal(d)>0||(modeOf(d)!=="sup"&&!!planKey(d)),isT=sameDay(d,TODAY),fut=ddiff(d,TODAY)>0,pre=ddiff(d,START)<0;
-  var go=!fut&&!pre&&gd&&gymOk(d),fo=!fut&&!pre&&dietOk(d);return {gd:gd,go:go,fo:fo,both:fo&&(gd&&d.getDay()!==0?go:true),fut:fut,pre:pre,isT:isT,cl:!pre&&gymClosed(d)};}
+  var go=!fut&&!pre&&gd&&gymOk(d),fo=!fut&&!pre&&dietOk(d);return {gd:gd,go:go,fo:fo,both:fo&&(gd&&d.getDay()!==0?go:true),fut:fut,pre:pre,isT:isT,cl:!pre&&gymClosed(d),pz:!pre&&!fut?pzOf(d):null};}
 function dcell(d,num){
   var st=dayStat(d);if(st.pre)return '<i class="dc pre" aria-hidden="true"></i>';
+  if(st.pz&&!st.go&&!st.fo)return '<i class="dc pz'+(st.isT?' tod':'')+'" data-d="'+iso(d)+'" tabindex="0" role="img" aria-label="'+DAYS[d.getDay()].n+' '+d.getDate()+' '+MES3[d.getMonth()]+': pausa por '+st.pz.t.toLowerCase()+', no cuenta'+(st.pz.med?'; medicamento tomado':'')+'">'+(num?'<span>'+d.getDate()+'</span>':'')+'</i>';
   var kind=st.fut?"fut":st.both?"both":st.go?"gym":st.fo?"diet":"none";
   var cls="dc "+kind+(st.isT?" tod":"")+(st.gd?"":" rest"),lbl=DAYS[d.getDay()].n+" "+d.getDate()+" "+MES3[d.getMonth()]+": ";
   lbl+=st.fut?"todavía no llega":st.both?(st.gd&&st.go?"gym y dieta cumplidos":(st.cl?"dieta cumplida, gimnasio cerrado":"dieta cumplida, día de descanso")):(st.gd?(st.go?"gym cumplido":"sin gym")+", ":(st.cl?"gimnasio cerrado, ":"descanso, "))+(st.fo?"dieta cumplida":"sin dieta");
   var inner=num?'<span>'+d.getDate()+'</span>'+(st.both||st.fut?'':'<u><b class="g'+(st.go?' on':'')+'"></b><b class="f'+(st.fo?' on':'')+'"></b></u>'):'';
   return '<i class="'+cls+'" data-d="'+iso(d)+'" tabindex="'+(st.fut?'-1':'0')+'" role="img" aria-label="'+lbl+'">'+inner+'</i>';
 }
-function dcount(from,to){var c={g:0,gp:0,f:0,fp:0,b:0,bp:0};for(var d=from;ddiff(d,to)<=0;d=addD(d,1)){var st=dayStat(d);if(st.pre||st.fut)continue;var cnt=!st.isT;if(st.gd&&(cnt||st.go))c.gp++;if(st.go)c.g++;if(cnt||st.fo)c.fp++;if(st.fo)c.f++;if(cnt||st.both)c.bp++;if(st.both)c.b++;}return c;}
+function dcount(from,to){var c={g:0,gp:0,f:0,fp:0,b:0,bp:0};for(var d=from;ddiff(d,to)<=0;d=addD(d,1)){var st=dayStat(d);if(st.pre||st.fut||st.pz)continue;var cnt=!st.isT;if(st.gd&&(cnt||st.go))c.gp++;if(st.go)c.g++;if(cnt||st.fo)c.fp++;if(st.fo)c.f++;if(cnt||st.both)c.bp++;if(st.both)c.b++;}return c;}
 function pct(a,b){return b?Math.round(a/b*100):0;}
 function dsum(c){return '<div class="dsum"><div><span>Gym</span><i><b class="g" style="width:'+pct(c.g,c.gp)+'%"></b></i><em>'+c.g+'/'+c.gp+'</em></div><div><span>Dieta</span><i><b class="f" style="width:'+pct(c.f,c.fp)+'%"></b></i><em>'+c.f+'/'+c.fp+'</em></div></div>';}
 function dstreaks(){var cur=0,best=0,run=0,started=false;
-  for(var d=day0(TODAY);ddiff(d,START)>=0;d=addD(d,-1)){var st=dayStat(d);if(st.isT&&!st.both)continue;if(st.both){if(!started)cur++;}else started=true;}
-  for(var d2=day0(START);ddiff(d2,TODAY)<=0;d2=addD(d2,1)){var s2=dayStat(d2);if(s2.both){run++;if(run>best)best=run;}else if(!s2.isT)run=0;}
+  for(var d=day0(TODAY);ddiff(d,START)>=0;d=addD(d,-1)){var st=dayStat(d);if(st.pz||st.isT&&!st.both)continue;if(st.both){if(!started)cur++;}else started=true;}
+  for(var d2=day0(START);ddiff(d2,TODAY)<=0;d2=addD(d2,1)){var s2=dayStat(d2);if(s2.pz)continue;if(s2.both){run++;if(run>best)best=run;}else if(!s2.isT)run=0;}
   return {cur:cur,best:best};}
 /* burbuja con lo que se hizo ese día */
 function dtipHTML(d){
   var st=dayStat(d),k=planKey(d)||KEYS[d.getDay()],dd=dayDoc(d),g=GDat(d)[k],tot=planTotal(d),ds=doneSets(d),m=mealsDone(d);
   var h='<b class="tt">'+DAYS[d.getDay()].n+' '+d.getDate()+' '+MES3[d.getMonth()]+'</b>';
   if(st.fut)return h+'<p>Todavía no llega.</p>';
+  if(st.pz)h+='<p class="tp"><i></i>Pausa: '+esc(st.pz.t.toLowerCase())+' ('+pzTx(st.pz)+'). No cuenta en contra.</p>';
   if(g&&tot){h+='<p class="tg'+(st.go?' ok':'')+'"><i></i>'+g.t+' · '+ds+'/'+tot+' series'+(dd.ss&&dd.se?' · '+dur((dd.se-dd.ss)/60000):'')+'</p>';
     var names={};allEx(GDat(d)).forEach(function(x){names[x.id]=x.n;});
     var done=Object.keys(dd.s).filter(function(id){return (dd.s[id]||[]).some(rowDone);}).map(function(id){
@@ -1578,7 +1600,7 @@ function dtipHTML(d){
       return '<li>'+esc((names[id]||id).split(/ \(|,/)[0])+'<span>'+rows.length+'×'+(+top[0]>0?' · '+kgs(+top[0])+' lb':'')+'</span></li>';});
     h+=done.length?'<ul>'+done.join("")+'</ul>':'<p class="mu">No marcaste series.</p>';}
   else h+='<p class="tg rest"><i></i>'+(gymClosed(d)?'Gimnasio cerrado':'Descanso')+'</p>';
-  h+='<p class="tf'+(st.fo?' ok':'')+'"><i></i>Comidas '+m.n+'/'+m.of+(dd.m&&dd.m.cre?' · creatina':'')+(cafN(dd)?' · '+cafN(dd)+' café'+(cafN(dd)>1?'s':''):'')+(dd.med?' · medicamento':'')+'</p>';
+  h+='<p class="tf'+(st.fo?' ok':'')+'"><i></i>Comidas '+m.n+'/'+m.of+(dd.m&&dd.m.cre?' · creatina':'')+(cafN(dd)?' · '+cafN(dd)+' café'+(cafN(dd)>1?'s':''):'')+(medOn(d,dd)?' · medicamento':'')+'</p>';
   return h;
 }
 function dtipShow(el){var t=$("dtip");if(!t){t=document.createElement("div");t.id="dtip";t.setAttribute("role","tooltip");document.body.appendChild(t);}
@@ -1596,7 +1618,7 @@ function renderDias(){
       /* revisión de diseño (11 dic 2026): solo las 4 semanas más recientes; el resto con "Ver todas" para no saturar */
       nW++;if(nW>4&&!diasAll)continue;
       var cells="";for(var i=0;i<7;i++)cells+=dcell(addD(m,i),true);
-      h+='<div class="dblk'+(cur?' cur':'')+'"><div class="dbh"><b>'+m.getDate()+(m.getMonth()!==e.getMonth()?' '+MES3[m.getMonth()]:'')+'–'+e.getDate()+' '+MES3[e.getMonth()]+'</b>'+(cur?'<small>esta semana</small>':'')+'<strong>'+dcount(m,e).b+'<small> verdes</small></strong></div>'+dsum((function(c){if(modeOf(m)==="sup")c.gp=Math.max(2,c.g);return c;})(dcount(m,e)))+(modeOf(m)!=="full"?'<p class="dmode">Semana '+MODES[modeOf(m)].n.toLowerCase()+(modeOf(m)==="sup"?': meta de 2 sesiones':': 4 días')+'</p>':'')+hd+'<div class="dgrid big">'+cells+'</div></div>';}
+      h+='<div class="dblk'+(cur?' cur':'')+'"><div class="dbh"><b>'+m.getDate()+(m.getMonth()!==e.getMonth()?' '+MES3[m.getMonth()]:'')+'–'+e.getDate()+' '+MES3[e.getMonth()]+'</b>'+(cur?'<small>esta semana</small>':'')+'<strong>'+dcount(m,e).b+'<small> verdes</small></strong></div>'+dsum((function(c){if(modeOf(m)==="sup")c.gp=Math.max(2,c.g);return c;})(dcount(m,e)))+(modeOf(m)!=="full"?'<p class="dmode">Semana '+MODES[modeOf(m)].n.toLowerCase()+(modeOf(m)==="sup"?': meta de 2 sesiones':': 4 días')+'</p>':'')+(function(W){return W.pz?'<p class="dmode pzm">Pausa por '+esc(W.p.t.toLowerCase())+' ('+pzTx(W.p)+'): '+(W.pz>=7?'esta semana no cuenta':W.pz+(W.pz===1?' día no cuenta':' días no cuentan'))+'</p>':'';})(wkGoal(m))+hd+'<div class="dgrid big">'+cells+'</div></div>';}
   }else if(diasSeg==="mes"){
     for(var mo=new Date(TODAY.getFullYear(),TODAY.getMonth(),1);ddiff(mo,new Date(s0.getFullYear(),s0.getMonth(),1))>=0;mo=new Date(mo.getFullYear(),mo.getMonth()-1,1)){
       var last=new Date(mo.getFullYear(),mo.getMonth()+1,0),f0=ddiff(mo,mondayOf(s0))<0?mondayOf(s0):mo,pad0=(f0.getDay()+6)%7,cells="";
@@ -1614,10 +1636,10 @@ function renderDias(){
   box.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Días cumplidos</h3><span class="r eyebrow">desde el 2 nov</span></div>'+
     '<div class="seg" role="group" aria-label="Agrupar días cumplidos"><button type="button" data-ds="sem" aria-pressed="'+(diasSeg==="sem")+'">Por semana</button><button type="button" data-ds="mes" aria-pressed="'+(diasSeg==="mes")+'">Por mes</button><button type="button" data-ds="ano" aria-pressed="'+(diasSeg==="ano")+'">Por año</button></div>'+
     (function(){var S2=dstreaks(),mc=dcount(new Date(TODAY.getFullYear(),TODAY.getMonth(),1),TODAY);return '<div class="dhero"><div class="fire"><b>'+S2.cur+'</b><span>'+(S2.cur===1?'día':'días')+' seguidos<br>en verde</span></div><div><b>'+S2.best+'</b><span>mejor racha</span></div><div><b>'+mc.b+'</b><span>verdes en '+MESL[TODAY.getMonth()].toLowerCase()+'</span></div></div>';})()+
-    '<div class="dleg"><span><i class="kb"></i>Las dos</span><span><i class="kg"></i>Solo gym</span><span><i class="kf"></i>Solo dieta</span><span><i class="kn"></i>Ninguno</span></div>'+
+    '<div class="dleg"><span><i class="kb"></i>Las dos</span><span><i class="kg"></i>Solo gym</span><span><i class="kf"></i>Solo dieta</span><span><i class="kn"></i>Ninguno</span>'+(PAUSAS.length?'<span><i class="kp"></i>Pausa</span>':'')+'</div>'+
     '<div class="dwrap">'+h+'</div>'+
     (diasSeg==="sem"&&nW>4?'<button type="button" class="btn ghost sm dall" data-dall>'+(diasAll?'Ver solo las últimas 4 semanas':'Ver las '+nW+' semanas')+'</button>':'')+
-    '<details class="pgmore"><summary>¿Cómo se cuenta?</summary><p class="small muted">Un día queda en verde cuando cumples gym y dieta (el domingo, solo dieta). El gym cuenta si marcaste al menos la mitad de las series y la dieta si marcaste todas las comidas menos una (3 de 4; antes del 13 dic, 4 de 5). Hoy se pinta en cuanto lo cumplas.</p></details>';
+    '<details class="pgmore"><summary>¿Cómo se cuenta?</summary><p class="small muted">Un día queda en verde cuando cumples gym y dieta (el domingo, solo dieta). El gym cuenta si marcaste al menos la mitad de las series y la dieta si marcaste todas las comidas menos una (3 de 4; antes del 13 dic, 4 de 5). Hoy se pinta en cuanto lo cumplas. Los días de pausa (rayados, como los finales del 22 nov al 6 dic) no cuentan ni a favor ni en contra: la racha sigue donde la dejaste.</p></details>';
 }
 function renderExStats(){
   var box=$("pgex");if(!box)return;
@@ -1644,15 +1666,20 @@ function renderExStats(){
   var best=H.reduce(function(a,b){return b.e1>a.e1?b:a;}),bestSet=best.sets.reduce(function(a,x){return e1rm(x[0],x[1])>e1rm(a[0],a[1])?x:a;});
   var first=H[0],last=H[H.length-1],chg=first.e1>0&&H.length>1?Math.round((last.e1-first.e1)/first.e1*100):null;
   h+='<div class="kpis"><div class="stat"><b>'+kgs(bestSet[0])+'×'+bestSet[1]+'</b><span>mejor serie (lb) · '+fmtD(best.d)+'</span></div><div class="stat'+(chg!=null&&chg>0?' ok':'')+'"><b>'+kgs(last.e1)+'</b><span>1RM est. (lb)'+(chg!=null?' · '+(chg>=0?'+':'')+chg+' % desde '+fmtD(first.d):'')+'</span></div><div class="stat"><b>'+fmt.format(Math.round(last.vol))+'</b><span>volumen última vez (lb)</span></div></div>';
+  h+=pzRecHTML(H);
   h+='<div class="seg met" role="group" aria-label="Qué graficar">'+Object.keys(MET).map(function(m){return '<button type="button" data-met="'+m+'" aria-pressed="'+(m===exMet)+'">'+MET[m][0]+'</button>';}).join("")+'</div>';
   h+='<div class="exchart" id="exchart">'+exChartSVG(H,exMet)+'<div class="tip" id="extip" hidden></div></div>';
   h+='<p class="small muted">'+(exMet==="top"?'Peso de tu serie más pesada de cada sesión; el número chico son sus repeticiones.':exMet==="e1"?'1RM estimado con la fórmula de Epley: peso × (1 + reps/30). Sirve para comparar sesiones con distintas reps.':exMet==="vol"?'Volumen: suma de peso × repeticiones de todas las series de la sesión.':'Repeticiones totales de la sesión, sumando todas las series.')+(H.length===1?' Desde tu segunda sesión verás la línea de progreso.':' Toca un punto para ver el detalle.')+'</p>';
-  h+='<details class="hist"'+(H.length<=6?' open':'')+'><summary class="small" style="cursor:pointer;color:var(--muted)">Historial de sesiones ('+H.length+')</summary><ul class="rec">'+H.slice().reverse().map(function(x){var d=fromIso(x.d);return '<li><span>'+fmtD(x.d)+'<small>'+DAYS[d.getDay()].n+'</small></span><span>'+x.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'<small>1RM '+kgs(x.e1)+' · vol '+fmt.format(Math.round(x.vol))+'</small></span></li>';}).join("")+'</ul></details>';
+  h+='<details class="hist"'+(H.length<=6?' open':'')+'><summary class="small" style="cursor:pointer;color:var(--muted)">Historial de sesiones ('+H.length+')</summary><ul class="rec">'+H.slice().reverse().map(function(x,i,A){var d=fromIso(x.d),nx=A[i-1],pb=nx?pzBetween(x.d,nx.d):null;return (pb?'<li class="pzl"><span>'+esc(pb.p.t)+'</span><span>'+pzTx(pb.p)+' · sin entrenar</span></li>':'')+'<li><span>'+fmtD(x.d)+'<small>'+DAYS[d.getDay()].n+'</small></span><span>'+x.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'<small>1RM '+kgs(x.e1)+' · vol '+fmt.format(Math.round(x.vol))+'</small></span></li>';}).join("")+'</ul></details>';
   h+=ogEqList(days);
   box.innerHTML=h;
   box._H=H;
 }
 var exGym="eq";
+/* después de una pausa: cuánto llevas recuperado contra la última sesión de antes (1RM estimado) */
+function pzRecHTML(H){var out='';PAUSAS.forEach(function(p){var pre=H.filter(function(x){return x.d<p.i;}),post=H.filter(function(x){return x.d>p.f;});if(!pre.length||!post.length)return;
+  var a=pre[pre.length-1],b=post[post.length-1],pc=a.e1>0?Math.round(b.e1/a.e1*100):null;if(pc==null)return;
+  out='<p class="small pzrec">Después de '+esc(p.t.toLowerCase())+' ('+pzTx(p)+'): tu 1RM est. está al <b>'+pc+' %</b> de tu última sesión de antes ('+kgs(b.e1)+' vs '+kgs(a.e1)+' lb, '+fmtD(a.d)+').'+(pc>=100?' Ya recuperaste.':' Tras 2–3 semanas sin entrenar es normal: lo que más baja es la práctica y el glucógeno, no el músculo, y suele volver en 1–3 semanas.')+'</p>';});return out;}
 /* lista para enero: lo último que hiciste en casa de cada ejercicio y su equivalente en la uni */
 function ogEqList(days){
   var rows=[];allEx().forEach(function(x){var C=exHistory(x.id,days,"c");if(!C.length)return;var lc=C[C.length-1],F=ogFactor(x.id,days);
@@ -1672,7 +1699,12 @@ function exChartSVG(H,m){
   function Y(v){return Tp+(Hd-Tp-Bt)*(1-(v-y0)/(y1-y0));}
   var s='<svg class="chart" viewBox="0 0 '+Wd+' '+Hd+'" role="img" aria-label="'+MET[m][0]+' por sesión: de '+fmt1.format(vals[0])+' a '+fmt1.format(vals[vals.length-1])+' '+MET[m][1]+'"><defs><linearGradient id="gx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gym)" stop-opacity=".22"/><stop offset="1" stop-color="var(--gym)" stop-opacity="0"/></linearGradient></defs><g class="grid">';
   for(var v=y0;v<=y1+1e-9;v+=step)s+='<line x1="'+L+'" x2="'+(Wd-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/>';
-  s+='</g><g class="ax">';
+  s+='</g>';
+  /* franja de pausas (finales) para que la baja al volver tenga contexto */
+  PAUSAS.forEach(function(p){var a=fromIso(p.i),b=addD(fromIso(p.f),1);if(H.length<2||ddiff(b,t0)<=0||ddiff(a,t1)>=0)return;
+    var xa=Math.max(L,L+(Wd-L-R)*ddiff(a,t0)/span),xb=Math.min(Wd-R,L+(Wd-L-R)*ddiff(b,t0)/span);if(xb-xa<2)return;
+    s+='<g class="pzb"><rect x="'+xa.toFixed(1)+'" y="'+Tp+'" width="'+(xb-xa).toFixed(1)+'" height="'+(Hd-Tp-Bt)+'"/><text x="'+((xa+xb)/2).toFixed(1)+'" y="'+(Tp+11)+'" text-anchor="middle">'+esc(p.t)+'</text></g>';});
+  s+='<g class="ax">';
   for(v=y0;v<=y1+1e-9;v+=step)s+='<text x="'+(L-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end">'+fmt.format(Math.round(v*10)/10)+'</text>';
   s+='<text x="'+(L-6)+'" y="'+(Tp-9)+'" text-anchor="end">'+MET[m][1]+'</text>';
   var xt=H.length===1?[H[0]]:H.length===2?[H[0],H[1]]:[H[0],H[Math.floor((H.length-1)/2)],H[H.length-1]];
@@ -2309,9 +2341,11 @@ var MDF=[
 ];
 function mdStats(){
   var v={ses:0,com:0,sem:0,dos:0,blq:0,die:0,rac:0,per:0,agu:0,cre:0,rec:0,vol:0,hor:0,pes:0,tan:0,mus:0};
-  var D=collectDays(),best={},min=0,cr=0,miss=0,run0=null;
+  var D=collectDays(),best={},min=0,cr=0,miss=0,run0=null,pzr=0;
   for(var d=day0(START);ddiff(d,TODAY)<=0;d=addD(d,1)){
     var st=dayStat(d),dd=sget(dk(d)),isT=st.isT;
+    /* pausa (finales): no suma ni rompe rachas; esos días no cuentan en "nunca faltar dos veces" */
+    if(st.pz&&!st.go&&!st.fo){if(dd&&dd.m&&dd.m.cre){cr++;if(cr>v.cre)v.cre=cr;}if(run0)pzr++;continue;}
     if(st.go)v.ses++;
     if(st.fo)v.die++;
     var tot=planTotal(d);if(tot>0&&doneSets(d)>=tot)v.com++;
@@ -2319,8 +2353,8 @@ function mdStats(){
     if(dd&&dd.m&&dd.m.cre){cr++;if(cr>v.cre)v.cre=cr;}else if(!isT)cr=0;
     if(dd&&dd.ss&&dd.se&&dd.se>dd.ss)min+=Math.min(300,(dd.se-dd.ss)/60000);
     /* nunca faltar dos veces: días de gym planeados; hoy solo cuenta si ya lo cumpliste */
-    if(st.gd&&!(isT&&!st.go)){if(st.go){miss=0;if(!run0)run0=d;}else{miss++;if(miss>=2)run0=null;}}
-    if(run0){var len=ddiff(d,run0)+1;if(len>v.dos)v.dos=len;}
+    if(st.gd&&!(isT&&!st.go)){if(st.go){miss=0;if(!run0){run0=d;pzr=0;}}else{miss++;if(miss>=2)run0=null;}}
+    if(run0){var len=ddiff(d,run0)+1-pzr;if(len>v.dos)v.dos=len;}
   }
   v.rac=dstreaks().best;v.hor=Math.floor(min/60);
   /* récords y volumen, en el orden de los días */
@@ -2330,9 +2364,12 @@ function mdStats(){
   v.vol=Math.round(v.vol);
   /* semanas y bloques */
   var won=[];
-  for(var m=mondayOf(START);ddiff(m,TODAY)<=0;m=addD(m,7)){var sun=addD(m,6),end=ddiff(sun,TODAY)>0?TODAY:sun,c=dcount(m,end),wm=modeOf(m),goal=wm==="full"?6:wm==="ocu"?4:2;
+  for(var m=mondayOf(START);ddiff(m,TODAY)<=0;m=addD(m,7)){var sun=addD(m,6),end=ddiff(sun,TODAY)>0?TODAY:sun,c=dcount(m,end),WGm=wkGoal(m),goal=WGm.goal;
+    /* semana entera en pausa: ni ganada ni perdida (null) */
+    if(WGm.pz>=7){won.push(null);continue;}
     var w=c.g>=goal;won.push(w);if(w)v.sem++;if(ddiff(sun,TODAY)<=0&&c.b===7)v.per++;}
-  for(var b=0;b+6<=won.length;b+=6){var n=won.slice(b,b+6).filter(Boolean).length,bend=addD(START,(b+6)*7-1);if(n>=5&&ddiff(bend,TODAY)<=0)v.blq++;}
+  /* bloque: 5 de 6 semanas ganadas; si hubo semanas en pausa, todas menos una de las que sí contaron (mínimo 3) */
+  for(var b=0;b+6<=won.length;b+=6){var bw0=won.slice(b,b+6),val=bw0.filter(function(x){return x!==null;}).length,n=bw0.filter(function(x){return x===true;}).length,bend=addD(START,(b+6)*7-1);if(val>=3&&n>=Math.min(5,val-1)&&ddiff(bend,TODAY)<=0)v.blq++;}
   /* cuerpo */
   v.pes=(getDoc("weights",{e:[]}).e||[]).length;
   var TL=tanList();v.tan=Math.max(0,TL.length-1);
