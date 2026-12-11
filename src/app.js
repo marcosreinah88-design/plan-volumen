@@ -1932,10 +1932,13 @@ function ghSync(manual){
       if(!l||ms!==JSON.stringify(l)){S.cache[k]=m;lsSet(k,m);changed=1;}
       if(!r||ms!==JSON.stringify(r))push=1;
     });
-    var files={},av;
-    if(G&&G.files&&G.files[AV.pfile]){av=JSON.stringify(avBuild());var ra=G.files[AV.file];if(!ra||ra.content!==av)files[AV.file]={content:av};}
+    var files={},avGo=Promise.resolve();
+    if(G&&G.files&&G.files[AV.pfile]){var avE=avIsEnc(G.files[AV.pfile].content||"");ghSet("avenc",avE?"1":"");
+      var avo=avBuild(),av=JSON.stringify(avo),ra=G.files[AV.file];
+      if(!avE){if(!ra||ra.content!==av)files[AV.file]={content:av};}
+      else avGo=(ra?avOpen(AV.file,ra.content||""):Promise.resolve(null)).then(function(cur){if(!cur||JSON.stringify(cur)!==av)return avSeal(AV.file,avo).then(function(c){files[AV.file]={content:c};});});}
     if(RD.plain)files[GH.fname]=null;
-    var go=(push||!RD.enc||RD.plain)?ghSeal(out).then(function(c){files[GH.fenc]={content:c};}):Promise.resolve();
+    var go=avGo.then(function(){return (push||!RD.enc||RD.plain)?ghSeal(out).then(function(c){files[GH.fenc]={content:c};}):null;});
     return go.then(function(){
       /* si esta vuelta ya se dio por perdida y empezó otra, no escribe: la nueva trae datos más frescos */
       if(run!==GH.run||!Object.keys(files).length)return changed;
@@ -1968,7 +1971,28 @@ function ghSync(manual){
 /* ================= avisos al celular =================
    La app arma tus avisos de los próximos 7 días y los guarda en el gist (avisos.json).
    Un proceso de GitHub (Actions, cada 10 min) los lee y te manda la notificación. */
-var AV={file:"avisos.json",pfile:"avisos-push.json",secret:"AVISOS_GIST"};
+var AV={file:"avisos.json",pfile:"avisos-push.json",secret:"AVISOS_GIST",ksecret:"AVISOS_KEY",salt:"plan-volumen/avisos/v1"};
+/* Avisos cifrados (dic 2026): avisos.json y avisos-push.json van con AES-256-GCM. La llave sale de tu clave de GitHub
+   (PBKDF2 con otra sal, así no sirve para tus registros ni deja sacar la clave de GitHub) y se pega una vez en GitHub
+   como secreto AVISOS_KEY para que Actions pueda leerlos. Cualquier equipo con tu clave de GitHub saca la misma llave. */
+function avKey(){
+  if(GH.avP&&GH.avT===GH.tok)return GH.avP;
+  var te=new TextEncoder();GH.avT=GH.tok;
+  GH.avP=crypto.subtle.importKey("raw",te.encode(GH.tok),"PBKDF2",false,["deriveBits"]).then(function(base){
+    return crypto.subtle.deriveBits({name:"PBKDF2",salt:te.encode(AV.salt),iterations:ENC.it,hash:"SHA-256"},base,256);}).then(function(bits){
+    return crypto.subtle.importKey("raw",bits,{name:"AES-GCM"},false,["encrypt","decrypt"]).then(function(k){return {k:k,raw:b64u(bits)};});});
+  GH.avP.catch(function(){GH.avP=null;});
+  return GH.avP;
+}
+function avIsEnc(txt){try{var E=JSON.parse(txt);return !!(E&&E.enc==="aes-256-gcm");}catch(e){return false;}}
+function avSeal(name,obj){var iv=crypto.getRandomValues(new Uint8Array(12)),te=new TextEncoder();
+  return avKey().then(function(K){return crypto.subtle.encrypt({name:"AES-GCM",iv:iv,additionalData:te.encode("plan-volumen/"+name)},K.k,te.encode(JSON.stringify(obj)));})
+    .then(function(ct){return JSON.stringify({app:"plan-volumen",enc:"aes-256-gcm",v:1,iv:b64u(iv),ct:b64u(ct)});});}
+/* lee un archivo de avisos: cifrado o el formato viejo en texto plano */
+function avOpen(name,txt){var E;try{E=JSON.parse(txt);}catch(e){return Promise.resolve(null);}
+  if(!E||E.enc!=="aes-256-gcm")return Promise.resolve(E);
+  return avKey().then(function(K){return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64u(E.iv),additionalData:new TextEncoder().encode("plan-volumen/"+name)},K.k,unb64u(E.ct));})
+    .then(function(pt){return JSON.parse(new TextDecoder().decode(pt));},function(){return null;});}
 function avBuild(){
   var out=[],now=Date.now(),W=(sget("weights")||{e:[]}).e||[];
   for(var i=0;i<7;i++){(function(d){
@@ -1993,13 +2017,16 @@ function unb64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="
 function avCan(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}
 function avStandalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}
 function avOn(){return ghGet("av")==="1";}
-function avEnable(){
+function avEnable(rot){
   if(!ghOn()){toast("Primero conecta tu GitHub arriba");return;}
+  var enc=false;
   Notification.requestPermission().then(function(p){
     if(p!=="granted"){toast("Sin permiso no te puedo mandar avisos. Actívalo en Ajustes → Notificaciones → Volumen");throw 0;}
     return ghFind();
   }).then(function(g){
-    var f=g.files&&g.files[AV.pfile],P=null;try{P=f?JSON.parse(f.content):null;}catch(e){}
+    var f=g.files&&g.files[AV.pfile];enc=!!rot||!!(f&&avIsEnc(f.content||""));
+    return (f&&!rot?avOpen(AV.pfile,f.content||""):Promise.resolve(null)).then(function(P){
+    if(f&&!rot&&!P&&enc){toast("No pude abrir tus avisos cifrados. Revisa que tu clave de GitHub sea la misma en tus equipos");throw 0;}
     var keys=P&&P.pub&&P.priv?Promise.resolve(P):crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign"]).then(function(kp){
       return Promise.all([crypto.subtle.exportKey("raw",kp.publicKey),crypto.subtle.exportKey("jwk",kp.privateKey)]).then(function(r){return {pub:b64u(r[0]),priv:r[1].d,subs:[]};});});
     return keys.then(function(P2){
@@ -2011,11 +2038,13 @@ function avEnable(){
         });
       }).then(function(sub){
         var sj=sub.toJSON();P2.subs=(P2.subs||[]).filter(function(x){return x.endpoint!==sj.endpoint;}).concat([sj]).slice(-4);
-        var files={};files[AV.pfile]={content:JSON.stringify(P2)};files[AV.file]={content:JSON.stringify(avBuild())};
-        return ghApi("/gists/"+ghGet("id"),"PATCH",{files:files});
+        var files={},A=avBuild();
+        var w=enc?Promise.all([avSeal(AV.pfile,P2),avSeal(AV.file,A)]):Promise.resolve([JSON.stringify(P2),JSON.stringify(A)]);
+        return w.then(function(c){files[AV.pfile]={content:c[0]};files[AV.file]={content:c[1]};return ghApi("/gists/"+ghGet("id"),"PATCH",{files:files});});
       });
     });
-  }).then(function(){ghSet("av","1");renderBackup();toast("Avisos activados en este celular");},function(e){if(e!==0){toast("No se pudieron activar los avisos. Revisa tu internet e inténtalo otra vez");}renderBackup();});
+    });
+  }).then(function(){ghSet("av","1");ghSet("avenc",enc?"1":"");renderBackup();toast(rot?"Avisos cifrados y con llaves nuevas":"Avisos activados en este celular");},function(e){if(e!==0){toast("No se pudieron activar los avisos. Revisa tu internet e inténtalo otra vez");}renderBackup();});
 }
 function avCard(){
   var h='<div class="ghs gfirst">';
@@ -2025,10 +2054,19 @@ function avCard(){
   if(!avOn())return h+'<p class="small muted">Te aviso tus comidas, la creatina, 30 min antes del gym, el medicamento y los días de pesarte. Si ya lo marcaste, no te llega.</p><div class="gbtns"><button class="btn pri" type="button" data-av="on">Activar avisos</button></div>'+code+'</div>';
   return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero el permiso está apagado en Ajustes)':'')+'</p>'+
     '<p class="small muted">Si todavía no te llega ninguno, falta un paso que se hace una sola vez:</p>'+code+
-    '<div class="gbtns"><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
+    avEncHTML()+'<div class="gbtns"><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
+}
+function avEncHTML(){
+  var kbox='<div class="ghf"><input readonly value="" aria-label="Llave de los avisos" id="avkey" placeholder="Toca Mostrar"><button class="btn ghost" type="button" data-av="key">Mostrar y copiar</button></div>'+
+    '<p class="small"><a href="https://github.com/marcosreinah88-design/plan-volumen/settings/secrets/actions/new" target="_blank" rel="noopener">Abrir la página del secreto en GitHub</a>: en Name escribe '+AV.ksecret+', en Secret pega la llave y toca Add secret.</p>';
+  if(ghGet("avenc")==="1")return '<h4>Avisos cifrados</h4><p class="small muted">Tus horarios y la llave de las notificaciones van cifrados en GitHub. Si GitHub dice que falta el secreto '+AV.ksecret+', vuelve a pegarlo:</p>'+kbox;
+  return '<h4>Cifrar los avisos</h4><p class="small muted">Hoy tus horarios (comidas, gym, medicamento) y la llave para mandarte notificaciones van sin cifrar en GitHub. Para cifrarlos: (1) copia esta llave y pégala como secreto <b>'+AV.ksecret+'</b>; (2) ya que esté, toca Cifrar ahora. Cambia también las llaves de notificación, así las viejas dejan de servir.</p>'+kbox+
+    '<div class="gbtns"><button class="btn pri" type="button" data-av="enc">Ya pegué el secreto, cifrar ahora</button></div>';
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-av]");if(!b)return;var a=b.dataset.av;
   if(a==="on")avEnable();
+  else if(a==="enc")avEnable(true);
+  else if(a==="key"){avKey().then(function(K){var i=$("avkey");if(i)i.value=K.raw;return navigator.clipboard?navigator.clipboard.writeText(K.raw):Promise.reject();}).then(function(){toast("Llave copiada");},function(){var i=$("avkey");if(i&&i.value){i.select();toast("Selecciona y copia la llave");}else toast("No pude sacar la llave. ¿Está conectado GitHub?");});}
   else if(a==="copy"){var v=ghGet("id");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Código copiado");},function(){$("avid").select();toast("Selecciona y copia el código");});}
   else if(a==="off"){navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(s){return s&&s.unsubscribe();}).catch(function(){}).then(function(){ghSet("av","");renderBackup();toast("Avisos apagados en este celular");});}});
 function ghCard(){
