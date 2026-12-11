@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-OugjDwrfoCK3Mw9ob5aEChsL40L0pfYopdSHKicXX4U=' 'sha256-I9NstIASgXSyOTG4GiLC1DLSZdg+7qD+16UL4b0i+FY='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-OugjDwrfoCK3Mw9ob5aEChsL40L0pfYopdSHKicXX4U=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -3975,7 +3975,13 @@ setTimeout(mdCheck,2500);
 (function(){var s=document.getElementById("pvsp");if(!s)return;function fuera(){s.className="out";setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},450);}
   if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(fuera);});else fuera();})();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(function(r){r.update();}).catch(function(){});
-  var reloaded=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(reloaded)return;reloaded=true;location.reload();});}
+  /* la app de la Mac (y el iPhone) se queda abierta días: busca versión nueva al volver a la ventana y cada 30 min */
+  var lastChk=Date.now();function chk(){if(Date.now()-lastChk<60000)return;lastChk=Date.now();navigator.serviceWorker.getRegistration().then(function(r){if(r)return r.update();}).catch(function(){});}
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});window.addEventListener("focus",chk);setInterval(function(){lastChk=0;chk();},30*60000);
+  /* llegó versión nueva: recarga, pero nunca mientras escribes un peso o reps (espera a que sueltes el campo) */
+  var reloaded=false;function busy(){var a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
+  function reload(){if(reloaded)return;if(busy()){document.addEventListener("focusout",function(){setTimeout(reload,800);},{once:true});return;}reloaded=true;location.reload();}
+  navigator.serviceWorker.addEventListener("controllerchange",reload);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
