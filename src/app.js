@@ -2383,7 +2383,29 @@ $("hero").addEventListener("click",function(e){
   toast(i===V.weekMenu(d)?"De vuelta al menú de la semana":"Ese día queda con el Menú "+V.lab(i));
 });
 $("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
-function renderAll(){sessAutoClose();R[view]();sessUI();}
+/* repintar todo (sync, cambios de modo…) no debe mover la página: se guarda y se regresa el scroll */
+function renderAll(){var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
+/* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.
+   Mientras escribes se esconde la barra (clase kb en <html>); al cerrar el teclado se reacomoda la vista y el campo que llenaste queda a la vista */
+(function(){
+  var root=document.documentElement,kbT=0,kbEl=null;
+  function isTxt(el){return !!el&&(el.tagName==="TEXTAREA"||el.tagName==="SELECT"||(el.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|file|range|color|hidden)$/.test(el.type)));}
+  function settle(){
+    var el=kbEl;kbEl=null;root.classList.remove("kb");
+    var max=Math.max(0,root.scrollHeight-window.innerHeight),y=Math.min(Math.max(0,window.scrollY),max);
+    /* empujón de 1 px: obliga a Safari a recolocar lo fijo (barra, cronómetro) */
+    window.scrollTo(0,y>0?y-1:y+1);window.scrollTo(0,y);
+    if(el&&el.isConnected&&el.getBoundingClientRect){var r=el.getBoundingClientRect(),nav=$("nav"),nh=nav?nav.offsetHeight:0;
+      if(r.bottom>window.innerHeight-nh-8||r.top<60)window.scrollTo(0,Math.max(0,Math.min(max,window.scrollY+r.top-(window.innerHeight-nh)/2)));}
+  }
+  document.addEventListener("focusin",function(e){if(!isTxt(e.target))return;clearTimeout(kbT);kbEl=e.target;root.classList.add("kb");});
+  document.addEventListener("focusout",function(e){if(!isTxt(e.target))return;clearTimeout(kbT);kbT=setTimeout(function(){if(isTxt(document.activeElement)){kbEl=document.activeElement;return;}settle();},150);});
+  /* si el teclado se cierra sin quitar el foco, igual se reacomoda */
+  if(window.visualViewport){var vh0=window.visualViewport.height,kbUp=false;window.visualViewport.addEventListener("resize",function(){var h=window.visualViewport.height,on=root.classList.contains("kb");
+    if(!on){vh0=h;kbUp=false;return;}
+    if(h<vh0-120){kbUp=true;return;}
+    if(kbUp&&h>vh0-40){kbUp=false;clearTimeout(kbT);kbT=setTimeout(function(){if(isTxt(document.activeElement))document.activeElement.blur();else settle();},150);}});}
+})();
 $("blkpill").addEventListener("click",function(){show(sess().st==="on"?"entreno":"guia");});
 
 /* tema */
