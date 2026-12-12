@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-HBZq62Xhys+RecSn5Ke8LaaIqeggQQtyMMf9okrto2I=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-GRQfc56LFmmapi0sHCd10uPcNaE0R/HDiFWqWCeOmbQ=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1473,28 +1473,25 @@ var IMG=PD.img, GD=PD.days, FR=PD.frag;
     salmon:{t:"Salmón al ajo con arroz",d:"90 g de filete de salmón (crudo) con ajo y limón, en air fryer a 200 °C 10–12 min, sin aceite porque el salmón trae su propia grasa. Con 1¾ tazas de arroz, 1 taza de brócoli y 2 tortillas de harina.",tip:"El salmón congelado en filetes suele salir más barato que el fresco.",k:850,p:36}
   };
   /* menú C (pedido por Marcos el 12 dic 2026): sin huevo ni salmón (el salmón ya va en el B y es máx 1 vez por semana) */
-  D2.pic={t:"Picadillo con arroz",d:"1¼ tazas de picadillo (85 g de res molida 90/10 cruda con ½ papa grande y calabacita en cubitos, jitomate y cebolla, en 1 cdita de aceite), 1¾ tazas de arroz y 1 tortilla de harina.",k:820,p:32};
+  D2.pic={t:"Picadillo con arroz",d:"1¼ tazas de picadillo (105 g de res molida 90/10 cruda con ½ papa grande y calabacita en cubitos, jitomate y cebolla, en 1 cdita de aceite), 1¾ tazas de arroz y 1 tortilla de harina.",k:855,p:36};
   D2.teri={t:"Pollo teriyaki con brócoli y arroz",d:"80 g de pechuga (cruda) en cubos dorada en 2 cditas de aceite y bañada en salsa teriyaki casera (1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena), con 1 taza de brócoli y 2½ tazas de arroz.",k:805,p:34};
-  D2.albon={t:"Albóndigas en chipotle con arroz",d:"6 albóndigas chicas (85 g de res molida cruda amarrada con 1 cda de avena, sin huevo) en ¾ de taza de salsa de jitomate con chipotle, con 2¼ tazas de arroz, ½ taza de calabacita y 1 tortilla de harina.",k:825,p:33};
-  D2.burr={t:"Burritos de picadillo y frijol",d:"2 burritos con tortillas de harina grandes: ¼ de taza de frijoles refritos, 30 g de res (cruda) hecha picadillo y 10 g de queso Oaxaca cada uno. 1 min por lado en el comal o la air fryer. De postre, 1 manzana.",tip:"Envueltos en aluminio aguantan 3 días en el refri; también se congelan.",k:790,p:36};
   D2.patun={t:"Pasta con atún en salsa de jitomate",d:"3 tazas de pasta cocida (≈ 150 g seca) con 70 g de atún escurrido, ¾ de taza de salsa de jitomate natural, champiñones y pimiento salteados en 1 cdita de aceite y 1 cdita de parmesano (5 g). De postre, 1 manzana.",k:845,p:42};
-  function C3STEPS(dia){var mie=dia==="miércoles";return [
-    ["0:00","Arroz.","2¼ tazas de arroz crudo con 4½ tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 6½ tazas."],
+  /* 12 dic 2026: Marcos no es fan de albóndigas ni burritos; las cenas de res del C son hamburguesas (D2.hamb, igual que en el B) */
+  function C3STEPS(dia){var mie=dia==="miércoles",d=mie?["jueves","sábado","viernes"]:["lunes","miércoles","martes"];return [
+    ["0:00","Arroz.","2 tazas de arroz crudo con 4 tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 6 tazas."],
     ["0:05","Pasta.","Cuece 150 g de pasta en agua con sal 9–10 min, escúrrela y revuélvela con 1 cdita de aceite."],
-    ["0:05","Picadillo.","2 cditas de aceite, ½ cebolla y 1 ajo picados. Dora 205 g de res molida 90/10 por 6 min. Agrega 1 papa grande y 1 calabacita en cubitos chicos, 1 jitomate picado, sal y comino; tapa 15 min hasta que la papa esté suave. Aparta 1¼ tazas para la comida "+(mie?"del jueves":"del lunes")+"; lo demás va en los burritos."],
-    ["0:15","Albóndigas en chipotle.","Mezcla 85 g de res molida con 1 cda de avena, ajo en polvo, sal y 1 cda de agua; forma 6 albóndigas. Licúa 2 jitomates con 1 chipotle y ¼ de cebolla, hiérvelo 5 min con ½ cdita de aceite y mete las albóndigas 15 min tapado."],
-    ["0:25","Pollo teriyaki.","Dora 80 g de pechuga en cubos en 2 cditas de aceite 6 min. Agrega 1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena disuelta en ¼ de taza de agua; 3 min hasta que espese. Cuece 1 taza de brócoli en el micro 3 min."],
-    ["0:35","Pasta con atún.","Licúa 2 jitomates con ajo; hiérvelo 8 min con 1 cdita de aceite, ½ taza de champiñones y pimiento picados. Mezcla con 70 g de atún y la pasta."],
-    ["0:45","Burritos.","Calienta 4 tortillas grandes. A cada una: ¼ de taza de frijoles refritos, picadillo y 10 g de Oaxaca. Enróllalas y envuélvelas en aluminio (2 por cena)."],
-    ["0:55","Porciona y enfría.","Todo va al refri: se come antes de que pasen 3 días. Extiende el arroz en un refractario y mételo al refri antes de 1 hora."],
-    ["1:10","Listo.",""]];}
-  function C3STORE(dd,w){return [["Picadillo · 1 porción",dd[0],w],["Burritos · 4",dd[0]+" y "+dd[2].toLowerCase()+" (2 cada cena)",w],["Teriyaki con brócoli",dd[1],w],["Pasta con atún",dd[1],w],["Albóndigas en chipotle",dd[2],w],["Arroz · ≈ 6½ tazas","1¾ "+dd[0].toLowerCase()+", 2½ "+dd[1].toLowerCase()+" y 2¼ "+dd[2].toLowerCase(),w]];}
+    ["0:05","Picadillo (2 porciones).","2 cditas de aceite, ½ cebolla y 1 ajo picados. Dora 210 g de res molida 90/10 por 6 min. Agrega 1 papa grande y 1 calabacita en cubitos chicos, 1 jitomate picado, sal y comino; tapa 15 min hasta que la papa esté suave."],
+    ["0:20","Pollo teriyaki.","Dora 80 g de pechuga en cubos en 2 cditas de aceite 6 min. Agrega 1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena disuelta en ¼ de taza de agua; 3 min hasta que espese. Cuece 1 taza de brócoli en el micro 3 min."],
+    ["0:30","Pasta con atún.","Licúa 2 jitomates con ajo; hiérvelo 8 min con 1 cdita de aceite, ½ taza de champiñones y pimiento picados. Mezcla con 70 g de atún y la pasta."],
+    ["0:40","Hamburguesas.","Mezcla 160 g de res molida con sal, pimienta y ajo en polvo y forma 2 carnes de 80 g. La del "+d[0]+" al refri; la del "+d[1]+" sepárala con papel encerado y congélala (pásala al refri la noche anterior). Las papas en gajos se hacen al momento en la air fryer (20 min)."],
+    ["0:50","Porciona y enfría.","Todo va al refri: se come antes de que pasen 3 días. Extiende el arroz en un refractario y mételo al refri antes de 1 hora."],
+    ["1:00","Listo.",""]];}
+  function C3STORE(dd,w){return [["Picadillo · 2 porciones",dd[0]+" y "+dd[2].toLowerCase(),w],["Carnes de hamburguesa · 2",dd[0]+" (refri) y "+dd[2].toLowerCase()+" (congelador)",w],["Teriyaki con brócoli",dd[1],w],["Pasta con atún",dd[1],w],["Arroz · ≈ 6 tazas","1¾ "+dd[0].toLowerCase()+", 2½ "+dd[1].toLowerCase()+" y 1¾ "+dd[2].toLowerCase(),w]];}
   function C3SHOP(h2){var cg=h2?"congélala hasta el martes":"";return [
-    ["Proteína",[["Res molida 90/10",290,"g",cg],["Pechuga de pollo sin piel",80,"g",cg],["Atún en agua",1,"lata"],["Queso Oaxaca",40,"g"],["Queso parmesano",5,"g"]]],
-    ["Cereales y tubérculos",[["Arroz",420,"g"],["Pasta",150,"g"],["Papa grande",1,""],["Tortillas de harina grandes (burrito)",4,""],["Tortillas de harina chicas",2,"","congela en bolsas de 5"]]],
-    ["Leguminosas",[["Frijoles refritos",1,"taza"]]],
-    ["Fruta y verdura",[["Manzana",3,""],["Jitomate",5,""],["Cebolla",2,""],["Pimiento",1,""],["Calabacita",2,""],["Champiñones",100,"g"],["Brócoli",1,"taza"]]],
-    ["Grasas y sazón",[["Chipotle en lata"],["Salsa de soya y maicena"]]]];}
+    ["Proteína",[["Res molida 90/10",370,"g",cg],["Pechuga de pollo sin piel",80,"g",cg],["Atún en agua",1,"lata"],["Queso amarillo",2,"rebanadas delgadas"],["Queso parmesano",5,"g"]]],
+    ["Cereales y tubérculos",[["Arroz",400,"g"],["Pasta",150,"g"],["Papa grande",5,""],["Pan de hamburguesa",2,"","congela los que sobren"],["Tortillas de harina chicas",2,"","congela en bolsas de 5"]]],
+    ["Fruta y verdura",[["Manzana",1,""],["Jitomate",4,""],["Cebolla",2,""],["Pimiento",1,""],["Calabacita",1,""],["Champiñones",100,"g"],["Brócoli",1,"taza"]]],
+    ["Grasas y sazón",[["Salsa de soya y maicena"],["Ajo en polvo, pimienta, comino"],["Papel encerado"]]]];}
   var BASIC2=["Leche descremada o deslactosada light, 5 L","Plátanos, 14","Avena en hojuela, 500 g","Crema de cacahuate natural, 1 frasco","Miel","Pan integral o pan tostado, 1 paquete","Proteína Isopure (7 scoops a la semana)","Yogur griego natural, 1 bote chico"];
   var N2={id:2,cut:new Date(2026,11,13),
     T:{des:{n:"Desayuno",kcal:850,p:59,h:110,l:24},pre:{n:"Pre-entreno",kcal:440,p:19,h:76,l:9},com:{n:"Comida",kcal:840,p:36,h:135,l:17},cen:{n:"Cena",kcal:785,p:32,h:126,l:18}},
@@ -1609,11 +1606,11 @@ var IMG=PD.img, GD=PD.days, FR=PD.frag;
        ["Cereales y tubérculos",[["Pasta",160,"g"],["Arroz",250,"g"],["Papa grande",4,""],["Tortillas de harina chicas",11,"","congela en bolsas de 5"],["Pan de hamburguesa",1,"","congela los que sobren"]]],
        ["Fruta y verdura",[["Manzana",1,""],["Jitomate",7,""],["Cebolla",2,""],["Pimiento",1,""],["Calabacita",1,""],["Champiñones",175,"g"],["Brócoli",2,"tazas"],["Chile serrano, ajo y limones"]]],
        ["Grasas y sazón",[["Orégano, ajo en polvo, pimienta"]]]]}},
-    {n:"Picadillo y teriyaki",short:"Picadillo, pollo teriyaki, albóndigas en chipotle, burritos de picadillo y pasta con atún",des:D2.des,
-     days:{lun:{com:D2.pic,cen:D2.burr},mar:{com:D2.teri,cen:D2.patun},mie:{com:D2.albon,cen:D2.burr},
-           jue:{com:D2.pic,cen:D2.burr},vie:{com:D2.teri,cen:D2.patun},sab:{com:D2.albon,cen:D2.burr}},
-     h1:{min:70,steps:C3STEPS("domingo"),store:C3STORE(["Lunes","Martes","Miércoles"],"Refri"),shop:C3SHOP(false)},
-     h2:{min:70,steps:C3STEPS("miércoles"),store:C3STORE(["Jueves","Viernes","Sábado"],"Refri").concat([["Res y pollo crudos","Pásalos al refri el martes en la noche","Congelador desde el domingo"]]),shop:C3SHOP(true)}}
+    {n:"Picadillo y teriyaki",short:"Picadillo con arroz, pollo teriyaki, hamburguesas con papas y pasta con atún",des:D2.des,
+     days:{lun:{com:D2.pic,cen:D2.hamb},mar:{com:D2.teri,cen:D2.patun},mie:{com:D2.pic,cen:D2.hamb},
+           jue:{com:D2.pic,cen:D2.hamb},vie:{com:D2.teri,cen:D2.patun},sab:{com:D2.pic,cen:D2.hamb}},
+     h1:{min:60,steps:C3STEPS("domingo"),store:C3STORE(["Lunes","Martes","Miércoles"],"Refri"),shop:C3SHOP(false)},
+     h2:{min:60,steps:C3STEPS("miércoles"),store:C3STORE(["Jueves","Viernes","Sábado"],"Refri").concat([["Res y pollo crudos","Pásalos al refri el martes en la noche (la carne de hamburguesa del sábado se queda congelada)","Congelador desde el domingo"]]),shop:C3SHOP(true)}}
     ]};
   /* el plan que va con cada fecha: así los días pasados conservan sus comidas */
   function DV(d){return d&&+d>=+N2.cut?N2:N1;}
@@ -3939,7 +3936,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.12-82aed5";
+var APPV="2026.12.12-90b508";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Batch y prep","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
