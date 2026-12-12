@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-gm4auw7EpH9ex07jyxQ0mE2UdLGp4fHMonpj0BkLTYU=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-J6RFk61Sf4lPXl0jTV8B9XqFG/dpGChs87cw9KYqLfg=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1109,8 +1109,10 @@ label.btn{position:relative;cursor:pointer}
     <div class="week" id="week" aria-label="Semana"></div>
     <p class="wlg" aria-hidden="true"><span><i class="m"></i>Comidas</span><span><i class="s"></i>Series del gym</span><span class="wlt">Toca un día para verlo</span></p>
     <div class="med" id="med"></div>
+    <div class="card falta" id="falta" hidden></div>
     <div class="med wqm" id="wq" hidden></div>
     <div class="card wsum" id="wsum" hidden></div>
+    <div class="card ieplan" id="ieplan" hidden></div>
     <div id="next"></div>
     <div class="sec-h"><h2 id="tlh">Tu día</h2><span class="r eyebrow" id="tlsub"></span></div>
     <div class="tl" id="tl"></div>
@@ -1147,9 +1149,11 @@ label.btn{position:relative;cursor:pointer}
     <div class="seg" id="pgseg" role="group" aria-label="Sección de progreso"><button type="button" data-pg="res">Resumen</button><button type="button" data-pg="ej">Ejercicios</button><button type="button" data-pg="cu">Cuerpo</button><button type="button" data-pg="med">Medallas</button><button type="button" data-pg="fot">Fotos</button></div>
     <div class="card" id="pgw" style="display:grid;gap:12px"></div>
     <div class="card" id="pgweek" style="display:grid;gap:12px"></div>
+    <div class="card" id="pgmus" style="display:grid;gap:12px"></div>
     <div class="card" id="pgdias" style="display:grid;gap:12px"></div>
     <div class="card" id="pgex" style="display:grid;gap:12px;scroll-margin-top:70px"></div>
     <div class="card" id="pgrec" style="display:grid;gap:10px"></div>
+    <div class="card" id="pgcm" style="display:grid;gap:12px"></div>
     <div class="card" id="pgtan" style="display:grid;gap:8px"></div>
     <div class="card" id="pgmed" style="display:grid;gap:12px"></div>
     <div class="card" id="pgfot" style="display:grid;gap:12px"></div>
@@ -1742,6 +1746,8 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");cle
 var PWA=true;
 /* si alguien intenta meter la app instalable dentro de otra página (para engañarte con clics), se sale */
 if(PWA){try{if(window.top!==window.self){window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display="none";}}
+/* documentos que se guardan, respaldan y sincronizan */
+var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas)$/;
 var S={col:null,cache:{},timer:{},busy:{},again:{},dirty:{},mode:"local"};
 /* ===== seguridad: todo lo que se lee del equipo, de un respaldo o de GitHub pasa por aquí antes de usarse.
    Quita caracteres con los que se podría meter código (< > " ' ` \), llaves peligrosas (__proto__), tamaños absurdos y tipos raros. ===== */
@@ -1779,6 +1785,17 @@ function sanDoc(k,v){
   if(k==="cfg"&&o.og!=null&&!(typeof o.og==="string"&&/^\d{4}-\d\d-\d\d$/.test(o.og)))delete o.og;
   if(k==="cfg"&&o.vac!=null){var vv=o.vac,okd=function(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x);};
     if(!obj(vv)||!okd(vv.i)||!okd(vv.f)||vv.f<vv.i)delete o.vac;else o.vac={i:vv.i,f:vv.f};}
+  /* si-entonces (cfg.ie): por semana (lunes) hasta 3 pares [si, entonces] de texto corto */
+  if(k==="cfg"&&o.ie!=null){if(!obj(o.ie))delete o.ie;else Object.keys(o.ie).forEach(function(w){var L=o.ie[w];
+    if(!/^\d{4}-\d\d-\d\d$/.test(w)||!Array.isArray(L)){delete o.ie[w];return;}
+    o.ie[w]=L.filter(function(r){return Array.isArray(r)&&typeof r[0]==="string"&&typeof r[1]==="string";}).slice(0,3).map(function(r){return [r[0].slice(0,120),r[1].slice(0,120)];});});}
+  /* medidas (cintura y brazo en cm), una entrada por fecha; del:1 = borrada */
+  if(k==="medidas"){if(!obj(o.e))o.e={};Object.keys(o.e).forEach(function(d){var x=o.e[d];
+    if(!/^\d{4}-\d\d-\d\d$/.test(d)||!obj(x)){delete o.e[d];return;}
+    var y={};if(typeof x._t==="number")y._t=x._t;if(x.del===1)y.del=1;
+    if(typeof x.ci==="number"&&x.ci>=40&&x.ci<=200)y.ci=Math.round(x.ci*10)/10;
+    if(typeof x.br==="number"&&x.br>=15&&x.br<=70)y.br=Math.round(x.br*10)/10;
+    if(y.ci==null&&y.br==null&&!y.del){delete o.e[d];return;}o.e[d]=y;});}
   if(k==="tanita"&&o.e!=null&&!obj(o.e))delete o.e;
   if(k==="tanita"&&o.e)Object.keys(o.e).forEach(function(d){var x=o.e[d];if(!obj(x))return;
     if(x.h!=null&&!(typeof x.h==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.h)))delete x.h;
@@ -1854,6 +1871,7 @@ function mergeDocs(k,a,b){
   if(k.indexOf("d-")===0)return mergeDay(a,b);
   if(k==="last")return mergeMap(a,b,function(n,o){if(!n)return o;if(!o)return n;return (o.d||"")>(n.d||"")?o:n;});
   if(k==="tanita"){var o=cp(newerOf(a,b)[0]);o.e={};[a,b].forEach(function(x){Object.keys(x.e||{}).forEach(function(d){var v=x.e[d];if(!o.e[d]||(v&&(v._t||0)>(o.e[d]._t||0)))o.e[d]=cp(v);});});o._t=Math.max(a._t||0,b._t||0);return o;}
+  if(k==="medidas"){var mo=cp(newerOf(a,b)[0]);mo.e={};[a,b].forEach(function(x){Object.keys(x.e||{}).forEach(function(d){var v=x.e[d];if(!mo.e[d]||(v&&(v._t||0)>(mo.e[d]._t||0)))mo.e[d]=cp(v);});});mo._t=Math.max(a._t||0,b._t||0);return mo;}
   if(k==="best")return mergeMap(a,b,function(n,o){if(!n)return o;if(!o)return n;return (o.e||0)>(n.e||0)?o:n;});
   var nb=newerOf(a,b),nw=nb[0],ol=nb[1],out=cp(nw);
   if(k==="weights"){var m={};(ol.e||[]).forEach(function(x){m[x[0]]=x;});(nw.e||[]).forEach(function(x){m[x[0]]=x;});out.e=Object.keys(m).sort().map(function(d){return cp(m[d]);});}
@@ -2307,6 +2325,11 @@ function renderWq(){var el=$("wq");if(!el)return;var d=selDay,rev=sameDay(TODAY,
 $("wq").addEventListener("submit",function(e){e.preventDefault();var v=parseFloat(($("wqi").value||"").replace(",","."));if(!bwOk(v)){toast("Escribe tu peso en "+bwName()+", por ejemplo "+bwEx());return;}
   addWeight(iso(TODAY),fromU(v));renderWq();toast("Peso guardado: "+kgs(v)+" "+bwU());});
 $("wq").addEventListener("click",function(e){if(!e.target.closest("[data-wqgo]"))return;setPgSeg("res");show("progreso");var c=$("pgw");if(c)c.scrollIntoView({block:"start"});});
+/* ===== F2 · no faltar dos veces seguidas (pendiente) ===== */
+function renderFalta(){var el=$("falta");if(el){el.hidden=true;el.innerHTML="";}}
+function faltaAv(d,add){}
+/* ===== fin F2 ===== */
+
 function renderHabits(){
   var d=selDay,dd=dayDoc(d),w=dd.w||0,k=KEYS[d.getDay()],fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY);
   var ml=waterMl(dd),pc=Math.min(100,ml/WGOAL*100),dis=fut||locked(d)?' disabled':'';
@@ -2356,8 +2379,16 @@ function renderWsum(){var el=$("wsum");if(!el)return;var dw=TODAY.getDay();
   else h+='<p class="small muted">Esta semana no subiste peso ni reps. En Entreno, cada ejercicio te dice qué toca hoy.</p>';
   if(x.rod.length)h+='<p class="small muted">Rodilla: '+x.rod.join(' · ')+(Math.max.apply(null,x.rod)<=1?' (sin molestias)':'')+'</p>';
   if(dw===0)h+='<p class="small muted">Antes del batch: elige en Entreno el modo de la semana que viene.</p>';
+  if(dw===0)h+=wsumMedHTML();
+  h+=ieWsumHTML(dw);
   el.hidden=false;el.className="card wsum";el.innerHTML=h;}
-function renderHoy(){renderHero();renderWeek();renderMed();renderWq();renderWsum();renderNext();renderTimeline();renderHabits();}
+function renderHoy(){renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderHabits();}
+
+/* ===== F5 · planes si-entonces (pendiente) ===== */
+function renderIe(){var el=$("ieplan");if(el){el.hidden=true;el.innerHTML="";}}
+function ieWsumHTML(dw){return "";}
+function ieAv(d,add){}
+/* ===== fin F5 ===== */
 
 $("hwnav").addEventListener("click",function(e){var b=e.target.closest("[data-wk]");if(!b||b.disabled)return;var s=+b.dataset.wk;
   if(s===0)selDay=TODAY;else{var nd=addD(selDay,7*s);selDay=ddiff(mondayOf(nd),mondayOf(TODAY))>=0?TODAY:nd;}
@@ -2811,6 +2842,10 @@ function musSVG(m,big){
     '<g>'+front+'</g><g transform="translate(110,0)">'+back+'</g>'+(big?'<text x="50" y="210" class="mt">Frente</text><text x="160" y="210" class="mt">Espalda</text>':'')+'</svg>';
 }
 function musTxt(m){if(!m)return "";return '<span class="mtx2"><b>'+m.p.map(function(k){return MUSN[k];}).join(", ")+'</b>'+(m.s.length?' · ayudan '+m.s.map(function(k){return MUSN[k];}).join(", "):'')+'</span>';}
+/* ===== F3 · series por músculo a la semana (pendiente) ===== */
+function renderMus(){var el=$("pgmus");if(el)el.innerHTML="";}
+/* ===== fin F3 ===== */
+
 function openLB(e){
   lbFrom=document.activeElement;
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+e.n+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="imgs"><figure><img src="'+IMG[e.img[0]]+'" alt="Posición inicial de '+esc(e.n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+IMG[e.img[1]!=null?e.img[1]:e.img[0]]+'" alt="Posición final de '+esc(e.n)+'"><figcaption>Final</figcaption></figure></div>'+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return MUSN[k];}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return MUSN[k];}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+e.sr+'</span><span>· descanso '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+'</div>'+(e.note?'<p class="small">'+e.note+'</p>':'')+'<p class="small muted">Imágenes: Free Exercise DB (dominio público). Úsalas como referencia de posición.</p>';
@@ -2894,9 +2929,11 @@ $("cmbody").addEventListener("click",function(e){if(e.target.id!=="shreset")retu
 /* ================= PROGRESO ================= */
 function lastWeight(){var W=getDoc("weights",{e:[]});return W.e.length?W.e[W.e.length-1][1]:null;}
 function addWeight(d,kg){var W=getDoc("weights",{e:[]});W.e=W.e.filter(function(r){return r[0]!==d;});W.e.push([d,Math.round(kg*100)/100]);W.e.sort(function(a,b){return a[0]<b[0]?-1:1;});sput("weights",W);}
+/* ===== F1 · ritmo de peso (pendiente) ===== */
+/* ===== fin F1 ===== */
 function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
 var recAll=false,pgSeg=(function(){try{return localStorage.getItem("pvm:pgseg")||"res";}catch(e){return "res";}})();
-var PGS={res:["pgw","pgweek","pgdias"],ej:["pgex","pgrec"],cu:["pgtan"],med:["pgmed"],fot:["pgfot"]};
+var PGS={res:["pgw","pgweek","pgmus","pgdias"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"]};
 function setPgSeg(v){pgSeg=v;try{localStorage.setItem("pvm:pgseg",v);}catch(e){}}
 function pgSegUI(){Object.keys(PGS).forEach(function(k){PGS[k].forEach(function(id){$(id).hidden=k!==pgSeg;});});$("pgseg").querySelectorAll("[data-pg]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.pg===pgSeg);});}
 $("pgseg").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(!b)return;setPgSeg(b.dataset.pg);pgSegUI();if(pgSeg==="med"){renderMedallas();vin($("pgmed"));}if(pgSeg==="fot"){renderFotos();vin($("pgfot"));}window.scrollTo(0,0);});
@@ -2926,13 +2963,19 @@ function renderProgreso(){pgSegUI();
   var order={};GK.forEach(function(k,ki){GD[k].ex.forEach(function(e,ei){var id=exId(e);if(!(id in order))order[id]=ki*20+ei;});});
   ids.sort(function(a,b){return (order[a]==null?999:order[a])-(order[b]==null?999:order[b]);});
   $("pgrec").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Mejores series</h3><span class="r eyebrow">1RM estimado</span></div>'+(ids.length?'<ul class="rec">'+ids.slice(0,recAll?999:6).map(function(id){var b=B[id],dd=fromIso(b.d);return '<li><button type="button" class="recb" data-exs="'+esc(id)+'"><span>'+esc(b.n)+'<small>'+dd.getDate()+' '+MES3[dd.getMonth()]+'</small></span><span>'+kgs(b.kg)+' lb × '+b.r+' · <b>'+kgs(b.e)+'</b></span></button></li>';}).join("")+'</ul>'+(ids.length>6?'<button type="button" class="btn ghost sm" data-recall>'+(recAll?'Ver menos':'Ver las '+ids.length)+'</button>':''):'<p class="empty">Cuando marques series en Entreno, aquí aparece tu mejor serie de cada ejercicio.</p>');
-  renderDias();renderExStats();
-  renderTanita();if(pgSeg==="med")renderMedallas();if(pgSeg==="fot")renderFotos();
+  renderDias();renderExStats();renderMus();
+  renderMedidas();renderTanita();if(pgSeg==="med")renderMedallas();if(pgSeg==="fot")renderFotos();
   var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
 }
 var fmtI=new Intl.NumberFormat("es-MX",{maximumFractionDigits:0});
 /* ===== composición corporal (Tanita): todas las mediciones viven en el doc "tanita" (cifrado al sincronizar).
    Ninguna medición va escrita en el código: el repo es público. La primera de la lista es el punto de partida. ===== */
+/* ===== F4 · medidas de cintura y brazo cada 4 semanas (pendiente) ===== */
+function renderMedidas(){var el=$("pgcm");if(el)el.innerHTML="";}
+function wsumMedHTML(){return "";}
+function medAv(d,add){}
+/* ===== fin F4 ===== */
+
 var TGOAL={kg:[72,74],mm:[57,58],gp:[15,18]};
 var tanSel=null,tanForm=false;
 /* cómo fue la medición: afecta la comparación (agua, comida y ejercicio mueven la bioimpedancia) */
@@ -3423,7 +3466,7 @@ $("pgw").addEventListener("submit",function(e){e.preventDefault();var v=parseFlo
 $("pgw").addEventListener("click",function(e){var u=e.target.closest("[data-u]");if(u){var C=sget("cfg")||{};if(C.bw!==u.dataset.u){C.bw=u.dataset.u;sput("cfg",C);renderProgreso();}return;}var b=e.target.closest("[data-delw]");if(!b)return;var W=getDoc("weights",{e:[]});W.e=W.e.filter(function(r){return r[0]!==b.dataset.delw;});sput("weights",W);renderProgreso();});
 
 /* ================= respaldo (app instalable) ================= */
-function allDocs(){var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("pvm:")===0){var kk=k.slice(4);if(/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita)$/.test(kk)){var v=lsGet(kk);if(v)out[kk]=v;}}}}catch(e){}return out;}
+function allDocs(){var out={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf("pvm:")===0){var kk=k.slice(4);if(DOCRE.test(kk)){var v=lsGet(kk);if(v)out[kk]=v;}}}}catch(e){}return out;}
 function bkLast(){try{return +localStorage.getItem("pvmbk:last")||0;}catch(e){return 0;}}
 function renderBackup(){if(view==="ajustes")renderAjustes();}
 function renderBackupCard(){var el=$("pgbk");if(!el)return;
@@ -3437,7 +3480,7 @@ function bkExport(){var D={app:"plan-volumen",v:1,at:new Date().toISOString(),do
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);done();}
 function bkImport(file){var r=new FileReader();r.onload=function(){var D;try{D=JSON.parse(r.result);}catch(e){toast("Ese archivo no es un respaldo del plan");return;}
   if(!D||D.app!=="plan-volumen"||!D.docs){toast("Ese archivo no es un respaldo del plan");return;}
-  var n=0;Object.keys(D.docs).forEach(function(k){if(!/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita)$/.test(k))return;var rem=D.docs[k],loc=sget(k),m=mergeDocs(k,loc,rem);if(!m)return;S.cache[k]=m;lsSet(k,m);n++;});
+  var n=0;Object.keys(D.docs).forEach(function(k){if(!DOCRE.test(k))return;var rem=D.docs[k],loc=sget(k),m=mergeDocs(k,loc,rem);if(!m)return;S.cache[k]=m;lsSet(k,m);n++;});
   toast("Respaldo cargado: "+n+" registros");renderAll();};r.readAsText(file);}
 document.addEventListener("click",function(e){var b=e.target.closest("[data-bk]");if(b&&b.dataset.bk==="exp")bkExport();});
 document.addEventListener("change",function(e){if(e.target.id==="bkin"&&e.target.files[0]){bkImport(e.target.files[0]);e.target.value="";}});
@@ -3572,7 +3615,7 @@ function ghSync(manual){
     Object.keys(S.cache).forEach(function(k){if(S.cache[k])loc[k]=S.cache[k];});
     Object.keys(loc).concat(Object.keys(rem)).forEach(function(k){keys[k]=1;});
     Object.keys(keys).forEach(function(k){
-      if(!/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita)$/.test(k))return;
+      if(!DOCRE.test(k))return;
       var l=loc[k],r=rem[k],m=mergeDocs(k,l||null,r||null);if(!m)return;out[k]=m;
       var ms=JSON.stringify(m);
       if(!l||ms!==JSON.stringify(l)){S.cache[k]=m;lsSet(k,m);changed=1;}
@@ -3653,6 +3696,7 @@ function avBuild(){
     });
     var des=mins(hr.des);
     if(!dd.med)add(des-15,"med","Medicamento de la mañana","Tómatelo antes del desayuno");
+    faltaAv(d,add);medAv(d,add);ieAv(d,add);
     if(wqDay(d)&&!W.some(function(r){return r[0]===id;}))add(des-25,"peso","Pésate hoy","En ayunas, después de ir al baño. Anótalo en Hoy");
   })(addD(TODAY,i));}
   out.sort(function(a,b){return a.at-b.at;});
@@ -3951,8 +3995,8 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.12-9f3e1b";
-var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Batch y prep","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"]];
+var APPV="2026.12.12-73fcc6";
+var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Batch y prep","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
 function renderAjustes(){
