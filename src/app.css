@@ -1023,3 +1023,15 @@ label.btn{position:relative;cursor:pointer}
 .card.falta{border-left:4px solid var(--gym)}
 .falta-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 /* fin F2 */
+/* F3 */
+.mus-l{display:grid;gap:10px}
+.mrw{display:grid;gap:5px;min-width:0}
+.mrn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.86rem;color:var(--fg);min-width:0}
+.mrn span{min-width:0;overflow-wrap:anywhere}
+.mrn b{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.mrw.ok .mrn b{color:var(--ok)}
+.mtr{position:relative;height:10px;border-radius:5px;background:var(--surface2);border:1px solid var(--line2)}
+.mtr i{position:absolute;left:0;top:0;bottom:0;max-width:100%;border-radius:5px;background:var(--gym)}
+.mrw.ok .mtr i{background:var(--ok)}
+.mtr em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--muted)}
+/* fin F3 */
