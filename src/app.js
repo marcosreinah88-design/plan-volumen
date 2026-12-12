@@ -760,10 +760,66 @@ function renderWsum(){var el=$("wsum");if(!el)return;var dw=TODAY.getDay();
   el.hidden=false;el.className="card wsum";el.innerHTML=h;}
 function renderHoy(){renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderHabits();}
 
-/* ===== F5 · planes si-entonces (pendiente) ===== */
-function renderIe(){var el=$("ieplan");if(el){el.hidden=true;el.innerHTML="";}}
-function ieWsumHTML(dw){return "";}
-function ieAv(d,add){}
+/* ===== F5 · planes si-entonces ===== */
+var IESUG=[["Si un día no me da el tiempo","hago la sesión corta de 30–40 min"],["Si falto un entreno","al día siguiente voy, aunque sea la sesión corta"],["Si tengo exámenes","el domingo elijo modo ocupado y no dejo de ir"]];
+var ieEdit=false;
+function ieGet(wk){var C=sget("cfg")||{},L=C.ie&&C.ie[wk];return Array.isArray(L)?L.slice():[];}
+function ieSet(wk,L){
+  var C=JSON.parse(JSON.stringify(sget("cfg")||{})),out=[];
+  C.ie=C.ie||{};
+  (L||[]).forEach(function(r){var a=String(r[0]==null?"":r[0]).trim(),b=String(r[1]==null?"":r[1]).trim();if(a||b)out.push([a.slice(0,120),b.slice(0,120)]);});
+  if(out.length)C.ie[wk]=out.slice(0,3);else delete C.ie[wk];
+  var cut=iso(addD(mondayOf(TODAY),-56));
+  Object.keys(C.ie).forEach(function(k){if(k<cut)delete C.ie[k];});
+  sput("cfg",C);
+}
+function ieForm(wk){
+  var L=ieGet(wk),h='<form class="ief" data-iewk="'+esc(wk)+'">',i,r;
+  for(i=0;i<3;i++){r=L[i]||["",""];
+    h+='<div class="ier"><input type="text" maxlength="120" placeholder="Si…" aria-label="Situación '+(i+1)+'" value="'+esc(r[0])+'"><input type="text" maxlength="120" placeholder="entonces…" aria-label="Qué vas a hacer '+(i+1)+'" value="'+esc(r[1])+'"></div>';}
+  h+='<div class="iechips">';
+  IESUG.forEach(function(s,j){h+='<button type="button" class="btn ghost sm" data-iesug="'+j+'">'+esc(s[0])+" → "+esc(s[1])+'</button>';});
+  h+='</div><button class="btn pri sm" type="submit">Guardar plan</button></form>';
+  return h;
+}
+function ieWsumHTML(dw){
+  if(dw!==0)return "";
+  return '<div class="iebox"><h4 class="ieh">Tu plan si-entonces para la semana que viene</h4><p class="small muted">Escribe de 1 a 3 situaciones que te pueden sacar del plan y qué vas a hacer en cada una. Planear así ayuda a cumplir (Gollwitzer y Sheeran, 2006).</p>'+ieForm(weekKey(addD(TODAY,1)))+'</div>';
+}
+function renderIe(){
+  var el=$("ieplan");if(!el)return;
+  var wk=weekKey(TODAY),L=ieGet(wk);
+  if(!(sameDay(selDay,TODAY)&&TODAY.getDay()!==0&&L.length)){el.hidden=true;el.innerHTML="";return;}
+  var h='<div class="sec-h"><h3 style="font-size:1.05rem">Tu plan de esta semana</h3><button type="button" class="btn ghost sm r" data-ieedit>'+(ieEdit?"Cerrar":"Editar")+'</button></div><ul class="iel">';
+  L.forEach(function(r){h+='<li><b>'+esc(r[0])+'</b> → '+esc(r[1])+'</li>';});
+  h+='</ul>';
+  if(ieEdit)h+=ieForm(wk);
+  el.hidden=false;el.className="card ieplan";el.innerHTML=h;
+}
+function ieSugClick(b){
+  var f=b.closest(".ief");if(!f)return;
+  var rows=f.querySelectorAll(".ier"),ins=null,i,a,s=IESUG[+b.dataset.iesug];
+  for(i=0;i<rows.length;i++){a=rows[i].querySelectorAll("input");if(!a[0].value.trim()&&!a[1].value.trim()){ins=a;break;}}
+  if(!ins){toast("Ya tienes 3 planes: borra uno para agregar otro");return;}
+  ins[0].value=s[0];ins[1].value=s[1];
+}
+function ieClick(e){
+  var sg=e.target.closest("[data-iesug]");if(sg){ieSugClick(sg);return;}
+  var ed=e.target.closest("[data-ieedit]");if(ed){ieEdit=!ieEdit;renderIe();}
+}
+function ieSubmit(e){
+  var f=e.target;if(!f||!f.classList||!f.classList.contains("ief"))return;
+  e.preventDefault();
+  var rows=f.querySelectorAll(".ier"),P=[],i,a;
+  for(i=0;i<rows.length;i++){a=rows[i].querySelectorAll("input");P.push([a[0].value,a[1].value]);}
+  ieSet(f.dataset.iewk,P);
+  ieEdit=false;toast("Plan guardado");renderWsum();renderIe();
+}
+$("wsum").addEventListener("click",ieClick);
+$("wsum").addEventListener("submit",ieSubmit);
+$("ieplan").addEventListener("click",ieClick);
+$("ieplan").addEventListener("submit",ieSubmit);
+function ieAv(d,add){if(d.getDay()===0&&ieGet(weekKey(addD(d,1))).length===0)add(mins("18:00"),"plan","Tu plan de la semana","Escribe en Hoy de 1 a 3 planes si-entonces para la semana que viene. Toma 2 minutos.");}
 /* ===== fin F5 ===== */
 
 $("hwnav").addEventListener("click",function(e){var b=e.target.closest("[data-wk]");if(!b||b.disabled)return;var s=+b.dataset.wk;
