@@ -701,9 +701,42 @@ function renderWq(){var el=$("wq");if(!el)return;var d=selDay,rev=sameDay(TODAY,
 $("wq").addEventListener("submit",function(e){e.preventDefault();var v=parseFloat(($("wqi").value||"").replace(",","."));if(!bwOk(v)){toast("Escribe tu peso en "+bwName()+", por ejemplo "+bwEx());return;}
   addWeight(iso(TODAY),fromU(v));renderWq();toast("Peso guardado: "+kgs(v)+" "+bwU());});
 $("wq").addEventListener("click",function(e){if(!e.target.closest("[data-wqgo]"))return;setPgSeg("res");show("progreso");var c=$("pgw");if(c)c.scrollIntoView({block:"start"});});
-/* ===== F2 · no faltar dos veces seguidas (pendiente) ===== */
-function renderFalta(){var el=$("falta");if(el){el.hidden=true;el.innerHTML="";}}
-function faltaAv(d,add){}
+/* ===== F2 · no faltar dos veces seguidas ===== */
+/* el último día de gym anterior a t (hasta 7 días atrás) que no se cumplió; null si no hay falta */
+function faltaPrev(t){
+  for(var i=1;i<=7;i++){
+    var d=addD(t,-i),st=dayStat(d);
+    if(st.pre||st.pz)return null;
+    if(st.cl)continue;
+    if(!st.gd)continue;
+    return st.go?null:{d:d,i:i};
+  }
+  return null;
+}
+function renderFalta(){
+  var el=$("falta");if(!el)return;
+  var ok=sameDay(selDay,TODAY)&&!locked(TODAY)&&planKey(TODAY)!=null&&!pzOf(TODAY)&&doneSets(TODAY)===0;
+  var pv=ok?faltaPrev(TODAY):null;
+  if(!pv){el.hidden=true;el.innerHTML="";return;}
+  var pk=planKey(TODAY);
+  var h='<p class="small"><b>'+(pv.i===1?"Ayer":"El "+DAYS[pv.d.getDay()].n.toLowerCase())+' no entrenaste.</b> La regla es no faltar dos veces seguidas: hoy toca. Si no te da el tiempo para toda la rutina, haz la sesión corta de cuerpo completo (30–40 min); cuenta como entreno.</p><div class="falta-b">';
+  if(pk!=="sup")h+='<button class="btn pri sm" type="button" data-falta="sup">Hacer la sesión corta</button>';
+  h+='<button class="btn ghost sm" type="button" data-falta="go">Ver la rutina de hoy</button></div>';
+  el.innerHTML=h;el.hidden=false;
+}
+$("falta").addEventListener("click",function(e){
+  var b=e.target.closest("[data-falta]");if(!b)return;
+  if(b.dataset.falta==="sup"){setRK(TODAY,"sup");wsel="sup";wtoday=false;wfor=null;toast("Sesión corta lista: 30–40 min y cuenta como entreno");show("entreno");return;}
+  wsel=planKey(TODAY)||wsel;wtoday=false;wfor=null;show("entreno");
+});
+/* aviso en la noche (90 min antes de dormir) si el día tocaba gym y no se marcó */
+function faltaAv(d,add){
+  if(ddiff(d,START)<0||!planKey(d)||pzOf(d)||gymClosed(d)||doneSets(d)>0)return;
+  var nd=null,n=0;
+  for(var j=1;j<=7;j++){var x=addD(d,j);if(planKey(x)){nd=x;n=j;break;}}
+  var cuerpo="Si sí fuiste, márcalo en Entreno. Si faltaste, no pasa nada: "+(nd?(n===1?"mañana":"el "+DAYS[nd.getDay()].n.toLowerCase())+" toca sí o sí, aunque sea la sesión corta de 30–40 min.":"en tu siguiente entreno vas sí o sí, aunque sea la sesión corta.");
+  add(mins(sueOf(d)[1])-90,"falta","¿Hoy no entrenaste?",cuerpo);
+}
 /* ===== fin F2 ===== */
 
 function renderHabits(){
