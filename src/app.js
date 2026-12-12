@@ -371,12 +371,20 @@ function routine9(G){
   G.mie.tm="≈80 min · 20 series";G.vie.tm="≈70 min · 16 series";G.sab.tm="≈95 min · 24 series";
   return G;
 }
-var GD0=GD,GD9=routine9(JSON.parse(JSON.stringify(GD))),GMIN0=GMIN,GMIN9={};
+/* desde el bloque 2 (lun 14 dic 2026, aprobado por Marcos el 12 dic): fondos y face pull del viernes de 2 a 3 series */
+var CHG14=new Date(2026,11,14);
+function routine14(G){
+  G.vie.ex.forEach(function(e){if(/^Fondos en paralelas|^Face pull/.test(e.n))e.sr=e.sr.replace(/^2 ×/,"3 ×");});
+  G.vie.tm="≈75 min · 18 series";
+  return G;
+}
+var GD0=GD,GD9=routine9(JSON.parse(JSON.stringify(GD))),GD14=routine14(JSON.parse(JSON.stringify(GD9))),GMIN0=GMIN,GMIN9={},GMIN14={};
 Object.keys(GMIN0).forEach(function(k){GMIN9[k]=GMIN0[k];});GMIN9.mie=80;GMIN9.vie=70;GMIN9.sab=95;
-function GDat(d){return ddiff(d,CHG)<0?GD0:GD9;}
-function GMat(d){return ddiff(d,CHG)<0?GMIN0:GMIN9;}
+Object.keys(GMIN9).forEach(function(k){GMIN14[k]=GMIN9[k];});GMIN14.vie=75;
+function GDat(d){return ddiff(d,CHG)<0?GD0:ddiff(d,CHG14)<0?GD9:GD14;}
+function GMat(d){return ddiff(d,CHG)<0?GMIN0:ddiff(d,CHG14)<0?GMIN9:GMIN14;}
 /* variantes: un ejercicio puede traer otra opción (sin máquina asistida ni liga: jalón supino). La elección se guarda en cfg.alt */
-function applyAlt(){var A=(sget("cfg")||{}).alt||{};[GD0,GD9].forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e;if(!b.alt)return;var w=A[exId(b)]?b.alt:b;if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
+function applyAlt(){var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e;if(!b.alt)return;var w=A[exId(b)]?b.alt:b;if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}
 setRoutine();
 function defWsel(t){return dayRK(t)||(modeOf(t)==="sup"?"sup":GD[KEYS[t.getDay()]]?KEYS[t.getDay()]:"lun");}
@@ -791,6 +799,7 @@ function renderWsum(){var el=$("wsum");if(!el)return;var dw=TODAY.getDay();
   if(x.rod.length)h+='<p class="small muted">Rodilla: '+x.rod.join(' · ')+(Math.max.apply(null,x.rod)<=1?' (sin molestias)':'')+'</p>';
   if(dw===0)h+='<p class="small muted">Antes del batch: elige en Entreno el modo de la semana que viene.</p>';
   if(dw===0)h+=wsumMedHTML();
+  (function(){var b=blockInfo(mon);if(!b.pre&&b.wk===5)h+='<p class="small"><b>Terminó el bloque '+b.block+'.</b> <a href="#" data-goblk>Ver la revisión del bloque</a>: qué subió, qué no y qué cambiar.</p>';})();
   h+=ieWsumHTML(dw);
   el.hidden=false;el.className="card wsum";el.innerHTML=h;}
 function renderHoy(){renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderHabits();}
@@ -1461,7 +1470,7 @@ function wSigned(kg){var v=Math.round(toU(kg)*10)/10||0;return (v>0?"+":"")+fmt1
 /* ===== fin F1 ===== */
 function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
 var recAll=false,pgSeg=(function(){try{return localStorage.getItem("pvm:pgseg")||"res";}catch(e){return "res";}})();
-var PGS={res:["pgw","pgweek","pgmus","pgdias"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"]};
+var PGS={res:["pgw","pgweek","pgblk","pgmus","pgdias"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"]};
 function setPgSeg(v){pgSeg=v;try{localStorage.setItem("pvm:pgseg",v);}catch(e){}}
 function pgSegUI(){Object.keys(PGS).forEach(function(k){PGS[k].forEach(function(id){$(id).hidden=k!==pgSeg;});});$("pgseg").querySelectorAll("[data-pg]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.pg===pgSeg);});}
 $("pgseg").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(!b)return;setPgSeg(b.dataset.pg);pgSegUI();if(pgSeg==="med"){renderMedallas();vin($("pgmed"));}if(pgSeg==="fot"){renderFotos();vin($("pgfot"));}window.scrollTo(0,0);});
@@ -1489,10 +1498,85 @@ function renderProgreso(){pgSegUI();
   var order={};GK.forEach(function(k,ki){GD[k].ex.forEach(function(e,ei){var id=exId(e);if(!(id in order))order[id]=ki*20+ei;});});
   ids.sort(function(a,b){return (order[a]==null?999:order[a])-(order[b]==null?999:order[b]);});
   $("pgrec").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Mejores series</h3><span class="r eyebrow">1RM estimado</span></div>'+(ids.length?'<ul class="rec">'+ids.slice(0,recAll?999:6).map(function(id){var b=B[id],dd=fromIso(b.d);return '<li><button type="button" class="recb" data-exs="'+esc(id)+'"><span>'+esc(b.n)+'<small>'+dd.getDate()+' '+MES3[dd.getMonth()]+'</small></span><span>'+kgs(b.kg)+' lb × '+b.r+' · <b>'+kgs(b.e)+'</b></span></button></li>';}).join("")+'</ul>'+(ids.length>6?'<button type="button" class="btn ghost sm" data-recall>'+(recAll?'Ver menos':'Ver las '+ids.length)+'</button>':''):'<p class="empty">Cuando marques series en Entreno, aquí aparece tu mejor serie de cada ejercicio.</p>');
-  renderDias();renderExStats();renderMus();
+  renderDias();renderExStats();renderBlk();renderMus();
   renderMedidas();renderTanita();if(pgSeg==="med")renderMedallas();if(pgSeg==="fot")renderFotos();
   var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
 }
+/* ===== revisión de fin de bloque (pedida por Marcos el 12 dic 2026): cada 6 semanas, una pantalla con lo que dejó el bloque.
+   Sesiones y dieta por semana (las semanas en pausa no cuentan), fuerza por músculo (1RM est. de las 2 primeras sesiones
+   del bloque contra las 2 últimas, sin la descarga ni el otro gym), series hechas por semana, peso, cintura y qué cambiar.
+   Solo lee: no guarda nada. ===== */
+var blkSel=0;
+function blkRange(n){var a=addD(START,(n-1)*42);return {n:n,a:a,b:addD(a,41),dl:addD(a,35)};}
+function blkCur(){var bi=blockInfo(TODAY);return bi.pre?0:bi.block;}
+/* bloque que se muestra de entrada: en la descarga (semana 6) y las 2 primeras semanas del siguiente, el que acaba de terminar */
+function blkDef(){var bi=blockInfo(TODAY);if(bi.pre)return 0;return bi.wk<=1&&bi.block>1?bi.block-1:bi.block;}
+function blkData(n){
+  var R=blkRange(n),end=ddiff(R.b,TODAY)>0?TODAY:R.b,D=collectDays(),ia=iso(R.a),ib=iso(R.b),idl=iso(R.dl);
+  var o={R:R,end:end,done:ddiff(R.b,TODAY)<0,g:0,gp:0,f:0,fp:0,won:0,wk:0,pzw:0,pz:null,mus:[],ex:[],wt:null,ci:null};
+  /* sesiones y dieta, semana por semana */
+  var sets=MUSG.map(function(){return 0;}),plan=MUSG.map(function(){return 0;}),nw=0;
+  for(var m=R.a;ddiff(m,end)<=0;m=addD(m,7)){var se=addD(m,6),full=ddiff(se,TODAY)<=0,W=wkGoal(m),c=dcount(m,ddiff(se,end)>0?end:se);
+    if(W.p&&!o.pz)o.pz=W.p;
+    if(W.pz>=7){o.pzw++;continue;}
+    o.f+=c.f;o.fp+=c.fp;if(full){o.wk++;o.g+=c.g;o.gp+=W.goal;if(c.g>=W.goal)o.won++;}else o.gc=c.g;
+    if(ddiff(m,R.dl)<0){var md=musData(m);nw++;md.done.forEach(function(v,j){sets[j]+=v;});md.planned.forEach(function(v,j){plan[j]+=v;});}}
+  /* fuerza por ejercicio: lo mejor de las 2 primeras sesiones del bloque contra las 2 últimas (sin descarga) */
+  var map=musIdMap(GDat(R.b),musIdMap(GDat(R.a),{}));
+  Object.keys(map).forEach(function(id){var e=map[id],mu=musOf(e);
+    var H=exHistory(id,D,"u").filter(function(h){return h.d>=ia&&h.d<idl&&h.e1>0;});if(H.length<2)return;
+    var k=Math.min(2,Math.floor(H.length/2)),f=Math.max.apply(null,H.slice(0,k).map(function(h){return h.e1;})),l=Math.max.apply(null,H.slice(-k).map(function(h){return h.e1;}));
+    if(o.ex.some(function(x){return x.id===id;}))return;
+    o.ex.push({id:id,n:String(e.n).split(" (")[0].split(",")[0],mu:mu,f:f,l:l,pc:(l-f)/f*100,s:H.length});});
+  MUSG.forEach(function(gr,j){var X=o.ex.filter(function(x){return x.mu&&musW(x.mu,gr[1])===1;});
+    var pc=X.length?avg(X.map(function(x){return x.pc;})):null;
+    if(!plan[j]&&pc==null)return;o.mus.push({n:gr[0],pc:pc,nx:X.length,s:nw?sets[j]/nw:0,p:nw?plan[j]/nw:0});});
+  /* peso: promedio de la primera semana con pesadas contra la última */
+  var E=(getDoc("weights",{e:[]}).e||[]).filter(function(r){return r[0]>=ia&&r[0]<=iso(end);}).map(function(r){return {d:fromIso(r[0]),kg:r[1]};});
+  if(E.length>=2){var d0=E[0].d,d1=E[E.length-1].d,A=E.filter(function(x){return ddiff(x.d,d0)<7;}),B=E.filter(function(x){return ddiff(d1,x.d)<7;});
+    var span=ddiff(d1,d0);if(span>=14){var a=avg(A.map(function(x){return x.kg;})),b=avg(B.map(function(x){return x.kg;}));o.wt={a:a,b:b,dk:b-a,kgw:(b-a)/(span/7)};}}
+  /* cintura: la medida más cercana al inicio (hasta 2 semanas antes) contra la última del bloque */
+  var C=cmList().filter(function(x){return x.ci!=null&&x.d>=iso(addD(R.a,-14))&&x.d<=iso(addD(end,7));});
+  if(C.length>=2&&C[0].d!==C[C.length-1].d)o.ci={a:C[0],b:C[C.length-1],dc:C[C.length-1].ci-C[0].ci};
+  else if(C.length)o.ci={b:C[C.length-1]};
+  return o;}
+function blkPc(v){if(v==null)return '—';var r=Math.round(v);return (r>0?'+':r<0?'−':'')+Math.abs(r)+' %';}
+function blkTodo(o){var T=[];
+  var st=o.ex.filter(function(x){return x.s>=3&&x.pc<=0;});
+  if(st.length)T.push('Sin subir en todo el bloque: '+(st.length>4?st.slice(0,4).map(function(x){return '<b style="color:var(--fg)">'+esc(x.n)+'</b>';}).join(', ')+' y '+(st.length-4)+' más':cmpList(st.map(function(x){return x.n;})))+'. Primero revisa descanso completo y técnica. Si en el bloque que viene sigue igual, o no te gusta, cámbialo por una variante del mismo músculo.');
+  var lo=o.mus.filter(function(m){return m.p>=8&&m.s<m.p*0.7;});
+  if(lo.length)T.push('Hiciste menos de lo planeado en '+cmpList(lo.map(function(m){return m.n.toLowerCase();}))+'. Más series no hacen falta: con terminar las que ya tienes alcanza.');
+  if(o.wt){if(o.wt.kgw>WMETA[1]&&o.ci&&o.ci.dc!=null&&o.ci.dc>=1)T.push('Subiste de peso más rápido que la meta y la cintura creció '+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm: quita unas 100–150 kcal al día (½ taza de arroz o pasta de la comida).');
+    else if(o.wt.kgw<WMETA[0])T.push('El peso subió menos que la meta: si la tendencia de 3 semanas sigue igual, suma unas 100–150 kcal al día (½ taza de arroz o pasta en la comida).');}
+  if(o.wk&&o.won<o.wk)T.push('Ganaste '+o.won+' de '+o.wk+' semanas. Si alguna semana no te da, elige el modo ocupado el domingo: cuenta como ganada.');
+  if(!T.length)T.push('Nada que cambiar: repite la rutina y sigue subiendo peso o reps con lo que te sugiere cada ejercicio.');
+  return T;}
+function renderBlk(){var el=$("pgblk");if(!el)return;var cur=blkCur();
+  if(!cur){el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Revisión del bloque</h3></div><p class="small muted">El primer bloque empieza el lunes 2 nov.</p>';return;}
+  if(!blkSel||blkSel>cur)blkSel=blkDef();
+  var o=blkData(blkSel),R=o.R,bi=blockInfo(TODAY);
+  var lab=R.a.getDate()+' '+MES3[R.a.getMonth()]+' – '+R.b.getDate()+' '+MES3[R.b.getMonth()];
+  var st=o.done?'terminado':bi.block===blkSel&&bi.wk===5?'semana de descarga':'en curso · semana '+(bi.wk+1)+' de 6';
+  var h='<div class="sec-h"><h3 style="font-size:1.05rem">Revisión del bloque '+blkSel+'</h3><span class="r eyebrow">'+lab+'</span></div>';
+  h+='<div class="wnav blkn"><button type="button" class="btn ghost sm" data-blk="-1"'+(blkSel<=1?' disabled':'')+' aria-label="Bloque anterior">‹</button><span class="small muted">'+st+'</span><button type="button" class="btn ghost sm" data-blk="1"'+(blkSel>=cur?' disabled':'')+' aria-label="Bloque siguiente">›</button></div>';
+  var dpc=o.fp?Math.round(o.f/o.fp*100):null;
+  h+='<div class="kpis k4"><div class="stat'+(o.wk&&o.won===o.wk?' ok':'')+'"><b>'+o.won+'<small>/'+o.wk+'</small></b><span>semanas ganadas · '+o.g+(o.gp?' de '+o.gp:'')+' sesiones'+(o.gc?' (+'+o.gc+' esta semana)':'')+'</span></div>'+
+    '<div class="stat'+(dpc!=null&&dpc>=80?' ok':'')+'"><b>'+(dpc!=null?dpc+' %':'—')+'</b><span>días de dieta cumplida</span></div>'+
+    '<div class="stat'+(o.wt&&wOk(o.wt.kgw)?' ok':'')+'"><b>'+(o.wt?wSigned(o.wt.dk)+' '+bwU():'—')+'</b><span>'+(o.wt?'peso · '+wSigned(o.wt.kgw)+' '+bwU()+'/sem':'peso: faltan pesadas')+'</span></div>'+
+    '<div class="stat"><b>'+(o.ci&&o.ci.dc!=null?(o.ci.dc>0?'+':'')+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm':o.ci?fmt1.format(o.ci.b.ci)+' cm':'—')+'</b><span>'+(o.ci&&o.ci.dc!=null?'cintura ('+cmFmtD(o.ci.a.d)+' → '+cmFmtD(o.ci.b.d)+')':o.ci?'cintura · falta otra medida':'cintura: mídela en Cuerpo')+'</span></div></div>';
+  if(o.pz)h+='<p class="small muted">Este bloque tuvo la pausa por '+esc(o.pz.t.toLowerCase())+' ('+pzTx(o.pz)+')'+(o.pzw?': '+o.pzw+(o.pzw===1?' semana no cuenta':' semanas no cuentan'):'')+'. La fuerza compara tus primeras sesiones con las últimas, así que incluye lo que se perdió y lo que ya recuperaste.</p>';
+  if(o.mus.length){h+='<div class="tbl blkt"><table><thead><tr><th>Músculo</th><th class="n">Fuerza</th><th class="n">Series/sem</th></tr></thead><tbody>'+
+    o.mus.map(function(m){return '<tr><td><b>'+esc(m.n)+'</b>'+(m.nx?'<small>'+m.nx+(m.nx===1?' ejercicio':' ejercicios')+'</small>':'')+'</td><td class="n'+(m.pc!=null&&m.pc>0?' up':m.pc!=null&&m.pc<0?' dn':'')+'">'+blkPc(m.pc)+'</td><td class="n">'+fmt1.format(Math.round(m.s*10)/10)+' <small>/ '+fmt1.format(Math.round(m.p*10)/10)+'</small></td></tr>';}).join("")+'</tbody></table></div>'+
+    '<p class="small muted">Fuerza = cambio del 1RM estimado entre tus 2 primeras y tus 2 últimas sesiones del bloque (promedio de los ejercicios donde ese músculo es el principal; sin la descarga ni el otro gym). Series/sem = hechas contra planeadas, sin la descarga.</p>';}
+  else h+='<p class="small muted">Todavía no hay 2 sesiones del mismo ejercicio en este bloque para comparar la fuerza.</p>';
+  var top=o.ex.filter(function(x){return x.pc>0;}).sort(function(a,b){return b.pc-a.pc;}).slice(0,3);
+  if(top.length)h+='<p class="small">Lo que más subió: '+top.map(function(x){return '<b>'+esc(x.n)+'</b> '+blkPc(x.pc);}).join(' · ')+'</p>';
+  h+='<div class="cmpb n"><span class="eyebrow">'+(o.done||bi.wk===5?'Para el bloque que viene':'Si el bloque terminara hoy')+'</span><ul>'+blkTodo(o).map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul></div>';
+  h+='<p class="small muted">Los cambios de rutina o dieta solo se hacen si tú los apruebas.</p>';
+  el.innerHTML=h;}
+$("pgblk").addEventListener("click",function(e){var b=e.target.closest("[data-blk]");if(!b||b.disabled)return;blkSel=Math.max(1,Math.min(blkCur(),blkSel+(+b.dataset.blk)));renderBlk();});
+function goBlk(){blkSel=blkDef();setPgSeg("res");show("progreso");var c=$("pgblk");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start"});}
+/* ===== fin revisión de bloque ===== */
 var fmtI=new Intl.NumberFormat("es-MX",{maximumFractionDigits:0});
 /* ===== F4 · medidas de cintura y brazo cada 4 semanas ===== */
 /* doc "medidas": {e:{"YYYY-MM-DD":{ci,br,_t}}}; una entrada borrada es {del:1,_t} */
@@ -1541,6 +1625,7 @@ $("pgcm").addEventListener("submit",function(e){
 });
 $("pgcm").addEventListener("click",function(e){var b=e.target.closest("[data-cmdel]");if(!b)return;cmDel(b.dataset.cmdel);renderMedidas();toast("Medición borrada");});
 function wsumMedHTML(){return cmDueOn(TODAY)?'<p class="small"><b>Toca medir cintura y brazo</b> (cada 4 semanas). <a href="#" data-cmgo="1">Anotar medidas</a></p>':"";}
+$("wsum").addEventListener("click",function(e){var a=e.target.closest("[data-goblk]");if(!a)return;e.preventDefault();goBlk();});
 $("wsum").addEventListener("click",function(e){var a=e.target.closest("[data-cmgo]");if(!a)return;e.preventDefault();setPgSeg("cu");show("progreso");var c=$("pgcm");if(c)c.scrollIntoView({block:"start"});});
 function medAv(d,add){if(d.getDay()===0&&cmDueOn(d))add(mins(sueOf(d)[0])+20,"medidas","Toca medir cintura y brazo","Cada 4 semanas, en ayunas y antes de desayunar. Anótalo en Progreso → Cuerpo.");}
 /* ===== fin F4 ===== */
@@ -2554,7 +2639,7 @@ ftLoad();
 function renderGuia(){
   var bi=blockInfo(TODAY);
   var blk=RIRW.map(function(r,i){return '<div class="'+(!bi.pre&&i===bi.wk?'cur':'')+'"><b>Sem '+(i+1)+'</b><span>'+r[0]+'</span><small>'+r[1]+'</small></div>';}).join("");
-  var R9=ddiff(TODAY,CHG)>=0,rows=[["Bíceps",16,"Mar · Jue · "+(R9?"Sáb":"Vie"),14],["Tríceps",16,"Lun · Jue · "+(R9?"Sáb":"Vie"),12],["Deltoide lateral",9,"Lun · Jue · Vie",6],["Espalda",16,"Mar · Vie",0],["Pecho",14,"Lun · Vie",0],["Deltoide posterior",5,"Mar · Vie",10],["Femoral, glúteo y aductor",20,"Mié · Sáb",0],["Cuádriceps",R9?7:5,"Mié · Sáb",3],["Gemelos",7,"Mié · Sáb",0],["Abdomen",6,"Mié · Sáb",0]];
+  var R9=ddiff(TODAY,CHG)>=0,R14=ddiff(TODAY,CHG14)>=0,rows=[["Bíceps",16,"Mar · Jue · "+(R9?"Sáb":"Vie"),14],["Tríceps",16,"Lun · Jue · "+(R9?"Sáb":"Vie"),R14?13:12],["Deltoide lateral",9,"Lun · Jue · Vie",6],["Espalda",16,"Mar · Vie",0],["Pecho",R14?15:14,"Lun · Vie",0],["Deltoide posterior",R14?6:5,"Mar · Vie",10],["Femoral, glúteo y aductor",20,"Mié · Sáb",0],["Cuádriceps",R9?7:5,"Mié · Sáb",3],["Gemelos",7,"Mié · Sáb",0],["Abdomen",6,"Mié · Sáb",0]];
   var max=32,vol=rows.map(function(r){return '<tr><td><b>'+r[0]+'</b><small>'+r[2]+'</small></td><td class="n">'+r[1]+(r[3]?' <small>+'+r[3]+'</small>':'')+'</td><td class="bar"><div class="meter" role="img" aria-label="'+r[1]+' series directas"><i class="ind" style="width:'+((r[1]+r[3])/max*100)+'%"></i><i class="dir" style="width:'+(r[1]/max*100)+'%"></i></div></td></tr>';}).join("");
   var lca=(GD.mie.notes||[]).filter(function(n){return /LCA/.test(n)&&!/límites/.test(n);});
   var why=FR.why.replace("Todo el detalle está en Mi día y en Los números.","El detalle está en Hoy y en Comida › Números.");
