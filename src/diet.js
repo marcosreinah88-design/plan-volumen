@@ -259,8 +259,8 @@
      Para no pasarse de proteína se bajó carne y queso en comida y cena y se subió arroz, pasta o papa.
      k y p de cada platillo = kcal y g de proteína calculados con porciones en gramos (USDA; leche con SMAE). */
   var D2={
-    des:{t:"Licuado de plátano, avena y cacahuate con proteína",d:"2 tazas de leche descremada o deslactosada light, 1 plátano, 60 g de avena (6 cdas copeteadas), 30 g de crema de cacahuate (2 cdas), 2 cditas de miel y 1 scoop de Isopure. Licúa y llévatelo en termo si vas tarde.",tip:"Variantes con las mismas cantidades: con 1 cda de cocoa sin azúcar y canela, o con 1 shot de café y el plátano congelado.",k:850,p:59},
-    desB:{t:"Sin licuadora",d:"El scoop de Isopure batido en 2 tazas de leche dentro del termo, 1 plátano y 3 rebanadas de pan integral con 2 cdas de crema de cacahuate y 2 cditas de miel.",k:835,p:61},
+    des:{t:"Licuado de plátano, avena y cacahuate con proteína",d:"1 taza de leche descremada o deslactosada light, 150 g de yogur griego natural sin azúcar (≈ ⅔ de taza), 1 plátano, 60 g de avena (6 cdas copeteadas), 30 g de crema de cacahuate (2 cdas), 2 cditas de miel y 1 scoop de Isopure. Licúa y llévatelo en termo si vas tarde.",tip:"El yogur griego (desde el 12 dic 2026) reemplaza una de las 2 tazas de leche: mismas calorías y 7 g más de proteína. Busca uno natural, sin azúcar y descremado o light (en la etiqueta, ≈ 9–10 g de proteína por cada 100 g). Variantes con las mismas cantidades: con 1 cda de cocoa sin azúcar y canela, o con 1 shot de café y el plátano congelado.",k:855,p:66},
+    desB:{t:"Sin licuadora",d:"El scoop de Isopure batido en 1 taza de leche dentro del termo, 150 g de yogur griego natural con 1 plátano en rodajas y 3 rebanadas de pan integral con 2 cdas de crema de cacahuate y 2 cditas de miel.",k:840,p:68},
     pre:[{t:"Pan tostado con plátano y cacahuate",d:"2 rebanadas de pan integral tostado (o 3 piezas de pan tostado) con 2 cditas de crema de cacahuate, 1 plátano en rodajas y 2 cditas de miel, con 1 vaso de leche descremada. Si no te cabe la leche, cámbiala por 1 yogur griego natural chico.",k:440,p:19},
          {t:"Versión para llevar",d:"3 piezas de pan tostado con 2 cditas de miel, 1 plátano, 14 cacahuates y 1 yogur griego natural chico (o 1 cajita de leche de 250 ml).",k:450,p:21}],
     fam:{t:"Comida familiar",d:"Sirve tu plato así: una palma de carne o pollo guisado (≈ 55 g ya cocido), 2 tazas de arroz o pasta o 2½ papas grandes, 1 tortilla, verdura cocida y máximo ½ taza de frijoles. Sin aguacate.",tip:"Si tu cena de hoy ya trae frijol (chili, molletes o enfrijoladas), sírvete la comida sin frijol. Si el guiso trae mucha grasa (chicharrón, chorizo, crema), toma la mitad de esa parte y sirve más arroz.",k:855,p:37},
@@ -290,9 +290,9 @@
   D2.arrozPollo={t:"Arroz con pollo y verduras",d:"95 g de pechuga (cruda) en cubos dorada en 1½ cditas de aceite, revuelta con 2½ tazas de arroz, 1 jitomate licuado, calabacita y pimiento. Con 1 tortilla de harina.",k:825,p:37};
   D2.tostPic={t:"Tostadas de picadillo",d:"5 tostadas horneadas con 80 g de res molida (cruda) hecha picadillo con calabacita y jitomate, 25 g de panela y salsa. Al lado, 1 taza de arroz. De postre, 1 manzana.",k:820,p:33};
   D2.bistecEnc={t:"Bistec encebollado con arroz",d:"85 g de bistec (crudo) con 1 cebolla en rodajas en 2 cditas de aceite, 2¼ tazas de arroz, ½ taza de calabacita y 1 tortilla de harina. 15 minutos.",k:820,p:32};
-  var BASIC2=["Leche descremada o deslactosada light, 5 L","Plátanos, 14","Avena en hojuela, 500 g","Crema de cacahuate natural, 1 frasco","Miel","Pan integral o pan tostado, 1 paquete","Proteína Isopure (7 scoops a la semana)","Yogur griego natural, 1 bote chico"];
+  var BASIC2=["Leche descremada o deslactosada light, 3.5 L","Plátanos, 14","Avena en hojuela, 500 g","Crema de cacahuate natural, 1 frasco","Miel","Pan integral o pan tostado, 1 paquete","Proteína Isopure (7 scoops a la semana)","Yogur griego natural sin azúcar, 1 kg (150 g diarios para el licuado)"];
   var N2={id:2,cut:new Date(2026,11,13),
-    T:{des:{n:"Desayuno",kcal:850,p:59,h:110,l:24},pre:{n:"Pre-entreno",kcal:440,p:19,h:76,l:9},com:{n:"Comida",kcal:840,p:36,h:135,l:17},cen:{n:"Cena",kcal:785,p:32,h:126,l:18}},
+    T:{des:{n:"Desayuno",kcal:855,p:66,h:103,l:24},pre:{n:"Pre-entreno",kcal:440,p:19,h:76,l:9},com:{n:"Comida",kcal:840,p:36,h:135,l:17},cen:{n:"Cena",kcal:785,p:32,h:126,l:18}},
     ORDER:["des","pre","com","cen"],
     DES_B:D2.desB,COL_B:null,PRE:D2.pre,FAM:D2.fam,
     DOM:{com:D2.fam,cen:D2.ques},

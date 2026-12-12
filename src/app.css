@@ -1063,3 +1063,12 @@ label.btn{position:relative;cursor:pointer}
 /* fin F5 */
 /* tarjetas de Hoy ocultas: sin esto el resumen semanal dejaba un cuadro vacío de lunes a sábado */
 .wsum[hidden],.ieplan[hidden],.falta[hidden]{display:none}
+
+/* revisión de fin de bloque */
+.blkn{justify-content:space-between;margin:0}
+.blkn span{flex:1;text-align:center}
+.blkt td.up{color:var(--ok)}
+.blkt td.dn{color:var(--warn)}
+.blkt td small{display:block}
+.blkt td.n small{display:inline}
+.kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
