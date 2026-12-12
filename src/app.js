@@ -251,6 +251,8 @@ function mergeDocs(k,a,b){
   if(k==="best")return mergeMap(a,b,function(n,o){if(!n)return o;if(!o)return n;return (o.e||0)>(n.e||0)?o:n;});
   var nb=newerOf(a,b),nw=nb[0],ol=nb[1],out=cp(nw);
   if(k==="weights"){var m={};(ol.e||[]).forEach(function(x){m[x[0]]=x;});(nw.e||[]).forEach(function(x){m[x[0]]=x;});out.e=Object.keys(m).sort().map(function(d){return cp(m[d]);});}
+  /* planes si-entonces: se juntan por semana para no perder lo escrito en otro equipo (gana la copia más reciente en la misma semana) */
+  else if(k==="cfg"&&(ol.ie||nw.ie)){var ie={};[ol.ie||{},nw.ie||{}].forEach(function(x){Object.keys(x).forEach(function(w){ie[w]=cp(x[w]);});});out.ie=ie;}
   else if(k==="shop"){Object.keys(ol).forEach(function(mi){if(mi!=="_t"&&!out[mi])out[mi]=cp(ol[mi]);});}
   out._t=Math.max(a._t||0,b._t||0);
   return out;
@@ -290,7 +292,7 @@ function connect(){
       if(!id){fail();return;}
       var col=db.collection("data/users/"+id);
       var from=iso(addD(mondayOf(TODAY),-21));
-      return Promise.all([col.doc("weights").get(),col.doc("best").get(),col.doc("last").get(),col.doc("shop").get(),col.doc("cfg").get(),col.doc("tanita").get(),col.where("day",">=",from).get()]).then(function(res){
+      return Promise.all([col.doc("weights").get(),col.doc("best").get(),col.doc("last").get(),col.doc("shop").get(),col.doc("cfg").get(),col.doc("tanita").get(),col.doc("medidas").get(),col.where("day",">=",from).get()]).then(function(res){
         clearTimeout(tm);connecting=false;
         var push=[];
         function merge(k,snap){
@@ -299,9 +301,9 @@ function connect(){
           S.cache[k]=out;lsSet(k,out);
           if(!rem||JSON.stringify(out)!==JSON.stringify(rem))push.push(k);
         }
-        ["weights","best","last","shop","cfg","tanita"].forEach(function(k,i){merge(k,res[i]);});
+        ["weights","best","last","shop","cfg","tanita","medidas"].forEach(function(k,i){merge(k,res[i]);});
         var seen={};
-        res[6].docs.forEach(function(sn){seen[sn.id]=1;merge(sn.id,sn);});
+        res[7].docs.forEach(function(sn){seen[sn.id]=1;merge(sn.id,sn);});
         for(var i=-21;i<=7;i++){var k=dk(addD(TODAY,i));if(!seen[k]&&lsGet(k))merge(k,null);}
         var L=S.cache.last,lchg=false;
         if(L)push.forEach(function(k){
@@ -1492,8 +1494,6 @@ function renderProgreso(){pgSegUI();
   var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
 }
 var fmtI=new Intl.NumberFormat("es-MX",{maximumFractionDigits:0});
-/* ===== composición corporal (Tanita): todas las mediciones viven en el doc "tanita" (cifrado al sincronizar).
-   Ninguna medición va escrita en el código: el repo es público. La primera de la lista es el punto de partida. ===== */
 /* ===== F4 · medidas de cintura y brazo cada 4 semanas ===== */
 /* doc "medidas": {e:{"YYYY-MM-DD":{ci,br,_t}}}; una entrada borrada es {del:1,_t} */
 function cmDoc(){var M=JSON.parse(JSON.stringify(sget("medidas")||{e:{}}));if(!M.e||typeof M.e!=="object")M.e={};return M;}
@@ -1544,6 +1544,8 @@ function wsumMedHTML(){return cmDueOn(TODAY)?'<p class="small"><b>Toca medir cin
 $("wsum").addEventListener("click",function(e){var a=e.target.closest("[data-cmgo]");if(!a)return;e.preventDefault();setPgSeg("cu");show("progreso");var c=$("pgcm");if(c)c.scrollIntoView({block:"start"});});
 function medAv(d,add){if(d.getDay()===0&&cmDueOn(d))add(mins(sueOf(d)[0])+20,"medidas","Toca medir cintura y brazo","Cada 4 semanas, en ayunas y antes de desayunar. Anótalo en Progreso → Cuerpo.");}
 /* ===== fin F4 ===== */
+/* ===== composición corporal (Tanita): todas las mediciones viven en el doc "tanita" (cifrado al sincronizar).
+   Ninguna medición va escrita en el código: el repo es público. La primera de la lista es el punto de partida. ===== */
 
 var TGOAL={kg:[72,74],mm:[57,58],gp:[15,18]};
 var tanSel=null,tanForm=false;
