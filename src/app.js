@@ -2268,6 +2268,8 @@ function avBuild(){
     faltaAv(d,add);medAv(d,add);ieAv(d,add);
     if(wqDay(d)&&!W.some(function(r){return r[0]===id;}))add(des-25,"peso","Pésate hoy","En ayunas, después de ir al baño. Anótalo en Hoy");
   })(addD(TODAY,i));}
+  /* aviso de prueba (Ajustes → Avisos): sale una sola vez, un minuto después de tocar el botón */
+  var tst=+ghGet("avtest")||0;if(tst>now&&tst-now<15*60000)out.push({at:tst,tag:"prueba-"+tst,t:"Aviso de prueba",b:"Si ves esto, tus avisos ya llegan a este celular."});
   out.sort(function(a,b){return a.at-b.at;});
   return {v:1,items:out};
 }
@@ -2313,7 +2315,7 @@ function avCard(){
   if(!avOn())return h+'<p class="small muted">Te aviso tus comidas, la creatina, 30 min antes del gym, el medicamento y los días de pesarte. Si ya lo marcaste, no te llega.</p><div class="gbtns"><button class="btn pri" type="button" data-av="on">Activar avisos</button></div>'+code+'</div>';
   return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero el permiso está apagado en Ajustes)':'')+'</p>'+
     '<p class="small muted">Si todavía no te llega ninguno, falta un paso que se hace una sola vez:</p>'+code+
-    avEncHTML()+'<div class="gbtns"><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
+    avEncHTML()+'<p class="small muted">Para comprobar que te llegan, manda uno de prueba y cierra la app: llega en menos de 5 minutos. Si no llega, toca "Apagar avisos aquí", cierra la app por completo, ábrela otra vez y toca "Activar avisos".</p><div class="gbtns"><button class="btn pri" type="button" data-av="test">Mandar aviso de prueba</button><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
 }
 function avEncHTML(){
   var kbox='<div class="ghf"><input readonly value="" aria-label="Llave de los avisos" id="avkey" placeholder="Toca Mostrar"><button class="btn ghost" type="button" data-av="key">Mostrar y copiar</button></div>'+
@@ -2324,6 +2326,7 @@ function avEncHTML(){
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-av]");if(!b)return;var a=b.dataset.av;
   if(a==="on")avEnable();
+  else if(a==="test"){if(!ghOn()){toast("Primero conecta tu GitHub arriba");return;}ghSet("avtest",String(Date.now()+60000));ghSync();toast("Listo: cierra la app y espera hasta 5 minutos");}
   else if(a==="enc")avEnable(true);
   else if(a==="key"){avKey().then(function(K){var i=$("avkey");if(i)i.value=K.raw;return navigator.clipboard?navigator.clipboard.writeText(K.raw):Promise.reject();}).then(function(){toast("Llave copiada");},function(){var i=$("avkey");if(i&&i.value){i.select();toast("Selecciona y copia la llave");}else toast("No pude sacar la llave. ¿Está conectado GitHub?");});}
   else if(a==="copy"){var v=ghGet("id");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Código copiado");},function(){$("avid").select();toast("Selecciona y copia el código");});}

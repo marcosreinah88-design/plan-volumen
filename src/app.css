@@ -1061,3 +1061,5 @@ label.btn{position:relative;cursor:pointer}
 .iechips .btn{white-space:normal;text-align:left;line-height:1.3}
 .ief .btn.pri{justify-self:start}
 /* fin F5 */
+/* tarjetas de Hoy ocultas: sin esto el resumen semanal dejaba un cuadro vacío de lunes a sábado */
+.wsum[hidden],.ieplan[hidden],.falta[hidden]{display:none}
