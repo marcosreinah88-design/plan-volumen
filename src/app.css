@@ -1019,3 +1019,7 @@ label.btn{position:relative;cursor:pointer}
 .chart .pzb text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 .rec li.pzl{color:var(--muted);font-size:.75rem;border-style:dashed}
 .pzrec{color:var(--muted)}.pzrec b{color:var(--fg)}
+/* F2 */
+.card.falta{border-left:4px solid var(--gym)}
+.falta-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* fin F2 */
