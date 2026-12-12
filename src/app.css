@@ -1035,3 +1035,13 @@ label.btn{position:relative;cursor:pointer}
 .mrw.ok .mtr i{background:var(--ok)}
 .mtr em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--muted)}
 /* fin F3 */
+/* F4 */
+#pgcm .cmf{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+#pgcm .cmf label{display:grid;gap:4px;min-width:0}
+#pgcm .cmf label small{font-size:.75rem;color:var(--muted);line-height:1.25}
+#pgcm .cmf .cmfd{grid-column:1/-1}
+#pgcm .cmf input{padding:10px 12px;font-family:var(--display);font-weight:800;font-size:1.2rem;min-width:0;width:100%}
+#pgcm .cmf input[type=date]{font-family:var(--mono);font-weight:500;font-size:1rem}
+#pgcm .cmf .btn{grid-column:1/-1;min-height:44px}
+#pgcm .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* fin F4 */
