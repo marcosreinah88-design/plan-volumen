@@ -1346,10 +1346,55 @@ function renderProgreso(){pgSegUI();
 var fmtI=new Intl.NumberFormat("es-MX",{maximumFractionDigits:0});
 /* ===== composición corporal (Tanita): todas las mediciones viven en el doc "tanita" (cifrado al sincronizar).
    Ninguna medición va escrita en el código: el repo es público. La primera de la lista es el punto de partida. ===== */
-/* ===== F4 · medidas de cintura y brazo cada 4 semanas (pendiente) ===== */
-function renderMedidas(){var el=$("pgcm");if(el)el.innerHTML="";}
-function wsumMedHTML(){return "";}
-function medAv(d,add){}
+/* ===== F4 · medidas de cintura y brazo cada 4 semanas ===== */
+/* doc "medidas": {e:{"YYYY-MM-DD":{ci,br,_t}}}; una entrada borrada es {del:1,_t} */
+function cmDoc(){var M=JSON.parse(JSON.stringify(sget("medidas")||{e:{}}));if(!M.e||typeof M.e!=="object")M.e={};return M;}
+function cmList(){var M=cmDoc(),out=[];Object.keys(M.e).sort().forEach(function(d){var x=M.e[d];if(!x||x.del)return;out.push({d:d,ci:typeof x.ci==="number"?x.ci:null,br:typeof x.br==="number"?x.br:null});});return out;}
+function cmSave(d,x){var M=cmDoc();x._t=Date.now();M.e[d]=x;sput("medidas",M);}
+function cmDel(d){var M=cmDoc();M.e[d]={del:1,_t:Date.now()};sput("medidas",M);}
+function cmDueOn(day){var L=cmList(),last=null,k=iso(day);L.forEach(function(x){if(x.d<=k)last=x;});return !last||ddiff(day,fromIso(last.d))>=28;}
+function cmFmtD(s){var q=fromIso(s);return q.getDate()+" "+MES3[q.getMonth()];}
+function cmNum(s){s=String(s==null?"":s).replace(",",".").trim();if(s==="")return null;return /^\d+(\.\d+)?$/.test(s)?parseFloat(s):NaN;}
+function cmStat(L,key,label){var V=L.filter(function(x){return x[key]!=null;});
+  if(!V.length)return '<div class="stat"><b>—</b><span>'+label+'</span></div>';
+  var a=V[0],b=V[V.length-1],sub=label;
+  if(V.length>1&&a.d!==b.d){var df=Math.round((b[key]-a[key])*10)/10;sub=label+' · '+(df>0?'+':'')+fmt1.format(df)+' cm desde el '+cmFmtD(a.d);}
+  return '<div class="stat"><b>'+fmt1.format(b[key])+' cm</b><span>'+sub+'</span></div>';}
+function renderMedidas(){var el=$("pgcm");if(!el)return;
+  var L=cmList(),lastCi=null,lastBr=null,h='<div class="sec-h"><h3 style="font-size:1.05rem">Medidas</h3><span class="r eyebrow">cada 4 semanas</span></div>';
+  L.forEach(function(x){if(x.ci!=null)lastCi=x.ci;if(x.br!=null)lastBr=x.br;});
+  h+='<form class="wform cmf" id="cmf">'+
+    '<label class="cmfd"><small>fecha</small><input type="date" id="cmd" value="'+iso(TODAY)+'" max="'+iso(TODAY)+'" aria-label="Fecha de la medición"></label>'+
+    '<label><small>cintura cm</small><input type="number" inputmode="decimal" step="0.1" min="40" max="200" id="cmci" placeholder="'+(lastCi!=null?fmt1.format(lastCi):"80")+'" aria-label="Cintura en centímetros"></label>'+
+    '<label><small>brazo cm</small><input type="number" inputmode="decimal" step="0.1" min="15" max="70" id="cmbr" placeholder="'+(lastBr!=null?fmt1.format(lastBr):"30")+'" aria-label="Brazo en centímetros"></label>'+
+    '<button class="btn pri" type="submit">Guardar</button></form>';
+  h+='<p class="small muted">Cintura: de pie y relajado, cinta a la altura del ombligo, al final de soltar el aire normal. Brazo: el derecho, relajado y colgando, a la mitad entre el hombro y el codo. Mide siempre igual: en ayunas por la mañana, el mismo día que tu foto.</p>';
+  if(L.length){
+    var last=L[L.length-1];
+    h+='<div class="kpis">'+cmStat(L,"ci","cintura")+cmStat(L,"br","brazo")+'</div>';
+    h+=cmDueOn(TODAY)?'<p class="small"><b>Toca medir hoy</b></p>':'<p class="small">Próxima medición: <b>'+cmFmtD(iso(addD(fromIso(last.d),28)))+'</b></p>';
+    h+='<p class="small muted">Si el brazo sube y la cintura casi no se mueve, lo que subes es sobre todo músculo. Si la cintura sube más rápido que el brazo, revisa tu ritmo de peso en Resumen.</p>';
+    h+='<details><summary class="small" style="cursor:pointer;color:var(--muted)">Ver mediciones ('+L.length+')</summary><ul class="rec">'+L.slice().reverse().map(function(x){var q=fromIso(x.d);return '<li><span>'+q.getDate()+' '+MES3[q.getMonth()]+' '+q.getFullYear()+'</span><span>cintura '+(x.ci!=null?fmt1.format(x.ci):"—")+' · brazo '+(x.br!=null?fmt1.format(x.br):"—")+' <button type="button" class="btn ghost sm" data-cmdel="'+esc(x.d)+'" aria-label="Borrar medición del '+esc(x.d)+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul></details>';
+  } else {
+    h+='<p class="small muted">Aún no hay medidas guardadas.</p>';
+  }
+  el.innerHTML=h;}
+$("pgcm").addEventListener("submit",function(e){
+  if(e.target.id!=="cmf")return;e.preventDefault();
+  var dv=($("cmd").value||"").trim(),ci=cmNum($("cmci").value),br=cmNum($("cmbr").value);
+  if(ci===null&&br===null){toast("Escribe la cintura o el brazo en cm, por ejemplo 81.5");return;}
+  if(ci!==null&&!(ci>=40&&ci<=200)){toast("Escribe la cintura en cm, por ejemplo 81.5");return;}
+  if(br!==null&&!(br>=15&&br<=70)){toast("Escribe el brazo en cm, por ejemplo 31.5");return;}
+  if(!/^\d{4}-\d\d-\d\d$/.test(dv)||iso(fromIso(dv))!==dv||dv>iso(TODAY)){toast("Elige una fecha de hoy o anterior");return;}
+  var prev=cmDoc().e[dv]||{},x={};
+  if(ci!==null)x.ci=Math.round(ci*10)/10;else if(typeof prev.ci==="number"&&!prev.del)x.ci=prev.ci;
+  if(br!==null)x.br=Math.round(br*10)/10;else if(typeof prev.br==="number"&&!prev.del)x.br=prev.br;
+  cmSave(dv,x);renderMedidas();toast("Medidas guardadas");
+});
+$("pgcm").addEventListener("click",function(e){var b=e.target.closest("[data-cmdel]");if(!b)return;cmDel(b.dataset.cmdel);renderMedidas();toast("Medición borrada");});
+function wsumMedHTML(){return cmDueOn(TODAY)?'<p class="small"><b>Toca medir cintura y brazo</b> (cada 4 semanas). <a href="#" data-cmgo="1">Anotar medidas</a></p>':"";}
+$("wsum").addEventListener("click",function(e){var a=e.target.closest("[data-cmgo]");if(!a)return;e.preventDefault();setPgSeg("cu");show("progreso");var c=$("pgcm");if(c)c.scrollIntoView({block:"start"});});
+function medAv(d,add){if(d.getDay()===0&&cmDueOn(d))add(mins(sueOf(d)[0])+20,"medidas","Toca medir cintura y brazo","Cada 4 semanas, en ayunas y antes de desayunar. Anótalo en Progreso → Cuerpo.");}
 /* ===== fin F4 ===== */
 
 var TGOAL={kg:[72,74],mm:[57,58],gp:[15,18]};
