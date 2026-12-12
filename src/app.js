@@ -1218,8 +1218,47 @@ function musSVG(m,big){
     '<g>'+front+'</g><g transform="translate(110,0)">'+back+'</g>'+(big?'<text x="50" y="210" class="mt">Frente</text><text x="160" y="210" class="mt">Espalda</text>':'')+'</svg>';
 }
 function musTxt(m){if(!m)return "";return '<span class="mtx2"><b>'+m.p.map(function(k){return MUSN[k];}).join(", ")+'</b>'+(m.s.length?' · ayudan '+m.s.map(function(k){return MUSN[k];}).join(", "):'')+'</span>';}
-/* ===== F3 · series por músculo a la semana (pendiente) ===== */
-function renderMus(){var el=$("pgmus");if(el)el.innerHTML="";}
+/* ===== F3 · series por músculo a la semana ===== */
+var MUSG=[["Pecho",["pecS","pec"]],["Espalda",["lat","rom"]],["Hombro frontal",["dA"]],["Hombro lateral",["dL"]],["Hombro posterior",["dP"]],["Bíceps",["bic","brq"]],["Tríceps",["tri"]],["Cuádriceps",["cua"]],["Isquiotibiales",["isq"]],["Glúteos",["glu"]],["Pantorrilla",["gem","sol"]],["Abdomen",["abs","obl"]]];
+var musWk=0;
+/* 1 si el ejercicio trabaja el grupo, 0.5 si solo lo ayuda, 0 si no lo toca */
+function musW(m,g){var i;for(i=0;i<m.p.length;i++){if(g.indexOf(m.p[i])>=0)return 1;}for(i=0;i<m.s.length;i++){if(g.indexOf(m.s[i])>=0)return 0.5;}return 0;}
+function musIdMap(G,map){Object.keys(G).forEach(function(k){if(!G[k]||!G[k].ex)return;G[k].ex.forEach(function(e){map[exId(e)]=e;if(e.alt)map[exId(e.alt)]=e.alt;if(e._base)map[exId(e._base)]=e._base;});});return map;}
+function musData(mon){
+  var planned=[],done=[],gi,i,d,k,cap,map,dd;
+  for(gi=0;gi<MUSG.length;gi++){planned.push(0);done.push(0);}
+  for(i=0;i<7;i++){
+    d=addD(mon,i);k=planKey(d);
+    if(k){cap=capFor(d);exList(k,d).forEach(function(e){var n=Math.min(nsets(e.sr),cap),m=musOf(e);if(m)MUSG.forEach(function(g,j){planned[j]+=n*musW(m,g[1]);});});}
+  }
+  map=musIdMap(GDat(addD(mon,6)),musIdMap(GDat(mon),{}));
+  for(i=0;i<7;i++){
+    d=addD(mon,i);if(ddiff(d,TODAY)>0)continue;
+    dd=sget(dk(d));
+    if(dd&&dd.s)Object.keys(dd.s).forEach(function(id){
+      var n=(dd.s[id]||[]).filter(rowDone).length,e=map[id],m=e&&musOf(e);
+      if(n&&m)MUSG.forEach(function(g,j){done[j]+=n*musW(m,g[1]);});
+    });
+  }
+  return {planned:planned,done:done};
+}
+function renderMus(){
+  var el=$("pgmus");if(!el)return;
+  var mon=addD(mondayOf(TODAY),7*musWk),end=addD(mon,6),r=musData(mon),P=r.planned,D=r.done,scale=12,rows="";
+  MUSG.forEach(function(g,gi){scale=Math.max(scale,P[gi],D[gi]);});
+  MUSG.forEach(function(g,gi){
+    var p=P[gi],dn=D[gi];if(!p&&!dn)return;
+    var txt=fmt1.format(dn)+" / "+fmt1.format(p)+" series";
+    rows+='<div class="mrw'+(dn>=10?' ok':'')+'"><div class="mrn"><span>'+esc(g[0])+'</span><b>'+esc(txt)+'</b></div>'+
+      '<div class="mtr" role="img" aria-label="'+esc(g[0]+": "+txt+". Meta de 10 series.")+'"><i style="width:'+(dn/scale*100)+'%"></i><em style="left:'+(10/scale*100)+'%"></em></div></div>';
+  });
+  if(!rows)rows='<p class="small muted">Aún no hay series planeadas ni hechas en esta semana.</p>';
+  el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Series por músculo</h3><span class="r eyebrow">'+mon.getDate()+'–'+end.getDate()+' '+MES3[end.getMonth()]+'</span></div>'+
+    '<div class="seg" role="group" aria-label="Semana de series por músculo"><button type="button" data-muswk="0" aria-pressed="'+(musWk===0)+'">Esta semana</button><button type="button" data-muswk="-1" aria-pressed="'+(musWk===-1)+'">La pasada</button></div>'+
+    '<div class="mus-l">'+rows+'</div>'+
+    '<p class="small muted">Los ejercicios que solo ayudan cuentan como media serie (por ejemplo, el press de banca suma media serie de tríceps). La línea marca 10 series por semana: con más series semanales por músculo el crecimiento tiende a ser mayor (Schoenfeld 2017; Pelland 2024), siempre que te recuperes bien.</p>';
+}
+$("pgmus").addEventListener("click",function(e){var b=e.target.closest("[data-muswk]");if(!b)return;musWk=+b.dataset.muswk;renderMus();});
 /* ===== fin F3 ===== */
 
 function openLB(e){
