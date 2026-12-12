@@ -279,17 +279,49 @@
     tort:{t:"Tortitas de atún en caldillo",d:"La mezcla de las croquetas (60 g de atún, 2 papas grandes, cebolla y pimiento) en 4 tortitas planas doradas en air fryer con 1 cdita de aceite, servidas en caldillo de jitomate. Con 1 taza de brócoli y 2 tortillas de harina.",k:805,p:35},
     salmon:{t:"Salmón al ajo con arroz",d:"90 g de filete de salmón (crudo) con ajo y limón, en air fryer a 200 °C 10–12 min, sin aceite porque el salmón trae su propia grasa. Con 1¾ tazas de arroz, 1 taza de brócoli y 2 tortillas de harina.",tip:"El salmón congelado en filetes suele salir más barato que el fresco.",k:850,p:36}
   };
-  D2.chiliRes={t:"Chili de reserva con arroz",d:"La porción de reserva del congelador (descongélala desde la mañana): 1½ tazas de chili, 2 tazas de arroz y 1 tortilla de harina.",k:840,p:35};
+  /* menú C (pedido por Marcos el 12 dic 2026): sin huevo ni salmón (el salmón ya va en el B y es máx 1 vez por semana) */
+  D2.pic={t:"Picadillo con arroz",d:"1¼ tazas de picadillo (85 g de res molida 90/10 cruda con ½ papa grande y calabacita en cubitos, jitomate y cebolla, en 1 cdita de aceite), 1¾ tazas de arroz y 1 tortilla de harina.",k:820,p:32};
+  D2.teri={t:"Pollo teriyaki con brócoli y arroz",d:"80 g de pechuga (cruda) en cubos dorada en 2 cditas de aceite y bañada en salsa teriyaki casera (1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena), con 1 taza de brócoli y 2½ tazas de arroz.",k:805,p:34};
+  D2.albon={t:"Albóndigas en chipotle con arroz",d:"6 albóndigas chicas (85 g de res molida cruda amarrada con 1 cda de avena, sin huevo) en ¾ de taza de salsa de jitomate con chipotle, con 2¼ tazas de arroz, ½ taza de calabacita y 1 tortilla de harina.",k:825,p:33};
+  D2.burr={t:"Burritos de picadillo y frijol",d:"2 burritos con tortillas de harina grandes: ¼ de taza de frijoles refritos, 30 g de res (cruda) hecha picadillo y 10 g de queso Oaxaca cada uno. 1 min por lado en el comal o la air fryer. De postre, 1 manzana.",tip:"Envueltos en aluminio aguantan 3 días en el refri; también se congelan.",k:790,p:36};
+  D2.patun={t:"Pasta con atún en salsa de jitomate",d:"3 tazas de pasta cocida (≈ 150 g seca) con 70 g de atún escurrido, ¾ de taza de salsa de jitomate natural, champiñones y pimiento salteados en 1 cdita de aceite y 1 cdita de parmesano (5 g). De postre, 1 manzana.",k:845,p:42};
+  function C3STEPS(dia){var mie=dia==="miércoles";return [
+    ["0:00","Arroz.","2¼ tazas de arroz crudo con 4½ tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 6½ tazas."],
+    ["0:05","Pasta.","Cuece 150 g de pasta en agua con sal 9–10 min, escúrrela y revuélvela con 1 cdita de aceite."],
+    ["0:05","Picadillo.","2 cditas de aceite, ½ cebolla y 1 ajo picados. Dora 205 g de res molida 90/10 por 6 min. Agrega 1 papa grande y 1 calabacita en cubitos chicos, 1 jitomate picado, sal y comino; tapa 15 min hasta que la papa esté suave. Aparta 1¼ tazas para la comida "+(mie?"del jueves":"del lunes")+"; lo demás va en los burritos."],
+    ["0:15","Albóndigas en chipotle.","Mezcla 85 g de res molida con 1 cda de avena, ajo en polvo, sal y 1 cda de agua; forma 6 albóndigas. Licúa 2 jitomates con 1 chipotle y ¼ de cebolla, hiérvelo 5 min con ½ cdita de aceite y mete las albóndigas 15 min tapado."],
+    ["0:25","Pollo teriyaki.","Dora 80 g de pechuga en cubos en 2 cditas de aceite 6 min. Agrega 1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena disuelta en ¼ de taza de agua; 3 min hasta que espese. Cuece 1 taza de brócoli en el micro 3 min."],
+    ["0:35","Pasta con atún.","Licúa 2 jitomates con ajo; hiérvelo 8 min con 1 cdita de aceite, ½ taza de champiñones y pimiento picados. Mezcla con 70 g de atún y la pasta."],
+    ["0:45","Burritos.","Calienta 4 tortillas grandes. A cada una: ¼ de taza de frijoles refritos, picadillo y 10 g de Oaxaca. Enróllalas y envuélvelas en aluminio (2 por cena)."],
+    ["0:55","Porciona y enfría.","Todo va al refri: se come antes de que pasen 3 días. Extiende el arroz en un refractario y mételo al refri antes de 1 hora."],
+    ["1:10","Listo.",""]];}
+  function C3STORE(dd,w){return [["Picadillo · 1 porción",dd[0],w],["Burritos · 4",dd[0]+" y "+dd[2].toLowerCase()+" (2 cada cena)",w],["Teriyaki con brócoli",dd[1],w],["Pasta con atún",dd[1],w],["Albóndigas en chipotle",dd[2],w],["Arroz · ≈ 6½ tazas","1¾ "+dd[0].toLowerCase()+", 2½ "+dd[1].toLowerCase()+" y 2¼ "+dd[2].toLowerCase(),w]];}
+  function C3SHOP(h2){var cg=h2?"congélala hasta el martes":"";return [
+    ["Proteína",[["Res molida 90/10",290,"g",cg],["Pechuga de pollo sin piel",80,"g",cg],["Atún en agua",1,"lata"],["Queso Oaxaca",40,"g"],["Queso parmesano",5,"g"]]],
+    ["Cereales y tubérculos",[["Arroz",420,"g"],["Pasta",150,"g"],["Papa grande",1,""],["Tortillas de harina grandes (burrito)",4,""],["Tortillas de harina chicas",2,"","congela en bolsas de 5"]]],
+    ["Leguminosas",[["Frijoles refritos",1,"taza"]]],
+    ["Fruta y verdura",[["Manzana",3,""],["Jitomate",5,""],["Cebolla",2,""],["Pimiento",1,""],["Calabacita",2,""],["Champiñones",100,"g"],["Brócoli",1,"taza"]]],
+    ["Grasas y sazón",[["Chipotle en lata"],["Salsa de soya y maicena"]]]];}
   var BASIC2=["Leche descremada o deslactosada light, 5 L","Plátanos, 14","Avena en hojuela, 500 g","Crema de cacahuate natural, 1 frasco","Miel","Pan integral o pan tostado, 1 paquete","Proteína Isopure (7 scoops a la semana)","Yogur griego natural, 1 bote chico"];
   var N2={id:2,cut:new Date(2026,11,13),
     T:{des:{n:"Desayuno",kcal:850,p:59,h:110,l:24},pre:{n:"Pre-entreno",kcal:440,p:19,h:76,l:9},com:{n:"Comida",kcal:840,p:36,h:135,l:17},cen:{n:"Cena",kcal:785,p:32,h:126,l:18}},
     ORDER:["des","pre","com","cen"],
     DES_B:D2.desB,COL_B:null,PRE:D2.pre,FAM:D2.fam,
     DOM:{com:D2.fam,cen:D2.ques},
-    WED_BASE:"",bat:false,batchMin:105,wedT:"Cocina del miércoles",wedMin:35,wedH:"20:30",
-    lab:function(i){return "AB".charAt(i);},
-    /* semana del lunes 14 dic 2026 = Menú A; el domingo ya cuenta como la semana siguiente (día de batch) */
-    weekMenu:function(d){var base=new Date(2026,11,14),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),diff=Math.round((x-base)/864e5);if(x.getDay()===0)diff+=1;var w=Math.floor(diff/7);return ((w%2)+2)%2;},
+    WED_BASE:"",bat:false,wedT:"Cocina del miércoles",wedH:"16:00",
+    lab:function(i){return "ABC".charAt(i);},
+    /* pares que rotan (elegido por Marcos el 12 dic 2026): [lunes a miércoles, jueves a sábado]. Semana del lun 14 dic 2026 = A+B,
+       luego C+A, luego B+C. Cada menú sale en 2 de cada 3 semanas y nunca se repite dentro de la misma semana.
+       El domingo ya cuenta como la semana siguiente (día de batch). */
+    PAIRS:[[0,1],[2,0],[1,2]],
+    weekIdx:function(d){var base=new Date(2026,11,14),x=new Date(d.getFullYear(),d.getMonth(),d.getDate()),diff=Math.round((x-base)/864e5);if(x.getDay()===0)diff+=1;return Math.floor(diff/7);},
+    pairIdx:function(d){var w=this.weekIdx(d);return ((w%3)+3)%3;},
+    weekPair:function(d){return this.PAIRS[this.pairIdx(d)];},
+    /* el menú que toca ese día: jueves, viernes y sábado son de la segunda mitad */
+    weekMenu:function(d){var P=this.weekPair(d),g=d.getDay();return g>=4?P[1]:P[0];},
+    /* la cena del domingo (quesadillas) también va en la lista del súper de la semana */
+    SUN:[["Proteína",[["Jamón de pavo",2,"rebanadas"],["Queso Oaxaca",35,"g"]]],["Cereales y tubérculos",[["Tortillas de harina chicas",6,"","congela en bolsas de 5"]]],["Fruta y verdura",[["Champiñones",100,"g"],["Pimiento",1,""],["Manzana",1,""]]]],
+    BASIC:BASIC2,
     HRS:{
       LM:{des:"6:15",pre:"10:30",com:"13:45",cen:"18:15"},
       MJ:{des:"6:15",pre:"8:45",com:"12:15",cen:"18:30"},
@@ -313,59 +345,82 @@
       VD:{com:"comida familiar: sirve tu plato con la guía"}
     },
     HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"}},
+    /* 3 menús; cada semana se usan 2 (regla de Marcos, 12 dic 2026): lunes a miércoles uno (batch del domingo, h1)
+       y jueves a sábado otro (cocina del miércoles, h2). Nunca un menú solo ni los 3 en la misma semana.
+       shop: [nombre, cantidad, unidad, nota]; la lista de la semana suma los mismos productos de las dos mitades. */
     MENUS:[
     {n:"Chili y tinga",short:"Chili con carne, tinga de pollo, croquetas de atún, quesadillas y molletes",des:D2.des,
-     dom:{cen:D2.chiliRes},
      days:{lun:{com:D2.chili,cen:D2.tostTinga},mar:{com:D2.bowlTinga,cen:D2.ques},mie:{com:D2.papasChili,cen:D2.croq},
            jue:{com:D2.bowlTinga,cen:D2.croq},vie:{com:D2.chili,cen:D2.ques},sab:{com:D2.bistec,cen:D2.moll}},
-     steps:[
-      ["0:00","Arroz.","4¼ tazas de arroz crudo con 8½ tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 12¾ tazas."],
-      ["0:05","Pollo para la tinga.","200 g de pechuga en agua con cebolla, ajo y sal. 20 min a hervor suave."],
-      ["0:10","Chili con carne.","1 cda de aceite, 1 cebolla, 2 pimientos y 3 ajos picados. Dora 280 g de res molida 90/10 por 8 min. Agrega 1 lata de jitomate triturado (800 g), 2 cdas de chile en polvo, 1 cdita de comino, orégano, sal y 2 tazas de frijoles cocidos escurridos. 25 min a fuego bajo. Salen 4 porciones de 1½ tazas."],
-      ["0:15","Papas.","Cuece 2 papas grandes en el micro (8–10 min, picadas con tenedor) para las papas con chili del miércoles."],
-      ["0:35","Tinga.","Acitrona 2 cebollas en rajas en 1 cda de aceite. Licúa 4 jitomates con 2 chipotles de lata y agrégalos; 10 min. Deshebra el pollo y mézclalo."],
-      ["0:50","Porciona.","Chili: lunes y miércoles al refri; viernes y 1 de reserva al congelador. Tinga en 3 porciones (la del lunes un poco más chica): lunes y martes al refri, jueves al congelador."],
-      ["1:15","Enfría y guarda.","Extiende el arroz en un refractario y mételo al refri antes de 1 hora. La comida cocida dura 3–4 días en el refri."],
-      ["1:30","Listo.",""]],
-     store:[["Chili · 4 porciones","2 (lunes y miércoles)","2 (viernes y reserva del domingo)"],
-            ["Tinga · 3 porciones","Lunes y martes","Jueves"],
-            ["Papas cocidas · 2","Miércoles",""],
-            ["Arroz · ≈ 12¾ tazas","3¼ (lunes) y 2¼ (martes)","2¼ (jueves), 2 (viernes) y 2½ (sábado)"]],
-     wed:"Croquetas para hoy y mañana: machaca 4 papas grandes cocidas en el micro con 120 g de atún escurrido (≈ 1⅓ latas grandes), cebolla y pimiento picados, sal y pimienta. Forma 10–12 croquetas y hazlas en la air fryer a 200 °C 12 min con 2 cditas de aceite. Pasa al refri el chili del viernes y la tinga del jueves.",
-     shop:[
-      ["Desayuno y pre-entreno",BASIC2],
-      ["Proteína",["Res molida 90/10, 300 g","Bistec de res delgado, 1 (≈ 75 g)","Pechuga de pollo sin piel, 200 g","Atún en agua, 2 latas grandes","Jamón de pavo, 1 paquete (10 rebanadas)","Queso mozzarella, 50 g","Queso panela, 100 g","Queso Oaxaca, 100 g"]],
-      ["Cereales y tubérculos",["Arroz, 1 kg","Papa, 1.5 kg (≈ 7 grandes)","Tortillas de harina chicas, 25 (congela en bolsas de 5)","Tostadas horneadas, 1 paquete","Bolillos, 2"]],
-      ["Leguminosas",["Frijoles enteros cocidos, 2 bolsas","Frijoles refritos, 1 bolsa chica"]],
-      ["Fruta y verdura",["Manzanas, 4","Jitomate, 8","Jitomate triturado, 1 lata de 800 g","Cebolla, 4","Pimiento, 4","Calabacita, 3","Champiñones, 250 g","Brócoli, 1 pieza grande","Chile serrano, ajo y limones"]],
-      ["Grasas y sazón",["Aceite de canola u oliva","Chipotle en lata","Chile en polvo, comino, orégano","Salsa roja sin aguacate"]]]},
+     h1:{min:75,steps:[
+      ["0:00","Arroz.","2 tazas de arroz crudo con 4 tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 6 tazas."],
+      ["0:05","Pollo y papas.","130 g de pechuga en agua con cebolla, ajo y sal, 20 min a hervor suave. Mientras, cuece 4 papas grandes en el micro en 2 tandas (8–10 min, picadas con tenedor)."],
+      ["0:10","Chili con carne (2 porciones).","2 cditas de aceite, ½ cebolla, 1 pimiento y 2 ajos picados. Dora 140 g de res molida 90/10 por 8 min. Agrega 1 lata chica de jitomate triturado (400 g), 1 cda de chile en polvo, ½ cdita de comino, orégano, sal y 1 taza de frijoles cocidos escurridos. 20 min a fuego bajo."],
+      ["0:35","Tinga.","Acitrona 1 cebolla en rajas en 2 cditas de aceite. Licúa 2 jitomates con 1–2 chipotles de lata y agrégalos; 10 min. Deshebra el pollo y mézclalo. 2 porciones: la del lunes un poco más chica."],
+      ["0:50","Croquetas para el miércoles.","Machaca 2 de las papas con 60 g de atún escurrido, cebolla y pimiento picados, sal y pimienta. Forma 5–6 croquetas y guárdalas crudas; el miércoles van a la air fryer 12 min."],
+      ["1:00","Porciona y enfría.","Todo va al refri: se come antes de que pasen 3 días. Extiende el arroz en un refractario y mételo al refri antes de 1 hora."],
+      ["1:15","Listo.",""]],
+      store:[["Chili · 2 porciones","Lunes y miércoles","Refri"],["Tinga · 2 porciones","Lunes y martes","Refri"],["Papas cocidas · 2","Miércoles (papas con chili)","Refri"],["Croquetas crudas","Miércoles","Refri"],["Arroz · ≈ 6 tazas","3¼ lunes y 2¼ martes","Refri"]],
+      shop:[
+       ["Proteína",[["Res molida 90/10",140,"g"],["Pechuga de pollo sin piel",130,"g"],["Atún en agua",1,"lata"],["Jamón de pavo",2,"rebanadas"],["Queso Oaxaca",35,"g"],["Queso panela",40,"g"]]],
+       ["Cereales y tubérculos",[["Arroz",400,"g"],["Papa grande",4,""],["Tortillas de harina chicas",11,"","congela en bolsas de 5"],["Tostadas horneadas",5,""]]],
+       ["Leguminosas",[["Frijoles enteros cocidos",1,"taza"]]],
+       ["Fruta y verdura",[["Manzana",2,""],["Jitomate",2,""],["Jitomate triturado, lata de 400 g",1,""],["Cebolla",2,""],["Pimiento",3,""],["Calabacita",1,""],["Champiñones",100,"g"],["Brócoli",1,"taza"]]],
+       ["Grasas y sazón",[["Chipotle en lata"],["Chile en polvo, comino, orégano"]]]]},
+     h2:{min:60,steps:[
+      ["0:00","Arroz.","2¼ tazas de arroz crudo con 4½ tazas de agua, 1 cdita de aceite y sal. Salen ≈ 6¾ tazas (jueves, viernes y sábado)."],
+      ["0:05","Pollo y papas.","70 g de pechuga a hervir 20 min con cebolla y sal. Cuece 2 papas grandes en el micro."],
+      ["0:10","Chili (1 porción).","1 cdita de aceite, ¼ de cebolla, ½ pimiento y 1 ajo. Dora 70 g de res molida 6 min; agrega 2 jitomates licuados, ½ cda de chile en polvo, comino, sal y ½ taza de frijoles. 15 min."],
+      ["0:25","Tinga (1 porción).","½ cebolla en rajas en 1 cdita de aceite, 1 jitomate licuado con 1 chipotle, 8 min, y el pollo deshebrado."],
+      ["0:35","Croquetas para mañana.","Machaca las 2 papas con 60 g de atún, cebolla y pimiento. 5–6 croquetas en la air fryer a 200 °C 12 min con 2 cditas de aceite."],
+      ["0:50","Porciona y enfría.","Tinga y croquetas para el jueves, chili para el viernes, arroz en 3 tuppers. El sábado el bistec y los molletes se hacen al momento (15 min)."],
+      ["1:00","Listo.",""]],
+      store:[["Tinga y croquetas","Jueves","Refri"],["Chili · 1 porción","Viernes","Refri"],["Arroz · ≈ 6¾ tazas","2¼ jueves, 2 viernes y 2½ sábado","Refri"],["Bistec crudo","Pásalo al refri el jueves en la noche","Congelador desde el domingo"]],
+      shop:[
+       ["Proteína",[["Res molida 90/10",70,"g","congélala hasta el martes"],["Bistec de res delgado",75,"g","congélalo hasta el jueves"],["Pechuga de pollo sin piel",70,"g","congélala hasta el martes"],["Atún en agua",1,"lata"],["Jamón de pavo",3,"rebanadas"],["Queso Oaxaca",35,"g"],["Queso panela",40,"g"],["Queso mozzarella",30,"g"]]],
+       ["Cereales y tubérculos",[["Arroz",420,"g"],["Papa grande",2,""],["Tortillas de harina chicas",11,"","congela en bolsas de 5"],["Bolillos",2,""]]],
+       ["Leguminosas",[["Frijoles enteros cocidos",0.5,"taza"],["Frijoles refritos",0.5,"taza"]]],
+       ["Fruta y verdura",[["Manzana",2,""],["Jitomate",6,""],["Cebolla",2,""],["Pimiento",2,""],["Calabacita",1,""],["Champiñones",100,"g"],["Brócoli",1,"taza"]]],
+       ["Grasas y sazón",[["Chipotle en lata"],["Chile en polvo, comino, orégano"]]]]}},
     {n:"Pasta y hamburguesas",short:"Pasta boloñesa, pollo a la mexicana, hamburguesas, enfrijoladas, tortitas de atún y salmón",des:D2.des,
-     dom:{cen:D2.moll},
      days:{lun:{com:D2.bolo,cen:D2.hamb},mar:{com:D2.polloMex,cen:D2.enfri},mie:{com:D2.bolo,cen:D2.tort},
            jue:{com:D2.polloMex,cen:D2.hamb},vie:{com:D2.bolo,cen:D2.tort},sab:{com:D2.salmon,cen:D2.ques}},
-     steps:[
-      ["0:00","Arroz.","2¼ tazas de arroz crudo con 4½ tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 6¾ tazas."],
-      ["0:05","Pasta.","Cuece 320 g de pasta en agua con sal 9–10 min, escúrrela y revuélvela con 1 cdita de aceite para que no se pegue."],
-      ["0:10","Salsa boloñesa.","1 cdita de aceite, 1 cebolla y 2 ajos picados. Dora 180 g de res molida 90/10 por 8 min. Agrega 250 g de champiñones y 1 calabacita picados, 1 lata de jitomate triturado (800 g), orégano y sal. 20 min a fuego bajo. Salen 3 porciones."],
-      ["0:20","Pollo a la mexicana.","Dora 150 g de pechuga en cubos en 1 cda de aceite. Agrega 3 jitomates, 1 cebolla, 1 pimiento y 1–2 serranos picados; 12 min. Aparte, cuece 45 g de pechuga en agua con sal 15 min y deshébrala para las enfrijoladas."],
-      ["0:40","Hamburguesas.","Mezcla 160 g de res molida con sal, pimienta y ajo en polvo y forma 2 carnes de 80 g. Sepáralas con papel encerado y congélalas."],
-      ["0:45","Frijoles para las enfrijoladas.","Licúa ½ taza de frijoles cocidos con un poco de su caldo."],
-      ["0:50","Porciona y enfría.","Boloñesa: lunes y miércoles al refri, viernes al congelador. Pasta en 2 tuppers de 3 tazas. Pollo a la mexicana: martes al refri y jueves al congelador. Arroz extendido y al refri antes de 1 hora."],
-      ["1:15","Listo.","Esta noche pasa al refri la carne de hamburguesa del lunes."]],
-     store:[["Boloñesa · 3 porciones","Lunes y miércoles","Viernes"],
-            ["Pasta cocida · 2 porciones","Lunes y miércoles",""],
-            ["Pollo a la mexicana · 2 porciones","Martes","Jueves"],
-            ["Pollo deshebrado y frijoles licuados","Martes (enfrijoladas)",""],
-            ["Carnes de hamburguesa · 2","Pasa una al refri la noche anterior","Lunes y jueves"],
-            ["Arroz · ≈ 6¾ tazas","2¼ tazas (martes)","El resto, en una bolsa de 2¼ (jueves) y una de 1¾ (sábado)"]],
-     wed:"Tortitas de atún para hoy y el viernes: la misma mezcla de las croquetas (4 papas grandes cocidas en el micro, 120 g de atún escurrido ≈ 1⅓ latas grandes, cebolla y pimiento) en 8 tortitas planas, air fryer a 200 °C 12 min con 2 cditas de aceite. Caldillo: licúa 2 jitomates con ajo y cebolla y hiérvelo 10 min. Cuece 160 g de pasta para el viernes y pasa al refri la boloñesa del viernes, el pollo del jueves y la carne de hamburguesa del jueves.",
-     shop:[
-      ["Desayuno y pre-entreno",BASIC2],
-      ["Proteína",["Res molida 90/10, 350 g","Pechuga de pollo sin piel, 200 g","Filete de salmón, 1 chico (≈ 90 g)","Atún en agua, 2 latas grandes","Jamón de pavo, 1 paquete (10 rebanadas)","Queso mozzarella, 50 g","Queso amarillo, 2 rebanadas delgadas","Queso panela, 100 g","Queso Oaxaca, 50 g","Queso parmesano, 1 sobre chico"]],
-      ["Cereales y tubérculos",["Pasta, 500 g","Arroz (si se acabó)","Papa, 2 kg (≈ 9 grandes)","Tortillas de harina chicas, 1 paquete (congela en bolsas de 5)","Tortillas de maíz, 6","Pan de hamburguesa, 1 paquete (congela los que sobren)","Bolillos, 2"]],
-      ["Leguminosas",["Frijoles enteros cocidos, 1 bolsa chica","Frijoles refritos, 1 bolsa chica"]],
-      ["Fruta y verdura",["Manzanas, 3","Jitomate, 7","Jitomate triturado, 1 lata de 800 g","Cebolla, 4","Pimiento, 3","Calabacita, 2","Champiñones, 500 g","Brócoli, 1 pieza grande","Chile serrano, ajo y limones"]],
-      ["Grasas y sazón",["Aceite de canola u oliva","Orégano, ajo en polvo, pimienta","Papel encerado","Salsa roja sin aguacate"]]]}
+     h1:{min:70,steps:[
+      ["0:00","Arroz.","¾ de taza de arroz crudo con 1½ tazas de agua, 1 cdita de aceite y sal. Salen ≈ 2¼ tazas."],
+      ["0:05","Pasta y papas.","Cuece 320 g de pasta en agua con sal 9–10 min, escúrrela y revuélvela con 1 cdita de aceite. Cuece 2 papas grandes en el micro para las tortitas."],
+      ["0:10","Boloñesa (2 porciones).","1 cdita de aceite, ½ cebolla y 2 ajos picados. Dora 120 g de res molida 90/10 por 8 min. Agrega 150 g de champiñones y 1 calabacita picados, 1 lata chica de jitomate triturado (400 g), orégano y sal. 20 min a fuego bajo."],
+      ["0:20","Pollo.","Dora 75 g de pechuga en cubos en 2 cditas de aceite; agrega 2 jitomates, ¼ de cebolla, ½ pimiento y 1 serrano picados; 12 min. Aparte, cuece 45 g de pechuga en agua 15 min y deshébrala para las enfrijoladas."],
+      ["0:35","Hamburguesa y frijoles.","Mezcla 80 g de res molida con sal, pimienta y ajo en polvo y forma la carne del lunes. Licúa ½ taza de frijoles cocidos con un poco de su caldo."],
+      ["0:45","Tortitas para el miércoles.","Machaca las 2 papas con 60 g de atún, cebolla y pimiento; forma 4 tortitas y guárdalas crudas. Caldillo: licúa 2 jitomates con ajo y cebolla y hiérvelo 10 min."],
+      ["0:55","Porciona y enfría.","Todo va al refri. Las papas de los gajos del lunes se quedan crudas en la alacena."],
+      ["1:10","Listo.",""]],
+      store:[["Boloñesa y pasta · 2 porciones","Lunes y miércoles","Refri"],["Carne de hamburguesa","Lunes","Refri"],["Pollo a la mexicana","Martes","Refri"],["Pollo deshebrado y frijoles licuados","Martes (enfrijoladas)","Refri"],["Tortitas crudas y caldillo","Miércoles","Refri"],["Arroz · ≈ 2¼ tazas","Martes","Refri"]],
+      shop:[
+       ["Proteína",[["Res molida 90/10",200,"g"],["Pechuga de pollo sin piel",120,"g"],["Atún en agua",1,"lata"],["Queso panela",40,"g"],["Queso amarillo",1,"rebanada delgada"],["Queso parmesano",10,"g"]]],
+       ["Cereales y tubérculos",[["Pasta",320,"g"],["Arroz",150,"g"],["Papa grande",4,""],["Tortillas de harina chicas",3,"","congela en bolsas de 5"],["Tortillas de maíz",6,""],["Pan de hamburguesa",1,"","congela los que sobren"]]],
+       ["Leguminosas",[["Frijoles enteros cocidos",0.5,"taza"]]],
+       ["Fruta y verdura",[["Manzana",1,""],["Jitomate",5,""],["Jitomate triturado, lata de 400 g",1,""],["Cebolla",2,""],["Pimiento",1,""],["Calabacita",1,""],["Champiñones",150,"g"],["Brócoli",1,"taza"],["Chile serrano, ajo y limones"]]],
+       ["Grasas y sazón",[["Orégano, ajo en polvo, pimienta"]]]]},
+     h2:{min:60,steps:[
+      ["0:00","Arroz.","1⅓ tazas de arroz crudo con 2⅔ tazas de agua, 1 cdita de aceite y sal. Salen ≈ 4 tazas (jueves y sábado)."],
+      ["0:05","Pasta y papas.","Cuece 160 g de pasta 9–10 min y revuélvela con 1 cdita de aceite. Cuece 2 papas grandes en el micro."],
+      ["0:10","Boloñesa (1 porción).","1 cdita de aceite, ¼ de cebolla y 1 ajo. Dora 60 g de res molida 6 min; agrega 75 g de champiñones y ½ calabacita picados, 2 jitomates licuados, orégano y sal. 15 min."],
+      ["0:15","Pollo a la mexicana (1 porción).","75 g de pechuga en cubos en 2 cditas de aceite, 2 jitomates, ¼ de cebolla, ½ pimiento y 1 serrano; 12 min."],
+      ["0:30","Hamburguesa.","Forma la carne de 80 g para mañana con sal, pimienta y ajo en polvo."],
+      ["0:35","Tortitas para el viernes.","Machaca las 2 papas con 60 g de atún, cebolla y pimiento; 4 tortitas en la air fryer a 200 °C 12 min con 2 cditas de aceite. Caldillo: 2 jitomates licuados con ajo y cebolla, 10 min."],
+      ["0:50","Porciona y enfría.","El sábado el salmón y las quesadillas se hacen al momento (15 min)."],
+      ["1:00","Listo.",""]],
+      store:[["Pollo a la mexicana y carne de hamburguesa","Jueves","Refri"],["Boloñesa, pasta, tortitas y caldillo","Viernes","Refri"],["Arroz · ≈ 4 tazas","2¼ jueves y 1¾ sábado","Refri"],["Salmón crudo","Pásalo al refri el viernes en la noche","Congelador"]],
+      shop:[
+       ["Proteína",[["Res molida 90/10",140,"g","congélala hasta el martes"],["Pechuga de pollo sin piel",75,"g","congélala hasta el martes"],["Filete de salmón",90,"g","congelado"],["Atún en agua",1,"lata"],["Jamón de pavo",2,"rebanadas"],["Queso Oaxaca",35,"g"],["Queso panela",20,"g"],["Queso amarillo",1,"rebanada delgada"],["Queso parmesano",5,"g"]]],
+       ["Cereales y tubérculos",[["Pasta",160,"g"],["Arroz",250,"g"],["Papa grande",4,""],["Tortillas de harina chicas",11,"","congela en bolsas de 5"],["Pan de hamburguesa",1,"","congela los que sobren"]]],
+       ["Fruta y verdura",[["Manzana",1,""],["Jitomate",7,""],["Cebolla",2,""],["Pimiento",1,""],["Calabacita",1,""],["Champiñones",175,"g"],["Brócoli",2,"tazas"],["Chile serrano, ajo y limones"]]],
+       ["Grasas y sazón",[["Orégano, ajo en polvo, pimienta"]]]]}},
+    {n:"Picadillo y teriyaki",short:"Picadillo, pollo teriyaki, albóndigas en chipotle, burritos de picadillo y pasta con atún",des:D2.des,
+     days:{lun:{com:D2.pic,cen:D2.burr},mar:{com:D2.teri,cen:D2.patun},mie:{com:D2.albon,cen:D2.burr},
+           jue:{com:D2.pic,cen:D2.burr},vie:{com:D2.teri,cen:D2.patun},sab:{com:D2.albon,cen:D2.burr}},
+     h1:{min:70,steps:C3STEPS("domingo"),store:C3STORE(["Lunes","Martes","Miércoles"],"Refri"),shop:C3SHOP(false)},
+     h2:{min:70,steps:C3STEPS("miércoles"),store:C3STORE(["Jueves","Viernes","Sábado"],"Refri").concat([["Res y pollo crudos","Pásalos al refri el martes en la noche","Congelador desde el domingo"]]),shop:C3SHOP(true)}}
     ]};
   /* el plan que va con cada fecha: así los días pasados conservan sus comidas */
   function DV(d){return d&&+d>=+N2.cut?N2:N1;}
