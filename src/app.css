@@ -1019,3 +1019,47 @@ label.btn{position:relative;cursor:pointer}
 .chart .pzb text{fill:var(--muted);font-size:11px;font-family:var(--mono)}
 .rec li.pzl{color:var(--muted);font-size:.75rem;border-style:dashed}
 .pzrec{color:var(--muted)}.pzrec b{color:var(--fg)}
+/* F2 */
+.card.falta{border-left:4px solid var(--gym)}
+.falta-b{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* fin F2 */
+/* F3 */
+.mus-l{display:grid;gap:10px}
+.mrw{display:grid;gap:5px;min-width:0}
+.mrn{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.86rem;color:var(--fg);min-width:0}
+.mrn span{min-width:0;overflow-wrap:anywhere}
+.mrn b{font-family:var(--mono);font-weight:500;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.mrw.ok .mrn b{color:var(--ok)}
+.mtr{position:relative;height:10px;border-radius:5px;background:var(--surface2);border:1px solid var(--line2)}
+.mtr i{position:absolute;left:0;top:0;bottom:0;max-width:100%;border-radius:5px;background:var(--gym)}
+.mrw.ok .mtr i{background:var(--ok)}
+.mtr em{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;border-radius:1px;background:var(--muted)}
+/* fin F3 */
+/* F4 */
+#pgcm .cmf{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+#pgcm .cmf label{display:grid;gap:4px;min-width:0}
+#pgcm .cmf label small{font-size:.75rem;color:var(--muted);line-height:1.25}
+#pgcm .cmf .cmfd{grid-column:1/-1}
+#pgcm .cmf input{padding:10px 12px;font-family:var(--display);font-weight:800;font-size:1.2rem;min-width:0;width:100%}
+#pgcm .cmf input[type=date]{font-family:var(--mono);font-weight:500;font-size:1rem}
+#pgcm .cmf .btn{grid-column:1/-1;min-height:44px}
+#pgcm .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* fin F4 */
+/* F5 */
+.ieplan{display:grid;gap:10px;margin:0 0 4px}
+.ieplan .iel{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ieplan .iel li{font-size:.9rem;line-height:1.4;color:var(--muted);border-bottom:1px dotted var(--line);padding-bottom:6px}
+.ieplan .iel li b{color:var(--fg);font-weight:600}
+.iebox{display:grid;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.iebox p{margin:0}
+.ieh{margin:0;font-size:1rem;font-weight:600;line-height:1.3;color:var(--fg)}
+.ief{display:grid;gap:10px}
+.ier{display:grid;gap:6px}
+.ier input{width:100%;min-width:0;background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:inherit;font-size:1rem;color:var(--fg)}
+.ier input::placeholder{color:var(--muted)}
+.iechips{display:flex;flex-wrap:wrap;gap:6px}
+.iechips .btn{white-space:normal;text-align:left;line-height:1.3}
+.ief .btn.pri{justify-self:start}
+/* fin F5 */
+/* tarjetas de Hoy ocultas: sin esto el resumen semanal dejaba un cuadro vacío de lunes a sábado */
+.wsum[hidden],.ieplan[hidden],.falta[hidden]{display:none}
