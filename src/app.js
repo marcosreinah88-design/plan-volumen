@@ -2870,25 +2870,62 @@ $("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]")
 /* repintar todo (sync, cambios de modo…) no debe mover la página: se guarda y se regresa el scroll */
 function renderAll(){var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
 /* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.
-   Mientras escribes se esconde la barra (clase kb en <html>); al cerrar el teclado se reacomoda la vista y el campo que llenaste queda a la vista */
+   Mientras escribes se esconde la barra (clase kb en <html>). Al cerrar el teclado se espera a que termine de bajar (la altura
+   de la pantalla deja de cambiar) y entonces se reacomoda: Safari a veces se queda con la altura "con teclado" y deja la barra
+   y el cronómetro flotando a media pantalla. Se le obliga a volver a medir; si aun así no se corrige, se bajan a mano (--vvfix). */
 (function(){
-  var root=document.documentElement,kbT=0,kbEl=null;
+  var root=document.documentElement,kbT=0,kbEl=null,fixT=0,vv=window.visualViewport,best={},lastHeal=0;
   function isTxt(el){return !!el&&(el.tagName==="TEXTAREA"||el.tagName==="SELECT"||(el.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|file|range|color|hidden)$/.test(el.type)));}
+  function typing(){return isTxt(document.activeElement);}
+  function standalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}
+  /* alto que debería tener la app sin teclado: el mayor visto con este ancho (al girar el teléfono cambia el ancho) */
+  function fullH(){return best[window.innerWidth]||window.innerHeight;}
+  function zoomed(){return !!vv&&vv.scale>1.01;}
+  /* lo fijo (barra, cronómetro) se acomoda según innerHeight, así que esa es la altura que se compara */
+  function curH(){return window.innerHeight;}
+  function note(){if(!typing()){var w=window.innerWidth;best[w]=Math.max(best[w]||0,window.innerHeight);}}
+  function setFix(px){px=Math.max(0,Math.round(px));var c=root.style.getPropertyValue("--vvfix");if(c!==(px?px+"px":""))px?root.style.setProperty("--vvfix",px+"px"):root.style.removeProperty("--vvfix");}
+  /* obliga a Safari a recolocar lo fijo: empujón de 1 px al scroll y, si la altura sigue chica, ocultar y mostrar la barra */
+  function heal(){
+    if(typing()||zoomed()){setFix(0);return;}
+    lastHeal=Date.now();
+    var y=window.scrollY,max=Math.max(0,root.scrollHeight-window.innerHeight);y=Math.min(Math.max(0,y),max);
+    window.scrollTo(0,y>0?y-1:y+1);window.scrollTo(0,y);
+    /* lo demás solo en la app de inicio: en Safari normal la altura cambia sola al esconderse la barra del navegador */
+    if(!standalone()){note();return;}
+    ["nav","timer"].forEach(function(id){var n=$(id);if(n){var d=n.style.display;n.style.display="none";void n.offsetHeight;n.style.display=d;}});
+    var gap=fullH()-curH();
+    if(gap>4){var b=document.body,bd=b.style.display;b.style.display="none";void b.offsetHeight;b.style.display=bd;window.scrollTo(0,y);gap=fullH()-curH();}
+    note();
+    /* si Safari sigue con la altura "con teclado" (diferencia grande, no la franja de ~60 px del otro error), se baja a mano */
+    setFix(gap>100?gap:0);
+  }
+  /* espera a que la pantalla deje de cambiar de alto (el teclado tarda ~0.3 s en bajar) y entonces reacomoda */
+  function healSoon(ms){clearTimeout(fixT);fixT=setTimeout(heal,ms==null?350:ms);}
   function settle(){
     var el=kbEl;kbEl=null;root.classList.remove("kb");
-    var max=Math.max(0,root.scrollHeight-window.innerHeight),y=Math.min(Math.max(0,window.scrollY),max);
-    /* empujón de 1 px: obliga a Safari a recolocar lo fijo (barra, cronómetro) */
-    window.scrollTo(0,y>0?y-1:y+1);window.scrollTo(0,y);
-    if(el&&el.isConnected&&el.getBoundingClientRect){var r=el.getBoundingClientRect(),nav=$("nav"),nh=nav?nav.offsetHeight:0;
+    heal();
+    if(el&&el.isConnected&&el.getBoundingClientRect){var r=el.getBoundingClientRect(),nav=$("nav"),nh=nav?nav.offsetHeight:0,max=Math.max(0,root.scrollHeight-window.innerHeight);
       if(r.bottom>window.innerHeight-nh-8||r.top<60)window.scrollTo(0,Math.max(0,Math.min(max,window.scrollY+r.top-(window.innerHeight-nh)/2)));}
+    /* y otra vez cuando el teclado ya terminó de bajar del todo */
+    healSoon(600);
   }
-  document.addEventListener("focusin",function(e){if(!isTxt(e.target))return;clearTimeout(kbT);kbEl=e.target;root.classList.add("kb");});
-  document.addEventListener("focusout",function(e){if(!isTxt(e.target))return;clearTimeout(kbT);kbT=setTimeout(function(){if(isTxt(document.activeElement)){kbEl=document.activeElement;return;}settle();},150);});
-  /* si el teclado se cierra sin quitar el foco, igual se reacomoda */
-  if(window.visualViewport){var vh0=window.visualViewport.height,kbUp=false;window.visualViewport.addEventListener("resize",function(){var h=window.visualViewport.height,on=root.classList.contains("kb");
-    if(!on){vh0=h;kbUp=false;return;}
+  note();
+  document.addEventListener("focusin",function(e){if(!isTxt(e.target))return;clearTimeout(kbT);clearTimeout(fixT);setFix(0);kbEl=e.target;root.classList.add("kb");});
+  document.addEventListener("focusout",function(e){if(!isTxt(e.target))return;clearTimeout(kbT);kbT=setTimeout(function(){if(typing()){kbEl=document.activeElement;return;}settle();},350);});
+  /* el campo puede desaparecer al repintar (por ejemplo al palomear la serie) sin que llegue focusout: se revisa seguido */
+  setInterval(function(){if(root.classList.contains("kb")&&!typing()){clearTimeout(kbT);settle();}},1000);
+  if(vv){var vh0=vv.height,kbUp=false;vv.addEventListener("resize",function(){var h=vv.height,on=root.classList.contains("kb");
+    if(!on){if(!kbUp)vh0=Math.max(vh0,h);healSoon();return;}
     if(h<vh0-120){kbUp=true;return;}
-    if(kbUp&&h>vh0-40){kbUp=false;clearTimeout(kbT);kbT=setTimeout(function(){if(isTxt(document.activeElement))document.activeElement.blur();else settle();},150);}});}
+    if(kbUp&&h>vh0-40){kbUp=false;clearTimeout(kbT);kbT=setTimeout(function(){if(typing())document.activeElement.blur();else settle();},150);}});
+    vv.addEventListener("scroll",function(){if(!root.classList.contains("kb"))healSoon(250);});}
+  window.addEventListener("resize",function(){if(!typing())healSoon();});
+  window.addEventListener("orientationchange",function(){healSoon(500);});
+  window.addEventListener("pageshow",function(){healSoon(100);});
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)healSoon(300);});
+  /* al terminar de desplazar la página también se revisa (Safari corrige o descompone lo fijo al hacer scroll) */
+  var scT=0;window.addEventListener("scroll",function(){if(root.classList.contains("kb"))return;clearTimeout(scT);scT=setTimeout(function(){if(Date.now()-lastHeal<500||!standalone())return;if(fullH()-curH()>4||root.style.getPropertyValue("--vvfix"))heal();},200);},{passive:true});
 })();
 $("blkpill").addEventListener("click",function(){show(sess().st==="on"?"entreno":"guia");});
 /* en el iPhone no hay "hover": al tocar el punto de sincronización se explica qué significa */
