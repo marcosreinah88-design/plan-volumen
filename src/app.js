@@ -161,6 +161,8 @@ function sanDoc(k,v){
     if(o.fin!=null&&o.fin!==0&&o.fin!==1)delete o.fin;
     if(o.og!=null&&o.og!==0&&o.og!==1)delete o.og;
     if(o.cf!=null&&!(typeof o.cf==="number"&&o.cf===Math.floor(o.cf)&&o.cf>=0&&o.cf<=20))delete o.cf;
+    /* comí otra cosa (13 dic 2026): oc[comida] = 0 nada, 1 chica, 2 normal, 3 grande */
+    if(o.oc!=null){if(!obj(o.oc))delete o.oc;else Object.keys(o.oc).forEach(function(m){var v=o.oc[m];if(!/^[a-z]{2,4}$/.test(m)||!(v===0||v===1||v===2||v===3))delete o.oc[m];});}
   }
   if(k==="weights")o.e=Array.isArray(o.e)?o.e.filter(function(r){return Array.isArray(r)&&typeof r[0]==="string"&&/^\d{4}-\d\d-\d\d$/.test(r[0])&&typeof r[1]==="number"&&r[1]>20&&r[1]<400;}):[];
   if(k==="cfg"&&o.bw!=null&&o.bw!=="kg"&&o.bw!=="lb")delete o.bw;
@@ -229,6 +231,7 @@ function mergeDay(a,b){
   if((nw._auth||0)>(ol._auth||0)){out._t=Math.max(a._t||0,b._t||0);return out;}
   out.m=out.m||{};out.s=out.s||{};
   var om=ol.m||{};Object.keys(om).forEach(function(k){if(om[k]&&out.m[k]===undefined)out.m[k]=om[k];});
+  var oo=ol.oc||{};Object.keys(oo).forEach(function(k){if(!out.oc)out.oc={};if(out.oc[k]===undefined)out.oc[k]=oo[k];});
   var os=ol.s||{};Object.keys(os).forEach(function(id){
     var o=os[id]||[];if(!out.s[id]){out.s[id]=cp(o);return;}
     var n=out.s[id];for(var j=0;j<o.length;j++){if(!rowDone(n[j])&&rowDone(o[j]))n[j]=cp(o[j]);}
@@ -433,7 +436,12 @@ function hm(m){return Math.floor(m/60)+":"+pad(m%60);}
 /* kcal y proteína de un tiempo: las del platillo (plan 2) o las del tiempo (plan 1) */
 function mealKP(d,k){var t=DV(d).T[k],o=mealOpts(d,k)[0];return {k:(o&&o.k)||t.kcal,p:(o&&o.p)||t.p};}
 function dayGoal(d){var k=0,p=0;DV(d).ORDER.forEach(function(m){var x=mealKP(d,m);k+=x.k;p+=x.p;});return {k:k,p:p};}
-function mealsDone(d){var V=DV(d),dd=dayDoc(d),n=0,kc=0,p=0;V.ORDER.forEach(function(k){if(dd.m[k]){n++;var x=mealKP(d,k);kc+=x.k;p+=x.p;}});if(V.bat&&dd.m.bat){kc+=BAT.kcal;p+=BAT.p;}return {n:n,kc:kc,p:p,of:V.ORDER.length};}
+/* comí otra cosa (pedido por Marcos el 13 dic 2026): chica, normal o grande = ½, igual o 1½ de las kcal y proteína
+   que tocaban en esa comida (estimado; no hay tabla SMAE para esto). Cuenta como comida hecha */
+var OCF=[0,0.5,1,1.5],OCN=["","chica","normal","grande"];
+function ocOf(dd,k){var v=dd&&dd.oc&&dd.oc[k];return v>=1&&v<=3?v:0;}
+function mealEat(d,k,dd){var x=mealKP(d,k),f=OCF[ocOf(dd||dayDoc(d),k)]||1;return {k:Math.round(x.k*f),p:Math.round(x.p*f)};}
+function mealsDone(d){var V=DV(d),dd=dayDoc(d),n=0,kc=0,p=0;V.ORDER.forEach(function(k){if(dd.m[k]){n++;var x=mealEat(d,k,dd);kc+=x.k;p+=x.p;}});if(V.bat&&dd.m.bat){kc+=BAT.kcal;p+=BAT.p;}return {n:n,kc:kc,p:p,of:V.ORDER.length};}
 
 /* ================= HOY ================= */
 function mealName(d,k){var h=hk(d),V=DV(d);return (V.HNAME[h]&&V.HNAME[h][k])||V.T[k].n;}
@@ -605,15 +613,20 @@ function batBlock(d){
     '<p class="tip">Es un extra sobre tus '+fmt.format(KCAL)+' kcal. Si lo tomas a diario y en 2 semanas subes más de 0.4 kg por semana, quita 1 cereal de la cena, o úsalo en vez del pollo o el atún de un tiempo (1 scoop = 3 equivalentes de AOA muy bajo en grasa). Si lo marcas, se suma a tus anillos de hoy.</p></div></div></article>';
 }
 function mealBlock(d,k){
-  var V=DV(d),dd=dayDoc(d),o=mealOpts(d,k),t=V.T[k],q=mealKP(d,k),DY=DAYS[d.getDay()],hn=(V.HNOTE[hk(d)]||{})[k]||"",fut=ddiff(d,TODAY)>0,id=iso(d)+k,op=!!openMeal[id];
-  return '<article class="meal'+(dd.m[k]?' done':'')+'"><div class="meal-h"><button type="button" class="k" data-tog="'+id+'" aria-expanded="'+op+'"><span class="eyebrow">'+mealName(d,k)+'</span><b>'+o[0].t+(o[2]?' <em class="swt">cambiada</em>':'')+'</b><span>'+q.k+' kcal · '+q.p+' g P</span>'+(hn?'<span class="hn">'+hn+'</span>':'')+'</button>'+
+  var V=DV(d),dd=dayDoc(d),o=mealOpts(d,k),t=V.T[k],q=mealKP(d,k),DY=DAYS[d.getDay()],hn=(V.HNOTE[hk(d)]||{})[k]||"",fut=ddiff(d,TODAY)>0,id=iso(d)+k,op=!!openMeal[id],oc=ocOf(dd,k),qe=oc?mealEat(d,k,dd):q;
+  return '<article class="meal'+(dd.m[k]?' done':'')+'"><div class="meal-h"><button type="button" class="k" data-tog="'+id+'" aria-expanded="'+op+'"><span class="eyebrow">'+mealName(d,k)+'</span><b>'+(oc?'Otra cosa <em class="swt">'+OCN[oc]+'</em>':o[0].t+(o[2]?' <em class="swt">cambiada</em>':''))+'</b><span>'+(oc?'≈'+qe.k+' kcal · ≈'+qe.p+' g P':q.k+' kcal · '+q.p+' g P')+'</span>'+(hn?'<span class="hn">'+hn+'</span>':'')+'</button>'+
     '<input type="checkbox" class="chk" data-meal="'+k+'"'+(dd.m[k]?' checked':'')+(fut?' disabled title="Aún no llega este día"':locked(d)?' disabled title="Semana pasada: solo para ver"':'')+' aria-label="Marcar '+mealName(d,k).toLowerCase()+' como comida"></div>'+
     '<div class="meal-b"'+(op?'':' hidden')+'>'+(t.eq?chips(t.eq):'')+'<div class="dish"><p>'+o[0].d+'</p>'+(o[0].tip?'<p class="tip">'+o[0].tip+'</p>':'')+'</div>'+
     (o[1]?'<details class="alt"><summary>'+(o[2]?'Lo que tocaba hoy':V.FAM?(V.FAM===o[0]?'Lo del menú, si cocinas tú':'Otra opción'):'Otra opción con los mismos equivalentes')+'</summary>'+dish(o[1])+'</details>':'')+
     '<button type="button" class="btn ghost sm swb" data-swo="'+id+'" aria-expanded="'+!!swOpen[id]+'">'+ic("swap")+(o[2]?'Cambiar otra vez':'Cambiar por otra '+mealName(d,k).toLowerCase())+'</button>'+
     (swOpen[id]?'<div class="swl" role="list">'+allMeals(k,d).map(function(x){var on=x.o.t===o[0].t;return '<button type="button" role="listitem" data-sw="'+k+'" data-t="'+esc(x.o.t)+'" aria-pressed="'+on+'"><b>'+x.o.t+'</b><span>'+x.src+'</span></button>';}).join("")+'</div>':'')+
+    (fut?'':ocH(k,oc,q))+
     '</div></article>';
 }
+/* "Comí otra cosa": 3 tamaños contra lo que tocaba; tocar el mismo otra vez lo quita */
+function ocH(k,oc,q){return '<div class="ocb"><span class="small muted">¿Comiste otra cosa?</span><div class="seg" role="group" aria-label="Comí otra cosa: tamaño">'+[1,2,3].map(function(v){return '<button type="button" data-oc="'+k+'" data-v="'+v+'" aria-pressed="'+(oc===v)+'">'+OCN[v]+'</button>';}).join("")+'</div>'+
+  (oc?'<p class="small muted">Cuenta como comida hecha con ≈'+Math.round(q.k*OCF[oc])+' kcal y ≈'+Math.round(q.p*OCF[oc])+' g P ('+(oc===2?'lo mismo que':oc===1?'la mitad de':'1½ veces')+' lo que tocaba). <button type="button" class="lnk" data-oc="'+k+'" data-v="0">Era lo del plan</button></p>':
+  more("ocq","¿Cómo se cuenta?",'<p class="small muted">Chica = la mitad de lo que tocaba, normal = lo mismo, grande = 1½ veces. Es un cálculo aproximado: lo importante es que lo anotes.</p>'))+'</div>';}
 function gymBlock(d,k){
   var g=GDat(d)[k],tot=planTotal(d)||entTotal(k,d),ds=doneSets(d),fut=ddiff(d,TODAY)>0,dd=dayDoc(d),st="";
   if(dd.ss&&dd.se)st="duró "+dur(Math.round((dd.se-dd.ss)/60000));else if(dd.ss&&sameDay(d,TODAY))st="en curso desde "+hhmm(dd.ss);
@@ -888,7 +901,7 @@ function ieAv(d,add){if(d.getDay()===0&&ieGet(weekKey(addD(d,1))).length===0)add
 $("hwnav").addEventListener("click",function(e){var b=e.target.closest("[data-wk]");if(!b||b.disabled)return;var s=+b.dataset.wk;
   if(s===0)selDay=TODAY;else{var nd=addD(selDay,7*s);selDay=ddiff(mondayOf(nd),mondayOf(TODAY))>=0?TODAY:nd;}
   rpick=false;mpick=false;wfor=null;renderHoy();vin($("week"));vin($("tl"));});
-$("v-hoy").addEventListener("click",function(e){if(roHoy()&&e.target.closest("[data-mpick],[data-rpick],[data-rk],[data-mn],[data-gc],[data-swo],[data-sw],[data-med],[data-ml],.chk"))roBlock(e);},true);
+$("v-hoy").addEventListener("click",function(e){if(roHoy()&&e.target.closest("[data-mpick],[data-rpick],[data-rk],[data-mn],[data-gc],[data-swo],[data-sw],[data-oc],[data-med],[data-ml],.chk"))roBlock(e);},true);
 $("v-hoy").addEventListener("submit",function(e){if(roHoy())roBlock(e);},true);
 $("week").addEventListener("click",function(e){var b=e.target.closest(".wd");if(!b)return;selDay=fromIso(b.dataset.d);wfor=null;renderHoy();vin($("tl"));});
 $("tl").addEventListener("click",function(e){
@@ -899,6 +912,9 @@ $("tl").addEventListener("click",function(e){
   var sw=e.target.closest("[data-sw]");if(sw){var d=selDay,dd=dayDoc(d),k=sw.dataset.sw,base=mealOpts0(d,k)[0];if(!dd.sw)dd.sw={};
     if(sw.dataset.t===base.t)delete dd.sw[k];else dd.sw[k]=sw.dataset.t;dd._auth=Date.now();saveDay(d);swOpen[iso(d)+k]=false;openMeal[iso(d)+k]=true;renderTimeline();
     toast(sw.dataset.t===base.t?"De vuelta a lo que tocaba":"Cambiada por "+sw.dataset.t.toLowerCase());return;}
+  var ob=e.target.closest("[data-oc]");if(ob){var od=selDay,odd=dayDoc(od),ok=ob.dataset.oc,ov=+ob.dataset.v;if(!odd.oc)odd.oc={};
+    if(ov&&odd.oc[ok]===ov)ov=0;odd.oc[ok]=ov;if(ov)odd.m[ok]=true;odd._auth=Date.now();saveDay(od);openMeal[iso(od)+ok]=true;renderTimeline();updRings();renderWeek();renderNext();
+    toast(ov?"Anotado: otra cosa, "+OCN[ov]:"De vuelta a lo del plan");return;}
   var s=e.target.closest("[data-start]");
   if(s){wsel=s.dataset.start;wtoday=false;wfor=sameDay(selDay,TODAY)||ddiff(selDay,TODAY)>0?null:selDay;show("entreno");return;}
   var b=e.target.closest("[data-batch]");
@@ -988,6 +1004,23 @@ function sugFor(e,last,n,kg){
   if(minR<rr[0])return {k:"eq",w:top,t:'Hoy: <b>'+wTx(top,kg,false)+'</b> otra vez, hasta sacar '+rr[0]+' reps en todas. Si vuelves a quedar corto, baja '+stTx(kg)+'.'};
   return {k:"eq",w:top,t:'Hoy: <b>'+wTx(top,kg,false)+'</b> y busca +1 rep. Cuando llegues a '+rr[1]+' en todas, subes '+stTx(kg)+'.'};
 }
+/* ===== estancamiento por ejercicio (pedido por Marcos el 13 dic 2026): 3 sesiones seguidas o más sin superar el mejor
+   1RM estimado de antes (ni más peso ni más reps), en el mismo gym. No cuentan las semanas de descarga, y después de una
+   pausa se empieza a contar de cero (regresar más bajo es lo esperado). Misma regla de "3 sesiones" que la revisión del bloque ===== */
+var STALLN=3;
+function stallOf(id,D,og){
+  var w=iso(woDate()),from="";PAUSAS.forEach(function(p){if(p.f<w&&p.f>from)from=p.f;});
+  var H=exHistory(id,D,og?"c":"u").filter(function(h){if(h.d>=w||h.d<=from||!(h.e1>0))return false;var bi=blockInfo(fromIso(h.d));return bi.pre||bi.wk!==5;});
+  if(H.length<STALLN+1)return null;
+  var run=0;for(var i=H.length-1;i>=1;i--){var b=0;for(var j=0;j<i;j++)b=Math.max(b,H[j].e1);if(H[i].e1>b)break;run++;}
+  if(run<STALLN)return null;
+  var B=H.slice(0,H.length-run).reduce(function(a,h){return h.e1>a.e1?h:a;});
+  return {n:run,b:B};}
+function stallH(e,id,D,og,kg){
+  var bi=blockInfo(woDate());if(!bi.pre&&bi.wk===5)return '';
+  var x=stallOf(id,D,og);if(!x)return '';
+  return '<p class="ex-sug st"><b>Estancado:</b> '+x.n+' sesiones sin superar '+wTx(x.b.top[0],kg,false)+' × '+x.b.top[1]+' ('+fmtD(x.b.d)+').</p>'+
+    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más y come lo del plan: dormir poco o comer menos frena la fuerza.</li><li>Si sigue igual 2 sesiones más: baja 10 % y vuelve a subir con la doble progresión, o cámbialo por una variante del mismo músculo (solo si tú lo apruebas).</li></ol>');}
 /* ===== rodilla: dolor 0–10 al terminar pierna (dd.rod); avisa cuando llevas 2+ semanas sin molestias ===== */
 var LEGK={mie:1,sab:1};
 function rodList(){var D=collectDays(),out=[];Object.keys(D).sort().forEach(function(dt){var v=D[dt].rod;if(typeof v==="number")out.push([dt,v]);});return out;}
@@ -1042,7 +1075,7 @@ function renderEntreno(){
     var lastS=last&&last.s?last.s.filter(function(s){return +s[1]>0;}):[];
     var lastH=lastS.length?'<p class="ex-last">Última vez'+(ogd?' en este gym':'')+' ('+(uk?'kg':'lb')+'): <b>'+lastS.map(function(s){return kgs(uk?lb2kg(s[0],false):s[0])+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
     return '<article class="ex'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'"><img src="'+IMG[e.img[0]]+'" alt=""><img src="'+IMG[e.img[1]!=null?e.img[1]:e.img[0]]+'" alt=""><span class="num">'+(i+1)+'</span></button>'+
-      '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+e.sr+'</span><span>· '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'<button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>'+lastH+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+sug.t+'</p>':'')+ogH+noteH(e,id)+(ro?'':altH(e))+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+'<div class="sets">'+setsH+'</div></article>';
+      '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+e.sr+'</span><span>· '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'<button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>'+lastH+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+sug.t+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk))+ogH+noteH(e,id)+(ro?'':altH(e))+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+'<div class="sets">'+setsH+'</div></article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"");
   updWoStats();sessBox();
   var pc=$("wdays").querySelector('[aria-pressed="true"]');if(pc){var w=$("wdays");w.scrollLeft=pc.offsetLeft-(w.clientWidth-pc.offsetWidth)/2;}
@@ -1500,7 +1533,29 @@ function wVerdict(t){
 function wOk(kgw){return kgw>=WMETA[0]&&kgw<=WMETA[1];}
 function wMetaTxt(){var lb=bwU()==="lb";var a=lb?fmt1.format(Math.round(toU(WMETA[0])*10)/10):WMETA[0].toFixed(2);var b=lb?fmt1.format(Math.round(toU(WMETA[1])*10)/10):WMETA[1].toFixed(2);return "+"+a+" a +"+b+" "+bwU()+"/sem";}
 function wSigned(kg){var v=Math.round(toU(kg)*10)/10||0;return (v>0?"+":"")+fmt1.format(v);}
-/* ===== fin F1 ===== */
+/* ===== ¿músculo o grasa? (pedido por Marcos el 13 dic 2026): cruza la tendencia de peso de 3 semanas (wTrend, WMETA)
+   con el cambio de cintura (doc "medidas"), llevado a cm cada 4 semanas. La cinta tiene ~1 cm de error entre mediciones,
+   así que un cambio menor a 1 cm se toma como "no se movió". Es una estimación: no mide músculo directamente ===== */
+var MGCI=1;
+function mgCi(){var L=cmList().filter(function(x){return x.ci!=null;});if(L.length<2)return null;
+  var b=L[L.length-1];for(var i=L.length-2;i>=0;i--){var dd=ddiff(fromIso(b.d),fromIso(L[i].d));if(dd>=21)return {a:L[i],b:b,days:dd,dc:b.ci-L[i].ci,c4:(b.ci-L[i].ci)*28/dd};}
+  return null;}
+function mgData(t){var c=mgCi();
+  if(!t||!c)return {c:c,miss:!t&&!c?'Faltan pesadas y 2 medidas de cintura (con 3 semanas o más de diferencia).':!t?'Faltan pesadas: al menos 4 en 10 días o más.':'Falta otra medida de cintura, con 3 semanas o más de diferencia.'};
+  var up=c.c4>=MGCI,dn=c.c4<=-MGCI,k=t.kgw,v;
+  if(k>WMETA[1]&&up)v=["gr","Probablemente grasa de más","El peso sube más rápido que la meta y la cintura también. Quita unas 100–150 kcal al día (½ taza de arroz o pasta cocida de la comida)."];
+  else if(k>WMETA[1])v=["mx","Vas rápido","La cintura casi no se mueve, pero a este ritmo parte suele ser grasa. Si sigue así 2 semanas más, quita 100–150 kcal al día."];
+  else if(k>=WMETA[0]&&up)v=["mx","Mezcla","El peso va en la meta pero la cintura sube 1 cm o más. Mídela igual que siempre (en ayunas); si en la próxima medida sigue subiendo, apunta a la parte baja de la meta."];
+  else if(k>=WMETA[0])v=["mu","Sobre todo músculo (probable)","El peso sube en la meta y la cintura casi no se mueve."];
+  else if(dn)v=["mu","Bajando grasa","La cintura baja y el peso casi no se mueve. Ganas músculo más lento que con la meta: si quieres más, suma 100–150 kcal al día."];
+  else v=["lo","Poco cambio","El peso sube menos que la meta. Para ganar músculo a buen ritmo, suma 100–150 kcal al día (½ taza de arroz o pasta cocida en la comida)."];
+  return {c:c,v:v};}
+function mgHTML(t){var o=mgData(t),c=o.c;
+  var h='<div class="mgb'+(o.v?' '+o.v[0]:'')+'"><span class="eyebrow">¿Músculo o grasa?</span>';
+  if(!o.v)h+='<p class="small muted">'+o.miss+' La cintura se anota en Cuerpo.</p>';
+  else h+='<b>'+o.v[1]+'</b><p class="small">'+o.v[2]+'</p><p class="small muted">Peso '+wSigned(t.kgw)+' '+bwU()+'/sem · cintura '+(c.dc>0?'+':'')+fmt1.format(Math.round(c.dc*10)/10)+' cm ('+cmFmtD(c.a.d)+' → '+cmFmtD(c.b.d)+')</p>';
+  h+=more("mgq","¿Cómo se calcula?",'<p class="small muted">Cruza tu tendencia de peso de 3 semanas con lo que cambió tu cintura, llevado a 4 semanas. Si subes de peso y la cintura casi no se mueve, lo que subes es sobre todo músculo; si la cintura sube junto con el peso, es sobre todo grasa. La cinta tiene alrededor de 1 cm de error, por eso menos de 1 cm cuenta como "no se movió". Es una estimación: la Tanita y las fotos ayudan a confirmarla.</p>');
+  return h+'</div>';}
 function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
 var recAll=false,pgSeg=(function(){try{return localStorage.getItem("pvm:pgseg")||"res";}catch(e){return "res";}})();
 var PGS={res:["pgw","pgweek","pgblk","pgmus","pgdias"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"]};
@@ -1515,7 +1570,7 @@ function renderProgreso(){pgSegUI();
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Peso</h3><span class="r eyebrow">meta '+wMetaTxt()+'</span></div>';
   h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+bw(last?last.kg:BASEKG)+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
   h+='<div class="kpis"><div class="stat"><b>'+(last?bw(last.kg):'—')+'</b><span>'+(last?'último · '+last.d.getDate()+' '+MES3[last.d.getMonth()]:'sin registros')+'</span></div><div class="stat"><b>'+(a7!=null?bw(a7):'—')+'</b><span>promedio 7 días</span></div><div class="stat'+(tr&&wOk(tr.kgw)?' ok':'')+'"><b>'+(tr?wSigned(tr.kgw):'—')+'</b><span>'+bwU()+'/sem · tendencia 3 sem</span></div></div>';
-  h+=chartSVG(E)+'<p class="small muted">'+verdict+'</p>'+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
+  h+=chartSVG(E)+'<p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
   if(ddiff(TODAY,REV)<0)h+='<p class="note info"><b>Revisión: domingo 22 nov</b> · llevas '+wqCount()+' de 6 pesadas (lun, mié y vie en ayunas).</p>';
   else if(sameDay(TODAY,REV))h+='<p class="note"><b>Hoy toca la revisión.</b> '+verdict+'</p>';
   if(E.length)h+='<details><summary class="small" style="cursor:pointer;color:var(--muted)">Ver registros ('+E.length+')</summary><ul class="rec">'+E.slice().reverse().slice(0,30).map(function(x){return '<li><span>'+x.d.getDate()+' '+MES3[x.d.getMonth()]+' '+x.d.getFullYear()+'</span><span>'+bw(x.kg)+' '+bwU()+' <button type="button" class="btn ghost sm" data-delw="'+x.s+'" aria-label="Borrar registro del '+x.s+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul></details>';

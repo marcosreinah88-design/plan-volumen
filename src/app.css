@@ -739,6 +739,8 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .swl button span{font-size:.7rem;color:var(--muted);font-family:var(--mono)}
 .swl button[aria-pressed="true"]{border-color:var(--food);background:var(--food-soft)}
 .swt{font-style:normal;font-size:.68rem;font-weight:600;color:var(--food);letter-spacing:.05em;margin-left:4px;vertical-align:1px}
+.ocb{display:grid;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.ocb .seg button[aria-pressed="true"]{background:var(--food-soft);color:var(--fg)}
 .wmode{display:grid;gap:6px;margin-bottom:12px}
 .wmode p{margin:0}
 .wgym .seg button[aria-pressed="true"][data-og="1"]{color:var(--c-lg)}
@@ -897,6 +899,13 @@ label.btn{position:relative;cursor:pointer}
 .ex-sug b{color:var(--fg);font-family:var(--mono);font-weight:600}
 .ex-sug.up{border-left-color:var(--ok);color:var(--fg)}
 .ex-sug.up b{color:var(--ok)}
+.mgb{display:grid;gap:4px;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--surface2);border-left:3px solid var(--line2)}
+.mgb.mu{border-left-color:var(--ok)}
+.mgb.mx,.mgb.lo{border-left-color:var(--line2)}
+.mgb.gr{border-left-color:var(--warn)}
+.mgb>b{font-size:.95rem}
+.ex-sug.st{border-left-color:var(--warn);color:var(--fg)}
+.ex ol.small{margin:4px 0 0;padding-left:18px;display:grid;gap:4px}
 .rod{display:grid;gap:10px}
 .rodb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .rodb button{min-height:40px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);color:var(--fg);font:inherit;font-family:var(--mono);font-size:.95rem;cursor:pointer}
@@ -934,7 +943,7 @@ label.btn{position:relative;cursor:pointer}
 .wnb:disabled{opacity:.3;cursor:default}
 .wnb.wnh{color:var(--gym);border-color:color-mix(in srgb,var(--gym) 45%,var(--line))}
 .ro .wnl b{color:var(--gym)}
-.ro .swb,.ro [data-gc],.ro .mtag svg{display:none}
+.ro .swb,.ro .ocb,.ro [data-gc],.ro .mtag svg{display:none}
 .ro .mtag{pointer-events:none}
 .ro .set input:disabled{opacity:1;color:var(--fg);-webkit-text-fill-color:var(--fg)}
 .ro .set .go:disabled,.ro .set .unit:disabled,.ro .rodb button:disabled{cursor:default}
