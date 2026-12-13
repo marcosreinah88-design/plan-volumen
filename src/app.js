@@ -938,12 +938,23 @@ function lastFor(id,D){
   /* registros que no están en este equipo: el doc "last" */
   var L=getDoc("last",{});var r=L[id];if(!r)return null;var x=r.d===w?r.p||null:r.d>w?(r.p&&r.p.d<w?r.p:null):r;
   return x&&!ogDoc(D[x.d])?x:null;}
+/* unidad del ejercicio (13 dic 2026): si la última vez en este gym lo anotaste en kg, hoy arranca en kg
+   (peso sugerido, última vez y casillas). Siempre se guarda también en lb; el botón lb/kg lo cambia cuando quieras */
+function exKg(id,D){
+  var wd=woDate(),w=iso(wd),og=ogDay(wd);D=D||collectDays();
+  var ks=Object.keys(D).filter(function(dt){return dt<w&&ogDoc(D[dt])===og;}).sort();
+  for(var i=ks.length-1;i>=0;i--){var rows=((D[ks[i]].s||{})[id]||[]).filter(function(r){return rowDone(r)&&+r[1]>0;});if(rows.length)return rows.some(function(r){return r.length>3;});}
+  return false;}
+/* lb guardadas → texto en la unidad del ejercicio. Lo anotado regresa exacto a 0.1 kg; lo sugerido se redondea a 0.5 kg */
+function lb2kg(v,half){return half?Math.round(v/LB*2)/2:Math.round(v/LB*10)/10;}
+function wTx(v,kg,half){return kg?kgs(lb2kg(v,half!==false))+' kg':kgs(v)+' lb';}
+function stTx(kg){return kg?'2.5 kg':STEP+' lb';}
 /* al regresar a la uni: si lo último de este ejercicio fue en el otro gym, sugiere su equivalente */
-function eqvSug(id,D,last){
+function eqvSug(id,D,last,kg){
   var w=iso(woDate()),C=exHistory(id,D,"c").filter(function(h){return h.d<w;});if(!C.length)return null;
   var lc=C[C.length-1];if(last&&last.d>lc.d)return null;var F=ogFactor(id,D);if(!F)return null;
   var wt=ogRound(lc.top[0]*F.f);
-  return {k:"eqv",w:wt,r:lc.top[1],t:'Vienes del otro gym: allá '+kgs(lc.top[0])+' lb × '+lc.top[1]+' ('+fmtD(lc.d)+'). Aquí equivale a <b>≈'+kgs(wt)+' lb</b> × '+lc.top[1]+'. Empieza con eso y ajusta en la primera serie.'};}
+  return {k:"eqv",w:wt,r:lc.top[1],t:'Vienes del otro gym: allá '+kgs(lc.top[0])+' lb × '+lc.top[1]+' ('+fmtD(lc.d)+'). Aquí equivale a <b>≈'+wTx(wt,kg)+'</b> × '+lc.top[1]+'. Empieza con eso y ajusta en la primera serie.'};}
 /* en el otro gym: línea con lo que equivale en la uni, o cómo calibrar la primera vez */
 function ogLine(id,D,last,sug){
   var F=ogFactor(id,D);
@@ -963,7 +974,7 @@ function altH(e){var b=e._base||e;if(!b.alt)return "";var on=e!==b,o=on?b:b.alt;
 /* ===== peso sugerido: doble progresión. Si la vez pasada llegaste al tope de reps en todas las series con tu peso más alto, hoy +5 lb; si no, mismo peso y +1 rep ===== */
 var STEP=5;
 function repRange(sr){var m=String(sr).match(/(\d+)\s*[–-]\s*(\d+)/);return m?[+m[1],+m[2]]:null;}
-function sugFor(e,last,n){
+function sugFor(e,last,n,kg){
   if(!last||!last.s)return null;var rr=repRange(e.sr);if(!rr)return null;
   var S=last.s.filter(function(x){return +x[0]>0&&+x[1]>0;});if(!S.length)return null;
   var top=Math.max.apply(null,S.map(function(x){return +x[0];})),T=S.filter(function(x){return +x[0]===top;}),minR=Math.min.apply(null,T.map(function(x){return +x[1];}));
@@ -971,11 +982,11 @@ function sugFor(e,last,n){
   /* regreso tras pausa (plan anti-abandono): ≤1 sem mismo peso; 2–3 sem −10 %; ≥4 sem −20 %. Solo la primera vez después de la pausa */
   var pb=pzBetween(last.d||"",iso(woDate()));
   if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
-    return {k:"eq",w:wr,r:rr[0],t:'Vuelves de la pausa ('+esc(pb.p.t.toLowerCase())+', '+pb.n+' días): <b>'+kgs(wr)+' lb</b> × '+rr[0]+'–'+rr[1]+' (−'+Math.round(cut*100)+' %), lejos del fallo. Si sale fácil, la próxima regresas a '+kgs(top)+' lb.'};}
-  if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,t:'Descarga: <b>'+kgs(top)+' lb</b>, mitad de series y lejos del fallo.'};
-  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],t:'Hoy: <b>'+kgs(top+STEP)+' lb</b> × '+rr[0]+'+ reps'+(e.bwx?' (5 lb menos de ayuda)':'')+'. La vez pasada llegaste a '+rr[1]+' en todas.'};
-  if(minR<rr[0])return {k:"eq",w:top,t:'Hoy: <b>'+kgs(top)+' lb</b> otra vez, hasta sacar '+rr[0]+' reps en todas. Si vuelves a quedar corto, baja '+STEP+' lb.'};
-  return {k:"eq",w:top,t:'Hoy: <b>'+kgs(top)+' lb</b> y busca +1 rep. Cuando llegues a '+rr[1]+' en todas, subes '+STEP+' lb.'};
+    return {k:"eq",w:wr,r:rr[0],t:'Vuelves de la pausa ('+esc(pb.p.t.toLowerCase())+', '+pb.n+' días): <b>'+wTx(wr,kg)+'</b> × '+rr[0]+'–'+rr[1]+' (−'+Math.round(cut*100)+' %), lejos del fallo. Si sale fácil, la próxima regresas a '+wTx(top,kg,false)+'.'};}
+  if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,t:'Descarga: <b>'+wTx(top,kg,false)+'</b>, mitad de series y lejos del fallo.'};
+  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],t:'Hoy: <b>'+wTx(top+STEP,kg)+'</b> × '+rr[0]+'+ reps'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'. La vez pasada llegaste a '+rr[1]+' en todas.'};
+  if(minR<rr[0])return {k:"eq",w:top,t:'Hoy: <b>'+wTx(top,kg,false)+'</b> otra vez, hasta sacar '+rr[0]+' reps en todas. Si vuelves a quedar corto, baja '+stTx(kg)+'.'};
+  return {k:"eq",w:top,t:'Hoy: <b>'+wTx(top,kg,false)+'</b> y busca +1 rep. Cuando llegues a '+rr[1]+' en todas, subes '+stTx(kg)+'.'};
 }
 /* ===== rodilla: dolor 0–10 al terminar pierna (dd.rod); avisa cuando llevas 2+ semanas sin molestias ===== */
 var LEGK={mie:1,sab:1};
@@ -1017,19 +1028,20 @@ function renderEntreno(){
     '<div class="stats"><div class="stat" id="stS"><b></b><span>series hechas</span></div><div class="stat" id="stV"><b></b><span>lb movidas'+(woPast()?'':' hoy')+'</span></div><div class="stat"><b>'+(bi.pre?'—':RIRW[bi.wk][0])+'</b><span>'+(bi.pre?'el bloque empieza el 2 nov':(bi.wk===5?'Sem 6: menos series, mismo peso':'Sem '+(bi.wk+1)+': '+RIRW[bi.wk][1].charAt(0).toLowerCase()+RIRW[bi.wk][1].slice(1)))+'</span></div></div><div class="sess" id="sess"></div>'+notes+'</div>';
   var dd=dayDoc(woDate());
   $("exlist").innerHTML=g.ex.map(function(e,i){
-    var id=exId(e),n=setsN(e),rows=dd.s[id]||[],last=lastFor(id,DH),reps=(e.sr.split("×")[1]||"").trim(),done=0,sug=ro?null:(!ogd&&eqvSug(id,DH,last))||sugFor(e,last,n),ogH=ogd?ogLine(id,DH,last,sug):'';
+    var id=exId(e),n=setsN(e),rows=dd.s[id]||[],last=lastFor(id,DH),reps=(e.sr.split("×")[1]||"").trim(),done=0,
+      uk=rows.length?rows.some(function(r){return r&&r.length>3;}):exKg(id,DH),sug=ro?null:(!ogd&&eqvSug(id,DH,last,uk))||sugFor(e,last,n,uk),ogH=ogd?ogLine(id,DH,last,sug):'';
     var setsH="";
     for(var j=0;j<n;j++){
-      var r=rows[j]||[],ok=!!r[2],ph=sug&&(sug.k==="up"||sug.k==="eqv")?[sug.w,sug.r]:last&&last.s&&last.s[j]&&+last.s[j][1]>0?last.s[j]:null;if(ok)done++;
-      var isKg=r.length>3,wv=isKg?r[3]:r[0],wph=ph?(isKg?kgs(Math.round(ph[0]/LB*2)/2):kgs(ph[0])):"—";
+      var r=rows[j]||[],ok=!!r[2],sph=sug&&(sug.k==="up"||sug.k==="eqv"),ph=sph?[sug.w,sug.r]:last&&last.s&&last.s[j]&&+last.s[j][1]>0?last.s[j]:null;if(ok)done++;
+      var isKg=rows[j]?r.length>3:uk,wv=isKg?r[3]:r[0],wph=ph?(isKg?kgs(lb2kg(ph[0],sph)):kgs(ph[0])):"—";
       setsH+='<div class="set'+(ok?' ok':'')+'" data-n="'+j+'"><span class="sn">'+(j+1)+'</span>'+
         '<label><input type="number" inputmode="decimal" step="0.5" min="0" data-f="0"'+dis+' value="'+(wv!=null&&wv!==""?wv:"")+'" placeholder="'+wph+'" aria-label="'+(isKg?'Kilos':'Libras')+', serie '+(j+1)+'"><button type="button" class="unit'+(isKg?' kg':'')+'" data-unit'+dis+' aria-label="Cambiar a '+(isKg?'libras':'kilos')+'">'+(isKg?'kg':'lb')+'</button></label>'+
         '<label><input type="number" inputmode="numeric" step="1" min="0" data-f="1"'+dis+' value="'+(r[1]!=null&&r[1]!==""?r[1]:"")+'" placeholder="'+(ph?ph[1]:reps)+'" aria-label="Repeticiones, serie '+(j+1)+'"><span>reps</span></label>'+
         '<button type="button" class="go"'+dis+' aria-pressed="'+ok+'" aria-label="Serie '+(j+1)+' hecha">'+ic("check")+'</button></div>';
     }
     var lastS=last&&last.s?last.s.filter(function(s){return +s[1]>0;}):[];
-    var lastH=lastS.length?'<p class="ex-last">Última vez'+(ogd?' en este gym':'')+' (lb): <b>'+lastS.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
-    return '<article class="ex'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'"><img src="'+IMG[e.img[0]]+'" alt=""><img src="'+IMG[e.img[1]!=null?e.img[1]:e.img[0]]+'" alt=""><span class="num">'+(i+1)+'</span></button>'+
+    var lastH=lastS.length?'<p class="ex-last">Última vez'+(ogd?' en este gym':'')+' ('+(uk?'kg':'lb')+'): <b>'+lastS.map(function(s){return kgs(uk?lb2kg(s[0],false):s[0])+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
+    return '<article class="ex'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'"><img src="'+IMG[e.img[0]]+'" alt=""><img src="'+IMG[e.img[1]!=null?e.img[1]:e.img[0]]+'" alt=""><span class="num">'+(i+1)+'</span></button>'+
       '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+e.sr+'</span><span>· '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'<button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>'+lastH+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+sug.t+'</p>':'')+ogH+noteH(e,id)+(ro?'':altH(e))+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+'<div class="sets">'+setsH+'</div></article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"");
   updWoStats();sessBox();
@@ -1185,7 +1197,8 @@ function toLb(v){return v===""||v==null?"":Math.round(v*LB*10)/10;}
 function setRow(el){
   var art=el.closest(".ex"),id=art.dataset.x,j=+el.closest(".set").dataset.n,dd=dayDoc(woDate());
   if(!dd.s[id])dd.s[id]=[];
-  while(dd.s[id].length<=j)dd.s[id].push(["","",0]);
+  var kg=dd.s[id].length?dd.s[id].some(function(r){return r&&r.length>3;}):art.dataset.kg==="1";
+  while(dd.s[id].length<=j)dd.s[id].push(kg?["","",0,""]:["","",0]);
   return {art:art,id:id,j:j,row:dd.s[id][j],e:WG()[wsel].ex[+art.dataset.i]};
 }
 var inT=0;
@@ -1206,13 +1219,11 @@ $("exlist").addEventListener("click",function(e){
     /* cambia lb/kg en todas las series del ejercicio; siempre se guarda también en lb */
     var o0=setRow(un),toKg=o0.row.length<=3,rows=dayDoc(woDate()).s[o0.id],n0=setsN(o0.e);
     while(rows.length<n0)rows.push(["","",0]);
-    rows.forEach(function(r){if(toKg){r[3]=r[0]===""||r[0]==null?"":Math.round(r[0]/LB*2)/2;}else if(r.length>3){r.length=3;}});
+    rows.forEach(function(r){if(toKg){r[3]=r[0]===""||r[0]==null?"":lb2kg(r[0],false);}else if(r.length>3){r.length=3;}});
     saveDay(woDate());
-    var art=o0.art;art.querySelectorAll(".set").forEach(function(row,ix){var r=rows[ix]||[],inp=row.querySelector('[data-f="0"]'),bt=row.querySelector("[data-unit]");
-      inp.value=toKg?(r[3]!==""&&r[3]!=null?r[3]:""):(r[0]!==""&&r[0]!=null?r[0]:"");
-      var ph=parseFloat(String(inp.placeholder).replace(",","."));if(!isNaN(ph))inp.placeholder=kgs(toKg?Math.round(ph/LB*2)/2:Math.round(ph*LB));
-      inp.setAttribute("aria-label",(toKg?"Kilos":"Libras")+", serie "+(ix+1));bt.textContent=toKg?"kg":"lb";bt.classList.toggle("kg",toKg);bt.setAttribute("aria-label","Cambiar a "+(toKg?"libras":"kilos"));});
-    toast(toKg?"Anotas en kg: lo convierto a lb para tu historial":"De vuelta a lb");return;}
+    /* se vuelve a dibujar para que sugerencia, última vez y casillas salgan en la unidad nueva */
+    var ux=o0.id;renderEntreno();var na=document.querySelector('#exlist .ex[data-x="'+ux+'"] [data-unit]');if(na)na.focus({preventScroll:true});
+    toast(toKg?"En kg: la próxima vez este ejercicio sale en kg":"En lb: la próxima vez este ejercicio sale en lb");return;}
   var go=e.target.closest(".go");if(!go)return;
   ensureAudio();
   var ogw=woDate(),ogdd=dayDoc(ogw);if(ogdd.og==null)ogdd.og=ogDay(ogw)?1:0;
