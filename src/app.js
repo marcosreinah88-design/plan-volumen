@@ -111,6 +111,12 @@ var ICON={swap:'<path d="M7 7h11l-3-3M17 17H6l3 3" fill="none" stroke="currentCo
   play:'<path d="M8 5.5l11 6.5-11 6.5z"/>',
   chart:'<path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.5 3 3 5.5-6.5"/>'
 };
+/* plegables (13 dic 2026, "simplifica la app"): lo secundario va detrás de un toque; MORE recuerda cuáles abriste mientras la app sigue abierta, para que repintar no los cierre */
+var MORE={};
+function more(k,sum,body,cls){return '<details class="fold'+(cls?' '+cls:'')+'" data-mk="'+esc(k)+'"'+(MORE[k]?' open':'')+'><summary>'+sum+'</summary><div class="mbd">'+body+'</div></details>';}
+/* sección con <h2> (textos de data.json): el título queda visible y lo demás se pliega */
+function foldH(k,html){var m=/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html);return m?more(k,m[1],html.replace(m[0],""),"sect"):html;}
+document.addEventListener("toggle",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.mk)MORE[t.dataset.mk]=t.open;},true);
 function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';}
 ICON.batch=ICON.meal;
 ICON.cre='<rect x="2.6" y="8.6" width="18.8" height="6.8" rx="3.4" transform="rotate(-40 12 12)"/><path d="M9.6 9.1l4.8 5.8"/>';
@@ -463,7 +469,7 @@ function mealOpts0(d,k){
   var hosp=hk(d)==="MJ";return hosp?[V.PRE[1],V.PRE[0]]:[V.PRE[0],V.PRE[1]];
 }
 function chips(eq){return '<div class="eqs">'+eq.map(function(e){var g=G[e[0]];return '<span class="eq" style="--gc:var('+g.c+')"><b>'+e[1]+'</b>'+g.s+'</span>';}).join("")+'</div>';}
-function dish(o){return '<div class="dish"><h4>'+o.t+'</h4><p>'+o.d+'</p>'+(o.tip?'<p class="tip">'+o.tip+'</p>':'')+'</div>';}
+function dish(o){return '<div class="dish"><h4>'+o.t+'</h4><p>'+o.d+'</p>'+(o.tip?more("tip-"+o.t,"Notas",'<p class="tip">'+o.tip+'</p>'):'')+'</div>';}
 
 function ringHTML(id,color){return '<div class="ring" id="'+id+'"><svg viewBox="0 0 100 100" role="img"><circle class="trk" cx="50" cy="50" r="42"/><circle class="val" cx="50" cy="50" r="42" style="stroke:'+color+'" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><circle class="ov" cx="50" cy="50" r="42" style="--rc:'+color+'" stroke-dasharray="263.9" stroke-dashoffset="263.9"/><text x="50" y="46"></text><text class="u" x="50" y="66"></text></svg><div class="lab"><span></span><b></b><em></em></div></div>';}
 function setRing(id,p,big,unit,label,sub){
@@ -756,7 +762,7 @@ function renderHabits(){
     '<div class="wrow"><div class="wctl"><div class="wbar" role="progressbar" aria-label="Agua" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'"><i style="width:'+pc+'%"></i></div>'+
     '<div class="wadd">'+[250,500,750,1000].map(function(v){return '<button type="button" class="btn ghost sm" data-ml="'+v+'"'+dis+'>+'+fmt.format(v)+'</button>';}).join("")+'</div>'+
     '<form class="wcus" id="wcus"><input type="number" inputmode="numeric" step="1" min="1" max="5000" id="wmli" placeholder="Otra cantidad" aria-label="Mililitros de agua"'+dis+'><span>ml</span><button class="btn ghost sm" type="submit"'+dis+'>Sumar</button><button class="btn ghost sm" type="button" data-ml="-250"'+(dis||!ml?' disabled':'')+' aria-label="Quitar 250 ml">−250</button></form></div>'+jugSVG(ml)+'</div>'+
-    '<p class="small muted">Meta: 3,000 ml. En días de pierna, 300 a 700 ml más.</p>';
+    (LEGK[k]?'<p class="small muted">Día de pierna: 300 a 700 ml más.</p>':'');
   var cf=cafN(dd),slots=Math.max(4,cf+1),cups="";
   for(var i=0;i<slots;i++){
     if(i<cf)cups+='<span class="cup on'+(i===cf-1&&cafPop?' pop':'')+'">'+mugSVG(true)+'</span>';
@@ -767,7 +773,7 @@ function renderHabits(){
   hb+='<div class="cafe"><div class="cfh"><div><h3>Café</h3><span class="small muted">opcional · solo registro</span></div>'+
     '<div class="cfn"><b>'+cf+'</b><span>'+(cf===1?'taza':'tazas')+'</span></div></div>'+
     '<div class="cfcups" role="group" aria-label="'+cf+' '+(cf===1?'taza':'tazas')+' de café hoy">'+cups+'</div>'+
-    '<div class="cff"><p class="small muted">Sin azúcar no cambia tu dieta. Después de las 2 de la tarde puede quitarte el sueño.</p>'+
+    '<div class="cff"><p class="small muted">Sin azúcar, y mejor antes de las 2 pm.</p>'+
     '<button type="button" class="btn ghost sm" data-cf="-1"'+(dis||!cf?' disabled':'')+' aria-label="Quitar una taza">−1</button></div></div>';
   $("habits").innerHTML=hb;
 }
@@ -792,17 +798,29 @@ function renderWsum(){var el=$("wsum");if(!el)return;var dw=TODAY.getDay();
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">'+(dw===0?'Tu semana':'La semana pasada')+'</h3><span class="r eyebrow">'+x.mon.getDate()+'–'+x.sun.getDate()+' '+MES3[x.sun.getMonth()]+' · '+MODES[x.wm].n.toLowerCase()+'</span></div>';
   h+='<div class="kpis"><div class="stat'+(won?' ok':'')+'"><b>'+x.c.g+'<small>/'+x.goal+'</small></b><span>sesiones</span></div><div class="stat'+(x.c.fp&&x.c.f*10>=x.c.fp*8?' ok':'')+'"><b>'+dw0+'</b><span>días de dieta</span></div><div class="stat'+(wd!=null&&wOk(wd)?' ok':'')+'"><b>'+wtx+'</b><span>'+(wd==null?'promedio de peso':'peso vs semana anterior')+'</span></div></div>';
   if(x.pz.pz>=7){h+='<p class="small"><b>Semana en pausa por '+esc(x.pz.p.t.toLowerCase())+'.</b> No cuenta en contra; tu racha sigue donde la dejaste.</p>';el.hidden=false;el.className="card wsum";el.innerHTML=h;return;}
-  if(x.pz.pz)h+='<p class="small muted">'+x.pz.pz+(x.pz.pz===1?' día fue':' días fueron')+' de pausa ('+esc(x.pz.p.t.toLowerCase())+'): la meta se ajustó a '+x.goal+' sesiones.</p>';
-  h+='<p class="small">'+(won?'<b>Semana ganada.</b> Cumpliste el modo que elegiste.':'Te faltaron '+(x.goal-x.c.g)+' de '+x.goal+' sesiones. Lo faltado no se repone: la regla es no faltar dos veces seguidas.')+'</p>';
-  if(x.up.length)h+='<p class="small muted">Subiste en '+x.up.length+': '+x.up.slice(0,6).map(function(u){return '<b style="color:var(--fg)">'+esc(u[0].split(" (")[0])+'</b> '+u[1];}).join(' · ')+(x.up.length>6?' y '+(x.up.length-6)+' más':'')+'</p>';
-  else h+='<p class="small muted">Esta semana no subiste peso ni reps. En Entreno, cada ejercicio te dice qué toca hoy.</p>';
-  if(x.rod.length)h+='<p class="small muted">Rodilla: '+x.rod.join(' · ')+(Math.max.apply(null,x.rod)<=1?' (sin molestias)':'')+'</p>';
-  if(dw===0)h+='<p class="small muted">Antes del batch: elige en Entreno el modo de la semana que viene.</p>';
+  var det='';
+  if(x.pz.pz)det+='<p class="small muted">'+x.pz.pz+(x.pz.pz===1?' día fue':' días fueron')+' de pausa ('+esc(x.pz.p.t.toLowerCase())+'): la meta se ajustó a '+x.goal+' sesiones.</p>';
+  h+='<p class="small">'+(won?'<b>Semana ganada.</b> Cumpliste el modo que elegiste.':'<b>Faltaron '+(x.goal-x.c.g)+' de '+x.goal+' sesiones.</b> No se reponen: solo no faltes dos veces seguidas.')+'</p>';
+  if(x.up.length)det+='<p class="small muted">Subiste en '+x.up.length+': '+x.up.slice(0,6).map(function(u){return '<b style="color:var(--fg)">'+esc(u[0].split(" (")[0])+'</b> '+u[1];}).join(' · ')+(x.up.length>6?' y '+(x.up.length-6)+' más':'')+'</p>';
+  else det+='<p class="small muted">No subiste peso ni reps. En Entreno cada ejercicio te dice qué toca.</p>';
+  if(x.rod.length)det+='<p class="small muted">Rodilla: '+x.rod.join(' · ')+(Math.max.apply(null,x.rod)<=1?' (sin molestias)':'')+'</p>';
+  if(dw===0)det+='<p class="small muted">Antes del batch: elige en Entreno el modo de la semana que viene.</p>';
   if(dw===0)h+=wsumMedHTML();
-  (function(){var b=blockInfo(mon);if(!b.pre&&b.wk===5)h+='<p class="small"><b>Terminó el bloque '+b.block+'.</b> <a href="#" data-goblk>Ver la revisión del bloque</a>: qué subió, qué no y qué cambiar.</p>';})();
+  (function(){var b=blockInfo(mon);if(!b.pre&&b.wk===5)h+='<p class="small"><b>Terminó el bloque '+b.block+'.</b> <a href="#" data-goblk>Ver la revisión</a></p>';})();
+  h+=more("wsum","Ver detalle",det);
   h+=ieWsumHTML(dw);
   el.hidden=false;el.className="card wsum";el.innerHTML=h;}
-function renderHoy(){renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderHabits();}
+/* bienvenida (13 dic 2026): 4 líneas para quien abre la app por primera vez; se cierra una vez por equipo */
+function renderIntro(){var el=$("intro");if(!el)return;var off=false;try{off=localStorage.getItem("pvmui:intro")==="1";}catch(e){}
+  if(off||!sameDay(selDay,TODAY)){el.hidden=true;el.innerHTML="";return;}
+  el.hidden=false;el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Cómo se usa</h3></div><ul class="intl">'+
+    '<li><b>Hoy</b><span>Lo que toca hoy, en orden. Toca cada comida al terminarla.</span></li>'+
+    '<li><b>Entreno</b><span>Anota peso y reps de cada serie y toca la palomita.</span></li>'+
+    '<li><b>Comida</b><span>Tu menú de la semana, el batch y la lista del súper.</span></li>'+
+    '<li><b>Progreso</b><span>Peso, fuerza y días cumplidos.</span></li></ul>'+
+    '<button type="button" class="btn pri sm" data-intro style="justify-self:start">Entendido</button>';}
+document.addEventListener("click",function(e){if(!e.target.closest("[data-intro]"))return;try{localStorage.setItem("pvmui:intro","1");}catch(er){}renderIntro();});
+function renderHoy(){renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderHabits();}
 
 /* ===== F5 · planes si-entonces ===== */
 var IESUG=[["Si un día no me da el tiempo","hago la sesión corta de 30–40 min"],["Si falto un entreno","al día siguiente voy, aunque sea la sesión corta"],["Si tengo exámenes","el domingo elijo modo ocupado y no dejo de ir"]];
@@ -828,7 +846,8 @@ function ieForm(wk){
 }
 function ieWsumHTML(dw){
   if(dw!==0)return "";
-  return '<div class="iebox"><h4 class="ieh">Tu plan si-entonces para la semana que viene</h4><p class="small muted">Escribe de 1 a 3 situaciones que te pueden sacar del plan y qué vas a hacer en cada una. Planear así ayuda a cumplir (Gollwitzer y Sheeran, 2006).</p>'+ieForm(weekKey(addD(TODAY,1)))+'</div>';
+  var wk=weekKey(addD(TODAY,1)),n=ieGet(wk).length;
+  return more("iew",'<span class="fsum">Plan para la semana que viene</span><span class="ftag">'+(n?n+' listo'+(n>1?'s':''):'sin plan')+'</span>','<p class="small muted">Escribe 1 a 3 cosas que te pueden sacar del plan y qué harás (Gollwitzer y Sheeran, 2006).</p>'+ieForm(wk),"iebox");
 }
 function renderIe(){
   var el=$("ieplan");if(!el)return;
@@ -975,12 +994,12 @@ function renderEntreno(){
   else $("wdays").innerHTML=(wm==="sup"||wsel==="sup"?["sup"]:[]).concat(GK).map(function(x){var rest=wm==="ocu"&&OCU.indexOf(x)<0;return '<button type="button" class="chip'+(rest||(wm==="sup"&&x!=="sup")?' dim':'')+'" data-wd="'+x+'" aria-pressed="'+(x===k)+'" style="--cc:'+dcol(x)+'"><i></i>'+(x==="sup"?'Cuerpo completo':DAYS[KEYS.indexOf(x)].s+' · '+SHORT[x]+(rest?' · descanso':'')+(x===todayK?' · hoy':''))+'</button>';}).join("");
   var notes=(g.notes||[]).filter(function(n){return !/límites|Domingo libre/.test(n);}).map(function(n){return '<p class="note'+(/LCA|rodilla/.test(n)?'':' info')+'">'+n+(/LCA/.test(n)?' <a href="#" data-goguia>Cómo ir quitando límites</a>.':'')+'</p>';}).join("");
   var DH=collectDays(),ogd=ogDay(woDate()),hasHist=g.ex.some(function(e){return !!lastFor(exId(e),DH);});
-  if(!hasHist&&ogd)notes+='<p class="note info"><b>Primera vez con esta rutina en este gym.</b> Cada ejercicio te dice lo que hacías en la uni: busca el peso con el que llegues a esas reps con el mismo esfuerzo.</p>';
-  else if(!hasHist)notes+='<p class="note info"><b>Primera vez con esta rutina:</b> elige pesos con los que llegues al rango dejando '+(bi.pre?'3':RIRW[bi.wk][0].replace("RIR ",""))+' repeticiones en reserva. Lo que anotes hoy aparecerá aquí la próxima vez.</p>';
+  if(!hasHist&&ogd)notes+='<p class="note info"><b>Primera vez en este gym.</b> Busca el peso con el que llegues a las reps de la uni con el mismo esfuerzo.</p>';
+  else if(!hasHist)notes+='<p class="note info"><b>Primera vez con esta rutina:</b> elige un peso que te deje '+(bi.pre?'3':RIRW[bi.wk][0].replace("RIR ",""))+' reps de sobra. La próxima vez verás lo que anotes hoy.</p>';
   if(!wfor&&k!==todayK&&GD[k])notes='<p class="note info">¿Hoy te tocó cambiar de músculos? <a href="#" data-rkset="'+k+'">Hoy hice '+g.t.toLowerCase()+'</a></p>'+notes;
   else if(dayRK(TODAY)&&k===todayK)notes='<p class="note info">Hoy cambiaste a <b>'+g.t+'</b>. <a href="#" data-rkset="'+KEYS[TODAY.getDay()]+'">Regresar a la rutina del día</a></p>'+notes;
   if(wfor&&!wtoday&&!sameDay(wfor,TODAY))notes='<p class="note"><b>Anotando en el '+DAYS[wfor.getDay()].n.toLowerCase()+' '+wfor.getDate()+' '+MES3[wfor.getMonth()]+'.</b> Las series y el tiempo se guardan en ese día. <a href="#" data-wtoday="1">Guardarlo hoy</a></p>';
-  else if(todayK==="dom")notes='<p class="note info"><b>Hoy domingo descansas.</b> Si entrenas hoy, lo que anotes se guarda en el domingo. Para anotar un día pasado, elígelo en Hoy.</p>';
+  else if(todayK==="dom")notes='<p class="note info"><b>Hoy domingo descansas.</b> Si entrenas, se guarda hoy.</p>';
   else if(k!==todayK&&k!=="sup"){var cd=chipDate(k);
     if(ddiff(cd,TODAY)<0)notes=(wtoday?'<p class="note info">Lo que anotes se guarda <b>hoy</b>. <a href="#" data-wtoday="0">Guardarlo el '+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+'</a></p>':'<p class="note info">Lo que anotes se guarda el <b>'+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+' '+MES3[cd.getMonth()]+'</b> y sale en ese día en Hoy. <a href="#" data-wtoday="1">¿Lo hiciste hoy?</a></p>')+notes;
     else notes='<p class="note info">Hoy toca <b>'+GD[todayK].t+'</b>. Si entrenas esta rutina hoy, se guarda con la fecha de hoy.</p>'+notes;}
@@ -988,9 +1007,12 @@ function renderEntreno(){
   if(LEGK[k]){var rr0=rodReady();if(rr0)notes+='<p class="note info"><b>Rodilla: '+rr0.w+' semanas sin molestias.</b> Pregúntale a tu fisio por la sentadilla en Smith o hack hasta 90°.</p>';}
   if(wm==="ocu")notes='<p class="note info"><b>Semana ocupada:</b> 2 series por ejercicio; jueves y sábado descansas sin culpa.</p>'+notes;
   if(ro)notes='<p class="note info"><b>Solo para ver.</b> Es lo que anotaste el '+DAYS[wfor.getDay()].n.toLowerCase()+' '+wfor.getDate()+' '+MES3[wfor.getMonth()]+'. Las semanas pasadas no se editan. <a href="#" data-wk="0">Volver a esta semana</a></p>'+(gymClosed(wfor)?'<p class="note info"><b>Ese día marcaste el gimnasio cerrado.</b></p>':doneSets(wfor)?'':'<p class="note">Ese día no anotaste series.</p>');
-  if(!bi.pre&&bi.wk===5)notes='<p class="note"><b>Semana de descarga:</b> haz la mitad de las series de cada ejercicio con el mismo peso y RIR 3 o más (que te sobren 3 reps o más antes del fallo).</p>'+notes;
-  var modeH=ro?'<div class="wmode"><span class="eyebrow">Modo de esa semana: '+MODES[wm].n.toLowerCase()+'</span></div>':'<div class="wmode"><span class="eyebrow">Modo de esta semana</span><div class="seg" role="group" aria-label="Modo de la semana">'+["full","ocu","sup"].map(function(m){return '<button type="button" data-wmode="'+m+'" aria-pressed="'+(m===wm)+'">'+MODES[m].n+'</button>';}).join("")+'</div><p class="small muted">'+MODES[wm].d+'</p></div>';
-  var gymH='<div class="wmode wgym"><span class="eyebrow">'+(ro?'Gimnasio de ese día':'¿Dónde entrenas?')+'</span><div class="seg" role="group" aria-label="Gimnasio">'+[[0,"Gym de la uni"],[1,"Otro gym (casa)"]].map(function(x){return '<button type="button" data-og="'+x[0]+'" aria-pressed="'+(ogd===!!x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+(ogd?'<p class="small muted">Estas series se guardan aparte: no mueven tus pesos, récords ni la comparación de la uni. Cada ejercicio te dice cuánto equivale allá.</p>':'')+'</div>';
+  if(!bi.pre&&bi.wk===5)notes='<p class="note"><b>Semana de descarga:</b> la mitad de las series, mismo peso, que te sobren 3 reps o más.</p>'+notes;
+  /* modo de la semana y gimnasio: una sola fila plegada (13 dic 2026) */
+  var optB='<div class="wmode"><span class="eyebrow">Modo de esta semana</span><div class="seg" role="group" aria-label="Modo de la semana">'+["full","ocu","sup"].map(function(m){return '<button type="button" data-wmode="'+m+'" aria-pressed="'+(m===wm)+'">'+MODES[m].n+'</button>';}).join("")+'</div><p class="small muted">'+MODES[wm].d+'</p></div>'+
+    '<div class="wmode wgym"><span class="eyebrow">¿Dónde entrenas?</span><div class="seg" role="group" aria-label="Gimnasio">'+[[0,"Gym de la uni"],[1,"Otro gym (casa)"]].map(function(x){return '<button type="button" data-og="'+x[0]+'" aria-pressed="'+(ogd===!!x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+(ogd?'<p class="small muted">Se guarda aparte: no mueve tus pesos ni récords de la uni.</p>':'')+'</div>';
+  var optS='<span class="eyebrow">Semana</span> <b>'+MODES[wm].n+'</b> · <b>'+(ogd?'Otro gym (casa)':'Gym de la uni')+'</b>';
+  var modeH=ro?'<p class="wopt-ro eyebrow">Modo: '+MODES[wm].n.toLowerCase()+' · '+(ogd?'otro gym (casa)':'gym de la uni')+'</p>':more("wopt",optS+'<span class="ftag">Cambiar</span>',optB,"wopt"),gymH='';
   $("wohead").innerHTML=modeH+gymH+'<div class="wo-head" style="--dc:'+dcol(k)+'"><div class="tt"><div style="display:grid;gap:6px"><span class="eyebrow">'+(k==="sup"?'Supervivencia · cuando puedas':DAYS[KEYS.indexOf(k)].n+' · '+gymT(woDate(),k))+' · '+(wm==="ocu"&&k!=="sup"?entTotal(k,TODAY)+' series':g.tm)+'</span><h1>'+g.t+'</h1></div></div>'+
     '<div class="stats"><div class="stat" id="stS"><b></b><span>series hechas</span></div><div class="stat" id="stV"><b></b><span>lb movidas'+(woPast()?'':' hoy')+'</span></div><div class="stat"><b>'+(bi.pre?'—':RIRW[bi.wk][0])+'</b><span>'+(bi.pre?'el bloque empieza el 2 nov':(bi.wk===5?'Sem 6: menos series, mismo peso':'Sem '+(bi.wk+1)+': '+RIRW[bi.wk][1].charAt(0).toLowerCase()+RIRW[bi.wk][1].slice(1)))+'</span></div></div><div class="sess" id="sess"></div>'+notes+'</div>';
   var dd=dayDoc(woDate());
@@ -1356,7 +1378,7 @@ function renderMus(){
   el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Series por músculo</h3><span class="r eyebrow">'+mon.getDate()+'–'+end.getDate()+' '+MES3[end.getMonth()]+'</span></div>'+
     '<div class="seg" role="group" aria-label="Semana de series por músculo"><button type="button" data-muswk="0" aria-pressed="'+(musWk===0)+'">Esta semana</button><button type="button" data-muswk="-1" aria-pressed="'+(musWk===-1)+'">La pasada</button></div>'+
     '<div class="mus-l">'+rows+'</div>'+
-    '<p class="small muted">Los ejercicios que solo ayudan cuentan como media serie (por ejemplo, el press de banca suma media serie de tríceps). La línea marca 10 series por semana: con más series semanales por músculo el crecimiento tiende a ser mayor (Schoenfeld 2017; Pelland 2024), siempre que te recuperes bien.</p>';
+    more("mus","¿Cómo se cuenta?",'<p class="small muted">Los ejercicios que solo ayudan cuentan como media serie (por ejemplo, el press de banca suma media serie de tríceps). La línea marca 10 series por semana: con más series semanales por músculo el crecimiento tiende a ser mayor (Schoenfeld 2017; Pelland 2024), siempre que te recuperes bien.</p>');
 }
 $("pgmus").addEventListener("click",function(e){var b=e.target.closest("[data-muswk]");if(!b)return;musWk=+b.dataset.muswk;renderMus();});
 /* ===== fin F3 ===== */
@@ -1396,18 +1418,18 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     var sk=0,sp=0;KEYS.forEach(function(k){var x=dayOf(k);sk+=V.MENUS[0].des.k+V.PRE[0].k+x.com.k+x.cen.k;sp+=V.MENUS[0].des.p+V.PRE[0].p+x.com.p+x.cen.p;});
     var th=0,tl=0;V.ORDER.forEach(function(k){th+=V.T[k].h;tl+=V.T[k].l;});
     h+='<div class="macros"><div class="mac"><b>'+fmt.format(Math.round(sk/7/10)*10)+'</b><span>kcal al día (promedio)</span></div><div class="mac"><b>'+Math.round(sp/7)+' g</b><span>proteína</span></div><div class="mac"><b>≈ '+th+' g</b><span>hidratos de carbono</span></div><div class="mac"><b>≈ '+tl+' g</b><span>grasas</span></div></div>';
-    h+='<div class="card" style="display:grid;gap:6px"><span class="eyebrow">4 comidas al día · 2 menús por semana</span><p class="small">Cada menú es un día completo que repites igual: licuado con Isopure, pre-entreno, una comida grande después del gym y la cena. Semana del lun '+W.mon.getDate()+' '+MES3[W.mon.getMonth()]+': <b>Menú '+V.lab(W.P[0])+' · '+M1.n+'</b> del domingo en la noche al miércoles (4 cenas y 3 comidas) y <b>Menú '+V.lab(W.P[1])+' · '+M2.n+'</b> de jueves a sábado. Los pares rotan A+B, C+A y B+C. La comida del domingo es la familiar.</p></div>';
+    h+='<div class="card" style="display:grid;gap:8px"><p class="small"><b>Dom–mié:</b> Menú '+V.lab(W.P[0])+' · '+M1.n+'<br><b>Jue–sáb:</b> Menú '+V.lab(W.P[1])+' · '+M2.n+'<br><b>Comida del domingo:</b> familiar</p>'+more("cmhow","¿Cómo funcionan los menús?",'<p class="small muted">Cada menú es un día completo que repites igual: licuado con Isopure, pre-entreno, una comida grande después del gym y la cena. Semana del lun '+W.mon.getDate()+' '+MES3[W.mon.getMonth()]+': <b>Menú '+V.lab(W.P[0])+' · '+M1.n+'</b> del domingo en la noche al miércoles (4 cenas y 3 comidas) y <b>Menú '+V.lab(W.P[1])+' · '+M2.n+'</b> de jueves a sábado. Los pares rotan A+B, C+A y B+C. La comida del domingo es la familiar.</p>')+'</div>';
     h+='<div class="sec-h"><h2 style="font-size:1.35rem">Comida y cena</h2><span class="r eyebrow">toca un día</span></div><div class="daylist">';
     [0,1,2,3,4,5,6].forEach(function(i){
       var DY=DAYS[i],dd=dayOf(DY.k),mi=mOf(DY.k),isT=!early&&i===TODAY.getDay()&&cmWk===0;
       h+='<details class="dayrow'+(isT?' today':'')+'" style="--wc:'+dcol(DY.k)+'"'+(isT?' open':'')+'><summary><div class="dh"><b>'+DY.s+'</b><span>'+(DY.k==="dom"?'Cena '+V.lab(mi):'Menú '+V.lab(mi))+'</span></div><div class="dm"><div><span class="eyebrow">Comida</span><b>'+dd.com.t+'</b></div><div><span class="eyebrow">Cena</span><b>'+dd.cen.t+'</b></div></div></summary><div class="more">'+dish(dd.com)+dish(dd.cen)+'<p class="small muted">Comida '+dd.com.k+' kcal · '+dd.com.p+' g P · cena '+dd.cen.k+' kcal · '+dd.cen.p+' g P</p></div></details>';
     });
-    h+='</div><p class="small muted">En vacaciones y los domingos la comida es la familiar: sirve tu plato con la guía de abajo y sigue con el licuado, el pre-entreno y la cena del menú.</p><div class="sec-h"><h2 style="font-size:1.35rem">Fijos de cada día</h2></div><div class="fixed">';
-    h+='<div class="box" style="border-left:4px solid var(--d-jue)"><div class="sec-h"><h3>Creatina</h3><span class="r mono small muted">5 g · 0 kcal · diario</span></div><p class="small">Creatina monohidratada al terminar cada entreno, con la comida de después del gym o en agua; el domingo, con el desayuno. No cambia tus calorías.</p></div>';
+    h+='</div><p class="small muted">Domingo y vacaciones: comida familiar (guía abajo).</p><div class="sec-h"><h2 style="font-size:1.35rem">Fijos de cada día</h2></div><div class="fixed">';
+    h+='<div class="box" style="border-left:4px solid var(--d-jue)"><div class="sec-h"><h3>Creatina</h3><span class="r mono small muted">5 g · 0 kcal · diario</span></div><p class="small">Al terminar el entreno (domingo: con el desayuno).</p></div>';
     [["des",[M1.des,V.DES_B]],["pre",V.PRE],["com",[V.FAM,null]]].forEach(function(f){var t=V.T[f[0]],o=f[1][0];h+='<div class="box"><div class="sec-h"><h3>'+(f[0]==="com"?'Comida familiar':t.n)+'</h3><span class="r mono small muted">'+o.k+' kcal · '+o.p+' g P</span></div>'+dish(o)+(f[1][1]?'<details class="alt"><summary>Otra opción</summary>'+dish(f[1][1])+'</details>':'')+'</div>';});
     h+='</div>';
     var OT=V.MENUS.map(function(X,i){return [X,i];}).filter(function(x){return x[0].otro;});
-    if(OT.length){h+='<div class="sec-h"><h2 style="font-size:1.35rem">Otros menús</h2><span class="r eyebrow">guardados</span></div><p class="small muted">Menús de un día que no están en la rotación. Puedes elegir uno cualquier día desde Hoy (toca el nombre del menú). Si quieres que uno entre a la rotación, pídelo y se le arma su batch y su lista del súper.</p><div class="daylist">';
+    if(OT.length){h+='<div class="sec-h"><h2 style="font-size:1.35rem">Otros menús</h2><span class="r eyebrow">guardados</span></div><p class="small muted">Fuera de la rotación. Para usar uno, toca el nombre del menú en Hoy.</p><div class="daylist">';
       OT.forEach(function(x){var X=x[0],dd=X.days.lun,k=V.MENUS[0].des.k+V.PRE[0].k+dd.com.k+dd.cen.k,p=V.MENUS[0].des.p+V.PRE[0].p+dd.com.p+dd.cen.p;
         h+='<details class="dayrow" style="--wc:var(--food)"><summary><div class="dh"><b>'+V.lab(x[1])+'</b><span>'+fmt.format(k)+' kcal</span></div><div class="dm"><div><span class="eyebrow">Comida</span><b>'+dd.com.t+'</b></div><div><span class="eyebrow">Cena</span><b>'+dd.cen.t+'</b></div></div></summary><div class="more">'+dish(dd.com)+dish(dd.cen)+'<p class="small muted">Día completo con licuado y pre-entreno: '+fmt.format(k)+' kcal · '+p+' g de proteína</p></div></details>';});
       h+='</div>';}
@@ -1422,16 +1444,16 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   }else if(cmSeg==="super"){
     var SL=weekShop(W),SH=getDoc("shop",{}),sh=SH[shopKey()]||{},tot=0,dn=0;
     SL.forEach(function(g,gi){g[1].forEach(function(it,ii){tot++;if(sh[gi+"-"+ii])dn++;});});
-    h+='<div class="sec-h"><p class="small muted">Semana del lun '+W.mon.getDate()+' '+MES3[W.mon.getMonth()]+': Menú '+V.lab(W.P[0])+' del domingo en la noche al miércoles y Menú '+V.lab(W.P[1])+' de jueves a sábado. Lo que dice "congélala" es para la cocina del miércoles. Toca para tachar.</p><span class="r mono small">'+dn+'/'+tot+'</span></div><div class="prog" style="--gym:var(--food)"><i style="width:'+(tot?dn/tot*100:0)+'%;background:var(--food)"></i></div>';
+    h+='<div class="sec-h"><p class="small muted">Menús '+V.lab(W.P[0])+' + '+V.lab(W.P[1])+'. "Congélala" = para el miércoles. Toca para tachar.</p><span class="r mono small">'+dn+'/'+tot+'</span></div><div class="prog" style="--gym:var(--food)"><i style="width:'+(tot?dn/tot*100:0)+'%;background:var(--food)"></i></div>';
     h+='<div class="shop">'+SL.map(function(g,gi){return '<div class="box"><h4>'+g[0]+'</h4><ul>'+g[1].map(function(it,ii){var id="s"+cmWk+"-"+gi+"-"+ii;return '<li><label for="'+id+'"><input type="checkbox" id="'+id+'" data-sh="'+gi+'-'+ii+'"'+(sh[gi+"-"+ii]?' checked':'')+'><span>'+it+'</span></label></li>';}).join("")+'</ul></div>';}).join("")+'</div>';
     h+='<button class="btn ghost sm" type="button" id="shreset" style="justify-self:start">Desmarcar todo</button>';
   }else if(cmSeg==="inter"){
-    h+='<p class="small muted">Para cambiar un alimento por otro: cualquiera de la misma columna aporta lo mismo, en la cantidad que dice. <b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p><div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
+    h+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     h+=FR.alerts;
   }else{
     var hA=V.HRS[VT?"VL":"LM"],hB=V.HRS[VT?"VV":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
     h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de 2,880 a 2,960 kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes (rancho y gym en la tarde). El fin de semana se recorre según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026; en enero se recalcula). El viernes y el fin de semana se recorren según tu día.')+'</p>';
-    h+='<section class="guide-why" style="display:grid;gap:10px">'+FR.kcal+'</section><section class="guide-why" style="display:grid;gap:10px">'+FR.ajustar+'</section><section class="guide-why" style="display:grid;gap:10px">'+FR.sinllevar+'</section>';
+    h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
   }
   $("cmbody").innerHTML=h;
@@ -1482,7 +1504,7 @@ function renderProgreso(){pgSegUI();
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Peso</h3><span class="r eyebrow">meta '+wMetaTxt()+'</span></div>';
   h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+bw(last?last.kg:BASEKG)+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
   h+='<div class="kpis"><div class="stat"><b>'+(last?bw(last.kg):'—')+'</b><span>'+(last?'último · '+last.d.getDate()+' '+MES3[last.d.getMonth()]:'sin registros')+'</span></div><div class="stat"><b>'+(a7!=null?bw(a7):'—')+'</b><span>promedio 7 días</span></div><div class="stat'+(tr&&wOk(tr.kgw)?' ok':'')+'"><b>'+(tr?wSigned(tr.kgw):'—')+'</b><span>'+bwU()+'/sem · tendencia 3 sem</span></div></div>';
-  h+=chartSVG(E)+'<p class="small muted">'+verdict+'</p><p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>';
+  h+=chartSVG(E)+'<p class="small muted">'+verdict+'</p>'+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
   if(ddiff(TODAY,REV)<0)h+='<p class="note info"><b>Revisión: domingo 22 nov</b> · llevas '+wqCount()+' de 6 pesadas (lun, mié y vie en ayunas).</p>';
   else if(sameDay(TODAY,REV))h+='<p class="note"><b>Hoy toca la revisión.</b> '+verdict+'</p>';
   if(E.length)h+='<details><summary class="small" style="cursor:pointer;color:var(--muted)">Ver registros ('+E.length+')</summary><ul class="rec">'+E.slice().reverse().slice(0,30).map(function(x){return '<li><span>'+x.d.getDate()+' '+MES3[x.d.getMonth()]+' '+x.d.getFullYear()+'</span><span>'+bw(x.kg)+' '+bwU()+' <button type="button" class="btn ghost sm" data-delw="'+x.s+'" aria-label="Borrar registro del '+x.s+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul></details>';
@@ -1564,15 +1586,17 @@ function renderBlk(){var el=$("pgblk");if(!el)return;var cur=blkCur();
     '<div class="stat'+(dpc!=null&&dpc>=80?' ok':'')+'"><b>'+(dpc!=null?dpc+' %':'—')+'</b><span>días de dieta cumplida</span></div>'+
     '<div class="stat'+(o.wt&&wOk(o.wt.kgw)?' ok':'')+'"><b>'+(o.wt?wSigned(o.wt.dk)+' '+bwU():'—')+'</b><span>'+(o.wt?'peso · '+wSigned(o.wt.kgw)+' '+bwU()+'/sem':'peso: faltan pesadas')+'</span></div>'+
     '<div class="stat"><b>'+(o.ci&&o.ci.dc!=null?(o.ci.dc>0?'+':'')+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm':o.ci?fmt1.format(o.ci.b.ci)+' cm':'—')+'</b><span>'+(o.ci&&o.ci.dc!=null?'cintura ('+cmFmtD(o.ci.a.d)+' → '+cmFmtD(o.ci.b.d)+')':o.ci?'cintura · falta otra medida':'cintura: mídela en Cuerpo')+'</span></div></div>';
-  if(o.pz)h+='<p class="small muted">Este bloque tuvo la pausa por '+esc(o.pz.t.toLowerCase())+' ('+pzTx(o.pz)+')'+(o.pzw?': '+o.pzw+(o.pzw===1?' semana no cuenta':' semanas no cuentan'):'')+'. La fuerza compara tus primeras sesiones con las últimas, así que incluye lo que se perdió y lo que ya recuperaste.</p>';
-  if(o.mus.length){h+='<div class="tbl blkt"><table><thead><tr><th>Músculo</th><th class="n">Fuerza</th><th class="n">Series/sem</th></tr></thead><tbody>'+
+  var bdet='';
+  if(o.pz)bdet+='<p class="small muted">Este bloque tuvo la pausa por '+esc(o.pz.t.toLowerCase())+' ('+pzTx(o.pz)+')'+(o.pzw?': '+o.pzw+(o.pzw===1?' semana no cuenta':' semanas no cuentan'):'')+'. La fuerza compara tus primeras sesiones con las últimas, así que incluye lo que se perdió y lo que ya recuperaste.</p>';
+  if(o.mus.length){bdet+='<div class="tbl blkt"><table><thead><tr><th>Músculo</th><th class="n">Fuerza</th><th class="n">Series/sem</th></tr></thead><tbody>'+
     o.mus.map(function(m){return '<tr><td><b>'+esc(m.n)+'</b>'+(m.nx?'<small>'+m.nx+(m.nx===1?' ejercicio':' ejercicios')+'</small>':'')+'</td><td class="n'+(m.pc!=null&&m.pc>0?' up':m.pc!=null&&m.pc<0?' dn':'')+'">'+blkPc(m.pc)+'</td><td class="n">'+fmt1.format(Math.round(m.s*10)/10)+' <small>/ '+fmt1.format(Math.round(m.p*10)/10)+'</small></td></tr>';}).join("")+'</tbody></table></div>'+
     '<p class="small muted">Fuerza = cambio del 1RM estimado entre tus 2 primeras y tus 2 últimas sesiones del bloque (promedio de los ejercicios donde ese músculo es el principal; sin la descarga ni el otro gym). Series/sem = hechas contra planeadas, sin la descarga.</p>';}
-  else h+='<p class="small muted">Todavía no hay 2 sesiones del mismo ejercicio en este bloque para comparar la fuerza.</p>';
+  else bdet+='<p class="small muted">Todavía no hay 2 sesiones del mismo ejercicio en este bloque para comparar la fuerza.</p>';
   var top=o.ex.filter(function(x){return x.pc>0;}).sort(function(a,b){return b.pc-a.pc;}).slice(0,3);
   if(top.length)h+='<p class="small">Lo que más subió: '+top.map(function(x){return '<b>'+esc(x.n)+'</b> '+blkPc(x.pc);}).join(' · ')+'</p>';
   h+='<div class="cmpb n"><span class="eyebrow">'+(o.done||bi.wk===5?'Para el bloque que viene':'Si el bloque terminara hoy')+'</span><ul>'+blkTodo(o).map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul></div>';
-  h+='<p class="small muted">Los cambios de rutina o dieta solo se hacen si tú los apruebas.</p>';
+  bdet+='<p class="small muted">Los cambios de rutina o dieta solo se hacen si tú los apruebas.</p>';
+  h+=more("blk","Fuerza y series por músculo",bdet);
   el.innerHTML=h;}
 $("pgblk").addEventListener("click",function(e){var b=e.target.closest("[data-blk]");if(!b||b.disabled)return;blkSel=Math.max(1,Math.min(blkCur(),blkSel+(+b.dataset.blk)));renderBlk();});
 function goBlk(){blkSel=blkDef();setPgSeg("res");show("progreso");var c=$("pgblk");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start"});}
@@ -1743,11 +1767,10 @@ var GEM_PROMPT="Eres un lector de reportes de composición corporal Tanita (por 
 function gemKey(){try{return localStorage.getItem("pvmgem:key")||"";}catch(e){return "";}}
 function gemSetKey(v){try{if(v)localStorage.setItem("pvmgem:key",v);else localStorage.removeItem("pvmgem:key");}catch(e){}}
 function gemKeyCard(inForm,chg){
-  return '<div class="ghs gfirst"><p class="small muted">'+(chg?'Pega la clave nueva. Reemplaza a la que está guardada en este equipo:':inForm?'Para que la IA lea tu hoja necesita una clave gratis de Google Gemini. Se pega una sola vez en cada equipo:':'Con una clave gratis de Google Gemini, la app lee la foto o el PDF de tu Tanita y llena la medición sola. Se pega una sola vez en cada equipo:')+'</p>'+
-    '<ol class="small"><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> con tu cuenta de Google y acepta los términos.</li><li>Toca <b>Create API key</b> (crear clave). Si te pide proyecto, deja el que te propone.</li><li>Copia la clave (empieza con <b>AQ.</b> o <b>AIza</b>) y pégala aquí. No pide tarjeta.</li></ol>'+
+  return '<div class="ghs gfirst"><p class="small muted">'+(chg?'Pega la clave nueva; reemplaza a la guardada.':inForm?'Para leer tu hoja con IA, pega una clave gratis de Google Gemini (una vez por equipo).':'La IA lee la foto o el PDF de tu Tanita y llena la medición. Necesita una clave gratis de Google Gemini (una vez por equipo).')+'</p>'+
+    more("gemhow","Cómo sacar la clave",'<ol class="small"><li>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> con tu cuenta de Google y acepta los términos.</li><li>Toca <b>Create API key</b> (crear clave). Si te pide proyecto, deja el que te propone.</li><li>Copia la clave (empieza con <b>AQ.</b> o <b>AIza</b>) y pégala aquí. No pide tarjeta.</li></ol><p class="small muted">La clave se queda solo en este equipo. La hoja viaja directo a Google para leerla; en el plan gratis Google puede usar lo que le mandas para mejorar sus modelos.</p>')+
     '<div class="ghf"><input id="gemkey" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="AQ.… o AIza…" aria-label="Clave de Gemini"><button class="btn pri" type="button" data-gem="save">Guardar clave</button></div>'+
-    (chg?'<div class="gbtns"><button class="btn ghost" type="button" data-gem="cancel">Cancelar</button></div>':'')+
-    '<p class="small muted">La clave se queda solo en este equipo. La hoja viaja directo a Google para leerla; en el plan gratis Google puede usar lo que le mandas para mejorar sus modelos.</p></div>';
+    (chg?'<div class="gbtns"><button class="btn ghost" type="button" data-gem="cancel">Cancelar</button></div>':'')+'</div>';
 }
 function tanAiBox(){
   if(!gemKey())return gemKeyCard(true);
@@ -1985,7 +2008,7 @@ function renderDias(){
     '<div class="dleg"><span><i class="kb"></i>Las dos</span><span><i class="kg"></i>Solo gym</span><span><i class="kf"></i>Solo dieta</span><span><i class="kn"></i>Ninguno</span>'+(PAUSAS.length?'<span><i class="kp"></i>Pausa</span>':'')+'</div>'+
     '<div class="dwrap">'+h+'</div>'+
     (diasSeg==="sem"&&nW>4?'<button type="button" class="btn ghost sm dall" data-dall>'+(diasAll?'Ver solo las últimas 4 semanas':'Ver las '+nW+' semanas')+'</button>':'')+
-    '<details class="pgmore"><summary>¿Cómo se cuenta?</summary><p class="small muted">Un día queda en verde cuando cumples gym y dieta (el domingo, solo dieta). El gym cuenta si marcaste al menos la mitad de las series y la dieta si marcaste todas las comidas menos una (3 de 4; antes del 13 dic, 4 de 5). Hoy se pinta en cuanto lo cumplas. Los días de pausa (rayados, como los finales del 22 nov al 6 dic) no cuentan ni a favor ni en contra: la racha sigue donde la dejaste.</p></details>';
+    more("dias","¿Cómo se cuenta?",'<p class="small muted">Un día queda en verde cuando cumples gym y dieta (el domingo, solo dieta). El gym cuenta si marcaste al menos la mitad de las series y la dieta si marcaste todas las comidas menos una (3 de 4; antes del 13 dic, 4 de 5). Hoy se pinta en cuanto lo cumplas. Los días de pausa (rayados, como los finales del 22 nov al 6 dic) no cuentan ni a favor ni en contra: la racha sigue donde la dejaste.</p>');
 }
 function renderExStats(){
   var box=$("pgex");if(!box)return;
@@ -2127,7 +2150,7 @@ function bkLast(){try{return +localStorage.getItem("pvmbk:last")||0;}catch(e){re
 function renderBackup(){if(view==="ajustes")renderAjustes();}
 function renderBackupCard(){var el=$("pgbk");if(!el)return;
   var L=bkLast(),n=Object.keys(allDocs()).filter(function(k){return k.indexOf("d-")===0;}).length,old=!L||Date.now()-L>7*864e5;
-  el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Respaldo</h3><span class="r eyebrow">'+n+' días guardados</span></div><p class="small muted">Tus registros viven en este equipo. Guarda un respaldo cada semana (en Archivos o iCloud) por si cambias de celular o borras la app. Las fotos del entreno no van en este archivo: pasan de un equipo a otro con la sincronización.</p>'+
+  el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Respaldo</h3><span class="r eyebrow">'+n+' días guardados</span></div><p class="small muted">Guarda uno cada semana en Archivos o iCloud, por si cambias de celular. Las fotos van por la sincronización.</p>'+
     (old?'<p class="note">'+(L?'Tu último respaldo fue el '+new Date(L).getDate()+' '+MES3[new Date(L).getMonth()]+'. Ya toca otro.':'Todavía no tienes respaldo.')+'</p>':'<p class="small" style="color:var(--ok)">Último respaldo: '+new Date(L).getDate()+' '+MES3[new Date(L).getMonth()]+'</p>')+
     '<div class="gbtns"><button class="btn pri" type="button" data-bk="exp">Guardar respaldo</button><label class="btn ghost" style="cursor:pointer">Cargar respaldo<input type="file" accept=".json,application/json" id="bkin" hidden></label></div>'+'';}
 function bkExport(){var D={app:"plan-volumen",v:1,at:new Date().toISOString(),docs:allDocs()},txt=JSON.stringify(D),nm="plan-volumen-respaldo-"+iso(TODAY)+".json";
@@ -2398,11 +2421,11 @@ function avCard(){
   var h='<div class="ghs gfirst">';
   var code='<p class="small muted">Código para el secreto <b>'+AV.secret+'</b> en GitHub:</p><div class="ghf"><input readonly value="'+ghGet("id")+'" aria-label="Código del gist" id="avid"><button class="btn ghost" type="button" data-av="copy">Copiar</button></div><p class="small"><a href="https://github.com/marcosreinah88-design/plan-volumen/settings/secrets/actions/new" target="_blank" rel="noopener">Abrir la página del secreto en GitHub</a>: en Name escribe '+AV.secret+', en Secret pega el código y toca Add secret.</p>';
   if(!ghGet("id"))code='';
-  if(!avCan()||!avStandalone())return h+code+'<p class="small muted">Los avisos funcionan en el iPhone con la app instalada: en Safari toca Compartir → Agregar a pantalla de inicio y ábrela desde el ícono. Ahí aparece el botón para activarlos.</p></div>';
-  if(!avOn())return h+'<p class="small muted">Te aviso tus comidas, la creatina, 30 min antes del gym, el medicamento y los días de pesarte. Si ya lo marcaste, no te llega.</p><div class="gbtns"><button class="btn pri" type="button" data-av="on">Activar avisos</button></div>'+code+'</div>';
+  if(!avCan()||!avStandalone())return h+code+'<p class="small muted">Solo en el iPhone con la app instalada (Safari → Compartir → Agregar a pantalla de inicio).</p></div>';
+  if(!avOn())return h+'<p class="small muted">Comidas, creatina, gym, medicamento y pesadas. Si ya lo marcaste, no te llega.</p><div class="gbtns"><button class="btn pri" type="button" data-av="on">Activar avisos</button></div>'+code+'</div>';
   return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero el permiso está apagado en Ajustes)':'')+'</p>'+
-    '<p class="small muted">Si todavía no te llega ninguno, falta un paso que se hace una sola vez:</p>'+code+
-    avEncHTML()+'<p class="small muted">Para comprobar que te llegan, manda uno de prueba y cierra la app: llega en menos de 5 minutos. Si no llega, toca "Apagar avisos aquí", cierra la app por completo, ábrela otra vez y toca "Activar avisos".</p><div class="gbtns"><button class="btn pri" type="button" data-av="test">Mandar aviso de prueba</button><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
+    more("avfix","¿No te llegan? Configuración",'<p class="small muted">Si todavía no te llega ninguno, falta un paso que se hace una sola vez:</p>'+code+
+    avEncHTML()+'<p class="small muted">Para comprobar que te llegan, manda uno de prueba y cierra la app: llega en menos de 5 minutos. Si no llega, toca "Apagar avisos aquí", cierra la app por completo, ábrela otra vez y toca "Activar avisos".</p>')+'<div class="gbtns"><button class="btn pri" type="button" data-av="test">Mandar aviso de prueba</button><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
 }
 function avEncHTML(){
   var kbox='<div class="ghf"><input readonly value="" aria-label="Llave de los avisos" id="avkey" placeholder="Toca Mostrar"><button class="btn ghost" type="button" data-av="key">Mostrar y copiar</button></div>'+
@@ -2419,12 +2442,12 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-av]"
   else if(a==="copy"){var v=ghGet("id");(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(function(){toast("Código copiado");},function(){$("avid").select();toast("Selecciona y copia el código");});}
   else if(a==="off"){navigator.serviceWorker.ready.then(function(r){return r.pushManager.getSubscription();}).then(function(s){return s&&s.unsubscribe();}).catch(function(){}).then(function(){ghSet("av","");renderBackup();toast("Avisos apagados en este celular");});}});
 function ghCard(){
-  if(!ghGet("tok"))return '<div class="ghs gfirst"><p class="small muted">Para que lo que anotes en un equipo aparezca en el otro, conecta tu GitHub. Se hace una sola vez en cada equipo:</p>'+
-    '<ol class="small"><li>Toca <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Plan%20de%20Volumen" target="_blank" rel="noopener">Crear clave en GitHub</a> (ya trae marcado solo el permiso <b>gist</b>).</li><li>En <b>Expiration</b> elige <b>No expiration</b>, baja y toca <b>Generate token</b>.</li><li>Copia la clave (empieza con <b>ghp_</b>) y pégala aquí. Guárdala en Notas para pegarla también en el otro equipo.</li></ol>'+
+  if(!ghGet("tok"))return '<div class="ghs gfirst"><p class="small muted">Para ver lo mismo en el iPhone y en la Mac, conecta tu GitHub (una vez en cada equipo).</p>'+
+    more("ghhow","Cómo sacar la clave",'<ol class="small"><li>Toca <a href="https://github.com/settings/tokens/new?scopes=gist&amp;description=Plan%20de%20Volumen" target="_blank" rel="noopener">Crear clave en GitHub</a> (ya trae marcado solo el permiso <b>gist</b>).</li><li>En <b>Expiration</b> elige <b>No expiration</b>, baja y toca <b>Generate token</b>.</li><li>Copia la clave (empieza con <b>ghp_</b>) y pégala aquí. Guárdala en Notas para pegarla también en el otro equipo.</li></ol>')+
     '<form class="ghf" id="ghf"><input id="ghtok" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ghp_…" aria-label="Clave de GitHub"><button class="btn pri" type="submit">Conectar</button></form>'+ghLogHTML()+'</div>';
   var L=+ghGet("last")||0;
   return '<div class="ghs gfirst">'+(GH.err?'<p class="note">'+GH.err+'</p>':'<p class="small" style="color:var(--ok)">Conectado'+(L?' · última vez '+pad(new Date(L).getHours())+':'+pad(new Date(L).getMinutes()):'')+'</p>')+
-    '<p class="small muted">Se sincroniza solo cada vez que anotas algo y al abrir la app. Tus datos viajan y se guardan en GitHub cifrados con tu clave.</p>'+(GH.dec?'<div class="gbtns"><button class="btn ghost" type="button" data-gh="reset">Reemplazar con los datos de este equipo</button></div>':'')+'<div class="gbtns"><button class="btn ghost" type="button" data-gh="now">Sincronizar ahora</button><button class="btn ghost" type="button" data-gh="off">Desconectar</button></div>'+ghLogHTML()+'</div>';
+    '<p class="small muted">Se sincroniza solo, cifrado con tu clave.</p>'+(GH.dec?'<div class="gbtns"><button class="btn ghost" type="button" data-gh="reset">Reemplazar con los datos de este equipo</button></div>':'')+'<div class="gbtns"><button class="btn ghost" type="button" data-gh="now">Sincronizar ahora</button><button class="btn ghost" type="button" data-gh="off">Desconectar</button></div>'+ghLogHTML()+'</div>';
 }
 document.addEventListener("submit",function(e){if(e.target.id!=="ghf")return;e.preventDefault();var v=($("ghtok").value||"").replace(/[\s"'`\u200b-\u200d\u2060\ufeff]/g,"");
   if(!/^(ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{50,100})$/.test(v)){toast("Esa no parece una clave de GitHub (empieza con ghp_)");return;}
@@ -2642,11 +2665,11 @@ function renderGuia(){
   var R9=ddiff(TODAY,CHG)>=0,R14=ddiff(TODAY,CHG14)>=0,rows=[["Bíceps",16,"Mar · Jue · "+(R9?"Sáb":"Vie"),14],["Tríceps",16,"Lun · Jue · "+(R9?"Sáb":"Vie"),R14?13:12],["Deltoide lateral",9,"Lun · Jue · Vie",6],["Espalda",16,"Mar · Vie",0],["Pecho",R14?15:14,"Lun · Vie",0],["Deltoide posterior",R14?6:5,"Mar · Vie",10],["Femoral, glúteo y aductor",20,"Mié · Sáb",0],["Cuádriceps",R9?7:5,"Mié · Sáb",3],["Gemelos",7,"Mié · Sáb",0],["Abdomen",6,"Mié · Sáb",0]];
   var max=32,vol=rows.map(function(r){return '<tr><td><b>'+r[0]+'</b><small>'+r[2]+'</small></td><td class="n">'+r[1]+(r[3]?' <small>+'+r[3]+'</small>':'')+'</td><td class="bar"><div class="meter" role="img" aria-label="'+r[1]+' series directas"><i class="ind" style="width:'+((r[1]+r[3])/max*100)+'%"></i><i class="dir" style="width:'+(r[1]/max*100)+'%"></i></div></td></tr>';}).join("");
   var lca=(GD.mie.notes||[]).filter(function(n){return /LCA/.test(n)&&!/límites/.test(n);});
-  var why=FR.why.replace("Todo el detalle está en Mi día y en Los números.","El detalle está en Hoy y en Comida › Números.");
+  var gi=0,why=FR.why.replace("Todo el detalle está en Mi día y en Los números.","El detalle está en Hoy y en Comida › Números.").replace(/<div class="box"><h3>([^<]*)<\/h3>(<p>[\s\S]*?<\/p>)<\/div>/g,function(m0,t,b){return more("gw"+(gi++),t,b,"gbox");});
   $("v-guia").innerHTML='<div class="sec-h"><h2>Guía</h2><span class="r eyebrow">'+(bi.pre?'':'Bloque '+bi.block+' · semana '+(bi.wk+1))+'</span></div>'+
-    '<section class="card" style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Bloques de 6 semanas</h2><div class="blk">'+blk+'</div><p class="small">Usa <b>doble progresión</b>: cuando completes el máximo de repeticiones en todas las series con buena técnica, sube el peso lo mínimo posible (2.5–5 %) y vuelve al mínimo del rango. La app te muestra lo que hiciste la última vez para que sepas qué superar.</p><p class="small"><b>RIR</b> (repeticiones en reserva): cuántas reps más podrías hacer antes de no poder con una más. RIR 2 = terminas la serie sintiendo que te quedaban 2. <b>1RM est.</b> (en Progreso): el peso que podrías levantar una sola vez, calculado con tu mejor serie; sirve para comparar series con distinto peso y reps.</p><p class="note info">Si los codos molestan, cambia barra por polea o mancuerna en ese ejercicio y quita 1 serie de brazo ese día. Si después de 2 bloques los brazos ya no progresan y recuperas bien, añade 1 serie al curl inclinado y 1 a la extensión sobre la cabeza.</p></section>'+
-    '<section style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Series por semana</h2><div class="tbl vol"><table><thead><tr><th>Músculo</th><th class="n">Series</th><th>Volumen</th></tr></thead><tbody>'+vol+'</tbody></table></div><p class="small muted">El número chico son series indirectas (por ejemplo, el bíceps trabaja en los remos). Brazos van a 16 directas porque son la prioridad. '+(R9?'El cuádriceps va en 7 series de extensión por la rodilla. Llegará a unas 10 cuando tu fisio apruebe la sentadilla en Smith o hack hasta 90° (3 series el miércoles).':'El cuádriceps queda bajo a propósito por la rodilla: cuando quites límites, sube la extensión a rango completo y suma sentadilla.')+'</p></section>'+
-    '<section class="card lcap" id="lcap"><h2 style="font-size:1.35rem">Tu rodilla (LCA)</h2>'+lca.map(function(n){return '<p class="small">'+n+'</p>';}).join("")+'<p class="small"><b>Cómo ir quitando límites.</b> Es un esguince de grado 1 sin cirugía: cuando lleves 2–3 semanas así sin dolor, sin hinchazón y sin que la rodilla falle, avanza un paso.</p><ol><li>Extensión de cuádriceps de 90° a 45° (ahora).</li><li>Extensión de 90° a 20°.</li><li>Extensión en recorrido completo.</li><li>Sentadilla en Smith o hack con poco peso hasta 90° (3 series el miércoles).</li><li>Sentadilla búlgara con poco peso.</li></ol><p class="small muted">Un paso cada 1–2 semanas sin dolor, sin hinchazón y sin que la rodilla falle. Si algo vuelve, regresa al paso anterior y coméntalo con tu fisioterapeuta.</p></section>'+
+    '<section class="card" style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Bloques de 6 semanas</h2><div class="blk">'+blk+'</div>'+more("gprog","Cómo subir de peso, RIR y 1RM",'<p class="small">Usa <b>doble progresión</b>: cuando completes el máximo de repeticiones en todas las series con buena técnica, sube el peso lo mínimo posible (2.5–5 %) y vuelve al mínimo del rango. La app te muestra lo que hiciste la última vez para que sepas qué superar.</p><p class="small"><b>RIR</b> (repeticiones en reserva): cuántas reps más podrías hacer antes de no poder con una más. RIR 2 = terminas la serie sintiendo que te quedaban 2. <b>1RM est.</b> (en Progreso): el peso que podrías levantar una sola vez, calculado con tu mejor serie; sirve para comparar series con distinto peso y reps.</p><p class="note info">Si los codos molestan, cambia barra por polea o mancuerna en ese ejercicio y quita 1 serie de brazo ese día. Si después de 2 bloques los brazos ya no progresan y recuperas bien, añade 1 serie al curl inclinado y 1 a la extensión sobre la cabeza.</p>')+'</section>'+
+    '<section style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Series por semana</h2><div class="tbl vol"><table><thead><tr><th>Músculo</th><th class="n">Series</th><th>Volumen</th></tr></thead><tbody>'+vol+'</tbody></table></div>'+more("gvol","¿Qué significan los números?",'<p class="small muted">El número chico son series indirectas (por ejemplo, el bíceps trabaja en los remos). Brazos van a 16 directas porque son la prioridad. '+(R9?'El cuádriceps va en 7 series de extensión por la rodilla. Llegará a unas 10 cuando tu fisio apruebe la sentadilla en Smith o hack hasta 90° (3 series el miércoles).':'El cuádriceps queda bajo a propósito por la rodilla: cuando quites límites, sube la extensión a rango completo y suma sentadilla.')+'</p>')+'</section>'+
+    '<section class="card lcap" id="lcap"><h2 style="font-size:1.35rem">Tu rodilla (LCA)</h2>'+lca.map(function(n){return '<p class="small">'+n+'</p>';}).join("")+more("glca","Cómo ir quitando límites",'<p class="small">Es un esguince de grado 1 sin cirugía: cuando lleves 2–3 semanas así sin dolor, sin hinchazón y sin que la rodilla falle, avanza un paso.</p><ol><li>Extensión de cuádriceps de 90° a 45° (ahora).</li><li>Extensión de 90° a 20°.</li><li>Extensión en recorrido completo.</li><li>Sentadilla en Smith o hack con poco peso hasta 90° (3 series el miércoles).</li><li>Sentadilla búlgara con poco peso.</li></ol><p class="small muted">Un paso cada 1–2 semanas sin dolor, sin hinchazón y sin que la rodilla falle. Si algo vuelve, regresa al paso anterior y coméntalo con tu fisioterapeuta.</p>')+'</section>'+
     '<div class="guide-why" style="display:grid;gap:10px">'+why+'</div>'+
     '<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details>'+
     '<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
@@ -2661,23 +2684,28 @@ function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:1
 function renderAjustes(){
   var C=sget("cfg")||{},th=(function(){try{return localStorage.getItem("pvm:theme")||"auto";}catch(e){return "auto";}})();
   var seg=function(attr,cur,opts){return '<div class="seg ajseg" role="group">'+opts.map(function(o){return '<button type="button" '+attr+'="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>';}).join("")+'</div>';};
-  var h='';
-  if(PWA){
-    h+=ajRow("Sincronización",ghOn()?"Conectada":"Apagada",ghCard(true));
-    h+=ajRow("Avisos",avOn()?"Activos aquí":"",avCard()+'<div class="ghs"><h4>Qué avisos quieres</h4><p class="small muted">Vale para todos tus equipos.</p><div class="avcats">'+AVCAT.map(function(c){var on=avCatOn(c[0]);return '<button type="button" class="avcat" data-avc="'+c[0]+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>';}).join("")+'</div></div>');
-    h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">La clave de Gemini está guardada en este equipo. En Progreso → Cuerpo toca <b>Escanear hoja con IA</b> y sube la foto o el PDF de tu Tanita.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
-    h+='<div class="card" id="pgbk" style="display:grid;gap:10px"></div>';
-  }
+  /* agrupado (13 dic 2026): lo de todos los días arriba; claves, IA y referencias al final */
+  var h='',grp=function(t){return '<h3 class="ajg">'+t+'</h3>';},nOn=AVCAT.filter(function(c){return avCatOn(c[0]);}).length;
+  h+=grp("General");
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Las cargas del gym siempre van en lb</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
     '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vst=VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
-  h+=ajRow("Vacaciones",vst,'<p class="small muted">Sin clases: despiertas a las 8:00, gym a las 10:00 (viernes 17:00 por el rancho), comida familiar a las 14:00 y el sábado con tus abuelos de 13:00 a 20:00. Fuera de estas fechas vuelve solo el horario de la universidad.</p>'+
+  h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">Sin clases: despiertas a las 8:00, gym a las 10:00 (viernes 17:00 por el rancho), comida familiar a las 14:00 y el sábado con tus abuelos de 13:00 a 20:00. Fuera de estas fechas vuelve solo el horario de la universidad.</p>')+
     '<div class="vacf"><label><span>Desde</span><input type="date" id="vacI" value="'+VR.i+'"></label><label><span>Último día</span><input type="date" id="vacF" value="'+VR.f+'"></label></div>'+
     '<div class="gbtns"><button class="btn pri sm" type="button" data-vac="save">Guardar fechas</button>'+(vst==="Activas"?'<button class="btn ghost sm" type="button" data-vac="end">Ya regresé a la universidad</button>':'')+'</div>');
+  if(PWA){
+    h+=grp("Avisos");
+    h+=ajRow("Avisos",avOn()?"Activos aquí":"",avCard()+more("avcats",'Qué avisos quieres <span class="ftag">'+nOn+' de '+AVCAT.length+'</span>','<p class="small muted">Vale para todos tus equipos.</p><div class="avcats">'+AVCAT.map(function(c){var on=avCatOn(c[0]);return '<button type="button" class="avcat" data-avc="'+c[0]+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>';}).join("")+'</div>',"ghs"));
+    h+=grp("Tus datos");
+    h+=ajRow("Sincronización",ghOn()?"Conectada":"Apagada",ghCard(true));
+    h+='<div class="card" id="pgbk" style="display:grid;gap:10px"></div>';
+    h+=grp("Más");
+    h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso → Cuerpo → <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
+  }else h+=grp("Más");
   var bi=blockInfo(TODAY);
-  h+=ajRow("Tu plan","",'<ul class="ajp"><li><span>Calorías al día</span><b>'+fmt.format(KCAL)+' kcal</b></li><li><span>Proteína al día</span><b>'+PROT+' g</b></li><li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li>'+
+  h+=ajRow("Tu plan","",'<ul class="ajp"><li><span>Calorías al día</span><b>'+fmt.format(KCAL)+' kcal</b></li><li><span>Proteína al día</span><b>'+PROT+' g</b></li><li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+more("ajgym","Horario del gym",'<ul class="ajp">'+
     ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+
-    '<li><span>Primera revisión de peso</span><b>Domingo 22 nov</b></li></ul><p class="small muted">Para cambiar la rutina, la dieta o los horarios, pídemelo en el chat y se actualiza aquí sola.</p>');
+    '<li><span>Primera revisión de peso</span><b>Domingo 22 nov</b></li></ul>')+'<p class="small muted">Para cambiar la rutina, la dieta o los horarios, pídemelo en el chat y se actualiza aquí sola.</p>');
   h+=ajRow("Bibliografía","",'<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details><details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>');
   h+=ajRow("Acerca de la app","",'<ul class="ajp"><li><span>Versión</span><b class="mono">'+APPV+'</b></li><li><span>Dónde se guardan tus datos</span><b>'+(PWA?(ghOn()?'En este equipo y en tu GitHub':'Solo en este equipo'):'En tu cuenta de Claude')+'</b></li></ul>'+
     (PWA?'<p class="small muted">La app se actualiza sola cada vez que la abres con internet. Si acabamos de cambiar algo y no lo ves, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));

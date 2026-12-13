@@ -1072,3 +1072,33 @@ label.btn{position:relative;cursor:pointer}
 .blkt td small{display:block}
 .blkt td.n small{display:inline}
 .kpis.k4{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* plegables y bienvenida (13 dic 2026, "simplifica la app") */
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);min-height:32px;padding:2px 0}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"";flex:none;width:7px;height:7px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);margin:0 2px;transition:transform .15s}
+details.fold[open]>summary::before{transform:rotate(45deg)}
+details.fold>summary:hover{color:var(--fg)}
+details.fold>.mbd{display:grid;gap:8px;padding:6px 0 2px}
+details.fold>.mbd>p{margin:0}
+.ftag{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:2px 8px;white-space:nowrap}
+details.fold.iebox{display:block}
+details.fold.iebox>summary{color:var(--fg);font-weight:600;font-size:.95rem}
+details.fold.wopt{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 12px}
+details.fold.wopt>summary{color:var(--fg);font-size:.9rem;gap:6px}
+details.fold.wopt>summary b{font-weight:600}
+details.fold.wopt>.mbd{gap:12px;padding:8px 0 8px}
+.wopt-ro{margin:0}
+details.fold.gbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+details.fold.gbox>summary{color:var(--fg);font-weight:600;font-size:.95rem}
+details.fold.gbox>.mbd p{font-size:.9rem;color:var(--muted);margin:0}
+details.fold.sect{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 14px}
+details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
+.guide-why .grid2:has(>details.fold.gbox){align-items:start}
+.ajg{margin:14px 2px -2px;font-family:var(--mono);font-size:.75rem;font-weight:500;letter-spacing:.04em;text-transform:none;color:var(--muted)}
+.ajg:first-child{margin-top:0}
+.intro{display:grid;gap:10px;border-color:color-mix(in srgb,var(--pri) 45%,var(--line))}
+.intl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.intl li{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:.9rem;align-items:baseline}
+.intl li span{color:var(--muted)}
+.intro[hidden]{display:none}
+.fsum{flex:1;min-width:0}
