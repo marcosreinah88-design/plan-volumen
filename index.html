@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-6dOpKXk93UbQcjnCF79ufBQGdVy85v8RRVVUpyWjIO0=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-LMVF8NVYkhREBuXYagkaCsNsPn+15v/UVcnlvSBNN+I=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -434,7 +434,7 @@ td small{color:var(--muted);font-size:.8rem}
 .chart .lbl{fill:var(--fg);font-family:var(--mono);font-size:10.5px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px}
-.bars div{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars div,.bars button{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .bars i{display:block;width:100%;max-width:34px;height:96px;border-radius:6px 6px 3px 3px;background:var(--line);position:relative;overflow:hidden}
 .bars i b{position:absolute;inset:auto 0 0 0;background:var(--gym);border-radius:6px 6px 3px 3px;transition:height .6s}
 .bars span{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
@@ -581,7 +581,7 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .seg.met button{padding:7px 8px;font-size:.8rem}
 .seg.met button[aria-pressed="true"]{background:var(--gym-soft);color:var(--gym)}
-.exchart{position:relative;touch-action:manipulation}
+.exchart{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .exchart .chart{cursor:crosshair}
 .chart .cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .exchart .pt{stroke-width:2.5}
@@ -1224,6 +1224,12 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .pill[hidden]{display:none}
 .tlpast{appearance:none;background:none;border:0;color:var(--gym);font-weight:600;font-size:.88rem;padding:4px 0 8px;cursor:pointer;justify-self:start}
 .wsl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.wsl .okc svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.4}
+
+.bars button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.bars button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--fg)}
+.wkb{margin-top:8px;min-height:1.3em}
+.exchart .pt{transition:r .15s}
+.exchart .pt.on{r:6.5px}
 
 </style>
 
@@ -3418,7 +3424,7 @@ function renderProgreso(){pgSegUI();
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Peso</h3><span class="r eyebrow">meta '+wMetaTxt()+'</span></div>';
   h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+bw(last?last.kg:BASEKG)+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
   h+='<div class="kpis"><div class="stat"><b>'+(last?bw(last.kg):'—')+'</b><span>'+(last?'último · '+last.d.getDate()+' '+MES3[last.d.getMonth()]:'sin registros')+'</span></div><div class="stat"><b>'+(a7!=null?bw(a7):'—')+'</b><span>promedio 7 días</span></div><div class="stat'+(tr&&wOk(tr.kgw)?' ok':'')+'"><b>'+(tr?wSigned(tr.kgw):'—')+'</b><span>'+bwU()+'/sem · tendencia 3 sem</span></div></div>';
-  h+=chartSVG(E)+'<p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
+  h+='<div class="exchart" id="wchart">'+chartSVG(E)+'<div class="tip" hidden></div></div><p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
   if(ddiff(TODAY,REV)<0)h+='<p class="note info"><b>Revisión: domingo 22 nov</b> · llevas '+wqCount()+' de 6 pesadas (lun, mié y vie en ayunas).</p>';
   else if(sameDay(TODAY,REV))h+='<p class="note"><b>Hoy toca la revisión.</b> '+verdict+'</p>';
   if(E.length)h+='<details><summary class="small" style="cursor:pointer;color:var(--muted)">Ver registros ('+E.length+')</summary><ul class="rec">'+E.slice().reverse().slice(0,30).map(function(x){return '<li><span>'+x.d.getDate()+' '+MES3[x.d.getMonth()]+' '+x.d.getFullYear()+'</span><span>'+bw(x.kg)+' '+bwU()+' <button type="button" class="btn ghost sm" data-delw="'+x.s+'" aria-label="Borrar registro del '+x.s+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul></details>';
@@ -3427,8 +3433,8 @@ function renderProgreso(){pgSegUI();
   var mon=mondayOf(TODAY),bars="",ts=0,tp=0,tm=0,tmo=0,water=0,gmin=0,cre=0,upto=0;
   for(var i=0;i<7;i++){var d=addD(mon,i),k=KEYS[d.getDay()],tot=planTotal(d),ds=doneSets(d),m=mealsDone(d);ts+=ds;tp+=tot;tm+=m.n;tmo+=m.of;water+=waterMl(dayDoc(d));var dq=dayDoc(d);if(ddiff(d,TODAY)<=0){upto++;if(dq.m.cre)cre++;}if(dq.ss)gmin+=((dq.se||(sameDay(d,TODAY)?Date.now():dq.lt||dq.ss))-dq.ss)/60000;
     var hp=tot?Math.min(1,ds/tot)*100:0;
-    bars+='<div title="'+DAYS[d.getDay()].n+': '+ds+'/'+tot+' series, '+m.n+'/'+m.of+' comidas"><i'+(sameDay(d,TODAY)?' style="outline:2px solid var(--gym);outline-offset:1px"':'')+'><b style="height:'+hp+'%"></b></i><span>'+DAYS[d.getDay()].s+'</span></div>';}
-  $("pgweek").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Esta semana</h3><span class="r eyebrow">'+mon.getDate()+'–'+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div><div class="kpis"><div class="stat"><b>'+ts+'<small style="font-size:.9rem;color:var(--muted)">/'+tp+'</small></b><span>series</span></div><div class="stat"><b>'+tm+'<small style="font-size:.9rem;color:var(--muted)">/'+tmo+'</small></b><span>comidas</span></div><div class="stat"><b>'+fmt1.format(water/1000)+'<small style="font-size:.9rem;color:var(--muted)"> L</small></b><span>agua</span></div></div><div class="bars" role="img" aria-label="Series hechas por día esta semana">'+bars+'</div>'+(gmin>=1?'<p class="small muted">Tiempo entrenando esta semana: <b style="color:var(--fg)">'+dur(gmin)+'</b></p>':'')+'';
+    bars+='<button type="button" data-wkb="'+DAYS[d.getDay()].n+': '+ds+'/'+tot+' series · '+m.n+'/'+m.of+' comidas" aria-label="'+DAYS[d.getDay()].n+': '+ds+' de '+tot+' series, '+m.n+' de '+m.of+' comidas"><i'+(sameDay(d,TODAY)?' style="outline:2px solid var(--gym);outline-offset:1px"':'')+'><b style="height:'+hp+'%"></b></i><span>'+DAYS[d.getDay()].s+'</span></button>';}
+  $("pgweek").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Esta semana</h3><span class="r eyebrow">'+mon.getDate()+'–'+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div><div class="kpis"><div class="stat"><b>'+ts+'<small style="font-size:.9rem;color:var(--muted)">/'+tp+'</small></b><span>series</span></div><div class="stat"><b>'+tm+'<small style="font-size:.9rem;color:var(--muted)">/'+tmo+'</small></b><span>comidas</span></div><div class="stat"><b>'+fmt1.format(water/1000)+'<small style="font-size:.9rem;color:var(--muted)"> L</small></b><span>agua</span></div></div><div class="bars">'+bars+'</div><p class="small muted wkb" id="wkb">Toca un día para ver el detalle.</p>'+(gmin>=1?'<p class="small muted">Tiempo entrenando esta semana: <b style="color:var(--fg)">'+dur(gmin)+'</b></p>':'')+'';
 
   var B=getDoc("best",{}),ids=Object.keys(B).filter(function(k){return k!=="_t"&&B[k]&&B[k].d;});
   var order={};GK.forEach(function(k,ki){GD[k].ex.forEach(function(e,ei){var id=exId(e);if(!(id in order))order[id]=ki*20+ei;});});
@@ -4003,24 +4009,37 @@ function exChartSVG(H,m){
   s+='<rect class="hit" x="'+L+'" y="0" width="'+(Wd-L-R)+'" height="'+Hd+'" fill="transparent"/>';
   return s+'</svg>';
 }
-function exTip(ev){
-  var box=$("pgex"),wrap=$("exchart");if(!box||!wrap||!box._H)return;
-  var svg=wrap.querySelector("svg"),r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sc=r.width/vb.width,px=(ev.clientX-r.left)/sc;
-  var cs=svg.querySelectorAll(".pt"),bi=0,bd=1e9;cs.forEach(function(c,i){var d=Math.abs(+c.getAttribute("cx")-px);if(d<bd){bd=d;bi=i;}});
-  var H=box._H,h=H[bi],c=cs[bi],cx=+c.getAttribute("cx"),cy=+c.getAttribute("cy");
+/* gráficas interactivas: tocar o arrastrar el dedo encima muestra el punto más cercano */
+function chTip(wrap,ev,fill){
+  var svg=wrap.querySelector("svg");if(!svg)return;var r=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal,sc=r.width/vb.width,px=(ev.clientX-r.left)/sc;
+  var cs=svg.querySelectorAll(".pt"),bi=-1,bd=1e9;cs.forEach(function(c,i){var d=Math.abs(+c.getAttribute("cx")-px);if(d<bd){bd=d;bi=i;}});if(bi<0)return;
+  var c=cs[bi],cx=+c.getAttribute("cx"),cy=+c.getAttribute("cy");
   cs.forEach(function(x,i){x.classList.toggle("on",i===bi);});
-  var cr=$("excross");cr.setAttribute("x1",cx);cr.setAttribute("x2",cx);cr.style.display="";
-  var t=$("extip"),d=fromIso(h.d);
-  var ogT=h.og&&h.raw?'<span>En casa: '+h.raw.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+(h.sets!==h.raw?' (pasado a pesos de la uni)':'')+'</span>':'';
-  t.innerHTML='<b>'+DAYS[d.getDay()].n+' '+fmtD(h.d)+(h.og?' · casa':'')+'</b>'+ogT+'<span>Serie top: '+kgs(h.top[0])+' lb × '+h.top[1]+'</span><span>'+h.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'</span><span>fuerza est. '+kgs(h.e1)+' lb · vol '+fmt.format(Math.round(h.vol))+' lb</span>';
-  t.hidden=false;
+  var cr=wrap.querySelector(".cross");if(cr){cr.setAttribute("x1",cx);cr.setAttribute("x2",cx);cr.style.display="";}
+  var t=wrap.querySelector(".tip");if(!t)return;
+  if(wrap._bi!==bi&&ev.pointerType!=="mouse"&&navigator.vibrate)try{navigator.vibrate(5);}catch(e){}
+  wrap._bi=bi;t.innerHTML=fill(+c.dataset.i);t.hidden=false;
   var w=wrap.clientWidth,tw=t.offsetWidth,left=Math.min(Math.max(cx*sc,tw/2+4),w-tw/2-4);
   t.style.left=left+"px";t.style.top=Math.max(cy*sc-12,t.offsetHeight+4)+"px";
 }
+function chHide(wrap){if(!wrap)return;var t=wrap.querySelector(".tip");if(t)t.hidden=true;var cr=wrap.querySelector(".cross");if(cr)cr.style.display="none";wrap.querySelectorAll(".pt.on").forEach(function(x){x.classList.remove("on");});wrap._bi=-1;}
+/* un dedo: tocar muestra el dato; arrastrar de lado recorre los puntos (el scroll vertical sigue funcionando) */
+function chBind(box,sel,fill){var down=false;
+  box.addEventListener("pointerdown",function(e){var w=e.target.closest(sel);if(!w)return;down=true;chTip(w,e,fill);});
+  box.addEventListener("pointermove",function(e){var w=e.target.closest(sel);if(!w)return;if(down||e.pointerType==="mouse")chTip(w,e,fill);});
+  ["pointerup","pointercancel"].forEach(function(n){box.addEventListener(n,function(){down=false;});});
+  box.addEventListener("pointerleave",function(e){down=false;if(e.pointerType==="mouse")chHide(box.querySelector(sel));});
+}
+document.addEventListener("pointerdown",function(e){document.querySelectorAll(".exchart").forEach(function(w){if(!w.contains(e.target))chHide(w);});});
+function exTipH(i){
+  var H=$("pgex")._H,h=H[i],d=fromIso(h.d);
+  var ogT=h.og&&h.raw?'<span>En casa: '+h.raw.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+(h.sets!==h.raw?' (pasado a pesos de la uni)':'')+'</span>':'';
+  var pv=i>0?H[i-1]:null,dl=pv?Math.round(h.e1-pv.e1):null;
+  return '<b>'+DAYS[d.getDay()].n+' '+fmtD(h.d)+(h.og?' · casa':'')+'</b>'+ogT+'<span>Mejor serie: '+kgs(h.top[0])+' lb × '+h.top[1]+'</span><span>'+h.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'</span><span>fuerza est. '+kgs(h.e1)+' lb'+(dl?' ('+(dl>0?'+':'')+dl+')':'')+'</span>';
+}
 $("pgex").addEventListener("change",function(e){if(e.target.id==="exsel"){exStat=e.target.value;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();}});
-$("pgex").addEventListener("click",function(e){var gb=e.target.closest("[data-exg]");if(gb){exGym=gb.dataset.exg;renderExStats();return;}var b=e.target.closest("[data-met]");if(b){exMet=b.dataset.met;try{localStorage.setItem("pvm:exmet",exMet);}catch(er){}renderExStats();return;}if(e.target.closest("#exchart svg"))exTip(e);});
-$("pgex").addEventListener("pointermove",function(e){if(e.pointerType==="mouse"&&e.target.closest("#exchart svg"))exTip(e);});
-$("pgex").addEventListener("pointerleave",function(){var t=$("extip");if(t)t.hidden=true;var cr=$("excross");if(cr)cr.style.display="none";});
+$("pgex").addEventListener("click",function(e){var gb=e.target.closest("[data-exg]");if(gb){exGym=gb.dataset.exg;renderExStats();return;}var b=e.target.closest("[data-met]");if(b){exMet=b.dataset.met;try{localStorage.setItem("pvm:exmet",exMet);}catch(er){}renderExStats();return;}});
+chBind($("pgex"),"#exchart",exTipH);
 $("pgrec").addEventListener("click",function(e){if(e.target.closest("[data-recall]")){recAll=!recAll;renderProgreso();return;}var b=e.target.closest("[data-exs]");if(b){exStat=b.dataset.exs;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();$("pgex").scrollIntoView({block:"start",behavior:"smooth"});}});
 function chartSVG(E){
   var Wd=Math.max(300,Math.min(720,Math.round(($("pgw").clientWidth||360)-34))),Hd=Math.round(Math.min(240,Math.max(190,Wd*0.55))),L=30,R=12,Tp=14,Bt=24;
@@ -4048,13 +4067,22 @@ function chartSVG(E){
   if(E.length){
     var pts=E.map(function(x){return [X(x.d),Y(x.kg)];});
     if(pts.length>1)s+='<path class="area" d="M'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+" L"+pts[pts.length-1][0].toFixed(1)+","+(Hd-Bt)+" L"+pts[0][0].toFixed(1)+","+(Hd-Bt)+'Z"/><path class="line" d="M'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+'"/>';
-    pts.forEach(function(p,i){s+='<circle class="pt'+(i===pts.length-1?' last':'')+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'"/>';});
+    s+='<line class="cross" x1="0" x2="0" y1="'+Tp+'" y2="'+(Hd-Bt)+'" style="display:none"/>';
+    pts.forEach(function(p,i){s+='<circle class="pt'+(i===pts.length-1?' last':'')+'" data-i="'+i+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'"/>';});
+    WCH={E:E,g:g,ad:ad,UN:UN};
     var lp=pts[pts.length-1];s+='<text class="lbl" x="'+Math.min(lp[0],Wd-R-40).toFixed(1)+'" y="'+(lp[1]-10).toFixed(1)+'" text-anchor="middle">'+kgs(Math.round(E[E.length-1].kg*10)/10)+' '+UN+'</text>';
   }else{
     s+='<circle class="base" cx="'+X(START).toFixed(1)+'" cy="'+Y(BU).toFixed(1)+'" r="4"/><text class="lbl" x="'+(X(START)+8).toFixed(1)+'" y="'+(Y(BU)-8).toFixed(1)+'">'+kgs(Math.round(BU*10)/10)+' '+UN+' (Tanita)</text>';
   }
-  return s+'</svg>';
+  return s+'<rect class="hit" x="'+L+'" y="0" width="'+(Wd-L-R)+'" height="'+Hd+'" fill="transparent"/></svg>';
 }
+var WCH=null;
+function wTipH(i){var C=WCH;if(!C)return '';var x=C.E[i],d=x.d,pv=i>0?C.E[i-1]:null,dl=pv?Math.round((x.kg-pv.kg)*10)/10:null;
+  var h='<b>'+DAYS[d.getDay()].n+' '+d.getDate()+' '+MES3[d.getMonth()]+'</b><span>'+kgs(Math.round(x.kg*10)/10)+' '+C.UN+(dl?' ('+(dl>0?'+':'')+kgs(dl)+')':'')+'</span>';
+  if(ddiff(d,C.ad)>=0)h+='<span>meta ese día: '+kgs(Math.round(C.g(d,0.15)*10)/10)+'–'+kgs(Math.round(C.g(d,0.25)*10)/10)+'</span>';
+  return h;}
+chBind($("pgw"),"#wchart",wTipH);
+$("pgweek").addEventListener("click",function(e){var b=e.target.closest("[data-wkb]");if(!b)return;$("pgweek").querySelectorAll("[data-wkb]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});$("wkb").textContent=b.dataset.wkb;});
 $("pgw").addEventListener("submit",function(e){e.preventDefault();var v=parseFloat(($("wi").value||"").replace(",","."));if(!bwOk(v)){toast("Escribe tu peso en "+bwName()+", por ejemplo "+bwEx());return;}addWeight(iso(TODAY),fromU(v));renderProgreso();toast("Peso guardado: "+kgs(v)+" "+bwU());});
 $("pgw").addEventListener("click",function(e){var u=e.target.closest("[data-u]");if(u){var C=sget("cfg")||{};if(C.bw!==u.dataset.u){C.bw=u.dataset.u;sput("cfg",C);renderProgreso();}return;}var b=e.target.closest("[data-delw]");if(!b)return;var W=getDoc("weights",{e:[]});W.e=W.e.filter(function(r){return r[0]!==b.dataset.delw;});sput("weights",W);renderProgreso();});
 
@@ -4601,7 +4629,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.15-b2e3de";
+var APPV="2026.12.15-418f3d";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
