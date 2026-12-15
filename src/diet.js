@@ -83,7 +83,7 @@
    days:{
     lun:{com:{t:"Picadillo de res con papa",d:"1½ tazas de picadillo (≈ 90 g de res, 1 papa, zanahoria y calabacita), ½ taza de arroz rojo, ½ taza de frijoles de la olla y 2 tortillas."},
          cen:{t:"Tacos de tinga",d:"75 g de tinga de pollo en 5 tortillas de maíz. La cebolla y el jitomate de la tinga cuentan como verdura; 2 cditas de aceite para calentar las tortillas."}},
-    mar:{com:{t:"Arroz rojo con tinga y frijoles",d:"1 taza de arroz rojo, 90 g de tinga, ½ taza de frijoles y 2 tortillas. Seco y fácil de llevar al hospital."},
+    mar:{com:{t:"Arroz rojo con tinga y frijoles",d:"1 taza de arroz rojo, 90 g de tinga, ½ taza de frijoles y 2 tortillas. Seco y fácil de llevar."},
          cen:{t:"Papas con tinga",d:"2 papas en gajos del batch, 75 g de tinga, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
     mie:{com:{t:"Picadillo de res con papa",d:"La segunda porción: picadillo, ½ taza de arroz rojo, ½ taza de frijoles y 2 tortillas."},
          cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
@@ -197,39 +197,18 @@
     ["Grasas, azúcares y sazón",["Crema de cacahuate natural (si se acabó)","Cacahuates naturales","Aceite de canola u oliva","Miel o mermelada","Paprika, ajo en polvo, comino","Papel aluminio, salsa roja sin aguacate"]]]}
   ];
 
-  var HRS={
-    LM:{des:"6:15",pre:"10:30",com:"13:45",col:"17:00",cen:"20:30"},
-    MJ:{des:"6:15",pre:"8:45",com:"12:15",col:"18:15",cen:"20:00"},
-    V:{des:"7:00",pre:"8:30",com:"12:00",col:"16:00",cen:"20:00"},
-    S:{des:"8:00",col:"11:45",com:"14:30",pre:"17:30",cen:"20:30"},
-    D:{des:"9:00",col:"11:30",com:"14:30",pre:"17:30",cen:"20:30"},
-    /* vacaciones (8 dic 2026): VL lun–jue, VV viernes (rancho 9–13, gym 17:00), VS sábado (abuelos 13–20), VD domingo */
-    VL:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:30"},
-    VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30",col:"21:30"},
-    VS:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:45"},
-    VD:{des:"8:30",col:"11:30",com:"14:00",pre:"17:30",cen:"20:30"}
-  };
-  var HNOTE={
-    LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno",col:"tarde libre",cen:"después de Gastro"},
-    MJ:{pre:"entre Oftalmología y Psiquiatría, 90 min antes del gym",com:"post-entreno, antes de Campos",col:"al salir de Campos",cen:"en casa"},
-    V:{pre:"90 min antes del gym",com:"post-entreno, antes de Anfiteatro",col:"después de Anfiteatro"},
-    S:{des:"también es tu pre-entreno",col:"post-entreno",pre:"hoy no hay gym en la tarde"},
-    D:{},
-    VL:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno",com:"comida familiar: sirve tus porciones de arroz o papa y proteína",pre:"hoy no hay gym en la tarde"},
-    VV:{des:"antes de irte al rancho a las 9:00",col:"antes de dormir",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
-    VS:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno, antes de irte con tus abuelos a la 1:00",com:"con tus abuelos: sirve tus porciones de arroz o papa y proteína",pre:"con tus abuelos: llévala",cen:"de regreso a casa"},
-    VD:{com:"comida familiar: sirve tus porciones de arroz o papa y proteína"}
-  };
-  /* cuando el gym no va después, el pre-entreno se come como merienda */
-  var HNAME={S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"}};
+  /* horas, notas y nombres de cada comida por tipo de día: viven en el perfil (PF.H1) */
+  var HRS=PF.H1.HRS;
+  var HNOTE=PF.H1.HNOTE;
+  var HNAME=PF.H1.HNAME;
   var DAYS=[
-    {k:"dom",s:"Dom",n:"Domingo",gym:"Descanso · día de batch",h:"D",cl:"Sin clases. Hoy cocinas el batch del menú que sigue (pestaña Domingo de batch)."},
-    {k:"lun",s:"Lun",n:"Lunes",gym:"Gym: Empuje",h:"LM",cl:"Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45."},
-    {k:"mar",s:"Mar",n:"Martes",gym:"Gym: Pull day",h:"MJ",cl:"Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15."},
-    {k:"mie",s:"Mié",n:"Miércoles",gym:"Gym: Pierna A",h:"LM",cl:"Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45."},
-    {k:"jue",s:"Jue",n:"Jueves",gym:"Gym: Brazos",h:"MJ",cl:"Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15."},
-    {k:"vie",s:"Vie",n:"Viernes",gym:"Gym: Torso",h:"V",cl:"Gym a las 10:00 y das Anfiteatro de 13:30 a 15:00."},
-    {k:"sab",s:"Sáb",n:"Sábado",gym:"Gym: Pierna B",h:"S",cl:"Sin clases. Gym a las 10:00."}
+    {k:"dom",s:"Dom",n:"Domingo",gym:"Descanso · día de batch",h:"D",cl:PF.DCL[0]},
+    {k:"lun",s:"Lun",n:"Lunes",gym:"Gym: Empuje",h:"LM",cl:PF.DCL[1]},
+    {k:"mar",s:"Mar",n:"Martes",gym:"Gym: Pull day",h:"MJ",cl:PF.DCL[2]},
+    {k:"mie",s:"Mié",n:"Miércoles",gym:"Gym: Pierna A",h:"LM",cl:PF.DCL[1]},
+    {k:"jue",s:"Jue",n:"Jueves",gym:"Gym: Brazos",h:"MJ",cl:PF.DCL[2]},
+    {k:"vie",s:"Vie",n:"Viernes",gym:"Gym: Torso",h:"V",cl:PF.DCL[5]},
+    {k:"sab",s:"Sáb",n:"Sábado",gym:"Gym: Pierna B",h:"S",cl:PF.DCL[6]}
   ];
 
   /* rotación: la semana del lunes 2 de nov de 2026 es el Menú 1; el domingo ya cuenta como la semana siguiente (día de batch) */
@@ -258,41 +237,46 @@
      Recalculado el 11 dic 2026 (pedido por Marcos): el scoop cuenta dentro de la meta diaria, no encima.
      Para no pasarse de proteína se bajó carne y queso en comida y cena y se subió arroz, pasta o papa.
      k y p de cada platillo = kcal y g de proteína calculados con porciones en gramos (USDA; leche con SMAE). */
+  /* Auditoría del 13 dic 2026 (pedida por Marcos: "lo real de las porciones"): todo recalculado en peso crudo/seco.
+     Arroz y pasta salen del batch (crudo ÷ porciones), no de tazas: 1 taza de arroz cocido ≈ 62 g crudo.
+     Tortilla de harina chica = tortillina Tía Rosa 25.5 g (confirmado por Marcos). Papa en gramos crudos (él la pesa).
+     Yogur griego ≈ 10 g P/100 g (confirmado). Panela, Oaxaca, jamón, pan, tostadas y bollos con etiqueta mexicana.
+     Si cambias un platillo, recalcula con gramos y revisa el total de cada menú (des + pre + com + cen). */
   var D2={
-    des:{t:"Licuado de plátano, avena y cacahuate con proteína",d:"1 taza de leche descremada o deslactosada light, 150 g de yogur griego natural sin azúcar (≈ ⅔ de taza), 1 plátano, 60 g de avena (6 cdas copeteadas), 30 g de crema de cacahuate (2 cdas), 2 cditas de miel y 1 scoop de Isopure. Licúa y llévatelo en termo si vas tarde.",tip:"El yogur griego (desde el 12 dic 2026) reemplaza una de las 2 tazas de leche: mismas calorías y 7 g más de proteína. Busca uno natural, sin azúcar y descremado o light (en la etiqueta, ≈ 9–10 g de proteína por cada 100 g). Variantes con las mismas cantidades: con 1 cda de cocoa sin azúcar y canela, o con 1 shot de café y el plátano congelado.",k:855,p:66},
-    desB:{t:"Sin licuadora",d:"El scoop de Isopure batido en 1 taza de leche dentro del termo, 150 g de yogur griego natural con 1 plátano en rodajas y 3 rebanadas de pan integral con 2 cdas de crema de cacahuate y 2 cditas de miel.",k:840,p:68},
-    pre:[{t:"Pan tostado con plátano y cacahuate",d:"2 rebanadas de pan integral tostado (o 3 piezas de pan tostado) con 2 cditas de crema de cacahuate, 1 plátano en rodajas y 2 cditas de miel, con 1 vaso de leche descremada. Si no te cabe la leche, cámbiala por 1 yogur griego natural chico.",k:440,p:19},
-         {t:"Versión para llevar",d:"3 piezas de pan tostado con 2 cditas de miel, 1 plátano, 14 cacahuates y 1 yogur griego natural chico (o 1 cajita de leche de 250 ml).",k:450,p:21}],
-    fam:{t:"Comida familiar",d:"Sirve tu plato así: una palma de carne o pollo guisado (≈ 55 g ya cocido), 2 tazas de arroz o pasta o 2½ papas grandes, 1 tortilla, verdura cocida y máximo ½ taza de frijoles. Sin aguacate.",tip:"Si tu cena de hoy ya trae frijol (chili, molletes o enfrijoladas), sírvete la comida sin frijol. Si el guiso trae mucha grasa (chicharrón, chorizo, crema), toma la mitad de esa parte y sirve más arroz.",k:855,p:37},
-    chili:{t:"Chili con arroz",d:"1½ tazas de chili (70 g de res molida 90/10 cruda, ½ taza de frijol, jitomate, pimiento y cebolla), 2 tazas de arroz y 1 tortilla de harina.",k:840,p:35},
-    papasChili:{t:"Papas con chili",d:"2 papas grandes (o 2½ medianas) cocidas, abiertas y cubiertas con 1½ tazas de chili, con 1 tortilla de harina. 3 min en el micro.",k:780,p:34},
-    bowlTinga:{t:"Bowl de tinga",d:"70 g de pechuga (cruda) hecha tinga, 2¼ tazas de arroz, 1 taza de calabacita y pimiento salteados, 20 g de panela en cubos y 1 tortilla de harina. Sin frijol.",k:840,p:36},
-    tostTinga:{t:"Tostadas de tinga",d:"5 tostadas horneadas con 60 g de pechuga (cruda) hecha tinga, 20 g de panela desmoronado y salsa. Al lado, 1¼ tazas de arroz. De postre, 1 manzana.",k:825,p:31},
-    croq:{t:"Croquetas de atún con papa",d:"60 g de atún escurrido (≈ ⅔ de lata grande) con 2 papas grandes cocidas machacadas, cebolla y pimiento picados, sal y pimienta. 5–6 croquetas en air fryer a 200 °C 12 min con 2 cditas de aceite. Con 1 taza de brócoli y 2 tortillas de harina.",tip:"Sin huevo: la papa las amarra.",k:825,p:34},
-    ques:{t:"Quesadillas de jamón y champiñones",d:"6 tortillas de harina chicas con 35 g de queso Oaxaca, 2 rebanadas de jamón de pavo y 1 taza de champiñones y pimiento salteados en 1 cdita de aceite. De postre, 1 manzana.",k:810,p:31},
-    bistec:{t:"Bistec a la mexicana",d:"75 g de bistec (crudo) guisado con jitomate, cebolla y chile en 2 cditas de aceite, 2½ tazas de arroz, 20 g de panela y 1 tortilla de harina. 15 minutos.",k:915,p:36},
-    moll:{t:"Molletes",d:"2 bolillos (4 mitades) con ½ taza de frijoles refritos, 30 g de mozzarella y 1 rebanada de jamón, gratinados 8 min en air fryer, con pico de gallo. De postre, 1 manzana.",k:675,p:30},
-    bolo:{t:"Pasta boloñesa",d:"3 tazas de pasta cocida (≈ 160 g seca) con su salsa: 60 g de res molida 90/10 (cruda), jitomate, champiñones, calabacita y 1 cdita de aceite. Encima, 1 cdita de queso parmesano (5 g).",k:815,p:38},
-    hamb:{t:"Hamburguesa con papas",d:"Carne de 80 g de res molida (cruda) en air fryer a 200 °C 10 min, en pan de hamburguesa con 1 rebanada delgada de queso (15 g), jitomate y cebolla (sin lechuga). Al lado, 2 papas grandes (o 3 medianas) en gajos en air fryer con 1 cdita de aceite, 20 min.",k:775,p:32},
-    polloMex:{t:"Pollo a la mexicana con arroz",d:"75 g de pechuga (cruda) en cubos guisada con jitomate, cebolla, pimiento y chile en 2 cditas de aceite, 2¼ tazas de arroz, 20 g de panela y 1 tortilla de harina.",k:845,p:35},
-    enfri:{t:"Enfrijoladas con pollo y panela",d:"6 tortillas de maíz pasadas por el comal con 2 cditas de aceite, bañadas en ½ taza de frijoles licuados, rellenas de 45 g de pechuga (cruda) deshebrada y cubiertas con 20 g de panela. De postre, 1 manzana.",tip:"Como cena, con tiempo: ya no son colación.",k:780,p:32},
-    tort:{t:"Tortitas de atún en caldillo",d:"La mezcla de las croquetas (60 g de atún, 2 papas grandes, cebolla y pimiento) en 4 tortitas planas doradas en air fryer con 1 cdita de aceite, servidas en caldillo de jitomate. Con 1 taza de brócoli y 2 tortillas de harina.",k:805,p:35},
-    salmon:{t:"Salmón al ajo con arroz",d:"90 g de filete de salmón (crudo) con ajo y limón, en air fryer a 200 °C 10–12 min, sin aceite porque el salmón trae su propia grasa. Con 1¾ tazas de arroz, 1 taza de brócoli y 2 tortillas de harina.",tip:"El salmón congelado en filetes suele salir más barato que el fresco.",k:850,p:36}
+    des:{t:"Licuado de plátano, avena y cacahuate con proteína",d:"1 taza de leche descremada o deslactosada light, 150 g de yogur griego natural sin azúcar (≈ ⅔ de taza), 1 plátano, 60 g de avena (6 cdas copeteadas), 30 g de crema de cacahuate (2 cdas), 2 cditas de miel y 1 scoop de Isopure. Licúa y llévatelo en termo si vas tarde.",tip:"El yogur griego (desde el 12 dic 2026) reemplaza una de las 2 tazas de leche: mismas calorías y 7 g más de proteína. Busca uno natural, sin azúcar y descremado o light (en la etiqueta, ≈ 9–10 g de proteína por cada 100 g). Variantes con las mismas cantidades: con 1 cda de cocoa sin azúcar y canela, o con 1 shot de café y el plátano congelado.",k:835,p:66},
+    desB:{t:"Sin licuadora",d:"El scoop de Isopure batido en 1 taza de leche dentro del termo, 150 g de yogur griego natural con 1 plátano en rodajas y 3 rebanadas de pan integral con 2 cdas de crema de cacahuate y 2 cditas de miel.",k:790,p:68},
+    pre:[{t:"Pan tostado con plátano y cacahuate",d:"2 rebanadas de pan integral tostado (o 3 piezas de pan tostado) con 2 cditas de crema de cacahuate, 1 plátano en rodajas y 2 cditas de miel, con 1 vaso de leche descremada. Si no te cabe la leche, cámbiala por 1 yogur griego natural chico.",k:420,p:19},
+         {t:"Versión para llevar",d:"3 piezas de pan tostado con 2 cditas de miel, 1 plátano, 14 cacahuates y 1 yogur griego natural chico (o 1 cajita de leche de 250 ml).",k:430,p:23}],
+    fam:{t:"Comida familiar",d:"Sirve tu plato así: una palma de carne o pollo guisado (≈ 55 g ya cocido), 2 tazas de arroz o pasta o 2½ papas grandes, 1 tortilla de maíz, verdura cocida y máximo ½ taza de frijoles. Sin aguacate.",tip:"Si tu cena de hoy ya trae frijol (chili, molletes o enfrijoladas), sírvete la comida sin frijol. Si el guiso trae mucha grasa (chicharrón, chorizo, crema), toma la mitad de esa parte y sirve más arroz.",k:755,p:37},
+    chili:{t:"Chili con arroz",d:"1½ tazas de chili (70 g de res molida 90/10 cruda, ½ taza de frijol, jitomate, pimiento y cebolla), 2 tazas de arroz (≈ 125 g crudo) y 1 tortilla de harina chica.",k:905,p:36},
+    papasChili:{t:"Papas con chili",d:"500 g de papa (≈ 2 grandes, peso crudo) cocida, abierta y cubierta con 1½ tazas de chili, con 1 tortilla de harina chica. 3 min en el micro.",k:825,p:37},
+    bowlTinga:{t:"Bowl de tinga",d:"70 g de pechuga (cruda) hecha tinga, 2¼ tazas de arroz, 1 taza de calabacita y pimiento salteados, 20 g de panela en cubos y 1 tortilla de harina chica. Sin frijol.",k:775,p:34},
+    tostTinga:{t:"Tostadas de tinga",d:"5 tostadas horneadas con 60 g de pechuga (cruda) hecha tinga, 20 g de panela desmoronado y salsa. Al lado, 1¼ tazas de arroz. De postre, 1 manzana.",k:750,p:29},
+    croq:{t:"Croquetas de atún con papa",d:"60 g de atún escurrido (≈ ⅔ de lata grande) con 500 g de papa (≈ 2 grandes, peso crudo) cocida y machacada, cebolla y pimiento picados, sal y pimienta. 5–6 croquetas en air fryer a 200 °C 12 min con 2 cditas de aceite. Con 1 taza de brócoli y 2 tortillas de harina chicas.",tip:"Sin huevo: la papa las amarra.",k:740,p:33},
+    ques:{t:"Quesadillas de jamón y champiñones",d:"6 tortillas de harina chicas (tortillinas, ≈ 25 g c/u) con 35 g de queso Oaxaca, 2 rebanadas de jamón de pavo y 1 taza de champiñones y pimiento salteados en 1 cdita de aceite. De postre, 1 manzana.",k:755,p:27},
+    bistec:{t:"Bistec a la mexicana",d:"75 g de bistec (crudo) guisado con jitomate, cebolla y chile en 2 cditas de aceite, 2½ tazas de arroz, 20 g de panela y 1 tortilla de harina chica. 15 minutos.",k:895,p:36},
+    moll:{t:"Molletes",d:"2 bolillos (4 mitades) con ½ taza de frijoles refritos, 30 g de mozzarella y 1 rebanada de jamón, gratinados 8 min en air fryer, con pico de gallo. De postre, 1 manzana.",k:670,p:29},
+    bolo:{t:"Pasta boloñesa",d:"3 tazas de pasta cocida (≈ 160 g seca) con su salsa: 60 g de res molida 90/10 (cruda), jitomate, champiñones, calabacita y 1 cdita de aceite. Encima, 1 cda de queso parmesano rallado (5 g).",k:905,p:43},
+    hamb:{t:"Hamburguesa con papas",d:"Carne de 80 g de res molida (cruda) en air fryer a 200 °C 10 min, en pan de hamburguesa con 1 rebanada delgada de queso (15 g), jitomate y cebolla (sin lechuga). Al lado, 500 g de papa cruda (≈ 2 grandes) en gajos en air fryer con 1 cdita de aceite, 20 min.",k:775,p:35},
+    polloMex:{t:"Pollo a la mexicana con arroz",d:"75 g de pechuga (cruda) en cubos guisada con jitomate, cebolla, pimiento y chile en 2 cditas de aceite, 2¼ tazas de arroz, 20 g de panela y 1 tortilla de harina chica.",k:850,p:34},
+    enfri:{t:"Enfrijoladas con pollo y panela",d:"6 tortillas de maíz pasadas por el comal con 2 cditas de aceite, bañadas en ½ taza de frijoles licuados, rellenas de 45 g de pechuga (cruda) deshebrada y cubiertas con 20 g de panela. De postre, 1 manzana.",tip:"Como cena, con tiempo: ya no son colación.",k:795,p:32},
+    tort:{t:"Tortitas de atún en caldillo",d:"La mezcla de las croquetas (60 g de atún, 500 g de papa, cebolla y pimiento) en 4 tortitas planas doradas en air fryer con 1 cdita de aceite, servidas en caldillo de jitomate. Con 1 taza de brócoli y 2 tortillas de harina chicas.",k:745,p:35},
+    salmon:{t:"Salmón al ajo con arroz",d:"90 g de filete de salmón (crudo) con ajo y limón, en air fryer a 200 °C 10–12 min, sin aceite porque el salmón trae su propia grasa. Con 1¾ tazas de arroz, 1 taza de brócoli y 2 tortillas de harina chicas.",tip:"El salmón congelado en filetes suele salir más barato que el fresco.",k:770,p:33}
   };
   /* menú C (pedido por Marcos el 12 dic 2026): sin huevo ni salmón (el salmón ya va en el B y es máx 1 vez por semana) */
   /* menú C (pedido por Marcos el 12 dic 2026): sin huevo ni salmón (el salmón es máx 1 vez por semana) */
-  D2.teri={t:"Pollo teriyaki con brócoli y arroz",d:"80 g de pechuga (cruda) en cubos dorada en 2 cditas de aceite y bañada en salsa teriyaki casera (1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena), con 1 taza de brócoli y 2½ tazas de arroz.",k:805,p:34};
-  D2.patun={t:"Pasta con atún en salsa de jitomate",d:"3 tazas de pasta cocida (≈ 150 g seca) con 70 g de atún escurrido, ¾ de taza de salsa de jitomate natural, champiñones y pimiento salteados en 1 cdita de aceite y 1 cdita de parmesano (5 g). De postre, 1 manzana.",k:845,p:42};
+  D2.teri={t:"Pollo teriyaki con brócoli y arroz",d:"80 g de pechuga (cruda) en cubos dorada en 2 cditas de aceite y bañada en salsa teriyaki casera (1 cda de salsa de soya, 2 cditas de miel, ajo y 1 cdita de maicena), con 1 taza de brócoli y 2½ tazas de arroz (≈ 155 g crudo).",k:840,p:33};
+  D2.patun={t:"Pasta con atún en salsa de jitomate",d:"3 tazas de pasta cocida (≈ 150 g seca) con 70 g de atún escurrido, ¾ de taza de salsa de jitomate natural, champiñones y pimiento salteados en 1 cdita de aceite y 1 cda de parmesano rallado (5 g). De postre, 1 manzana.",k:870,p:44};
   /* platillos de los menús anteriores, guardados en "otros menús" (pedido por Marcos el 12 dic 2026) */
-  D2.pic={t:"Picadillo con arroz",d:"1¼ tazas de picadillo (105 g de res molida 90/10 cruda con ½ papa grande y calabacita en cubitos, jitomate y cebolla, en 1 cdita de aceite), 1¾ tazas de arroz y 1 tortilla de harina.",k:855,p:36};
-  D2.papasPic={t:"Papas rellenas de picadillo",d:"2 papas grandes cocidas, abiertas y rellenas con 1 taza de picadillo (90 g de res molida 90/10 cruda con calabacita y jitomate, en 1 cdita de aceite) y 20 g de panela desmoronado. 3 min en el micro.",k:835,p:38};
-  D2.pizza={t:"Pizzas de tortilla con jamón",d:"5 tortillas de harina chicas con salsa de jitomate casera, 40 g de mozzarella, 3 rebanadas de jamón de pavo y champiñones y pimiento. 6–8 min en la air fryer a 180 °C. De postre, 1 manzana.",k:805,p:34};
-  D2.arrozPollo={t:"Arroz con pollo y verduras",d:"95 g de pechuga (cruda) en cubos dorada en 1½ cditas de aceite, revuelta con 2½ tazas de arroz, 1 jitomate licuado, calabacita y pimiento. Con 1 tortilla de harina.",k:825,p:37};
-  D2.tostPic={t:"Tostadas de picadillo",d:"5 tostadas horneadas con 80 g de res molida (cruda) hecha picadillo con calabacita y jitomate, 25 g de panela y salsa. Al lado, 1 taza de arroz. De postre, 1 manzana.",k:820,p:33};
-  D2.bistecEnc={t:"Bistec encebollado con arroz",d:"85 g de bistec (crudo) con 1 cebolla en rodajas en 2 cditas de aceite, 2¼ tazas de arroz, ½ taza de calabacita y 1 tortilla de harina. 15 minutos.",k:820,p:32};
+  D2.pic={t:"Picadillo con arroz",d:"1¼ tazas de picadillo (105 g de res molida 90/10 cruda con 125 g de papa y calabacita en cubitos, jitomate y cebolla, en 1 cdita de aceite), 1¾ tazas de arroz y 1 tortilla de harina chica.",k:830,p:35};
+  D2.papasPic={t:"Papas rellenas de picadillo",d:"500 g de papa (≈ 2 grandes, peso crudo) cocida, abierta y rellena con 1 taza de picadillo (90 g de res molida 90/10 cruda con calabacita y jitomate, en 1 cdita de aceite) y 20 g de panela desmoronado. 3 min en el micro.",k:665,p:34};
+  D2.pizza={t:"Pizzas de tortilla con jamón",d:"5 tortillas de harina chicas (≈ 25 g c/u) con salsa de jitomate casera, 40 g de mozzarella, 3 rebanadas de jamón de pavo y champiñones y pimiento. 6–8 min en la air fryer a 180 °C. De postre, 1 manzana.",k:675,p:29};
+  D2.arrozPollo={t:"Arroz con pollo y verduras",d:"95 g de pechuga (cruda) en cubos dorada en 1½ cditas de aceite, revuelta con 2½ tazas de arroz, 1 jitomate licuado, calabacita y pimiento. Con 1 tortilla de harina chica.",k:860,p:37};
+  D2.tostPic={t:"Tostadas de picadillo",d:"5 tostadas horneadas con 80 g de res molida (cruda) hecha picadillo con calabacita y jitomate, 25 g de panela y salsa. Al lado, 1 taza de arroz. De postre, 1 manzana.",k:770,p:32};
+  D2.bistecEnc={t:"Bistec encebollado con arroz",d:"85 g de bistec (crudo) con 1 cebolla en rodajas en 2 cditas de aceite, 2¼ tazas de arroz, ½ taza de calabacita y 1 tortilla de harina chica. 15 minutos.",k:815,p:34};
   var BASIC2=["Leche descremada o deslactosada light, 3.5 L","Plátanos, 14","Avena en hojuela, 500 g","Crema de cacahuate natural, 1 frasco","Miel","Pan integral o pan tostado, 1 paquete","Proteína Isopure (7 scoops a la semana)","Yogur griego natural sin azúcar, 1 kg (150 g diarios para el licuado)"];
   var N2={id:2,cut:new Date(2026,11,13),
-    T:{des:{n:"Desayuno",kcal:855,p:66,h:103,l:24},pre:{n:"Pre-entreno",kcal:440,p:19,h:76,l:9},com:{n:"Comida",kcal:840,p:36,h:135,l:17},cen:{n:"Cena",kcal:785,p:32,h:126,l:18}},
+    T:{des:{n:"Desayuno",kcal:835,p:66,h:102,l:23},pre:{n:"Pre-entreno",kcal:420,p:19,h:73,l:9},com:{n:"Comida",kcal:885,p:37,h:147,l:16},cen:{n:"Cena",kcal:800,p:35,h:124,l:20}},
     ORDER:["des","pre","com","cen"],
     DES_B:D2.desB,COL_B:null,PRE:D2.pre,FAM:D2.fam,
     DOM:{com:D2.fam,cen:D2.ques},
@@ -308,29 +292,9 @@
     /* el menú que toca ese día: jueves, viernes y sábado son de la segunda mitad */
     weekMenu:function(d){var P=this.weekPair(d),g=d.getDay();return g>=4?P[1]:P[0];},
     BASIC:BASIC2,
-    HRS:{
-      LM:{des:"6:15",pre:"10:30",com:"13:45",cen:"18:15"},
-      MJ:{des:"6:15",pre:"8:45",com:"12:15",cen:"18:30"},
-      V:{des:"7:00",pre:"8:45",com:"12:00",cen:"19:30"},
-      S:{des:"8:00",pre:"12:00",com:"14:30",cen:"20:30"},
-      D:{des:"9:00",com:"14:30",pre:"17:30",cen:"20:30"},
-      VL:{des:"8:15",pre:"11:45",com:"14:00",cen:"20:00"},
-      VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30"},
-      VS:{des:"8:15",pre:"11:45",com:"14:00",cen:"20:45"},
-      VD:{des:"8:30",com:"14:00",pre:"17:30",cen:"20:30"}
-    },
-    HNOTE:{
-      LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno, con la creatina",cen:"antes de Gastro"},
-      MJ:{pre:"entre Oftalmología y Psiquiatría",com:"post-entreno, antes de Campos",cen:"después de Campos"},
-      V:{pre:"75 min antes del gym",com:"post-entreno, antes de Anfiteatro"},
-      S:{des:"también es tu pre-entreno",pre:"post-entreno",com:"la comida grande del día"},
-      D:{com:"sirve tu plato con la guía"},
-      VL:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno",com:"comida familiar: sirve tu plato con la guía"},
-      VV:{des:"antes de irte al rancho a las 9:00",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
-      VS:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno, antes de irte con tus abuelos",com:"con tus abuelos: sirve tu plato con la guía",cen:"de regreso a casa"},
-      VD:{com:"comida familiar: sirve tu plato con la guía"}
-    },
-    HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"}},
+    HRS:PF.H2.HRS,
+    HNOTE:PF.H2.HNOTE,
+    HNAME:PF.H2.HNAME,
     /* Un menú = UN día literal (licuado, pre-entreno, 1 comida y 1 cena) que se repite igual (aclarado por Marcos el 12 dic 2026).
        Cada semana 2 menús distintos, 4 + 3 (elegido por Marcos): el primero del domingo en la noche al miércoles (batch del domingo, h1:
        3 comidas y 4 cenas) y el segundo de jueves a sábado (cocina del miércoles, h2: 3 comidas y 3 cenas). La comida del domingo es la familiar.
@@ -372,24 +336,24 @@
       ["0:05","Boloñesa (3 porciones).","3 cditas de aceite, 1 cebolla y 2 ajos picados. Dora 180 g de res molida 90/10 por 8 min. Agrega 225 g de champiñones y 1½ calabacitas picados, 1 lata de jitomate triturado (800 g), orégano y sal. 20 min a fuego bajo."],
       ["0:25","Hamburguesas (4 carnes).","Mezcla 320 g de res molida con sal, pimienta y ajo en polvo y forma 4 carnes de 80 g, separadas con papel encerado. La de hoy y la del lunes al refri; las del martes y el miércoles al congelador (pasa cada una al refri la noche anterior)."],
       ["0:35","Porciona y enfría.","Boloñesa y pasta para lunes a miércoles, al refri."],
-      ["0:40","Cada noche.","La carne en air fryer a 200 °C 10 min, en pan con 1 rebanada delgada de queso, jitomate y cebolla. Al lado, 2 papas grandes en gajos con 1 cdita de aceite, 20 min en la air fryer. Hoy ya cenas así."],
+      ["0:40","Cada noche.","La carne en air fryer a 200 °C 10 min, en pan con 1 rebanada delgada de queso, jitomate y cebolla. Al lado, 500 g de papa (≈ 2 grandes) en gajos con 1 cdita de aceite, 20 min en la air fryer. Hoy ya cenas así."],
       ["0:50","Listo.",""]],
       store:[["Boloñesa y pasta · 3 porciones","Lunes a miércoles","Refri"],["Carnes de hamburguesa · 4","Domingo y lunes","Martes y miércoles (pásalas al refri la noche anterior)"]],
       shop:[
        ["Proteína",[["Res molida 90/10",500,"g"],["Queso amarillo",4,"rebanadas delgadas"],["Queso parmesano",15,"g"]]],
-       ["Cereales y tubérculos",[["Pasta",480,"g"],["Papa grande",8,""],["Pan de hamburguesa",4,"","congela los que sobren"]]],
+       ["Cereales y tubérculos",[["Pasta",480,"g"],["Papa",2,"kg","≈ 8 grandes; 500 g por cena"],["Pan de hamburguesa",4,"","congela los que sobren"]]],
        ["Fruta y verdura",[["Jitomate",2,""],["Jitomate triturado, lata de 800 g",1,""],["Cebolla",2,""],["Calabacita",2,""],["Champiñones",225,"g"]]],
        ["Grasas y sazón",[["Orégano, ajo en polvo, pimienta"],["Papel encerado"]]]]},
      h2:{min:50,steps:[
       ["0:00","Pasta.","Cuece 480 g de pasta 9–10 min y revuélvela con 1 cdita de aceite."],
       ["0:05","Boloñesa (3 porciones).","3 cditas de aceite, 1 cebolla y 2 ajos. Dora 180 g de res molida 8 min; agrega 225 g de champiñones y 1½ calabacitas picados, 1 lata de jitomate triturado (800 g), orégano y sal. 20 min."],
       ["0:25","Hamburguesas (3 carnes).","240 g de res molida con sal, pimienta y ajo en polvo en 3 carnes de 80 g. La del jueves al refri; las del viernes y el sábado al congelador (pasa cada una al refri la noche anterior)."],
-      ["0:35","Porciona y enfría.","Boloñesa y pasta para jueves a sábado. Cada noche: la carne 10 min en la air fryer y 2 papas grandes en gajos, 20 min."],
+      ["0:35","Porciona y enfría.","Boloñesa y pasta para jueves a sábado. Cada noche: la carne 10 min en la air fryer y 500 g de papa en gajos, 20 min."],
       ["0:50","Listo.",""]],
       store:[["Boloñesa y pasta · 3 porciones","Jueves a sábado","Refri"],["Carnes de hamburguesa · 3","Jueves","Viernes y sábado (pásalas al refri la noche anterior)"]],
       shop:[
        ["Proteína",[["Res molida 90/10",420,"g","congélala hasta el martes"],["Queso amarillo",3,"rebanadas delgadas"],["Queso parmesano",15,"g"]]],
-       ["Cereales y tubérculos",[["Pasta",480,"g"],["Papa grande",6,""],["Pan de hamburguesa",3,"","congela los que sobren"]]],
+       ["Cereales y tubérculos",[["Pasta",480,"g"],["Papa",1.5,"kg","≈ 6 grandes; 500 g por cena"],["Pan de hamburguesa",3,"","congela los que sobren"]]],
        ["Fruta y verdura",[["Jitomate",2,""],["Jitomate triturado, lata de 800 g",1,""],["Cebolla",2,""],["Calabacita",2,""],["Champiñones",225,"g"]]],
        ["Grasas y sazón",[["Orégano, ajo en polvo, pimienta"],["Papel encerado"]]]]}},
     {n:"Teriyaki y pasta con atún",short:"Pollo teriyaki con brócoli y arroz de comida, pasta con atún de cena",des:D2.des,
@@ -399,7 +363,7 @@
       ["0:05","Pasta.","Cuece 600 g de pasta en agua con sal 9–10 min, escúrrela y revuélvela con 1 cdita de aceite."],
       ["0:10","Pollo teriyaki (3 porciones).","Dora 240 g de pechuga en cubos en 2 cdas de aceite 6 min. Agrega 3 cdas de salsa de soya, 2 cdas de miel, ajo y 3 cditas de maicena disueltas en ¾ de taza de agua; 3 min hasta que espese. Cuece 3 tazas de brócoli en el micro 4 min."],
       ["0:25","Pasta con atún (4 porciones).","Licúa 8 jitomates con ajo; hiérvelo 10 min con 4 cditas de aceite, 200 g de champiñones y 2 pimientos picados. Mezcla con 280 g de atún escurrido y la pasta."],
-      ["0:45","Porciona y enfría.","Teriyaki con brócoli y 2½ tazas de arroz en 3 tuppers (lunes a miércoles); pasta con atún en 4 (hoy a miércoles), con 1 cdita de parmesano encima al servir. Todo al refri antes de 1 hora."],
+      ["0:45","Porciona y enfría.","Teriyaki con brócoli y 2½ tazas de arroz en 3 tuppers (lunes a miércoles); pasta con atún en 4 (hoy a miércoles), con 1 cda de parmesano rallado encima al servir. Todo al refri antes de 1 hora."],
       ["1:00","Listo.",""]],
       store:[["Teriyaki con brócoli y arroz · 3","Lunes a miércoles","Refri"],["Pasta con atún · 4","Domingo a miércoles","Refri"]],
       shop:[

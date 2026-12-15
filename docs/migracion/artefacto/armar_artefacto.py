@@ -49,6 +49,7 @@ def desde_src():
     css = open(os.path.join(SRC, 'app.css'), encoding='utf-8').read()
     js = open(os.path.join(SRC, 'app.js'), encoding='utf-8').read()
     js = js.replace('/*DIET*/', open(os.path.join(SRC, 'diet.js'), encoding='utf-8').read())
+    js = js.replace('/*PERFIL*/', open(os.path.join(SRC, 'perfil.js'), encoding='utf-8').read())
     assert js.count('var PWA=false;') == 1, 'src/app.js debe traer var PWA=false; (modo Claude)'
     ver = hashlib.sha1(js.encode()).hexdigest()[:6]
     js = js.replace('var APPV="dev";', 'var APPV="claude-' + ver + '";')
