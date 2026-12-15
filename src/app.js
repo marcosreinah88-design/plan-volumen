@@ -2,6 +2,7 @@
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var PD=JSON.parse(document.getElementById("pvdata").textContent);
+/*PERFIL*/
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 
 /*DIET*/
@@ -11,52 +12,23 @@ var KEYS=["dom","lun","mar","mie","jue","vie","sab"];
 var GK=["lun","mar","mie","jue","vie","sab"];
 var SHORT={lun:"Empuje",mar:"Pull day",mie:"Pierna A",jue:"Brazos",vie:"Torso",sab:"Pierna B",dom:"Batch"};
 var WSHORT={lun:"Empuje",mar:"Pull day",mie:"Pierna",jue:"Brazos",vie:"Torso",sab:"Pierna",dom:"Batch"};
-var GYMT={lun:"11:45",mar:"10:15",mie:"11:45",jue:"10:15",vie:"10:00",sab:"10:00"};
-/* hora sugerida para despertar y dormir (13 nov 2026): [despertar, dormir esa noche, por qué] */
-var SUE={dom:["7:30","22:00","Cerca de tu hora de entre semana para no desajustar el sueño"],
-  lun:["5:45","22:00","Desayuno 6:15 y Otorrino a las 7:00"],mar:["5:45","22:00","Desayuno 6:15 y Oftalmología a las 7:00"],
-  mie:["5:45","22:00","Desayuno 6:15 y Otorrino a las 7:00"],jue:["5:45","22:00","Desayuno 6:15 y Oftalmología a las 7:00"],
-  vie:["6:30","23:00","Desayuno 7:00 y gym a las 10:00"],sab:["7:30","23:00","Desayuno 8:00: es tu pre-entreno del gym de las 10:00"]};
+var GYMT=PF.GYMT;
+/* hora sugerida para despertar y dormir: [despertar, dormir esa noche, por qué] (en el perfil) */
+var SUE=PF.SUE;
 function sueH(d){var a=sueOf(d),b=sueOf(addD(d,1)),m=mins(b[0])+1440-mins(a[1]);return [b[0],Math.floor(m/60)+" h"+(m%60?" "+m%60:"")];}
 var GMIN={lun:80,mar:85,mie:75,jue:90,vie:80,sab:80};
-var CLS={lun:[["7:00","8:15","Otorrino"],["8:30","10:15","Cirugía"],["19:00","20:15","Gastroenterología"]],
-  mar:[["7:00","8:40","Oftalmología"],["9:00","10:15","Psiquiatría"],["13:00","18:00","Campos Clínicos"]],
-  vie:[["13:30","15:00","Anfiteatro (das la clase)"]]};
-CLS.mie=CLS.lun; CLS.jue=CLS.mar;
-/* ===== vacaciones (pedido el 8 dic 2026): sin clases, el día empieza a las 8:00, gym a las 10:00, comida familiar a las 14:00,
-   viernes rancho 9–13 (gym en la tarde) y sábado con los abuelos 13–20. Fuera de las fechas sigue el horario de la universidad.
-   Las fechas se cambian en Ajustes → Vacaciones (cfg.vac {i,f}, último día incluido). */
-var VAC0={i:"2026-12-08",f:"2027-01-10"};
-var VGYMT={lun:"10:00",mar:"10:00",mie:"10:00",jue:"10:00",vie:"17:00",sab:"10:00"};
-var VSUE={dom:["8:00","23:30","Tu hora de vacaciones, igual que entre semana, para no desajustar el sueño"],
-  lun:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],mar:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],
-  mie:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],jue:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"],
-  vie:["8:00","23:30","Desayuno 8:15 y a las 9:00 te vas al rancho con tu mamá"],sab:["8:00","23:30","Desayuno 8:15: es tu pre-entreno del gym de las 10:00"]};
-/* bloques ocupados: [inicio, fin, qué, se puede comer ahí]. Sin el 4.º valor no se come (clase, trabajo, rancho).
-   Con los abuelos sí se come: la comida del sábado es allá. */
-var VCLS={vie:[["9:00","13:00","Rancho con tu mamá"]],sab:[["13:00","20:00","Con tus abuelos",true]]};
+var CLS=PF.CLS;
+/* ===== vacaciones (pedido el 8 dic 2026): horario aparte entre las fechas de cfg.vac {i,f} (último día incluido; por defecto VAC0).
+   Fuera de las fechas sigue el horario de la universidad. Se cambian en Ajustes → Vacaciones. Horas en el perfil. ===== */
+var VAC0=PF.VAC0;
+var VGYMT=PF.VGYMT;
+var VSUE=PF.VSUE;
+/* bloques ocupados: [inicio, fin, qué, se puede comer ahí]. Sin el 4.º valor no se come. */
+var VCLS=PF.VCLS;
 var VHK={dom:"VD",lun:"VL",mar:"VL",mie:"VL",jue:"VL",vie:"VV",sab:"VS"};
-/* ===== semestre de primavera 2027 (pedido el 14 dic 2026), del lun 11 ene al vie 7 may 2027, último día incluido.
-   Lun/mié Neurología 8:30–9:45. Mar/jue Campos Clínicos 8:00–13:00 en el hospital (prácticas: no se come ahí) y 40–50 min de
-   regreso a la uni; Obstetricia 14:00–15:40, Nefrología 16:00–17:15, Gastrocirugía 17:30–18:45. Vie Dermatología 16:00–18:30.
-   Gym lun/mié 11:00 (pre-entreno al salir de Neurología), mar/jue 19:15 (al terminar Gastrocirugía), vie y sáb 10:00.
-   Mar/jue: licuado antes de irte al hospital, pre-entreno en el camino de regreso (no necesita micro) y la comida grande
-   en el descanso de 15:40, 3½ h antes del gym. Sueño: ≥8 h cada noche; mar/jue te levantas a las 6:00.
-   Fuera de estas fechas sigue el horario de siempre (otoño 2026) y las vacaciones van primero. Semestres nuevos = otra entrada. ===== */
-var SEMS=[{i:"2027-01-11",f:"2027-05-07",t:"Primavera 2027",
-  G:{lun:"11:00",mar:"19:15",mie:"11:00",jue:"19:15",vie:"10:00",sab:"10:00"},
-  S:{dom:["7:30","22:30","Cerca de tu hora de entre semana para no desajustar el sueño"],
-    lun:["6:45","22:00","Licuado 7:15 y Neurología a las 8:30"],
-    mar:["6:00","22:45","Licuado 6:20 y te vas al hospital: Campos a las 8:00"],
-    mie:["6:45","22:00","Licuado 7:15 y Neurología a las 8:30"],
-    jue:["6:00","23:00","Licuado 6:20 y te vas al hospital: Campos a las 8:00"],
-    vie:["7:00","23:00","Licuado 7:15 y gym a las 10:00"],
-    sab:["7:30","23:00","Desayuno 8:00: es tu pre-entreno del gym de las 10:00"]},
-  C:{lun:[["8:30","9:45","Neurología"]],mie:[["8:30","9:45","Neurología"]],
-    mar:[["8:00","13:00","Campos Clínicos (hospital)"],["13:00","13:50","Regreso a la uni",true],["14:00","15:40","Obstetricia"],["16:00","17:15","Nefrología"],["17:30","18:45","Gastrocirugía"]],
-    jue:[["8:00","13:00","Campos Clínicos (hospital)"],["13:00","13:50","Regreso a la uni",true],["14:00","15:40","Obstetricia"],["16:00","17:15","Nefrología"],["17:30","18:45","Gastrocirugía"]],
-    vie:[["16:00","18:30","Dermatología"]]},
-  H:{dom:"D",lun:"PL",mar:"PM",mie:"PL",jue:"PM",vie:"PV",sab:"S"}}];
+/* ===== semestres con fechas (pedido el 14 dic 2026): cada uno con i/f (último día incluido), G (gym), S (sueño), C (bloques
+   ocupados) y H (clave de HRS por día). Viven en el perfil. Fuera de un semestre sigue GYMT/SUE/CLS y las vacaciones van primero. ===== */
+var SEMS=PF.SEMS;
 function semOf(d){var x=iso(d);for(var i=0;i<SEMS.length;i++)if(x>=SEMS[i].i&&x<=SEMS[i].f)return SEMS[i];return null;}
 function vacR(){var v=(sget("cfg")||{}).vac;return v&&v.i&&v.f?v:VAC0;}
 function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
@@ -69,11 +41,11 @@ function sueOf(d){var k=KEYS[d.getDay()];if(!vacOn(d))return uniSUE(d)[k];var n=
   if(!vacOn(n))return [VSUE[k][0],uniSUE(n)[k][1],"Último día de vacaciones: mañana te levantas a las "+uniSUE(n)[KEYS[n.getDay()]][0]];return VSUE[k];}
 function clsOf(d){var k=KEYS[d.getDay()],s=semOf(d);return (vacOn(d)?VCLS:s?s.C:CLS)[k]||[];}
 function hk(d){var s=semOf(d);return vacOn(d)?VHK[KEYS[d.getDay()]]:s?s.H[KEYS[d.getDay()]]:DAYS[d.getDay()].h;}
-/* ===== pausas (pedido el 11 dic 2026): días sin gym ni dieta por algo de fuerza mayor (finales del 22 nov al 6 dic 2026).
+/* ===== pausas (pedido el 11 dic 2026): días sin gym ni dieta por algo de fuerza mayor (viven en el perfil).
    Se ven en el calendario y en las gráficas de cada ejercicio (franja), para que la baja de pesos al volver tenga contexto.
    No cuentan en contra ni a favor: fuera de días cumplidos, rachas, medallas, semanas ganadas y bloques.
-   med:1 = sí se tomó el medicamento todos esos días. Al volver, sugFor() aplica la regla del plan anti-abandono. ===== */
-var PAUSAS=[{i:"2026-11-22",f:"2026-12-06",t:"Finales",med:1}];
+   med:1 = el medicamento cuenta como tomado esos días. Al volver, sugFor() aplica la regla del plan anti-abandono. ===== */
+var PAUSAS=PF.PAUSAS;
 function pzOf(d){var x=iso(d);for(var i=0;i<PAUSAS.length;i++)if(x>=PAUSAS[i].i&&x<=PAUSAS[i].f)return PAUSAS[i];return null;}
 function pzTx(p){var a=fromIso(p.i),b=fromIso(p.f);return a.getDate()+(a.getMonth()!==b.getMonth()?' '+MES3[a.getMonth()]:'')+'–'+b.getDate()+' '+MES3[b.getMonth()];}
 function medOn(d,dd){return !!(dd&&dd.med)||!!(pzOf(d)||{}).med;}
@@ -88,7 +60,7 @@ var RIRP=["Deja 3 reps de sobra en cada serie","Deja 2 reps de sobra en cada ser
 var RIRW=[["RIR 3","Aprende técnica y pesos"],["RIR 2","Sube reps o carga"],["RIR 2","Sube reps o carga"],["RIR 1","Aislamientos casi al fallo"],["RIR 0–1","Aislamientos al fallo; básicos a RIR 1"],["Descarga","Mitad de series, mismo peso, RIR 3+"]];
 var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var MES3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-var BASEKG=68.7, TANITA=new Date(2027,0,24);
+var BASEKG=PF.BASEKG, TANITA=fromIso(PF.TANITA);
 /* metas del plan vigente (plan 2); cada día usa las de su propio plan con dayGoal() */
 var KCAL=0,PROT=0; N2.ORDER.forEach(function(k){KCAL+=N2.T[k].kcal;PROT+=N2.T[k].p;});
 var fmt=new Intl.NumberFormat("es-MX"), fmt1=new Intl.NumberFormat("es-MX",{maximumFractionDigits:1});
@@ -443,7 +415,7 @@ function setsN(e,d){return Math.min(nsets(e.sr),capFor(d||woDate()));}
 function dayRK(d){var v=sget(dk(d));return v&&v.rk&&GD[v.rk]?v.rk:null;}
 function setRK(d,k){var dd=dayDoc(d),def=KEYS[d.getDay()];delete dd.gc;if(k===def&&modeOf(d)==="full")delete dd.rk;else dd.rk=k;dd._auth=Date.now();saveDay(d);}
 /* gimnasio cerrado ese día (dd.gc): si no hiciste series, el gym no cuenta ni en racha ni en estadísticas; la dieta sí, como el domingo */
-/* ===== otro gym / modo casa (pedido el 8 dic 2026, vacaciones en el pueblo): dd.og=1 marca que ese entreno fue en otro gimnasio.
+/* ===== otro gym / modo casa (pedido el 8 dic 2026, en vacaciones): dd.og=1 marca que ese entreno fue en otro gimnasio.
    Sus series se guardan aparte: no cuentan para "última vez", peso sugerido, récords ni la comparación del gym de la uni.
    cfg.og = fecha desde la que los días nuevos salen en casa (se quita al regresar a la uni). Equivalencia: ogFactor(). ===== */
 function ogOn(){var C=sget("cfg")||{};return typeof C.og==="string"?C.og:"";}
@@ -593,7 +565,7 @@ function dayItems(d){
   it.push({type:"wake",s:mins(SU[0]),e:mins(SU[0])+1,a:SU[0]});it.push({type:"sleep",s:mins(SU[1]),e:mins(SU[1])+1,a:SU[1]});
   if(k==="mie")it.push({type:"prep",s:mins(V.wedH),e:mins(V.wedH)+cookOf(d,"prep").min,a:V.wedH});
   if(k==="dom")it.push({type:"batch",s:mins("12:00"),e:mins("12:00")+cookOf(d,"batch").min,a:"12:00"});
-  /* regla de Marcos (10 dic 2026): ninguna comida dentro de un bloque ocupado (clase, campos, trabajo, rancho, gym).
+  /* regla de Marcos (10 dic 2026): ninguna comida dentro de un bloque ocupado (clase, prácticas, trabajo, compromiso, gym).
      Las horas de HRS ya respetan los bloques; si un cambio de horario deja una comida dentro de uno,
      aquí se recorre al final del bloque para que nunca aparezca ahí, y se avisa en la consola para corregir HRS. */
   var busy=clsOf(d).filter(function(c){return !c[3];}).map(function(c){return [mins(c[0]),mins(c[1]),c[2]];});
@@ -761,7 +733,7 @@ var WGOAL=3000;
 /* medicamento de la mañana: se guarda en el día como la hora en que lo marcaste */
 function renderMed(){
   var d=selDay,dd=dayDoc(d),fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY),pzm=!dd.med&&!fut&&medOn(d,dd),on=!!dd.med||pzm,el=$("med");if(!el)return;
-  el.hidden=false;
+  el.hidden=!PF.MED;if(!PF.MED)return;
   var t=on&&dd.med>1?new Date(dd.med):null,ts=t&&sameDay(day0(t),d)?pad(t.getHours())+":"+pad(t.getMinutes()):"";
   el.className="med"+(on?" on":"")+(fut?" fut":"");
   el.innerHTML='<button type="button" class="medb" data-med="1" aria-pressed="'+on+'"'+(fut||locked(d)?' disabled':'')+'><span class="mck">'+(on?ic("check"):"")+'</span><span class="mtx"><b>Medicamento</b><span>'+(on?(ts?ts:"Tomado"):fut?"":(isT?"":"No marcado"))+'</span></span>'+(on&&!pzm&&!locked(d)?'<span class="mun">Quitar</span>':'')+'</button>';
@@ -1081,7 +1053,7 @@ function stallH(e,id,D,og,kg){
   return '<p class="ex-sug st"><b>Estancado:</b> '+x.n+' sesiones sin superar '+wTx(x.b.top[0],kg,false)+' × '+x.b.top[1]+' ('+fmtD(x.b.d)+').</p>'+
     more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más y come lo del plan: dormir poco o comer menos frena la fuerza.</li><li>Si sigue igual 2 sesiones más: baja 10 % y vuelve a subir con la doble progresión, o cámbialo por una variante del mismo músculo (solo si tú lo apruebas).</li></ol>');}
 /* ===== rodilla: dolor 0–10 al terminar pierna (dd.rod); avisa cuando llevas 2+ semanas sin molestias ===== */
-var LEGK={mie:1,sab:1};
+var LEGK=PF.LEGK;
 function rodList(){var D=collectDays(),out=[];Object.keys(D).sort().forEach(function(dt){var v=D[dt].rod;if(typeof v==="number")out.push([dt,v]);});return out;}
 function rodReady(){var L=rodList(),run=[];for(var i=L.length-1;i>=0&&L[i][1]<=1;i--)run.push(L[i]);if(run.length<4)return null;var dd=ddiff(TODAY,fromIso(run[run.length-1][0]));return dd>=14?{n:run.length,w:Math.floor(dd/7)}:null;}
 function rodMsg(v){return v==null?'Al terminar pierna, toca cuánto te molestó la rodilla. 0 es nada.':v<=1?'Sin molestias. Cuando lleves 2 semanas así, te aviso para lo de la sentadilla.':v<=3?'Molestia leve: repite peso y rango la próxima, sin subir.':'Dolió: la próxima baja peso o rango, y si sigue, coméntalo con tu fisio.';}
@@ -1562,7 +1534,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     hi+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     hi+=FR.alerts;
     var SM=!VT&&semOf(TODAY),hA=V.HRS[VT?"VL":SM?"PL":"LM"],hB=V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
-    h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes (rancho y gym en la tarde). El fin de semana se recorre según tu día.':(SM?'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves ('+SM.t.toLowerCase()+': en mar/jue el pre-entreno va en el camino del hospital y la comida grande a las 15:40). El viernes y el fin de semana se recorren según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026). El viernes y el fin de semana se recorren según tu día.'))+'</p>';
+    h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes'+(PF.TX.vacNum||'')+'. El fin de semana se recorre según tu día.':(SM?'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+'). El viernes y el fin de semana se recorren según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026). El viernes y el fin de semana se recorren según tu día.'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
     h+=more("cminter","Cambiar un alimento por otro (intercambios)",hi);
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
@@ -1578,7 +1550,7 @@ $("cmbody").addEventListener("click",function(e){if(e.target.id!=="shreset")retu
 function lastWeight(){var W=getDoc("weights",{e:[]});return W.e.length?W.e[W.e.length-1][1]:null;}
 function addWeight(d,kg){var W=getDoc("weights",{e:[]});W.e=W.e.filter(function(r){return r[0]!==d;});W.e.push([d,Math.round(kg*100)/100]);W.e.sort(function(a,b){return a[0]<b[0]?-1:1;});sput("weights",W);}
 /* ===== F1 · ritmo de peso (pendiente) ===== */
-var WMETA=[0.15,0.25];
+var WMETA=PF.WMETA;
 function wTrend(E){
   var P=E.filter(function(x){var g=ddiff(TODAY,x.d);return g>=0&&g<=20;});
   if(P.length<4)return null;
@@ -1796,7 +1768,7 @@ function medAv(d,add){if(d.getDay()===0&&cmDueOn(d))add(mins(sueOf(d)[0])+20,"me
 /* ===== composición corporal (Tanita): todas las mediciones viven en el doc "tanita" (cifrado al sincronizar).
    Ninguna medición va escrita en el código: el repo es público. La primera de la lista es el punto de partida. ===== */
 
-var TGOAL={kg:[72,74],mm:[57,58],gp:[15,18]};
+var TGOAL=PF.TGOAL;
 var tanSel=null,tanForm=false;
 /* cómo fue la medición: afecta la comparación (agua, comida y ejercicio mueven la bioimpedancia) */
 var TCOND={ayu:"En ayunas",comi:"Después de comer",ent:"Después de entrenar",nob:"Sin ir al baño",agua:"Mucha agua antes",des:"Dormí mal",enf:"Enfermo o deshidratado"};
@@ -2543,7 +2515,7 @@ function avBuild(){
       else if(x.type==="prep"||x.type==="batch"){var tb=itemTitle(d,x);add(x.s,x.type,tb[0],tb[1]);}
     });
     var des=mins(hr.des);
-    if(!dd.med)add(des-15,"med","Medicamento de la mañana","Tómatelo antes del desayuno");
+    if(PF.MED&&!dd.med)add(des-15,"med","Medicamento de la mañana","Tómatelo antes del desayuno");
     faltaAv(d,add);medAv(d,add);ieAv(d,add);
     if(wqDay(d)&&!W.some(function(r){return r[0]===id;}))add(des-25,"peso","Pésate hoy","En ayunas, después de ir al baño. Anótalo en Hoy");
   })(addD(TODAY,i));}
@@ -2591,7 +2563,7 @@ function avCard(){
   var code='<p class="small muted">Código para el secreto <b>'+AV.secret+'</b> en GitHub:</p><div class="ghf"><input readonly value="'+ghGet("id")+'" aria-label="Código del gist" id="avid"><button class="btn ghost" type="button" data-av="copy">Copiar</button></div><p class="small"><a href="https://github.com/marcosreinah88-design/plan-volumen/settings/secrets/actions/new" target="_blank" rel="noopener">Abrir la página del secreto en GitHub</a>: en Name escribe '+AV.secret+', en Secret pega el código y toca Add secret.</p>';
   if(!ghGet("id"))code='';
   if(!avCan()||!avStandalone())return h+code+'<p class="small muted">Solo en el iPhone con la app instalada (Safari → Compartir → Agregar a pantalla de inicio).</p></div>';
-  if(!avOn())return h+'<p class="small muted">Comidas, creatina, gym, medicamento y pesadas. Si ya lo marcaste, no te llega.</p><div class="gbtns"><button class="btn pri" type="button" data-av="on">Activar avisos</button></div>'+code+'</div>';
+  if(!avOn())return h+'<p class="small muted">Comidas, creatina, gym, '+(PF.MED?'medicamento ':'')+'y pesadas. Si ya lo marcaste, no te llega.</p><div class="gbtns"><button class="btn pri" type="button" data-av="on">Activar avisos</button></div>'+code+'</div>';
   return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero el permiso está apagado en Ajustes)':'')+'</p>'+
     more("avfix","¿No te llegan? Configuración",'<p class="small muted">Si todavía no te llega ninguno, falta un paso que se hace una sola vez:</p>'+code+
     avEncHTML()+'<p class="small muted">Para comprobar que te llegan, manda uno de prueba y cierra la app: llega en menos de 5 minutos. Si no llega, toca "Apagar avisos aquí", cierra la app por completo, ábrela otra vez y toca "Activar avisos".</p>')+'<div class="gbtns"><button class="btn pri" type="button" data-av="test">Mandar aviso de prueba</button><button class="btn ghost" type="button" data-av="off">Apagar avisos aquí</button></div></div>';
@@ -2600,7 +2572,7 @@ function avEncHTML(){
   var kbox='<div class="ghf"><input readonly value="" aria-label="Llave de los avisos" id="avkey" placeholder="Toca Mostrar"><button class="btn ghost" type="button" data-av="key">Mostrar y copiar</button></div>'+
     '<p class="small"><a href="https://github.com/marcosreinah88-design/plan-volumen/settings/secrets/actions/new" target="_blank" rel="noopener">Abrir la página del secreto en GitHub</a>: en Name escribe '+AV.ksecret+', en Secret pega la llave y toca Add secret.</p>';
   if(ghGet("avenc")==="1")return '<h4>Avisos cifrados</h4><p class="small muted">Tus horarios y la llave de las notificaciones van cifrados en GitHub. Si GitHub dice que falta el secreto '+AV.ksecret+', vuelve a pegarlo:</p>'+kbox;
-  return '<h4>Cifrar los avisos</h4><p class="small muted">Hoy tus horarios (comidas, gym, medicamento) y la llave para mandarte notificaciones van sin cifrar en GitHub. Para cifrarlos: (1) copia esta llave y pégala como secreto <b>'+AV.ksecret+'</b>; (2) ya que esté, toca Cifrar ahora. Cambia también las llaves de notificación, así las viejas dejan de servir.</p>'+kbox+
+  return '<h4>Cifrar los avisos</h4><p class="small muted">Hoy tus horarios (comidas, gym'+(PF.MED?', medicamento':'')+') y la llave para mandarte notificaciones van sin cifrar en GitHub. Para cifrarlos: (1) copia esta llave y pégala como secreto <b>'+AV.ksecret+'</b>; (2) ya que esté, toca Cifrar ahora. Cambia también las llaves de notificación, así las viejas dejan de servir.</p>'+kbox+
     '<div class="gbtns"><button class="btn pri" type="button" data-av="enc">Ya pegué el secreto, cifrar ahora</button></div>';
 }
 document.addEventListener("click",function(e){var b=e.target.closest("[data-av]");if(!b)return;var a=b.dataset.av;
@@ -2848,7 +2820,7 @@ function renderGuia(){
     '<li><b>Semana 6 es ligera.</b> La mitad de las series para que el cuerpo descanse. Luego empieza otro bloque.</li>'+
     '</ul><button type="button" class="btn ghost sm" data-tour="open" style="justify-self:start">Ver la bienvenida otra vez</button></section>'+
     '<section class="card" style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Bloques de 6 semanas</h2><div class="blk">'+blk+'</div>'+more("gprog","Cómo subir de peso, reps de sobra (RIR) y fuerza estimada (1RM)",'<p class="small">Usa <b>doble progresión</b>: cuando completes el máximo de repeticiones en todas las series con buena técnica, sube el peso lo mínimo posible (2.5–5 %) y vuelve al mínimo del rango. La app te muestra lo que hiciste la última vez para que sepas qué superar.</p><p class="small"><b>RIR</b> (repeticiones en reserva): cuántas reps más podrías hacer antes de no poder con una más. RIR 2 = terminas la serie sintiendo que te quedaban 2. <b>1RM est.</b> (en Progreso): el peso que podrías levantar una sola vez, calculado con tu mejor serie; sirve para comparar series con distinto peso y reps.</p><p class="note info">Si los codos molestan, cambia barra por polea o mancuerna en ese ejercicio y quita 1 serie de brazo ese día. Si después de 2 bloques los brazos ya no progresan y recuperas bien, añade 1 serie al curl inclinado y 1 a la extensión sobre la cabeza.</p>')+'</section>'+
-    '<section class="card lcap" id="lcap"><h2 style="font-size:1.35rem">Tu rodilla (LCA)</h2>'+lca.map(function(n){return '<p class="small">'+n+'</p>';}).join("")+more("glca","Cómo ir quitando límites",'<p class="small">Es un esguince de grado 1 sin cirugía: cuando lleves 2–3 semanas así sin dolor, sin hinchazón y sin que la rodilla falle, avanza un paso.</p><ol><li>Extensión de cuádriceps de 90° a 45° (ahora).</li><li>Extensión de 90° a 20°.</li><li>Extensión en recorrido completo.</li><li>Sentadilla en Smith o hack con poco peso hasta 90° (3 series el miércoles).</li><li>Sentadilla búlgara con poco peso.</li></ol><p class="small muted">Un paso cada 1–2 semanas sin dolor, sin hinchazón y sin que la rodilla falle. Si algo vuelve, regresa al paso anterior y coméntalo con tu fisioterapeuta.</p>')+'</section>'+
+    (PF.TX.lcaB?'<section class="card lcap" id="lcap"><h2 style="font-size:1.35rem">'+esc(PF.TX.lcaH||"")+'</h2>'+lca.map(function(n){return '<p class="small">'+n+'</p>';}).join("")+more("glca","Cómo ir quitando límites",PF.TX.lcaB)+'</section>':'')+
     '<div class="guide-why" style="display:grid;gap:10px">'+why+'</div>'+
     '<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details>'+
     '<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
@@ -2857,7 +2829,7 @@ function renderGuia(){
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
 var APPV="dev";
-var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]];
+var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
 function renderAjustes(){
@@ -2869,7 +2841,7 @@ function renderAjustes(){
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Las cargas del gym siempre van en lb</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
     '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vst=VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
-  h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">Sin clases: despiertas a las 8:00, gym a las 10:00 (viernes 17:00 por el rancho), comida familiar a las 14:00 y el sábado con tus abuelos de 13:00 a 20:00. Fuera de estas fechas vuelve solo el horario de la universidad.</p>')+
+  h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"Fuera de estas fechas vuelve solo el horario de la universidad.")+'</p>')+
     '<div class="vacf"><label><span>Desde</span><input type="date" id="vacI" value="'+VR.i+'"></label><label><span>Último día</span><input type="date" id="vacF" value="'+VR.f+'"></label></div>'+
     '<div class="gbtns"><button class="btn pri sm" type="button" data-vac="save">Guardar fechas</button>'+(vst==="Activas"?'<button class="btn ghost sm" type="button" data-vac="end">Ya regresé a la universidad</button>':'')+'</div>');
   if(PWA){
@@ -2931,8 +2903,8 @@ var MDF=[
   ["vol","fue","Volumen","mstack",[250000,1000000,2500000],"lb","Peso × reps de todas tus series marcadas."],
   ["hor","fue","Horas de gym","prep",[10,50,150],"horas","Tiempo con el cronómetro de la sesión."],
   ["pes","cue","Pesadas","scale",[10,30,90],"pesadas","Veces que registraste tu peso."],
-  ["tan","cue","Tanita","chart",[1,3,6],"mediciones","Mediciones de Tanita después de la del 4 jul."],
-  ["mus","cue","Músculo ganado","mbody",[1,2,3],"kg","Masa muscular de tu última Tanita contra la del 4 jul (54.0 kg)."]
+  ["tan","cue","Tanita","chart",[1,3,6],"mediciones",PF.TX.mdTan||"Mediciones de Tanita después de la primera."],
+  ["mus","cue","Músculo ganado","mbody",[1,2,3],"kg",PF.TX.mdMus||"Masa muscular de tu última Tanita contra la primera."]
 ];
 function mdStats(){
   var v={ses:0,com:0,sem:0,dos:0,blq:0,die:0,rac:0,per:0,agu:0,cre:0,rec:0,vol:0,hor:0,pes:0,tan:0,mus:0};
