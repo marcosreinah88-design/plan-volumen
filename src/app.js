@@ -60,7 +60,7 @@ var RIRP=["Deja 3 reps de sobra en cada serie","Deja 2 reps de sobra en cada ser
 var RIRW=[["RIR 3","Aprende técnica y pesos"],["RIR 2","Sube reps o carga"],["RIR 2","Sube reps o carga"],["RIR 1","Aislamientos casi al fallo"],["RIR 0–1","Aislamientos al fallo; básicos a RIR 1"],["Descarga","Mitad de series, mismo peso, RIR 3+"]];
 var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var MES3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-var BASEKG=PF.BASEKG, TANITA=fromIso(PF.TANITA);
+var BASEKG=PF.BASEKG, TANITA=PF.TANITA?fromIso(PF.TANITA):null;
 /* metas del plan vigente (plan 2); cada día usa las de su propio plan con dayGoal() */
 var KCAL=0,PROT=0; N2.ORDER.forEach(function(k){KCAL+=N2.T[k].kcal;PROT+=N2.T[k].p;});
 var fmt=new Intl.NumberFormat("es-MX"), fmt1=new Intl.NumberFormat("es-MX",{maximumFractionDigits:1});
@@ -135,7 +135,7 @@ var PWA=false;
 /* si alguien intenta meter la app instalable dentro de otra página (para engañarte con clics), se sale */
 if(PWA){try{if(window.top!==window.self){window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display="none";}}
 /* documentos que se guardan, respaldan y sincronizan */
-var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas)$/;
+var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas|perfil)$/;
 var S={col:null,cache:{},timer:{},busy:{},again:{},dirty:{},mode:"local"};
 /* ===== seguridad: todo lo que se lee del equipo, de un respaldo o de GitHub pasa por aquí antes de usarse.
    Quita caracteres con los que se podría meter código (< > " ' ` \), llaves peligrosas (__proto__), tamaños absurdos y tipos raros. ===== */
@@ -153,6 +153,8 @@ function sanV(v,dep){
 }
 function sanDoc(k,v){
   if(v==null||typeof v!=="object"||Array.isArray(v))return null;
+  /* el perfil tiene su propia limpieza (permite HTML seguro en los textos de la Guía): ver perfil.js */
+  if(k==="perfil")return pfSan(v);
   var o=sanV(v,0),obj=function(x){return x!=null&&typeof x==="object"&&!Array.isArray(x);};
   if(String(k).indexOf("d-")===0){
     var nm=(typeof MENUS!=="undefined"&&MENUS)?MENUS.length:4;
@@ -749,7 +751,7 @@ function renderWq(){var el=$("wq");if(!el)return;var d=selDay,rev=sameDay(TODAY,
   el.hidden=false;el.className="med wqm"+(r?" on":"");
   if(rev&&!wqDay(d)){el.innerHTML='<button type="button" class="medb" data-wqgo="1"><span class="mck">'+ic("scale")+'</span><span class="mtx"><b>Hoy toca revisar tu peso</b><span>Compara tus promedios semanales con la meta en Progreso</span></span><span class="mun">Ver</span></button>';return;}
   el.innerHTML=r?'<button type="button" class="medb" data-wqgo="1"><span class="mck">'+ic("check")+'</span><span class="mtx"><b>Peso: '+bw(r[1])+' '+bwU()+'</b></span><span class="mun">Ver</span></button>'
-    :'<form class="medb wqf" id="wqf"><span class="mck">'+ic("scale")+'</span><span class="mtx"><b>Pésate</b><span>En ayunas</span></span><span class="wq wqin"><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wqi" placeholder="'+bw(lastWeight()||BASEKG)+'" aria-label="Peso de hoy en '+bwName()+'"><span class="muted small">'+bwU()+'</span><button class="btn pri sm" type="submit">Guardar</button></span></form>';
+    :'<form class="medb wqf" id="wqf"><span class="mck">'+ic("scale")+'</span><span class="mtx"><b>Pésate</b><span>En ayunas</span></span><span class="wq wqin"><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wqi" placeholder="'+((lastWeight()||BASEKG)?bw(lastWeight()||BASEKG):'')+'" aria-label="Peso de hoy en '+bwName()+'"><span class="muted small">'+bwU()+'</span><button class="btn pri sm" type="submit">Guardar</button></span></form>';
 }
 $("wq").addEventListener("submit",function(e){e.preventDefault();var v=parseFloat(($("wqi").value||"").replace(",","."));if(!bwOk(v)){toast("Escribe tu peso en "+bwName()+", por ejemplo "+bwEx());return;}
   addWeight(iso(TODAY),fromU(v));renderWq();toast("Peso guardado: "+kgs(v)+" "+bwU());});
@@ -1565,12 +1567,13 @@ function wTrend(E){
 }
 function wVerdict(t){
   if(!t)return "Pésate unas 4 veces para ver tu ritmo.";
+  if(!WMETA)return "Tu ritmo: "+wSigned(t.kgw)+" "+bwU()+" por semana.";
   if(t.kgw<WMETA[0])return "Vas por debajo de la meta. Si sigue así 2 semanas más, súmale unas 100–150 kcal al día: por ejemplo, ½ taza más de arroz o pasta cocida en la comida.";
   if(t.kgw>WMETA[1])return "Vas más rápido que la meta y parte puede ser grasa. Si sigue así 2 semanas más, quítale unas 100–150 kcal al día: por ejemplo, ½ taza de arroz o pasta cocida de la comida.";
   return "Vas en el ritmo de la meta. Sigue igual.";
 }
-function wOk(kgw){return kgw>=WMETA[0]&&kgw<=WMETA[1];}
-function wMetaTxt(){var lb=bwU()==="lb";var a=lb?fmt1.format(Math.round(toU(WMETA[0])*10)/10):WMETA[0].toFixed(2);var b=lb?fmt1.format(Math.round(toU(WMETA[1])*10)/10):WMETA[1].toFixed(2);return "+"+a+" a +"+b+" "+bwU()+"/sem";}
+function wOk(kgw){return !!WMETA&&kgw>=WMETA[0]&&kgw<=WMETA[1];}
+function wMetaTxt(){if(!WMETA)return "sin definir";var lb=bwU()==="lb";var a=lb?fmt1.format(Math.round(toU(WMETA[0])*10)/10):WMETA[0].toFixed(2);var b=lb?fmt1.format(Math.round(toU(WMETA[1])*10)/10):WMETA[1].toFixed(2);return "+"+a+" a +"+b+" "+bwU()+"/sem";}
 function wSigned(kg){var v=Math.round(toU(kg)*10)/10||0;return (v>0?"+":"")+fmt1.format(v);}
 /* ===== ¿músculo o grasa? (pedido por Marcos el 13 dic 2026): cruza la tendencia de peso de 3 semanas (wTrend, WMETA)
    con el cambio de cintura (doc "medidas"), llevado a cm cada 4 semanas. La cinta tiene ~1 cm de error entre mediciones,
@@ -1581,6 +1584,7 @@ function mgCi(){var L=cmList().filter(function(x){return x.ci!=null;});if(L.leng
   return null;}
 function mgData(t){var c=mgCi();
   if(!t||!c)return {c:c,miss:!t&&!c?'Faltan pesadas y 2 medidas de cintura (con 3 semanas o más de diferencia).':!t?'Faltan pesadas: al menos 4 en 10 días o más.':'Falta otra medida de cintura, con 3 semanas o más de diferencia.'};
+  if(!WMETA)return {c:c,miss:'Falta tu meta de ritmo.'};
   var up=c.c4>=MGCI,dn=c.c4<=-MGCI,k=t.kgw,v;
   if(k>WMETA[1]&&up)v=["gr","Probablemente grasa de más","El peso sube más rápido que la meta y la cintura también. Quita unas 100–150 kcal al día (½ taza de arroz o pasta cocida de la comida)."];
   else if(k>WMETA[1])v=["mx","Vas rápido","La cintura casi no se mueve, pero a este ritmo parte suele ser grasa. Si sigue así 2 semanas más, quita 100–150 kcal al día."];
@@ -1611,11 +1615,11 @@ function renderProgreso(){pgSegUI();
   var a7=avg(E.filter(function(x){var g=ddiff(TODAY,x.d);return g>=0&&g<7;}).map(function(x){return x.kg;}));
   var tr=wTrend(E),verdict=wVerdict(tr);
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Peso</h3><span class="r eyebrow">meta '+wMetaTxt()+'</span></div>';
-  h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+bw(last?last.kg:BASEKG)+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
+  h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+((last?last.kg:BASEKG)?bw(last?last.kg:BASEKG):'')+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
   h+='<div class="kpis"><div class="stat"><b>'+(last?bw(last.kg):'—')+'</b><span>'+(last?'último · '+last.d.getDate()+' '+MES3[last.d.getMonth()]:'sin registros')+'</span></div><div class="stat"><b>'+(a7!=null?bw(a7):'—')+'</b><span>promedio 7 días</span></div><div class="stat'+(tr&&wOk(tr.kgw)?' ok':'')+'"><b>'+(tr?wSigned(tr.kgw):'—')+'</b><span>'+bwU()+'/sem · tendencia 3 sem</span></div></div>';
   var hz='<div class="seg whz" role="group" aria-label="Qué tanto ver hacia adelante">'+[[0,"Hasta hoy"],[90,"3 meses"],[365,"1 año"]].map(function(x){return '<button type="button" data-whz="'+x[0]+'" aria-pressed="'+(WHZ===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
-  var pjT='';if(WHZ){var xe=addD(last&&last.d>TODAY?last.d:TODAY,WHZ),an=null;E.forEach(function(x){if(!an&&x.d>=START)an=x;});var a0k=an?an.kg:BASEKG,adt=an?an.d:START,gk=function(r){return a0k+r*ddiff(xe,adt)/7;};
-    pjT='<p class="small muted whzt">'+xe.getDate()+' '+MES3[xe.getMonth()]+' '+xe.getFullYear()+': meta <b style="color:var(--fg)">'+bw(gk(0.15))+'–'+bw(gk(0.25))+' '+bwU()+'</b></p>';}
+  var pjT='';if(WHZ&&WMETA&&(E.length||BASEKG)){var xe=addD(last&&last.d>TODAY?last.d:TODAY,WHZ),an=null;E.forEach(function(x){if(!an&&x.d>=START)an=x;});var a0k=an?an.kg:BASEKG,adt=an?an.d:START,gk=function(r){return a0k+r*ddiff(xe,adt)/7;};
+    pjT='<p class="small muted whzt">'+xe.getDate()+' '+MES3[xe.getMonth()]+' '+xe.getFullYear()+': meta <b style="color:var(--fg)">'+bw(gk(WMETA[0]))+'–'+bw(gk(WMETA[1]))+' '+bwU()+'</b></p>';}
   h+=hz+'<div class="exchart" id="wchart">'+chartSVG(E,tr)+'<div class="tip" hidden></div></div>'+pjT+'<p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
   if(ddiff(TODAY,REV)<0)h+='<p class="note info"><b>Revisión: domingo 22 nov</b> · llevas '+wqCount()+' de 6 pesadas (lun, mié y vie en ayunas).</p>';
   else if(sameDay(TODAY,REV))h+='<p class="note"><b>Hoy toca la revisión.</b> '+verdict+'</p>';
@@ -1680,7 +1684,7 @@ function blkTodo(o){var T=[];
   if(st.length)T.push('Sin subir en todo el bloque: '+(st.length>4?st.slice(0,4).map(function(x){return '<b style="color:var(--fg)">'+esc(x.n)+'</b>';}).join(', ')+' y '+(st.length-4)+' más':cmpList(st.map(function(x){return x.n;})))+'. Primero revisa descanso completo y técnica. Si en el bloque que viene sigue igual, o no te gusta, cámbialo por una variante del mismo músculo.');
   var lo=o.mus.filter(function(m){return m.p>=8&&m.s<m.p*0.7;});
   if(lo.length)T.push('Hiciste menos de lo planeado en '+cmpList(lo.map(function(m){return m.n.toLowerCase();}))+'. Más series no hacen falta: con terminar las que ya tienes alcanza.');
-  if(o.wt){if(o.wt.kgw>WMETA[1]&&o.ci&&o.ci.dc!=null&&o.ci.dc>=1)T.push('Subiste de peso más rápido que la meta y la cintura creció '+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm: quita unas 100–150 kcal al día (½ taza de arroz o pasta de la comida).');
+  if(o.wt&&WMETA){if(o.wt.kgw>WMETA[1]&&o.ci&&o.ci.dc!=null&&o.ci.dc>=1)T.push('Subiste de peso más rápido que la meta y la cintura creció '+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm: quita unas 100–150 kcal al día (½ taza de arroz o pasta de la comida).');
     else if(o.wt.kgw<WMETA[0])T.push('El peso subió menos que la meta: si la tendencia de 3 semanas sigue igual, suma unas 100–150 kcal al día (½ taza de arroz o pasta en la comida).');}
   if(o.wk&&o.won<o.wk)T.push('Ganaste '+o.won+' de '+o.wk+' semanas. Si alguna semana no te da, elige el modo ocupado el domingo: cuenta como ganada.');
   if(!T.length)T.push('Nada que cambiar: repite la rutina y sigue subiendo peso o reps con lo que te sugiere cada ejercicio.');
@@ -1805,7 +1809,7 @@ function tanBar(lbl,from,cur,g,kgUnit,unit){
   return '<div class="tbar"><div class="tbh"><span>'+lbl+'</span><b>'+F(cur)+' '+unit+'</b><span class="muted">meta '+F(g[0])+'–'+F(g[1])+'</span></div>'+
    '<div class="tbt"><i class="tg" style="left:'+P(g[0])+'%;width:'+(P(g[1])-P(g[0]))+'%"></i><i class="tf" style="left:'+Math.min(P(from),P(cur))+'%;width:'+Math.abs(P(cur)-P(from))+'%"></i><i class="t0" style="left:'+P(from)+'%" title="primera medición"></i><i class="tc'+(inG?' in':'')+'" style="left:'+P(cur)+'%"></i></div></div>';}
 function renderTanita(){
-  var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=ddiff(TANITA,TODAY);
+  var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=TANITA?ddiff(TANITA,TODAY):null;
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Composición corporal</h3>'+(dd?'<span class="r eyebrow">Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
   if(none&&!tanForm)h+='<p class="empty">Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu avance contra la meta.</p>';
   if(L.length>1)h+='<div class="seg tsel" role="group" aria-label="Medición">'+L.map(function(x,j){var q=fromIso(x.d);return '<button type="button" data-tsel="'+j+'" aria-pressed="'+(j===i)+'"'+(x.h||x.cond||x.nota?' class="hasn" title="Tiene nota"':'')+'>'+q.getDate()+' '+MES3[q.getMonth()]+(q.getFullYear()!==TODAY.getFullYear()?' '+String(q.getFullYear()).slice(2):'')+'</button>';}).join("")+'</div>';
@@ -1826,9 +1830,9 @@ function renderTanita(){
   h+='<div class="tgrid">'+T.map(function(t){return '<div class="tcell"><span class="tl">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[3]||"")+(t[2]?'<span class="ts">'+t[2]+'</span>':'')+'</div>';}).join("")+'</div>';
   if(c.cx)h+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
   if(c.seg){h+='<div class="tseg"><span class="tl">Músculo por segmento <small>(0 = promedio)</small></span><div>'+["bd","tr","bi","pd","pi"].map(function(k){var v=c.seg[k];return '<div class="sg '+(v==null?"":v<0?"neg":v>0?"pos":"zer")+'"><b>'+(v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v))+'</b><span>'+SEGN[k]+'</span></div>';}).join("")+'</div></div>';}
-  if(!none)h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = primera medición)</small></span>'+
+  if(!none&&TGOAL)h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = primera medición)</small></span>'+
     (c.kg!=null?tanBar("Peso",b.kg,c.kg,TGOAL.kg,true,bwU()):"")+(c.mm!=null?tanBar("Masa muscular",b.mm,c.mm,TGOAL.mm,true,bwU()):"")+(c.gp!=null?tanBar("Grasa",b.gp,c.gp,TGOAL.gp,false,"%"):"")+'</div>';
-  h+='<div class="cd-bar tcd"><b class="disp" style="font-size:2.2rem;color:var(--food)">'+Math.max(0,dl)+'</b><p class="small muted">días para la próxima Tanita ('+TANITA.getDate()+' '+MES3[TANITA.getMonth()]+' '+TANITA.getFullYear()+'). Ve en ayunas, sin entrenar antes y a la misma hora que la anterior para poder compararlas.</p></div>';
+  if(TANITA)h+='<div class="cd-bar tcd"><b class="disp" style="font-size:2.2rem;color:var(--food)">'+Math.max(0,dl)+'</b><p class="small muted">días para la próxima Tanita ('+TANITA.getDate()+' '+MES3[TANITA.getMonth()]+' '+TANITA.getFullYear()+'). Ve en ayunas, sin entrenar antes y a la misma hora que la anterior para poder compararlas.</p></div>';
   if(!tanForm)h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'+(PWA?(gemKey()?'<label class="btn pri sm">Escanear hoja con IA<input type="file" class="fpick" accept="image/*,application/pdf" data-tscan></label>':'<button type="button" class="btn pri sm" data-tadd="1">Escanear hoja con IA</button>'):'')+'<button type="button" class="btn ghost sm" data-tadd="1">Agregar medición nueva</button>'+(tanNote||none?'':'<button type="button" class="btn ghost sm" data-tnote="1">'+(c.h||c.cond||c.nota?'Editar nota':'Agregar nota')+'</button>')+(c.d?'<button type="button" class="btn ghost sm" data-tdel="'+c.d+'">Borrar esta medición</button>':'')+'</div>';
   else{var u=bwU();function pk(v){return v!=null?bw(v):"";}function pn(v){return v!=null?v:"";}function F(id,l,un,st,ph){return '<label><span>'+l+'</span><input type="number" inputmode="decimal" step="'+st+'" id="'+id+'" placeholder="'+ph+'"><em>'+un+'</em></label>';}
     h+='<form class="tform" id="tf">'+(PWA?'<div class="wide tai" id="t_ai">'+tanAiBox()+'</div>':'')+'<label class="wide"><span>Fecha</span><input type="date" id="t_d" value="'+iso(TODAY)+'" max="'+iso(TODAY)+'"></label>'+
@@ -2237,14 +2241,14 @@ $("pgrec").addEventListener("click",function(e){if(e.target.closest("[data-recal
 var WHZ=(function(){try{var v=+localStorage.getItem("pvmui:whz");return [0,90,365].indexOf(v)>=0?v:0;}catch(e){return 0;}})();
 function chartSVG(E,tr){
   var Wd=Math.max(300,Math.min(720,Math.round(($("pgw").clientWidth||360)-34))),Hd=Math.round(Math.min(240,Math.max(190,Wd*0.55))),L=30,R=12,Tp=14,Bt=24;
-  E=E.map(function(x){return {d:x.d,kg:toU(x.kg),s:x.s};}).sort(function(a,b){return a.d-b.d;});var BU=toU(BASEKG),UN=bwU();
+  E=E.map(function(x){return {d:x.d,kg:toU(x.kg),s:x.s};}).sort(function(a,b){return a.d-b.d;});var BU=BASEKG?toU(BASEKG):null,UN=bwU(),M0=WMETA?WMETA[0]:0,M1=WMETA?WMETA[1]:0;
   var x0=START,lastD=E.length?E[E.length-1].d:TODAY,x1=addD(lastD>TODAY?lastD:TODAY,WHZ||14);
   if(E.length&&E[0].d<x0)x0=E[0].d;
   var span=Math.max(14,ddiff(x1,x0));
   var anchor=null;E.forEach(function(x){if(!anchor&&x.d>=START)anchor=x;});
-  var a0=anchor?anchor.kg:BU,ad=anchor?anchor.d:START;
+  var a0=anchor?anchor.kg:BU!=null?BU:E.length?E[0].kg:70,ad=anchor?anchor.d:START;
   function g(d,r){return a0+toU(r)*ddiff(d,ad)/7;}
-  var ys=E.map(function(x){return x.kg;}).concat([a0,g(x1,0.25),g(x0,0.15)]);
+  var ys=E.map(function(x){return x.kg;}).concat(WMETA?[a0,g(x1,M1),g(x0,M0)]:[a0]);
   var y0=Math.floor(Math.min.apply(null,ys)-0.6),y1=Math.ceil(Math.max.apply(null,ys)+0.6);
   function X(d){return L+(Wd-L-R)*ddiff(d,x0)/span;}
   function Y(v){return Tp+(Hd-Tp-Bt)*(1-(v-y0)/(y1-y0));}
@@ -2259,8 +2263,8 @@ function chartSVG(E,tr){
   for(var i=0;i<=span;i+=tickStep){var d=addD(x0,i);s+='<text x="'+X(d).toFixed(1)+'" y="'+(Hd-8)+'" text-anchor="middle">'+d.getDate()+' '+MES3[d.getMonth()]+'</text>';}}
   if(WHZ){var tx=X(TODAY);s+='<line class="today" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Hd-Bt)+'"/>';}
   s+='</g>';
-  s+='<polygon class="band" points="'+[[ad,0.15],[x1,0.15]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+' '+[[x1,0.25],[ad,0.25]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+'"/>';
-  s+='<line class="goal" x1="'+X(ad).toFixed(1)+'" y1="'+Y(a0).toFixed(1)+'" x2="'+X(x1).toFixed(1)+'" y2="'+Y(g(x1,0.2)).toFixed(1)+'"/>';
+  if(WMETA)s+='<polygon class="band" points="'+[[ad,M0],[x1,M0]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+' '+[[x1,M1],[ad,M1]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+'"/>';
+  if(WMETA)s+='<line class="goal" x1="'+X(ad).toFixed(1)+'" y1="'+Y(a0).toFixed(1)+'" x2="'+X(x1).toFixed(1)+'" y2="'+Y(g(x1,(M0+M1)/2)).toFixed(1)+'"/>';
 
   if(E.length){
     var pts=E.map(function(x){return [X(x.d),Y(x.kg)];});
@@ -2269,7 +2273,7 @@ function chartSVG(E,tr){
     pts.forEach(function(p,i){s+='<circle class="pt'+(i===pts.length-1?' last':'')+'" data-i="'+i+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'"/>';});
     WCH={E:E,g:g,ad:ad,UN:UN};
     var lp=pts[pts.length-1];if(!WHZ)s+='<text class="lbl" x="'+Math.min(lp[0],Wd-R-40).toFixed(1)+'" y="'+(lp[1]-10).toFixed(1)+'" text-anchor="middle">'+kgs(Math.round(E[E.length-1].kg*10)/10)+' '+UN+'</text>';
-  }else{
+  }else if(BU!=null){
     s+='<circle class="base" cx="'+X(START).toFixed(1)+'" cy="'+Y(BU).toFixed(1)+'" r="4"/><text class="lbl" x="'+(X(START)+8).toFixed(1)+'" y="'+(Y(BU)-8).toFixed(1)+'">'+kgs(Math.round(BU*10)/10)+' '+UN+' (Tanita)</text>';
   }
   return s+'<rect class="hit" x="'+L+'" y="0" width="'+(Wd-L-R)+'" height="'+Hd+'" fill="transparent"/></svg>';
@@ -2277,7 +2281,7 @@ function chartSVG(E,tr){
 var WCH=null;
 function wTipH(i){var C=WCH;if(!C)return '';var x=C.E[i],d=x.d,pv=i>0?C.E[i-1]:null,dl=pv?Math.round((x.kg-pv.kg)*10)/10:null;
   var h='<b>'+DAYS[d.getDay()].n+' '+d.getDate()+' '+MES3[d.getMonth()]+'</b><span>'+kgs(Math.round(x.kg*10)/10)+' '+C.UN+(dl?' ('+(dl>0?'+':'')+kgs(dl)+')':'')+'</span>';
-  if(ddiff(d,C.ad)>=0)h+='<span>meta ese día: '+kgs(Math.round(C.g(d,0.15)*10)/10)+'–'+kgs(Math.round(C.g(d,0.25)*10)/10)+'</span>';
+  if(WMETA&&ddiff(d,C.ad)>=0)h+='<span>meta ese día: '+kgs(Math.round(C.g(d,WMETA[0])*10)/10)+'–'+kgs(Math.round(C.g(d,WMETA[1])*10)/10)+'</span>';
   return h;}
 chBind($("pgw"),"#wchart",wTipH);
 $("pgw").addEventListener("click",function(e){var b=e.target.closest("[data-whz]");if(!b)return;WHZ=+b.dataset.whz;try{localStorage.setItem("pvmui:whz",String(WHZ));}catch(er){}renderProgreso();});
@@ -3026,7 +3030,7 @@ $("hero").addEventListener("click",function(e){
 });
 $("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
 /* repintar todo (sync, cambios de modo…) no debe mover la página: se guarda y se regresa el scroll */
-function renderAll(){var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
+function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
 /* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.
    Mientras escribes se esconde la barra (clase kb en <html>); al cerrar el teclado se reacomoda la vista y el campo que llenaste queda a la vista */
 (function(){
