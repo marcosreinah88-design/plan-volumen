@@ -36,14 +36,39 @@ var VSUE={dom:["8:00","23:30","Tu hora de vacaciones, igual que entre semana, pa
    Con los abuelos sí se come: la comida del sábado es allá. */
 var VCLS={vie:[["9:00","13:00","Rancho con tu mamá"]],sab:[["13:00","20:00","Con tus abuelos",true]]};
 var VHK={dom:"VD",lun:"VL",mar:"VL",mie:"VL",jue:"VL",vie:"VV",sab:"VS"};
+/* ===== semestre de primavera 2027 (pedido el 14 dic 2026), del lun 11 ene al vie 7 may 2027, último día incluido.
+   Lun/mié Neurología 8:30–9:45. Mar/jue Campos Clínicos 8:00–13:00 en el hospital (prácticas: no se come ahí) y 40–50 min de
+   regreso a la uni; Obstetricia 14:00–15:40, Nefrología 16:00–17:15, Gastrocirugía 17:30–18:45. Vie Dermatología 16:00–18:30.
+   Gym lun/mié 11:00 (pre-entreno al salir de Neurología), mar/jue 19:15 (al terminar Gastrocirugía), vie y sáb 10:00.
+   Mar/jue: licuado antes de irte al hospital, pre-entreno en el camino de regreso (no necesita micro) y la comida grande
+   en el descanso de 15:40, 3½ h antes del gym. Sueño: ≥8 h cada noche; mar/jue te levantas a las 6:00.
+   Fuera de estas fechas sigue el horario de siempre (otoño 2026) y las vacaciones van primero. Semestres nuevos = otra entrada. ===== */
+var SEMS=[{i:"2027-01-11",f:"2027-05-07",t:"Primavera 2027",
+  G:{lun:"11:00",mar:"19:15",mie:"11:00",jue:"19:15",vie:"10:00",sab:"10:00"},
+  S:{dom:["7:30","22:30","Cerca de tu hora de entre semana para no desajustar el sueño"],
+    lun:["6:45","22:00","Licuado 7:15 y Neurología a las 8:30"],
+    mar:["6:00","22:45","Licuado 6:20 y te vas al hospital: Campos a las 8:00"],
+    mie:["6:45","22:00","Licuado 7:15 y Neurología a las 8:30"],
+    jue:["6:00","23:00","Licuado 6:20 y te vas al hospital: Campos a las 8:00"],
+    vie:["7:00","23:00","Licuado 7:15 y gym a las 10:00"],
+    sab:["7:30","23:00","Desayuno 8:00: es tu pre-entreno del gym de las 10:00"]},
+  C:{lun:[["8:30","9:45","Neurología"]],mie:[["8:30","9:45","Neurología"]],
+    mar:[["8:00","13:00","Campos Clínicos (hospital)"],["13:00","13:50","Regreso a la uni",true],["14:00","15:40","Obstetricia"],["16:00","17:15","Nefrología"],["17:30","18:45","Gastrocirugía"]],
+    jue:[["8:00","13:00","Campos Clínicos (hospital)"],["13:00","13:50","Regreso a la uni",true],["14:00","15:40","Obstetricia"],["16:00","17:15","Nefrología"],["17:30","18:45","Gastrocirugía"]],
+    vie:[["16:00","18:30","Dermatología"]]},
+  H:{dom:"D",lun:"PL",mar:"PM",mie:"PL",jue:"PM",vie:"PV",sab:"S"}}];
+function semOf(d){var x=iso(d);for(var i=0;i<SEMS.length;i++)if(x>=SEMS[i].i&&x<=SEMS[i].f)return SEMS[i];return null;}
 function vacR(){var v=(sget("cfg")||{}).vac;return v&&v.i&&v.f?v:VAC0;}
 function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
-function gymT(d,k){return (vacOn(d)?VGYMT:GYMT)[k]||GYMT[k];}
-function sueOf(d){var k=KEYS[d.getDay()];if(!vacOn(d))return SUE[k];var n=addD(d,1);
-  /* última noche de vacaciones: a dormir a la hora de la universidad */
-  if(!vacOn(n))return [VSUE[k][0],SUE[k][1],"Último día de vacaciones: mañana te levantas a las "+SUE[KEYS[n.getDay()]][0]];return VSUE[k];}
-function clsOf(d){var k=KEYS[d.getDay()];return (vacOn(d)?VCLS:CLS)[k]||[];}
-function hk(d){return vacOn(d)?VHK[KEYS[d.getDay()]]:DAYS[d.getDay()].h;}
+/* horario de la universidad que toca en esa fecha (sin vacaciones) */
+function uniGYMT(d){var s=semOf(d);return s?s.G:GYMT;}
+function uniSUE(d){var s=semOf(d);return s?s.S:SUE;}
+function gymT(d,k){return (vacOn(d)?VGYMT:uniGYMT(d))[k]||GYMT[k];}
+function sueOf(d){var k=KEYS[d.getDay()];if(!vacOn(d))return uniSUE(d)[k];var n=addD(d,1);
+  /* última noche de vacaciones: a dormir a la hora de la universidad (la del día siguiente) */
+  if(!vacOn(n))return [VSUE[k][0],uniSUE(n)[k][1],"Último día de vacaciones: mañana te levantas a las "+uniSUE(n)[KEYS[n.getDay()]][0]];return VSUE[k];}
+function clsOf(d){var k=KEYS[d.getDay()],s=semOf(d);return (vacOn(d)?VCLS:s?s.C:CLS)[k]||[];}
+function hk(d){var s=semOf(d);return vacOn(d)?VHK[KEYS[d.getDay()]]:s?s.H[KEYS[d.getDay()]]:DAYS[d.getDay()].h;}
 /* ===== pausas (pedido el 11 dic 2026): días sin gym ni dieta por algo de fuerza mayor (finales del 22 nov al 6 dic 2026).
    Se ven en el calendario y en las gráficas de cada ejercicio (franja), para que la baja de pesos al volver tenga contexto.
    No cuentan en contra ni a favor: fuera de días cumplidos, rachas, medallas, semanas ganadas y bloques.
@@ -1495,8 +1520,8 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     h+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     h+=FR.alerts;
   }else{
-    var hA=V.HRS[VT?"VL":"LM"],hB=V.HRS[VT?"VV":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
-    h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes (rancho y gym en la tarde). El fin de semana se recorre según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026; en enero se recalcula). El viernes y el fin de semana se recorren según tu día.')+'</p>';
+    var SM=!VT&&semOf(TODAY),hA=V.HRS[VT?"VL":SM?"PL":"LM"],hB=V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
+    h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes (rancho y gym en la tarde). El fin de semana se recorre según tu día.':(SM?'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves ('+SM.t.toLowerCase()+': en mar/jue el pre-entreno va en el camino del hospital y la comida grande a las 15:40). El viernes y el fin de semana se recorren según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026). El viernes y el fin de semana se recorren según tu día.'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
   }
