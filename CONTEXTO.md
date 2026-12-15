@@ -6,7 +6,7 @@ Contexto completo (decisiones, historial, reglas de rutina y dieta): vault de Ob
 ## Estructura
 | Ruta | Qué es |
 |---|---|
-| `src/app.js` | Toda la lógica (Hoy, Entreno, Comida, Progreso, Guía, Ajustes, sincronización, avisos, seguridad) |
+| `src/app.js` | Toda la lógica (Hoy, Entreno, Comida, Progreso, Más → Guía/Ajustes, sincronización, avisos, seguridad) |
 | `src/app.html`, `src/app.css` | Plantilla y estilos |
 | `src/diet.js` | Dieta SMAE (menús, equivalentes); se inserta en `/*DIET*/` |
 | `src/data.json` | Rutina por día, imágenes de ejercicios, textos largos y fuentes (`frag`) |
@@ -75,3 +75,13 @@ Contexto completo (decisiones, historial, reglas de rutina y dieta): vault de Ob
   - ¿Músculo o grasa? (Progreso → Resumen, debajo del peso, `mgHTML()`/`mgData()`): cruza la tendencia de 3 semanas (`wTrend`, `WMETA`) con el cambio de cintura del doc `medidas` entre la última medida y la anterior con ≥21 días de diferencia, llevado a cm cada 4 semanas (`mgCi()`). Menos de 1 cm (`MGCI`, error típico de la cinta) cuenta como "no se movió". Resultados: sobre todo músculo, mezcla, vas rápido, probablemente grasa de más, bajando grasa, poco cambio. Solo lee.
   - Estancamiento por ejercicio (Entreno, `stallOf()`/`stallH()`): 3 sesiones seguidas o más (`STALLN`) sin superar el mejor 1RM est. de antes en el mismo gym; sin semanas de descarga y contando desde el final de la última pausa. No sale en descarga ni en semanas pasadas. "Qué hacer" plegado.
   - Comí otra cosa (Hoy, en cada comida, `ocH()`): chica/normal/grande = ½, igual o 1½ de las kcal y proteína que tocaban (decidido por Marcos); cuenta como comida hecha. Se guarda en el día como `oc` `{comida: 0–3}` (0 = era lo del plan), validado en `sanDoc()` y juntado en `mergeDay`. `mealEat()` da lo comido; `mealKP()`/`dayGoal()` siguen siendo la meta.
+- Rediseño simple (pedido por Marcos el 14 dic 2026: "que un principiante la entienda sin explicaciones"). No se quitó ningún dato ni función que guarde algo; la sincronización y los documentos no cambian.
+  - Barra de abajo: Hoy · Entreno · Comida · Progreso · **Más** (`#v-mas`, `renderMas()`, lista `MASL`). Guía y Ajustes se abren desde Más y tienen "‹ Más" (`data-back`); la barra marca Más mientras estás en ellas. Arriba ya no van el tema ni el engrane (el tema está en Ajustes); `#blkpill` solo sale con el reloj de una sesión en curso.
+  - Semanas que vienen: las flechas › de Hoy y Entreno avanzan hasta la semana del 27 dic 2027 (`WKMAX`). `fwk(d)` = semana posterior a la actual; `roHoy()`/`roWo()` las tratan como solo lectura (vista previa con rutina, menú y horario por fecha; no se marca nada). En Entreno, `woDate()` acepta `wfor` en una semana futura; no sale el cronómetro.
+  - Hoy: sin anillos (`#dsum`, una línea con 3 barras chicas). "Lo que sigue" (`#next`) va arriba y, si es el gym, trae el botón Empezar/Seguir entreno; la tarjeta del gym en "Tu día" ya no lista los ejercicios. Bienvenida de 4 pantallas (`TOUR`, `#tour`, `pvmui:tour` solo en el equipo; "Ver la bienvenida otra vez" en la Guía).
+  - Entreno: una línea "N de M series · Semana X de 6 · Deja 3 reps de sobra…" (`RIRP`) en vez de las 3 cajas; sin "lb movidas"; textos de peso sugerido más cortos.
+  - Comida: Semana · Cocinar · Súper · Números. Intercambios va plegado dentro de Números (`cmSeg "inter"` se convierte en `"num"`); "lo que se repite cada día" y "otros menús" van plegados en Semana.
+  - Progreso: Resumen (peso, esta semana, días cumplidos) y "Ver revisión del bloque y series por músculo" (`pgMore`); pestañas Resumen · Fuerza · Cuerpo (Fotos y Medallas se abren desde Más). Medallas nuevas ya no salen en un aviso: punto naranja en Más (`mdNew()`, `#masdot`).
+  - Palabras: RIR → "reps de sobra", 1RM est. → "fuerza estimada", descarga → "semana ligera", batch → "cocinar". La Guía empieza con "Lo básico" para quien nunca ha ido al gym; se quitó su tabla "Series por semana" (repetía Progreso).
+  - Calorías: "tu plan" es una sola meta (`KCAL`/`PROT`, la tabla de Números) en Comida y Ajustes; Hoy muestra la del día según sus platillos (`dayGoal()`).
+  - Colores y letra: una sola letra (Instrument Sans; `--mono` ya no es JetBrains) y títulos en Big Shoulders. Azul = tocar/gym/comida (`--food` = `--gym`, días sin color propio), verde = hecho, naranja = aviso. `--diet` (ámbar) solo en gráficas y Días cumplidos para distinguir "solo dieta".
