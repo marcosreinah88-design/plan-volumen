@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/',open(base+'src/bienvenida.js',encoding='utf-8').read())
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['bienvenida.js','cambiar.js']))
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 import datetime

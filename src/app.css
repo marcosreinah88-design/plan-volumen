@@ -1201,3 +1201,8 @@ html.bvon{overflow:hidden}
 
 /* modo sin números (paso 6c): sin la pestaña Números de Comida ni Cuerpo de Progreso */
 html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
+/* cambiar ejercicio (fase 2, paso 7) */
+.cjops{display:grid;gap:8px}
+.cjop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
+.cjop img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--line2)}
+.cjop span{display:grid;gap:2px}.cjop small{color:var(--muted);font-size:.8rem}
