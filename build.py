@@ -9,6 +9,9 @@ css=open(base+'src/app.css',encoding='utf-8').read()
 js=open(base+'src/app.js',encoding='utf-8').read().replace('/*DIET*/',open(base+'src/diet.js',encoding='utf-8').read())
 assert js.count('/*PERFIL*/')==1
 js=js.replace('/*PERFIL*/',open(base+'src/perfil.js',encoding='utf-8').read())
+# fase 2 de la app pública: biblioteca, banco de platillos, generadores y bienvenida
+assert js.count('/*FASE2*/')==1
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js','bienvenida.js']))
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 import datetime
