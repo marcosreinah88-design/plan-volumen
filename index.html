@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-eG3yiukrSS3wq+gXestINVSeuyJ+yM+G4C+/LFPNcR4=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-BB2X5AkqH6klcusprbTnuymPn0ZKRAwOVTNU/011McU=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1232,6 +1232,8 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .exchart .pt.on{r:6.5px}
 .ex-lnks{display:flex;gap:16px;flex-wrap:wrap}
 .ex-lnks .hl{margin-left:0}
+.ex-sug.up{border-left:0;padding:6px 10px;border-radius:9px;background:var(--ok-soft);font-size:.86rem;font-weight:600;justify-self:start}
+.ex-sug.up i{font-style:normal;color:var(--ok);margin-right:2px}
 
 </style>
 
@@ -2846,7 +2848,7 @@ function sugFor(e,last,n,kg){
   if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
     return {k:"eq",w:wr,r:rr[0],s:'Hoy <b>'+wTx(wr,kg)+'</b>, suave (vuelves de pausa)',t:'Hoy: <b>'+wTx(wr,kg)+'</b> × '+rr[0]+'–'+rr[1]+', sin llegar al límite (vuelves de '+pb.n+' días de pausa). Si sale fácil, la próxima regresas a '+wTx(top,kg,false)+'.'};}
   if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,s:'Semana ligera: <b>'+wTx(top,kg,false)+'</b>',t:'Semana ligera: <b>'+wTx(top,kg,false)+'</b>, sin llegar al límite.'};
-  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],s:'Sube a <b>'+wTx(top+STEP,kg)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
+  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],s:'<i aria-hidden="true">↑</i> Hoy sube a <b>'+wTx(top+STEP,kg)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
   if(minR<rr[0])return {k:"eq",w:top,s:'Repite <b>'+wTx(top,kg,false)+'</b>',t:'Hoy: <b>'+wTx(top,kg,false)+'</b> otra vez, hasta sacar '+rr[0]+' reps en todas.'};
   return {k:"eq",w:top,s:'<b>'+wTx(top,kg,false)+'</b> · 1 rep más',t:'Hoy: <b>'+wTx(top,kg,false)+'</b> y busca 1 rep más que la vez pasada.'};
 }
@@ -4633,7 +4635,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.15-51a506";
+var APPV="2026.12.15-2c25b5";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}

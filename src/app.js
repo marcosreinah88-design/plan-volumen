@@ -1058,7 +1058,7 @@ function sugFor(e,last,n,kg){
   if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
     return {k:"eq",w:wr,r:rr[0],s:'Hoy <b>'+wTx(wr,kg)+'</b>, suave (vuelves de pausa)',t:'Hoy: <b>'+wTx(wr,kg)+'</b> × '+rr[0]+'–'+rr[1]+', sin llegar al límite (vuelves de '+pb.n+' días de pausa). Si sale fácil, la próxima regresas a '+wTx(top,kg,false)+'.'};}
   if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,s:'Semana ligera: <b>'+wTx(top,kg,false)+'</b>',t:'Semana ligera: <b>'+wTx(top,kg,false)+'</b>, sin llegar al límite.'};
-  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],s:'Sube a <b>'+wTx(top+STEP,kg)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
+  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],s:'<i aria-hidden="true">↑</i> Hoy sube a <b>'+wTx(top+STEP,kg)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
   if(minR<rr[0])return {k:"eq",w:top,s:'Repite <b>'+wTx(top,kg,false)+'</b>',t:'Hoy: <b>'+wTx(top,kg,false)+'</b> otra vez, hasta sacar '+rr[0]+' reps en todas.'};
   return {k:"eq",w:top,s:'<b>'+wTx(top,kg,false)+'</b> · 1 rep más',t:'Hoy: <b>'+wTx(top,kg,false)+'</b> y busca 1 rep más que la vez pasada.'};
 }

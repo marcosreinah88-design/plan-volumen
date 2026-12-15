@@ -1166,3 +1166,5 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .exchart .pt.on{r:6.5px}
 .ex-lnks{display:flex;gap:16px;flex-wrap:wrap}
 .ex-lnks .hl{margin-left:0}
+.ex-sug.up{border-left:0;padding:6px 10px;border-radius:9px;background:var(--ok-soft);font-size:.86rem;font-weight:600;justify-self:start}
+.ex-sug.up i{font-style:normal;color:var(--ok);margin-right:2px}
