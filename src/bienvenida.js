@@ -115,13 +115,20 @@ function bvOpen(){var b=$("bv");if(!b)return;b.hidden=false;document.documentEle
 function bvClose(){var b=$("bv");if(b)b.hidden=true;document.documentElement.classList.remove("bvon");}
 function bvSave(){
   var P=bvPlan(),r={};
-  ["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extra","zonas","no","enfasis","comidas","polvo","alergias","fuera"].forEach(function(k){r[k]=bvR[k];});
+  BVRK.forEach(function(k){r[k]=bvR[k];});
   r.edad=bvEdad();
-  var p={RUT:P.parq&&!bvR.vb?null:P.rut,DIETA:P.die,BV:{v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0}};
+  var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
+  p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0};
   sput("perfil",{p:p});
   try{localStorage.setItem(BVK,"ok");}catch(e){}
   location.reload();}
 
+/* "Rehacer mi plan" (Ajustes, solo perfiles de la bienvenida): vuelve a abrirla con las respuestas de antes, menos fecha y cuestionarios */
+var BVRK=["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extra","zonas","no","enfasis","comidas","polvo","alergias","fuera"];
+function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach(function(k){var v=o[k];if(v==null)return;
+    if(Array.isArray(bvR[k])){if(Array.isArray(v))bvR[k]=v.filter(function(x){return typeof x==="string";});}else bvR[k]=v;});
+  bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.aviso=false;bvP=1;bvOpen();}
+(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){if(e.target.closest("[data-bvre]"))bvRehacer();});})();
 (function(){var b=$("bv");if(!b)return;
   b.addEventListener("click",function(e){var t=e.target;
     if(t.closest("[data-bvya]")){try{localStorage.setItem(BVK,"ya");}catch(er){}bvClose();show("ajustes");toast("Conecta tu sincronización o carga tu respaldo en Ajustes.");return;}
