@@ -368,7 +368,7 @@ td small{color:var(--muted);font-size:.8rem}
 .chart .lbl{fill:var(--fg);font-family:var(--mono);font-size:10.5px}
 .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:120px}
-.bars div{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.bars div,.bars button{display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:flex-end;height:100%;min-width:0}
 .bars i{display:block;width:100%;max-width:34px;height:96px;border-radius:6px 6px 3px 3px;background:var(--line);position:relative;overflow:hidden}
 .bars i b{position:absolute;inset:auto 0 0 0;background:var(--gym);border-radius:6px 6px 3px 3px;transition:height .6s}
 .bars span{font-family:var(--mono);font-size:.7rem;color:var(--muted)}
@@ -515,7 +515,7 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .sel::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border:solid var(--muted);border-width:0 2px 2px 0;transform:translateY(-70%) rotate(45deg);pointer-events:none}
 .seg.met button{padding:7px 8px;font-size:.8rem}
 .seg.met button[aria-pressed="true"]{background:var(--gym-soft);color:var(--gym)}
-.exchart{position:relative;touch-action:manipulation}
+.exchart{position:relative;touch-action:pan-y;-webkit-user-select:none;user-select:none}
 .exchart .chart{cursor:crosshair}
 .chart .cross{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
 .exchart .pt{stroke-width:2.5}
@@ -1158,3 +1158,9 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .pill[hidden]{display:none}
 .tlpast{appearance:none;background:none;border:0;color:var(--gym);font-weight:600;font-size:.88rem;padding:4px 0 8px;cursor:pointer;justify-self:start}
 .wsl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.wsl .okc svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.4}
+
+.bars button{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.bars button[aria-pressed="true"] i{box-shadow:0 0 0 2px var(--fg)}
+.wkb{margin-top:8px;min-height:1.3em}
+.exchart .pt{transition:r .15s}
+.exchart .pt.on{r:6.5px}
