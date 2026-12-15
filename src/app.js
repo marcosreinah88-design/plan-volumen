@@ -547,9 +547,10 @@ function updRings(){
   var gl=dayGoal(d),el=$("dsum");
   /* rediseño 14 dic 2026: en vez de 3 anillos, una línea con barras chicas */
   if(el){var bar=function(p,c){return '<i class="db"><i style="width:'+Math.min(100,Math.max(0,p*100))+'%;background:'+c+'"></i></i>';};
-    el.innerHTML='<div><span>Comida</span><b>'+fmt.format(m.kc)+' <small>de '+fmt.format(gl.k)+' kcal</small></b>'+bar(m.kc/gl.k,"var(--ok)")+'</div>'+
-      '<div><span>Proteína</span><b>'+m.p+' <small>de '+gl.p+' g</small></b>'+bar(m.p/gl.p,"var(--ok)")+'</div>'+
-      '<div><span>Entreno</span><b>'+(tot?ds+' <small>de '+tot+' series</small>':gymClosed(d)?'<small>gym cerrado</small>':'<small>descanso</small>')+'</b>'+bar(tot?ds/tot:0,"var(--gym)")+'</div>';return;}
+    /* 15 dic 2026: la unidad va en la etiqueta y el número en una sola línea, para que las 3 barras queden a la misma altura */
+    el.innerHTML='<div><span>Comida · kcal</span><b>'+fmt.format(m.kc)+'<small>/'+fmt.format(gl.k)+'</small></b>'+bar(m.kc/gl.k,"var(--ok)")+'</div>'+
+      '<div><span>Proteína · g</span><b>'+m.p+'<small>/'+gl.p+'</small></b>'+bar(m.p/gl.p,"var(--ok)")+'</div>'+
+      '<div><span>Entreno · series</span><b>'+(tot?ds+'<small>/'+tot+'</small>':gymClosed(d)?'<small>gym cerrado</small>':'<small>descanso</small>')+'</b>'+bar(tot?ds/tot:0,"var(--gym)")+'</div>';return;}
   setRing("rk",m.kc/gl.k,fmt.format(m.kc),"kcal","Calorías","de "+fmt.format(gl.k));
   setRing("rp",m.p/gl.p,m.p,"g prot","Proteína","de "+gl.p+" g");
   if(tot)setRing("rs",ds/tot,ds,"series","Entreno","de "+tot);
@@ -1633,14 +1634,17 @@ function pgSegUI(){Object.keys(PGS).forEach(function(k){PGS[k].forEach(function(
 $("pgmore").addEventListener("click",function(){pgMore=!pgMore;pgSegUI();if(pgMore){renderProgreso();var c=$("pgblk");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});}});
 $("pgseg").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(!b)return;setPgSeg(b.dataset.pg);pgSegUI();if(pgSeg==="med"){renderMedallas();vin($("pgmed"));}if(pgSeg==="fot"){renderFotos();vin($("pgfot"));}window.scrollTo(0,0);});
 function renderProgreso(){pgSegUI();
-  var W=getDoc("weights",{e:[]}),E=W.e.map(function(r){return {d:fromIso(r[0]),kg:r[1],s:r[0]};});
+  var W=getDoc("weights",{e:[]}),E=W.e.map(function(r){return {d:fromIso(r[0]),kg:r[1],s:r[0]};}).sort(function(a,b){return a.d-b.d;});
   var last=E.length?E[E.length-1]:null;
   var a7=avg(E.filter(function(x){var g=ddiff(TODAY,x.d);return g>=0&&g<7;}).map(function(x){return x.kg;}));
   var tr=wTrend(E),verdict=wVerdict(tr);
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Peso</h3><span class="r eyebrow">meta '+wMetaTxt()+'</span></div>';
   h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+bw(last?last.kg:BASEKG)+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
   h+='<div class="kpis"><div class="stat"><b>'+(last?bw(last.kg):'—')+'</b><span>'+(last?'último · '+last.d.getDate()+' '+MES3[last.d.getMonth()]:'sin registros')+'</span></div><div class="stat"><b>'+(a7!=null?bw(a7):'—')+'</b><span>promedio 7 días</span></div><div class="stat'+(tr&&wOk(tr.kgw)?' ok':'')+'"><b>'+(tr?wSigned(tr.kgw):'—')+'</b><span>'+bwU()+'/sem · tendencia 3 sem</span></div></div>';
-  h+='<div class="exchart" id="wchart">'+chartSVG(E)+'<div class="tip" hidden></div></div><p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
+  var hz='<div class="seg whz" role="group" aria-label="Qué tanto ver hacia adelante">'+[[0,"Hasta hoy"],[90,"3 meses"],[365,"1 año"]].map(function(x){return '<button type="button" data-whz="'+x[0]+'" aria-pressed="'+(WHZ===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
+  var pjT='';if(WHZ){var xe=addD(last&&last.d>TODAY?last.d:TODAY,WHZ),an=null;E.forEach(function(x){if(!an&&x.d>=START)an=x;});var a0k=an?an.kg:BASEKG,adt=an?an.d:START,gk=function(r){return a0k+r*ddiff(xe,adt)/7;};
+    pjT='<p class="small muted whzt">'+xe.getDate()+' '+MES3[xe.getMonth()]+' '+xe.getFullYear()+': meta <b style="color:var(--fg)">'+bw(gk(0.15))+'–'+bw(gk(0.25))+' '+bwU()+'</b></p>';}
+  h+=hz+'<div class="exchart" id="wchart">'+chartSVG(E,tr)+'<div class="tip" hidden></div></div>'+pjT+'<p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
   if(ddiff(TODAY,REV)<0)h+='<p class="note info"><b>Revisión: domingo 22 nov</b> · llevas '+wqCount()+' de 6 pesadas (lun, mié y vie en ayunas).</p>';
   else if(sameDay(TODAY,REV))h+='<p class="note"><b>Hoy toca la revisión.</b> '+verdict+'</p>';
   if(E.length)h+='<details><summary class="small" style="cursor:pointer;color:var(--muted)">Ver registros ('+E.length+')</summary><ul class="rec">'+E.slice().reverse().slice(0,30).map(function(x){return '<li><span>'+x.d.getDate()+' '+MES3[x.d.getMonth()]+' '+x.d.getFullYear()+'</span><span>'+bw(x.kg)+' '+bwU()+' <button type="button" class="btn ghost sm" data-delw="'+x.s+'" aria-label="Borrar registro del '+x.s+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul></details>';
@@ -2257,10 +2261,12 @@ $("pgex").addEventListener("change",function(e){if(e.target.id==="exsel"){exStat
 $("pgex").addEventListener("click",function(e){var gb=e.target.closest("[data-exg]");if(gb){exGym=gb.dataset.exg;renderExStats();return;}var b=e.target.closest("[data-met]");if(b){exMet=b.dataset.met;try{localStorage.setItem("pvm:exmet",exMet);}catch(er){}renderExStats();return;}});
 chBind($("pgex"),"#exchart",exTipH);
 $("pgrec").addEventListener("click",function(e){if(e.target.closest("[data-recall]")){recAll=!recAll;renderProgreso();return;}var b=e.target.closest("[data-exs]");if(b){exStat=b.dataset.exs;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();$("pgex").scrollIntoView({block:"start",behavior:"smooth"});}});
-function chartSVG(E){
+/* horizonte de la gráfica de peso (15 dic 2026, Marcos quería ver la proyección al siguiente año): 0 = hasta hoy, o días hacia adelante */
+var WHZ=(function(){try{var v=+localStorage.getItem("pvmui:whz");return [0,90,365].indexOf(v)>=0?v:0;}catch(e){return 0;}})();
+function chartSVG(E,tr){
   var Wd=Math.max(300,Math.min(720,Math.round(($("pgw").clientWidth||360)-34))),Hd=Math.round(Math.min(240,Math.max(190,Wd*0.55))),L=30,R=12,Tp=14,Bt=24;
-  E=E.map(function(x){return {d:x.d,kg:toU(x.kg),s:x.s};});var BU=toU(BASEKG),UN=bwU();
-  var x0=START,lastD=E.length?E[E.length-1].d:TODAY,x1=addD(lastD>TODAY?lastD:TODAY,14);
+  E=E.map(function(x){return {d:x.d,kg:toU(x.kg),s:x.s};}).sort(function(a,b){return a.d-b.d;});var BU=toU(BASEKG),UN=bwU();
+  var x0=START,lastD=E.length?E[E.length-1].d:TODAY,x1=addD(lastD>TODAY?lastD:TODAY,WHZ||14);
   if(E.length&&E[0].d<x0)x0=E[0].d;
   var span=Math.max(14,ddiff(x1,x0));
   var anchor=null;E.forEach(function(x){if(!anchor&&x.d>=START)anchor=x;});
@@ -2275,18 +2281,22 @@ function chartSVG(E){
   for(var v=y0;v<=y1;v+=step)s+='<line x1="'+L+'" x2="'+(Wd-R)+'" y1="'+Y(v).toFixed(1)+'" y2="'+Y(v).toFixed(1)+'"/>';
   s+='</g><g class="ax">';
   for(v=y0;v<=y1;v+=step)s+='<text x="'+(L-6)+'" y="'+(Y(v)+3.5).toFixed(1)+'" text-anchor="end">'+v+'</text>';
-  var tickStep=span>120?30:span>50?14:7;if(Wd<420&&tickStep===7&&span>21)tickStep=14;
-  for(var i=0;i<=span;i+=tickStep){var d=addD(x0,i);s+='<text x="'+X(d).toFixed(1)+'" y="'+(Hd-8)+'" text-anchor="middle">'+d.getDate()+' '+MES3[d.getMonth()]+'</text>';}
+  if(span>200){var nt=Wd<420?4:6,mstep=Math.max(1,Math.ceil(span/30.4/nt));
+    for(var md=new Date(x0.getFullYear(),x0.getMonth()+1,1);md<=x1;md=new Date(md.getFullYear(),md.getMonth()+mstep,1)){var xx=X(md);if(xx<L+14||xx>Wd-R-14)continue;s+='<text x="'+xx.toFixed(1)+'" y="'+(Hd-8)+'" text-anchor="middle">'+MES3[md.getMonth()]+(md.getMonth()===0||mstep>=3?' '+String(md.getFullYear()).slice(2):'')+'</text>';}}
+  else{var tickStep=span>120?30:span>50?14:7;if(Wd<420&&tickStep===7&&span>21)tickStep=14;
+  for(var i=0;i<=span;i+=tickStep){var d=addD(x0,i);s+='<text x="'+X(d).toFixed(1)+'" y="'+(Hd-8)+'" text-anchor="middle">'+d.getDate()+' '+MES3[d.getMonth()]+'</text>';}}
+  if(WHZ){var tx=X(TODAY);s+='<line class="today" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Hd-Bt)+'"/>';}
   s+='</g>';
   s+='<polygon class="band" points="'+[[ad,0.15],[x1,0.15]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+' '+[[x1,0.25],[ad,0.25]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+'"/>';
   s+='<line class="goal" x1="'+X(ad).toFixed(1)+'" y1="'+Y(a0).toFixed(1)+'" x2="'+X(x1).toFixed(1)+'" y2="'+Y(g(x1,0.2)).toFixed(1)+'"/>';
+
   if(E.length){
     var pts=E.map(function(x){return [X(x.d),Y(x.kg)];});
     if(pts.length>1)s+='<path class="area" d="M'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+" L"+pts[pts.length-1][0].toFixed(1)+","+(Hd-Bt)+" L"+pts[0][0].toFixed(1)+","+(Hd-Bt)+'Z"/><path class="line" d="M'+pts.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" L")+'"/>';
     s+='<line class="cross" x1="0" x2="0" y1="'+Tp+'" y2="'+(Hd-Bt)+'" style="display:none"/>';
     pts.forEach(function(p,i){s+='<circle class="pt'+(i===pts.length-1?' last':'')+'" data-i="'+i+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'"/>';});
     WCH={E:E,g:g,ad:ad,UN:UN};
-    var lp=pts[pts.length-1];s+='<text class="lbl" x="'+Math.min(lp[0],Wd-R-40).toFixed(1)+'" y="'+(lp[1]-10).toFixed(1)+'" text-anchor="middle">'+kgs(Math.round(E[E.length-1].kg*10)/10)+' '+UN+'</text>';
+    var lp=pts[pts.length-1];if(!WHZ)s+='<text class="lbl" x="'+Math.min(lp[0],Wd-R-40).toFixed(1)+'" y="'+(lp[1]-10).toFixed(1)+'" text-anchor="middle">'+kgs(Math.round(E[E.length-1].kg*10)/10)+' '+UN+'</text>';
   }else{
     s+='<circle class="base" cx="'+X(START).toFixed(1)+'" cy="'+Y(BU).toFixed(1)+'" r="4"/><text class="lbl" x="'+(X(START)+8).toFixed(1)+'" y="'+(Y(BU)-8).toFixed(1)+'">'+kgs(Math.round(BU*10)/10)+' '+UN+' (Tanita)</text>';
   }
@@ -2298,6 +2308,7 @@ function wTipH(i){var C=WCH;if(!C)return '';var x=C.E[i],d=x.d,pv=i>0?C.E[i-1]:n
   if(ddiff(d,C.ad)>=0)h+='<span>meta ese día: '+kgs(Math.round(C.g(d,0.15)*10)/10)+'–'+kgs(Math.round(C.g(d,0.25)*10)/10)+'</span>';
   return h;}
 chBind($("pgw"),"#wchart",wTipH);
+$("pgw").addEventListener("click",function(e){var b=e.target.closest("[data-whz]");if(!b)return;WHZ=+b.dataset.whz;try{localStorage.setItem("pvmui:whz",String(WHZ));}catch(er){}renderProgreso();});
 $("pgweek").addEventListener("click",function(e){var b=e.target.closest("[data-wkb]");if(!b)return;$("pgweek").querySelectorAll("[data-wkb]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});$("wkb").textContent=b.dataset.wkb;});
 $("pgw").addEventListener("submit",function(e){e.preventDefault();var v=parseFloat(($("wi").value||"").replace(",","."));if(!bwOk(v)){toast("Escribe tu peso en "+bwName()+", por ejemplo "+bwEx());return;}addWeight(iso(TODAY),fromU(v));renderProgreso();toast("Peso guardado: "+kgs(v)+" "+bwU());});
 $("pgw").addEventListener("click",function(e){var u=e.target.closest("[data-u]");if(u){var C=sget("cfg")||{};if(C.bw!==u.dataset.u){C.bw=u.dataset.u;sput("cfg",C);renderProgreso();}return;}var b=e.target.closest("[data-delw]");if(!b)return;var W=getDoc("weights",{e:[]});W.e=W.e.filter(function(r){return r[0]!==b.dataset.delw;});sput("weights",W);renderProgreso();});

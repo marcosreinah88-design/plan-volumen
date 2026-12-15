@@ -1168,3 +1168,13 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .ex-lnks .hl{margin-left:0}
 .ex-sug.up{border-left:0;padding:6px 10px;border-radius:9px;background:var(--ok-soft);font-size:.86rem;font-weight:600;justify-self:start}
 .ex-sug.up i{font-style:normal;color:var(--ok);margin-right:2px}
+.dsum>div{grid-template-rows:auto auto auto;align-content:end;gap:4px}
+.dsum span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dsum b{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:1.15rem}
+.dsum b small{margin-left:2px}
+.dsum .db{margin-top:2px}
+.chart .proj{stroke:var(--gym);stroke-width:2;stroke-dasharray:2 5;stroke-linecap:round;fill:none;opacity:.85}
+.chart .today{stroke:var(--line2);stroke-width:1}
+.chart .lbl.gl{fill:var(--ok)}
+.whz{margin:4px 0 2px}
+.whzt{margin-top:2px}
