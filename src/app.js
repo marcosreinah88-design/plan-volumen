@@ -52,7 +52,7 @@ function medOn(d,dd){return !!(dd&&dd.med)||!!(pzOf(d)||{}).med;}
 /* pausa entre la última sesión (a) y hoy (b), en días; la más reciente */
 function pzBetween(a,b){var r=null;PAUSAS.forEach(function(p){if(p.i>a&&p.f<b){var n=ddiff(fromIso(p.f),fromIso(p.i))+1;r={p:p,n:n};}});return r;}
 /* meta de sesiones de la semana: los días de pausa de lunes a sábado no se piden */
-function wkGoal(mon){var wm=modeOf(mon),g=wm==="full"?6:wm==="ocu"?4:2,pz=0,pzs=0,p=null;for(var i=0;i<7;i++){var q=pzOf(addD(mon,i));if(q){pz++;if(i<6)pzs++;if(!p)p=q;}}
+function wkGoal(mon){var wm=modeOf(mon),R=typeof rutOn==="function"&&rutOn(mon),g=wm==="full"?(R?NDR:6):wm==="ocu"?(R?OCU.length:4):2,pz=0,pzs=0,p=null;for(var i=0;i<7;i++){var q=pzOf(addD(mon,i));if(q){pz++;if(i<6)pzs++;if(!p)p=q;}}
   if(pzs)g=Math.max(0,Math.round(g*(6-pzs)/6));return {goal:g,pz:pz,p:p};}
 var START=new Date(2026,10,2);
 /* lo mismo en palabras simples (rediseño 14 dic 2026): RIR = reps que te quedan antes de no poder más */
@@ -398,10 +398,34 @@ function routine14(G){
 var GD0=GD,GD9=routine9(JSON.parse(JSON.stringify(GD))),GD14=routine14(JSON.parse(JSON.stringify(GD9))),GMIN0=GMIN,GMIN9={},GMIN14={};
 Object.keys(GMIN0).forEach(function(k){GMIN9[k]=GMIN0[k];});GMIN9.mie=80;GMIN9.vie=70;GMIN9.sab=95;
 Object.keys(GMIN9).forEach(function(k){GMIN14[k]=GMIN9[k];});GMIN14.vie=75;
-function GDat(d){return ddiff(d,CHG)<0?GD0:ddiff(d,CHG14)<0?GD9:GD14;}
-function GMat(d){return ddiff(d,CHG)<0?GMIN0:ddiff(d,CHG14)<0?GMIN9:GMIN14;}
+/* ===== rutina del perfil (fase 2 de la app pública, paso 3, 15 dic 2026). Quien tenga una rutina generada la trae en PF.RUT:
+   {desde:"AAAA-MM-DD", dias:{lun:{t,min,ex:[{id,n,sr,rest,note,img}]},…}, ocu:[claves], sup:[ejercicios]}. Desde esa fecha se usa GDR.
+   Sin PF.RUT (el perfil de Marcos) GDR es null y todo sigue igual que antes: GD0/GD9/GD14 por fecha. ===== */
+var GDR=null,GMINR=null,CHGR=null,NDR=6;
+function rutEx(e,n){if(!e||typeof e!=="object"||typeof e.n!=="string"||!e.n||!/^\d{1,2} × \d/.test(e.sr||""))return null;
+  var o={n:e.n.slice(0,90),note:typeof e.note==="string"?e.note.slice(0,400):"",sr:String(e.sr).slice(0,20),rest:typeof e.rest==="string"?e.rest.slice(0,20):"90 s",arm:0,ss:"",img:[]};
+  if(typeof e.id==="string"&&/^[a-z0-9-]{3,48}$/.test(e.id))o.id=e.id;
+  if(Array.isArray(e.img))o.img=e.img.filter(function(i){return typeof i==="number"&&i>=0&&i<IMG.length&&Math.floor(i)===i;}).slice(0,2);
+  if(n)o.sr=n+" × "+(o.sr.split("×")[1]||"8–12").trim();return o;}
+(function(){var R=PF.RUT;if(!R||typeof R!=="object"||!/^\d{4}-\d\d-\d\d$/.test(R.desde||"")||!R.dias||typeof R.dias!=="object")return;
+  var G={},M={},n=0;
+  GK.forEach(function(k){var x=R.dias[k];if(!x||!Array.isArray(x.ex))return;var ex=x.ex.slice(0,15).map(function(e){return rutEx(e);}).filter(Boolean);if(!ex.length)return;
+    var tot=0;ex.forEach(function(e){tot+=nsets(e.sr);});var mi=typeof x.min==="number"&&x.min>=10&&x.min<=240?Math.round(x.min):60;
+    G[k]={id:k,eyebrow:DAYS[KEYS.indexOf(k)].n,t:typeof x.t==="string"&&x.t?x.t.slice(0,30):"Entreno",tm:"≈"+mi+" min · "+tot+" series",notes:[],ex:ex};M[k]=mi;n++;});
+  if(!n)return;
+  var L=(Array.isArray(R.sup)?R.sup:[]).slice(0,8).map(function(e){return rutEx(e,2);}).filter(Boolean);
+  if(!L.length)Object.keys(G).forEach(function(k){var e=G[k].ex[0];if(e&&L.length<6)L.push(rutEx(e,2));});
+  G.sup={id:"sup",eyebrow:"Supervivencia",t:"Cuerpo completo",tm:"30–40 min · "+L.length*2+" series",notes:["Semana de supervivencia: haz esta sesión 2 o 3 veces, cuando puedas. Cada una cuenta como semana ganada si llegas a 2."],ex:L};M.sup=40;
+  GDR=G;GMINR=M;CHGR=fromIso(R.desde);NDR=n;START=mondayOf(CHGR);
+  var oc=(Array.isArray(R.ocu)?R.ocu:[]).filter(function(k){return G[k]&&k!=="sup";});if(!oc.length)oc=GK.filter(function(k){return G[k];}).slice(0,Math.min(4,n));
+  OCU=oc;MODES.ocu.d=oc.length+" días con 2 series por ejercicio. Los demás son descanso.";MODES.full.d="Los "+n+" días de tu rutina.";
+  GK.forEach(function(k){var D=DAYS[KEYS.indexOf(k)];if(G[k]){SHORT[k]=G[k].t;WSHORT[k]=G[k].t;D.gym="Gym: "+G[k].t;}else{SHORT[k]=WSHORT[k]="Descanso";D.gym="Descanso";}});
+})();
+function rutOn(d){return !!GDR&&ddiff(d,CHGR)>=0;}
+function GDat(d){return rutOn(d)?GDR:ddiff(d,CHG)<0?GD0:ddiff(d,CHG14)<0?GD9:GD14;}
+function GMat(d){return rutOn(d)?GMINR:ddiff(d,CHG)<0?GMIN0:ddiff(d,CHG14)<0?GMIN9:GMIN14;}
 /* variantes: un ejercicio puede traer otra opción (sin máquina asistida ni liga: jalón supino). La elección se guarda en cfg.alt */
-function applyAlt(){var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e;if(!b.alt)return;var w=A[exId(b)]?b.alt:b;if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
+function applyAlt(){var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].concat(GDR?[GDR]:[]).forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e;if(!b.alt)return;var w=A[exId(b)]?b.alt:b;if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}
 setRoutine();
 function defWsel(t){return dayRK(t)||(modeOf(t)==="sup"?"sup":GD[KEYS[t.getDay()]]?KEYS[t.getDay()]:"lun");}
@@ -1068,7 +1092,7 @@ function renderEntreno(){
   $("ewnav").innerHTML=wnavHTML(mondayOf(woDate()));$("v-entreno").classList.toggle("ro",ro);
   if(ro){var mon0=mondayOf(wfor);$("wdays").innerHTML=[0,1,2,3,4,5,6].map(function(i){var d=addD(mon0,i),x=woKey(d),has=doneSets(d)>0||fwk(d);if(i===6&&(!has||fwk(d)))return '';
     return '<button type="button" class="chip'+(has?'':' dim')+'" data-wdd="'+iso(d)+'" aria-pressed="'+sameDay(d,wfor)+'" style="--cc:'+dcol(x)+'"><i></i>'+DAYS[d.getDay()].s+' '+d.getDate()+' · '+(x==="sup"?'Cuerpo completo':SHORT[x])+'</button>';}).join("");}
-  else $("wdays").innerHTML=(wm==="sup"||wsel==="sup"?["sup"]:[]).concat(GK).map(function(x){var rest=wm==="ocu"&&OCU.indexOf(x)<0;return '<button type="button" class="chip'+(rest||(wm==="sup"&&x!=="sup")?' dim':'')+'" data-wd="'+x+'" aria-pressed="'+(x===k)+'" style="--cc:'+dcol(x)+'"><i></i>'+(x==="sup"?'Cuerpo completo':DAYS[KEYS.indexOf(x)].s+' · '+SHORT[x]+(rest?' · descanso':'')+(x===todayK?' · hoy':''))+'</button>';}).join("");
+  else $("wdays").innerHTML=(wm==="sup"||wsel==="sup"?["sup"]:[]).concat(GK.filter(function(x){return !!GD[x];})).map(function(x){var rest=wm==="ocu"&&OCU.indexOf(x)<0;return '<button type="button" class="chip'+(rest||(wm==="sup"&&x!=="sup")?' dim':'')+'" data-wd="'+x+'" aria-pressed="'+(x===k)+'" style="--cc:'+dcol(x)+'"><i></i>'+(x==="sup"?'Cuerpo completo':DAYS[KEYS.indexOf(x)].s+' · '+SHORT[x]+(rest?' · descanso':'')+(x===todayK?' · hoy':''))+'</button>';}).join("");
   var notes=(g.notes||[]).filter(function(n){return !/límites|Domingo libre/.test(n);}).map(function(n){return '<p class="note'+(/LCA|rodilla/.test(n)?'':' info')+'">'+n+(/LCA/.test(n)?' <a href="#" data-goguia>Cómo ir quitando límites</a>.':'')+'</p>';}).join("");
   var DH=collectDays(),ogd=ogDay(woDate()),hasHist=g.ex.some(function(e){return !!lastFor(exId(e),DH);});
   if(!hasHist&&ogd)notes+='<p class="note info"><b>Primera vez en este gym.</b> Busca el peso con el que llegues a las reps de la uni con el mismo esfuerzo.</p>';
@@ -1079,7 +1103,7 @@ function renderEntreno(){
   else if(todayK==="dom")notes='<p class="note info"><b>Hoy domingo descansas.</b> Si entrenas, se guarda hoy.</p>';
   else if(k!==todayK&&k!=="sup"){var cd=chipDate(k);
     if(ddiff(cd,TODAY)<0)notes=(wtoday?'<p class="note info">Lo que anotes se guarda <b>hoy</b>. <a href="#" data-wtoday="0">Guardarlo el '+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+'</a></p>':'<p class="note info">Lo que anotes se guarda el <b>'+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+' '+MES3[cd.getMonth()]+'</b> y sale en ese día en Hoy. <a href="#" data-wtoday="1">¿Lo hiciste hoy?</a></p>')+notes;
-    else notes='<p class="note info">Hoy toca <b>'+GD[todayK].t+'</b>.</p>'+notes;}
+    else notes='<p class="note info">'+(GD[todayK]?'Hoy toca <b>'+GD[todayK].t+'</b>.':'<b>Hoy descansas.</b>')+'</p>'+notes;}
   if(gymClosed(woDate()))notes='<p class="note info"><b>Marcaste el gimnasio cerrado este día.</b> Si entrenas en otro lado, anota tus series y el día cuenta normal.</p>'+notes;
   if(LEGK[k]){var rr0=rodReady();if(rr0)notes+='<p class="note info"><b>Rodilla: '+rr0.w+' semanas sin molestias.</b> Pregúntale a tu fisio por la sentadilla en Smith o hack hasta 90°.</p>';}
   if(wm==="ocu")notes='<p class="note info"><b>Semana ocupada:</b> 2 series por ejercicio; jueves y sábado descansas sin culpa.</p>'+notes;
@@ -1633,7 +1657,7 @@ function renderProgreso(){pgSegUI();
   $("pgweek").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Esta semana</h3><span class="r eyebrow">'+mon.getDate()+'–'+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div><div class="kpis"><div class="stat"><b>'+ts+'<small style="font-size:.9rem;color:var(--muted)">/'+tp+'</small></b><span>series</span></div><div class="stat"><b>'+tm+'<small style="font-size:.9rem;color:var(--muted)">/'+tmo+'</small></b><span>comidas</span></div><div class="stat"><b>'+fmt1.format(water/1000)+'<small style="font-size:.9rem;color:var(--muted)"> L</small></b><span>agua</span></div></div><div class="bars">'+bars+'</div><p class="small muted wkb" id="wkb">Toca un día para ver el detalle.</p>'+(gmin>=1?'<p class="small muted">Tiempo entrenando esta semana: <b style="color:var(--fg)">'+dur(gmin)+'</b></p>':'')+'';
 
   var B=getDoc("best",{}),ids=Object.keys(B).filter(function(k){return k!=="_t"&&B[k]&&B[k].d;});
-  var order={};GK.forEach(function(k,ki){GD[k].ex.forEach(function(e,ei){var id=exId(e);if(!(id in order))order[id]=ki*20+ei;});});
+  var order={};GK.forEach(function(k,ki){(GD[k]?GD[k].ex:[]).forEach(function(e,ei){var id=exId(e);if(!(id in order))order[id]=ki*20+ei;});});
   ids.sort(function(a,b){return (order[a]==null?999:order[a])-(order[b]==null?999:order[b]);});
   $("pgrec").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Mejores series</h3><span class="r eyebrow">fuerza estimada</span></div>'+(ids.length?'<ul class="rec">'+ids.slice(0,recAll?999:6).map(function(id){var b=B[id],dd=fromIso(b.d);return '<li><button type="button" class="recb" data-exs="'+esc(id)+'"><span>'+esc(b.n)+'<small>'+dd.getDate()+' '+MES3[dd.getMonth()]+'</small></span><span>'+kgs(b.kg)+' lb × '+b.r+' · <b>'+kgs(b.e)+'</b></span></button></li>';}).join("")+'</ul>'+(ids.length>6?'<button type="button" class="btn ghost sm" data-recall>'+(recAll?'Ver menos':'Ver las '+ids.length)+'</button>':''):'<p class="empty">Cuando marques series en Entreno, aquí aparece tu mejor serie de cada ejercicio.</p>');
   renderDias();renderExStats();renderBlk();renderMus();
@@ -2044,7 +2068,7 @@ function fixBest(dd){
     if(bad&&!top){delete B[id];chg=true;return;}
     if(top&&(bad||!b||top.e>b.e+0.01)){top.n=(b&&b.n)||nm[id]||id;B[id]=top;chg=true;}});
   if(chg)sput("best",B);}
-function allEx(G){var out=[],seen={};G=G||GD;applyAlt();GK.forEach(function(k){G[k].ex.forEach(function(e){var b=e._base||e;[e,b,b.alt].forEach(function(x){if(!x)return;var id=exId(x);if(seen[id])return;seen[id]=1;out.push({id:id,n:x.n,k:k});});});});return out;}
+function allEx(G){var out=[],seen={};G=G||GD;applyAlt();GK.forEach(function(k){(G[k]?G[k].ex:[]).forEach(function(e){var b=e._base||e;[e,b,b.alt].forEach(function(x){if(!x)return;var id=exId(x);if(seen[id])return;seen[id]=1;out.push({id:id,n:x.n,k:k});});});});return out;}
 function metVal(h,m){return m==="top"?h.top[0]:m==="e1"?h.e1:m==="vol"?h.vol:h.reps;}
 function fmtD(dt){var d=fromIso(dt);return d.getDate()+" "+MES3[d.getMonth()];}
 function goStats(id){exStat=id;try{localStorage.setItem("pvm:exstat",id);}catch(e){}setPgSeg("ej");show("progreso");var c=$("pgex");if(c)c.scrollIntoView({block:"start"});}
