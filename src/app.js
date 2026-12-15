@@ -5,6 +5,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
 /*PERFIL*/
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 
+/*DATOS2*/
 /*DIET*/
 
 /* ================= constantes del plan ================= */
@@ -63,6 +64,8 @@ var MES3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic
 var BASEKG=PF.BASEKG, TANITA=PF.TANITA?fromIso(PF.TANITA):null;
 /* metas del plan vigente (plan 2); cada día usa las de su propio plan con dayGoal() */
 var KCAL=0,PROT=0; N2.ORDER.forEach(function(k){KCAL+=N2.T[k].kcal;PROT+=N2.T[k].p;});
+/* dieta generada (paso 6b): la meta es la que calculó genDieta */
+if(N2.gen&&N2.kcal){KCAL=N2.kcal;PROT=N2.prot;}
 var fmt=new Intl.NumberFormat("es-MX"), fmt1=new Intl.NumberFormat("es-MX",{maximumFractionDigits:1});
 
 /* ================= utilidades ================= */
@@ -1529,9 +1532,9 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
       h+='<details class="dayrow'+(isT?' today':'')+'" style="--wc:'+dcol(DY.k)+'"'+(isT?' open':'')+'><summary><div class="dh"><b>'+DY.s+'</b><span>'+(DY.k==="dom"?'Cena '+V.lab(mi):'Menú '+V.lab(mi))+'</span></div><div class="dm"><div><span class="eyebrow">Comida</span><b>'+dd.com.t+'</b></div><div><span class="eyebrow">Cena</span><b>'+dd.cen.t+'</b></div></div></summary><div class="more">'+dish(dd.com)+dish(dd.cen)+'<p class="small muted">Comida '+dd.com.k+' kcal · '+dd.com.p+' g P · cena '+dd.cen.k+' kcal · '+dd.cen.p+' g P</p></div></details>';
     });
     h+='</div>';var hf='<div class="fixed">';
-    hf+='<div class="box" style="border-left:4px solid var(--gym)"><div class="sec-h"><h3>Creatina</h3><span class="r mono small muted">5 g · 0 kcal · diario</span></div><p class="small">Al terminar el entreno (domingo: con el desayuno).</p></div>';
-    [["des",[M1.des,V.DES_B]],["pre",V.PRE],["com",[V.FAM,null]]].forEach(function(f){var t=V.T[f[0]],o=f[1][0];hf+='<div class="box"><div class="sec-h"><h3>'+(f[0]==="com"?'Comida familiar':t.n)+'</h3><span class="r mono small muted">'+o.k+' kcal · '+o.p+' g P</span></div>'+dish(o)+(f[1][1]?'<details class="alt"><summary>Otra opción</summary>'+dish(f[1][1])+'</details>':'')+'</div>';});
-    hf+='</div>';h+=more("cmfix","Lo que se repite cada día: licuado, pre-entreno, creatina y comida familiar",hf);
+    if(!V.gen)hf+='<div class="box" style="border-left:4px solid var(--gym)"><div class="sec-h"><h3>Creatina</h3><span class="r mono small muted">5 g · 0 kcal · diario</span></div><p class="small">Al terminar el entreno (domingo: con el desayuno).</p></div>';
+    [["des",[M1.des,V.DES_B]],["pre",V.PRE],["com",[V.FAM,null]]].filter(function(f){return f[0]==="com"||V.ORDER.indexOf(f[0])>=0;}).forEach(function(f){var t=V.T[f[0]],o=f[1][0];hf+='<div class="box"><div class="sec-h"><h3>'+(f[0]==="com"?(V.gen?'Comida del domingo':'Comida familiar'):t.n)+'</h3><span class="r mono small muted">'+o.k+' kcal · '+o.p+' g P</span></div>'+dish(o)+(f[1][1]?'<details class="alt"><summary>Otra opción</summary>'+dish(f[1][1])+'</details>':'')+'</div>';});
+    hf+='</div>';h+=more("cmfix",V.gen?"Lo que se repite cada día: desayuno"+(V.ORDER.indexOf("pre")>=0?", pre-entreno":"")+" y comida del domingo":"Lo que se repite cada día: licuado, pre-entreno, creatina y comida familiar",hf);
     var OT=V.MENUS.map(function(X,i){return [X,i];}).filter(function(x){return x[0].otro;});
     if(OT.length){var ho='<p class="small muted">Fuera de la rotación. Para usar uno, toca el nombre del menú en Hoy.</p><div class="daylist">';
       OT.forEach(function(x){var X=x[0],dd=X.days.lun,k=V.MENUS[0].des.k+V.PRE[0].k+dd.com.k+dd.cen.k,p=V.MENUS[0].des.p+V.PRE[0].p+dd.com.p+dd.cen.p;
@@ -1556,7 +1559,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     var th=0,tl=0;V.ORDER.forEach(function(k){th+=V.T[k].h;tl+=V.T[k].l;});
     h+='<div class="macros"><div class="mac"><b>'+fmt.format(av.k)+'</b><span>kcal al día (tu meta)</span></div><div class="mac"><b>'+av.p+' g</b><span>proteína</span></div><div class="mac"><b>≈ '+th+' g</b><span>hidratos de carbono</span></div><div class="mac"><b>≈ '+tl+' g</b><span>grasas</span></div></div><p class="small muted">Cada día cambia un poco según el menú: el número de cada día está en Hoy.</p>';
   }
-  if(cmSeg==="num"){var hi='';
+  if(cmSeg==="num"&&!V.gen){var hi='';
     hi+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     hi+=FR.alerts;
     var SM=!VT&&semOf(TODAY),hA=V.HRS[VT?"VL":SM?"PL":"LM"],hB=V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
@@ -1565,6 +1568,8 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     h+=more("cminter","Cambiar un alimento por otro (intercambios)",hi);
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
   }
+  /* dieta generada sin menús (alergias sin platillos todavía) */
+  if(V.vacio)h='<div class="card"><p>Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p></div>';
   $("cmbody").innerHTML=h;
 }
 $("menus").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cmWk=+b.dataset.m;renderComida();});

@@ -393,5 +393,51 @@
     {n:"Papas rellenas y enfrijoladas",otro:true,des:D2.des,days:{lun:{com:D2.papasPic,cen:D2.enfri},mar:{com:D2.papasPic,cen:D2.enfri},mie:{com:D2.papasPic,cen:D2.enfri},jue:{com:D2.papasPic,cen:D2.enfri},vie:{com:D2.papasPic,cen:D2.enfri},sab:{com:D2.papasPic,cen:D2.enfri}},dom:{cen:D2.enfri}},
     {n:"Bistec encebollado y croquetas",otro:true,des:D2.des,days:{lun:{com:D2.bistecEnc,cen:D2.croq},mar:{com:D2.bistecEnc,cen:D2.croq},mie:{com:D2.bistecEnc,cen:D2.croq},jue:{com:D2.bistecEnc,cen:D2.croq},vie:{com:D2.bistecEnc,cen:D2.croq},sab:{com:D2.bistecEnc,cen:D2.croq}},dom:{cen:D2.croq}}
     ]};
-  /* el plan que va con cada fecha: así los días pasados conservan sus comidas */
-  function DV(d){return d&&+d>=+N2.cut?N2:N1;}
+  /* ===== dieta generada (fase 2 de la app pública, paso 6b, 15 dic 2026)
+     Si el perfil trae DIETA (la arma genDieta en la bienvenida), la app usa ese plan en lugar del plan 2 de Marcos, para todas
+     las fechas: misma forma que N2 (2 menús, el primero de domingo a miércoles con batch del domingo y el segundo de jueves a
+     sábado con cocina del miércoles), platillos del banco (platillos.js) con los gramos ya escalados. El perfil de Marcos no
+     trae DIETA, así que para él nada cambia. Si no hubo menús (alergias sin platillos), vacio:1 y Comida lo dice. ===== */
+  function ngDe(D){
+    if(!D||typeof D!=="object"||!Array.isArray(D.menus)||typeof ALIM==="undefined")return null;
+    var GN={res:"Proteína",ave:"Proteína",pes:"Proteína",lac:"Lácteos",sup:"Proteína",cer:"Cereales y tubérculos",leg:"Leguminosas",
+      ver:"Fruta y verdura",fru:"Fruta y verdura",gra:"Grasas y sazón",azu:"Grasas y sazón",con:"Grasas y sazón"};
+    function okC(x){return x&&typeof x==="object"&&typeof x.n==="string"&&Array.isArray(x.ing)&&x.ing.every(function(y){return Array.isArray(y)&&ALIM[y[0]]&&typeof y[1]==="number"&&y[1]>0&&y[1]<3000;});}
+    var MS=D.menus.filter(function(m){return m&&okC(m.des)&&okC(m.com)&&okC(m.cen)&&(m.pre==null||okC(m.pre));}).slice(0,2);
+    var cero={t:"Sin plan",d:"",k:0,p:0,h:0,l:0};
+    function cant(y){return y[0]==="proteina-polvo"?(Math.round(y[1]/31*2)/2)+" scoop":Math.round(y[1])+" g de "+ALIM[y[0]].n.charAt(0).toLowerCase()+ALIM[y[0]].n.slice(1);}
+    function plato(x){if(!x)return null;var r={t:x.n,d:x.ing.map(cant).join(", ")+".",k:+x.k||0,p:+x.p||0,h:+x.h||0,l:+x.l||0,ing:x.ing};return r;}
+    function shop(L,n){var g={},o=[];L.forEach(function(x){x[0].ing.forEach(function(y){var A=ALIM[y[0]],c=GN[A.g]||"Otros",q=y[1]*x[1];
+      if(!g[c]){g[c]={};o.push(c);}g[c][A.n]=(g[c][A.n]||0)+q;});});
+      return o.map(function(c){return [c,Object.keys(g[c]).map(function(nm){var q=g[c][nm];return nm.indexOf("scoop")>=0?[nm,Math.round(q/31),"scoop"]:[nm,q>=1000?Math.round(q/100)/10:Math.round(q/10)*10,q>=1000?"kg":"g"];})];});}
+    function mitad(com,cen,nc,ne,dias){
+      return {min:45,steps:[["0:00","Comida ("+nc+" porciones).","Prepara "+nc+" porciones de "+com.t.toLowerCase()+": cada una "+com.d],
+        ["0:20","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
+        ["0:40","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:45","Listo.",""]],
+        store:[[com.t+" · "+nc,dias,"Refri"],[cen.t+" · "+ne,dias,"Refri"]],
+        shop:shop([[com,nc],[cen,ne]])};}
+    var KS=["lun","mar","mie","jue","vie","sab"];
+    var MENUS=MS.map(function(m,i){var c=plato(m.com),e=plato(m.cen),dd={};KS.forEach(function(k){dd[k]={com:c,cen:e};});
+      return {n:c.t+" y "+e.t.charAt(0).toLowerCase()+e.t.slice(1),short:c.t+" de comida, "+e.t.toLowerCase()+" de cena",des:plato(m.des),pre:plato(m.pre),days:dd,dom:{cen:e},
+        h1:mitad(c,e,3,4,"Domingo a miércoles"),h2:mitad(c,e,3,3,"Jueves a sábado")};});
+    var vacio=!MENUS.length;
+    if(vacio){var dd0={};KS.forEach(function(k){dd0[k]={com:cero,cen:cero};});MENUS=[{n:"Sin plan",short:"",des:cero,pre:null,days:dd0,dom:{cen:cero},h1:{min:0,steps:[],store:[],shop:[]},h2:{min:0,steps:[],store:[],shop:[]}}];}
+    if(MENUS.length===1)MENUS.push(MENUS[0]);
+    var conPre=!vacio&&!!MENUS[0].pre,ORDER=vacio?[]:conPre?["des","pre","com","cen"]:["des","com","cen"];
+    var NMS={des:"Desayuno",pre:"Pre-entreno",com:"Comida",cen:"Cena"},T={};
+    ["des","pre","com","cen"].forEach(function(k){var a=k==="com"||k==="cen"?MENUS.map(function(M){return M.days.lun[k];}):MENUS.map(function(M){return M[k]||cero;});
+      T[k]={n:NMS[k],kcal:Math.round((a[0].k+a[1].k)/2),p:Math.round((a[0].p+a[1].p)/2),h:Math.round((a[0].h+a[1].h)/2),l:Math.round((a[0].l+a[1].l)/2)};});
+    var FAM={t:"Comida del domingo",d:"Un plato con la mitad de verduras, un cuarto de proteína (carne, pollo o pescado) y un cuarto de cereal (arroz, pasta, tortilla o papa).",k:T.com.kcal,p:T.com.p};
+    var bas={},bo=[];MENUS.slice(0,2).forEach(function(M,i){[M.des,M.pre].forEach(function(x){if(!x||!x.ing)return;x.ing.forEach(function(y){var nm=ALIM[y[0]].n;if(!(nm in bas))bo.push(nm);bas[nm]=(bas[nm]||0)+y[1]*(i?3:4);});});});
+    return {id:3,gen:1,vacio:vacio?1:0,kcal:+D.kcal||0,prot:+D.p||0,sn:D.sinNumeros?1:0,cut:new Date(2000,0,1),T:T,ORDER:ORDER,
+      DES_B:MENUS[1].des&&MENUS[1].des.t!==MENUS[0].des.t?MENUS[1].des:null,COL_B:null,
+      PRE:conPre?[MENUS[0].pre,MENUS[1].pre]:[cero,cero],FAM:FAM,DOM:{com:FAM,cen:MENUS[0].days.lun.cen},
+      WED_BASE:"",bat:false,wedT:"Cocina del miércoles",wedH:"16:00",lab:function(i){return "AB".charAt(i);},
+      PAIRS:[[0,1],[0,1],[0,1]],weekIdx:N2.weekIdx,pairIdx:function(){return 0;},weekPair:function(){return [0,1];},
+      weekMenu:function(d){return d.getDay()>=4?1:0;},
+      BASIC:bo.map(function(nm){var q=bas[nm];return nm.indexOf("scoop")>=0?"Proteína en polvo, "+Math.round(q/31)+" scoops":nm+", "+(q>=1000?Math.round(q/100)/10+" kg":Math.round(q/10)*10+" g");}),
+      HRS:PF.H2.HRS,HNOTE:PF.H2.HNOTE,HNAME:PF.H2.HNAME,MENUS:MENUS};}
+  var NG=ngDe(PF.DIETA);
+  if(NG)N2=NG;
+  /* el plan que va con cada fecha: así los días pasados conservan sus comidas (con dieta generada, la misma para todas) */
+  function DV(d){return NG?NG:d&&+d>=+N2.cut?N2:N1;}

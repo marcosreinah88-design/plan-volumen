@@ -11,7 +11,10 @@ assert js.count('/*PERFIL*/')==1
 js=js.replace('/*PERFIL*/',open(base+'src/perfil.js',encoding='utf-8').read())
 # fase 2 de la app pública: biblioteca, banco de platillos, generadores y bienvenida
 assert js.count('/*FASE2*/')==1
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js','bienvenida.js']))
+# los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
+assert js.count('/*DATOS2*/')==1
+js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
+js=js.replace('/*FASE2*/',open(base+'src/bienvenida.js',encoding='utf-8').read())
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 import datetime
