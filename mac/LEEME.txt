@@ -1,0 +1,17 @@
+Plan de Volumen para Mac (versión 2, con más seguridad)
+=======================================================
+
+Esta app abre tu plan desde GitHub (https://marcosreinah88-design.github.io/plan-volumen/).
+Cada vez que actualicemos el repositorio, la app muestra la versión nueva al abrirla con internet.
+Tus registros no se pierden al reinstalarla: viven en tu Mac, fuera de la app.
+
+Instalar o reemplazar la versión anterior:
+1. Descomprime el zip (doble clic).
+2. Cierra la app si está abierta (Cmd+Q).
+3. Abre Terminal, pega esta línea completa y da Enter:
+
+APP="$(ls -td ~/Downloads/Plan-de-Volumen-Mac*/'Plan de Volumen.app' 2>/dev/null | head -1)"; if [ -n "$APP" ]; then rm -rf "/Applications/Plan de Volumen.app"; mv "$APP" /Applications/; fi; APP="/Applications/Plan de Volumen.app"; xattr -cr "$APP" && codesign --force --deep -s - "$APP" && open "$APP"
+
+   (La app no está firmada con una cuenta de Apple Developer; esa línea la firma en tu Mac para que macOS la deje abrir.
+    Solo borra la app vieja de Aplicaciones, no tus datos.)
+4. Si macOS pregunta si "Plan de Volumen" puede usar el Llavero, toca "Permitir siempre": ahí se guarda cifrada tu clave de GitHub.
