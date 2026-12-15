@@ -1198,3 +1198,6 @@ html.bvon{overflow:hidden}
 .bvb .btn{flex:1}
 .bvl{margin:0;padding-left:18px;display:grid;gap:4px}
 .bverr{color:var(--warn,#e8a23a);min-height:1em}
+
+/* modo sin números (paso 6c): sin la pestaña Números de Comida ni Cuerpo de Progreso */
+html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
