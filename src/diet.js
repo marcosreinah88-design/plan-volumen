@@ -197,39 +197,18 @@
     ["Grasas, azúcares y sazón",["Crema de cacahuate natural (si se acabó)","Cacahuates naturales","Aceite de canola u oliva","Miel o mermelada","Paprika, ajo en polvo, comino","Papel aluminio, salsa roja sin aguacate"]]]}
   ];
 
-  var HRS={
-    LM:{des:"6:15",pre:"10:30",com:"13:45",col:"17:00",cen:"20:30"},
-    MJ:{des:"6:15",pre:"8:45",com:"12:15",col:"18:15",cen:"20:00"},
-    V:{des:"7:00",pre:"8:30",com:"12:00",col:"16:00",cen:"20:00"},
-    S:{des:"8:00",col:"11:45",com:"14:30",pre:"17:30",cen:"20:30"},
-    D:{des:"9:00",col:"11:30",com:"14:30",pre:"17:30",cen:"20:30"},
-    /* vacaciones (8 dic 2026): VL lun–jue, VV viernes (rancho 9–13, gym 17:00), VS sábado (abuelos 13–20), VD domingo */
-    VL:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:30"},
-    VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30",col:"21:30"},
-    VS:{des:"8:15",col:"11:45",com:"14:00",pre:"17:30",cen:"20:45"},
-    VD:{des:"8:30",col:"11:30",com:"14:00",pre:"17:30",cen:"20:30"}
-  };
-  var HNOTE={
-    LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno",col:"tarde libre",cen:"después de Gastro"},
-    MJ:{pre:"entre Oftalmología y Psiquiatría, 90 min antes del gym",com:"post-entreno, antes de Campos",col:"al salir de Campos",cen:"en casa"},
-    V:{pre:"90 min antes del gym",com:"post-entreno, antes de Anfiteatro",col:"después de Anfiteatro"},
-    S:{des:"también es tu pre-entreno",col:"post-entreno",pre:"hoy no hay gym en la tarde"},
-    D:{},
-    VL:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno",com:"comida familiar: sirve tus porciones de arroz o papa y proteína",pre:"hoy no hay gym en la tarde"},
-    VV:{des:"antes de irte al rancho a las 9:00",col:"antes de dormir",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
-    VS:{des:"también es tu pre-entreno: gym a las 10:00",col:"post-entreno, antes de irte con tus abuelos a la 1:00",com:"con tus abuelos: sirve tus porciones de arroz o papa y proteína",pre:"con tus abuelos: llévala",cen:"de regreso a casa"},
-    VD:{com:"comida familiar: sirve tus porciones de arroz o papa y proteína"}
-  };
-  /* cuando el gym no va después, el pre-entreno se come como merienda */
-  var HNAME={S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"}};
+  /* horas, notas y nombres de cada comida por tipo de día: viven en el perfil (PF.H1) */
+  var HRS=PF.H1.HRS;
+  var HNOTE=PF.H1.HNOTE;
+  var HNAME=PF.H1.HNAME;
   var DAYS=[
-    {k:"dom",s:"Dom",n:"Domingo",gym:"Descanso · día de batch",h:"D",cl:"Sin clases. Hoy cocinas el batch del menú que sigue (pestaña Domingo de batch)."},
-    {k:"lun",s:"Lun",n:"Lunes",gym:"Gym: Empuje",h:"LM",cl:"Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45."},
-    {k:"mar",s:"Mar",n:"Martes",gym:"Gym: Pull day",h:"MJ",cl:"Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15."},
-    {k:"mie",s:"Mié",n:"Miércoles",gym:"Gym: Pierna A",h:"LM",cl:"Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45."},
-    {k:"jue",s:"Jue",n:"Jueves",gym:"Gym: Brazos",h:"MJ",cl:"Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15."},
-    {k:"vie",s:"Vie",n:"Viernes",gym:"Gym: Torso",h:"V",cl:"Gym a las 10:00 y das Anfiteatro de 13:30 a 15:00."},
-    {k:"sab",s:"Sáb",n:"Sábado",gym:"Gym: Pierna B",h:"S",cl:"Sin clases. Gym a las 10:00."}
+    {k:"dom",s:"Dom",n:"Domingo",gym:"Descanso · día de batch",h:"D",cl:PF.DCL[0]},
+    {k:"lun",s:"Lun",n:"Lunes",gym:"Gym: Empuje",h:"LM",cl:PF.DCL[1]},
+    {k:"mar",s:"Mar",n:"Martes",gym:"Gym: Pull day",h:"MJ",cl:PF.DCL[2]},
+    {k:"mie",s:"Mié",n:"Miércoles",gym:"Gym: Pierna A",h:"LM",cl:PF.DCL[1]},
+    {k:"jue",s:"Jue",n:"Jueves",gym:"Gym: Brazos",h:"MJ",cl:PF.DCL[2]},
+    {k:"vie",s:"Vie",n:"Viernes",gym:"Gym: Torso",h:"V",cl:PF.DCL[5]},
+    {k:"sab",s:"Sáb",n:"Sábado",gym:"Gym: Pierna B",h:"S",cl:PF.DCL[6]}
   ];
 
   /* rotación: la semana del lunes 2 de nov de 2026 es el Menú 1; el domingo ya cuenta como la semana siguiente (día de batch) */
@@ -313,36 +292,9 @@
     /* el menú que toca ese día: jueves, viernes y sábado son de la segunda mitad */
     weekMenu:function(d){var P=this.weekPair(d),g=d.getDay();return g>=4?P[1]:P[0];},
     BASIC:BASIC2,
-    HRS:{
-      LM:{des:"6:15",pre:"10:30",com:"13:45",cen:"18:15"},
-      MJ:{des:"6:15",pre:"8:45",com:"12:15",cen:"18:30"},
-      V:{des:"7:00",pre:"8:45",com:"12:00",cen:"19:30"},
-      S:{des:"8:00",pre:"12:00",com:"14:30",cen:"20:30"},
-      D:{des:"9:00",com:"14:30",pre:"17:30",cen:"20:30"},
-      VL:{des:"8:15",pre:"11:45",com:"14:00",cen:"20:00"},
-      VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30"},
-      VS:{des:"8:15",pre:"11:45",com:"14:00",cen:"20:45"},
-      VD:{des:"8:30",com:"14:00",pre:"17:30",cen:"20:30"},
-      /* primavera 2027 (11 ene – 7 may): PL lun/mié, PM mar/jue (Campos en el hospital), PV viernes */
-      PL:{des:"7:15",pre:"9:50",com:"12:50",cen:"19:30"},
-      PM:{des:"6:20",pre:"13:05",com:"15:40",cen:"21:00"},
-      PV:{des:"7:15",pre:"8:45",com:"12:00",cen:"19:00"}
-    },
-    HNOTE:{
-      LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno, con la creatina",cen:"antes de Gastro"},
-      MJ:{pre:"entre Oftalmología y Psiquiatría",com:"post-entreno, antes de Campos",cen:"después de Campos"},
-      V:{pre:"75 min antes del gym",com:"post-entreno, antes de Anfiteatro"},
-      S:{des:"también es tu pre-entreno",pre:"post-entreno",com:"la comida grande del día"},
-      D:{com:"sirve tu plato con la guía"},
-      VL:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno",com:"comida familiar: sirve tu plato con la guía"},
-      VV:{des:"antes de irte al rancho a las 9:00",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
-      VS:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno, antes de irte con tus abuelos",com:"con tus abuelos: sirve tu plato con la guía",cen:"de regreso a casa"},
-      VD:{com:"comida familiar: sirve tu plato con la guía"},
-      PL:{des:"antes de Neurología",pre:"al salir de Neurología, 70 min antes del gym",com:"post-entreno"},
-      PM:{des:"antes de irte al hospital: no comes nada hasta la 1",pre:"al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",com:"entre Obstetricia y Nefrología: caliéntala en el micro. Es tu comida antes del gym",cen:"post-entreno"},
-      PV:{pre:"75 min antes del gym",com:"post-entreno",cen:"al salir de Dermatología"}
-    },
-    HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"},PM:{pre:"Para el camino"}},
+    HRS:PF.H2.HRS,
+    HNOTE:PF.H2.HNOTE,
+    HNAME:PF.H2.HNAME,
     /* Un menú = UN día literal (licuado, pre-entreno, 1 comida y 1 cena) que se repite igual (aclarado por Marcos el 12 dic 2026).
        Cada semana 2 menús distintos, 4 + 3 (elegido por Marcos): el primero del domingo en la noche al miércoles (batch del domingo, h1:
        3 comidas y 4 cenas) y el segundo de jueves a sábado (cocina del miércoles, h2: 3 comidas y 3 cenas). La comida del domingo es la familiar.
