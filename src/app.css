@@ -1178,3 +1178,23 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .chart .lbl.gl{fill:var(--ok)}
 .whz{margin:4px 0 2px}
 .whzt{margin-top:2px}
+
+/* bienvenida (fase 2, paso 6): pantalla completa encima de todo, una idea por pantalla */
+.bv{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:max(20px,env(safe-area-inset-top,0px)) 18px max(24px,env(safe-area-inset-bottom,0px))}
+.bv[hidden]{display:none}
+html.bvon{overflow:hidden}
+.bvbox{max-width:560px;margin:0 auto;display:grid;gap:12px}
+.bvbox h2{margin:0;font-size:1.6rem}
+.bvbox h3{margin:8px 0 0;font-size:1.05rem}
+.bvbox p{margin:0}
+.bvopts{display:flex;flex-wrap:wrap;gap:6px}
+.bvopts .chip[aria-pressed="true"]{background:var(--pri);border-color:var(--pri);color:#fff}
+.bvf{display:grid;gap:4px;font-size:.9rem}
+.bvf input{font:inherit;font-size:16px;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--fg)}
+.bvc{display:flex;gap:10px;align-items:flex-start;font-size:.92rem}
+.bvc input{width:20px;height:20px;flex:0 0 auto;margin-top:1px}
+.bvyn{display:grid;gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+.bvb{display:flex;gap:8px;justify-content:space-between;margin-top:6px}
+.bvb .btn{flex:1}
+.bvl{margin:0;padding-left:18px;display:grid;gap:4px}
+.bverr{color:var(--warn,#e8a23a);min-height:1em}

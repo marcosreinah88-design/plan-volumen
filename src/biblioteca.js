@@ -39,6 +39,7 @@ var EJX=[
  {id:"remo-polea-sentado",n:"Remo en polea sentado",m:["lat","rom"],s:["bic","dP"],eq:["pol"],pt:"jh",t:"b",nv:1,z:[],sr:"3 × 8–12",im:[16,17],mx:["remo-en-polea-sentado-a-una-mano"]},
  {id:"remo-mancuerna-banco",n:"Remo con mancuerna a una mano, apoyado en banco",m:["lat","rom"],s:["bic","dP"],eq:["man","ban"],pt:"jh",t:"b",nv:1,z:[],sr:"3 × 8–12",im:[60,61],mx:["remo-con-mancuerna-a-una-mano-apoyado-en-banco"]},
  {id:"remo-inclinado-banco",n:"Remo con mancuernas, pecho en banco inclinado",m:["rom","lat"],s:["dP","bic"],eq:["man","ban"],pt:"jh",t:"b",nv:1,z:[],sr:"3 × 8–12",fx:"Dumbbell_Incline_Row"},
+ {id:"remo-mancuerna-apoyo",n:"Remo con mancuerna a una mano, apoyado en silla o rodilla",m:["lat","rom"],s:["bic","dP"],eq:["man"],pt:"jh",t:"b",nv:1,z:[],sr:"3 × 8–12",fx:"One-Arm_Dumbbell_Row"},
  {id:"remo-mancuernas-inclinado",n:"Remo con mancuernas inclinado hacia el frente",m:["lat","rom"],s:["bic","dP","lum"],eq:["man"],pt:"jh",t:"b",nv:2,z:["lum"],sr:"3 × 8–12",fx:"Bent_Over_Two-Dumbbell_Row"},
  {id:"pullover-polea",n:"Pullover en polea alta",m:["lat"],s:["tri"],eq:["pol"],pt:"ais",t:"a",nv:1,z:[],sr:"2 × 10–15",im:[18,19],mx:["pullover-en-polea-alta"]},
  {id:"pullover-mancuerna",n:"Pullover con mancuerna",m:["lat","pec"],s:["tri"],eq:["man","ban"],pt:"ais",t:"a",nv:2,z:["hom"],sr:"3 × 10–15",fx:"Bent-Arm_Dumbbell_Pullover"},
