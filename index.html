@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-mTcV582BOoAeu+vRS7P8j9WshLnzwJNe2kc2OpCZM0I=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-RWv6UWQyQPLlZHeL2wbxkjKei96wNE2m8uqhMZA5cqE=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1630,7 +1630,7 @@ var IMG=PD.img, GD=PD.days, FR=PD.frag;
       VS:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno, antes de irte con tus abuelos",com:"con tus abuelos: sirve tu plato con la guía",cen:"de regreso a casa"},
       VD:{com:"comida familiar: sirve tu plato con la guía"},
       PL:{des:"antes de Neurología",pre:"al salir de Neurología, 70 min antes del gym",com:"post-entreno"},
-      PM:{des:"antes de irte al hospital: no comes nada hasta la 1",pre:"al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",com:"entre Obstetricia y Nefrología; llévala lista para calentar o en termo. Es tu comida antes del gym",cen:"post-entreno"},
+      PM:{des:"antes de irte al hospital: no comes nada hasta la 1",pre:"al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",com:"entre Obstetricia y Nefrología: caliéntala en el micro. Es tu comida antes del gym",cen:"post-entreno"},
       PV:{pre:"75 min antes del gym",com:"post-entreno",cen:"al salir de Dermatología"}
     },
     HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"},PM:{pre:"Para el camino"}},
@@ -4498,7 +4498,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.15-8acc83";
+var APPV="2026.12.15-28c08e";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Medicamento","15 minutos antes del desayuno"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Batch y prep","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]];
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}

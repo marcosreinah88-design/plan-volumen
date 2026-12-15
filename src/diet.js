@@ -339,7 +339,7 @@
       VS:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno, antes de irte con tus abuelos",com:"con tus abuelos: sirve tu plato con la guía",cen:"de regreso a casa"},
       VD:{com:"comida familiar: sirve tu plato con la guía"},
       PL:{des:"antes de Neurología",pre:"al salir de Neurología, 70 min antes del gym",com:"post-entreno"},
-      PM:{des:"antes de irte al hospital: no comes nada hasta la 1",pre:"al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",com:"entre Obstetricia y Nefrología; llévala lista para calentar o en termo. Es tu comida antes del gym",cen:"post-entreno"},
+      PM:{des:"antes de irte al hospital: no comes nada hasta la 1",pre:"al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",com:"entre Obstetricia y Nefrología: caliéntala en el micro. Es tu comida antes del gym",cen:"post-entreno"},
       PV:{pre:"75 min antes del gym",com:"post-entreno",cen:"al salir de Dermatología"}
     },
     HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"},PM:{pre:"Para el camino"}},
