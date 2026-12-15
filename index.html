@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-QmCWoqJtTaoVNO3voLfn/CQEdTMdB6t6Yj3Q8tBQen4=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-jj9eYNtEWTBYJGPQzCbsuYkr7jV+jeqTsvgmUpYn4+4=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1358,486 +1358,215 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 var $=function(id){return document.getElementById(id);};
 var PD=JSON.parse(document.getElementById("pvdata").textContent);
 /* ===== perfil (fase 1 del plan de app pública, 15 dic 2026)
-   Todo lo personal vive aquí y no en el resto del código: horario (gym, sueño, clases, vacaciones, semestres, pausas),
-   horas y notas de cada comida, metas, medicamento, lesión y textos propios de la Guía.
-   El código solo lee PF. Siguiente paso (1b): este archivo queda con un perfil genérico y el perfil real se carga
-   del equipo o de la cuenta, fuera del repo.
-   PDSET: textos de data.json que se reemplazan ("ruta.con.puntos": valor).
-   PDINS: notas que se insertan en listas de data.json [ruta, posición, texto], en orden. ===== */
+   Todo lo personal vive en el perfil y no en el resto del código: horario (gym, sueño, clases, vacaciones, semestres, pausas),
+   horas y notas de cada comida, metas, medicamento, lesión y textos propios de la Guía. El código solo lee PF.
+   - PERFIL0: perfil genérico (sin datos de nadie). Es la base; el perfil de cada quien reemplaza sus claves.
+   - El perfil de cada quien es el documento "perfil" {p:{...},_t} del equipo: se guarda, respalda y sincroniza cifrado
+     como los demás (DOCRE) y pasa por pfSan() (texto sin < > " ' ` \; HTML solo con etiquetas permitidas en TX, PDSET y PDINS).
+   - PDSET: textos de data.json que se reemplazan ("ruta.con.puntos": valor). PDINS: notas que se insertan [ruta, posición, texto].
+   - Si el perfil cambia (sincronización o respaldo), la app se recarga para leerlo (pfReload en renderAll).
+   ===== */
 var PERFIL0={
  "GYMT": {
-  "lun": "11:45",
-  "mar": "10:15",
-  "mie": "11:45",
-  "jue": "10:15",
-  "vie": "10:00",
-  "sab": "10:00"
+  "lun": "18:00",
+  "mar": "18:00",
+  "mie": "18:00",
+  "jue": "18:00",
+  "vie": "18:00",
+  "sab": "18:00"
  },
  "SUE": {
   "dom": [
-   "7:30",
-   "22:00",
-   "Cerca de tu hora de entre semana para no desajustar el sueño"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "lun": [
-   "5:45",
-   "22:00",
-   "Desayuno 6:15 y Otorrino a las 7:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "mar": [
-   "5:45",
-   "22:00",
-   "Desayuno 6:15 y Oftalmología a las 7:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "mie": [
-   "5:45",
-   "22:00",
-   "Desayuno 6:15 y Otorrino a las 7:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "jue": [
-   "5:45",
-   "22:00",
-   "Desayuno 6:15 y Oftalmología a las 7:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "vie": [
-   "6:30",
+   "7:00",
    "23:00",
-   "Desayuno 7:00 y gym a las 10:00"
+   "7 a 9 horas de sueño"
   ],
   "sab": [
-   "7:30",
+   "7:00",
    "23:00",
-   "Desayuno 8:00: es tu pre-entreno del gym de las 10:00"
+   "7 a 9 horas de sueño"
   ]
  },
- "CLS": {
-  "lun": [
-   [
-    "7:00",
-    "8:15",
-    "Otorrino"
-   ],
-   [
-    "8:30",
-    "10:15",
-    "Cirugía"
-   ],
-   [
-    "19:00",
-    "20:15",
-    "Gastroenterología"
-   ]
-  ],
-  "mar": [
-   [
-    "7:00",
-    "8:40",
-    "Oftalmología"
-   ],
-   [
-    "9:00",
-    "10:15",
-    "Psiquiatría"
-   ],
-   [
-    "13:00",
-    "18:00",
-    "Campos Clínicos"
-   ]
-  ],
-  "vie": [
-   [
-    "13:30",
-    "15:00",
-    "Anfiteatro (das la clase)"
-   ]
-  ],
-  "mie": [
-   [
-    "7:00",
-    "8:15",
-    "Otorrino"
-   ],
-   [
-    "8:30",
-    "10:15",
-    "Cirugía"
-   ],
-   [
-    "19:00",
-    "20:15",
-    "Gastroenterología"
-   ]
-  ],
-  "jue": [
-   [
-    "7:00",
-    "8:40",
-    "Oftalmología"
-   ],
-   [
-    "9:00",
-    "10:15",
-    "Psiquiatría"
-   ],
-   [
-    "13:00",
-    "18:00",
-    "Campos Clínicos"
-   ]
-  ]
- },
+ "CLS": {},
  "VAC0": {
-  "i": "2026-12-08",
-  "f": "2027-01-10"
+  "i": "2000-01-01",
+  "f": "2000-01-01"
  },
  "VGYMT": {
-  "lun": "10:00",
-  "mar": "10:00",
-  "mie": "10:00",
-  "jue": "10:00",
-  "vie": "17:00",
-  "sab": "10:00"
+  "lun": "18:00",
+  "mar": "18:00",
+  "mie": "18:00",
+  "jue": "18:00",
+  "vie": "18:00",
+  "sab": "18:00"
  },
  "VSUE": {
   "dom": [
-   "8:00",
-   "23:30",
-   "Tu hora de vacaciones, igual que entre semana, para no desajustar el sueño"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "lun": [
-   "8:00",
-   "23:30",
-   "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "mar": [
-   "8:00",
-   "23:30",
-   "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "mie": [
-   "8:00",
-   "23:30",
-   "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "jue": [
-   "8:00",
-   "23:30",
-   "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "vie": [
-   "8:00",
-   "23:30",
-   "Desayuno 8:15 y a las 9:00 te vas al rancho con tu mamá"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ],
   "sab": [
-   "8:00",
-   "23:30",
-   "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"
+   "7:00",
+   "23:00",
+   "7 a 9 horas de sueño"
   ]
  },
- "VCLS": {
-  "vie": [
-   [
-    "9:00",
-    "13:00",
-    "Rancho con tu mamá"
-   ]
-  ],
-  "sab": [
-   [
-    "13:00",
-    "20:00",
-    "Con tus abuelos",
-    true
-   ]
-  ]
- },
- "SEMS": [
-  {
-   "i": "2027-01-11",
-   "f": "2027-05-07",
-   "t": "Primavera 2027",
-   "G": {
-    "lun": "11:00",
-    "mar": "19:15",
-    "mie": "11:00",
-    "jue": "19:15",
-    "vie": "10:00",
-    "sab": "10:00"
-   },
-   "S": {
-    "dom": [
-     "7:30",
-     "22:30",
-     "Cerca de tu hora de entre semana para no desajustar el sueño"
-    ],
-    "lun": [
-     "6:45",
-     "22:00",
-     "Licuado 7:15 y Neurología a las 8:30"
-    ],
-    "mar": [
-     "6:00",
-     "22:45",
-     "Licuado 6:20 y te vas al hospital: Campos a las 8:00"
-    ],
-    "mie": [
-     "6:45",
-     "22:00",
-     "Licuado 7:15 y Neurología a las 8:30"
-    ],
-    "jue": [
-     "6:00",
-     "23:00",
-     "Licuado 6:20 y te vas al hospital: Campos a las 8:00"
-    ],
-    "vie": [
-     "7:00",
-     "23:00",
-     "Licuado 7:15 y gym a las 10:00"
-    ],
-    "sab": [
-     "7:30",
-     "23:00",
-     "Desayuno 8:00: es tu pre-entreno del gym de las 10:00"
-    ]
-   },
-   "C": {
-    "lun": [
-     [
-      "8:30",
-      "9:45",
-      "Neurología"
-     ]
-    ],
-    "mie": [
-     [
-      "8:30",
-      "9:45",
-      "Neurología"
-     ]
-    ],
-    "mar": [
-     [
-      "8:00",
-      "13:00",
-      "Campos Clínicos (hospital)"
-     ],
-     [
-      "13:00",
-      "13:50",
-      "Regreso a la uni",
-      true
-     ],
-     [
-      "14:00",
-      "15:40",
-      "Obstetricia"
-     ],
-     [
-      "16:00",
-      "17:15",
-      "Nefrología"
-     ],
-     [
-      "17:30",
-      "18:45",
-      "Gastrocirugía"
-     ]
-    ],
-    "jue": [
-     [
-      "8:00",
-      "13:00",
-      "Campos Clínicos (hospital)"
-     ],
-     [
-      "13:00",
-      "13:50",
-      "Regreso a la uni",
-      true
-     ],
-     [
-      "14:00",
-      "15:40",
-      "Obstetricia"
-     ],
-     [
-      "16:00",
-      "17:15",
-      "Nefrología"
-     ],
-     [
-      "17:30",
-      "18:45",
-      "Gastrocirugía"
-     ]
-    ],
-    "vie": [
-     [
-      "16:00",
-      "18:30",
-      "Dermatología"
-     ]
-    ]
-   },
-   "H": {
-    "dom": "D",
-    "lun": "PL",
-    "mar": "PM",
-    "mie": "PL",
-    "jue": "PM",
-    "vie": "PV",
-    "sab": "S"
-   }
-  }
- ],
- "PAUSAS": [
-  {
-   "i": "2026-11-22",
-   "f": "2026-12-06",
-   "t": "Finales",
-   "med": 1
-  }
- ],
+ "VCLS": {},
+ "SEMS": [],
+ "PAUSAS": [],
  "DCL": [
-  "Sin clases. Hoy cocinas el batch del menú que sigue (pestaña Domingo de batch).",
-  "Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45.",
-  "Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15.",
-  "Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45.",
-  "Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15.",
-  "Gym a las 10:00 y das Anfiteatro de 13:30 a 15:00.",
-  "Sin clases. Gym a las 10:00."
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  ""
  ],
  "H1": {
   "HRS": {
    "LM": {
-    "des": "6:15",
-    "pre": "10:30",
-    "com": "13:45",
-    "col": "17:00",
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "MJ": {
-    "des": "6:15",
-    "pre": "8:45",
-    "com": "12:15",
-    "col": "18:15",
-    "cen": "20:00"
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "V": {
-    "des": "7:00",
-    "pre": "8:30",
-    "com": "12:00",
-    "col": "16:00",
-    "cen": "20:00"
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "S": {
-    "des": "8:00",
-    "col": "11:45",
-    "com": "14:30",
-    "pre": "17:30",
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "D": {
-    "des": "9:00",
-    "col": "11:30",
-    "com": "14:30",
-    "pre": "17:30",
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "VL": {
-    "des": "8:15",
-    "col": "11:45",
+    "des": "7:30",
+    "col": "11:00",
     "com": "14:00",
-    "pre": "17:30",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "VV": {
-    "des": "8:15",
+    "des": "7:30",
+    "col": "11:00",
     "com": "14:00",
-    "pre": "16:00",
-    "cen": "19:30",
-    "col": "21:30"
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "VS": {
-    "des": "8:15",
-    "col": "11:45",
+    "des": "7:30",
+    "col": "11:00",
     "com": "14:00",
-    "pre": "17:30",
-    "cen": "20:45"
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "VD": {
-    "des": "8:30",
-    "col": "11:30",
+    "des": "7:30",
+    "col": "11:00",
     "com": "14:00",
-    "pre": "17:30",
+    "pre": "16:30",
+    "cen": "20:30"
+   },
+   "PL": {
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
+   },
+   "PM": {
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
+   },
+   "PV": {
+    "des": "7:30",
+    "col": "11:00",
+    "com": "14:00",
+    "pre": "16:30",
     "cen": "20:30"
    }
   },
-  "HNOTE": {
-   "LM": {
-    "pre": "después de Cirugía, 75 min antes del gym",
-    "com": "post-entreno",
-    "col": "tarde libre",
-    "cen": "después de Gastro"
-   },
-   "MJ": {
-    "pre": "entre Oftalmología y Psiquiatría, 90 min antes del gym",
-    "com": "post-entreno, antes de Campos",
-    "col": "al salir de Campos",
-    "cen": "en casa"
-   },
-   "V": {
-    "pre": "90 min antes del gym",
-    "com": "post-entreno, antes de Anfiteatro",
-    "col": "después de Anfiteatro"
-   },
-   "S": {
-    "des": "también es tu pre-entreno",
-    "col": "post-entreno",
-    "pre": "hoy no hay gym en la tarde"
-   },
-   "D": {},
-   "VL": {
-    "des": "también es tu pre-entreno: gym a las 10:00",
-    "col": "post-entreno",
-    "com": "comida familiar: sirve tus porciones de arroz o papa y proteína",
-    "pre": "hoy no hay gym en la tarde"
-   },
-   "VV": {
-    "des": "antes de irte al rancho a las 9:00",
-    "col": "antes de dormir",
-    "com": "comida familiar, de regreso del rancho",
-    "pre": "1 h antes del gym de las 17:00",
-    "cen": "post-entreno"
-   },
-   "VS": {
-    "des": "también es tu pre-entreno: gym a las 10:00",
-    "col": "post-entreno, antes de irte con tus abuelos a la 1:00",
-    "com": "con tus abuelos: sirve tus porciones de arroz o papa y proteína",
-    "pre": "con tus abuelos: llévala",
-    "cen": "de regreso a casa"
-   },
-   "VD": {
-    "com": "comida familiar: sirve tus porciones de arroz o papa y proteína"
-   }
-  },
+  "HNOTE": {},
   "HNAME": {
    "S": {
     "pre": "Merienda"
    },
    "D": {
-    "pre": "Merienda"
-   },
-   "VL": {
-    "pre": "Merienda"
-   },
-   "VS": {
-    "pre": "Merienda"
-   },
-   "VD": {
     "pre": "Merienda"
    }
   }
@@ -1845,224 +1574,147 @@ var PERFIL0={
  "H2": {
   "HRS": {
    "LM": {
-    "des": "6:15",
-    "pre": "10:30",
-    "com": "13:45",
-    "cen": "18:15"
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "MJ": {
-    "des": "6:15",
-    "pre": "8:45",
-    "com": "12:15",
-    "cen": "18:30"
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "V": {
-    "des": "7:00",
-    "pre": "8:45",
-    "com": "12:00",
-    "cen": "19:30"
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "S": {
-    "des": "8:00",
-    "pre": "12:00",
-    "com": "14:30",
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "D": {
-    "des": "9:00",
-    "com": "14:30",
-    "pre": "17:30",
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "VL": {
-    "des": "8:15",
-    "pre": "11:45",
+    "des": "7:30",
     "com": "14:00",
-    "cen": "20:00"
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "VV": {
-    "des": "8:15",
+    "des": "7:30",
     "com": "14:00",
-    "pre": "16:00",
-    "cen": "19:30"
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "VS": {
-    "des": "8:15",
-    "pre": "11:45",
+    "des": "7:30",
     "com": "14:00",
-    "cen": "20:45"
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "VD": {
-    "des": "8:30",
+    "des": "7:30",
     "com": "14:00",
-    "pre": "17:30",
+    "pre": "16:30",
     "cen": "20:30"
    },
    "PL": {
-    "des": "7:15",
-    "pre": "9:50",
-    "com": "12:50",
-    "cen": "19:30"
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "PM": {
-    "des": "6:20",
-    "pre": "13:05",
-    "com": "15:40",
-    "cen": "21:00"
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    },
    "PV": {
-    "des": "7:15",
-    "pre": "8:45",
-    "com": "12:00",
-    "cen": "19:00"
+    "des": "7:30",
+    "com": "14:00",
+    "pre": "16:30",
+    "cen": "20:30"
    }
   },
-  "HNOTE": {
-   "LM": {
-    "pre": "después de Cirugía, 75 min antes del gym",
-    "com": "post-entreno, con la creatina",
-    "cen": "antes de Gastro"
-   },
-   "MJ": {
-    "pre": "entre Oftalmología y Psiquiatría",
-    "com": "post-entreno, antes de Campos",
-    "cen": "después de Campos"
-   },
-   "V": {
-    "pre": "75 min antes del gym",
-    "com": "post-entreno, antes de Anfiteatro"
-   },
-   "S": {
-    "des": "también es tu pre-entreno",
-    "pre": "post-entreno",
-    "com": "la comida grande del día"
-   },
-   "D": {
-    "com": "sirve tu plato con la guía"
-   },
-   "VL": {
-    "des": "también es tu pre-entreno: gym a las 10:00",
-    "pre": "post-entreno",
-    "com": "comida familiar: sirve tu plato con la guía"
-   },
-   "VV": {
-    "des": "antes de irte al rancho a las 9:00",
-    "com": "comida familiar, de regreso del rancho",
-    "pre": "1 h antes del gym de las 17:00",
-    "cen": "post-entreno"
-   },
-   "VS": {
-    "des": "también es tu pre-entreno: gym a las 10:00",
-    "pre": "post-entreno, antes de irte con tus abuelos",
-    "com": "con tus abuelos: sirve tu plato con la guía",
-    "cen": "de regreso a casa"
-   },
-   "VD": {
-    "com": "comida familiar: sirve tu plato con la guía"
-   },
-   "PL": {
-    "des": "antes de Neurología",
-    "pre": "al salir de Neurología, 70 min antes del gym",
-    "com": "post-entreno"
-   },
-   "PM": {
-    "des": "antes de irte al hospital: no comes nada hasta la 1",
-    "pre": "al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",
-    "com": "entre Obstetricia y Nefrología: caliéntala en el micro. Es tu comida antes del gym",
-    "cen": "post-entreno"
-   },
-   "PV": {
-    "pre": "75 min antes del gym",
-    "com": "post-entreno",
-    "cen": "al salir de Dermatología"
-   }
-  },
-  "HNAME": {
-   "S": {
-    "pre": "Merienda"
-   },
-   "D": {
-    "pre": "Merienda"
-   },
-   "VL": {
-    "pre": "Merienda"
-   },
-   "VS": {
-    "pre": "Merienda"
-   },
-   "VD": {
-    "pre": "Merienda"
-   },
-   "PM": {
-    "pre": "Para el camino"
-   }
-  }
+  "HNOTE": {},
+  "HNAME": {}
  },
- "BASEKG": 68.7,
- "TANITA": "2027-01-24",
- "WMETA": [
-  0.15,
-  0.25
- ],
- "TGOAL": {
-  "kg": [
-   72,
-   74
-  ],
-  "mm": [
-   57,
-   58
-  ],
-  "gp": [
-   15,
-   18
-  ]
- },
- "MED": 1,
- "LEGK": {
-  "mie": 1,
-  "sab": 1
- },
- "TX": {
-  "lcaH": "Tu rodilla (LCA)",
-  "lcaB": "<p class=\"small\">Es un esguince de grado 1 sin cirugía: cuando lleves 2–3 semanas así sin dolor, sin hinchazón y sin que la rodilla falle, avanza un paso.</p><ol><li>Extensión de cuádriceps de 90° a 45° (ahora).</li><li>Extensión de 90° a 20°.</li><li>Extensión en recorrido completo.</li><li>Sentadilla en Smith o hack con poco peso hasta 90° (3 series el miércoles).</li><li>Sentadilla búlgara con poco peso.</li></ol><p class=\"small muted\">Un paso cada 1–2 semanas sin dolor, sin hinchazón y sin que la rodilla falle. Si algo vuelve, regresa al paso anterior y coméntalo con tu fisioterapeuta.</p>",
-  "vacNum": " (rancho y gym en la tarde)",
-  "semNum": ": en mar/jue el pre-entreno va en el camino del hospital y la comida grande a las 15:40",
-  "vach": "Sin clases: despiertas a las 8:00, gym a las 10:00 (viernes 17:00 por el rancho), comida familiar a las 14:00 y el sábado con tus abuelos de 13:00 a 20:00. Fuera de estas fechas vuelve solo el horario de la universidad.",
-  "mdTan": "Mediciones de Tanita después de la del 4 jul.",
-  "mdMus": "Masa muscular de tu última Tanita contra la del 4 jul (54.0 kg)."
- },
- "PDSET": {
-  "days.mie.ex.1.note": "Pausa de 1 s arriba apretando glúteo. La rodilla no se mueve, así que no carga el LCA.",
-  "nov9.cuad": "Más adelante, cuando la rodilla lleve 2–3 semanas sin molestias y tu fisio lo apruebe, suma aquí 3 series de sentadilla en Smith o hack hasta 90°.",
-  "frag.kcal": "<h2>De dónde salen tus calorías</h2>\n    <div class=\"grid2\">\n      <div class=\"box\">\n        <span class=\"eyebrow\">Gasto</span>\n        <p class=\"small\">GEB medido por la Tanita: <b class=\"num\">1,705 kcal</b>. Mifflin-St Jeor da <b class=\"num\">1,731 kcal</b> (10 × 68.7 + 6.25 × 183 − 5 × 21 + 5). Con factor de actividad 1.6 por 6 días de pesas y la vida de estudiante, el mantenimiento queda en <b class=\"num\">≈ 2,700 kcal</b>.</p>\n      </div>\n      <div class=\"box\">\n        <span class=\"eyebrow\">Objetivo</span>\n        <p class=\"small\">Tienes grasa normal (17.2 %) y masa muscular baja (54 kg contra 56.7 kg deseables), así que conviene un superávit chico: <b class=\"num\">+200 a +250 kcal</b>. Con eso se espera subir 0.5–1 kg al mes, sobre todo músculo.</p>\n      </div>\n    </div>\n  ",
-  "frag.ajustar": "<h2>Cómo ajustar</h2>\n    <div class=\"grid2\">\n      <div class=\"box\">\n        <h4>Pésate 3 mañanas por semana</h4>\n        <p class=\"small\">En ayunas, después de ir al baño. Usa el promedio semanal, no el número de un solo día. La meta es <b>+0.15 a +0.25 kg por semana</b>.</p>\n      </div>\n      <div class=\"box\">\n        <h4>Si en 2 semanas no subes</h4>\n        <p class=\"small\">Agrega 1 cereal y 1 grasa en la cena (≈ +115 kcal), por ejemplo media taza de arroz con una cucharadita de aceite. Repite el ajuste si en otras 2 semanas sigue igual.</p>\n      </div>\n      <div class=\"box\">\n        <h4>Si subes más de 0.4 kg por semana</h4>\n        <p class=\"small\">Quita 2 cereales (≈ −140 kcal), uno de la comida y uno de la cena.</p>\n      </div>\n      <div class=\"box\">\n        <h4>Vuelve a la Tanita</h4>\n        <p class=\"small\">En 8 a 12 semanas, a mediados de enero de 2027. La meta a 6 meses es 72–74 kg con 57–58 kg de masa muscular.</p>\n      </div>\n    </div>\n    <div class=\"box\">\n      <h4>Extras que valen la pena</h4>\n      <ul class=\"small\">\n        <li><b>Creatina monohidratada</b>, 3–5 g al día a cualquier hora. Es el suplemento con más evidencia para fuerza y masa.</li>\n        <li><b>Proteína en polvo (Isopure)</b>: 1 scoop (25 g de proteína) va todos los días dentro del licuado del desayuno. Ya cuenta en tus calorías; no es un extra.</li>\n        <li><b>Agua:</b> unos 3 L al día, más en días de pierna.</li>\n      </ul>\n    </div>\n  ",
-  "frag.why": "<!-- PRINCIPIOS -->\n<section>\n  <h2>Por qué está armada así</h2>\n  <div class=\"grid2\">\n    <div class=\"box\"><h3>Volumen alto en lo prioritario</h3><p>Un meta-análisis de 67 estudios (Pelland et al., 2024) muestra que el crecimiento sigue aumentando con más series por semana, aunque cada serie extra aporta menos. Por eso los brazos llevan más series que el resto.</p></div>\n    <div class=\"box\"><h3>No más de ~8 series por sesión y músculo</h3><p>Según Remmert et al. (2025), por encima de unas 8 series directas en una misma sesión ya no se detecta beneficio extra. Por eso el volumen de brazos se reparte en 3 días en vez de un solo día gigante.</p></div>\n    <div class=\"box\"><h3>Frecuencia: ayuda a repartir</h3><p>Con el volumen igualado, entrenar un músculo más veces por semana influye poco en sí mismo. Su ventaja es práctica: permite meter más series de calidad sin sesiones eternas.</p></div>\n    <div class=\"box\"><h3>Cerca del fallo, sin vivir en él</h3><p>Robinson et al. (2024) hallaron que la hipertrofia mejora al acercarse al fallo, con un rango útil de 0–5 RIR. Los básicos se quedan a 1–2 RIR; los aislamientos pueden llegar al fallo.</p></div>\n    <div class=\"box\"><h3>Énfasis en la posición estirada</h3><p>La extensión de tríceps sobre la cabeza produjo más crecimiento que la misma extensión con el brazo abajo (Maeo et al., 2023). Los parciales en estiramiento rinden igual que el rango completo (Wolf et al., 2024). De ahí el curl inclinado, el bayesiano y las extensiones por encima de la cabeza.</p></div>\n    <div class=\"box\"><h3>Ejercicios elegidos por comparación directa</h3><p>Donde hay estudios que comparan variantes, se eligió la ganadora: extensión de tríceps sobre la cabeza (Maeo et al., 2023), curl femoral sentado en vez de tumbado (Maeo et al., 2021), curl con énfasis en la parte baja del recorrido (Pedrosa et al., 2023) y gemelos con medias repeticiones en estiramiento (Kassiano et al., 2023).</p></div>\n    <div class=\"box\"><h3>Rangos de 6–20 reps</h3><p>Cargas pesadas y ligeras construyen músculo de forma parecida si las series son duras (Schoenfeld et al., 2021). Los básicos van a 6–10 reps y los aislamientos a 10–20 para cuidar las articulaciones.</p></div>\n  </div>\n  <div class=\"box\">\n    <h3>Fuera del gimnasio</h3>\n    <ul>\n      <li><b>Comida:</b> las calorías y la proteína son las de tu dieta (2,945 kcal y 141 g de proteína al día). Todo el detalle está en Mi día y en Los números.</li>\n      <li><b>Sueño:</b> 7–9 horas. Con 6 días de entreno es lo que más decide si recuperas.</li>\n    </ul>\n  </div>\n  <p class=\"note\">Supuestos: nivel intermedio, lesión del ligamento cruzado anterior (los días de pierna están adaptados) y con acceso a poleas y máquinas. Si alguna máquina no está disponible, cámbiala por la alternativa más parecida que trabaje el mismo músculo en la misma posición. Ante dolor articular, para y consulta.</p>\n</section>\n\n",
-  "frag.dietsrc": "<section class=\"src\">\n    <h2>Fuentes</h2>\n    <ol>\n      <li>Pérez Lizaur AB, Palacios González B, Castro Becerra AL, Flores Galicia I. <i>Sistema Mexicano de Alimentos Equivalentes</i>, 4.ª ed. Fomento de Nutrición y Salud; 2014. Las porciones pueden variar un poco entre ediciones y tablas de clase.</li>\n      <li>Jäger R, et al. ISSN position stand: protein and exercise. <i>J Int Soc Sports Nutr.</i> 2017;14:20. <a href=\"https://doi.org/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">doi.org/10.1186/s12970-017-0177-8</a></li>\n      <li>Morton RW, et al. Protein supplementation and resistance training-induced gains in muscle mass and strength: meta-analysis. <i>Br J Sports Med.</i> 2018;52:376–384. <a href=\"https://doi.org/10.1136/bjsports-2017-097608\" target=\"_blank\" rel=\"noopener\">doi.org/10.1136/bjsports-2017-097608</a></li>\n      <li>Kreider RB, et al. ISSN position stand: safety and efficacy of creatine supplementation. <i>J Int Soc Sports Nutr.</i> 2017;14:18. <a href=\"https://doi.org/10.1186/s12970-017-0173-z\" target=\"_blank\" rel=\"noopener\">doi.org/10.1186/s12970-017-0173-z</a></li>\n      <li>USDA FoodData Central, SR Legacy (por 100 g): arroz y pasta crudos, res molida 90/10, pechuga, atún en agua, frutas, verduras, aceite, avena, crema de cacahuate, miel, mozzarella y parmesano. Siempre peso crudo o seco; 1 taza de arroz cocido ≈ 62 g crudo (rinde de tus recetas: 2 tazas crudas dan 6).</li>\n      <li>Etiquetas (Open Food Facts) de lo que compras: tortillinas Tía Rosa (≈ 25 g c/u), pan integral y pan tostado Bimbo, Bimbollos, panela Lala, queso americano Lala, jamón de pavo FUD y tostadas Sanissimo. Queso Oaxaca: estudio de Profeco (2012). Isopure Zero Carb: 1 scoop = 25 g de proteína.</li>\n      <li>FoodSafety.gov. Cold food storage charts. <a href=\"https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts\" target=\"_blank\" rel=\"noopener\">foodsafety.gov</a></li>\n    </ol>\n    <p class=\"small muted\">Tu análisis de composición corporal: <a href=\"https://claude.ai/artifact/Qt5NCCqwu3KDPucHeUfEfz\" target=\"_blank\" rel=\"noopener\">análisis Tanita</a> · <a href=\"https://claude.ai/artifact/EyaMHErrvhwZsURU6epmkg\" target=\"_blank\" rel=\"noopener\">rutina de 6 días</a> · <a href=\"https://claude.ai/artifact/2iJRdA88WsdWfUQtGBkpf9\" target=\"_blank\" rel=\"noopener\">calculadora GEB/GET</a></p>\n  </section>"
- },
- "PDINS": [
-  [
-   "days.mie.notes",
-   1,
-   "<b>Adaptado a la lesión de LCA:</b> sin saltos, giros, zancadas ni sentadilla profunda. Si notas dolor, que la rodilla se «va» o se hincha al día siguiente, baja el peso o quita ese ejercicio y coméntalo con tu fisioterapeuta."
-  ],
-  [
-   "days.mie.notes",
-   2,
-   "<b>Cómo ir quitando límites (esguince de grado 1, sin cirugía):</b> cuando lleves 2–3 semanas entrenando así sin dolor, sin hinchazón y sin que la rodilla falle, amplía un paso cada 1–2 semanas. Primero la extensión de cuádriceps de 90° a 20°, luego el recorrido completo. Después puedes sumar sentadilla con poco peso hasta 90°. Por último puedes volver a meter la sentadilla búlgara con poco peso. Si algún síntoma vuelve, regresa al paso anterior."
-  ],
-  [
-   "days.sab.notes",
-   0,
-   "<b>Adaptado a la lesión de LCA:</b> la pierna se trabaja sobre todo con cadera (glúteo y femoral) y máquinas estables."
-  ]
- ]
+ "BASEKG": null,
+ "TANITA": null,
+ "WMETA": null,
+ "TGOAL": null,
+ "MED": 0,
+ "LEGK": {},
+ "TX": {},
+ "PDSET": {},
+ "PDINS": []
 };
-var PF=PERFIL0;
+/* TEMPORAL (paso 1b): copia única del perfil de Marcos para pasarlo a sus equipos sin que haga nada. Solo se usa en un equipo que
+   ya tiene registros y todavía no tiene perfil; queda guardado ahí y se sincroniza. Se borra del repo en el paso 1c. */
+var PERFIL_MIG={"GYMT": {"lun": "11:45", "mar": "10:15", "mie": "11:45", "jue": "10:15", "vie": "10:00", "sab": "10:00"}, "SUE": {"dom": ["7:30", "22:00", "Cerca de tu hora de entre semana para no desajustar el sueño"], "lun": ["5:45", "22:00", "Desayuno 6:15 y Otorrino a las 7:00"], "mar": ["5:45", "22:00", "Desayuno 6:15 y Oftalmología a las 7:00"], "mie": ["5:45", "22:00", "Desayuno 6:15 y Otorrino a las 7:00"], "jue": ["5:45", "22:00", "Desayuno 6:15 y Oftalmología a las 7:00"], "vie": ["6:30", "23:00", "Desayuno 7:00 y gym a las 10:00"], "sab": ["7:30", "23:00", "Desayuno 8:00: es tu pre-entreno del gym de las 10:00"]}, "CLS": {"lun": [["7:00", "8:15", "Otorrino"], ["8:30", "10:15", "Cirugía"], ["19:00", "20:15", "Gastroenterología"]], "mar": [["7:00", "8:40", "Oftalmología"], ["9:00", "10:15", "Psiquiatría"], ["13:00", "18:00", "Campos Clínicos"]], "vie": [["13:30", "15:00", "Anfiteatro (das la clase)"]], "mie": [["7:00", "8:15", "Otorrino"], ["8:30", "10:15", "Cirugía"], ["19:00", "20:15", "Gastroenterología"]], "jue": [["7:00", "8:40", "Oftalmología"], ["9:00", "10:15", "Psiquiatría"], ["13:00", "18:00", "Campos Clínicos"]]}, "VAC0": {"i": "2026-12-08", "f": "2027-01-10"}, "VGYMT": {"lun": "10:00", "mar": "10:00", "mie": "10:00", "jue": "10:00", "vie": "17:00", "sab": "10:00"}, "VSUE": {"dom": ["8:00", "23:30", "Tu hora de vacaciones, igual que entre semana, para no desajustar el sueño"], "lun": ["8:00", "23:30", "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"], "mar": ["8:00", "23:30", "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"], "mie": ["8:00", "23:30", "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"], "jue": ["8:00", "23:30", "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"], "vie": ["8:00", "23:30", "Desayuno 8:15 y a las 9:00 te vas al rancho con tu mamá"], "sab": ["8:00", "23:30", "Desayuno 8:15: es tu pre-entreno del gym de las 10:00"]}, "VCLS": {"vie": [["9:00", "13:00", "Rancho con tu mamá"]], "sab": [["13:00", "20:00", "Con tus abuelos", true]]}, "SEMS": [{"i": "2027-01-11", "f": "2027-05-07", "t": "Primavera 2027", "G": {"lun": "11:00", "mar": "19:15", "mie": "11:00", "jue": "19:15", "vie": "10:00", "sab": "10:00"}, "S": {"dom": ["7:30", "22:30", "Cerca de tu hora de entre semana para no desajustar el sueño"], "lun": ["6:45", "22:00", "Licuado 7:15 y Neurología a las 8:30"], "mar": ["6:00", "22:45", "Licuado 6:20 y te vas al hospital: Campos a las 8:00"], "mie": ["6:45", "22:00", "Licuado 7:15 y Neurología a las 8:30"], "jue": ["6:00", "23:00", "Licuado 6:20 y te vas al hospital: Campos a las 8:00"], "vie": ["7:00", "23:00", "Licuado 7:15 y gym a las 10:00"], "sab": ["7:30", "23:00", "Desayuno 8:00: es tu pre-entreno del gym de las 10:00"]}, "C": {"lun": [["8:30", "9:45", "Neurología"]], "mie": [["8:30", "9:45", "Neurología"]], "mar": [["8:00", "13:00", "Campos Clínicos (hospital)"], ["13:00", "13:50", "Regreso a la uni", true], ["14:00", "15:40", "Obstetricia"], ["16:00", "17:15", "Nefrología"], ["17:30", "18:45", "Gastrocirugía"]], "jue": [["8:00", "13:00", "Campos Clínicos (hospital)"], ["13:00", "13:50", "Regreso a la uni", true], ["14:00", "15:40", "Obstetricia"], ["16:00", "17:15", "Nefrología"], ["17:30", "18:45", "Gastrocirugía"]], "vie": [["16:00", "18:30", "Dermatología"]]}, "H": {"dom": "D", "lun": "PL", "mar": "PM", "mie": "PL", "jue": "PM", "vie": "PV", "sab": "S"}}], "PAUSAS": [{"i": "2026-11-22", "f": "2026-12-06", "t": "Finales", "med": 1}], "DCL": ["Sin clases. Hoy cocinas el batch del menú que sigue (pestaña Domingo de batch).", "Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45.", "Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15.", "Otorrino 7:00, Cirugía 8:30–10:15 y Gastroenterología 19:00–20:15. Gym a las 11:45.", "Oftalmología 7:00, Psiquiatría 9:00–10:15 y Campos Clínicos 13:00–18:00. Gym a las 10:15.", "Gym a las 10:00 y das Anfiteatro de 13:30 a 15:00.", "Sin clases. Gym a las 10:00."], "H1": {"HRS": {"LM": {"des": "6:15", "pre": "10:30", "com": "13:45", "col": "17:00", "cen": "20:30"}, "MJ": {"des": "6:15", "pre": "8:45", "com": "12:15", "col": "18:15", "cen": "20:00"}, "V": {"des": "7:00", "pre": "8:30", "com": "12:00", "col": "16:00", "cen": "20:00"}, "S": {"des": "8:00", "col": "11:45", "com": "14:30", "pre": "17:30", "cen": "20:30"}, "D": {"des": "9:00", "col": "11:30", "com": "14:30", "pre": "17:30", "cen": "20:30"}, "VL": {"des": "8:15", "col": "11:45", "com": "14:00", "pre": "17:30", "cen": "20:30"}, "VV": {"des": "8:15", "com": "14:00", "pre": "16:00", "cen": "19:30", "col": "21:30"}, "VS": {"des": "8:15", "col": "11:45", "com": "14:00", "pre": "17:30", "cen": "20:45"}, "VD": {"des": "8:30", "col": "11:30", "com": "14:00", "pre": "17:30", "cen": "20:30"}}, "HNOTE": {"LM": {"pre": "después de Cirugía, 75 min antes del gym", "com": "post-entreno", "col": "tarde libre", "cen": "después de Gastro"}, "MJ": {"pre": "entre Oftalmología y Psiquiatría, 90 min antes del gym", "com": "post-entreno, antes de Campos", "col": "al salir de Campos", "cen": "en casa"}, "V": {"pre": "90 min antes del gym", "com": "post-entreno, antes de Anfiteatro", "col": "después de Anfiteatro"}, "S": {"des": "también es tu pre-entreno", "col": "post-entreno", "pre": "hoy no hay gym en la tarde"}, "D": {}, "VL": {"des": "también es tu pre-entreno: gym a las 10:00", "col": "post-entreno", "com": "comida familiar: sirve tus porciones de arroz o papa y proteína", "pre": "hoy no hay gym en la tarde"}, "VV": {"des": "antes de irte al rancho a las 9:00", "col": "antes de dormir", "com": "comida familiar, de regreso del rancho", "pre": "1 h antes del gym de las 17:00", "cen": "post-entreno"}, "VS": {"des": "también es tu pre-entreno: gym a las 10:00", "col": "post-entreno, antes de irte con tus abuelos a la 1:00", "com": "con tus abuelos: sirve tus porciones de arroz o papa y proteína", "pre": "con tus abuelos: llévala", "cen": "de regreso a casa"}, "VD": {"com": "comida familiar: sirve tus porciones de arroz o papa y proteína"}}, "HNAME": {"S": {"pre": "Merienda"}, "D": {"pre": "Merienda"}, "VL": {"pre": "Merienda"}, "VS": {"pre": "Merienda"}, "VD": {"pre": "Merienda"}}}, "H2": {"HRS": {"LM": {"des": "6:15", "pre": "10:30", "com": "13:45", "cen": "18:15"}, "MJ": {"des": "6:15", "pre": "8:45", "com": "12:15", "cen": "18:30"}, "V": {"des": "7:00", "pre": "8:45", "com": "12:00", "cen": "19:30"}, "S": {"des": "8:00", "pre": "12:00", "com": "14:30", "cen": "20:30"}, "D": {"des": "9:00", "com": "14:30", "pre": "17:30", "cen": "20:30"}, "VL": {"des": "8:15", "pre": "11:45", "com": "14:00", "cen": "20:00"}, "VV": {"des": "8:15", "com": "14:00", "pre": "16:00", "cen": "19:30"}, "VS": {"des": "8:15", "pre": "11:45", "com": "14:00", "cen": "20:45"}, "VD": {"des": "8:30", "com": "14:00", "pre": "17:30", "cen": "20:30"}, "PL": {"des": "7:15", "pre": "9:50", "com": "12:50", "cen": "19:30"}, "PM": {"des": "6:20", "pre": "13:05", "com": "15:40", "cen": "21:00"}, "PV": {"des": "7:15", "pre": "8:45", "com": "12:00", "cen": "19:00"}}, "HNOTE": {"LM": {"pre": "después de Cirugía, 75 min antes del gym", "com": "post-entreno, con la creatina", "cen": "antes de Gastro"}, "MJ": {"pre": "entre Oftalmología y Psiquiatría", "com": "post-entreno, antes de Campos", "cen": "después de Campos"}, "V": {"pre": "75 min antes del gym", "com": "post-entreno, antes de Anfiteatro"}, "S": {"des": "también es tu pre-entreno", "pre": "post-entreno", "com": "la comida grande del día"}, "D": {"com": "sirve tu plato con la guía"}, "VL": {"des": "también es tu pre-entreno: gym a las 10:00", "pre": "post-entreno", "com": "comida familiar: sirve tu plato con la guía"}, "VV": {"des": "antes de irte al rancho a las 9:00", "com": "comida familiar, de regreso del rancho", "pre": "1 h antes del gym de las 17:00", "cen": "post-entreno"}, "VS": {"des": "también es tu pre-entreno: gym a las 10:00", "pre": "post-entreno, antes de irte con tus abuelos", "com": "con tus abuelos: sirve tu plato con la guía", "cen": "de regreso a casa"}, "VD": {"com": "comida familiar: sirve tu plato con la guía"}, "PL": {"des": "antes de Neurología", "pre": "al salir de Neurología, 70 min antes del gym", "com": "post-entreno"}, "PM": {"des": "antes de irte al hospital: no comes nada hasta la 1", "pre": "al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)", "com": "entre Obstetricia y Nefrología: caliéntala en el micro. Es tu comida antes del gym", "cen": "post-entreno"}, "PV": {"pre": "75 min antes del gym", "com": "post-entreno", "cen": "al salir de Dermatología"}}, "HNAME": {"S": {"pre": "Merienda"}, "D": {"pre": "Merienda"}, "VL": {"pre": "Merienda"}, "VS": {"pre": "Merienda"}, "VD": {"pre": "Merienda"}, "PM": {"pre": "Para el camino"}}}, "BASEKG": 68.7, "TANITA": "2027-01-24", "WMETA": [0.15, 0.25], "TGOAL": {"kg": [72, 74], "mm": [57, 58], "gp": [15, 18]}, "MED": 1, "LEGK": {"mie": 1, "sab": 1}, "TX": {"lcaH": "Tu rodilla (LCA)", "lcaB": "<p class=\"small\">Es un esguince de grado 1 sin cirugía: cuando lleves 2–3 semanas así sin dolor, sin hinchazón y sin que la rodilla falle, avanza un paso.</p><ol><li>Extensión de cuádriceps de 90° a 45° (ahora).</li><li>Extensión de 90° a 20°.</li><li>Extensión en recorrido completo.</li><li>Sentadilla en Smith o hack con poco peso hasta 90° (3 series el miércoles).</li><li>Sentadilla búlgara con poco peso.</li></ol><p class=\"small muted\">Un paso cada 1–2 semanas sin dolor, sin hinchazón y sin que la rodilla falle. Si algo vuelve, regresa al paso anterior y coméntalo con tu fisioterapeuta.</p>", "vacNum": " (rancho y gym en la tarde)", "semNum": ": en mar/jue el pre-entreno va en el camino del hospital y la comida grande a las 15:40", "vach": "Sin clases: despiertas a las 8:00, gym a las 10:00 (viernes 17:00 por el rancho), comida familiar a las 14:00 y el sábado con tus abuelos de 13:00 a 20:00. Fuera de estas fechas vuelve solo el horario de la universidad.", "mdTan": "Mediciones de Tanita después de la del 4 jul.", "mdMus": "Masa muscular de tu última Tanita contra la del 4 jul (54.0 kg)."}, "PDSET": {"days.mie.ex.1.note": "Pausa de 1 s arriba apretando glúteo. La rodilla no se mueve, así que no carga el LCA.", "nov9.cuad": "Más adelante, cuando la rodilla lleve 2–3 semanas sin molestias y tu fisio lo apruebe, suma aquí 3 series de sentadilla en Smith o hack hasta 90°.", "frag.kcal": "<h2>De dónde salen tus calorías</h2>\n    <div class=\"grid2\">\n      <div class=\"box\">\n        <span class=\"eyebrow\">Gasto</span>\n        <p class=\"small\">GEB medido por la Tanita: <b class=\"num\">1,705 kcal</b>. Mifflin-St Jeor da <b class=\"num\">1,731 kcal</b> (10 × 68.7 + 6.25 × 183 − 5 × 21 + 5). Con factor de actividad 1.6 por 6 días de pesas y la vida de estudiante, el mantenimiento queda en <b class=\"num\">≈ 2,700 kcal</b>.</p>\n      </div>\n      <div class=\"box\">\n        <span class=\"eyebrow\">Objetivo</span>\n        <p class=\"small\">Tienes grasa normal (17.2 %) y masa muscular baja (54 kg contra 56.7 kg deseables), así que conviene un superávit chico: <b class=\"num\">+200 a +250 kcal</b>. Con eso se espera subir 0.5–1 kg al mes, sobre todo músculo.</p>\n      </div>\n    </div>\n  ", "frag.ajustar": "<h2>Cómo ajustar</h2>\n    <div class=\"grid2\">\n      <div class=\"box\">\n        <h4>Pésate 3 mañanas por semana</h4>\n        <p class=\"small\">En ayunas, después de ir al baño. Usa el promedio semanal, no el número de un solo día. La meta es <b>+0.15 a +0.25 kg por semana</b>.</p>\n      </div>\n      <div class=\"box\">\n        <h4>Si en 2 semanas no subes</h4>\n        <p class=\"small\">Agrega 1 cereal y 1 grasa en la cena (≈ +115 kcal), por ejemplo media taza de arroz con una cucharadita de aceite. Repite el ajuste si en otras 2 semanas sigue igual.</p>\n      </div>\n      <div class=\"box\">\n        <h4>Si subes más de 0.4 kg por semana</h4>\n        <p class=\"small\">Quita 2 cereales (≈ −140 kcal), uno de la comida y uno de la cena.</p>\n      </div>\n      <div class=\"box\">\n        <h4>Vuelve a la Tanita</h4>\n        <p class=\"small\">En 8 a 12 semanas, a mediados de enero de 2027. La meta a 6 meses es 72–74 kg con 57–58 kg de masa muscular.</p>\n      </div>\n    </div>\n    <div class=\"box\">\n      <h4>Extras que valen la pena</h4>\n      <ul class=\"small\">\n        <li><b>Creatina monohidratada</b>, 3–5 g al día a cualquier hora. Es el suplemento con más evidencia para fuerza y masa.</li>\n        <li><b>Proteína en polvo (Isopure)</b>: 1 scoop (25 g de proteína) va todos los días dentro del licuado del desayuno. Ya cuenta en tus calorías; no es un extra.</li>\n        <li><b>Agua:</b> unos 3 L al día, más en días de pierna.</li>\n      </ul>\n    </div>\n  ", "frag.why": "<!-- PRINCIPIOS -->\n<section>\n  <h2>Por qué está armada así</h2>\n  <div class=\"grid2\">\n    <div class=\"box\"><h3>Volumen alto en lo prioritario</h3><p>Un meta-análisis de 67 estudios (Pelland et al., 2024) muestra que el crecimiento sigue aumentando con más series por semana, aunque cada serie extra aporta menos. Por eso los brazos llevan más series que el resto.</p></div>\n    <div class=\"box\"><h3>No más de ~8 series por sesión y músculo</h3><p>Según Remmert et al. (2025), por encima de unas 8 series directas en una misma sesión ya no se detecta beneficio extra. Por eso el volumen de brazos se reparte en 3 días en vez de un solo día gigante.</p></div>\n    <div class=\"box\"><h3>Frecuencia: ayuda a repartir</h3><p>Con el volumen igualado, entrenar un músculo más veces por semana influye poco en sí mismo. Su ventaja es práctica: permite meter más series de calidad sin sesiones eternas.</p></div>\n    <div class=\"box\"><h3>Cerca del fallo, sin vivir en él</h3><p>Robinson et al. (2024) hallaron que la hipertrofia mejora al acercarse al fallo, con un rango útil de 0–5 RIR. Los básicos se quedan a 1–2 RIR; los aislamientos pueden llegar al fallo.</p></div>\n    <div class=\"box\"><h3>Énfasis en la posición estirada</h3><p>La extensión de tríceps sobre la cabeza produjo más crecimiento que la misma extensión con el brazo abajo (Maeo et al., 2023). Los parciales en estiramiento rinden igual que el rango completo (Wolf et al., 2024). De ahí el curl inclinado, el bayesiano y las extensiones por encima de la cabeza.</p></div>\n    <div class=\"box\"><h3>Ejercicios elegidos por comparación directa</h3><p>Donde hay estudios que comparan variantes, se eligió la ganadora: extensión de tríceps sobre la cabeza (Maeo et al., 2023), curl femoral sentado en vez de tumbado (Maeo et al., 2021), curl con énfasis en la parte baja del recorrido (Pedrosa et al., 2023) y gemelos con medias repeticiones en estiramiento (Kassiano et al., 2023).</p></div>\n    <div class=\"box\"><h3>Rangos de 6–20 reps</h3><p>Cargas pesadas y ligeras construyen músculo de forma parecida si las series son duras (Schoenfeld et al., 2021). Los básicos van a 6–10 reps y los aislamientos a 10–20 para cuidar las articulaciones.</p></div>\n  </div>\n  <div class=\"box\">\n    <h3>Fuera del gimnasio</h3>\n    <ul>\n      <li><b>Comida:</b> las calorías y la proteína son las de tu dieta (2,945 kcal y 141 g de proteína al día). Todo el detalle está en Mi día y en Los números.</li>\n      <li><b>Sueño:</b> 7–9 horas. Con 6 días de entreno es lo que más decide si recuperas.</li>\n    </ul>\n  </div>\n  <p class=\"note\">Supuestos: nivel intermedio, lesión del ligamento cruzado anterior (los días de pierna están adaptados) y con acceso a poleas y máquinas. Si alguna máquina no está disponible, cámbiala por la alternativa más parecida que trabaje el mismo músculo en la misma posición. Ante dolor articular, para y consulta.</p>\n</section>\n\n", "frag.dietsrc": "<section class=\"src\">\n    <h2>Fuentes</h2>\n    <ol>\n      <li>Pérez Lizaur AB, Palacios González B, Castro Becerra AL, Flores Galicia I. <i>Sistema Mexicano de Alimentos Equivalentes</i>, 4.ª ed. Fomento de Nutrición y Salud; 2014. Las porciones pueden variar un poco entre ediciones y tablas de clase.</li>\n      <li>Jäger R, et al. ISSN position stand: protein and exercise. <i>J Int Soc Sports Nutr.</i> 2017;14:20. <a href=\"https://doi.org/10.1186/s12970-017-0177-8\" target=\"_blank\" rel=\"noopener\">doi.org/10.1186/s12970-017-0177-8</a></li>\n      <li>Morton RW, et al. Protein supplementation and resistance training-induced gains in muscle mass and strength: meta-analysis. <i>Br J Sports Med.</i> 2018;52:376–384. <a href=\"https://doi.org/10.1136/bjsports-2017-097608\" target=\"_blank\" rel=\"noopener\">doi.org/10.1136/bjsports-2017-097608</a></li>\n      <li>Kreider RB, et al. ISSN position stand: safety and efficacy of creatine supplementation. <i>J Int Soc Sports Nutr.</i> 2017;14:18. <a href=\"https://doi.org/10.1186/s12970-017-0173-z\" target=\"_blank\" rel=\"noopener\">doi.org/10.1186/s12970-017-0173-z</a></li>\n      <li>USDA FoodData Central, SR Legacy (por 100 g): arroz y pasta crudos, res molida 90/10, pechuga, atún en agua, frutas, verduras, aceite, avena, crema de cacahuate, miel, mozzarella y parmesano. Siempre peso crudo o seco; 1 taza de arroz cocido ≈ 62 g crudo (rinde de tus recetas: 2 tazas crudas dan 6).</li>\n      <li>Etiquetas (Open Food Facts) de lo que compras: tortillinas Tía Rosa (≈ 25 g c/u), pan integral y pan tostado Bimbo, Bimbollos, panela Lala, queso americano Lala, jamón de pavo FUD y tostadas Sanissimo. Queso Oaxaca: estudio de Profeco (2012). Isopure Zero Carb: 1 scoop = 25 g de proteína.</li>\n      <li>FoodSafety.gov. Cold food storage charts. <a href=\"https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts\" target=\"_blank\" rel=\"noopener\">foodsafety.gov</a></li>\n    </ol>\n    <p class=\"small muted\">Tu análisis de composición corporal: <a href=\"https://claude.ai/artifact/Qt5NCCqwu3KDPucHeUfEfz\" target=\"_blank\" rel=\"noopener\">análisis Tanita</a> · <a href=\"https://claude.ai/artifact/EyaMHErrvhwZsURU6epmkg\" target=\"_blank\" rel=\"noopener\">rutina de 6 días</a> · <a href=\"https://claude.ai/artifact/2iJRdA88WsdWfUQtGBkpf9\" target=\"_blank\" rel=\"noopener\">calculadora GEB/GET</a></p>\n  </section>"}, "PDINS": [["days.mie.notes", 1, "<b>Adaptado a la lesión de LCA:</b> sin saltos, giros, zancadas ni sentadilla profunda. Si notas dolor, que la rodilla se «va» o se hincha al día siguiente, baja el peso o quita ese ejercicio y coméntalo con tu fisioterapeuta."], ["days.mie.notes", 2, "<b>Cómo ir quitando límites (esguince de grado 1, sin cirugía):</b> cuando lleves 2–3 semanas entrenando así sin dolor, sin hinchazón y sin que la rodilla falle, amplía un paso cada 1–2 semanas. Primero la extensión de cuádriceps de 90° a 20°, luego el recorrido completo. Después puedes sumar sentadilla con poco peso hasta 90°. Por último puedes volver a meter la sentadilla búlgara con poco peso. Si algún síntoma vuelve, regresa al paso anterior."], ["days.sab.notes", 0, "<b>Adaptado a la lesión de LCA:</b> la pierna se trabaja sobre todo con cadera (glúteo y femoral) y máquinas estables."]]};
+var PFTAG={b:1,i:1,em:1,strong:1,small:1,p:1,div:1,span:1,section:1,h2:1,h3:1,h4:1,ul:1,ol:1,li:1,a:1,br:1,table:1,thead:1,tbody:1,tr:1,th:1,td:1,sup:1,sub:1};
+function pfEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+/* HTML permitido: solo etiquetas de PFTAG, atributos class/style simples y href https; lo demás se queda como texto o se quita */
+function pfHtml(s){if(typeof s!=="string")return "";if(typeof DOMParser==="undefined")return pfEsc(s);
+  var doc=new DOMParser().parseFromString("<body>"+s.slice(0,40000)+"</body>","text/html"),out="";
+  (function walk(n){for(var c=n.firstChild;c;c=c.nextSibling){
+    if(c.nodeType===3){out+=pfEsc(c.nodeValue);continue;}
+    if(c.nodeType===8){out+="<!--"+String(c.nodeValue).replace(/-/g,"")+"-->";continue;}
+    if(c.nodeType!==1)continue;var t=c.tagName.toLowerCase();if(!PFTAG[t]){walk(c);continue;}
+    var at="";for(var i=0;i<c.attributes.length;i++){var a=c.attributes[i],v=a.value;
+      if(a.name==="class"&&/^[\w -]{0,80}$/.test(v))at+=' class="'+v+'"';
+      else if(a.name==="style"&&/^[\w :;.%#()-]{0,120}$/.test(v)&&!/url|expression/i.test(v))at+=' style="'+v+'"';
+      else if(t==="a"&&a.name==="href"&&/^https:\/\/[^"<>\s]{1,300}$/.test(v))at+=' href="'+v.replace(/&/g,"&amp;")+'"';
+      else if(t==="a"&&a.name==="target"&&v==="_blank")at+=' target="_blank"';
+      else if(t==="a"&&a.name==="rel"&&/^[a-z ]{1,40}$/.test(v))at+=' rel="'+v+'"';}
+    if(t==="br"){out+="<br>";continue;}
+    out+="<"+t+at+">";walk(c);out+="</"+t+">";}})(doc.body);
+  return out;}
+/* perfil que llega del equipo, de un respaldo o de GitHub: misma forma que PERFIL0, texto limpio */
+function pfSan(v){
+  var BK={"__proto__":1,"constructor":1,"prototype":1};
+  function txt(x){return typeof x==="string"?x.slice(0,600).replace(/[<>"'`\\\u0000-\u001f\u007f\u2028\u2029]/g,""):x;}
+  function deep(x,dep){if(x===null||typeof x==="boolean")return x;if(typeof x==="number")return isFinite(x)?x:null;if(typeof x==="string")return txt(x);
+    if(dep>6||typeof x!=="object")return undefined;
+    if(Array.isArray(x))return x.slice(0,200).map(function(y){var z=deep(y,dep+1);return z===undefined?null:z;});
+    var o={};Object.keys(x).slice(0,200).forEach(function(k){if(BK[k]||!/^[\w.-]{1,60}$/.test(k))return;var z=deep(x[k],dep+1);if(z!==undefined)o[k]=z;});return o;}
+  if(!v||typeof v!=="object"||Array.isArray(v))return null;
+  var p=v.p&&typeof v.p==="object"&&!Array.isArray(v.p)?v.p:{},o={};
+  Object.keys(PERFIL0).forEach(function(k){if(!(k in p))return;
+    if(k==="TX"||k==="PDSET"){var src=p[k],m={};if(src&&typeof src==="object")Object.keys(src).slice(0,60).forEach(function(q){if(BK[q]||!/^[\w.]{1,80}$/.test(q)||q.split(".").some(function(z){return BK[z];}))return;
+      m[q]=/^(lca|PDSET)/.test(q)||k==="PDSET"?pfHtml(src[q]):txt(src[q]);});o[k]=m;}
+    else if(k==="PDINS"){o[k]=(Array.isArray(p[k])?p[k]:[]).slice(0,40).filter(function(r){return Array.isArray(r)&&typeof r[0]==="string"&&/^[\w.]{1,80}$/.test(r[0])&&!r[0].split(".").some(function(z){return BK[z];})&&typeof r[1]==="number"&&typeof r[2]==="string";}).map(function(r){return [r[0],Math.max(0,Math.min(50,Math.floor(r[1]))),pfHtml(r[2])];});}
+    else{var z=deep(p[k],0);if(z!==undefined)o[k]=z;}});
+  var out={p:o};if(typeof v._t==="number")out._t=v._t;if(v.mig===1)out.mig=1;return out;}
+var PF=(function(){
+  var raw=null;try{raw=JSON.parse(localStorage.getItem("pvm:perfil")||"null");}catch(e){}
+  if(!raw||typeof raw!=="object"||!raw.p){
+    /* paso 1b: equipo con registros y sin perfil = equipo de Marcos de antes del perfil. _t fijo para que dos equipos que
+       migran por su lado guarden exactamente lo mismo y la sincronización no vea diferencia. */
+    var has=false;try{for(var i=0;i<localStorage.length;i++){if(/^pvm:(d-\d|weights$|cfg$)/.test(localStorage.key(i)||"")){has=true;break;}}}catch(e){}
+    if(has&&typeof PERFIL_MIG==="object"&&PERFIL_MIG){raw={p:PERFIL_MIG,_t:1,mig:1};try{localStorage.setItem("pvm:perfil",JSON.stringify(pfSan(raw)));}catch(e){}}
+  }
+  var c=raw?pfSan(raw):null,o=JSON.parse(JSON.stringify(PERFIL0));
+  if(c)Object.keys(c.p).forEach(function(k){o[k]=c.p[k];});
+  o._own=!!(c&&Object.keys(c.p).length);
+  return o;})();
+var PFRAW=(function(){try{return localStorage.getItem("pvm:perfil")||"";}catch(e){return "";}})();
+/* el perfil cambió en este equipo (llegó por sincronización o respaldo): recargar una vez para leerlo */
+function pfReload(){var now="";try{now=localStorage.getItem("pvm:perfil")||"";}catch(e){}if(now!==PFRAW){PFRAW=now;try{location.reload();}catch(e){}return true;}return false;}
 (function(){
-  function at(p){var o=PD;p.split(".").forEach(function(k){o=o==null?o:o[k];});return o;}
+  function at(p){var o=PD;p.split(".").forEach(function(k){o=o==null||!Object.prototype.hasOwnProperty.call(o,k)?undefined:o[k];});return o;}
   (PF.PDINS||[]).forEach(function(x){var a=at(x[0]);if(Array.isArray(a))a.splice(x[1],0,x[2]);});
-  Object.keys(PF.PDSET||{}).forEach(function(k){var i=k.lastIndexOf("."),o=at(k.slice(0,i));if(o&&typeof o==="object")o[k.slice(i+1)]=PF.PDSET[k];});
+  Object.keys(PF.PDSET||{}).forEach(function(k){var i=k.lastIndexOf("."),o=at(k.slice(0,i)),f=k.slice(i+1);if(o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,f))o[f]=PF.PDSET[k];});
 })();
 
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
@@ -2519,7 +2171,7 @@ var RIRP=["Deja 3 reps de sobra en cada serie","Deja 2 reps de sobra en cada ser
 var RIRW=[["RIR 3","Aprende técnica y pesos"],["RIR 2","Sube reps o carga"],["RIR 2","Sube reps o carga"],["RIR 1","Aislamientos casi al fallo"],["RIR 0–1","Aislamientos al fallo; básicos a RIR 1"],["Descarga","Mitad de series, mismo peso, RIR 3+"]];
 var MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
 var MES3=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
-var BASEKG=PF.BASEKG, TANITA=fromIso(PF.TANITA);
+var BASEKG=PF.BASEKG, TANITA=PF.TANITA?fromIso(PF.TANITA):null;
 /* metas del plan vigente (plan 2); cada día usa las de su propio plan con dayGoal() */
 var KCAL=0,PROT=0; N2.ORDER.forEach(function(k){KCAL+=N2.T[k].kcal;PROT+=N2.T[k].p;});
 var fmt=new Intl.NumberFormat("es-MX"), fmt1=new Intl.NumberFormat("es-MX",{maximumFractionDigits:1});
@@ -2594,7 +2246,7 @@ var PWA=true;
 /* si alguien intenta meter la app instalable dentro de otra página (para engañarte con clics), se sale */
 if(PWA){try{if(window.top!==window.self){window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display="none";}}
 /* documentos que se guardan, respaldan y sincronizan */
-var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas)$/;
+var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas|perfil)$/;
 var S={col:null,cache:{},timer:{},busy:{},again:{},dirty:{},mode:"local"};
 /* ===== seguridad: todo lo que se lee del equipo, de un respaldo o de GitHub pasa por aquí antes de usarse.
    Quita caracteres con los que se podría meter código (< > " ' ` \), llaves peligrosas (__proto__), tamaños absurdos y tipos raros. ===== */
@@ -2612,6 +2264,8 @@ function sanV(v,dep){
 }
 function sanDoc(k,v){
   if(v==null||typeof v!=="object"||Array.isArray(v))return null;
+  /* el perfil tiene su propia limpieza (permite HTML seguro en los textos de la Guía): ver perfil.js */
+  if(k==="perfil")return pfSan(v);
   var o=sanV(v,0),obj=function(x){return x!=null&&typeof x==="object"&&!Array.isArray(x);};
   if(String(k).indexOf("d-")===0){
     var nm=(typeof MENUS!=="undefined"&&MENUS)?MENUS.length:4;
@@ -3208,7 +2862,7 @@ function renderWq(){var el=$("wq");if(!el)return;var d=selDay,rev=sameDay(TODAY,
   el.hidden=false;el.className="med wqm"+(r?" on":"");
   if(rev&&!wqDay(d)){el.innerHTML='<button type="button" class="medb" data-wqgo="1"><span class="mck">'+ic("scale")+'</span><span class="mtx"><b>Hoy toca revisar tu peso</b><span>Compara tus promedios semanales con la meta en Progreso</span></span><span class="mun">Ver</span></button>';return;}
   el.innerHTML=r?'<button type="button" class="medb" data-wqgo="1"><span class="mck">'+ic("check")+'</span><span class="mtx"><b>Peso: '+bw(r[1])+' '+bwU()+'</b></span><span class="mun">Ver</span></button>'
-    :'<form class="medb wqf" id="wqf"><span class="mck">'+ic("scale")+'</span><span class="mtx"><b>Pésate</b><span>En ayunas</span></span><span class="wq wqin"><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wqi" placeholder="'+bw(lastWeight()||BASEKG)+'" aria-label="Peso de hoy en '+bwName()+'"><span class="muted small">'+bwU()+'</span><button class="btn pri sm" type="submit">Guardar</button></span></form>';
+    :'<form class="medb wqf" id="wqf"><span class="mck">'+ic("scale")+'</span><span class="mtx"><b>Pésate</b><span>En ayunas</span></span><span class="wq wqin"><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wqi" placeholder="'+((lastWeight()||BASEKG)?bw(lastWeight()||BASEKG):'')+'" aria-label="Peso de hoy en '+bwName()+'"><span class="muted small">'+bwU()+'</span><button class="btn pri sm" type="submit">Guardar</button></span></form>';
 }
 $("wq").addEventListener("submit",function(e){e.preventDefault();var v=parseFloat(($("wqi").value||"").replace(",","."));if(!bwOk(v)){toast("Escribe tu peso en "+bwName()+", por ejemplo "+bwEx());return;}
   addWeight(iso(TODAY),fromU(v));renderWq();toast("Peso guardado: "+kgs(v)+" "+bwU());});
@@ -4024,12 +3678,13 @@ function wTrend(E){
 }
 function wVerdict(t){
   if(!t)return "Pésate unas 4 veces para ver tu ritmo.";
+  if(!WMETA)return "Tu ritmo: "+wSigned(t.kgw)+" "+bwU()+" por semana.";
   if(t.kgw<WMETA[0])return "Vas por debajo de la meta. Si sigue así 2 semanas más, súmale unas 100–150 kcal al día: por ejemplo, ½ taza más de arroz o pasta cocida en la comida.";
   if(t.kgw>WMETA[1])return "Vas más rápido que la meta y parte puede ser grasa. Si sigue así 2 semanas más, quítale unas 100–150 kcal al día: por ejemplo, ½ taza de arroz o pasta cocida de la comida.";
   return "Vas en el ritmo de la meta. Sigue igual.";
 }
-function wOk(kgw){return kgw>=WMETA[0]&&kgw<=WMETA[1];}
-function wMetaTxt(){var lb=bwU()==="lb";var a=lb?fmt1.format(Math.round(toU(WMETA[0])*10)/10):WMETA[0].toFixed(2);var b=lb?fmt1.format(Math.round(toU(WMETA[1])*10)/10):WMETA[1].toFixed(2);return "+"+a+" a +"+b+" "+bwU()+"/sem";}
+function wOk(kgw){return !!WMETA&&kgw>=WMETA[0]&&kgw<=WMETA[1];}
+function wMetaTxt(){if(!WMETA)return "sin definir";var lb=bwU()==="lb";var a=lb?fmt1.format(Math.round(toU(WMETA[0])*10)/10):WMETA[0].toFixed(2);var b=lb?fmt1.format(Math.round(toU(WMETA[1])*10)/10):WMETA[1].toFixed(2);return "+"+a+" a +"+b+" "+bwU()+"/sem";}
 function wSigned(kg){var v=Math.round(toU(kg)*10)/10||0;return (v>0?"+":"")+fmt1.format(v);}
 /* ===== ¿músculo o grasa? (pedido por Marcos el 13 dic 2026): cruza la tendencia de peso de 3 semanas (wTrend, WMETA)
    con el cambio de cintura (doc "medidas"), llevado a cm cada 4 semanas. La cinta tiene ~1 cm de error entre mediciones,
@@ -4040,6 +3695,7 @@ function mgCi(){var L=cmList().filter(function(x){return x.ci!=null;});if(L.leng
   return null;}
 function mgData(t){var c=mgCi();
   if(!t||!c)return {c:c,miss:!t&&!c?'Faltan pesadas y 2 medidas de cintura (con 3 semanas o más de diferencia).':!t?'Faltan pesadas: al menos 4 en 10 días o más.':'Falta otra medida de cintura, con 3 semanas o más de diferencia.'};
+  if(!WMETA)return {c:c,miss:'Falta tu meta de ritmo.'};
   var up=c.c4>=MGCI,dn=c.c4<=-MGCI,k=t.kgw,v;
   if(k>WMETA[1]&&up)v=["gr","Probablemente grasa de más","El peso sube más rápido que la meta y la cintura también. Quita unas 100–150 kcal al día (½ taza de arroz o pasta cocida de la comida)."];
   else if(k>WMETA[1])v=["mx","Vas rápido","La cintura casi no se mueve, pero a este ritmo parte suele ser grasa. Si sigue así 2 semanas más, quita 100–150 kcal al día."];
@@ -4070,11 +3726,11 @@ function renderProgreso(){pgSegUI();
   var a7=avg(E.filter(function(x){var g=ddiff(TODAY,x.d);return g>=0&&g<7;}).map(function(x){return x.kg;}));
   var tr=wTrend(E),verdict=wVerdict(tr);
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Peso</h3><span class="r eyebrow">meta '+wMetaTxt()+'</span></div>';
-  h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+bw(last?last.kg:BASEKG)+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
+  h+='<form class="wform" id="wf"><label><input type="number" inputmode="decimal" step="0.1" '+bwMinMax()+' id="wi" placeholder="'+((last?last.kg:BASEKG)?bw(last?last.kg:BASEKG):'')+'" aria-label="Peso en '+bwName()+'"><span>'+bwU()+'</span></label><button class="btn pri" type="submit">Guardar</button></form>';
   h+='<div class="kpis"><div class="stat"><b>'+(last?bw(last.kg):'—')+'</b><span>'+(last?'último · '+last.d.getDate()+' '+MES3[last.d.getMonth()]:'sin registros')+'</span></div><div class="stat"><b>'+(a7!=null?bw(a7):'—')+'</b><span>promedio 7 días</span></div><div class="stat'+(tr&&wOk(tr.kgw)?' ok':'')+'"><b>'+(tr?wSigned(tr.kgw):'—')+'</b><span>'+bwU()+'/sem · tendencia 3 sem</span></div></div>';
   var hz='<div class="seg whz" role="group" aria-label="Qué tanto ver hacia adelante">'+[[0,"Hasta hoy"],[90,"3 meses"],[365,"1 año"]].map(function(x){return '<button type="button" data-whz="'+x[0]+'" aria-pressed="'+(WHZ===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';
-  var pjT='';if(WHZ){var xe=addD(last&&last.d>TODAY?last.d:TODAY,WHZ),an=null;E.forEach(function(x){if(!an&&x.d>=START)an=x;});var a0k=an?an.kg:BASEKG,adt=an?an.d:START,gk=function(r){return a0k+r*ddiff(xe,adt)/7;};
-    pjT='<p class="small muted whzt">'+xe.getDate()+' '+MES3[xe.getMonth()]+' '+xe.getFullYear()+': meta <b style="color:var(--fg)">'+bw(gk(0.15))+'–'+bw(gk(0.25))+' '+bwU()+'</b></p>';}
+  var pjT='';if(WHZ&&WMETA&&(E.length||BASEKG)){var xe=addD(last&&last.d>TODAY?last.d:TODAY,WHZ),an=null;E.forEach(function(x){if(!an&&x.d>=START)an=x;});var a0k=an?an.kg:BASEKG,adt=an?an.d:START,gk=function(r){return a0k+r*ddiff(xe,adt)/7;};
+    pjT='<p class="small muted whzt">'+xe.getDate()+' '+MES3[xe.getMonth()]+' '+xe.getFullYear()+': meta <b style="color:var(--fg)">'+bw(gk(WMETA[0]))+'–'+bw(gk(WMETA[1]))+' '+bwU()+'</b></p>';}
   h+=hz+'<div class="exchart" id="wchart">'+chartSVG(E,tr)+'<div class="tip" hidden></div></div>'+pjT+'<p class="small muted">'+verdict+'</p>'+mgHTML(tr)+more("wtr","¿Cómo se calcula?",'<p class="small muted">La tendencia usa todas tus pesadas de las últimas 3 semanas (una recta de mejor ajuste), así un día con más agua o sal no la mueve tanto.</p>');
   if(ddiff(TODAY,REV)<0)h+='<p class="note info"><b>Revisión: domingo 22 nov</b> · llevas '+wqCount()+' de 6 pesadas (lun, mié y vie en ayunas).</p>';
   else if(sameDay(TODAY,REV))h+='<p class="note"><b>Hoy toca la revisión.</b> '+verdict+'</p>';
@@ -4139,7 +3795,7 @@ function blkTodo(o){var T=[];
   if(st.length)T.push('Sin subir en todo el bloque: '+(st.length>4?st.slice(0,4).map(function(x){return '<b style="color:var(--fg)">'+esc(x.n)+'</b>';}).join(', ')+' y '+(st.length-4)+' más':cmpList(st.map(function(x){return x.n;})))+'. Primero revisa descanso completo y técnica. Si en el bloque que viene sigue igual, o no te gusta, cámbialo por una variante del mismo músculo.');
   var lo=o.mus.filter(function(m){return m.p>=8&&m.s<m.p*0.7;});
   if(lo.length)T.push('Hiciste menos de lo planeado en '+cmpList(lo.map(function(m){return m.n.toLowerCase();}))+'. Más series no hacen falta: con terminar las que ya tienes alcanza.');
-  if(o.wt){if(o.wt.kgw>WMETA[1]&&o.ci&&o.ci.dc!=null&&o.ci.dc>=1)T.push('Subiste de peso más rápido que la meta y la cintura creció '+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm: quita unas 100–150 kcal al día (½ taza de arroz o pasta de la comida).');
+  if(o.wt&&WMETA){if(o.wt.kgw>WMETA[1]&&o.ci&&o.ci.dc!=null&&o.ci.dc>=1)T.push('Subiste de peso más rápido que la meta y la cintura creció '+fmt1.format(Math.round(o.ci.dc*10)/10)+' cm: quita unas 100–150 kcal al día (½ taza de arroz o pasta de la comida).');
     else if(o.wt.kgw<WMETA[0])T.push('El peso subió menos que la meta: si la tendencia de 3 semanas sigue igual, suma unas 100–150 kcal al día (½ taza de arroz o pasta en la comida).');}
   if(o.wk&&o.won<o.wk)T.push('Ganaste '+o.won+' de '+o.wk+' semanas. Si alguna semana no te da, elige el modo ocupado el domingo: cuenta como ganada.');
   if(!T.length)T.push('Nada que cambiar: repite la rutina y sigue subiendo peso o reps con lo que te sugiere cada ejercicio.');
@@ -4264,7 +3920,7 @@ function tanBar(lbl,from,cur,g,kgUnit,unit){
   return '<div class="tbar"><div class="tbh"><span>'+lbl+'</span><b>'+F(cur)+' '+unit+'</b><span class="muted">meta '+F(g[0])+'–'+F(g[1])+'</span></div>'+
    '<div class="tbt"><i class="tg" style="left:'+P(g[0])+'%;width:'+(P(g[1])-P(g[0]))+'%"></i><i class="tf" style="left:'+Math.min(P(from),P(cur))+'%;width:'+Math.abs(P(cur)-P(from))+'%"></i><i class="t0" style="left:'+P(from)+'%" title="primera medición"></i><i class="tc'+(inG?' in':'')+'" style="left:'+P(cur)+'%"></i></div></div>';}
 function renderTanita(){
-  var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=ddiff(TANITA,TODAY);
+  var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=TANITA?ddiff(TANITA,TODAY):null;
   var h='<div class="sec-h"><h3 style="font-size:1.05rem">Composición corporal</h3>'+(dd?'<span class="r eyebrow">Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
   if(none&&!tanForm)h+='<p class="empty">Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu avance contra la meta.</p>';
   if(L.length>1)h+='<div class="seg tsel" role="group" aria-label="Medición">'+L.map(function(x,j){var q=fromIso(x.d);return '<button type="button" data-tsel="'+j+'" aria-pressed="'+(j===i)+'"'+(x.h||x.cond||x.nota?' class="hasn" title="Tiene nota"':'')+'>'+q.getDate()+' '+MES3[q.getMonth()]+(q.getFullYear()!==TODAY.getFullYear()?' '+String(q.getFullYear()).slice(2):'')+'</button>';}).join("")+'</div>';
@@ -4285,9 +3941,9 @@ function renderTanita(){
   h+='<div class="tgrid">'+T.map(function(t){return '<div class="tcell"><span class="tl">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[3]||"")+(t[2]?'<span class="ts">'+t[2]+'</span>':'')+'</div>';}).join("")+'</div>';
   if(c.cx)h+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
   if(c.seg){h+='<div class="tseg"><span class="tl">Músculo por segmento <small>(0 = promedio)</small></span><div>'+["bd","tr","bi","pd","pi"].map(function(k){var v=c.seg[k];return '<div class="sg '+(v==null?"":v<0?"neg":v>0?"pos":"zer")+'"><b>'+(v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v))+'</b><span>'+SEGN[k]+'</span></div>';}).join("")+'</div></div>';}
-  if(!none)h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = primera medición)</small></span>'+
+  if(!none&&TGOAL)h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = primera medición)</small></span>'+
     (c.kg!=null?tanBar("Peso",b.kg,c.kg,TGOAL.kg,true,bwU()):"")+(c.mm!=null?tanBar("Masa muscular",b.mm,c.mm,TGOAL.mm,true,bwU()):"")+(c.gp!=null?tanBar("Grasa",b.gp,c.gp,TGOAL.gp,false,"%"):"")+'</div>';
-  h+='<div class="cd-bar tcd"><b class="disp" style="font-size:2.2rem;color:var(--food)">'+Math.max(0,dl)+'</b><p class="small muted">días para la próxima Tanita ('+TANITA.getDate()+' '+MES3[TANITA.getMonth()]+' '+TANITA.getFullYear()+'). Ve en ayunas, sin entrenar antes y a la misma hora que la anterior para poder compararlas.</p></div>';
+  if(TANITA)h+='<div class="cd-bar tcd"><b class="disp" style="font-size:2.2rem;color:var(--food)">'+Math.max(0,dl)+'</b><p class="small muted">días para la próxima Tanita ('+TANITA.getDate()+' '+MES3[TANITA.getMonth()]+' '+TANITA.getFullYear()+'). Ve en ayunas, sin entrenar antes y a la misma hora que la anterior para poder compararlas.</p></div>';
   if(!tanForm)h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'+(PWA?(gemKey()?'<label class="btn pri sm">Escanear hoja con IA<input type="file" class="fpick" accept="image/*,application/pdf" data-tscan></label>':'<button type="button" class="btn pri sm" data-tadd="1">Escanear hoja con IA</button>'):'')+'<button type="button" class="btn ghost sm" data-tadd="1">Agregar medición nueva</button>'+(tanNote||none?'':'<button type="button" class="btn ghost sm" data-tnote="1">'+(c.h||c.cond||c.nota?'Editar nota':'Agregar nota')+'</button>')+(c.d?'<button type="button" class="btn ghost sm" data-tdel="'+c.d+'">Borrar esta medición</button>':'')+'</div>';
   else{var u=bwU();function pk(v){return v!=null?bw(v):"";}function pn(v){return v!=null?v:"";}function F(id,l,un,st,ph){return '<label><span>'+l+'</span><input type="number" inputmode="decimal" step="'+st+'" id="'+id+'" placeholder="'+ph+'"><em>'+un+'</em></label>';}
     h+='<form class="tform" id="tf">'+(PWA?'<div class="wide tai" id="t_ai">'+tanAiBox()+'</div>':'')+'<label class="wide"><span>Fecha</span><input type="date" id="t_d" value="'+iso(TODAY)+'" max="'+iso(TODAY)+'"></label>'+
@@ -4696,14 +4352,14 @@ $("pgrec").addEventListener("click",function(e){if(e.target.closest("[data-recal
 var WHZ=(function(){try{var v=+localStorage.getItem("pvmui:whz");return [0,90,365].indexOf(v)>=0?v:0;}catch(e){return 0;}})();
 function chartSVG(E,tr){
   var Wd=Math.max(300,Math.min(720,Math.round(($("pgw").clientWidth||360)-34))),Hd=Math.round(Math.min(240,Math.max(190,Wd*0.55))),L=30,R=12,Tp=14,Bt=24;
-  E=E.map(function(x){return {d:x.d,kg:toU(x.kg),s:x.s};}).sort(function(a,b){return a.d-b.d;});var BU=toU(BASEKG),UN=bwU();
+  E=E.map(function(x){return {d:x.d,kg:toU(x.kg),s:x.s};}).sort(function(a,b){return a.d-b.d;});var BU=BASEKG?toU(BASEKG):null,UN=bwU(),M0=WMETA?WMETA[0]:0,M1=WMETA?WMETA[1]:0;
   var x0=START,lastD=E.length?E[E.length-1].d:TODAY,x1=addD(lastD>TODAY?lastD:TODAY,WHZ||14);
   if(E.length&&E[0].d<x0)x0=E[0].d;
   var span=Math.max(14,ddiff(x1,x0));
   var anchor=null;E.forEach(function(x){if(!anchor&&x.d>=START)anchor=x;});
-  var a0=anchor?anchor.kg:BU,ad=anchor?anchor.d:START;
+  var a0=anchor?anchor.kg:BU!=null?BU:E.length?E[0].kg:70,ad=anchor?anchor.d:START;
   function g(d,r){return a0+toU(r)*ddiff(d,ad)/7;}
-  var ys=E.map(function(x){return x.kg;}).concat([a0,g(x1,0.25),g(x0,0.15)]);
+  var ys=E.map(function(x){return x.kg;}).concat(WMETA?[a0,g(x1,M1),g(x0,M0)]:[a0]);
   var y0=Math.floor(Math.min.apply(null,ys)-0.6),y1=Math.ceil(Math.max.apply(null,ys)+0.6);
   function X(d){return L+(Wd-L-R)*ddiff(d,x0)/span;}
   function Y(v){return Tp+(Hd-Tp-Bt)*(1-(v-y0)/(y1-y0));}
@@ -4718,8 +4374,8 @@ function chartSVG(E,tr){
   for(var i=0;i<=span;i+=tickStep){var d=addD(x0,i);s+='<text x="'+X(d).toFixed(1)+'" y="'+(Hd-8)+'" text-anchor="middle">'+d.getDate()+' '+MES3[d.getMonth()]+'</text>';}}
   if(WHZ){var tx=X(TODAY);s+='<line class="today" x1="'+tx.toFixed(1)+'" x2="'+tx.toFixed(1)+'" y1="'+Tp+'" y2="'+(Hd-Bt)+'"/>';}
   s+='</g>';
-  s+='<polygon class="band" points="'+[[ad,0.15],[x1,0.15]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+' '+[[x1,0.25],[ad,0.25]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+'"/>';
-  s+='<line class="goal" x1="'+X(ad).toFixed(1)+'" y1="'+Y(a0).toFixed(1)+'" x2="'+X(x1).toFixed(1)+'" y2="'+Y(g(x1,0.2)).toFixed(1)+'"/>';
+  if(WMETA)s+='<polygon class="band" points="'+[[ad,M0],[x1,M0]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+' '+[[x1,M1],[ad,M1]].map(function(p){return X(p[0]).toFixed(1)+","+Y(g(p[0],p[1])).toFixed(1);}).join(" ")+'"/>';
+  if(WMETA)s+='<line class="goal" x1="'+X(ad).toFixed(1)+'" y1="'+Y(a0).toFixed(1)+'" x2="'+X(x1).toFixed(1)+'" y2="'+Y(g(x1,(M0+M1)/2)).toFixed(1)+'"/>';
 
   if(E.length){
     var pts=E.map(function(x){return [X(x.d),Y(x.kg)];});
@@ -4728,7 +4384,7 @@ function chartSVG(E,tr){
     pts.forEach(function(p,i){s+='<circle class="pt'+(i===pts.length-1?' last':'')+'" data-i="'+i+'" cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(i===pts.length-1?5:3.5)+'"/>';});
     WCH={E:E,g:g,ad:ad,UN:UN};
     var lp=pts[pts.length-1];if(!WHZ)s+='<text class="lbl" x="'+Math.min(lp[0],Wd-R-40).toFixed(1)+'" y="'+(lp[1]-10).toFixed(1)+'" text-anchor="middle">'+kgs(Math.round(E[E.length-1].kg*10)/10)+' '+UN+'</text>';
-  }else{
+  }else if(BU!=null){
     s+='<circle class="base" cx="'+X(START).toFixed(1)+'" cy="'+Y(BU).toFixed(1)+'" r="4"/><text class="lbl" x="'+(X(START)+8).toFixed(1)+'" y="'+(Y(BU)-8).toFixed(1)+'">'+kgs(Math.round(BU*10)/10)+' '+UN+' (Tanita)</text>';
   }
   return s+'<rect class="hit" x="'+L+'" y="0" width="'+(Wd-L-R)+'" height="'+Hd+'" fill="transparent"/></svg>';
@@ -4736,7 +4392,7 @@ function chartSVG(E,tr){
 var WCH=null;
 function wTipH(i){var C=WCH;if(!C)return '';var x=C.E[i],d=x.d,pv=i>0?C.E[i-1]:null,dl=pv?Math.round((x.kg-pv.kg)*10)/10:null;
   var h='<b>'+DAYS[d.getDay()].n+' '+d.getDate()+' '+MES3[d.getMonth()]+'</b><span>'+kgs(Math.round(x.kg*10)/10)+' '+C.UN+(dl?' ('+(dl>0?'+':'')+kgs(dl)+')':'')+'</span>';
-  if(ddiff(d,C.ad)>=0)h+='<span>meta ese día: '+kgs(Math.round(C.g(d,0.15)*10)/10)+'–'+kgs(Math.round(C.g(d,0.25)*10)/10)+'</span>';
+  if(WMETA&&ddiff(d,C.ad)>=0)h+='<span>meta ese día: '+kgs(Math.round(C.g(d,WMETA[0])*10)/10)+'–'+kgs(Math.round(C.g(d,WMETA[1])*10)/10)+'</span>';
   return h;}
 chBind($("pgw"),"#wchart",wTipH);
 $("pgw").addEventListener("click",function(e){var b=e.target.closest("[data-whz]");if(!b)return;WHZ=+b.dataset.whz;try{localStorage.setItem("pvmui:whz",String(WHZ));}catch(er){}renderProgreso();});
@@ -5287,7 +4943,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.15-2b4e0f";
+var APPV="2026.12.15-e9d160";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -5485,7 +5141,7 @@ $("hero").addEventListener("click",function(e){
 });
 $("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
 /* repintar todo (sync, cambios de modo…) no debe mover la página: se guarda y se regresa el scroll */
-function renderAll(){var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
+function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
 /* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.
    Mientras escribes se esconde la barra (clase kb en <html>); al cerrar el teclado se reacomoda la vista y el campo que llenaste queda a la vista */
 (function(){
