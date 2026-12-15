@@ -83,7 +83,7 @@
    days:{
     lun:{com:{t:"Picadillo de res con papa",d:"1½ tazas de picadillo (≈ 90 g de res, 1 papa, zanahoria y calabacita), ½ taza de arroz rojo, ½ taza de frijoles de la olla y 2 tortillas."},
          cen:{t:"Tacos de tinga",d:"75 g de tinga de pollo en 5 tortillas de maíz. La cebolla y el jitomate de la tinga cuentan como verdura; 2 cditas de aceite para calentar las tortillas."}},
-    mar:{com:{t:"Arroz rojo con tinga y frijoles",d:"1 taza de arroz rojo, 90 g de tinga, ½ taza de frijoles y 2 tortillas. Seco y fácil de llevar al hospital."},
+    mar:{com:{t:"Arroz rojo con tinga y frijoles",d:"1 taza de arroz rojo, 90 g de tinga, ½ taza de frijoles y 2 tortillas. Seco y fácil de llevar."},
          cen:{t:"Papas con tinga",d:"2 papas en gajos del batch, 75 g de tinga, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
     mie:{com:{t:"Picadillo de res con papa",d:"La segunda porción: picadillo, ½ taza de arroz rojo, ½ taza de frijoles y 2 tortillas."},
          cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
