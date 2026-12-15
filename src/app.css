@@ -529,8 +529,8 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .recb{appearance:none;background:none;border:0;padding:0;margin:0;width:100%;display:flex;gap:10px;justify-content:space-between;text-align:left;color:inherit;font:inherit;cursor:pointer}
 .recb span:last-child{font-family:var(--mono);font-size:.8rem;white-space:nowrap}
 .hist .rec li span:last-child{white-space:normal;text-align:right}
-.ex-meta .hl{display:inline-flex;align-items:center;gap:4px;font-family:var(--body);font-size:.76rem;text-decoration:none;color:var(--gym);padding:2px 0;margin-left:auto}
-.ex-meta .hl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ex-meta .hl,.ex-lnks .hl{display:inline-flex;align-items:center;gap:4px;font-family:var(--body);font-size:.76rem;text-decoration:none;color:var(--gym);padding:2px 0;margin-left:auto}
+.ex-meta .hl svg,.ex-lnks .hl svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .recb::after{content:"";flex:none;align-self:center;width:7px;height:7px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:2px}
 
 /* aviso: esta ventana no tiene la cuenta */
@@ -830,7 +830,7 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .mtog .chv{display:inline-block;width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 6px;transition:transform .2s}
 .mtog[aria-expanded="true"] .chv{transform:rotate(-135deg);margin-bottom:-1px}
 .mrow[hidden]{display:none}
-.hl.mtog{margin-left:14px}
+.hl.mtog{margin-left:0}
 /* revisión de diseño (11 dic 2026): Historial y Músculos siempre juntos en su propia línea, alineados a la izquierda */
 .ex-meta::before{content:"";order:1;flex-basis:100%;height:0}
 .ex-meta .hl{order:2;margin-left:0;padding:4px 0}
@@ -1164,3 +1164,7 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .wkb{margin-top:8px;min-height:1.3em}
 .exchart .pt{transition:r .15s}
 .exchart .pt.on{r:6.5px}
+.ex-lnks{display:flex;gap:16px;flex-wrap:wrap}
+.ex-lnks .hl{margin-left:0}
+.ex-sug.up{border-left:0;padding:6px 10px;border-radius:9px;background:var(--ok-soft);font-size:.86rem;font-weight:600;justify-self:start}
+.ex-sug.up i{font-style:normal;color:var(--ok);margin-right:2px}
