@@ -1,0 +1,112 @@
+/* ===== generador de dieta (fase 2 de la app pública, paso 5, 15 dic 2026)
+   Calcula la meta de calorías y macros y arma 2 menús por semana con el banco de platillos (platillos.js).
+   Sin IA y sin azar: las mismas respuestas dan siempre el mismo plan. Todavía no lo usa la app (llega con la bienvenida).
+   Reglas (diseño aprobado por Marcos el 15 dic 2026):
+   - Gasto basal: Mifflin-St Jeor (Frankenfield 2005: la más exacta en adultos sanos).
+     Hombre 10·kg + 6.25·cm − 5·edad + 5; mujer igual − 161.
+   - Gasto del día = basal × factor de actividad por días de gym: 0–1 → 1.2, 2–3 → 1.375, 4–5 → 1.55, 6 → 1.725
+     (factores clásicos; son un punto de partida: cada 3 semanas se ajusta con la tendencia de peso).
+   - Ritmo: ganar músculo +0.5 % del peso por semana si entrena hace menos de 1 año, +0.25 % si más (Iraki 2019);
+     bajar grasa −0.5 % por semana (Helms 2014: 0.5–1 %); recomposición y mantener = gasto del día.
+     1 kg por semana ≈ 7 700 kcal → kcal diarias = % × peso × 1 100.
+   - Proteína: 1.6 g/kg (Morton 2018); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
+     IMC 25, para no inflarla. La proteína en polvo cuenta dentro.
+   - Grasa: 25 % de las kcal, nunca menos de 20 % (Thomas 2016, posición ACSM/AND/DC: 20–35 %). Carbohidratos: el resto.
+   - Límites que no se rompen: nunca por debajo del gasto basal; sin déficit con IMC < 18.5, embarazo o lactancia,
+     o SCOFF con 2 o más "sí" (en ese caso además sinNumeros: la app no muestra kcal ni peso); bajar máximo 1 %/semana.
+   - Menús: 2 por semana que se repiten (formato de Marcos). Cada menú = desayuno (+ pre-entreno si son 4 comidas)
+     + comida + cena, sin alérgenos ni alimentos excluidos. Las porciones se escalan con dos factores por menú: carne, pollo
+     y pescado (1–2.5 veces) y lo demás (0.4–1.6 veces; verduras y proteína en polvo quedan igual), para quedar a ±5 % de las kcal y en la
+     meta de proteína. Gramos redondeados a 5. Los 2 menús no repiten comida ni cena.
+   Entrada (o): {sexo:"h"|"m", edad, peso (kg), estatura (cm), nivel:0|1|2, dias:0–6, objetivo:"ganar"|"bajar"|"recomp"|"mantener",
+     comidas:3|4, polvo:true|false, alergias:[claves de ALG], fuera:[ids de ALIM o grupos g], embarazo:bool, scoff:0–5}
+   Salida: {bmr, get, kcal, p, l, h, ritmo (% por semana), sinNumeros, notas:[texto], menus:[{des,pre,com,cen,tot}],
+     faltan:[comida sin opción]}. Cada comida del menú: {id, n, ing:[[alimento, gramos]], k, p, l, h}; el menú lleva fp y fo. ===== */
+var GDI_ACT=[1.2,1.2,1.375,1.375,1.55,1.55,1.725];
+var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05;
+
+function genDieta(o,BP){
+  BP=BP||(typeof PLAT!=="undefined"?{PLAT:PLAT,ALIM:ALIM,platMac:platMac,platOk:platOk}:null);
+  var notas=[];
+  var peso=+o.peso,cm=+o.estatura,edad=+o.edad,h=o.sexo==="m";
+  var bmr=Math.round(10*peso+6.25*cm-5*edad+(h?-161:5));
+  var dias=Math.max(0,Math.min(6,Math.round(o.dias||0)));
+  var get=Math.round(bmr*GDI_ACT[dias]);
+  var imc=peso/Math.pow(cm/100,2);
+  var obj=["ganar","bajar","recomp","mantener"].indexOf(o.objetivo)>=0?o.objetivo:"mantener";
+  var sinNumeros=(o.scoff||0)>=2;
+  var sinDeficit=imc<18.5||!!o.embarazo||sinNumeros;
+  if(obj==="bajar"&&sinDeficit){obj="mantener";
+    notas.push(sinNumeros?"Por tus respuestas sobre la comida, el plan no lleva déficit ni números. Si te preocupa cómo comes, habla con un profesional de la salud."
+      :o.embarazo?"En embarazo o lactancia no se baja de peso: el plan queda en mantenimiento. Tu médico o nutriólogo ajusta las calorías."
+      :"Con IMC menor a 18.5 no se baja de peso: el plan queda en mantenimiento.");}
+  if(o.embarazo)notas.push("Embarazo o lactancia: revisa este plan con tu médico o nutriólogo antes de empezar.");
+  var ritmo=obj==="ganar"?((o.nivel||0)>=2?0.25:0.5):obj==="bajar"?-0.5:0;
+  ritmo=Math.max(-1,ritmo);
+  var kcal=Math.round(get+ritmo/100*peso*1100);
+  if(kcal<bmr){kcal=bmr;notas.push("Las calorías no bajan de tu gasto basal.");}
+  kcal=Math.round(kcal/10)*10;
+  var pRef=imc>=30?25*Math.pow(cm/100,2):peso;
+  var p=Math.round((ritmo<0?2.2:1.6)*pRef);
+  var l=Math.round(kcal*0.25/9),lMin=Math.round(kcal*0.20/9);
+  var hc=Math.max(0,Math.round((kcal-p*4-l*9)/4));
+
+  /* menús */
+  var al=o.alergias||[],fu=(o.fuera||[]).slice();
+  if(o.polvo===false)fu.push("proteina-polvo");
+  var ok=BP.PLAT.filter(function(pl){return BP.platOk(pl,al,fu);});
+  var DES=ok.filter(function(pl){return pl.t==="des";}),PRE=ok.filter(function(pl){return pl.t==="pre";}),
+      FU=ok.filter(function(pl){return pl.t==="fuerte";});
+  var faltan=[];
+  var cuatro=o.comidas!==3;
+  /* sin desayuno posible, un pre-entreno sirve de desayuno (pan, plátano, cacahuate) */
+  if(!DES.length&&PRE.length){DES=PRE.slice();notas.push("No hay licuado que puedas tomar: el desayuno es uno de los pre-entrenos.");}
+  if(!DES.length)faltan.push("desayuno");
+  if(cuatro&&!PRE.length)faltan.push("pre-entreno");
+  if(FU.length<2)faltan.push("comida y cena");
+  var menus=[];
+  /* dos factores por menú: fp para carne, pollo y pescado, y fo para todo lo demás. Verduras, condimentos y la proteína
+     en polvo (scoops enteros) no se escalan. Se resuelven para dar justo las kcal y la proteína de la meta; si se salen
+     de lo razonable se acotan (la proteína nunca baja de la porción original: pasarse de proteína no es problema). */
+  var GP={res:1,ave:1,pes:1},GF={ver:1,con:1,sup:1};
+  function fac(A,fp,fo){return GF[A.g]?1:GP[A.g]?fp:fo;}
+  function parte(pls){var t={pk:0,pp:0,ok:0,op:0,fk:0,fpp:0};pls.forEach(function(pl){if(pl)pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]/100;
+    if(GF[A.g]){t.fk+=A.k*g;t.fpp+=A.p*g;}else if(GP[A.g]){t.pk+=A.k*g;t.pp+=A.p*g;}else{t.ok+=A.k*g;t.op+=A.p*g;}});});return t;}
+  function plato(pl,fp,fo){if(!pl)return null;var r={id:pl.id,n:pl.n,ing:[],k:0,p:0,l:0,h:0};
+    pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]*fac(A,fp,fo);
+      g=g>=20?Math.round(g/5)*5:Math.round(g);r.ing.push([x[0],g]);
+      ["k","p","l","h"].forEach(function(c){r[c]+=A[c]*g/100;});});
+    ["k","p","l","h"].forEach(function(c){r[c]=Math.round(r[c]);});return r;}
+  function suma(xs){var t={k:0,p:0,l:0,h:0};xs.forEach(function(x){if(x)["k","p","l","h"].forEach(function(c){t[c]+=x[c];});});return t;}
+  function cl(v,r){return Math.max(r[0],Math.min(r[1],v));}
+  function arma(d,pr,co,ce){
+    var t=parte([d,pr,co,ce]),K=kcal-t.fk,P=p-t.fpp,det=t.pk*t.op-t.ok*t.pp,fp,fo;
+    if(Math.abs(det)>1e-9){fp=(K*t.op-t.ok*P)/det;fo=(t.pk*P-K*t.pp)/det;}else{fp=1;fo=1;}
+    fp=cl(fp,GDI_FP);fo=cl((K-fp*t.pk)/t.ok,GDI_ESC);
+    fp=Math.round(fp*20)/20;fo=Math.round(fo*20)/20;
+    var m={des:plato(d,fp,fo),pre:plato(pr,fp,fo),com:plato(co,fp,fo),cen:plato(ce,fp,fo),fp:fp,fo:fo};
+    m.tot=suma([m.des,m.pre,m.com,m.cen]);
+    var errK=Math.abs(m.tot.k-kcal)/kcal,faltaP=Math.max(0,p-m.tot.p)/p,faltaL=Math.max(0,lMin-m.tot.l)/lMin;
+    m.pts=errK+(errK>GDI_TOL?1:0)+faltaP*2+faltaL+Math.abs(fp-1)*0.05+Math.abs(fo-1)*0.05;
+    return m;}
+  if(!faltan.length){
+    var cand=[];
+    DES.forEach(function(d){(cuatro?PRE:[null]).forEach(function(pr){
+      if(pr&&pr.id===d.id)return;
+      FU.forEach(function(co){FU.forEach(function(ce){if(co.id===ce.id)return;
+        /* comida = platillo de comida si tiene c, cena igual; los sin c sirven para las dos */
+        if(co.c==="cen"||ce.c==="com")return;
+        cand.push(arma(d,pr,co,ce));});});});});
+    cand.sort(function(a,b){return a.pts-b.pts||(a.com.id+a.cen.id<b.com.id+b.cen.id?-1:1);});
+    var A=cand[0];
+    if(A){menus.push(A);
+      var B=cand.filter(function(m){return m.com.id!==A.com.id&&m.cen.id!==A.cen.id&&m.com.id!==A.cen.id&&m.cen.id!==A.com.id;})[0];
+      if(B)menus.push(B);else faltan.push("segundo menú");}
+    else faltan.push("comida y cena");
+  }
+  menus.forEach(function(m){delete m.pts;
+    if(Math.abs(m.tot.k-kcal)/kcal>GDI_TOL)notas.push("Un menú no llega a ±5 % de tus calorías con las porciones posibles: revisa con un nutriólogo.");
+    if(m.tot.p<p*0.9)notas.push("Un menú queda abajo de tu meta de proteína"+(o.polvo===false?" (sin proteína en polvo cuesta más llegar).":"."));});
+  notas=notas.filter(function(x,i){return notas.indexOf(x)===i;});
+  return {bmr:bmr,get:get,kcal:kcal,p:p,l:l,h:hc,ritmo:ritmo,sinNumeros:sinNumeros,objetivo:obj,notas:notas,menus:menus,faltan:faltan};}
+if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_ACT:GDI_ACT,GDI_ESC:GDI_ESC,GDI_FP:GDI_FP,GDI_TOL:GDI_TOL};
