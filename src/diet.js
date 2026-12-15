@@ -322,7 +322,11 @@
       VL:{des:"8:15",pre:"11:45",com:"14:00",cen:"20:00"},
       VV:{des:"8:15",com:"14:00",pre:"16:00",cen:"19:30"},
       VS:{des:"8:15",pre:"11:45",com:"14:00",cen:"20:45"},
-      VD:{des:"8:30",com:"14:00",pre:"17:30",cen:"20:30"}
+      VD:{des:"8:30",com:"14:00",pre:"17:30",cen:"20:30"},
+      /* primavera 2027 (11 ene – 7 may): PL lun/mié, PM mar/jue (Campos en el hospital), PV viernes */
+      PL:{des:"7:15",pre:"9:50",com:"12:50",cen:"19:30"},
+      PM:{des:"6:20",pre:"13:05",com:"15:40",cen:"21:00"},
+      PV:{des:"7:15",pre:"8:45",com:"12:00",cen:"19:00"}
     },
     HNOTE:{
       LM:{pre:"después de Cirugía, 75 min antes del gym",com:"post-entreno, con la creatina",cen:"antes de Gastro"},
@@ -333,9 +337,12 @@
       VL:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno",com:"comida familiar: sirve tu plato con la guía"},
       VV:{des:"antes de irte al rancho a las 9:00",com:"comida familiar, de regreso del rancho",pre:"1 h antes del gym de las 17:00",cen:"post-entreno"},
       VS:{des:"también es tu pre-entreno: gym a las 10:00",pre:"post-entreno, antes de irte con tus abuelos",com:"con tus abuelos: sirve tu plato con la guía",cen:"de regreso a casa"},
-      VD:{com:"comida familiar: sirve tu plato con la guía"}
+      VD:{com:"comida familiar: sirve tu plato con la guía"},
+      PL:{des:"antes de Neurología",pre:"al salir de Neurología, 70 min antes del gym",com:"post-entreno"},
+      PM:{des:"antes de irte al hospital: no comes nada hasta la 1",pre:"al salir del hospital, en el camino: la leche en cajita de 250 ml (ultrapasteurizada, aguanta sin refri)",com:"entre Obstetricia y Nefrología: caliéntala en el micro. Es tu comida antes del gym",cen:"post-entreno"},
+      PV:{pre:"75 min antes del gym",com:"post-entreno",cen:"al salir de Dermatología"}
     },
-    HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"}},
+    HNAME:{S:{pre:"Merienda"},D:{pre:"Merienda"},VL:{pre:"Merienda"},VS:{pre:"Merienda"},VD:{pre:"Merienda"},PM:{pre:"Para el camino"}},
     /* Un menú = UN día literal (licuado, pre-entreno, 1 comida y 1 cena) que se repite igual (aclarado por Marcos el 12 dic 2026).
        Cada semana 2 menús distintos, 4 + 3 (elegido por Marcos): el primero del domingo en la noche al miércoles (batch del domingo, h1:
        3 comidas y 4 cenas) y el segundo de jueves a sábado (cocina del miércoles, h2: 3 comidas y 3 cenas). La comida del domingo es la familiar.
