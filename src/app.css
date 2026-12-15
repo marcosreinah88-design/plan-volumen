@@ -1156,3 +1156,5 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .basics li{line-height:1.45}
 .basics{display:grid;gap:4px}
 .pill[hidden]{display:none}
+.tlpast{appearance:none;background:none;border:0;color:var(--gym);font-weight:600;font-size:.88rem;padding:4px 0 8px;cursor:pointer;justify-self:start}
+.wsl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.wsl .okc svg{width:16px;height:16px;stroke:var(--ok);fill:none;stroke-width:2.4}
