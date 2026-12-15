@@ -177,6 +177,8 @@ function sanDoc(k,v){
     ["w","ml","ss","se","lt","med","gc"].forEach(function(f){if(o[f]!=null&&typeof o[f]!=="number"&&typeof o[f]!=="boolean")delete o[f];});
     if(o.rod!=null&&!(typeof o.rod==="number"&&o.rod===Math.floor(o.rod)&&o.rod>=0&&o.rod<=10))delete o.rod;
     if(o.fin!=null&&o.fin!==0&&o.fin!==1)delete o.fin;
+    /* molestia 0–10 por zona (fase 2, paso 7): solo zonas de la biblioteca */
+    if(o.zd!=null){if(!obj(o.zd))delete o.zd;else{Object.keys(o.zd).forEach(function(q){var v=o.zd[q];if(!/^(rod|hom|lum|cod|mun)$/.test(q)||!(typeof v==="number"&&v===Math.floor(v)&&v>=0&&v<=10))delete o.zd[q];});if(!Object.keys(o.zd).length)delete o.zd;}}
     if(o.og!=null&&o.og!==0&&o.og!==1)delete o.og;
     if(o.cf!=null&&!(typeof o.cf==="number"&&o.cf===Math.floor(o.cf)&&o.cf>=0&&o.cf<=20))delete o.cf;
     /* comí otra cosa (13 dic 2026): oc[comida] = 0 nada, 1 chica, 2 normal, 3 grande */
@@ -259,7 +261,7 @@ function mergeDay(a,b){
   if(!out.ss&&ol.ss){out.ss=ol.ss;if(ol.se)out.se=ol.se;}
   else if(out.ss&&ol.ss&&ol.ss<out.ss)out.ss=ol.ss;
   if(ol.lt&&(!out.lt||ol.lt>out.lt))out.lt=ol.lt;
-  if(!out.med&&ol.med)out.med=ol.med;if(!out.gc&&ol.gc)out.gc=ol.gc;if(out.rod==null&&ol.rod!=null)out.rod=ol.rod;if(out.fin==null&&ol.fin!=null)out.fin=ol.fin;if(out.og==null&&ol.og!=null)out.og=ol.og;
+  if(!out.med&&ol.med)out.med=ol.med;if(!out.gc&&ol.gc)out.gc=ol.gc;if(out.rod==null&&ol.rod!=null)out.rod=ol.rod;if(out.zd==null&&ol.zd!=null)out.zd=ol.zd;if(out.fin==null&&ol.fin!=null)out.fin=ol.fin;if(out.og==null&&ol.og!=null)out.og=ol.og;
   out._t=Math.max(a._t||0,b._t||0);
   return out;
 }
@@ -1146,8 +1148,8 @@ function renderEntreno(){
     var lastH=lastS.length?'<p class="ex-last">La vez pasada ('+(uk?'kg':'lb')+'): <b>'+lastS.map(function(s){return kgs(uk?lb2kg(s[0],false):s[0])+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
     return '<article class="ex'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'"><img src="'+exImg(e,0)+'" alt=""><img src="'+exImg(e,1)+'" alt=""><span class="num">'+(i+1)+'</span></button>'+
       '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+e.sr+'</span><span>· '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'</div>'+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+(sug.s||sug.t)+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk))+
-      noteH(e,id,lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro?'':altH(e))+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+'<div class="sets">'+setsH+'</div></article>';
-  }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"");
+      noteH(e,id,lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro?'':altH(e))+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(ro?'':cjBtn(id))+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+'<div class="sets">'+setsH+'</div></article>';
+  }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"")+zdCards();
   updWoStats();sessBox();
   var pc=$("wdays").querySelector('[aria-pressed="true"]');if(pc){var w=$("wdays");w.scrollLeft=pc.offsetLeft-(w.clientWidth-pc.offsetWidth)/2;}
 }
