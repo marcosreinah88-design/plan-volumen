@@ -23,7 +23,9 @@ var NIA_F={
 var NIA_NO_AL={gluten:["gluten","trigo","avena","cebada","centeno","pan","pasta","tortilla de harina"],crustaceos:["crustáceo","camarón","jaiba","langosta"],
   huevo:["huevo"],pescado:["pescado","atún","salmón","sardina","tilapia"],cacahuate:["cacahuate","crema de cacahuate"],soya:["soya","soja"],
   leche:["leche","lácteo","yogur","queso","crema","mantequilla","suero de leche"],nueces:["nuez","almendra","pistache","avellana"],sulfitos:["sulfito","vino"]};
-var NIA_NO_FU={res:["res","bistec","carne molida"],ave:["pollo","pavo"],pes:["pescado","atún","salmón"],lac:["leche","lácteo","yogur","queso","crema"],leg:["frijol","lenteja","garbanzo"]};
+var NIA_NO_FU={res:["res","bistec","carne molida"],ave:["pollo","pavo"],pes:["pescado","atún","salmón","tilapia","camarón"],lac:["leche","lácteo","yogur","queso","crema"],leg:["frijol","lenteja","garbanzo","tofu"],cdo:["cerdo","lomo"],hue:["huevo"]};
+/* huevo y cerdo (grupos nuevos del 17 dic 2026) viajan como "res": el servidor solo usa verdura, fruta, leguminosas y azúcar */
+var NIA_G={hue:"res",cdo:"res"};
 var NIA_C=["des","pre","com","cen"];
 
 /* envío para la función (puro: lo usan las pruebas). D = genDieta() guardado en el perfil, r = respuestas de la bienvenida */
@@ -35,7 +37,7 @@ function niaPayload(D,r,BP){
   if(r.polvo===false)add(["proteína en polvo"]);
   var cuatro=D.menus.some(function(m){return !!m.pre;});
   function com(x){if(!x)return null;
-    return {n:x.n,ing:x.ing.map(function(g){var A=BP.ALIM[g[0]];return [A?A.n:String(g[0]),g[1],A?A.g:"con",A?Math.round(A.k*g[1]/100):0];}),k:x.k,p:x.p,l:x.l,h:x.h};}
+    return {n:x.n,ing:x.ing.map(function(g){var A=BP.ALIM[g[0]];return [A?A.n:String(g[0]),g[1],A?(NIA_G[A.g]||A.g):"con",A?Math.round(A.k*g[1]/100):0];}),k:x.k,p:x.p,l:x.l,h:x.h};}
   return {v:1,obj:D.objetivo,meta:{k:D.kcal,p:D.p,l:D.l,h:D.h},comidas:cuatro?4:3,no:no,
     menus:D.menus.slice(0,2).map(function(m){var o={};NIA_C.forEach(function(c){if(c==="pre"&&!cuatro)return;o[c]=com(m[c]);});return o;})};}
 function niaHuella(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+"-"+s.length;}

@@ -1,6 +1,6 @@
 /* ===== generador de dieta (fase 2 de la app pública, paso 5, 15 dic 2026)
    Calcula la meta de calorías y macros y arma 2 menús por semana con el banco de platillos (platillos.js).
-   Sin IA y sin azar: las mismas respuestas dan siempre el mismo plan. Todavía no lo usa la app (llega con la bienvenida).
+   Sin IA y sin azar: las mismas respuestas (y la misma semilla) dan siempre el mismo plan. Todavía no lo usa la app (llega con la bienvenida).
    Reglas (diseño aprobado por Marcos el 15 dic 2026):
    - Gasto basal: Mifflin-St Jeor (Frankenfield 2005: la más exacta en adultos sanos).
      Hombre 10·kg + 6.25·cm − 5·edad + 5; mujer igual − 161.
@@ -19,11 +19,12 @@
      y pescado (1–2.5 veces) y lo demás (0.4–1.6 veces; verduras y proteína en polvo quedan igual), para quedar a ±5 % de las kcal y en la
      meta de proteína. Gramos redondeados a 5. Los 2 menús no repiten comida ni cena.
    Entrada (o): {sexo:"h"|"m", edad, peso (kg), estatura (cm), nivel:0|1|2, dias:0–6, objetivo:"ganar"|"bajar"|"recomp"|"mantener",
-     comidas:3|4, polvo:true|false, alergias:[claves de ALG], fuera:[ids de ALIM o grupos g], embarazo:bool, scoff:0–5}
+     comidas:3|4, polvo:true|false, alergias:[claves de ALG], fuera:[ids de ALIM o grupos g], embarazo:bool, scoff:0–5,
+     semilla: número (opcional; cambia qué platillos salen)}
    Salida: {bmr, get, kcal, p, l, h, ritmo (% por semana), sinNumeros, notas:[texto], menus:[{des,pre,com,cen,tot}],
      faltan:[comida sin opción]}. Cada comida del menú: {id, n, ing:[[alimento, gramos]], k, p, l, h}; el menú lleva fp y fo. ===== */
 var GDI_ACT=[1.2,1.2,1.375,1.375,1.55,1.55,1.725];
-var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05;
+var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05,GDI_K=[4,3,10];
 
 function genDieta(o,BP){
   BP=BP||(typeof PLAT!=="undefined"?{PLAT:PLAT,ALIM:ALIM,platMac:platMac,platOk:platOk}:null);
@@ -57,6 +58,16 @@ function genDieta(o,BP){
   var ok=BP.PLAT.filter(function(pl){return BP.platOk(pl,al,fu);});
   var DES=ok.filter(function(pl){return pl.t==="des";}),PRE=ok.filter(function(pl){return pl.t==="pre";}),
       FU=ok.filter(function(pl){return pl.t==="fuerte";});
+  /* con más de 100 platillos no se prueban todas las combinaciones: se escogen unos cuantos de cada tiempo con la semilla
+     (o.semilla, número; la misma semilla da el mismo plan y otra semilla da otros platillos) y máximo 3 comidas/cenas con
+     la misma proteína principal, para que haya variedad. */
+  var sem=String(Math.floor(+o.semilla||0));
+  function hs(x){var h=2166136261;for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
+  function prin(pl){var b=null,bp=-1;pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],q=A.p*x[1];if(q>bp){bp=q;b=A.g==="leg"||A.g==="lac"||A.g==="cer"?A.g:x[0];}});return b;}
+  function elige(xs,k,tope){var o2=xs.slice().sort(function(a,b){return hs(sem+"|"+a.id)-hs(sem+"|"+b.id)||(a.id<b.id?-1:1);}),r=[],c={};
+    o2.forEach(function(pl){if(r.length>=k)return;var q=prin(pl);if(tope&&(c[q]||0)>=tope)return;c[q]=(c[q]||0)+1;r.push(pl);});
+    o2.forEach(function(pl){if(r.length<k&&r.indexOf(pl)<0)r.push(pl);});return r;}
+  DES=elige(DES,GDI_K[0]);PRE=elige(PRE,GDI_K[1]);FU=elige(FU,GDI_K[2],3);
   var faltan=[];
   var cuatro=o.comidas!==3;
   /* sin desayuno posible, un pre-entreno sirve de desayuno (pan, plátano, cacahuate) */
@@ -109,4 +120,4 @@ function genDieta(o,BP){
     if(m.tot.p<p*0.9)notas.push("Un menú queda abajo de tu meta de proteína"+(o.polvo===false?" (sin proteína en polvo cuesta más llegar).":"."));});
   notas=notas.filter(function(x,i){return notas.indexOf(x)===i;});
   return {bmr:bmr,get:get,kcal:kcal,p:p,l:l,h:hc,ritmo:ritmo,sinNumeros:sinNumeros,objetivo:obj,notas:notas,menus:menus,faltan:faltan};}
-if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_ACT:GDI_ACT,GDI_ESC:GDI_ESC,GDI_FP:GDI_FP,GDI_TOL:GDI_TOL};
+if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI_ACT:GDI_ACT,GDI_ESC:GDI_ESC,GDI_FP:GDI_FP,GDI_TOL:GDI_TOL};

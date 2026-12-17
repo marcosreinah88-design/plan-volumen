@@ -5,7 +5,7 @@
 var fs=require("fs"),path=require("path");
 var P=require("../src/platillos.js");
 var diet=fs.readFileSync(path.join(__dirname,"../src/diet.js"),"utf8");
-var G=["cer","leg","ver","fru","lac","res","ave","pes","gra","azu","con","sup"];
+var G=["cer","leg","ver","fru","lac","res","ave","pes","hue","cdo","gra","azu","con","sup"];
 var n=0,fallas=[];
 function ok(c,msg){n++;if(!c)fallas.push(msg);}
 
@@ -29,11 +29,28 @@ P.PLAT.forEach(function(p){var t=p.id||"(sin id)";
   ok(p.ing.length>0&&p.ing.every(function(x){return P.ALIM[x[0]]&&x[1]>0;}),t+": ingrediente desconocido o sin gramos");
   ok(p.esc.every(function(k){return p.ing.some(function(x){return x[0]===k;});}),t+": esc con algo que no lleva");
   ok(p.t!=="fuerte"||p.esc.length>0,t+": un plato fuerte necesita algo que escalar");
-  var m=P.platMac(p);["k","p","l","h"].forEach(function(c,i){ok(Math.abs(m[c]-p.aud[i])<=2,t+": "+c+" da "+m[c]+" y la auditoría "+p.aud[i]);});
+  var m=P.platMac(p);
+  if(p.pub){
+    /* platillos para otros usuarios: sin auditoría ni menú de Marcos; las cuentas salen de ALIM (cada alimento con fuente).
+       Porciones razonables para escalar: desayuno 300–700 kcal, pre-entreno 200–450, comida/cena 400–900 con 25 g de proteína o más. */
+    ok(!p.aud&&!p.mx&&!p.c,t+": un platillo pub no lleva aud, mx ni c");
+    var R={des:[300,700],pre:[200,450],fuerte:[400,900]}[p.t];
+    ok(R&&m.k>=R[0]&&m.k<=R[1],t+": "+m.k+" kcal fuera de "+(R||[]).join("–"));
+    ok(p.t!=="fuerte"||m.p>=25,t+": comida/cena con menos de 25 g de proteína");
+    ok(m.l*9<=m.k*0.45,t+": más de 45 % de grasa");
+  }else{
+  ["k","p","l","h"].forEach(function(c,i){ok(Math.abs(m[c]-p.aud[i])<=2,t+": "+c+" da "+m[c]+" y la auditoría "+p.aud[i]);});
   var key=p.mx.split(".")[0];ok(new RegExp("(D2\\."+key+"=|\\b"+key+":[\\[{])").test(diet),t+": "+p.mx+" no está en diet.js");
-  /* nada de lo que Marcos no come (regla 4) en sus platillos */
+  /* nada de lo que Marcos no come (regla 4) en sus platillos (los pub sí pueden: aprobado por Marcos el 17 dic 2026) */
   ok(!/huevo|aguacate|camote|garbanzo|lechuga|hotcake|albóndiga|burrito/i.test(p.n+" "+p.ing.map(function(x){return P.ALIM[x[0]].n;}).join(" ")),t+": trae algo que Marcos no come");
+  }
+  /* sin nombres repetidos */
+  ok(P.PLAT.filter(function(q){return q.n===p.n;}).length===1,t+": nombre repetido");
 });
+/* con cada alergia quedan al menos 2 desayunos, 2 pre-entrenos y 10 comidas/cenas */
+Object.keys(P.ALG).forEach(function(a){var c=function(t){return P.PLAT.filter(function(p){return p.t===t&&P.platOk(p,[a],[]);}).length;};
+  ok(c("des")>=2&&c("pre")>=2&&c("fuerte")>=10,"sin "+a+": faltan platillos");});
+ok(P.PLAT.filter(function(p){return p.t==="des"&&P.platOk(p,["leche","gluten","cacahuate"],[]);}).length>=2,"sin leche, gluten ni cacahuate: faltan desayunos");
 /* escalar 1.3 sube kcal y no toca la proteína de la carne */
 var ch=P.PLAT.filter(function(p){return p.id==="chili-arroz";})[0];
 ok(P.platMac(ch,1.3).k>P.platMac(ch).k,"escalar no sube kcal");
