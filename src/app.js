@@ -1580,6 +1580,8 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     h+=more("cminter","Cambiar un alimento por otro (intercambios)",hi);
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
   }
+  /* nutriólogo IA (paso 8): solo dieta de la bienvenida; niaHTML() da "" si no aplica */
+  if(cmSeg==="num"&&V.gen)h+=niaHTML();
   /* dieta generada sin menús (alergias sin platillos todavía) */
   if(V.vacio)h='<div class="card"><p>Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p></div>';
   $("cmbody").innerHTML=h;
