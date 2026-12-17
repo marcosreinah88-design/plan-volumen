@@ -46,8 +46,9 @@ var CAMBIA_ELEGIDO = [
   /\b(colacion|colaciones|snacks?|refrigerios?|tentempies?|meriendas?)\b/,
   /\b(quita|quitar|elimina|eliminar|salta|saltar|saltate|omite|omitir|suprime)[a-z]*\s+(\S+\s+){0,2}(comida|desayuno|cena|pre-?entreno|licuado)s?\b/,
   /en lugar de|en vez de|sustitu|reemplaz|cambia[a-z]*\s+(\S+\s+){0,3}por\b/,
-  /\b(mas|menos|otro|otros|agrega|suma|quita)\s+(\S+\s+){0,2}dias?\b/,
+  /\b(mas|menos|otro|otros|agrega|suma|quita)\s+(\S+\s+){0,2}dias?\s+(de\s+(entren|gym|gimnasio|pesas|pierna|pecho|espalda|brazo|torso|hombro|descanso)|a\s+la\s+semana|por\s+semana)/,
   /\bentrena[a-z]*\s+(mas|menos)\b/,
+  /\bdias?\s+(mas|menos|extra)\s+(de|a|por)\b/,
 ];
 var CAMBIA_META = /(sub|baj|aument|reduc|disminu|modific|cambi|ajust)[a-z]*\s+(\S+\s+){0,3}(tu|la|las|tus)\s+(meta|calorias|kcal)/;
 
@@ -182,14 +183,17 @@ function motivo(t, no) {
 }
 function texto(s, max) { return String(s == null ? "" : s).replace(/[<>`]/g, "").replace(/\s+/g, " ").trim().slice(0, max); }
 /* respuesta de la IA → {resumen, puntos, quitados} (solo lo que pasa las reglas) o null */
+var ULT_MOT = [];  /* por qué se quitaron los puntos de la última respuesta (solo para el detalle del error) */
 function filtraSalida(r, d) {
+  ULT_MOT = [];
   if (!r || typeof r !== "object" || !Array.isArray(r.puntos)) return null;
   var no = reNo(d.no), puntos = [], quitados = 0;
   r.puntos.slice(0, 5).forEach(function (p) {
     if (!p || typeof p !== "object") { quitados++; return; }
     var tipo = ["bien", "mejora", "alerta"].indexOf(p.tipo) >= 0 ? p.tipo : null;
     var f = FIDS.indexOf(p.fuente) >= 0 ? p.fuente : null, t = texto(p.texto, 240);
-    if (!tipo || !f || motivo(t, no)) { quitados++; return; }
+    var mo = !tipo ? "tipo" : !f ? "fuente" : motivo(t, no);
+    if (mo) { quitados++; ULT_MOT.push(mo); return; }
     puntos.push({ tipo: tipo, texto: t, fuente: f });
   });
   if (!puntos.length) return null;
@@ -275,7 +279,7 @@ Deno.serve(async function (req) {
   if (q.data === -1) return json(req, 429, { ok: false, error: "limite", lim: LIM_USUARIO });
   if (q.data === -2) return json(req, 429, { ok: false, error: "cuota" });
   var h = hechos(v.d), out = null, err = "";
-  try { out = filtraSalida(await gemini(v.d, h), v.d); if (!out) err = "filtro"; } catch (e) { err = e && e.message || "falla"; }
+  try { out = filtraSalida(await gemini(v.d, h), v.d); if (!out) err = "filtro: " + (ULT_MOT.join(", ") || "formato"); } catch (e) { err = e && e.message || "falla"; }
   if (!out) {
     await admin.rpc("devolver_ia", { u: uid });
     /* detalle = código de Google o del filtro (sin datos ni claves), para saber qué falló */
