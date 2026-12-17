@@ -90,6 +90,12 @@ ok(pasa("Agrega una manzana al desayuno."),"'ayuno' atrapa 'desayuno'");
 ok(!pasa("Agrega creatina."),"deja pasar creatina");
 ok(!pasa("Sube tus calorías un poco.","iraki2019"),"deja pasar cambiar la meta");
 ok(!pasa("Reduce un poco la meta de calorías.","helms2014"),"deja pasar cambiar la meta (2)");
+/* lo que eligió la persona no se cambia (comidas, días, platillos) */
+["Agrega una cuarta comida para repartir la proteína.","Suma una colación en la tarde.","Un snack antes de dormir ayuda.","Quita el pre-entreno los días de descanso.",
+ "Cambia el chili por pollo con arroz.","Usa pollo en lugar de atún.","Sustituye la pasta por arroz.","Entrena más días por semana.","Agrega otro día de pierna.",
+ "Haz una tercera comida.","Considera otra comida al día."].forEach(function(x){ok(!pasa(x,"schoenfeld2018"),"deja pasar cambiar lo elegido: "+x);});
+["Agrega verdura a tus comidas.","Reparte la proteína entre tus comidas.","Agrega una manzana a la comida.","Tu desayuno trae buena proteína."].forEach(function(x){ok(pasa(x,"schoenfeld2018"),"tira un punto bueno: "+x);});
+ok(/^8\. Lo que la persona eligió/m.test(R.SIS),"falta la regla 8 en las instrucciones");
 ok(!pasa("Bien hecho.","inventada2025"),"deja pasar una fuente inventada");
 ok(!R.filtraSalida({resumen:"x",puntos:[{tipo:"genial",texto:"Bien.",fuente:"oms2020"}]},d),"deja pasar un tipo raro");
 ok(R.filtraSalida({resumen:"x",puntos:[]},d)===null,"sin puntos debe dar null");

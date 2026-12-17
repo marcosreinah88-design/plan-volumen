@@ -14,6 +14,7 @@ var maxSobra=0;
 
 DIAS.forEach(function(d){MIN.forEach(function(mi){NIV.forEach(function(nv){LUG.forEach(function(L){ZON.forEach(function(z){ENF.forEach(function(en){
   var o={dias:d,min:mi,nivel:nv,lugar:L.lugar,extra:L.extra,zonas:z,enfasis:en,desde:"2027-01-04"};
+  if(corridas%3)o.semilla=corridas;  /* 2 de cada 3 con semilla: las reglas se cumplen igual */
   var tag=JSON.stringify(o);
   var r=G.genRutina(o,B);corridas++;
   var eq=L.lugar==="casa"?B.EJEQ.casa.concat(L.extra||[]):B.EJEQ.gym;
@@ -83,6 +84,10 @@ var r5=gen({dias:9,min:500,nivel:7,lugar:"luna"});
 ok(Object.keys(r5.dias).length===6&&Object.keys(r5.dias).every(function(k){return r5.dias[k].min<=120;}),"valores fuera de rango se acotan");
 var r6=gen({dias:6,min:90,nivel:2,lugar:"gym",enfasis:"Bíceps"}),r7=gen({dias:6,min:90,nivel:2,lugar:"gym"});
 ok(r6.vol["Bíceps"]>r7.vol["Bíceps"],"énfasis en bíceps debe subir sus series");
+/* la semilla cambia ejercicios equivalentes y repetirla da lo mismo */
+var s1=gen({dias:4,min:60,nivel:1,lugar:"gym",semilla:1}),s2=gen({dias:4,min:60,nivel:1,lugar:"gym",semilla:2});
+ok(JSON.stringify(s1)!==JSON.stringify(s2),"otra semilla debe dar otros ejercicios");
+ok(JSON.stringify(gen({dias:4,min:60,nivel:1,lugar:"gym",semilla:1}))===JSON.stringify(s1),"misma semilla, misma rutina");
 
 if(fallas.length){console.error("FALLAS ("+fallas.length+" de "+n+"):\n - "+fallas.join("\n - "));process.exit(1);}
 console.log("gen-rutina: "+corridas+" combinaciones, "+n+" revisiones, todo bien (máximo sobre la meta: "+maxSobra+" series)");
