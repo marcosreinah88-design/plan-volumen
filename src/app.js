@@ -1469,7 +1469,9 @@ var MUSX=[
  ["dominadas",["lat"],["bic","rom"]],["fondos",["pec"],["tri","dA"]],["aductores",["adu"],[]]];
 function musOf(e){var s=String(e.n).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
   /* el orden importa: lo más específico va primero */
-  var best=null;MUSX.forEach(function(m){if(s.indexOf(m[0])===0&&(!best||m[0].length>best[0].length))best=m;});return best?{p:best[1],s:best[2]}:null;}
+  var best=null;MUSX.forEach(function(m){if(s.indexOf(m[0])===0&&(!best||m[0].length>best[0].length))best=m;});if(best)return {p:best[1],s:best[2]};
+  /* ejercicios de la biblioteca (rutinas de la bienvenida) que no están en MUSX: sus músculos de EJX */
+  var b=null;if(e.id&&typeof EJX!=="undefined")EJX.some(function(x){if(x.id===e.id){b=x;return true;}return false;});return b?{p:b.m.slice(),s:b.s.slice()}:null;}
 /* mitad izquierda de cada figura; la derecha es su espejo */
 var MUSF={trpF:"M45,30 L36,38 L45,37 Z",dL:"M31,37 C23,38 20,47 21,55 L26,53 C26,47 28,41 34,38 Z",dA:"M34,38 C28,41 26,47 26,53 L30,54 C32,48 35,43 38,39 Z",
  pecS:"M38,39 L49,38 L49,45 C44,45 39,46 33,49 C34,45 36,41 38,39 Z",pec:"M33,49 C39,46 44,45 49,45 L49,58 C43,61 37,60 31,55 Z",
