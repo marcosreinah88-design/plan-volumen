@@ -208,11 +208,15 @@ async function gemini(d, h) {
   var mods = (Deno.env.get("GEMINI_MODELOS") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
   if (!mods.length) mods = MODELOS0;
   var ult = "";
+  /* por modelo, 3 intentos si Google responde 400 (opción que ese modelo no acepta): con esquema y razonamiento bajo,
+     solo con esquema, y solo JSON. El código valida igual la respuesta. */
+  var PRUEBAS = [{ esq: 1, raz: 1 }, { esq: 1, raz: 0 }, { esq: 0, raz: 0 }];
   for (var i = 0; i < mods.length; i++) {
-    for (var conEsquema = 1; conEsquema >= 0; conEsquema--) {
+    for (var t = 0; t < PRUEBAS.length; t++) {
       /* temperatura por defecto (1.0): Google pide no bajarla en Gemini 3; lo fijo lo dan el esquema y los filtros */
-      var gc = { responseMimeType: "application/json", maxOutputTokens: 2048, thinkingConfig: { thinkingLevel: "low" } };
-      if (conEsquema) gc.responseJsonSchema = ESQUEMA;
+      var gc = { responseMimeType: "application/json", maxOutputTokens: 2048 };
+      if (PRUEBAS[t].raz) gc.thinkingConfig = { thinkingLevel: "low" };
+      if (PRUEBAS[t].esq) gc.responseJsonSchema = ESQUEMA;
       var ac = new AbortController(), to = setTimeout(function () { ac.abort(); }, 45000);
       var r;
       try {
@@ -223,13 +227,18 @@ async function gemini(d, h) {
         });
       } catch (_e) { clearTimeout(to); ult = "tiempo"; break; }
       clearTimeout(to);
-      if (r.status === 400 && conEsquema) { ult = "400"; continue; }          // modelo sin esquema o sin thinkingLevel: otra vez sin esquema
-      if (r.status === 429) { ult = "cuota"; break; }                           // cuota de ese modelo: el siguiente
-      if (!r.ok) { ult = String(r.status); break; }
+      if (!r.ok) {
+        var em = "", msg = ""; try { var eo = (await r.json()).error || {}; em = String(eo.status || ""); msg = String(eo.message || ""); } catch (_e) { /* sin cuerpo */ }
+        console.log("gemini " + mods[i] + " prueba " + t + ": " + r.status + " " + em + " " + msg.slice(0, 200));
+        if (/api key/i.test(msg)) throw new Error("clave");                       // clave mala: ningún modelo va a servir
+        ult = r.status === 429 ? "cuota" : r.status + (em ? " " + em : "");
+        if (r.status === 400 && t < PRUEBAS.length - 1) continue;
+        break;                                                                    // 403/404/429/5xx: el siguiente modelo
+      }
       var j = await r.json();
       var txt = (((j.candidates || [])[0] || {}).content || {}).parts;
       txt = (txt || []).filter(function (p) { return p && typeof p.text === "string" && !p.thought; }).map(function (p) { return p.text; }).join("");
-      try { return JSON.parse(txt); } catch (_e) { ult = "json"; break; }
+      try { return JSON.parse(txt); } catch (_e) { ult = "json"; console.log("gemini " + mods[i] + ": respuesta sin JSON"); break; }
     }
   }
   throw new Error(ult || "falla");
@@ -257,7 +266,8 @@ Deno.serve(async function (req) {
   try { out = filtraSalida(await gemini(v.d, h), v.d); if (!out) err = "filtro"; } catch (e) { err = e && e.message || "falla"; }
   if (!out) {
     await admin.rpc("devolver_ia", { u: uid });
-    return json(req, 502, { ok: false, error: err === "cuota" ? "cuota" : "ia" });
+    /* detalle = código de Google o del filtro (sin datos ni claves), para saber qué falló */
+    return json(req, 502, { ok: false, error: err === "cuota" ? "cuota" : "ia", detalle: String(err).slice(0, 60) });
   }
   return json(req, 200, { ok: true, res: out, hechos: h, quedan: q.data });
 });
