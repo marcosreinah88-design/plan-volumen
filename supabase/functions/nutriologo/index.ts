@@ -219,7 +219,7 @@ function claveSecreta() {
   try { var k = JSON.parse(Deno.env.get("SUPABASE_SECRET_KEYS") || "{}"); if (k && k["default"]) return k["default"]; } catch (_e) { /* clave vieja */ }
   return Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") || "";
 }
-async function gemini(d, h) {
+async function gemini(d, h, extra) {
   var key = Deno.env.get("GEMINI_API_KEY"); if (!key) throw new Error("sin clave");
   var mods = (Deno.env.get("GEMINI_MODELOS") || "").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
   if (!mods.length) mods = MODELOS0;
@@ -239,7 +239,7 @@ async function gemini(d, h) {
         r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + mods[i] + ":generateContent", {
           method: "POST", signal: ac.signal,
           headers: { "content-type": "application/json", "x-goog-api-key": key },
-          body: JSON.stringify({ systemInstruction: { parts: [{ text: SIS }] }, contents: [{ role: "user", parts: [{ text: prompt(d, h) }] }], generationConfig: gc }),
+          body: JSON.stringify({ systemInstruction: { parts: [{ text: SIS }] }, contents: [{ role: "user", parts: [{ text: prompt(d, h) + (extra ? "\n" + extra : "") }] }], generationConfig: gc }),
         });
       } catch (_e) { clearTimeout(to); ult = "tiempo"; break; }
       clearTimeout(to);
@@ -279,7 +279,16 @@ Deno.serve(async function (req) {
   if (q.data === -1) return json(req, 429, { ok: false, error: "limite", lim: LIM_USUARIO });
   if (q.data === -2) return json(req, 429, { ok: false, error: "cuota" });
   var h = hechos(v.d), out = null, err = "";
-  try { out = filtraSalida(await gemini(v.d, h), v.d); if (!out) err = "filtro: " + (ULT_MOT.join(", ") || "formato"); } catch (e) { err = e && e.message || "falla"; }
+  try {
+    out = filtraSalida(await gemini(v.d, h), v.d);
+    /* si el filtro tiró todo (casi siempre por escribir un número, p. ej. "tus 3 comidas"), un segundo intento diciendo por qué */
+    if (!out) {
+      var m1 = ULT_MOT.slice();
+      out = filtraSalida(await gemini(v.d, h, "AVISO: tu respuesta anterior se descartó por: " + (m1.join(", ") || "formato") +
+        ". Escribe todo sin un solo dígito (di 'tus comidas', no cuántas) y cumple todas las reglas."), v.d);
+      if (!out) err = "filtro: " + (ULT_MOT.join(", ") || "formato");
+    }
+  } catch (e) { err = e && e.message || "falla"; }
   if (!out) {
     await admin.rpc("devolver_ia", { u: uid });
     /* detalle = código de Google o del filtro (sin datos ni claves), para saber qué falló */
