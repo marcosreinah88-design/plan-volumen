@@ -14,7 +14,7 @@
      y la app manda a un profesional (no lo inventa).
    - Progresión, semanas ligeras y modos de semana: los de la app (sugFor, bloques de 6 semanas, plan anti-abandono).
    Entrada (o): {dias:2–6, min:30–120, nivel:0 nunca|1 menos de 1 año|2 más de 1 año, lugar:"gym"|"casa", extra:["ban","dom"],
-     zonas:["rod",…], no:[ids], enfasis:"Bíceps"|…, desde:"AAAA-MM-DD"}
+     zonas:["rod",…], no:[ids], enfasis:"Bíceps"|…, desde:"AAAA-MM-DD", semilla: número opcional}
    Salida: {desde, dias:{lun:{t,min,ex:[{id,n,sr,rest,note,img}]},…}, ocu, sup, zonas, faltan:[{g,por:"equipo"|"nivel"|"zona"|"no"}],
      vol:{grupo:series}, cortos:[grupos que no llegan al piso por tiempo]}
    = la forma de PF.RUT que lee la app (paso 3). ===== */
@@ -38,6 +38,10 @@ function genRutina(o,BIB){
   var n=Math.max(2,Math.min(6,Math.round(o.dias||3))),mi=Math.max(30,Math.min(120,Math.round(o.min||60))),nv=[0,1,2].indexOf(o.nivel)>=0?o.nivel:0;
   var eq=o.lugar==="casa"?BIB.EJEQ.casa.concat((o.extra||[]).filter(function(k){return BIB.EJEQ.casaOpc.indexOf(k)>=0;})):BIB.EJEQ.gym.slice();
   var zonas=(o.zonas||[]).slice(),no=o.no||[];
+  /* o.semilla (opcional): entre ejercicios igual de buenos para el músculo, escoge con la semilla en vez del orden de la
+     biblioteca; así otra semilla da otros ejercicios equivalentes y la misma semilla da la misma rutina. */
+  var sem=o.semilla==null||!isFinite(+o.semilla)?null:String(Math.floor(+o.semilla));
+  function hs(x){var h=2166136261;for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
   var cap=Math.floor((mi-MIN_CAL)/MIN_SERIE);
   var ok=BIB.EJX.filter(function(e){return BIB.ejPuede(e,eq)&&(nv===2||e.nv===1)&&!e.z.some(function(z){return zonas.indexOf(z)>=0;})&&no.indexOf(e.id)<0;});
   function deGrupo(e,g){return e.m.some(function(k){return GR_MUS[g].indexOf(k)>=0;});}
@@ -60,7 +64,7 @@ function genRutina(o,BIB){
     /* primero básico (si el día no trae uno de ese grupo), luego lo no usado en la semana, luego el orden de la biblioteca;
        el énfasis en un grupo chico no mete básicos de otros músculos */
     function pts(e){return (e.t==="b"&&!tieneB?0:e.t==="b"?2:1)*10+(usados[e.id]?5:0)+(e.m[0]&&GR_MUS[g].indexOf(e.m[0])<0?3:0);}
-    c.sort(function(a,b){return pts(a)-pts(b)||BIB.EJX.indexOf(a)-BIB.EJX.indexOf(b);});
+    c.sort(function(a,b){return pts(a)-pts(b)||(sem==null?BIB.EJX.indexOf(a)-BIB.EJX.indexOf(b):hs(sem+"|"+a.id)-hs(sem+"|"+b.id)||BIB.EJX.indexOf(a)-BIB.EJX.indexOf(b));});
     return c[0];}
   /* rondas: en cada día, cada grupo de ese día que no llegue a su meta recibe un ejercicio (o más series del que ya tiene) */
   for(var ronda=0;ronda<4;ronda++){var algo=false;

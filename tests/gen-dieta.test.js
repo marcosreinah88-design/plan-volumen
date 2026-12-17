@@ -57,7 +57,7 @@ function revisa(o){
 ["h","m"].forEach(function(sx){[18,40,70].forEach(function(ed){[45,70,110,150].forEach(function(pe){[150,175,195].forEach(function(es){
   [0,2].forEach(function(nv){[0,3,6].forEach(function(di){["ganar","bajar","recomp","mantener"].forEach(function(ob){
     [3,4].forEach(function(co){[true,false].forEach(function(po){
-      revisa({sexo:sx,edad:ed,peso:pe,estatura:es,nivel:nv,dias:di,objetivo:ob,comidas:co,polvo:po});});});});});});});});});});
+      revisa({sexo:sx,edad:ed,peso:pe,estatura:es,nivel:nv,dias:di,objetivo:ob,comidas:co,polvo:po,semilla:corridas%2?corridas:undefined});});});});});});});});});});
 
 /* alergias solas y en pares, embarazo y SCOFF */
 var AL=Object.keys(P.ALG),base={sexo:"m",edad:28,peso:62,estatura:163,nivel:1,dias:4,objetivo:"bajar",comidas:4,polvo:true};
@@ -71,6 +71,21 @@ var s=revisa(Object.assign({},base,{scoff:2}));
 ok(s.sinNumeros&&s.objetivo==="mantener","SCOFF 2: sin números y sin déficit");
 var f=revisa(Object.assign({},base,{peso:42,estatura:165}));
 ok(f.objetivo==="mantener","IMC bajo: sin déficit");
+
+/* gustos, platillos que no quiere y semilla */
+function prin(id){var pl=PL[id],b=null,bp=-1;pl.ing.forEach(function(x){var A=P.ALIM[x[0]],q=A.p*x[1];if(q>bp){bp=q;b=A.g;}});return b;}
+["pes","cdo","hue","leg","res","ave"].forEach(function(g){
+  function cuenta(r){var c=0;r.menus.forEach(function(m){[m.com,m.cen].forEach(function(x){if(prin(x.id)===g)c++;});});return c;}
+  var n2=cuenta(revisa(Object.assign({},base,{gusta:[g],semilla:5}))),n0=cuenta(revisa(Object.assign({},base,{semilla:5})));
+  ok(n2>=1&&n2>=n0,"gusta "+g+": "+n2+" de 4 comidas/cenas con esa proteína (sin gustos: "+n0+")");});
+var r1=revisa(Object.assign({},base,{semilla:1})),ids1=[];r1.menus.forEach(function(m){ids1.push(m.des.id,m.com.id,m.cen.id);});
+var r2=revisa(Object.assign({},base,{semilla:1,noPlat:ids1}));
+r2.menus.forEach(function(m){[m.des,m.pre,m.com,m.cen].forEach(function(x){ok(ids1.indexOf(x.id)<0,"noPlat: salió "+x.id);});});
+/* comida y cena del mismo menú casi nunca con la misma proteína principal */
+var mis=0,tm=0;for(var sv=0;sv<40;sv++){revisa(Object.assign({},base,{semilla:sv})).menus.forEach(function(m){tm++;if(prin(m.com.id)===prin(m.cen.id))mis++;});}
+ok(mis<=tm*0.1,"comida y cena con la misma proteína en "+mis+" de "+tm+" menús");
+var dist=0;for(var sm=0;sm<10;sm++){var rr=revisa(Object.assign({},base,{semilla:sm}));if(JSON.stringify(rr.menus)!==JSON.stringify(r1.menus))dist++;}
+ok(dist>=8,"otra semilla casi nunca cambia los menús ("+dist+" de 10)");
 
 if(fallas.length){console.error("FALLAS ("+fallas.length+" de "+n+"):\n - "+fallas.join("\n - "));process.exit(1);}
 console.log("gen-dieta: "+corridas+" perfiles, "+n+" revisiones, todo bien. Con menú: "+conMenu+"; menús fuera de ±5 % (con aviso): "+fueraTol+".");
