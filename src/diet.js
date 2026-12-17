@@ -400,7 +400,7 @@
      trae DIETA, así que para él nada cambia. Si no hubo menús (alergias sin platillos), vacio:1 y Comida lo dice. ===== */
   function ngDe(D){
     if(!D||typeof D!=="object"||!Array.isArray(D.menus)||typeof ALIM==="undefined")return null;
-    var GN={res:"Proteína",ave:"Proteína",pes:"Proteína",lac:"Lácteos",sup:"Proteína",cer:"Cereales y tubérculos",leg:"Leguminosas",
+    var GN={res:"Proteína",ave:"Proteína",pes:"Proteína",hue:"Proteína",cdo:"Proteína",lac:"Lácteos",sup:"Proteína",cer:"Cereales y tubérculos",leg:"Leguminosas",
       ver:"Fruta y verdura",fru:"Fruta y verdura",gra:"Grasas y sazón",azu:"Grasas y sazón",con:"Grasas y sazón"};
     function okC(x){return x&&typeof x==="object"&&typeof x.n==="string"&&Array.isArray(x.ing)&&x.ing.every(function(y){return Array.isArray(y)&&ALIM[y[0]]&&typeof y[1]==="number"&&y[1]>0&&y[1]<3000;});}
     var MS=D.menus.filter(function(m){return m&&okC(m.des)&&okC(m.com)&&okC(m.cen)&&(m.pre==null||okC(m.pre));}).slice(0,2);

@@ -22,7 +22,7 @@ var BVSCOFF=["¿Te provocas el vómito porque te sientes incómodamente lleno o 
  "¿Has perdido más de 6 kg en los últimos 3 meses?","¿Crees que estás gordo o gorda aunque otras personas digan que estás muy delgado o delgada?",
  "¿Dirías que la comida domina tu vida?"];
 var BVZN={rod:"Rodilla",hom:"Hombro",lum:"Espalda baja",cod:"Codo",mun:"Muñeca"};
-var BVFU={res:"Res",ave:"Pollo y pavo",pes:"Pescado",lac:"Lácteos",leg:"Frijol"};
+var BVFU={res:"Res",cdo:"Cerdo",ave:"Pollo y pavo",pes:"Pescado y mariscos",hue:"Huevo",lac:"Lácteos",leg:"Frijol, lenteja, garbanzo y tofu"};
 
 function bvNeed(){
   try{var s=localStorage.getItem(BVK);if(s)return false;
