@@ -6,10 +6,11 @@
      Hombre 10·kg + 6.25·cm − 5·edad + 5; mujer igual − 161.
    - Gasto del día = basal × factor de actividad por días de gym: 0–1 → 1.2, 2–3 → 1.375, 4–5 → 1.55, 6 → 1.725
      (factores clásicos; son un punto de partida: cada 3 semanas se ajusta con la tendencia de peso).
-   - Ritmo: ganar músculo +0.5 % del peso por semana si entrena hace menos de 1 año, +0.25 % si más (Iraki 2019);
+   - Ritmo: ganar músculo +0.5 % del peso por semana si entrena hace menos de 1 año, +0.25 % si más (Iraki 2019;
+     Helms 2023: subir más rápido sumó sobre todo grasa, no músculo ni fuerza);
      bajar grasa −0.5 % por semana (Helms 2014: 0.5–1 %); recomposición y mantener = gasto del día.
      1 kg por semana ≈ 7 700 kcal → kcal diarias = % × peso × 1 100.
-   - Proteína: 1.6 g/kg (Morton 2018); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
+   - Proteína: 1.6 g/kg (Morton 2018; Nunes 2022, 62 estudios: el efecto aparece desde 1.6 g/kg en menores de 65); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
      IMC 25, para no inflarla. La proteína en polvo cuenta dentro.
    - Grasa: 25 % de las kcal, nunca menos de 20 % (Thomas 2016, posición ACSM/AND/DC: 20–35 %). Carbohidratos: el resto.
    - Límites que no se rompen: nunca por debajo del gasto basal; sin déficit con IMC < 18.5, embarazo o lactancia,

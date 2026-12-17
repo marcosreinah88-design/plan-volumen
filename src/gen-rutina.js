@@ -4,11 +4,13 @@
    Reglas (diseño aprobado por Marcos el 15 dic 2026):
    - División por días: 2–3 cuerpo completo; 4 torso/pierna; 5 torso/pierna + empuje/jalón/pierna; 6 empuje/jalón/pierna ×2.
      Así cada músculo sale 2 veces por semana (Schoenfeld 2016, frecuencia).
-   - Series por músculo a la semana: nunca 8–10, menos de 1 año 10–14, más de 1 año 12–18 (Schoenfeld 2017; Pelland 2024).
+   - Series por músculo a la semana: nunca 8–10, menos de 1 año 10–14, más de 1 año 12–18 (Schoenfeld 2017; Pelland 2024, 67 estudios: más series = más músculo con rendimientos que bajan;
+     contar 0.5 a los que solo ayudan es su método "fraccional", el que mejor ajustó).
      Se cuenta como en Progreso: 1 si el músculo es principal, 0.5 si solo ayuda. El generador apunta al número de abajo
      del rango (META) y el énfasis suma 3. Pantorrilla y abdomen, menos (META_CH).
    - Tiempo: ≈3 min por serie con descanso + 5 de calentamiento; si no cabe, se recorta (lo último que se agrega es aislado).
-   - Reps: las de la biblioteca (básicos 6–10, aislados 10–20). Descanso 2–3 min en básicos, 90 s en aislados (Schoenfeld 2016, descansos).
+   - Reps: las de la biblioteca (básicos 6–10, aislados 10–20). Descanso 2–3 min en básicos, 90 s en aislados (Schoenfeld 2016, descansos;
+     Singer 2024, metaanálisis: más de 60 s ayuda un poco al músculo, sin ventaja clara pasando ~90 s).
    - Filtros duros: solo equipo que tiene, nivel (quien nunca ha entrenado o lleva menos de 1 año no recibe ejercicios de nivel 2),
      sin ejercicios que carguen una zona con molestia y sin los que no quiere. Si un músculo se queda sin opción, va en `faltan`
      y la app manda a un profesional (no lo inventa).
@@ -40,6 +42,8 @@ function genRutina(o,BIB){
   var zonas=(o.zonas||[]).slice(),no=o.no||[];
   /* o.semilla (opcional): entre ejercicios igual de buenos para el músculo, escoge con la semilla en vez del orden de la
      biblioteca; así otra semilla da otros ejercicios equivalentes y la misma semilla da la misma rutina. */
+  /* Kassiano 2022 (revisión sistemática): variar ejercicios con orden puede ayudar; cambiarlos seguido y al azar estorba.
+     Por eso la semilla solo cambia al pedir "Ver otras opciones" o rehacer el plan, nunca cada semana. */
   var sem=o.semilla==null||!isFinite(+o.semilla)?null:String(Math.floor(+o.semilla));
   function hs(x){var h=2166136261;for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
   var cap=Math.floor((mi-MIN_CAL)/MIN_SERIE);
