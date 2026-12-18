@@ -24,6 +24,7 @@ El repo es público: aquí no van medidas, metas, datos de salud ni horarios per
 5. La app de Mac solo se reconstruye si cambia `mac/` (nuevo zip + reinstalar con la línea de `mac/LEEME.txt`).
 
 ## Reglas
+- "Ya uso la app" (seguridad, 18 dic 2026): sin perfil ni registros en el equipo solo se ve Más → Tus datos (`bvGate()`, clase `html.gate`), con "Soy nuevo" para volver a la bienvenida; al llegar datos se recarga sola. Antes dejaba entrar sin 18+, aviso ni PAR-Q+.
 - **Nunca** escribir claves, tokens ni contraseñas en el repo, en notas ni en registros. El repo es público.
 - Cambios de rutina o dieta solo con aprobación de Marcos; un cambio con fecha va en `routine9()` o con otra fecha de corte, para no reescribir días pasados.
 - Renombrar un ejercicio conserva su `id` para no partir el historial.

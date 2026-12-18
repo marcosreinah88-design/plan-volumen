@@ -1494,3 +1494,8 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 /* resaltar el ajuste al llegar desde la búsqueda (con movimiento reducido queda solo el contorno, sin latido) */
 .bushl{outline:2px solid var(--gym);outline-offset:3px;border-radius:12px;animation:bushl 1s ease-out 2}
 @keyframes bushl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gym) 45%,transparent)}100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--gym) 0%,transparent)}}
+/* "Ya uso la app" sin datos: solo Tus datos (bvGate) */
+html.gate .nav,html.gate #topback,html.gate #tour,html.gate #v-hoy,html.gate #v-entreno,html.gate #v-comida,html.gate #v-progreso,html.gate #v-mas,html.gate #v-guia{display:none!important}
+html.gate #v-ajustes{display:grid!important}
+.gatec{display:grid;gap:10px}.gatec h2{margin:0;font-size:1.1rem}.gatec p{margin:0}
+html:not(.gate) .gatec{display:none}

@@ -3260,7 +3260,7 @@ window.addEventListener("scroll",dtipHide,{passive:true});
 $("pgdias").addEventListener("click",function(e){if(e.target.closest("[data-dall]")){diasAll=!diasAll;renderDias();return;}var c=e.target.closest(".dc[data-d]");if(c){if(dtipEl===c)dtipHide();else dtipShow(c);return;}var b=e.target.closest("[data-ds]");if(!b)return;diasSeg=b.dataset.ds;try{localStorage.setItem("pvm:diasseg",diasSeg);}catch(er){}renderDias();});
 if(modeOf(TODAY)==="sup")wsel="sup";if(dayRK(TODAY))wsel=dayRK(TODAY);
 renderAll();show(started?"entreno":"hoy");
-if(bvNeed())bvOpen();else lgRevisa();                                          // fase 3: re-aceptar si cambió el aviso
+if(bvNeed())bvOpen();else if(bvGateOn())bvGate();else lgRevisa();   // "Ya uso la app" sin datos: solo Tus datos (bienvenida.js)                                          // fase 3: re-aceptar si cambió el aviso
 connect();
 ghBoot().then(function(){ghWipeCheck();if(ghOn()){ghPersist();ghSync();}if(view==="ajustes")renderAjustes();});
 setTimeout(mdCheck,2500);
