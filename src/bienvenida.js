@@ -106,6 +106,7 @@ function bvPlanHTML(P){
   if(P.parq&&!bvR.vb)h+='<p class="alert">Tu rutina sale cuando tengas el visto bueno de tu médico.</p><label class="bvc"><input type="checkbox" data-bvck="vb"> Ya lo tengo.</label>';
   else{h+='<ul class="bvl">'+Object.keys(r.dias).map(function(k){var x=r.dias[k];return '<li><b>'+DN[k]+'</b> '+esc(x.t)+' · '+x.ex.length+' ejercicios · '+x.min+' min</li>';}).join("")+'</ul>';
     if(r.faltan.length)h+='<p class="small">Sin ejercicio seguro para '+esc(r.faltan.map(function(x){return x.g.toLowerCase();}).join(", "))+'. Pregúntale a un fisioterapeuta o entrenador.</p>';
+    h+='<p class="small">'+esc(GR_RIR)+'</p>';
     if(r.cortos.length)h+='<p class="small muted">Con '+bvR.min+' min no llegas al mínimo de series de '+esc(r.cortos.map(function(x){return x.toLowerCase();}).join(", "))+'. Si puedes, sube los minutos o los días.</p>';}
   h+='<h3>Comida</h3>';
   if(sn)h+='<p class="alert">Por tus respuestas, tu plan va sin calorías ni peso. Si te preocupa cómo comes, habla con un profesional de la salud. En México: Línea de la Vida 800 911 2000 (gratis, 24 h).</p>';
