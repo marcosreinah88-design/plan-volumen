@@ -12,7 +12,6 @@ El repo es público: aquí no van medidas, metas, datos de salud ni horarios per
 | `src/perfil.js` | Perfil: todo lo personal (horario, horas y notas de comida, metas, medicamento, lesión, textos propios de la Guía); se inserta en `/*PERFIL*/` y el código solo lee `PF` |
 | `src/data.json` | Rutina por día, imágenes de ejercicios, textos largos y fuentes (`frag`) |
 | `build.py` | Arma `index.html`, `sw.js`, `manifest.webmanifest` e `icons/` en la raíz (GitHub Pages) |
-| `avisos/` + `.github/workflows/avisos.yml` | Envío de notificaciones push cada 10 min (GitHub Actions) ; sistema VIEJO, solo Marcos. Se apaga al pasar al nuevo |
 | `src/avisos.js` + `supabase/functions/avisos/` + `supabase/sql/avisos.sql` | Avisos para todos (18 dic 2026): la app sube suscripción + hora y código de cada aviso (sin texto: el texto vive en IndexedDB `pv-avisos` y `sw.js` lo busca); el reloj de Supabase (cada 10 s) llama a la función, que manda Web Push con `webpush.ts` (sin librerías; prueba `tests/avisos-webpush.test.mjs`). Incluye aviso de fin de descanso al salir de la app con el temporizador corriendo |
 | `mac/` | Envoltura Electron de la app de Mac; `build_mac.js` arma los zips |
 | `docs/migracion/` | Paquete para mover el proyecto de Claude a otra cuenta (pasos, contexto, artefactos, secretos por nombre) |

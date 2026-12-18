@@ -1,7 +1,7 @@
 /* ===== Web Push sin librerías (avisos para todos, 18 dic 2026)
    Cifra el mensaje (RFC 8291, aes128gcm) y firma la identificación del servidor (VAPID, RFC 8292) solo con WebCrypto,
    así corre igual en Supabase (Deno) y en las pruebas (Node 22). Lo prueba tests/avisos-webpush.test.mjs: el mensaje
-   se descifra con http_ece (la misma librería que usa web-push) y la firma se revisa con node:crypto. ===== */
+   se descifra con node:crypto como lo haría el celular y la firma se revisa aparte. ===== */
 const te = new TextEncoder();
 
 export function b64u(buf: ArrayBuffer | Uint8Array): string {

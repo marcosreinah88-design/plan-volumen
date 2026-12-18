@@ -1,8 +1,0 @@
-{
-  "name": "plan-volumen-avisos",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "web-push": "3.6.7"
-  }
-}

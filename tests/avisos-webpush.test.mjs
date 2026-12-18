@@ -1,12 +1,21 @@
 // Prueba del Web Push propio (supabase/functions/avisos/webpush.ts) sin red.
-// Correr: (cd avisos && npm ci --ignore-scripts) && node --experimental-strip-types tests/avisos-webpush.test.mjs
-// Descifra con http_ece (la librería que usa web-push) como lo haría el celular y revisa la firma VAPID con node:crypto.
-import { createRequire } from 'node:module';
+// Correr: node --experimental-strip-types tests/avisos-webpush.test.mjs (sin dependencias).
+// Descifra como lo haría el celular (RFC 8291, escrito aquí aparte con node:crypto, no con WebCrypto) y revisa la firma
+// VAPID con node:crypto. El 18 dic 2026 también se comprobó contra http_ece/web-push 3.6.7 (misma salida).
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
 import { cifrar, llaveVapid, jwtVapid, peticion, b64u, unb64u } from '../supabase/functions/avisos/webpush.ts';
-const req = createRequire(new URL('../avisos/package.json', import.meta.url));
-const ece = req('http_ece');
+// descifrado del lado del celular (RFC 8291 + RFC 8188), independiente del código que se prueba
+const hk = (salt, ikm, info, n) => Buffer.from(crypto.hkdfSync('sha256', ikm, salt, info, n));
+const ece = { decrypt(buf, { privateKey, authSecret }) {
+  const salt = buf.subarray(0, 16), idlen = buf[20], asPub = buf.subarray(21, 21 + idlen), ct = buf.subarray(21 + idlen);
+  const uaPub = privateKey.getPublicKey(), ecdh = privateKey.computeSecret(asPub);
+  const ikm = hk(authSecret, ecdh, Buffer.concat([Buffer.from('WebPush: info\0'), uaPub, asPub]), 32);
+  const cek = hk(salt, ikm, Buffer.from('Content-Encoding: aes128gcm\0'), 16), nonce = hk(salt, ikm, Buffer.from('Content-Encoding: nonce\0'), 12);
+  const d = crypto.createDecipheriv('aes-128-gcm', cek, nonce); d.setAuthTag(ct.subarray(ct.length - 16));
+  const pt = Buffer.concat([d.update(ct.subarray(0, ct.length - 16)), d.final()]);
+  let i = pt.length - 1; while (pt[i] === 0) i--; if (pt[i] !== 2) throw new Error('relleno'); return pt.subarray(0, i);
+} };
 
 // "celular": llaves como las de pushManager.subscribe()
 const ua = crypto.createECDH('prime256v1'); ua.generateKeys();
@@ -46,8 +55,4 @@ assert.equal(p.init.headers.TTL, '900');
 assert.match(p.init.headers.Authorization, /^vapid t=[\w-]+\.[\w-]+\.[\w-]+, k=[\w-]{87}$/);
 assert.equal(ece.decrypt(Buffer.from(p.init.body), { version: 'aes128gcm', privateKey: ua, authSecret: auth }).toString(), '{"k":"abc12345"}');
 
-// 4) igual que web-push: su propio cifrado y el nuestro dan mensajes que el mismo celular abre
-const wp = req('web-push');
-const det = wp.generateRequestDetails({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, 'hola', { vapidDetails: { subject: 'mailto:a@b.c', publicKey: pub, privateKey: priv } });
-assert.equal(ece.decrypt(det.body, { version: 'aes128gcm', privateKey: ua, authSecret: auth }).toString(), 'hola');
 console.log('avisos-webpush: todo bien');

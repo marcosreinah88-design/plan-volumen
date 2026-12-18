@@ -91,7 +91,7 @@ function avnActivar(){if(AVN.busy)return;AVN.busy=true;renderBackup();
   .then(function(){AVN.busy=false;renderBackup();});}
 /* quien venía del sistema viejo (gist + GitHub Actions): se quitan sus archivos de avisos del gist para que GitHub deje de mandar */
 function avnLegadoFuera(){if(ghGet("av")!=="1")return;ghSet("av","");
-  if(ghOn()&&ghGet("id")){var f={};f[AV.file]=null;f[AV.pfile]=null;ghApi("/gists/"+ghGet("id"),"PATCH",{files:f}).catch(function(){});}}
+  if(ghOn()&&ghGet("id")){var f={};f["avisos.json"]=null;f["avisos-push.json"]=null;ghApi("/gists/"+ghGet("id"),"PATCH",{files:f}).catch(function(){});}}
 function avnApagar(){var tok=niaSes();
   return avnSub().then(function(s){return s&&s.unsubscribe();}).catch(function(){})
     .then(function(){return tok?avnRpc("avisos_borrar",{},tok.a).catch(function(){}):null;})
@@ -100,7 +100,7 @@ function avnCard(){
   var h='<div class="ghs gfirst">';
   if(!avCan()||!avStandalone())return h+'<p class="small muted">Solo en el celular con la app instalada (iPhone: Safari → Compartir → Agregar a pantalla de inicio).</p></div>';
   if(!avnOn()){var leg=ghGet("av")==="1";
-    return h+(leg?'<p class="small">Tus avisos hoy salen de GitHub. Toca <b>Activar avisos</b> para pasarlos al sistema nuevo: llegan más puntuales y también avisan cuando se acaba el descanso.</p>':
+    return h+(leg?'<p class="small">Los avisos por GitHub ya no funcionan. Toca <b>Activar avisos</b> para volver a recibirlos: ahora llegan más puntuales y también avisan cuando se acaba el descanso.</p>':
       '<p class="small muted">Comidas, creatina, gym, '+(PF.MED?'medicamento, ':'')+'pesadas y fin del descanso. Si ya lo marcaste, no te llega.</p>')+
       '<p class="small muted">Para mandarlos, la nube de la app guarda tu suscripción y la hora de cada aviso, nada más: el texto se queda en este celular.</p>'+
       '<div class="gbtns"><button class="btn pri" type="button" data-avn="on"'+(AVN.busy?' disabled':'')+'>'+(AVN.busy?'Activando…':'Activar avisos')+'</button></div></div>';}
