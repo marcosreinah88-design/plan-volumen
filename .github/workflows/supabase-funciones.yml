@@ -37,4 +37,5 @@ jobs:
             exit 1
           fi
       # verify_jwt = false sale de supabase/config.toml (la función revisa la sesión ella misma)
-      - run: supabase functions deploy nutriologo --project-ref "$PROJECT_ID"
+      # --yes: sin terminal la CLI pide confirmación y no despliega
+      - run: supabase functions deploy nutriologo --project-ref "$PROJECT_ID" --yes
