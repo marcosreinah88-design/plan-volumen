@@ -34,7 +34,7 @@ function cjAbrir(id){var e=CJX[id];if(!e)return;var L=cjOpciones(id);lbFrom=docu
 function cjCambia(id,nid){var n=CJX[nid];if(!n||cjOpciones(id).indexOf(n)<0)return;
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.RUT||!p.RUT.dias)return;
   function rep(e){if(!e||e.id!==id)return e;var s=(String(e.sr||"").split("×")[0]||"3").trim();
-    return {id:n.id,n:n.n,sr:s+" × "+n.sr.split("×")[1].trim(),rest:n.t==="b"?"2–3 min":"90 s",note:"",img:(n.im||[]).slice(),fx:n.fx||""};}
+    return {id:n.id,n:n.n,sr:s+" × "+n.sr.split("×")[1].trim(),rest:n.t==="b"?"2–3 min":"90 s",note:GR_RIR,img:(n.im||[]).slice(),fx:n.fx||""};}
   Object.keys(p.RUT.dias).forEach(function(k){var d=p.RUT.dias[k];if(d&&Array.isArray(d.ex))d.ex=d.ex.map(rep);});
   if(Array.isArray(p.RUT.sup))p.RUT.sup=p.RUT.sup.map(rep);
   var no=Array.isArray(p.RUT.no)?p.RUT.no.slice():[];if(no.indexOf(id)<0)no.push(id);p.RUT.no=no;
