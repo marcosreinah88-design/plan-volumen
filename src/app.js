@@ -743,7 +743,7 @@ function renderTimeline(){
 }
 var tlPast=false;
 document.addEventListener("click",function(e){if(e.target.closest("[data-tlpast]")){tlPast=!tlPast;renderTimeline();}});
-function addWater(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(10000,waterMl(dd)+v));dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)toast("+"+fmt.format(v)+" ml · llevas "+fmt.format(n)+" ml");}
+function addWater(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(10000,waterMl(dd)+v));dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)sfx("agua");if(v>0)toast("+"+fmt.format(v)+" ml · llevas "+fmt.format(n)+" ml");}
 /* jarra: se llena hacia la meta y se derrama cuando la pasas */
 function jugSVG(ml){
   var f=Math.min(1,ml/WGOAL),over=ml>WGOAL,top=26,bot=138,y=bot-f*(bot-top),extra=ml-WGOAL;
@@ -787,7 +787,7 @@ function jugSVG(ml){
 var cafPop=false;
 function mugSVG(on){return '<svg viewBox="0 0 44 44" aria-hidden="true">'+(on?'<path class="stm" d="M15 9c-2-2.2 2-3.8 0-6M21 9c-2-2.2 2-3.8 0-6M27 9c-2-2.2 2-3.8 0-6"/>':'')+'<ellipse class="sau" cx="21" cy="39" rx="16" ry="2.6"/><path class="hdl" d="M32 18h2.6a4.8 4.8 0 0 1 0 9.6H31.4"/><path class="bod" d="M8 14h24v12.5A10.5 10.5 0 0 1 21.5 37h-3A10.5 10.5 0 0 1 8 26.5Z"/>'+(on?'<ellipse class="cof" cx="20" cy="14.6" rx="11" ry="2.4"/><path class="shn" d="M11.5 18v7.5a7 7 0 0 0 3 5.8"/>':'')+'</svg>';}
 function cafN(dd){return dd.cf!=null?dd.cf:(dd.m&&dd.m.caf?1:0);}
-function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));dd.cf=n;if(dd.m)delete dd.m.caf;dd._auth=Date.now();saveDay(selDay);cafPop=v>0;renderHabits();if(v>0)toast(n===1?"Primer café del día":"Llevas "+n+" cafés hoy");}
+function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));dd.cf=n;if(dd.m)delete dd.m.caf;dd._auth=Date.now();saveDay(selDay);cafPop=v>0;renderHabits();if(v>0)sfx("cafe");if(v>0)toast(n===1?"Primer café del día":"Llevas "+n+" cafés hoy");}
 function waterMl(dd){return dd.ml!=null?dd.ml:(dd.w||0)*375;}
 var WGOAL=3000;
 /* medicamento de la mañana: se guarda en el día como la hora en que lo marcaste */
@@ -1019,7 +1019,8 @@ $("tl").addEventListener("change",function(e){
   var c=e.target;if(!c.classList.contains("chk"))return;
   var dd=dayDoc(selDay);dd.m[c.dataset.meal]=c.checked;saveDay(selDay);
   var art=c.closest(".meal");art.classList.toggle("done",c.checked);art.closest(".ti").classList.toggle("done",c.checked);
-  if(c.checked){c.classList.add("pop");setTimeout(function(){c.classList.remove("pop");},400);
+  if(c.checked){c.classList.add("pop");setTimeout(function(){c.classList.remove("pop");},400);fx(art,"fxok",650);
+    var mAll=mealsDone(selDay);if(mAll.of&&mAll.n===mAll.of&&!/^(cre|bat)$/.test(c.dataset.meal)){sfx("logro");setTimeout(function(){fx($("dsum"),"fxall",900);},0);}else sfx("comida");
     if(c.dataset.meal==="cre"){var st=creStreak();toast(st>1?"Creatina: "+st+" días seguidos":"Creatina tomada");}
     else if(c.dataset.meal==="bat"){toast("Batido: +"+BAT.kcal+" kcal y ≈"+BAT.p+" g de proteína");}
     else{var m=mealsDone(selDay);if(m.n===m.of&&SN)toast("Las "+m.of+" comidas del día.");else if(m.n===m.of){var gl=dayGoal(selDay);toast("Las "+m.of+" comidas del día: "+fmt.format(gl.k)+" kcal y "+gl.p+" g de proteína.");}}}
@@ -1408,9 +1409,12 @@ $("exlist").addEventListener("click",function(e){
   var past=woPast(),sesNew=false;if(o.row[2]&&!past){var dd0=dayDoc(TODAY);dd0.lt=Date.now();if(!dd0.ss||dd0.se){if(!dd0.ss)sesNew=true;dd0.ss=dd0.ss||Date.now();delete dd0.se;}}
   saveDay(woDate());
   var n=setsN(o.e),dd=dayDoc(woDate()),dn=(dd.s[o.id]||[]).filter(function(r,ix){return r&&r[2]&&ix<n;}).length;
+  var wasC=o.art.classList.contains("complete"),allB=!!document.querySelector("#wofoot .wo-tap");
   o.art.classList.toggle("complete",dn>=n);
   updateLast(o.id,o.e);
   updWoStats();sessUI();
+  if(o.row[2]){var allA=document.querySelector("#wofoot .wo-tap");
+    if(allA&&!allB){sfx("logro");}else if(dn>=n&&!wasC){sfx("ejercicio");fx(o.art,"exdone",900);}else sfx("serie");}
   if(o.row[2]&&!past){
     var ex=WG()[wsel].ex,i=+o.art.dataset.i,nxt=ex[i+1];
     var lastSet=o.j===n-1;
@@ -1436,7 +1440,7 @@ function updateLast(id,e){
   sput("last",L);
   var b=B[id],chg=false;
   sets.forEach(function(s){if(s[0]>0&&s[1]>0){var v=e1rm(s[0],s[1]);if(!b||v>b.e+0.01){b={n:e.n,kg:s[0],r:s[1],e:Math.round(v*10)/10,d:td};chg=true;}}});
-  if(chg){var was=B[id];B[id]=b;sput("best",B);if(was)toast("Nuevo récord en "+e.n.split(" (")[0].toLowerCase()+": "+kgs(b.kg)+" lb × "+b.r);}
+  if(chg){var was=B[id];B[id]=b;sput("best",B);if(was){sfx("record");}if(was)toast("Nuevo récord en "+e.n.split(" (")[0].toLowerCase()+": "+kgs(b.kg)+" lb × "+b.r);}
 }
 $("v-entreno").addEventListener("click",function(e){if(roWo()&&e.target.closest("[data-unit],[data-bar],.go,[data-rod],[data-alt],[data-fin],[data-sess],[data-wmode],[data-rkset],[data-wtoday]"))roBlock(e);},true);
 $("v-entreno").addEventListener("input",function(e){if(roWo())roBlock(e);},true);
@@ -1457,7 +1461,7 @@ if(a==="reset"){if(!rstArm){rstArm=1;sessBox();setTimeout(function(){if(rstArm){
 
 /* temporizador de descanso */
 var TM={end:0,dur:0,iv:0,hide:0},AC=null;
-function ensureAudio(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();}catch(e){}}
+function ensureAudio(){try{if(!AC){try{if(navigator.audioSession)navigator.audioSession.type="ambient";}catch(e){}var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();}catch(e){}}
 function beep(){try{if(!AC)return;[0,0.22,0.44].forEach(function(t,i){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(0.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,AC.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t+0.18);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+0.2);});}catch(e){}if(navigator.vibrate)try{navigator.vibrate([180,90,180]);}catch(e){}}
 function startRest(sec,label){
   var el=$("timer");clearTimeout(TM.hide);el.classList.remove("end");
@@ -2899,7 +2903,8 @@ function renderAjustes(){
   $("ajh").textContent=AJT[ajTab]||"Ajustes";
   if(grp("General")){
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Las cargas del gym siempre van en lb</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
-    '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>');
+    '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>'+
+    '<div class="ajl"><span><b>Sonidos</b><small>Al marcar series, comidas y agua. Solo en este equipo; la alarma del descanso suena aparte</small></span>'+seg("data-ajsnd",String(sndLvl()),[["0","No"],["1","Bajos"],["2","Normales"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vst=VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
   h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"Fuera de estas fechas vuelve solo el horario de la universidad.")+'</p>')+
     '<div class="vacf"><label><span>Desde</span><input type="date" id="vacI" value="'+VR.i+'"></label><label><span>Último día</span><input type="date" id="vacF" value="'+VR.f+'"></label></div>'+
@@ -2924,6 +2929,7 @@ function renderAjustes(){
 document.addEventListener("click",function(e){
   var t=e.target;
   var b=t.closest("[data-ajbw]");if(b){var C=sget("cfg")||{};C.bw=b.dataset.ajbw;sput("cfg",C);renderAjustes();toast("Peso corporal en "+C.bw);return;}
+  b=t.closest("[data-ajsnd]");if(b){var sl=+b.dataset.ajsnd;sndSet(sl);renderAjustes();if(sl){ensureAudio();sfx("comida");}toast(sl?"Sonidos "+(sl===2?"normales":"bajos"):"Sonidos apagados");return;}
   b=t.closest("[data-ajth]");if(b){var v=b.dataset.ajth;try{if(v==="auto")localStorage.removeItem("pvm:theme");else localStorage.setItem("pvm:theme",v);}catch(er){}if(v==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",v);paintTheme();renderAjustes();return;}
   b=t.closest("[data-avc]");if(b){var C2=sget("cfg")||{};C2.avo=C2.avo||{};var c=b.dataset.avc;C2.avo[c]=!avCatOn(c);sput("cfg",C2);renderAjustes();return;}
   b=t.closest("[data-vac]");if(b){var C3=JSON.parse(JSON.stringify(sget("cfg")||{})),vi=($("vacI")||{}).value,vf=($("vacF")||{}).value;
@@ -3146,7 +3152,7 @@ $("hero").addEventListener("click",function(e){
   var V=DV(d);if(i===V.weekMenu(d))delete dd.mn;else dd.mn=i;dd._auth=Date.now();saveDay(d);mpick=false;renderHoy();
   toast(i===V.weekMenu(d)?"De vuelta al menú que tocaba":"Ese día queda con el Menú "+V.lab(i));
 });
-$("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
+$("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;fx(b,"navb",350);if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
 /* repintar todo (sync, cambios de modo…) no debe mover la página: se guarda y se regresa el scroll */
 function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
 /* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.

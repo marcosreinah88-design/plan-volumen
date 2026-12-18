@@ -302,7 +302,9 @@ function bvSigue(){var B=PF.BV;if(!B||!B.pend)return;var o=B.r&&typeof B.r==="ob
   bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=bvR.lgP=true;bvR.sigue=true;bvOpen();}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-bvsig]"))bvSigue();});
 function bvKeep(){var b=$("bv"),y=b.scrollTop;bvRender();b.scrollTop=y;}
-function bvRender(){var b=$("bv");if(!b)return;b.innerHTML=bvHTML();b.scrollTop=0;}
+function bvRender(){var b=$("bv");if(!b)return;var p0=bvRender.p;b.innerHTML=bvHTML();b.scrollTop=0;
+  /* efectos (18 dic 2026): al cambiar de paso, el contenido entra deslizándose hacia el lado al que vas */
+  if(p0!=null&&p0!==bvP&&typeof fx==="function")fx(b.querySelector(".bvbox"),bvStep(bvP)>bvStep(p0)?"bvfw":"bvbk",400);bvRender.p=bvP;}
 function bvOpen(){var b=$("bv");if(!b)return;b.hidden=false;document.documentElement.classList.add("bvon");bvRender();}
 function bvClose(){var b=$("bv");if(b)b.hidden=true;document.documentElement.classList.remove("bvon");}
 function bvSave(){

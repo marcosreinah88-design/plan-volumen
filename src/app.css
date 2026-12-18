@@ -1456,3 +1456,20 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .bvt.on::before{display:none}
 .bvt.on .bvck{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--warn);color:#fff;flex:none}
 .bvt.on .bvck svg{width:15px;height:15px}
+/* ===== efectos (18 dic 2026, pedido de Marcos): animaciones cortas al marcar; nada en bucle. Todo se apaga con prefers-reduced-motion (regla global de arriba) ===== */
+@keyframes fxok{0%{background:color-mix(in srgb,var(--ok) 22%,var(--surface))}100%{background:var(--surface)}}
+.meal.fxok{animation:fxok .65s ease-out}
+@keyframes exdone{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 50%,transparent)}100%{box-shadow:0 0 0 14px color-mix(in srgb,var(--ok) 0%,transparent)}}
+.ex.exdone{animation:exdone .9s ease-out}
+@keyframes fxall{0%{transform:none}30%{transform:scale(1.03)}100%{transform:none}}
+.dsum.fxall{animation:fxall .6s cubic-bezier(.2,.8,.2,1)}
+.dsum.fxall .db i{box-shadow:0 0 8px color-mix(in srgb,var(--ok) 60%,transparent);transition:box-shadow .9s}
+@keyframes navb{0%{transform:translateY(-1px) scale(1)}40%{transform:translateY(-3px) scale(1.14)}100%{transform:translateY(-1px) scale(1)}}
+.nav button.navb svg{animation:navb .35s ease}
+@keyframes bvfw{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes bvbk{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.bvbox.bvfw>*:not(.bvtop){animation:bvfw .3s cubic-bezier(.2,.8,.2,1) both}
+.bvbox.bvbk>*:not(.bvtop){animation:bvbk .3s cubic-bezier(.2,.8,.2,1) both}
+.bvprog i{transition:background-color .35s ease}
+.chk.pop:checked::after{animation:fxchk .28s ease-out}
+@keyframes fxchk{from{opacity:0;transform:translateY(-2px) rotate(45deg) scale(.3)}}
