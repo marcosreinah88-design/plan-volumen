@@ -1441,3 +1441,18 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .hosug span{display:grid;gap:2px;min-width:0}.hosug small{color:var(--muted);font-size:.78rem}
 .hosug .lnk{font-size:.78rem}
 .howarn{color:var(--warn,#d97706)!important}
+/* bienvenida más corta (18 dic 2026): cuestionarios como lista con "Ninguna me aplica" */
+.bvnone{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .12s ease,background-color .15s,color .15s}
+.bvnone:active,.bvt:active{transform:scale(.98)}
+.bvnone[aria-pressed="true"]{background:var(--pri);color:#fff}
+.bvnone .bvck,.bvt .bvck{display:none;width:18px;height:18px}
+.bvnone .bvck svg,.bvt .bvck svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bvnone[aria-pressed="true"] .bvck{display:inline-block}
+.bvchk{gap:8px}
+.bvt{appearance:none;font:inherit;color:var(--fg);text-align:left;display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 14px;background:var(--surface2)}
+.bvt::before{content:"";width:22px;height:22px;flex:none;border-radius:7px;border:1.5px solid var(--line2);margin-top:1px}
+.bvt p{font-size:.92rem;line-height:1.45}
+.bvt.on{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface2))}
+.bvt.on::before{display:none}
+.bvt.on .bvck{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--warn);color:#fff;flex:none}
+.bvt.on .bvck svg{width:15px;height:15px}
