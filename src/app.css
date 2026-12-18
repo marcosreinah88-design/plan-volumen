@@ -1115,6 +1115,7 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .intl li{display:grid;grid-template-columns:76px 1fr;gap:10px;font-size:.9rem;align-items:baseline}
 .intl li span{color:var(--muted)}
 .intro[hidden]{display:none}
+.intro .btn{justify-self:start}
 .fsum{flex:1;min-width:0}
 
 /* ===== rediseño simple (14 dic 2026): Más, bienvenida, resumen del día, Ahora toca ===== */
@@ -1255,6 +1256,7 @@ html.bvon{overflow:hidden}
 .bvb .btn.ghost{flex:0 0 34%;background:var(--surface)}
 .bvb.col{flex-direction:column}
 .bvb.col .btn.ghost{flex:auto}
+.bvlat{text-align:center;margin-top:8px}
 .bverr{color:var(--warn,#e8a23a);font-weight:600;text-align:center}
 .bverr:empty{display:none}
 /* inicio */
