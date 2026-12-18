@@ -1632,7 +1632,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   /* nutriólogo IA (paso 8): solo dieta de la bienvenida; niaHTML() da "" si no aplica */
   if(cmSeg==="num"&&V.gen)h+=niaHTML();
   /* dieta generada sin menús (alergias sin platillos todavía) */
-  if(V.vacio)h='<div class="card"><p>Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p></div>';
+  if(V.vacio)h='<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.')+'</p></div>';
   $("cmbody").innerHTML=h;
 }
 $("menus").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cmWk=+b.dataset.m;renderComida();});

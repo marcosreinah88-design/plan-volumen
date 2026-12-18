@@ -9,7 +9,7 @@
    "bajar grasa". Al terminar se guarda el perfil (RUT de genRutina, DIETA de genDieta y BV con las respuestas, sin las
    respuestas de salud: solo si hubo "sí") y la app se recarga para leerlo. Nada sale del equipo salvo la sincronización cifrada.
    ===== */
-var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false};
+var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null};
 var BVN=["Inicio","Edad","Seguridad","Tú","Objetivo","Entreno","Comida","Tu relación con la comida","Tu plan"];
 /* PAR-Q+ 2025, preguntas generales (traducción propia; el original está en eparmedx.com) */
 var BVPARQ=["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?",
@@ -48,6 +48,7 @@ function bvFalta(){
   if(bvP===3){if(!bvR.sexo)return "Elige sexo.";if(!(bvR.peso>=35&&bvR.peso<=250))return "Pon tu peso en kg (35–250).";
     if(!(bvR.estatura>=130&&bvR.estatura<=220))return "Pon tu estatura en cm (130–220).";if(bvR.nivel==null)return "Elige cuánto has entrenado.";}
   if(bvP===4&&!bvR.objetivo)return "Elige un objetivo.";
+  if(bvP===6&&bvR.salud==null)return "Contesta si tienes alguna de esas enfermedades.";
   if(bvP===7&&(bvR.scoff.length<BVSCOFF.length||bvR.scoff.some(function(x){return x==null;})))return "Contesta las 5 preguntas.";
   return null;}
 
@@ -55,7 +56,7 @@ function bvPlan(){
   var sexo=bvR.sexo==="m"?"m":"h";
   var rut=genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
   var die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
-    polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:bvSi(bvR.scoff),
+    salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:bvSi(bvR.scoff),
     gusta:bvR.gusta.filter(function(g){return bvR.fuera.indexOf(g)<0;}),noPlat:bvR.noPlat,semilla:bvR.sem});
   return {rut:rut,die:die,parq:bvSi(bvR.parq)>0};}
 
@@ -86,7 +87,7 @@ function bvHTML(){
       '<p class="small">Músculo que quieres priorizar (opcional)</p>'+bvOpts("enfasis",[["","Ninguno"]].concat(["Pecho","Espalda","Hombro lateral","Bíceps","Tríceps","Cuádriceps","Glúteos","Pantorrilla"].map(function(g){return [g,g];})))+
       more("bvno","Ejercicios que no quieres ("+bvR.no.length+")",bvOpts("no",ex.map(function(x){return [x.id,x.n];}),1));}
   if(bvP===6){var A=Object.keys(ALG).map(function(k){return [k,ALG[k].replace(/ \(.*\)/,"")];});
-    h='<h2>Tu comida</h2><p class="small">Alergias</p>'+bvOpts("alergias",A,1)+
+    h='<h2>Tu comida</h2>'+bvSaludHTML();if(bvR.salud!==1)h+='<p class="small">Alergias</p>'+bvOpts("alergias",A,1)+
       '<p class="small">Lo que no comes</p>'+bvOpts("fuera",Object.keys(BVFU).map(function(k){return [k,BVFU[k]];}),1)+
       '<p class="small">Proteínas que más te gustan (opcional)</p>'+bvOpts("gusta",Object.keys(BVFU).filter(function(k){return bvR.fuera.indexOf(k)<0&&bvR.alergias.indexOf({lac:"leche",hue:"huevo",pes:"pescado"}[k])<0;}).map(function(k){return [k,BVFU[k]];}),1)+
       more("bvnopl","Platillos que no quieres ("+bvR.noPlat.length+")",bvOpts("noPlat",PLAT.filter(function(pl){return platOk(pl,bvR.alergias,bvR.fuera);}).map(function(pl){return [pl.id,pl.n];}),1))+
@@ -100,6 +101,12 @@ function bvHTML(){
     (bvP===1&&bvEdad()!=null&&bvEdad()<18?'':'<button type="button" class="btn pri" data-bvgo="1">Siguiente</button>')+'</div><p class="small bverr" id="bverr" role="alert"></p>':'';
   return '<div class="bvbox"><p class="eyebrow">'+(bvP?bvP+" de 8 · ":"")+esc(BVN[bvP])+'</p>'+h+f+'</div>';}
 
+/* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).
+   Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como PAR-Q+ y SCOFF. Al rehacer el plan se pregunta otra vez. */
+function bvSaludHTML(){var v=bvR.salud;
+  return '<div class="bvyn"><p>¿Tienes alguna enfermedad que necesite una dieta indicada por tu médico? Por ejemplo: del riñón, diabetes, presión alta, del hígado o del corazón.</p><div class="seg">'+
+    '<button type="button" data-bvsal="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" data-bvsal="0" aria-pressed="'+(v===0)+'">No</button></div></div>'+
+    (v===1?'<p class="alert">'+esc(GDI_SALUD)+'</p>':'');}
 function bvPlanHTML(P){
   var r=P.rut,d=P.die,sn=d.sinNumeros,h='<h2>Tu plan</h2>',DN={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"};
   h+='<h3>Rutina</h3>';
@@ -109,8 +116,10 @@ function bvPlanHTML(P){
     h+='<p class="small">'+esc(GR_RIR)+'</p>';
     if(r.cortos.length)h+='<p class="small muted">Con '+bvR.min+' min no llegas al mínimo de series de '+esc(r.cortos.map(function(x){return x.toLowerCase();}).join(", "))+'. Si puedes, sube los minutos o los días.</p>';}
   h+='<h3>Comida</h3>';
-  if(sn)h+='<p class="alert">Por tus respuestas, tu plan va sin calorías ni peso. Si te preocupa cómo comes, habla con un profesional de la salud. En México: Línea de la Vida 800 911 2000 (gratis, 24 h).</p>';
-  if(d.faltan.length)h+='<p class="alert">Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p>';
+  if(d.porSalud)h+='<p class="alert">'+esc(GDI_SALUD)+'</p>';
+  else if(sn)h+='<p class="alert">Por tus respuestas, tu plan va sin calorías ni peso. Si te preocupa cómo comes, habla con un profesional de la salud. En México: Línea de la Vida 800 911 2000 (gratis, 24 h).</p>';
+  if(d.porSalud);
+  else if(d.faltan.length)h+='<p class="alert">Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p>';
   else{if(!sn)h+='<p>'+d.kcal.toLocaleString("es-MX")+' kcal y '+d.p+' g de proteína al día.</p>';
     h+=d.menus.map(function(m,i){return '<p class="small"><b>Menú '+"AB".charAt(i)+'</b>: '+[m.des,m.pre,m.com,m.cen].filter(function(x){return x;}).map(function(x){return esc(x.n);}).join(" · ")+'</p>';}).join("");}
   d.notas.forEach(function(x){h+='<p class="small muted">'+esc(x)+'</p>';});
@@ -125,7 +134,7 @@ function bvSave(){
   BVRK.forEach(function(k){r[k]=bvR[k];});
   r.edad=bvEdad();
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
-  p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0};
+  p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0,salud:P.die.porSalud?1:0};
   sput("perfil",{p:p});
   try{localStorage.setItem(BVK,"ok");}catch(e){}
   location.reload();}
@@ -148,6 +157,7 @@ function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach
       if(o.dataset.bvm){var L=bvR[k],i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);}else bvR[k]=v;
       if(k==="lugar"&&v==="gym")bvR.extra=[];
       var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
+    var sl=t.closest("[data-bvsal]");if(sl){bvR.salud=+sl.dataset.bvsal;var y3=b.scrollTop;bvRender();b.scrollTop=y3;return;}
     var yn=t.closest("[data-bvyn]");if(yn){bvR[yn.dataset.bvyn][+yn.dataset.i]=+yn.dataset.v;var y2=b.scrollTop;bvRender();b.scrollTop=y2;return;}});
   b.addEventListener("change",function(e){var t=e.target;
     if(t.dataset.bvck){bvR[t.dataset.bvck]=t.checked;var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
