@@ -1,0 +1,59 @@
+/* Revisión de seguridad automática (18 dic 2026, pedido de Marcos: "agrega ciberseguridad"). Corre con `node tests/seguridad.test.js`
+   después de `python3 build.py`. Falla si alguien, sin querer:
+   - afloja la CSP (scripts sin huella, 'unsafe-inline'/'unsafe-eval' en scripts, conexiones a sitios nuevos sin revisar, marcos),
+   - mete eval / new Function / document.write en el código,
+   - pega una clave secreta (Supabase secret/service_role, GitHub, Google/Gemini, llaves privadas) en src/, supabase/ o la raíz,
+   - abre las tablas de Supabase (cada tabla con RLS y sin permisos para anon/authenticated) o deja funciones SQL sin revoke,
+   - quita la revisión de sesión de las funciones del servidor o abre su CORS a cualquier origen,
+   - usa una acción de GitHub sin fijar por commit en flujos que ven secretos. */
+const fs=require('fs'),path=require('path');const R=path.join(__dirname,'..');
+const rd=f=>fs.readFileSync(path.join(R,f),'utf8');let fallas=[];const ok=(c,m)=>{if(!c)fallas.push(m);};
+
+// 1. CSP de index.html
+const html=rd('index.html');const m=/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(html);
+ok(m,'index.html sin CSP');
+if(m){const csp={};m[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{const p=d.split(/\s+/);csp[p[0]]=p.slice(1);});
+  ok(csp['default-src']&&csp['default-src'].join(' ')==="'none'","default-src debe ser 'none'");
+  ok(csp['script-src']&&csp['script-src'].length&&csp['script-src'].every(x=>/^'sha256-[A-Za-z0-9+/=]+'$/.test(x)),'script-src solo con huellas sha256');
+  ['object-src','frame-src','base-uri','form-action'].forEach(k=>ok(csp[k]&&csp[k].join(' ')==="'none'",k+" debe ser 'none'"));
+  const CON=["'self'",'https://api.github.com','https://gist.githubusercontent.com','https://generativelanguage.googleapis.com'];
+  (csp['connect-src']||[]).forEach(x=>ok(CON.indexOf(x)>=0||/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(x),'connect-src nuevo sin revisar: '+x));
+  const scripts=[...html.matchAll(/<script(?![^>]*type="application\/json")[^>]*>/g)];
+  ok(scripts.every(s=>!/\ssrc=/.test(s[0])),'no se cargan scripts de fuera');}
+ok(/<meta name="referrer" content="no-referrer">/.test(html),'falta referrer no-referrer');
+
+// 2. código peligroso
+const SRC=fs.readdirSync(path.join(R,'src')).filter(f=>/\.js$/.test(f)).map(f=>['src/'+f,rd('src/'+f)]);
+SRC.forEach(([f,s])=>{ok(!/\beval\s*\(|new\s+Function\s*\(|document\.write\s*\(/.test(s),f+': eval/new Function/document.write');
+  ok(!/setTimeout\s*\(\s*["'`]|setInterval\s*\(\s*["'`]/.test(s),f+': setTimeout/setInterval con texto');});
+
+// 3. claves secretas en archivos del repo
+const SEC=[[/sb_secret_[A-Za-z0-9_-]{10,}/,'clave secreta de Supabase'],[/"role"\s*:\s*"service_role"|eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]*c2VydmljZV9yb2xl/,'service_role de Supabase'],
+  [/gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}/,'token de GitHub'],[/AIza[0-9A-Za-z_-]{35}/,'clave de Google/Gemini'],[/-----BEGIN [A-Z ]*PRIVATE KEY-----/,'llave privada'],
+  [/sbp_[a-f0-9]{30,}/,'token de acceso de Supabase']];
+function walk(d,out){fs.readdirSync(path.join(R,d),{withFileTypes:true}).forEach(e=>{const p=d?d+'/'+e.name:e.name;
+  if(e.isDirectory()){if(!/^(\.git|node_modules|icons|ex)$/.test(e.name))walk(p,out);}else if(/\.(js|mjs|ts|json|html|md|yml|yaml|toml|sql|py|txt)$/.test(e.name))out.push(p);});return out;}
+walk('',[]).forEach(f=>{const s=rd(f);SEC.forEach(([re,n])=>ok(!re.test(s),f+': parece '+n));});
+const nube=rd('src/nube.js');ok(/pub:"(sb_publishable_[A-Za-z0-9_-]+)?"/.test(nube),'src/nube.js: pub debe ser una publishable key');
+
+// 4. Supabase: tablas cerradas y funciones con revoke
+const SQL=fs.readdirSync(path.join(R,'supabase/sql')).map(f=>rd('supabase/sql/'+f)).join('\n');
+[...SQL.matchAll(/create table if not exists public\.(\w+)/g)].forEach(t=>{const n=t[1];
+  ok(new RegExp('alter table public\\.'+n+' enable row level security').test(SQL),'tabla '+n+' sin RLS');
+  ok(!new RegExp('create policy[^;]*on public\\.'+n,'i').test(SQL)||/--\s*regla revisada/.test(SQL),'tabla '+n+' con regla (policy) sin revisar');
+  ok(!new RegExp('grant [^;]*on (table )?public\\.'+n+'[^;]* to (anon|authenticated|public)','i').test(SQL),'tabla '+n+' con permisos para la app');});
+[...SQL.matchAll(/create or replace function public\.(\w+)\(([^)]*)\)/g)].forEach(f=>{const n=f[1];
+  ok(new RegExp('revoke all on function public\\.'+n+'\\(').test(SQL),'función '+n+' sin revoke');
+  ok(new RegExp('function public\\.'+n+'\\([^)]*\\)[^$]*security definer set search_path = \'\'').test(SQL),'función '+n+' sin search_path fijo');});
+
+// 5. funciones del servidor
+fs.readdirSync(path.join(R,'supabase/functions')).forEach(d=>{const s=rd('supabase/functions/'+d+'/index.ts');
+  ok(!/Access-Control-Allow-Origin"\s*:\s*"\*"/.test(s),d+': CORS abierto a todos');
+  ok(/getUser\(tok\)|avisos_reloj_ok/.test(s),d+': sin revisar sesión');});
+
+// 6. acciones de GitHub fijadas por commit
+fs.readdirSync(path.join(R,'.github/workflows')).forEach(f=>{const s=rd('.github/workflows/'+f);
+  [...s.matchAll(/uses:\s*([^\s#]+)/g)].forEach(u=>ok(/^\.\//.test(u[1])||/@[0-9a-f]{40}$/.test(u[1]),f+': acción sin fijar por commit: '+u[1]));});
+
+if(fallas.length){console.error('SEGURIDAD: '+fallas.length+' falla(s)\n - '+fallas.join('\n - '));process.exit(1);}
+console.log('seguridad: todo bien');

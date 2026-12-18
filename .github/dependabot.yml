@@ -1,0 +1,8 @@
+# Avisa con un PR cuando una acción de GitHub tenga versión nueva (incluye arreglos de seguridad). Las acciones van
+# fijadas por commit; Dependabot actualiza el commit y la versión del comentario. Marcos revisa y fusiona.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
