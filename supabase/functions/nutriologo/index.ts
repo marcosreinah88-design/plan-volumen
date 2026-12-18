@@ -269,6 +269,8 @@ Deno.serve(async function (req) {
   var u = await admin.auth.getUser(tok);
   if (u.error || !u.data || !u.data.user) return json(req, 401, { ok: false, error: "sesion" });
   var uid = u.data.user.id;
+  /* tamaño: primero el encabezado, para no leer cuerpos enormes (seguridad, 18 dic 2026) */
+  if (+(req.headers.get("content-length") || 0) > 20000) return json(req, 413, { ok: false, error: "formato" });
   var raw = await req.text();
   if (raw.length > 20000) return json(req, 413, { ok: false, error: "formato" });
   var b; try { b = JSON.parse(raw); } catch (_e) { return json(req, 400, { ok: false, error: "formato" }); }
@@ -290,7 +292,9 @@ Deno.serve(async function (req) {
     }
   } catch (e) { err = e && e.message || "falla"; }
   if (!out) {
-    await admin.rpc("devolver_ia", { u: uid });
+    /* la vez se devuelve solo si falló Google. Si la descartó el filtro, cuenta: si no, alguien podría mandar menús hechos
+       para que la IA siempre falle y gastar sin límite la cuota gratis de Gemini de todos (seguridad, 18 dic 2026) */
+    if (!/^filtro/.test(err)) await admin.rpc("devolver_ia", { u: uid });
     /* detalle = código de Google o del filtro (sin datos ni claves), para saber qué falló */
     return json(req, 502, { ok: false, error: err === "cuota" ? "cuota" : "ia", detalle: String(err).slice(0, 60) });
   }

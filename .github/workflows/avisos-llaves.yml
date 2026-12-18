@@ -24,7 +24,8 @@ jobs:
       PROJECT_ID: vdfcqfgnxuphcpaesizf
       ROTAR: ${{ inputs.rotar }}
     steps:
-      - uses: supabase/setup-cli@v1
+      # fijada por commit (18 dic 2026): "v1" es una rama que se puede mover; este paso ve SUPABASE_ACCESS_TOKEN
+      - uses: supabase/setup-cli@1dedf2c611547ede7232d26866dd3c56ab903bbb  # v1.7.3
         with:
           version: 3.7.0
       - name: Revisar que exista el secreto
