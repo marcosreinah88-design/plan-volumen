@@ -96,6 +96,9 @@ ok(dist>=8,"otra semilla casi nunca cambia los menús ("+dist+" de 10)");
 
 /* embarazo con varias semillas y gustos de pescado: la regla se cumple igual */
 for(var se2=0;se2<30;se2++)revisa(Object.assign({},base,{objetivo:"mantener",embarazo:true,semilla:se2,gusta:["pes"]}));
+/* fase 3: con enfermedad (riñón, diabetes, presión alta…) no hay plan de comida ni números */
+(function(){var r=genDieta(Object.assign({},base,{salud:true}));
+  if(!(r.porSalud&&r.sinNumeros&&r.menus.length===0&&r.kcal===0))fallas.push("salud: debería salir sin plan de comida");})();
 /* fibra y fruta/verdura no fallan por menú: algunos perfiles chicos no llegan; esos llevan nota */
 if(fallas.length){console.error("FALLAS ("+fallas.length+" de "+n+"):\n - "+fallas.join("\n - "));process.exit(1);}
 console.log("gen-dieta: "+corridas+" perfiles, "+n+" revisiones, todo bien. Con menú: "+conMenu+"; menús fuera de ±5 % (con aviso): "+fueraTol+".");
