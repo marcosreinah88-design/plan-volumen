@@ -34,6 +34,7 @@ function depSanSes(k,v){if(typeof v==="number")v={m:v};if(v==null||typeof v!=="o
   var t=depTipo(k),o={m:v.m};if(depMinOk(v.e,1,10))o.e=v.e;
   if(t==="agua"&&depMinOk(v.mt,25,20000))o.mt=v.mt;
   if(t==="dist"&&typeof v.km==="number"&&isFinite(v.km)&&v.km>=0.1&&v.km<=300)o.km=Math.round(v.km*100)/100;
+  if(t==="dist"&&v.rt&&typeof gpsSanRt==="function"){var rt=gpsSanRt(v.rt);if(rt)o.rt=rt;}   /* recorrido del GPS (gps.js) */
   if(t==="equipo"||t==="raqueta"){if(v.ti==="par"||v.ti==="ent")o.ti=v.ti;
     if(o.ti==="par"&&t==="equipo"){if(v.r==="g"||v.r==="p"||v.r==="e")o.r=v.r;if(depMinOk(v.g,0,200))o.g=v.g;}
     if(o.ti==="par"&&t==="raqueta"){if(depMinOk(v.sg,0,9))o.sg=v.sg;if(depMinOk(v.sp,0,9))o.sp=v.sp;}}
@@ -102,6 +103,7 @@ var DEPT={abre:false,min:{}};
 function depDetHTML(k,v,ro){var t=depTipo(k),dis=ro?' disabled':'',h='<div class="depx">';
   h+='<label><span>¿Qué tan duro?</span><select data-dpf="'+k+'|e"'+dis+'><option value="">—</option>'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option value="'+n+'"'+(v.e===n?' selected':'')+'>'+n+' · '+DEP_ESF[n]+'</option>';}).join("")+'</select></label>';
   if(t==="agua")h+='<label><span>Metros</span><input type="number" inputmode="numeric" min="25" max="20000" step="25" data-dpf="'+k+'|mt" value="'+(v.mt||'')+'" placeholder="1500"'+dis+'></label>';
+  if(t==="dist"&&v.rt&&typeof gpsSVG==="function")h+='<div class="deprt">'+gpsSVG(v.rt,300,150)+'</div>';
   if(t==="dist")h+='<label><span>Kilómetros</span><input type="number" inputmode="decimal" min="0.1" max="300" step="0.01" data-dpf="'+k+'|km" value="'+(v.km||'')+'" placeholder="5"'+dis+'></label>';
   if(t==="equipo"||t==="raqueta"){h+='<label><span>¿Qué fue?</span><select data-dpf="'+k+'|ti"'+dis+'><option value="">—</option><option value="par"'+(v.ti==="par"?' selected':'')+'>Partido</option><option value="ent"'+(v.ti==="ent"?' selected':'')+'>'+(t==="raqueta"?'Práctica':'Entreno')+'</option></select></label>';
     if(v.ti==="par"&&t==="equipo")h+='<label><span>Resultado</span><select data-dpf="'+k+'|r"'+dis+'><option value="">—</option>'+[["g","Ganamos"],["p","Perdimos"],["e","Empate"]].map(function(o){return '<option value="'+o[0]+'"'+(v.r===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join("")+'</select></label>'+
@@ -124,7 +126,10 @@ function renderDep(){var el=$("depc");if(!el)return;var d=selDay,dd=dayDoc(d),fu
       '<input type="checkbox" class="chk" data-depk="'+r.k+'"'+(ok?' checked':'')+(fut?' disabled title="Aún no llega este día"':locked(d)?' disabled title="Semana pasada: solo para ver"':'')+' aria-label="Marcar '+esc(x[1])+' como hecho">'+
       (ok?depDetHTML(r.k,v,ro):'')+'</div>';});
   if(!ro){if(DEPT.abre)h+='<div class="depadd"><p class="small muted">¿Cuál hiciste?</p><div class="chips" role="group" aria-label="Deporte">'+DEPL().filter(function(x){return !vistos[x[0]];}).map(function(x){return '<button type="button" class="chip" data-depn="'+x[0]+'">'+x[2]+' '+esc(x[1])+'</button>';}).join("")+'</div><button type="button" class="lnk small" data-dep="cerrar">Cancelar</button></div>';
-    else if(rows.length)h+='<button type="button" class="lnk small" data-dep="mas">+ Anotar otro deporte</button>';}
+    else if(rows.length)h+='<button type="button" class="lnk small" data-dep="mas">+ Anotar otro deporte</button>';
+    /* GPS (gps.js): solo hoy */
+    if(sameDay(d,TODAY)&&typeof gpsLee==="function"&&typeof navigator!=="undefined"&&navigator.geolocation){var gc=gpsLee();
+      h+='<button type="button" class="btn ghost sm depgps" data-gps="abrir">'+(gc?'📍 Grabación de GPS en curso · Abrir':'📍 Correr, caminar o bici con GPS')+'</button>';}}
   el.hidden=false;el.innerHTML=h;}
 function depMarca(k,on,min){var dd=dayDoc(selDay);if(!dd.dp)dd.dp={};var v=depSanSes(k,dd.dp[k])||{m:0};v.m=on?Math.max(5,Math.min(600,min||60)):0;dd.dp[k]=v;saveDay(selDay);
   if(on){if(typeof sfx==="function")sfx("ejercicio");toast(depNom(k)+": "+depMinTx(v.m)+" anotado. Abajo puedes poner qué tan duro fue.");}
