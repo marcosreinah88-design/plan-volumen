@@ -8,7 +8,7 @@
    - Si LEGAL_V cambia, quien ya tiene plan ve la pantalla de nuevo al abrir la app y no sigue sin aceptar (o puede ir a borrar
      sus datos). Cambiar un texto de abajo = subir LEGAL_V.
    - Ajustes → Tus datos → "Aviso de privacidad y términos": leer ambos y ver cuándo se aceptaron. ===== */
-var LEGAL_V="2026-12-18b",LGK="pvmui:lg";
+var LEGAL_V="2026-12-18c",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -26,7 +26,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
-  '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase.</li></ul>'+
+  '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app.</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
@@ -34,6 +34,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
   '<h3>4. Con quién se comparten</h3><p>No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
   '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos.</li>'+
+  '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo la primera vez que usas la revisión con IA o los avisos (al crear tu identificador anónimo). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
   '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
   '<p>Si tú activas la sincronización con GitHub, tus registros viajan cifrados (AES-256) a un gist secreto <b>de tu propia cuenta</b>, con tu clave. El responsable no tiene acceso.</p>'+

@@ -1507,3 +1507,5 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .norut h2{margin:0;font-size:1.15rem}
 .norut p{margin:0}
 .norut .btn[disabled]{opacity:.5;cursor:not-allowed}
+/* CAPTCHA invisible (Turnstile): casi siempre no se ve; si Cloudflare duda, la casilla sale abajo al centro, sobre todo lo demás */
+.tsbox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 24px)}
