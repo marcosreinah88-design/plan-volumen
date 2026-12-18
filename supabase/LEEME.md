@@ -7,6 +7,8 @@ la fecha y cuántas revisiones usó.
 |---|---|
 | `sql/nutriologo.sql` | SQL Editor → New query → pegar → Run (una vez; se puede repetir sin romper nada) |
 | `functions/borrar-datos/index.ts` | Se despliega sola con la acción (fase 3: botón "Borrar mis datos", borra uso_ia y el usuario anónimo) |
+| `sql/avisos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (avisos para todos: tablas, reloj cada 10 s, limpieza) |
+| `functions/avisos/` | Se despliega sola con la acción (avisos al celular: GET da la llave pública, POST lo llama el reloj) |
 | `functions/nutriologo/index.ts` | Edge Functions → Deploy a new function → Via Editor, nombre `nutriologo` → pegar → Deploy function |
 
 ## Pasos (una sola vez)
@@ -28,3 +30,15 @@ Supabase no guarda versiones: la del repo es la buena.
 - 3 revisiones por persona al día y 400 en total (`LIM_USUARIO`, `LIM_DIA` en index.ts), debajo del cupo gratis de Gemini.
 - Si la IA falla, la vez no cuenta. Si se acaba el cupo, la app sigue igual sin IA.
 - Proyecto Free de Supabase: se pausa tras ~1 semana sin uso (llega correo antes). Se reactiva desde el dashboard.
+
+## Avisos al celular para todos (18 dic 2026)
+Una sola vez, en este orden:
+1. GitHub → Actions → **"Crear llaves de avisos"** → Run workflow. Crea las llaves VAPID y las guarda directo en
+   Supabase (Edge Functions → Secrets: `AVISOS_VAPID_PRIV`, `AVISOS_VAPID_PUB`). La privada no la ve nadie.
+2. SQL Editor: correr otra vez `sql/nutriologo.sql` (la limpieza ya respeta a quien tiene avisos) y luego `sql/avisos.sql`.
+   Crea las tablas, la contraseña del reloj en Vault (la base la inventa sola) y el reloj (Integrations → Cron: "avisos"
+   cada 10 s y "avisos-limpieza" diario). Si el reloj de 10 s marca error, cambiar `'10 seconds'` por `'* * * * *'`.
+3. Al fusionar el PR, la acción despliega la función `avisos`.
+Qué guarda la nube: suscripción push + hora y código de cada aviso (el texto se queda en el celular). Se borra al mandarse,
+con "Apagar avisos", con "Borrar mis datos" o tras 30 días sin abrir la app.
+Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 500 000 llamadas al mes).

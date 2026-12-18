@@ -14,8 +14,10 @@ function brClaves(st){var ks=[];try{for(var i=0;i<st.length;i++){var k=st.key(i)
 function brLocal(){
   [typeof localStorage!=="undefined"?localStorage:null,typeof sessionStorage!=="undefined"?sessionStorage:null].forEach(function(st){
     if(!st)return;brClaves(st).forEach(function(k){try{st.removeItem(k);}catch(e){}});});
+  /* avisos (src/avisos.js): quita la suscripción push de este celular y sus textos; en la nube ya se borraron con el usuario */
+  var sw=typeof navigator!=="undefined"&&navigator.serviceWorker&&typeof avnSub==="function"?avnSub().then(function(x){return x&&x.unsubscribe();}).catch(function(){}).then(avnBorraTextos):Promise.resolve();
   var p=typeof FT!=="undefined"&&FT.dbP?FT.dbP.then(function(db){try{db.close();}catch(e){}},function(){}):Promise.resolve();
-  return p.then(function(){return new Promise(function(ok){
+  return Promise.all([p,sw]).then(function(){return new Promise(function(ok){
     try{if(typeof indexedDB==="undefined"){ok();return;}var r=indexedDB.deleteDatabase("pv-fotos");r.onsuccess=r.onerror=r.onblocked=function(){ok();};}catch(e){ok();}});});}
 /* token de la sesión anónima que ya existe; nunca crea un usuario nuevo solo para borrarlo */
 function brToken(){var s=niaSes();if(!s)return Promise.resolve("");
@@ -27,7 +29,7 @@ function brNube(){if(!NUBE.url||!NUBE.pub)return Promise.resolve();
     return niaPost(NUBE.url+"/functions/v1/borrar-datos",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},{v:1},30000)
       .then(function(x){if(x.st===200||x.st===401)return;throw new Error("nube");});});}
 function brHTML(){if(!brOn())return "";
-  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube del nutriólogo IA. No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
+  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA y avisos). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
     more("brq","Qué no se borra",'<p class="small muted">Tus otros equipos (usa este botón en cada uno) y, si conectaste la sincronización, tu copia cifrada en tu cuenta de GitHub: bórrala en gist.github.com. Lo que ya revisó la IA no se guarda en la nube.</p>');
   if(BR.err)o+='<p class="small" role="status">'+esc(BR.err)+'</p>';
   if(BR.paso===0)o+='<button type="button" class="btn ghost sm" data-br="1" style="justify-self:start">Borrar mis datos</button>';

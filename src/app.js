@@ -213,7 +213,7 @@ function sanDoc(k,v){
 function lsGet(k){try{var v=localStorage.getItem("pvm:"+k);return v?sanDoc(k,JSON.parse(v)):null;}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem("pvm:"+k,JSON.stringify(v));}catch(e){}}
 function sget(k){if(!(k in S.cache))S.cache[k]=lsGet(k);return S.cache[k];}
-function sput(k,v){if(/^(d-|weights$|tanita$)/.test(k)&&typeof mdSoon==="function")mdSoon();v._t=Date.now();S.cache[k]=v;lsSet(k,v);S.dirty[k]=1;if(PWA)ghSoon();if(S.col){clearTimeout(S.timer[k]);S.timer[k]=setTimeout(function(){flush(k);},700);}}
+function sput(k,v){if(/^(d-|weights$|tanita$)/.test(k)&&typeof mdSoon==="function")mdSoon();v._t=Date.now();S.cache[k]=v;lsSet(k,v);S.dirty[k]=1;if(PWA){ghSoon();if(typeof avnSoon==="function")avnSoon();}if(S.col){clearTimeout(S.timer[k]);S.timer[k]=setTimeout(function(){flush(k);},700);}}
 function flush(k){
   if(!S.col)return;
   if(S.busy[k]){S.again[k]=1;return;}
@@ -1442,6 +1442,7 @@ function startRest(sec,label){
   var el=$("timer");clearTimeout(TM.hide);el.classList.remove("end");
   TM.dur=sec;TM.end=Date.now()+sec*1000;$("tmt").textContent="Descanso · "+Math.round(sec/60*10)/10+" min";$("tms").textContent=label;
   el.classList.add("on");clearInterval(TM.iv);TM.iv=setInterval(tick,250);tick();
+  if(typeof avnRest==="function")avnRest(label);  /* aviso de fin de descanso si sales de la app (src/avisos.js) */
 }
 function tick(){
   var left=Math.max(0,TM.end-Date.now()),s=Math.ceil(left/1000);
@@ -2628,7 +2629,7 @@ function b64u(buf){var s="",b=new Uint8Array(buf);for(var i=0;i<b.length;i++)s+=
 function unb64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var r=atob(s),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o;}
 function avCan(){return "serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;}
 function avStandalone(){return (window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;}
-function avOn(){return ghGet("av")==="1";}
+function avOn(){return avnOn()||ghGet("av")==="1";}  /* avnOn: sistema nuevo (src/avisos.js) */
 function avEnable(rot){
   if(!ghOn()){toast("Primero conecta tu GitHub arriba");return;}
   var enc=false;
@@ -2659,6 +2660,7 @@ function avEnable(rot){
   }).then(function(){ghSet("av","1");ghSet("avenc",enc?"1":"");renderBackup();toast(rot?"Avisos cifrados y con llaves nuevas":"Avisos activados en este celular");},function(e){if(e!==0){toast("No se pudieron activar los avisos. Revisa tu internet e inténtalo otra vez");}renderBackup();});
 }
 function avCard(){
+  if(avnSirve())return avnCard();  /* avisos para todos por la nube (src/avisos.js); lo de abajo es el sistema viejo por GitHub */
   var h='<div class="ghs gfirst">';
   var code='<p class="small muted">Código para el secreto <b>'+AV.secret+'</b> en GitHub:</p><div class="ghf"><input readonly value="'+ghGet("id")+'" aria-label="Código del gist" id="avid"><button class="btn ghost" type="button" data-av="copy">Copiar</button></div><p class="small"><a href="https://github.com/marcosreinah88-design/plan-volumen/settings/secrets/actions/new" target="_blank" rel="noopener">Abrir la página del secreto en GitHub</a>: en Name escribe '+AV.secret+', en Secret pega el código y toca Add secret.</p>';
   if(!ghGet("id"))code='';
@@ -2929,7 +2931,7 @@ function renderGuia(){
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
 var APPV="dev";
-var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
+var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
 function renderAjustes(){

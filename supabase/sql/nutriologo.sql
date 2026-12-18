@@ -19,10 +19,19 @@ declare d date := (now() at time zone 'America/Mexico_City')::date;
 begin
   delete from public.uso_ia where dia < d - 30;
   begin
-    delete from auth.users au
-     where au.is_anonymous
-       and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval '30 days'
-       and not exists (select 1 from public.uso_ia x where x.usuario = au.id);
+    -- quien tiene avisos activos (supabase/sql/avisos.sql) no se borra: su suscripción se quita sola tras 30 días sin abrir la app
+    if to_regclass('public.avisos_sub') is not null then
+      execute $q$delete from auth.users au
+       where au.is_anonymous
+         and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval '30 days'
+         and not exists (select 1 from public.uso_ia x where x.usuario = au.id)
+         and not exists (select 1 from public.avisos_sub s where s.usuario = au.id)$q$;
+    else
+      delete from auth.users au
+       where au.is_anonymous
+         and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval '30 days'
+         and not exists (select 1 from public.uso_ia x where x.usuario = au.id);
+    end if;
   exception when others then
     raise log 'limpiar_viejos: %', sqlerrm;
   end;

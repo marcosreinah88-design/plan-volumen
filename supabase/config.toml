@@ -8,3 +8,7 @@ verify_jwt = false
 [functions.borrar-datos]
 # Fase 3 (derechos ARCO): igual que nutriologo, revisa la sesión anónima ella misma.
 verify_jwt = false
+
+[functions.avisos]
+# Avisos para todos (18 dic 2026): GET da la llave pública; POST solo con la contraseña del reloj (la revisa ella misma).
+verify_jwt = false
