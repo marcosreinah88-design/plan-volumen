@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-iVbwXBH3/SI/tvwRh0KGtjFYUe7DiUCwH8mbyrP7wLg=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-SoW7eZjyQ5igEILTyVgvDhCjHM1flQxWIa01x0F2I4M=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1522,6 +1522,23 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .bvt.on::before{display:none}
 .bvt.on .bvck{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--warn);color:#fff;flex:none}
 .bvt.on .bvck svg{width:15px;height:15px}
+/* ===== efectos (18 dic 2026, pedido de Marcos): animaciones cortas al marcar; nada en bucle. Todo se apaga con prefers-reduced-motion (regla global de arriba) ===== */
+@keyframes fxok{0%{background:color-mix(in srgb,var(--ok) 22%,var(--surface))}100%{background:var(--surface)}}
+.meal.fxok{animation:fxok .65s ease-out}
+@keyframes exdone{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 50%,transparent)}100%{box-shadow:0 0 0 14px color-mix(in srgb,var(--ok) 0%,transparent)}}
+.ex.exdone{animation:exdone .9s ease-out}
+@keyframes fxall{0%{transform:none}30%{transform:scale(1.03)}100%{transform:none}}
+.dsum.fxall{animation:fxall .6s cubic-bezier(.2,.8,.2,1)}
+.dsum.fxall .db i{box-shadow:0 0 8px color-mix(in srgb,var(--ok) 60%,transparent);transition:box-shadow .9s}
+@keyframes navb{0%{transform:translateY(-1px) scale(1)}40%{transform:translateY(-3px) scale(1.14)}100%{transform:translateY(-1px) scale(1)}}
+.nav button.navb svg{animation:navb .35s ease}
+@keyframes bvfw{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes bvbk{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.bvbox.bvfw>*:not(.bvtop){animation:bvfw .3s cubic-bezier(.2,.8,.2,1) both}
+.bvbox.bvbk>*:not(.bvtop){animation:bvbk .3s cubic-bezier(.2,.8,.2,1) both}
+.bvprog i{transition:background-color .35s ease}
+.chk.pop:checked::after{animation:fxchk .28s ease-out}
+@keyframes fxchk{from{opacity:0;transform:translateY(-2px) rotate(45deg) scale(.3)}}
 
 </style>
 
@@ -3904,7 +3921,7 @@ function renderTimeline(){
 }
 var tlPast=false;
 document.addEventListener("click",function(e){if(e.target.closest("[data-tlpast]")){tlPast=!tlPast;renderTimeline();}});
-function addWater(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(10000,waterMl(dd)+v));dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)toast("+"+fmt.format(v)+" ml · llevas "+fmt.format(n)+" ml");}
+function addWater(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(10000,waterMl(dd)+v));dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)sfx("agua");if(v>0)toast("+"+fmt.format(v)+" ml · llevas "+fmt.format(n)+" ml");}
 /* jarra: se llena hacia la meta y se derrama cuando la pasas */
 function jugSVG(ml){
   var f=Math.min(1,ml/WGOAL),over=ml>WGOAL,top=26,bot=138,y=bot-f*(bot-top),extra=ml-WGOAL;
@@ -3948,7 +3965,7 @@ function jugSVG(ml){
 var cafPop=false;
 function mugSVG(on){return '<svg viewBox="0 0 44 44" aria-hidden="true">'+(on?'<path class="stm" d="M15 9c-2-2.2 2-3.8 0-6M21 9c-2-2.2 2-3.8 0-6M27 9c-2-2.2 2-3.8 0-6"/>':'')+'<ellipse class="sau" cx="21" cy="39" rx="16" ry="2.6"/><path class="hdl" d="M32 18h2.6a4.8 4.8 0 0 1 0 9.6H31.4"/><path class="bod" d="M8 14h24v12.5A10.5 10.5 0 0 1 21.5 37h-3A10.5 10.5 0 0 1 8 26.5Z"/>'+(on?'<ellipse class="cof" cx="20" cy="14.6" rx="11" ry="2.4"/><path class="shn" d="M11.5 18v7.5a7 7 0 0 0 3 5.8"/>':'')+'</svg>';}
 function cafN(dd){return dd.cf!=null?dd.cf:(dd.m&&dd.m.caf?1:0);}
-function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));dd.cf=n;if(dd.m)delete dd.m.caf;dd._auth=Date.now();saveDay(selDay);cafPop=v>0;renderHabits();if(v>0)toast(n===1?"Primer café del día":"Llevas "+n+" cafés hoy");}
+function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));dd.cf=n;if(dd.m)delete dd.m.caf;dd._auth=Date.now();saveDay(selDay);cafPop=v>0;renderHabits();if(v>0)sfx("cafe");if(v>0)toast(n===1?"Primer café del día":"Llevas "+n+" cafés hoy");}
 function waterMl(dd){return dd.ml!=null?dd.ml:(dd.w||0)*375;}
 var WGOAL=3000;
 /* medicamento de la mañana: se guarda en el día como la hora en que lo marcaste */
@@ -4180,7 +4197,8 @@ $("tl").addEventListener("change",function(e){
   var c=e.target;if(!c.classList.contains("chk"))return;
   var dd=dayDoc(selDay);dd.m[c.dataset.meal]=c.checked;saveDay(selDay);
   var art=c.closest(".meal");art.classList.toggle("done",c.checked);art.closest(".ti").classList.toggle("done",c.checked);
-  if(c.checked){c.classList.add("pop");setTimeout(function(){c.classList.remove("pop");},400);
+  if(c.checked){c.classList.add("pop");setTimeout(function(){c.classList.remove("pop");},400);fx(art,"fxok",650);
+    var mAll=mealsDone(selDay);if(mAll.of&&mAll.n===mAll.of&&!/^(cre|bat)$/.test(c.dataset.meal)){sfx("logro");setTimeout(function(){fx($("dsum"),"fxall",900);},0);}else sfx("comida");
     if(c.dataset.meal==="cre"){var st=creStreak();toast(st>1?"Creatina: "+st+" días seguidos":"Creatina tomada");}
     else if(c.dataset.meal==="bat"){toast("Batido: +"+BAT.kcal+" kcal y ≈"+BAT.p+" g de proteína");}
     else{var m=mealsDone(selDay);if(m.n===m.of&&SN)toast("Las "+m.of+" comidas del día.");else if(m.n===m.of){var gl=dayGoal(selDay);toast("Las "+m.of+" comidas del día: "+fmt.format(gl.k)+" kcal y "+gl.p+" g de proteína.");}}}
@@ -4569,9 +4587,12 @@ $("exlist").addEventListener("click",function(e){
   var past=woPast(),sesNew=false;if(o.row[2]&&!past){var dd0=dayDoc(TODAY);dd0.lt=Date.now();if(!dd0.ss||dd0.se){if(!dd0.ss)sesNew=true;dd0.ss=dd0.ss||Date.now();delete dd0.se;}}
   saveDay(woDate());
   var n=setsN(o.e),dd=dayDoc(woDate()),dn=(dd.s[o.id]||[]).filter(function(r,ix){return r&&r[2]&&ix<n;}).length;
+  var wasC=o.art.classList.contains("complete"),allB=!!document.querySelector("#wofoot .wo-tap");
   o.art.classList.toggle("complete",dn>=n);
   updateLast(o.id,o.e);
   updWoStats();sessUI();
+  if(o.row[2]){var allA=document.querySelector("#wofoot .wo-tap");
+    if(allA&&!allB){sfx("logro");}else if(dn>=n&&!wasC){sfx("ejercicio");fx(o.art,"exdone",900);}else sfx("serie");}
   if(o.row[2]&&!past){
     var ex=WG()[wsel].ex,i=+o.art.dataset.i,nxt=ex[i+1];
     var lastSet=o.j===n-1;
@@ -4597,7 +4618,7 @@ function updateLast(id,e){
   sput("last",L);
   var b=B[id],chg=false;
   sets.forEach(function(s){if(s[0]>0&&s[1]>0){var v=e1rm(s[0],s[1]);if(!b||v>b.e+0.01){b={n:e.n,kg:s[0],r:s[1],e:Math.round(v*10)/10,d:td};chg=true;}}});
-  if(chg){var was=B[id];B[id]=b;sput("best",B);if(was)toast("Nuevo récord en "+e.n.split(" (")[0].toLowerCase()+": "+kgs(b.kg)+" lb × "+b.r);}
+  if(chg){var was=B[id];B[id]=b;sput("best",B);if(was){sfx("record");}if(was)toast("Nuevo récord en "+e.n.split(" (")[0].toLowerCase()+": "+kgs(b.kg)+" lb × "+b.r);}
 }
 $("v-entreno").addEventListener("click",function(e){if(roWo()&&e.target.closest("[data-unit],[data-bar],.go,[data-rod],[data-alt],[data-fin],[data-sess],[data-wmode],[data-rkset],[data-wtoday]"))roBlock(e);},true);
 $("v-entreno").addEventListener("input",function(e){if(roWo())roBlock(e);},true);
@@ -4618,7 +4639,7 @@ if(a==="reset"){if(!rstArm){rstArm=1;sessBox();setTimeout(function(){if(rstArm){
 
 /* temporizador de descanso */
 var TM={end:0,dur:0,iv:0,hide:0},AC=null;
-function ensureAudio(){try{if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();}catch(e){}}
+function ensureAudio(){try{if(!AC){try{if(navigator.audioSession)navigator.audioSession.type="ambient";}catch(e){}var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==="suspended")AC.resume();}catch(e){}}
 function beep(){try{if(!AC)return;[0,0.22,0.44].forEach(function(t,i){var o=AC.createOscillator(),g=AC.createGain();o.type="sine";o.frequency.value=i===2?1175:880;g.gain.setValueAtTime(0.0001,AC.currentTime+t);g.gain.exponentialRampToValueAtTime(0.25,AC.currentTime+t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,AC.currentTime+t+0.18);o.connect(g);g.connect(AC.destination);o.start(AC.currentTime+t);o.stop(AC.currentTime+t+0.2);});}catch(e){}if(navigator.vibrate)try{navigator.vibrate([180,90,180]);}catch(e){}}
 function startRest(sec,label){
   var el=$("timer");clearTimeout(TM.hide);el.classList.remove("end");
@@ -6042,7 +6063,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.18-bd1b8c";
+var APPV="2026.12.18-120419";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -6060,7 +6081,8 @@ function renderAjustes(){
   $("ajh").textContent=AJT[ajTab]||"Ajustes";
   if(grp("General")){
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Las cargas del gym siempre van en lb</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
-    '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>');
+    '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>'+
+    '<div class="ajl"><span><b>Sonidos</b><small>Al marcar series, comidas y agua. Solo en este equipo; la alarma del descanso suena aparte</small></span>'+seg("data-ajsnd",String(sndLvl()),[["0","No"],["1","Bajos"],["2","Normales"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vst=VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
   h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"Fuera de estas fechas vuelve solo el horario de la universidad.")+'</p>')+
     '<div class="vacf"><label><span>Desde</span><input type="date" id="vacI" value="'+VR.i+'"></label><label><span>Último día</span><input type="date" id="vacF" value="'+VR.f+'"></label></div>'+
@@ -6085,6 +6107,7 @@ function renderAjustes(){
 document.addEventListener("click",function(e){
   var t=e.target;
   var b=t.closest("[data-ajbw]");if(b){var C=sget("cfg")||{};C.bw=b.dataset.ajbw;sput("cfg",C);renderAjustes();toast("Peso corporal en "+C.bw);return;}
+  b=t.closest("[data-ajsnd]");if(b){var sl=+b.dataset.ajsnd;sndSet(sl);renderAjustes();if(sl){ensureAudio();sfx("comida");}toast(sl?"Sonidos "+(sl===2?"normales":"bajos"):"Sonidos apagados");return;}
   b=t.closest("[data-ajth]");if(b){var v=b.dataset.ajth;try{if(v==="auto")localStorage.removeItem("pvm:theme");else localStorage.setItem("pvm:theme",v);}catch(er){}if(v==="auto")document.documentElement.removeAttribute("data-theme");else document.documentElement.setAttribute("data-theme",v);paintTheme();renderAjustes();return;}
   b=t.closest("[data-avc]");if(b){var C2=sget("cfg")||{};C2.avo=C2.avo||{};var c=b.dataset.avc;C2.avo[c]=!avCatOn(c);sput("cfg",C2);renderAjustes();return;}
   b=t.closest("[data-vac]");if(b){var C3=JSON.parse(JSON.stringify(sget("cfg")||{})),vi=($("vacI")||{}).value,vf=($("vacF")||{}).value;
@@ -6307,7 +6330,7 @@ $("hero").addEventListener("click",function(e){
   var V=DV(d);if(i===V.weekMenu(d))delete dd.mn;else dd.mn=i;dd._auth=Date.now();saveDay(d);mpick=false;renderHoy();
   toast(i===V.weekMenu(d)?"De vuelta al menú que tocaba":"Ese día queda con el Menú "+V.lab(i));
 });
-$("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
+$("nav").addEventListener("click",function(e){var b=e.target.closest("[data-v]");if(!b)return;fx(b,"navb",350);if(b.dataset.v==="hoy"&&view==="hoy"){selDay=TODAY;}show(b.dataset.v);});
 /* repintar todo (sync, cambios de modo…) no debe mover la página: se guarda y se regresa el scroll */
 function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R[view]();sessUI();if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);}
 /* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.
@@ -6921,7 +6944,9 @@ function bvSigue(){var B=PF.BV;if(!B||!B.pend)return;var o=B.r&&typeof B.r==="ob
   bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=bvR.lgP=true;bvR.sigue=true;bvOpen();}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-bvsig]"))bvSigue();});
 function bvKeep(){var b=$("bv"),y=b.scrollTop;bvRender();b.scrollTop=y;}
-function bvRender(){var b=$("bv");if(!b)return;b.innerHTML=bvHTML();b.scrollTop=0;}
+function bvRender(){var b=$("bv");if(!b)return;var p0=bvRender.p;b.innerHTML=bvHTML();b.scrollTop=0;
+  /* efectos (18 dic 2026): al cambiar de paso, el contenido entra deslizándose hacia el lado al que vas */
+  if(p0!=null&&p0!==bvP&&typeof fx==="function")fx(b.querySelector(".bvbox"),bvStep(bvP)>bvStep(p0)?"bvfw":"bvbk",400);bvRender.p=bvP;}
 function bvOpen(){var b=$("bv");if(!b)return;b.hidden=false;document.documentElement.classList.add("bvon");bvRender();}
 function bvClose(){var b=$("bv");if(b)b.hidden=true;document.documentElement.classList.remove("bvon");}
 function bvSave(){
@@ -7528,6 +7553,39 @@ if(typeof document!=="undefined")document.addEventListener("click",function(e){v
   else if(a==="off")avnApagar().then(function(){renderBackup();toast("Avisos apagados en este celular");});});
 /* al abrir la app: vuelve a subir los avisos de los próximos 7 días */
 if(typeof document!=="undefined")setTimeout(function(){if(avnOn())avnSync(false);},4000);
+
+/* ===== efectos: animaciones y sonidos sutiles (18 dic 2026, pedido de Marcos) =====
+   Sonidos hechos con Web Audio en el momento (sin archivos de audio, sin librerías).
+   Nivel por equipo en localStorage "pvm:snd": "0" apagados, sin valor = bajos (por defecto), "2" normales.
+   No se sincroniza: el iPhone y la Mac pueden tener nivel distinto. La alarma de fin de descanso (beep) va aparte.
+   En el iPhone suenan como sonido "ambiente": se mezclan con tu música sin pausarla y el interruptor de silencio los apaga.
+   Animaciones: clases cortas que se quitan solas; todas se apagan con prefers-reduced-motion (regla global de app.css). */
+var SNDG=[0,0.35,1];
+function sndLvl(){var v=null;try{v=localStorage.getItem("pvm:snd");}catch(e){}return v==="0"?0:v==="2"?2:1;}
+function sndSet(l){try{if(l===1)localStorage.removeItem("pvm:snd");else localStorage.setItem("pvm:snd",String(l));}catch(e){}}
+/* [frecuencia inicial, final, inicio s, duración s, volumen, forma] */
+var SFX={
+  serie:[[1046,1046,0,.06,.10,"triangle"]],
+  ejercicio:[[784,784,0,.09,.09,"sine"],[1175,1175,.08,.16,.09,"sine"]],
+  comida:[[620,940,0,.09,.09,"sine"]],
+  agua:[[950,380,0,.14,.10,"sine"]],
+  cafe:[[520,470,0,.08,.08,"triangle"]],
+  record:[[880,880,0,.10,.08,"sine"],[1319,1319,.09,.22,.08,"sine"]],
+  logro:[[1046,1046,0,.5,.07,"sine"],[1319,1319,.09,.5,.07,"sine"],[1568,1568,.18,.75,.07,"sine"]]
+};
+/* si dos cosas pasan con el mismo toque (serie + ejercicio + récord), suena solo la más importante */
+var SFXP={serie:1,cafe:1,agua:1,comida:1,ejercicio:2,record:3,logro:4},sfxQ=null;
+function sfx(k){if(!SFX[k]||!sndLvl())return;ensureAudio();if(sfxQ){if(SFXP[k]>SFXP[sfxQ])sfxQ=k;return;}sfxQ=k;setTimeout(function(){var q=sfxQ;sfxQ=null;sfxPlay(q,sndLvl());},0);}
+function sfxPlay(k,l){try{if(!AC||!l)return;var t0=AC.currentTime+0.01,m=SNDG[l];
+  SFX[k].forEach(function(n){var o=AC.createOscillator(),g=AC.createGain(),t=t0+n[2],d=n[3];o.type=n[5];
+    o.frequency.setValueAtTime(n[0],t);if(n[1]!==n[0])o.frequency.exponentialRampToValueAtTime(n[1],t+d);
+    g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(0.0002,n[4]*m),t+0.012);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+    o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+0.02);});}catch(e){}}
+/* pone una clase de animación y la quita al terminar (para que se pueda repetir) */
+function fx(el,c,ms){if(!el)return;el.classList.remove(c);void el.offsetWidth;el.classList.add(c);clearTimeout(el["_fx"+c]);el["_fx"+c]=setTimeout(function(){el.classList.remove(c);},ms||700);}
+/* iOS solo deja sonar después de un toque: el primer toque prepara el audio */
+if(typeof document!=="undefined")document.addEventListener("pointerdown",function sfxUnlock(){if(sndLvl())ensureAudio();document.removeEventListener("pointerdown",sfxUnlock,true);},true);
+if(typeof module!=="undefined")module.exports={SFX:SFX,SFXP:SFXP,SNDG:SNDG};
 
 /* arranque: si estabas a media sesión, abre Entreno */
 setSync("local");
