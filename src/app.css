@@ -1251,6 +1251,11 @@ html.bvon{overflow:hidden}
 .bvin input{padding-right:40px}
 .bvrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* casillas */
+/* "Ya uso la app" sin datos: solo Tus datos (bvGate) */
+html.gate .nav,html.gate #topback,html.gate #tour,html.gate #v-hoy,html.gate #v-entreno,html.gate #v-comida,html.gate #v-progreso,html.gate #v-mas,html.gate #v-guia{display:none!important}
+html.gate #v-ajustes{display:grid!important}
+.gatec{display:grid;gap:10px}.gatec h2{margin:0;font-size:1.1rem}.gatec p{margin:0}
+html:not(.gate) .gatec{display:none}
 .bvc{display:flex;gap:12px;align-items:flex-start;font-size:.9rem;line-height:1.45;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
 .bvc input{width:22px;height:22px;flex:0 0 auto;margin:0;accent-color:var(--pri)}
 .bvc:has(input:checked){border-color:color-mix(in srgb,var(--pri) 55%,var(--line))}

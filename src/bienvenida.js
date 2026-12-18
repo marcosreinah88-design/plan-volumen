@@ -43,6 +43,23 @@ function bvNeed(){
     if(localStorage.getItem("pvm:perfil"))return false;
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^pvm:(d-|weights$|tanita$|medidas$)/.test(k))return false;}}catch(e){return false;}
   return true;}
+/* ===== "Ya uso la app" sin datos (seguridad, 18 dic 2026). Antes ese botón dejaba entrar sin edad (18+), sin aceptar el aviso
+   y sin PAR-Q+, y enseñaba la rutina y la dieta de Marcos. Ahora, mientras el equipo no tenga perfil ni registros, solo se ve
+   Más → Tus datos (sincronización y respaldo) con un botón para volver a la bienvenida. Al llegar el perfil por sincronización
+   o respaldo la app se recarga sola (pfReload) y todo sigue normal. Los equipos de Marcos ya tienen perfil: no cambian. ===== */
+function bvGateOn(){
+  try{if(localStorage.getItem(BVK)!=="ya")return false;if(localStorage.getItem("pvm:perfil"))return false;
+    for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^pvm:(d-|weights$|tanita$|medidas$)/.test(k))return false;}}catch(e){return false;}
+  return true;}
+function bvGate(){document.documentElement.classList.add("gate");
+  if(!$("gatec")){var d=document.createElement("div");d.id="gatec";d.className="card gatec";
+    d.innerHTML='<span class="eyebrow">Recupera tus datos</span><h2>Conecta tu sincronización o carga tu respaldo</h2>'+
+      '<p class="small muted">Tu rutina y tu plan de comida aparecen cuando lleguen tus datos a este equipo.</p>'+
+      '<div class="gbtns"><button type="button" class="btn ghost sm" data-bvnuevo="1">Soy nuevo: empezar desde el inicio</button></div>';
+    var v=$("v-ajustes");if(v)v.insertBefore(d,$("ajbody"));
+    d.addEventListener("click",function(e){if(e.target.closest("[data-bvnuevo]")){try{localStorage.removeItem(BVK);}catch(er){}location.reload();}});}
+  show("ajustes",{aj:"Tus datos"});
+  setInterval(function(){if(!bvGateOn())location.reload();},1500);}   // llegaron datos (respaldo o sincronización): abrir normal
 function bvEdad(){if(!bvR.nac&&typeof bvR.edad0==="number")return bvR.edad0;if(!bvR.nac||!/^\d{4}-\d\d-\d\d$/.test(bvR.nac))return null;var n=fromIso(bvR.nac),e=TODAY.getFullYear()-n.getFullYear();
   if(TODAY.getMonth()<n.getMonth()||(TODAY.getMonth()===n.getMonth()&&TODAY.getDate()<n.getDate()))e--;return e;}
 function bvImc(){return bvR.peso&&bvR.estatura?bvR.peso/Math.pow(bvR.estatura/100,2):null;}
@@ -360,7 +377,7 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
     '<button type="button" class="btn ghost sm" data-bvre="1">Actualizar mi plan</button>';}
 (function(){var b=$("bv");if(!b)return;
   b.addEventListener("click",function(e){var t=e.target;
-    if(t.closest("[data-bvya]")){try{localStorage.setItem(BVK,"ya");}catch(er){}bvClose();show("ajustes");toast("Conecta tu sincronización o carga tu respaldo en Ajustes.");return;}
+    if(t.closest("[data-bvya]")){try{localStorage.setItem(BVK,"ya");}catch(er){}bvClose();bvGate();return;}
     var g=t.closest("[data-bvgo]");if(g){var dir=+g.dataset.bvgo;if(dir>0){var f=bvFalta();if(f){$("bverr").textContent=f;return;}}bvP=bvMove(dir);bvRender();return;}
     if(t.closest("[data-bvfin]")){bvSave();return;}
     if(t.closest("[data-bvlat]")){bvLater();return;}
