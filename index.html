@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-XfhMrf+/RxSsCOpUZXBLV4uwUFNHVPVLgiloEbLU6uo=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-3iT/9Ayuo7bRW6gfEsfg4W2jsI+JXXUqRtTYkfvz4ek=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1484,6 +1484,29 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .cjop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
 .cjop img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--line2)}
 .cjop span{display:grid;gap:2px}.cjop small{color:var(--muted);font-size:.8rem}
+/* tu horario (src/horario.js, 18 dic 2026) */
+.hoaj{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface2)}
+.hoaj span{display:grid;gap:2px}.hoaj small{color:var(--muted);font-size:.78rem}
+.hosec{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.hosec h4{font-size:.95rem;margin:0}
+.hodias .chip{min-width:52px;justify-content:center}
+.hoblq{display:grid;gap:8px}
+.hob{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface2)}
+.hob input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 .95rem var(--mono);padding:6px 8px;min-height:38px}
+.hob input[type=text]{font-family:inherit;flex:1 1 140px;min-width:0}
+.hob .x,.hoeat{appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--muted);border-radius:10px;min-height:38px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.8rem;font-weight:600}
+.hob .x svg,.hoeat svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hoeat[aria-pressed="true"]{color:var(--food);border-color:var(--food);background:var(--food-soft)}
+.hocp{display:grid;gap:6px}
+.holist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.holist li{display:flex;align-items:center;gap:10px;padding:6px 0}
+.hoctx{color:var(--muted);font-size:.85rem;padding-left:4px!important}
+.hoctx .mono{min-width:92px;font-size:.82rem}
+.hosug{border:1px solid var(--line);border-radius:12px;padding:8px 10px!important;background:var(--surface2)}
+.hosug input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:600 1rem var(--mono);padding:6px 8px;min-height:40px;width:118px}
+.hosug span{display:grid;gap:2px;min-width:0}.hosug small{color:var(--muted);font-size:.78rem}
+.hosug .lnk{font-size:.78rem}
+.howarn{color:var(--warn,#d97706)!important}
 
 </style>
 
@@ -1903,6 +1926,7 @@ var PERFIL0={
  "RUT": null,
  "DIETA": null,
  "BV": null,
+ "HORU": null,
  "RUTH": [],
  "DIETAH": []
 };
@@ -3162,11 +3186,14 @@ function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
 /* horario de la universidad que toca en esa fecha (sin vacaciones) */
 function uniGYMT(d){var s=semOf(d);return s?s.G:GYMT;}
 function uniSUE(d){var s=semOf(d);return s?s.S:SUE;}
-function gymT(d,k){return (vacOn(d)?VGYMT:uniGYMT(d))[k]||GYMT[k];}
-function sueOf(d){var k=KEYS[d.getDay()];if(!vacOn(d))return uniSUE(d)[k];var n=addD(d,1);
+/* tu horario (src/horario.js) manda primero en sus fechas */
+function gymT(d,k){if(horOn(d)){var hg=horDayK(d,k).g;if(hg)return hg;}return (vacOn(d)?VGYMT:uniGYMT(d))[k]||GYMT[k];}
+function sueOf(d){var k=KEYS[d.getDay()];if(horOn(d)){var hd=horDay(d);return [hd.w,hd.s,"De tu horario"];}if(!vacOn(d))return uniSUE(d)[k];var n=addD(d,1);
   /* última noche de vacaciones: a dormir a la hora de la universidad (la del día siguiente) */
   if(!vacOn(n))return [VSUE[k][0],uniSUE(n)[k][1],"Último día de vacaciones: mañana te levantas a las "+uniSUE(n)[KEYS[n.getDay()]][0]];return VSUE[k];}
-function clsOf(d){var k=KEYS[d.getDay()],s=semOf(d);return (vacOn(d)?VCLS:s?s.C:CLS)[k]||[];}
+function clsOf(d){if(horOn(d))return horDay(d).b;var k=KEYS[d.getDay()],s=semOf(d);return (vacOn(d)?VCLS:s?s.C:CLS)[k]||[];}
+/* horas de comida de esa fecha: las de tu horario o las del plan (HRS) */
+function hrOf(d){return horOn(d)?horDay(d).hr:DV(d).HRS[hk(d)];}
 function hk(d){var s=semOf(d);return vacOn(d)?VHK[KEYS[d.getDay()]]:s?s.H[KEYS[d.getDay()]]:DAYS[d.getDay()].h;}
 /* ===== pausas (pedido el 11 dic 2026): días sin gym ni dieta por algo de fuerza mayor (viven en el perfil).
    Se ven en el calendario y en las gráficas de cada ejercicio (franja), para que la baja de pesos al volver tenga contexto.
@@ -3729,7 +3756,7 @@ function renderWeek(){
   $("week").innerHTML=h;$("hwnav").innerHTML=wnavHTML(mon);$("v-hoy").classList.toggle("ro",roHoy());
 }
 function dayItems(d){
-  var k=KEYS[d.getDay()],V=DV(d),hr=V.HRS[hk(d)],it=[],GT=gymT(d,k),SU=sueOf(d);
+  var k=KEYS[d.getDay()],V=DV(d),hr=hrOf(d),it=[],GT=gymT(d,k),SU=sueOf(d);
   clsOf(d).forEach(function(c){it.push({type:"cls",s:mins(c[0]),e:mins(c[1]),t:c[2],a:c[0],b:c[1]});});
   V.ORDER.forEach(function(m){var s=mins(hr[m]);it.push({type:"meal",k:m,s:s,e:s+30,a:hr[m]});});
   var GM=GMat(d),cl=gymClosed(d),ge=GD[k]&&!cl?mins(GT)+GM[k]:null;
@@ -3747,7 +3774,8 @@ function dayItems(d){
      aquí se recorre al final del bloque para que nunca aparezca ahí, y se avisa en la consola para corregir HRS. */
   var busy=clsOf(d).filter(function(c){return !c[3];}).map(function(c){return [mins(c[0]),mins(c[1]),c[2]];});
   it.forEach(function(x){if(x.type==="gym"&&!x.cl)busy.push([x.s,x.e,"el gym"]);});
-  it.forEach(function(x){if(x.type!=="meal")return;for(var n=0,mv=true;mv&&n<5;n++){mv=false;busy.forEach(function(b){if(x.s>=b[0]&&x.s<b[1]){x.s=b[1]+10;x.e=x.s+30;x.a=hm(x.s);x.mv=b[2];mv=true;}});}
+  /* con tu horario las horas ya vienen revisadas (y las que cambiaste a mano se respetan) */
+  if(!horOn(d))it.forEach(function(x){if(x.type!=="meal")return;for(var n=0,mv=true;mv&&n<5;n++){mv=false;busy.forEach(function(b){if(x.s>=b[0]&&x.s<b[1]){x.s=b[1]+10;x.e=x.s+30;x.a=hm(x.s);x.mv=b[2];mv=true;}});}
     if(x.mv&&window.console)console.warn("Comida dentro de un bloque ocupado ("+x.mv+"), recorrida a las "+x.a+": corrige HRS",iso(d),x.k);});
   it.sort(function(x,y){return x.s-y.s||(x.type==="cls"?-1:1);});
   return it;
@@ -4027,7 +4055,7 @@ var TOUR=[["sun","Hoy te dice qué toca","Arriba está lo que sigue. Cuando coma
   ["gym","Entreno: anota y marca","Escribe el peso y las reps de cada serie y toca la palomita. La app te dice cuánto peso usar la próxima vez."],
   ["meal","Comida: qué cocinar y comprar","Tu menú de la semana, qué cocinar el domingo y el miércoles, y la lista del súper."],
   ["chart","Progreso y Más","Progreso: peso, fuerza y constancia. En Más están la guía, tu cuerpo, fotos, medallas y ajustes."]],tourI=-1;
-function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
+function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML()||horIntroHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
   if(tourI<0){var off=false;try{off=localStorage.getItem("pvmui:tour")==="1";}catch(e){}if(off)return;tourI=0;}
   renderTour();}
 function renderTour(){var el=$("tour");if(tourI<0||tourI>=TOUR.length){el.hidden=true;el.innerHTML="";return;}
@@ -4757,7 +4785,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   if(cmSeg==="num"&&!V.gen){var hi='';
     hi+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     hi+=FR.alerts;
-    var SM=!VT&&semOf(TODAY),hA=V.HRS[VT?"VL":SM?"PL":"LM"],hB=V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
+    var SM=!VT&&semOf(TODAY),HM=mondayOf(TODAY),hA=horOn(HM)?hrOf(HM):V.HRS[VT?"VL":SM?"PL":"LM"],hB=horOn(addD(HM,1))?hrOf(addD(HM,1)):V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
     h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes'+(PF.TX.vacNum||'')+'. El fin de semana se recorre según tu día.':(SM?'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+'). El viernes y el fin de semana se recorren según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026). El viernes y el fin de semana se recorren según tu día.'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
     h+=more("cminter","Cambiar un alimento por otro (intercambios)",hi);
@@ -5724,7 +5752,7 @@ function ghSync(manual){
 function avBuild(){
   var out=[],now=Date.now(),W=(sget("weights")||{e:[]}).e||[];
   for(var i=0;i<7;i++){(function(d){
-    var dd=sget(dk(d))||{m:{},s:{}},m=dd.m||{},hr=DV(d).HRS[hk(d)],id=iso(d);
+    var dd=sget(dk(d))||{m:{},s:{}},m=dd.m||{},hr=hrOf(d),id=iso(d);
     var add=function(min,tag,t,b){var c=/^(des|col|com|pre|cen)$/.test(tag)?"meal":(tag==="batch"||tag==="prep")?"cocina":tag;if(!avCatOn(c))return;var x=+d+min*60000;if(x>now)out.push({at:x,tag:id+"-"+tag,t:t,b:b});};
     dayItems(d).forEach(function(x){
       if(x.type==="meal"&&!m[x.k]){var tt=itemTitle(d,x);add(x.s,x.k,mealName(d,x.k)+" · "+x.a,tt[0].replace(/^[^:]*:\s*/,"")+" · "+tt[1]);}
@@ -5993,14 +6021,14 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.18-5f7dd8";
+var APPV="2026.12.18-3b5f52";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
 var ajTab=null,AJT={General:"General",Avisos:"Avisos","Tus datos":"Tus datos y respaldo",Acerca:"Acerca de la app"};
 function ajPlan(){var bi=blockInfo(TODAY);
-  return ajRow("Tu plan","",'<ul class="ajp">'+(SN?'':'<li><span>Calorías al día (meta)</span><b>'+fmt.format(cmAvg().k)+' kcal</b></li><li><span>Proteína al día</span><b>'+cmAvg().p+' g</b></li>')+'<li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+more("ajgym","Horario del gym",'<ul class="ajp">'+
-    ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+'</ul>')+(bvPendOn()?'<p class="small muted">Te faltan unas preguntas para armar todo tu plan. Tus registros no se borran.</p><button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>':PF.BV?actAjHTML():'<p class="small muted">Para cambiar la rutina, la dieta o los horarios, pídemelo en el chat y se actualiza aquí sola.</p>'));
+  return ajRow("Tu plan","",'<ul class="ajp">'+(SN?'':'<li><span>Calorías al día (meta)</span><b>'+fmt.format(cmAvg().k)+' kcal</b></li><li><span>Proteína al día</span><b>'+cmAvg().p+' g</b></li>')+'<li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+horAjHTML()+more("ajgym","Horario del gym",'<ul class="ajp">'+
+    ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+'</ul>')+(bvPendOn()?'<p class="small muted">Te faltan unas preguntas para armar todo tu plan. Tus registros no se borran.</p><button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>':PF.BV?actAjHTML():'<p class="small muted">Para cambiar la rutina o la dieta, pídemelo en el chat y se actualiza aquí sola.</p>'));
 }
 function renderAjustes(){
   var C=sget("cfg")||{},th=(function(){try{return localStorage.getItem("pvm:theme")||"auto";}catch(e){return "auto";}})();
@@ -6998,6 +7026,184 @@ function zdCards(){if(!cjOn()||!rutOn(woDate())||gymClosed(woDate()))return "";r
       if(Object.keys(zd).length)dd.zd=zd;else delete dd.zd;saveDay(d);
       var card=z.closest("[data-zc]");if(card)card.outerHTML=zdOne(q);if(zd[q]!=null)toast(EJZN[q].charAt(0).toUpperCase()+EJZN[q].slice(1)+": "+val+" de 10");}});
   var lb=$("lb");if(lb)lb.addEventListener("click",function(e){var b=e.target.closest("[data-cjnew]");if(b)cjCambia(b.dataset.cjold,b.dataset.cjnew);});
+})();
+
+/* ===== tu horario (pedido por Marcos el 18 dic 2026): la app sabe el horario de cada quien y sugiere a qué hora comer y entrenar.
+   - PF.HORU (perfil) = {desde, hasta, pref, d:{lun:{w,s,b:[[inicio,fin,qué,1 si ahí se puede comer]]},…}, m:{lun:{des:"7:30",gym:"18:00"},…}}
+     d = lo que pone la persona (me levanto, me duermo, bloques ocupados); m = horas que cambió a mano (le ganan a la sugerida).
+   - Entre desde y hasta (hasta vacío = sin fin) manda sobre todo lo demás: vacaciones, semestres y horas fijas del perfil.
+     gymT(), sueOf(), clsOf() y hrOf() de app.js lo leen primero. Sin HORU todo sigue igual.
+   - horSug() es puro (se prueba en tests/horario.test.js): elige hora de entreno según la preferencia (mañana, tarde, noche)
+     en un hueco libre, y reparte las comidas: desayuno 30 min después de despertar, cena 2.5 h antes de dormir, pre-entreno
+     ~1.5 h antes de entrenar, una comida ~45 min después, y las demás lo más separadas posible (la comida cerca de las 14:00).
+     Ninguna cae dentro de un bloque donde no se come ni en los 45 min antes del gym. Si no hay hueco, avisa.
+   - Se edita en Ajustes → Tu plan → Tu horario (y desde la tarjeta de Hoy en perfiles de la bienvenida). ===== */
+var HOR_DIAS=["lun","mar","mie","jue","vie","sab","dom"];
+var HOR_NOM={lun:"Lunes",mar:"Martes",mie:"Miércoles",jue:"Jueves",vie:"Viernes",sab:"Sábado",dom:"Domingo"};
+var HOR_COR={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"};
+var HOR_PREF=[["man","Mañana"],["tar","Tarde"],["noc","Noche"],["igual","Me da igual"]];
+function horM(s){if(typeof s!=="string")return null;var m=/^(\d{1,2}):(\d{2})$/.exec(s.trim());if(!m)return null;var h=+m[1],n=+m[2];return h>23||n>59?null:h*60+n;}
+function horT(m){m=Math.round(m);m=((m%1440)+1440)%1440;return Math.floor(m/60)+":"+(m%60<10?"0":"")+(m%60);}
+/* o = {w,s,b,ord,gym (minutos de entreno, 0 = no entrena),gfix (hora fija del gym o null),pref}
+   → {g (hora del gym o null), gNo (no hubo hueco libre), hr {comida: hora}, warn {comida: bloque donde quedó}} */
+function horSug(o){
+  var W=horM(o.w),S=horM(o.s);if(W==null)W=420;if(S==null||S<=W)S=Math.max(W+600,1380);
+  var B=(o.b||[]).map(function(x){var a=horM(x[0]),e=horM(x[1]);return a==null||e==null||e<=a?null:{a:a,e:e,t:x[2]||"Ocupado",eat:!!x[3]};}).filter(Boolean);
+  var dur=+o.gym>0?+o.gym:0,G=null,gNo=false;
+  function libre(a,e){return B.every(function(x){return e<=x.a||a>=x.e;});}
+  if(dur){var f=horM(o.gfix);
+    if(f!=null)G=f;
+    else{var tgt={man:Math.max(W+90,420),tar:960,noc:1140,igual:1020}[o.pref]||1020,best=null,bs=1e9;
+      /* 15 min para llegar y 15 para irse; primero sin entrenar en las 2.5 h antes de dormir, luego hasta 1 h antes */
+      for(var lim=0;lim<2&&best==null;lim++){var hi=S-(lim?60:150)-dur;
+        for(var t=W+60;t<=hi;t+=15){if(!libre(t-15,t+dur+15))continue;var sc=Math.abs(t-tgt);if(sc<bs){bs=sc;best=t;}}}
+      /* sin hueco con margen: el primer rato libre aunque sea justo antes de dormir (y se avisa) */
+      if(best==null){gNo=true;for(var t2=W+60;t2<=S-dur;t2+=15){if(libre(t2,t2+dur)){best=t2;break;}}G=best!=null?best:Math.max(W+60,S-60-dur);}else G=best;}}
+  var GE=G!=null?G+dur:null,ord=Array.isArray(o.ord)?o.ord.slice():[],n=ord.length,warn={},fx=o.fix||{};
+  function bloque(t){for(var i=0;i<B.length;i++){var x=B[i];if(!x.eat&&t>=x.a&&t<x.e)return x;}return null;}
+  function ok(t){if(t<W||t>S-60)return false;if(bloque(t))return false;if(G!=null&&t>G-45&&t<GE+15)return false;return true;}
+  /* Las comidas (menos el pre-entreno) van en el orden de la dieta, al menos 1 h entre una y otra.
+     Fijas: las que cambiaste a mano, el desayuno (30 min después de despertar) y la cena (2.5 h antes de dormir, o después del gym).
+     Las demás se reparten entre ellas y la comida busca las 14:00. El pre-entreno va 45 a 150 min antes del gym. */
+  var oq=ord.filter(function(k){return k!=="pre";}),nq=oq.length,tg=[],fix=[];
+  oq.forEach(function(k,i){var m=horM(fx[k]);tg[i]=m;fix[i]=m!=null;});
+  if(nq&&!fix[0])tg[0]=W+30,fix[0]=true;
+  if(nq>1&&!fix[nq-1]){tg[nq-1]=GE!=null&&GE+30>S-150?Math.min(GE+30,S-60):S-150;fix[nq-1]=true;}
+  function reparte(){for(var a=0;a<nq;){var b=a+1;while(b<nq&&!fix[b])b++;if(b>=nq)break;
+    if(b>a+1){var ci=-1;for(var y=a+1;y<b;y++)if(oq[y]==="com")ci=y;
+      if(ci>0){var tc=Math.max(tg[a]+60*(ci-a),Math.min(840,tg[b]-60*(b-ci)));tg[ci]=tc;
+        for(y=a+1;y<ci;y++)tg[y]=tg[a]+(tc-tg[a])*(y-a)/(ci-a);for(y=ci+1;y<b;y++)tg[y]=tc+(tg[b]-tc)*(y-ci)/(b-ci);}
+      else for(y=a+1;y<b;y++)tg[y]=tg[a]+(tg[b]-tg[a])*(y-a)/(b-a);}
+    a=b;}}
+  reparte();
+  /* después de entrenar: si ninguna comida cae en las 2 h siguientes, se acerca la siguiente (la cena, no antes de 3.5 h antes de dormir) */
+  if(G!=null){var ya=tg.some(function(t){return t>=GE&&t<=GE+120;}),k1=-1;for(var y=0;y<nq;y++)if(tg[y]>GE){k1=y;break;}
+    if(!ya&&k1>0&&horM(fx[oq[k1]])==null){var c=Math.max(GE+45,tg[k1-1]+60);if(k1===nq-1)c=Math.max(c,S-210);
+      if(k1===nq-1?c<=GE+150:c<=tg[k1+1]-60){tg[k1]=c;fix[k1]=true;reparte();}}}
+  var T={};
+  function falla(k,t){T[k]=t;var bb=bloque(t);warn[k]=bb?bb.t:(G!=null&&t>G-45&&t<GE+15)?"el gym":"tu hora de dormir";}
+  for(var y2=0;y2<nq;y2++){var k=oq[y2],lo=y2?T[oq[y2-1]]+60:W,want=Math.round(tg[y2]/5)*5,hi=y2<nq-1?Math.max(lo,tg[y2+1]-60):S-60,got=null;
+    if(horM(fx[k])!=null){T[k]=horM(fx[k]);continue;}
+    if(want<lo)want=lo;
+    for(var pass=0;pass<2&&got==null;pass++){var H2=pass?S-60:hi;
+      for(var d=0;d<=600&&got==null;d+=5){if(want-d>=lo&&want-d<=H2&&ok(want-d))got=want-d;else if(want+d>=lo&&want+d<=H2&&ok(want+d))got=want+d;}}
+    if(got==null)falla(k,want);else T[k]=got;}
+  if(ord.indexOf("pre")>=0){var fp=horM(fx.pre);
+    if(fp!=null)T.pre=fp;
+    else{function lejos(t){return Object.keys(T).every(function(q){return Math.abs(T[q]-t)>=60;});}
+      var bp=null,bsp=1e9;
+      if(G!=null)for(var t3=G-150;t3<=G-45;t3+=5){if(ok(t3)&&lejos(t3)&&Math.abs(t3-(G-90))<bsp){bsp=Math.abs(t3-(G-90));bp=t3;}}
+      /* sin lugar antes del gym (o día sin gym): donde quede más separada de las demás */
+      if(bp==null){var bs2=-1;for(var t4=W+60;t4<=S-90;t4+=5){if(!ok(t4))continue;var md=1e9;Object.keys(T).forEach(function(q){md=Math.min(md,Math.abs(T[q]-t4));});
+        if(md>bs2){bs2=md;bp=t4;}}}
+      if(bp==null)falla("pre",G!=null?G-90:W+120);else T.pre=bp;}}
+  var hr={};ord.forEach(function(k){hr[k]=horT(T[k]);});
+  return {g:G!=null?horT(G):null,gNo:gNo,hr:hr,warn:warn};}
+/* horario que llega del perfil o del editor: misma forma, horas válidas */
+function horVal(H){
+  if(!H||typeof H!=="object"||!H.d||typeof H.d!=="object")return null;
+  var re=/^\d{4}-\d\d-\d\d$/,o={desde:re.test(H.desde||"")?H.desde:"2000-01-01",hasta:re.test(H.hasta||"")?H.hasta:"",
+    pref:["man","tar","noc","igual"].indexOf(H.pref)>=0?H.pref:"igual",d:{},m:{}};
+  if(o.hasta&&o.hasta<o.desde)o.hasta="";
+  HOR_DIAS.forEach(function(k){var x=H.d[k]&&typeof H.d[k]==="object"?H.d[k]:{},w=horM(x.w),s=horM(x.s);
+    if(w==null)w=420;if(s==null||s<=w)s=Math.max(Math.min(w+960,1439),w+1);
+    var b=(Array.isArray(x.b)?x.b:[]).slice(0,8).map(function(y){if(!Array.isArray(y))return null;var a=horM(y[0]),e=horM(y[1]);if(a==null||e==null||e<=a)return null;
+      var t=typeof y[2]==="string"?y[2].replace(/[<>"'`\\]/g,"").slice(0,40).trim():"";return [horT(a),horT(e),t||"Ocupado",y[3]?1:0];}).filter(Boolean);
+    b.sort(function(p,q){return horM(p[0])-horM(q[0]);});
+    o.d[k]={w:horT(w),s:horT(s),b:b};
+    var m=H.m&&H.m[k]&&typeof H.m[k]==="object"?H.m[k]:{},mm={};
+    Object.keys(m).forEach(function(q){if(/^(des|col|com|pre|cen|gym)$/.test(q)&&horM(m[q])!=null)mm[q]=horT(horM(m[q]));});o.m[k]=mm;});
+  return o;}
+if(typeof module!=="undefined")module.exports={horSug:horSug,horVal:horVal,horM:horM,horT:horT};
+
+/* ===== lo que usa la app (no corre en las pruebas) ===== */
+var HORC=null,HORX={},HZ=null;
+function horGet(){if(HORC===null){HORC=typeof PF!=="undefined"&&horVal(PF.HORU)||false;}return HORC||null;}
+function horOn(d){var H=horGet();if(!H)return false;var x=iso(d);return x>=H.desde&&(!H.hasta||x<=H.hasta);}
+function horGymMin(d){var k=KEYS[d.getDay()],G=GDat(d);return G&&G[k]?(GMat(d)[k]||60):0;}
+function horCalc(H,d){var k=KEYS[d.getDay()],D=H.d[k],m=H.m[k]||{},V=DV(d),ord=V.ORDER||[];
+  /* lo que cambiaste a mano se queda fijo y las demás comidas se acomodan alrededor */
+  var r=horSug({w:D.w,s:D.s,b:D.b,ord:ord,gym:horGymMin(d),gfix:m.gym||null,pref:H.pref,fix:m}),hr={};
+  ord.forEach(function(q){hr[q]=r.hr[q];});
+  return {w:D.w,s:D.s,b:D.b,g:m.gym||r.g,gNo:!m.gym&&r.gNo,hr:hr,sug:r,man:m};}
+function horDay(d){var x=iso(d);if(!HORX[x])HORX[x]=horCalc(horGet(),d);return HORX[x];}
+/* el día de la semana k en la semana de d (para gymT(d,k) con otro día) */
+function horDayK(d,k){var n=(KEYS.indexOf(k)-d.getDay()+7)%7;return horDay(addD(d,n));}
+/* el próximo día k desde la fecha en que empieza a aplicar (para el editor) */
+function horRef(k,H){var a=H&&H.desde>iso(TODAY)?fromIso(H.desde):TODAY;return addD(a,(KEYS.indexOf(k)-a.getDay()+7)%7);}
+function horPad(s){var m=horM(s);return m==null?"":pad(Math.floor(m/60))+":"+pad(m%60);}
+/* borrador al abrir: el horario guardado o, si no hay, lo que la app ya usa (despertar, dormir y bloques de cada día) */
+function horIni(){var H=horGet();if(H)return JSON.parse(JSON.stringify(H));
+  var o={desde:iso(TODAY),hasta:"",pref:"igual",d:{},m:{}};
+  HOR_DIAS.forEach(function(k){var d=addD(TODAY,(KEYS.indexOf(k)-TODAY.getDay()+7)%7),su=sueOf(d);
+    o.d[k]={w:su[0],s:su[1],b:clsOf(d).map(function(c){return [c[0],c[1],c[2]||"Ocupado",c[3]?1:0];})};o.m[k]={};});
+  return horVal(o);}
+function horIntroHTML(){if(!PF.BV||horGet()||(typeof bvPendOn==="function"&&bvPendOn())||(sget("cfg")||{}).horNo)return "";
+  return '<div class="card horin" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">¿A qué hora te toca todo?</h3></div>'+
+    '<p class="small muted">Dime a qué hora te levantas, te duermes y lo que tienes ocupado. Con eso te sugiero a qué hora comer y entrenar, y lo puedes cambiar a mano.</p>'+
+    '<div class="gbtns"><button type="button" class="btn pri sm" data-hor="abrir">Poner mi horario</button><button type="button" class="btn ghost sm" data-hor="no">Ahora no</button></div></div>';}
+function horAjHTML(){var H=horGet();
+  return '<div class="hoaj"><span><b>Tu horario</b><small>'+(H?(horOn(TODAY)?'Activo':'Empieza el '+fmtD(H.desde))+': las horas de comida y gym salen de él':'Pon tu horario y te sugiero a qué hora comer y entrenar')+'</small></span>'+
+    '<button type="button" class="btn '+(H?'ghost':'pri')+' sm" data-hor="abrir">'+(H?'Cambiar':'Poner')+'</button></div>';}
+function horAbrir(){HZ={H:horIni(),day:KEYS[TODAY.getDay()],cp:false,del:false};lbFrom=document.activeElement;horPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+function horPinta(keep){var H=HZ.H,k=HZ.day,D=H.d[k],dr=horRef(k,H),c=horCalc(H,dr),V=DV(dr),G=GDat(dr)[k],box=$("lbbox"),sc=box.scrollTop;
+  var h='<div class="h"><h3 id="lbt">Tu horario</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<p class="small muted">Pon a qué hora te levantas, te duermes y lo que ya tienes ocupado. Con eso te sugiero a qué hora comer y entrenar. Cualquier hora la puedes cambiar a mano.</p>';
+  h+='<section class="hosec"><h4>Tu semana</h4><div class="chips hodias" role="group" aria-label="Día">'+HOR_DIAS.map(function(q){return '<button type="button" class="chip" data-hzd="'+q+'" aria-pressed="'+(q===k)+'">'+HOR_COR[q]+'</button>';}).join("")+'</div>'+
+    '<div class="vacf"><label><span>Me levanto</span><input type="time" data-hz="w" value="'+horPad(D.w)+'"></label><label><span>Me duermo</span><input type="time" data-hz="s" value="'+horPad(D.s)+'"></label></div>'+
+    '<div class="hoblq"><b class="small">Ocupado el '+HOR_NOM[k].toLowerCase()+'</b>'+(D.b.length?D.b.map(function(b,i){return '<div class="hob"><input type="time" data-hzb="'+i+'" data-f="0" value="'+horPad(b[0])+'" aria-label="Empieza"><span class="muted">a</span><input type="time" data-hzb="'+i+'" data-f="1" value="'+horPad(b[1])+'" aria-label="Termina">'+
+      '<input type="text" data-hzb="'+i+'" data-f="2" value="'+esc(b[2])+'" maxlength="40" placeholder="Clases, trabajo…" aria-label="Qué es">'+
+      '<button type="button" class="hoeat" data-hzeat="'+i+'" aria-pressed="'+!!b[3]+'" title="Puedo comer aquí">'+ic("meal")+'<span>'+(b[3]?'Sí como':'No como')+'</span></button>'+
+      '<button type="button" class="x" data-hzx="'+i+'" aria-label="Quitar bloque">'+ic("x")+'</button></div>';}).join(""):'<p class="small muted">Nada ocupado este día.</p>')+
+    (D.b.length<8?'<button type="button" class="lnk" data-hz="add">+ Agregar clase, trabajo u otro</button>':'')+'</div>'+
+    '<div class="hocp">'+(HZ.cp?'<span class="small muted">Copiar el '+HOR_NOM[k].toLowerCase()+' a:</span><div class="chips">'+HOR_DIAS.filter(function(q){return q!==k;}).map(function(q){return '<button type="button" class="chip" data-hzcp="'+q+'">'+HOR_COR[q]+'</button>';}).join("")+'</div>':'<button type="button" class="lnk" data-hz="cp">Copiar este día a otros</button>')+'</div></section>';
+  h+='<section class="hosec"><h4>¿Cuándo prefieres entrenar?</h4><div class="seg" role="group">'+HOR_PREF.map(function(p){return '<button type="button" data-hzp="'+p[0]+'" aria-pressed="'+(H.pref===p[0])+'">'+p[1]+'</button>';}).join("")+'</div></section>';
+  var it=[];D.b.forEach(function(b){it.push({s:horM(b[0]),h:'<li class="hoctx"><span class="mono">'+b[0]+'–'+b[1]+'</span><span>'+esc(b[2])+(b[3]?' · puedes comer':'')+'</span></li>'});});
+  it.push({s:horM(D.w)-1,h:'<li class="hoctx"><span class="mono">'+D.w+'</span><span>Te levantas</span></li>'});
+  it.push({s:horM(D.s)+1,h:'<li class="hoctx"><span class="mono">'+D.s+'</span><span>Te duermes</span></li>'});
+  function fila(q,nom,sub,val,sug,wr){var man=!!c.man[q];
+    return '<li class="hosug"><input type="time" data-hzm="'+q+'" value="'+horPad(val)+'" aria-label="Hora de '+esc(nom)+'"><span><b>'+esc(nom)+'</b><small>'+(sub?esc(sub)+' · ':'')+
+      (man?'La cambiaste · <button type="button" class="lnk" data-hzr="'+q+'">volver a la sugerida</button>':'Sugerida')+'</small>'+(wr?'<small class="howarn">'+esc(wr)+'</small>':'')+'</span></li>';}
+  (V.ORDER||[]).forEach(function(q){var wr=!c.man[q]&&c.sug.warn[q]?'No encontré un hueco libre: cae en '+c.sug.warn[q]+'. Llévala contigo o cámbiala.':'';
+    it.push({s:horM(c.hr[q]),h:fila(q,mealName(dr,q),"",c.hr[q],c.sug.hr[q],wr)});});
+  if(G&&c.g)it.push({s:horM(c.g),h:fila("gym","Entreno",G.t+" · "+horGymMin(dr)+" min",c.g,c.sug.g,c.gNo?'No vi un hueco libre para entrenar este día. Ponlo a mano.':'')});
+  it.sort(function(a,b){return a.s-b.s;});
+  h+='<section class="hosec"><h4>Tu '+HOR_NOM[k].toLowerCase()+' con este horario</h4>'+(G?'':'<p class="small muted">Este día no entrenas.</p>')+'<ul class="holist">'+it.map(function(x){return x.h;}).join("")+'</ul></section>';
+  h+='<section class="hosec"><h4>¿Desde cuándo?</h4><div class="vacf"><label><span>Empieza</span><input type="date" data-hz="desde" value="'+H.desde+'"></label><label><span>Termina (opcional)</span><input type="date" data-hz="hasta" value="'+H.hasta+'"></label></div>'+
+    '<p class="small muted">En esas fechas tu horario manda sobre todo lo demás, también sobre las vacaciones.</p></section>';
+  h+='<div class="gbtns"><button type="button" class="btn pri" data-hz="save">Guardar horario</button><button type="button" class="btn ghost" data-close>Cancelar</button>'+(horGet()?'<button type="button" class="btn ghost" data-hz="del">'+(HZ.del?'Toca otra vez para quitarlo':'Quitar mi horario')+'</button>':'')+'</div>';
+  box.innerHTML=h;if(keep)box.scrollTop=sc;}
+function horGuarda(quitar){var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
+  if(quitar)delete p.HORU;
+  else{var H=horVal(HZ.H);if(!H){toast("Revisa tu horario");return;}
+    for(var i=0;i<HOR_DIAS.length;i++){var D=HZ.H.d[HOR_DIAS[i]];if(!(horM(D.s)>horM(D.w))){HZ.day=HOR_DIAS[i];horPinta(true);toast(HOR_NOM[HOR_DIAS[i]]+": la hora de dormir va después de la de levantarte (antes de medianoche)");return;}}
+    if(HZ.H.hasta&&HZ.H.hasta<HZ.H.desde){toast("La fecha de fin va después de la de inicio");return;}
+    p.HORU=H;}
+  sput("perfil",{p:p});closeLB();toast(quitar?"Listo: volviste a las horas de tu plan":"Horario guardado");setTimeout(function(){location.reload();},600);}
+(function(){if(typeof document==="undefined")return;
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hor]");if(!b)return;
+    if(b.dataset.hor==="abrir")horAbrir();
+    else if(b.dataset.hor==="no"){var C=JSON.parse(JSON.stringify(sget("cfg")||{}));C.horNo=1;sput("cfg",C);if(typeof renderIntro==="function")renderIntro();toast("Lo encuentras en Ajustes → Tu plan");}});
+  var lb=$("lb");if(!lb)return;
+  lb.addEventListener("click",function(e){if(!HZ||$("lb").hidden||!$("lbbox").querySelector(".hosec"))return;var t=e.target,b,H=HZ.H,D=H.d[HZ.day];
+    if((b=t.closest("[data-hzd]"))){HZ.day=b.dataset.hzd;HZ.cp=false;horPinta(true);return;}
+    if((b=t.closest("[data-hzp]"))){H.pref=b.dataset.hzp;horPinta(true);return;}
+    if((b=t.closest("[data-hzeat]"))){var x=D.b[+b.dataset.hzeat];if(x){x[3]=x[3]?0:1;horPinta(true);}return;}
+    if((b=t.closest("[data-hzx]"))){D.b.splice(+b.dataset.hzx,1);horPinta(true);return;}
+    if((b=t.closest("[data-hzr]"))){delete H.m[HZ.day][b.dataset.hzr];horPinta(true);return;}
+    if((b=t.closest("[data-hzcp]"))){var q=b.dataset.hzcp;H.d[q]=JSON.parse(JSON.stringify(D));H.m[q]=JSON.parse(JSON.stringify(H.m[HZ.day]||{}));toast("Copiado al "+HOR_NOM[q].toLowerCase());return;}
+    if((b=t.closest("[data-hz]"))){var a=b.dataset.hz;
+      if(a==="add"){var u=D.b.length?horM(D.b[D.b.length-1][1]):Math.max(horM(D.w)+90,480);u=Math.min(u,1320);D.b.push([horT(u),horT(Math.min(u+120,1439)),"Clases",0]);horPinta(true);}
+      else if(a==="cp"){HZ.cp=true;horPinta(true);}
+      else if(a==="save")horGuarda(false);
+      else if(a==="del"){if(HZ.del)horGuarda(true);else{HZ.del=true;horPinta(true);}}}});
+  lb.addEventListener("change",function(e){if(!HZ||!$("lbbox").querySelector(".hosec"))return;var t=e.target,H=HZ.H,D=H.d[HZ.day],v=t.value||"",d=t.dataset;
+    if(d.hz==="w"||d.hz==="s"){if(horM(v)!=null)D[d.hz]=horT(horM(v));horPinta(true);}
+    else if(d.hz==="desde"){if(/^\d{4}-\d\d-\d\d$/.test(v))H.desde=v;horPinta(true);}
+    else if(d.hz==="hasta"){H.hasta=/^\d{4}-\d\d-\d\d$/.test(v)?v:"";horPinta(true);}
+    else if(d.hzb!=null&&d.f!=="2"){var x=D.b[+d.hzb];if(x&&horM(v)!=null){x[+d.f]=horT(horM(v));if(horM(x[1])<=horM(x[0]))x[1]=horT(Math.min(horM(x[0])+30,1439));}horPinta(true);}
+    else if(d.hzm){var m=H.m[HZ.day]=H.m[HZ.day]||{};if(horM(v)!=null)m[d.hzm]=horT(horM(v));else delete m[d.hzm];horPinta(true);}});
+  lb.addEventListener("input",function(e){if(!HZ)return;var t=e.target;if(t.dataset.hzb!=null&&t.dataset.f==="2"){var x=HZ.H.d[HZ.day].b[+t.dataset.hzb];if(x)x[2]=t.value.replace(/[<>"'`\\]/g,"").slice(0,40);}});
 })();
 
 /* ===== nube (fase 2 de la app pública, paso 8, 17 dic 2026)
