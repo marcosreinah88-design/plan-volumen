@@ -662,7 +662,7 @@ function itemTitle(d,x){var V=DV(d);
   if(x.type==="cls")return [x.t,x.a+"–"+x.b];
   if(x.type==="meal"){var o=mealOpts(d,x.k)[0],q=mealKP(d,x.k);return [mealName(d,x.k)+": "+o.t,SN?"":q.k+" kcal · "+q.p+" g de proteína"];}
   if(x.type==="gym"){if(x.cl)return ["Gimnasio cerrado","No cuenta en tu racha"];var gg=GDat(d)[x.k]||GD[x.k];return ["Entreno: "+gg.t,gg.tm];}
-  if(x.type==="dep")return [depNom(x.k),depMinTx(x.min)];
+  if(x.type==="dep")return [esc(depNom(x.k)),depMinTx(x.min)];
   if(x.type==="cre")return ["Creatina · 5 g",x.post?"Al terminar el entreno, en agua o con la comida":"Con el desayuno, en el licuado o en agua"];
   if(x.type==="bat")return ["Batido de proteína (opcional)","≈"+BAT.kcal+" kcal · "+BAT.p+"–24 g de proteína"];
   if(x.type==="prep"){var cp=cookOf(d,"prep");return [V.wedT+(cp.H?" · Menú "+V.lab(cp.mi):""),cp.min+" minutos de cocina"];}
@@ -1754,7 +1754,7 @@ function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:
    con su título y "‹ regresar" arriba. Al volver a la pestaña Progreso sale otra vez pgMain. */
 var recAll=false,pgMain=(function(){try{var v=localStorage.getItem("pvm:pgseg");return /^(res|ej|cu)$/.test(v||"")?v:"res";}catch(e){return "res";}})(),pgSeg=pgMain,pgSub=false;
 var pgMore=false;
-var PGS={res:["pgw","pgweek","pgdias","pgmore","pgblk","pgmus"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"],blk:["pgblk","pgmus"]};
+var PGS={res:["pgw","pgweek","pgdias","pgdep","pgmore","pgblk","pgmus"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"],blk:["pgblk","pgmus"]};
 var PGT={cu:"Cuerpo",fot:"Fotos",med:"Medallas",blk:"Revisión del bloque"};
 function setPgSeg(v){pgSeg=v;if(/^(res|ej|cu)$/.test(v)){pgMain=v;try{localStorage.setItem("pvm:pgseg",v);}catch(e){}}}
 function pgSegUI(){if(SN&&pgSeg==="cu")pgSeg=pgMain="res";
@@ -1764,7 +1764,7 @@ function pgSegUI(){if(SN&&pgSeg==="cu")pgSeg=pgMain="res";
   var pm=$("pgmore");pm.textContent=pgMore?"Ver menos":"Ver revisión del bloque y series por músculo";$("pgseg").querySelectorAll("[data-pg]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.pg===pgSeg);});}
 $("pgmore").addEventListener("click",function(){pgMore=!pgMore;pgSegUI();if(pgMore){renderProgreso();var c=$("pgblk");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});}});
 $("pgseg").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(!b)return;setPgSeg(b.dataset.pg);pgSegUI();window.scrollTo(0,0);});
-function renderProgreso(){pgSegUI();
+function renderProgreso(){pgSegUI();renderPgDep();   /* deportes (deportes.js) */
   var W=getDoc("weights",{e:[]}),E=W.e.map(function(r){return {d:fromIso(r[0]),kg:r[1],s:r[0]};}).sort(function(a,b){return a.d-b.d;});
   var last=E.length?E[E.length-1]:null;
   var a7=avg(E.filter(function(x){var g=ddiff(TODAY,x.d);return g>=0&&g<7;}).map(function(x){return x.kg;}));

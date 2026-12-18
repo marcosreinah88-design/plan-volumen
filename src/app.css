@@ -1527,3 +1527,14 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .dept1 span{font-size:1.25rem;line-height:1}
 .dept1[aria-pressed="true"]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
 .dpsec .chips{flex-wrap:wrap}
+.depr .depx{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 10px;padding-top:6px;border-top:1px dashed var(--line)}
+.depx label{display:grid;gap:3px;font-size:.72rem;color:var(--muted)}
+.depx select,.depx input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:6px 8px;min-height:40px;max-width:11rem}
+.depx input{width:7rem}
+.depbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;align-items:end}
+.dbw{display:grid;gap:4px;justify-items:center}
+.dbb{height:90px;width:100%;display:flex;align-items:flex-end;border-radius:8px;background:color-mix(in srgb,var(--ok) 6%,var(--surface))}
+.dbb i{display:block;width:100%;border-radius:8px;background:var(--ok)}
+.dbw span{font-size:.68rem;color:var(--muted);white-space:nowrap}
+.depst{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding-top:8px;border-top:1px solid var(--line)}
+.depst p{margin:0}
