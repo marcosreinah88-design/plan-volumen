@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: supabase/setup-cli@v1
         with:
-          version: latest
+          version: 3.7.0  # fija (fase 3, 18 dic 2026): una versión nueva no entra sin revisarla
       - name: Revisar que exista el secreto
         run: |
           if [ -z "$SUPABASE_ACCESS_TOKEN" ]; then

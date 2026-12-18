@@ -12,7 +12,7 @@
    - Secretos (Edge Functions → Secrets): GEMINI_API_KEY (obligatorio), GEMINI_MODELOS (opcional, separados por coma).
      SUPABASE_URL y las claves del proyecto las pone Supabase solo.
    - Este archivo se pega tal cual en el editor de Supabase. tests/nutriologo.test.js prueba la parte de "reglas". ===== */
-import { createClient } from "npm:@supabase/supabase-js@2";
+import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 
 // ===== reglas =====
 var LIM_USUARIO = 3, LIM_DIA = 400;
