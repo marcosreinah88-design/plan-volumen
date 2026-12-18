@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-3re0EE+F2k+G+1bB/qPcdHPDOmqLx6oYbcGjD2KLvKs=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-9NSlChg5mEoZe+44wwLZoUrnS+kB5njKXI76WxDvpdA=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1361,6 +1361,88 @@ html.bvon{overflow:hidden}
 .bvalt .btn svg{width:16px;height:16px}
 .bvsec details.fold>summary{color:var(--fg);font-weight:600;font-size:.92rem;min-height:28px}
 .bvsec details.fold>.mbd{padding-top:10px}
+/* rediseño del inicio (18 dic 2026, 2.ª pasada): portada, encabezado con icono, opciones con icono y gustos de comida */
+.bvhero{align-content:start;gap:18px;padding-top:max(20px,env(safe-area-inset-top,0px))}
+.bvhcard{position:relative;overflow:hidden;border-radius:26px;padding:24px 20px 22px;display:grid;gap:12px;justify-items:start;color:#fff;
+  background:radial-gradient(120% 90% at 100% 0%,#3A66E8 0%,rgba(58,102,232,0) 60%),linear-gradient(160deg,#16244F 0%,#0E1530 100%);box-shadow:0 18px 40px rgba(14,21,48,.28)}
+.bvhcard .eyebrow{color:rgba(255,255,255,.72)}
+.bvhcard h2{font-size:2.6rem;line-height:.98;color:#fff;margin:0}
+.bvhcard .bvlead{color:rgba(255,255,255,.88);font-size:1rem}
+.bvlogo{width:72px;height:72px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.bvpill{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:600;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff}
+.bvpill svg,.bvpriv svg,.bvsteps svg,.bvhi svg,.bvgw svg,.bvgx svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.bvsteps{list-style:none;margin:0;padding:0;display:grid;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:18px;counter-reset:s}
+.bvsteps li{display:flex;gap:12px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
+.bvsteps li:first-child{border-top:0}
+.bvsteps li>span{width:38px;height:38px;border-radius:12px;background:var(--gym-soft);color:var(--gym);display:grid;place-items:center;flex:none}
+.bvsteps li>span svg{width:19px;height:19px}
+.bvsteps div{display:grid;gap:1px}.bvsteps b{font-size:.95rem}.bvsteps small{color:var(--muted);font-size:.8rem}
+.bvpriv{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.84rem}
+.bvhd{display:flex;gap:12px;align-items:flex-start;padding-top:4px}
+.bvhd h2{margin:0 0 4px}
+.bvhi{width:46px;height:46px;border-radius:14px;background:var(--gym-soft);color:var(--gym);display:grid;place-items:center;flex:none}
+.bvhi svg{width:23px;height:23px;stroke-width:1.9}
+.bvoi{font-size:1.25rem;line-height:1}
+.bvot{display:grid;gap:2px}
+.bvot small{font-size:.74rem;font-weight:500;opacity:.8;line-height:1.3}
+.bvopts.tiles.big .chip{flex-direction:column;min-height:104px;padding:12px 10px;gap:6px}
+.bvopts.tiles.big .bvoi{font-size:1.6rem}
+.bvopts.alg .bvoi{font-size:1.05rem}
+/* la casilla de datos: el texto en una caja con scroll para que no tape las casillas */
+.bvbox .bvlg>p:first-child{max-height:190px;overflow:auto;font-size:.85rem;padding:10px 12px;background:var(--surface2);border-radius:12px;-webkit-mask-image:linear-gradient(to bottom,#000 85%,transparent);mask-image:linear-gradient(to bottom,#000 85%,transparent)}
+/* gustos */
+.bvgm{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--surface2);padding:4px;border-radius:14px}
+.bvgm button{appearance:none;border:0;background:none;color:var(--muted);font:inherit;font-size:.82rem;font-weight:700;padding:8px 4px;border-radius:11px;display:grid;gap:2px;justify-items:center;cursor:pointer}
+.bvgm .gi{position:relative;font-size:1.3rem;line-height:1.2}
+.bvgm .gi b{position:absolute;top:-4px;left:calc(100% - 4px);font-size:.66rem;line-height:1.4;background:var(--pri);color:#fff;border-radius:999px;padding:0 5px}
+.bvgm button[aria-checked="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.bvgm .m-si[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--ok)}
+.bvgm .m-no[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--muted)}
+.bvgm .m-al[aria-checked="true"]{box-shadow:inset 0 0 0 2px var(--warn)}
+.bvgt{display:flex;gap:18px;border-bottom:1px solid var(--line)}
+.bvgt button{appearance:none;border:0;background:none;font:inherit;font-weight:700;font-size:.92rem;color:var(--muted);padding:6px 0 8px;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer}
+.bvgt button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--pri)}
+.bvgc{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px 2px}
+.bvgc::-webkit-scrollbar{display:none}
+.bvgc button{appearance:none;flex:none;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;font-size:.84rem;font-weight:600;border-radius:999px;padding:7px 12px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.bvgc button b{font-size:.72rem;background:var(--pri);color:#fff;border-radius:999px;padding:0 6px}
+.bvgc button[aria-pressed="true"]{border-color:var(--pri);background:var(--gym-soft)}
+.bvgall{display:flex;gap:10px;align-items:center;font-size:.88rem;font-weight:600}
+.bvgall input{width:20px;height:20px;accent-color:var(--pri)}
+.bvgg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.bvfood,.bvplat{appearance:none;position:relative;border:1.5px solid var(--line);background:var(--surface2);color:var(--fg);font:inherit;border-radius:14px;cursor:pointer;transition:border-color .15s,background-color .15s,transform .12s}
+.bvfood{display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 4px 10px;min-height:96px;text-align:center}
+.bvfood .fe{font-size:2rem;line-height:1.1}
+.bvfood .fn{font-size:.78rem;font-weight:600;line-height:1.2}
+.bvfood .fb{font-size:.66rem;font-weight:700;border-radius:999px;padding:1px 6px;display:inline-flex;gap:3px;align-items:center}
+.bvfood .fb i{font-style:normal}
+.bvfood:active,.bvplat:active{transform:scale(.96)}
+.s-si{border-color:var(--ok)!important;background:var(--ok-soft)!important}.s-si .fb{color:var(--ok)}
+.s-no{border-color:var(--line2)!important;background:var(--surface)!important}.s-no .fe{filter:grayscale(1);opacity:.55}.s-no .fn{text-decoration:line-through;color:var(--muted)}.s-no .fb{color:var(--muted)}
+.s-al{border-color:var(--warn)!important;background:var(--warn-soft)!important}.s-al .fb{color:var(--warn)}
+.s-alx,.s-nog{opacity:.6;cursor:default}.s-alx .fe,.s-nog .fe{filter:grayscale(1)}.s-alx .fb{color:var(--warn)}.s-nog .fb{color:var(--muted)}
+.bvgh{font-size:.82rem;font-weight:700;color:var(--muted);margin-top:4px!important}.bvgh span{font-weight:600;opacity:.8}
+.bvgp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bvplat{display:flex;align-items:center;gap:8px;padding:9px 10px;text-align:left;min-height:54px}
+.bvplat .fe{font-size:1.35rem;flex:none}
+.bvplat .fn{font-size:.8rem;font-weight:600;line-height:1.25}
+.bvplat .fb{position:absolute;top:-7px;right:-5px;font-size:.85rem;background:var(--surface);border-radius:999px;padding:0 3px;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.bvgn{font-size:.82rem;line-height:1.4;background:var(--warn-soft);border-radius:10px;padding:9px 11px}
+.bvgq{font-size:.84rem;line-height:1.4;color:var(--muted);border-top:1px solid var(--line);padding-top:10px!important}
+.bvgq b{color:var(--fg)}.bvgq.warn{color:var(--warn);font-weight:600}
+.bvgw{display:grid;gap:8px}
+.bvgw label{font-size:.95rem;font-weight:700}
+.bvgwi{display:flex;gap:8px}
+.bvgwi input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--fg);padding:10px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2)}
+.bvgwi input:focus{outline:2px solid var(--pri);border-color:transparent}
+.bvgwi .btn{display:inline-flex;gap:6px;align-items:center;flex:none}
+.bvgr{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bvgr li{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--surface2);border-radius:12px;padding:9px 10px;font-size:.84rem;line-height:1.35}
+.bvgr li.nf{color:var(--muted)}
+.bvgr .btn{flex:none}
+.bvgx{display:grid;gap:6px}.bvgx>div{display:flex;flex-wrap:wrap;gap:6px}
+.bvgx .chip{color:var(--warn);border-color:var(--warn)}
+@media (min-width:480px){.bvgg{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:600px){.bv{padding-inline:24px}.bvtop,.bvft{margin-inline:-24px;padding-inline:24px}}
 /* aviso de privacidad y términos (fase 3): lector encima de la bienvenida y links dentro del texto */
 .lg{z-index:61}
@@ -2442,7 +2524,8 @@ if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS
      meta de proteína. Gramos redondeados a 5. Los 2 menús no repiten comida ni cena.
    Entrada (o): {sexo:"h"|"m", edad, peso (kg), estatura (cm), nivel:0|1|2, dias:0–6, objetivo:"ganar"|"bajar"|"recomp"|"mantener",
      comidas:3|4, polvo:true|false, alergias:[claves de ALG], fuera:[ids de ALIM o grupos g], embarazo:bool, scoff:0–5,
-     semilla: número (opcional; cambia qué platillos salen), gusta:[grupos que prefiere], noPlat:[ids de platillos que no quiere]}
+     semilla: número (opcional; cambia qué platillos salen), gusta:[grupos que prefiere], noPlat:[ids de platillos que no quiere],
+     gustaA:[ids de ALIM que le gustan], siPlat:[ids de platillos que le gustan]}
    Salida: {bmr, get, kcal, p, l, h, ritmo (% por semana), sinNumeros, notas:[texto], menus:[{des,pre,com,cen,tot}],
      faltan:[comida sin opción]}. Cada comida del menú: {id, n, ing:[[alimento, gramos]], k, p, l, h}; el menú lleva fp y fo. ===== */
 var GDI_ACT=[1.2,1.2,1.375,1.375,1.55,1.55,1.725];
@@ -2496,7 +2579,11 @@ function genDieta(o,BP){
   function prin(pl){var b=null,bp=-1;pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],q=A.p*x[1];if(q>bp){bp=q;b=A.g;}});return b;}
   /* gustos: o.gusta = grupos de proteína que prefiere (res, cdo, ave, pes, hue, leg, lac): sus platillos van primero */
   var gusta=Array.isArray(o.gusta)?o.gusta:[];
-  function g1(pl){return gusta.length&&gusta.indexOf(prin(pl))>=0?0:1;}
+  /* 18 dic 2026: también alimentos que le gustan (o.gustaA, ids de ALIM) y platillos que le gustan (o.siPlat): van primero.
+     Solo cambia el orden en que se escogen; calorías, proteína y reglas de salud son las mismas. */
+  var gA=Array.isArray(o.gustaA)?o.gustaA:[],sP=Array.isArray(o.siPlat)?o.siPlat:[];
+  function g1(pl){if(sP.indexOf(pl.id)>=0)return 0;if(gA.length&&pl.ing.some(function(x){return gA.indexOf(x[0])>=0;}))return 0;
+    return gusta.length&&gusta.indexOf(prin(pl))>=0?0:1;}
   function elige(xs,k,tope){var o2=xs.slice().sort(function(a,b){return g1(a)-g1(b)||hs(sem+"|"+a.id)-hs(sem+"|"+b.id)||(a.id<b.id?-1:1);}),r=[],c={};
     o2.forEach(function(pl){if(r.length>=k)return;var q=prin(pl);if(tope&&(c[q]||0)>=tope)return;c[q]=(c[q]||0)+1;r.push(pl);});
     o2.forEach(function(pl){if(r.length<k&&r.indexOf(pl)<0)r.push(pl);});return r;}
@@ -4637,6 +4724,9 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   }
   /* nutriólogo IA (paso 8): solo dieta de la bienvenida; niaHTML() da "" si no aplica */
   if(cmSeg==="num"&&V.gen)h+=niaHTML();
+  /* alergias escritas en la bienvenida que la app no reconoce (18 dic 2026): aviso arriba de todo en Comida */
+  var axt=PF.BV&&PF.BV.r&&Array.isArray(PF.BV.r.alerTxt)?PF.BV.r.alerTxt.filter(function(x){return typeof x==="string";}):[];
+  if(axt.length&&!V.vacio)h='<p class="alert">Escribiste alergias que la app no reconoce: '+esc(axt.join(", "))+'. Revisa los ingredientes de cada platillo o pide un plan a un nutriólogo.</p>'+h;
   /* dieta generada sin menús (alergias sin platillos todavía) */
   if(V.vacio)h=V.pend?'<div class="card" style="display:grid;gap:10px"><p>Tu plan de comida sale cuando termines de configurar.</p><button type="button" class="btn pri sm" data-bvsig="1" style="justify-self:start">Terminar de configurar</button></div>':
     '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.')+'</p></div>';
@@ -5856,7 +5946,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.18-fa2e89";
+var APPV="2026.12.18-ea6d29";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -6259,6 +6349,111 @@ if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEven
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
 if(typeof module!=="undefined")module.exports={LEGAL_V:LEGAL_V};
 
+/* ===== gustos de comida en la bienvenida (18 dic 2026, pedido de Marcos: "muchas comidas y ellos seleccionan, y una parte
+   donde lo puedan escribir")
+   - GUS_CAT: categorías con sus alimentos, cada uno con icono (emoji) y los ids de ALIM que cubre (p. ej. "Jitomate" = jitomate
+     fresco y de lata). Solo alimentos que de verdad están en los platillos de la app: si no está en ALIM, ningún platillo lo lleva.
+     Fuera de la lista: aceite, fécula de maíz y proteína en polvo (esa tiene su propia pregunta).
+     gr = grupo de "Lo que no comes" (BVFU de la bienvenida) que cubre toda la categoría con "No como nada de esto".
+   - Cada alimento se marca como Me gusta, No me gusta o Alergia:
+       me gusta   → bvR.gustaA (ids de ALIM): sus platillos salen primero (gen-dieta.js), no cambia calorías ni reglas.
+       no me gusta → bvR.fuera (ids de ALIM, como ya aceptaba genDieta): ningún platillo con eso.
+       alergia    → bvR.alerA (ids de ALIM) y también bvR.fuera; además se marcan los alérgenos NOM-051 que lleve
+                    (p. ej. queso → leche): ante la duda, se excluye todo el alérgeno.
+   - Lo escrito (gusBusca): se compara con nombres y sinónimos de esta lista, de los alérgenos y de los platillos, sin IA.
+     Nunca decide solo: muestra lo que encontró y la persona toca "Marcar". Lo que no se reconoce se dice tal cual; si era
+     una alergia se guarda (bvR.alerTxt, solo en el equipo) para avisar en el plan que la app no la pudo revisar.
+     Nada de lo escrito se manda a la IA ni a la nube.
+   ===== */
+var GUS_CAT=[
+ ["res","Res","🥩","res",[["bistec","🥩","Bistec de res"],["res-molida","🍖","Carne molida"]]],
+ ["cdo","Cerdo","🐖","cdo",[["cerdo","🐖","Lomo de cerdo"]]],
+ ["ave","Pollo y pavo","🍗","ave",[["pechuga pollo-cocido","🍗","Pechuga de pollo"],["muslo","🍗","Muslo de pollo"],["jamon-pavo","🥓","Jamón de pavo"]]],
+ ["pes","Pescado y mariscos","🐟","pes",[["atun","🐟","Atún"],["salmon","🍣","Salmón"],["tilapia","🐠","Tilapia"],["camaron","🦐","Camarón"]]],
+ ["hue","Huevo","🥚","hue",[["huevo","🥚","Huevo entero"],["clara","🍳","Claras de huevo"]]],
+ ["lac","Lácteos","🥛","lac",[["leche","🥛","Leche"],["yogur-griego","🥣","Yogur griego"],["yogur-natural","🥣","Yogur natural"],["crema","🥄","Crema"],
+   ["queso-panela","🧀","Queso panela"],["queso-fresco","🧀","Queso fresco"],["queso-oaxaca","🧀","Queso Oaxaca"],["queso-amarillo","🧀","Queso amarillo"],
+   ["mozzarella","🧀","Mozzarella"],["parmesano","🧀","Parmesano"],["queso-cottage","🧀","Queso cottage"]]],
+ ["leg","Frijol, lenteja y tofu","🫘","leg",[["frijol","🫘","Frijol de la olla"],["frijol-refrito","🫘","Frijol refrito"],["lenteja","🫘","Lenteja"],["garbanzo","🫘","Garbanzo"],["tofu","🧈","Tofu"]]],
+ ["cer","Cereales, pan y tortilla","🌾",null,[["tortilla-maiz","🌮","Tortilla de maíz"],["tortilla-harina","🫓","Tortilla de harina"],["tostada","🫓","Tostada"],
+   ["arroz","🍚","Arroz"],["arroz-integral","🍚","Arroz integral"],["pasta","🍝","Pasta"],["avena","🌾","Avena"],["granola","🥣","Granola"],["quinoa","🌾","Quinoa"],
+   ["pan-integral","🍞","Pan integral"],["pan-tostado","🍞","Pan tostado"],["bolillo","🥖","Bolillo"],["pan-hamburguesa","🍔","Pan de hamburguesa"],
+   ["papa","🥔","Papa"],["camote","🍠","Camote"],["elote","🌽","Elote"]]],
+ ["fru","Frutas","🍎",null,[["platano","🍌","Plátano"],["manzana","🍎","Manzana"],["naranja","🍊","Naranja"],["fresa","🍓","Fresa"],["mango","🥭","Mango"],
+   ["pina","🍍","Piña"],["papaya","🍈","Papaya"],["melon","🍈","Melón"]]],
+ ["ver","Verduras","🥦",null,[["jitomate jitomate-lata","🍅","Jitomate"],["cebolla","🧅","Cebolla"],["pimiento","🫑","Pimiento"],["champinon","🍄","Champiñones"],
+   ["calabacita","🥒","Calabacita"],["brocoli","🥦","Brócoli"],["espinaca","🥬","Espinaca"],["lechuga","🥬","Lechuga"],["zanahoria","🥕","Zanahoria"],
+   ["nopal","🌵","Nopal"],["chayote","🍐","Chayote"],["ejote","🫛","Ejote"],["pepino","🥒","Pepino"],["verdura","🥗","Verdura cocida mixta"]]],
+ ["gra","Aguacate, nueces y semillas","🥑",null,[["aguacate","🥑","Aguacate"],["cacahuate","🥜","Cacahuates"],["crema-cacahuate","🥜","Crema de cacahuate"],
+   ["nueces","🌰","Nueces"],["almendras","🌰","Almendras"]]],
+ ["otr","Otros","🍯",null,[["miel","🍯","Miel"],["chile-polvo","🌶️","Chile en polvo"],["salsa-soya","🥢","Salsa de soya"],
+   ["leche-soya","🥛","Bebida de soya"],["leche-almendra","🥛","Bebida de almendra"]]]];
+/* cada alimento: {k clave (primer id), ids, e icono, n nombre, c categoría} */
+var GUS_IT=[];GUS_CAT.forEach(function(c){c[4].forEach(function(x){var ids=x[0].split(" ");GUS_IT.push({k:ids[0],ids:ids,e:x[1],n:x[2],c:c[0]});});});
+/* icono de un platillo: el de su proteína principal (grupo del alimento que más proteína aporta) */
+var GUS_PE={res:"🥩",cdo:"🐖",ave:"🍗",pes:"🐟",hue:"🥚",lac:"🧀",leg:"🫘",sup:"🥤",cer:"🌾",fru:"🍌",gra:"🥜"};
+function gusPrin(pl,A){var b=null,bp=-1;pl.ing.forEach(function(x){var a=A[x[0]];if(!a)return;var q=a.p*x[1];if(q>bp){bp=q;b=a.g;}});return b;}
+/* icono de un platillo: primero por su nombre (taco, licuado, pasta…), si no, por su proteína principal */
+var GUS_PN=[[/licuado|batido|smoothie/i,"🥤"],[/hamburguesa/i,"🍔"],[/s[aá]ndwich|torta/i,"🥪"],[/burrito/i,"🌯"],[/taco/i,"🌮"],[/quesadilla/i,"🫓"],
+  [/tostada/i,"🫓"],[/chilaquiles|enchilada|enfrijolada|entomatada/i,"🥘"],[/pasta|espagueti|sopa de pasta|fideo/i,"🍝"],[/sopa|caldo|pozole/i,"🍲"],
+  [/ensalada/i,"🥗"],[/camar[oó]n/i,"🦐"],[/at[uú]n|salm[oó]n|tilapia|pescado/i,"🐟"],[/arroz/i,"🍚"],[/avena|granola|yogur|cereal/i,"🥣"],
+  [/huevo|omelette|claras/i,"🍳"],[/hot ?cakes?|waffle/i,"🥞"],[/pan /i,"🍞"]];
+function gusPlatIc(pl,A){for(var i=0;i<GUS_PN.length;i++)if(GUS_PN[i][0].test(pl.n))return GUS_PN[i][1];return GUS_PE[gusPrin(pl,A)]||"🍽️";}
+/* iconos de los alérgenos de la NOM-051 */
+var GUS_ALI={gluten:"🌾",crustaceos:"🦐",huevo:"🥚",pescado:"🐟",cacahuate:"🥜",soya:"🫘",leche:"🥛",nueces:"🌰",sulfitos:"🍷"};
+
+/* ---- lo escrito ---- */
+function gusNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9ñ ]+/g," ").replace(/\s+/g," ").trim();}
+/* singular sencillo: "tortillas" → "tortilla", "frijoles" → "frijol", "nueces" → "nuez" */
+function gusSing(w){if(w.length>4&&/ces$/.test(w))return w.slice(0,-3)+"z";if(w.length>4&&/[lrndj]es$/.test(w))return w.slice(0,-2);if(w.length>3&&/s$/.test(w))return w.slice(0,-1);return w;}
+function gusPal(s){return gusNorm(s).split(" ").filter(Boolean).map(gusSing).join(" ");}
+/* sinónimos → alimentos (ids de ALIM), alérgenos (a:) o grupos (g:). Solo nombres comunes en México. */
+var GUS_SIN={
+ "pollo":"pechuga pollo-cocido muslo","pavo":"jamon-pavo","jamon":"jamon-pavo","carne":"g:res g:cdo","carne roja":"g:res g:cdo","res":"g:res","ternera":"g:res","bistec":"bistec","molida":"res-molida",
+ "cerdo":"g:cdo","puerco":"g:cdo","marrano":"g:cdo","lomo":"cerdo",
+ "pescado":"a:pescado","atun":"atun","salmon":"salmon","tilapia":"tilapia","marisco":"a:crustaceos","camaron":"camaron","crustaceo":"a:crustaceos","langosta":"a:crustaceos","jaiba":"a:crustaceos",
+ "huevo":"huevo clara","blanquillo":"huevo clara","clara":"clara","yema":"huevo",
+ "lacteo":"a:leche","lactosa":"a:leche","leche":"leche","queso":"queso-panela queso-fresco queso-oaxaca queso-amarillo mozzarella parmesano queso-cottage",
+ "yogur":"yogur-griego yogur-natural","yogurt":"yogur-griego yogur-natural","crema":"crema","mantequilla":"a:leche",
+ "frijol":"frijol frijol-refrito","lenteja":"lenteja","garbanzo":"garbanzo","tofu":"tofu","leguminosa":"g:leg",
+ "gluten":"a:gluten","trigo":"a:gluten","harina":"a:gluten","celiaco":"a:gluten","celiaquia":"a:gluten","cebada":"a:gluten","centeno":"a:gluten",
+ "pan":"pan-integral pan-tostado bolillo pan-hamburguesa","maiz":"tortilla-maiz tostada elote","tortilla":"tortilla-maiz tortilla-harina","arroz":"arroz arroz-integral",
+ "pasta":"pasta","espagueti":"pasta","sopa":"pasta","avena":"avena","granola":"granola","papa":"papa","patata":"papa","camote":"camote","elote":"elote",
+ "fruta":"g:fru","platano":"platano","banana":"platano","manzana":"manzana","naranja":"naranja","fresa":"fresa","mango":"mango","pina":"pina","papaya":"papaya","melon":"melon",
+ "verdura":"g:ver","jitomate":"jitomate jitomate-lata","tomate":"jitomate jitomate-lata","cebolla":"cebolla","pimiento":"pimiento","morron":"pimiento","champinon":"champinon","hongo":"champinon",
+ "calabacita":"calabacita","calabaza":"calabacita","brocoli":"brocoli","espinaca":"espinaca","lechuga":"lechuga","zanahoria":"zanahoria","nopal":"nopal","chayote":"chayote","ejote":"ejote","pepino":"pepino",
+ "aguacate":"aguacate","palta":"aguacate","cacahuate":"a:cacahuate","mani":"a:cacahuate","cacahuete":"a:cacahuate","nuez":"a:nueces","almendra":"a:nueces","pistache":"a:nueces","avellana":"a:nueces",
+ "soya":"a:soya","soja":"a:soya","sulfito":"a:sulfitos","miel":"miel","chile":"chile-polvo","picante":"chile-polvo"};
+/* busca un texto: devuelve [{t texto, al:[claves de ALG], ids:[ids de ALIM], pl:[ids de platillos]}] con lo que encontró;
+   lo que no encontró sale con todo vacío. D = {ALIM, ALG, PLAT, platAl} (los mismos datos de la app; lo usan las pruebas). */
+function gusBusca(txt,D){
+  var parts=String(txt||"").split(/[,;\n\/]+|\s+y\s+|\s+o\s+/i).map(function(s){return s.trim();}).filter(function(s){return s&&gusNorm(s).length>=3;}).slice(0,12);
+  var IT=GUS_IT,out=[];
+  parts.forEach(function(t){
+    var q=gusPal(t).replace(/^(alergia|alergico|alergica|intolerancia|intolerante|no me gusta|no como|me gusta|sin) (a |al |de |la |el |los |las )?/,"").trim(),
+        r={t:t.slice(0,40),al:[],ids:[],pl:[]};
+    function addIds(L){L.forEach(function(x){if(D.ALIM[x]&&r.ids.indexOf(x)<0)r.ids.push(x);});}
+    function addAl(a){if(D.ALG[a]&&r.al.indexOf(a)<0)r.al.push(a);}
+    function sin(v){v.split(" ").forEach(function(x){
+      if(x.indexOf("a:")===0)addAl(x.slice(2));
+      else if(x.indexOf("g:")===0)addIds(Object.keys(D.ALIM).filter(function(k){return D.ALIM[k].g===x.slice(2)&&k!=="proteina-polvo";}));
+      else addIds([x]);});}
+    if(q.length<3){out.push(r);return;}
+    var w=" "+q+" ";
+    /* 1) sinónimos como palabra (o frase) completa dentro de lo escrito */
+    Object.keys(GUS_SIN).forEach(function(s){if(w.indexOf(" "+s+" ")>=0)sin(GUS_SIN[s]);});
+    /* 2) nombres de la lista (todas sus palabras importantes dentro de lo escrito, o lo escrito dentro del nombre) */
+    IT.forEach(function(it){var n=gusPal(it.n);if((" "+n+" ").indexOf(w)>=0||w.indexOf(" "+n+" ")>=0)addIds(it.ids);});
+    /* 3) alérgenos por su nombre */
+    Object.keys(D.ALG).forEach(function(a){if(w.indexOf(" "+gusPal(a)+" ")>=0)addAl(a);});
+    /* 4) platillos por nombre (solo si escribió algo largo, para no traer medio banco con "con") */
+    if(q.length>=4)D.PLAT.forEach(function(pl){var n=" "+gusPal(pl.n)+" ";if(n.indexOf(w)>=0)r.pl.push(pl.id);});
+    /* alimentos que llevan los alérgenos encontrados (sirven para "me gusta"/"no me gusta"; en alergia se marca el alérgeno) */
+    r.alIds=Object.keys(D.ALIM).filter(function(k){return k!=="proteina-polvo"&&D.ALIM[k].al.some(function(a){return r.al.indexOf(a)>=0;});});
+    out.push(r);});
+  return out;}
+if(typeof module!=="undefined")module.exports={GUS_CAT:GUS_CAT,GUS_IT:GUS_IT,GUS_ALI:GUS_ALI,gusBusca:gusBusca,gusNorm:gusNorm,gusPal:gusPal,gusPlatIc:gusPlatIc};
+
 /* ===== bienvenida (fase 2 de la app pública, paso 6, 15 dic 2026)
    Sale solo en un equipo sin perfil, sin registros y que no la haya cerrado: el equipo de Marcos nunca la ve
    (su perfil y sus registros ya están ahí). 9 pantallas (diseño aprobado por Marcos el 15 dic 2026):
@@ -6275,7 +6470,7 @@ if(typeof module!=="undefined")module.exports={LEGAL_V:LEGAL_V};
    alergias); el SCOFF queda sin contestar, así que todo va sin números (sinNumeros) hasta terminar. BV.pend guarda la pantalla
    donde se quedó; Hoy y Ajustes muestran "Terminar de configurar", que retoma ahí (sin volver a pedir edad, términos ni PAR-Q+).
    ===== */
-var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false};
+var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],gustaA:[],alerA:[],siPlat:[],alerTxt:[],gmode:"no",gtab:"ali",gcat:"res",gq:"",gres:null,gnote:"",sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false};
 var BVN=["Inicio","Edad","Seguridad","Tú","Objetivo","Entreno","Comida","Tu relación con la comida","Tu plan"];
 /* PAR-Q+ 2025, preguntas generales (traducción propia; el original está en eparmedx.com) */
 var BVPARQ=["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?",
@@ -6308,11 +6503,26 @@ var BVI={ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',gym:'<path d="M6.5 7v10M3.5 9.5v5
   food:'<path d="M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 11v10M17 3c-1.7 1.2-2.5 3.4-2.5 6.5 0 1.4.9 2.5 2.5 2.5V21"/>',
   heart:'<path d="M12 20s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/>',
   lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
-  re:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/>'};
+  re:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/>',
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.6 4-5.4 7.5-5.4s6.3 1.8 7.5 5.4"/>',
+  target:'<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r=".8"/>',
+  shield:'<path d="M12 3l7 3v5.5c0 4.3-3 7.6-7 9.5-4-1.9-7-5.2-7-9.5V6l7-3Z"/><path d="M9 12l2.2 2.2L15.5 10"/>',
+  cake:'<path d="M4 20h16M5.5 20v-7h13v7M5.5 15.8c2 1.2 4.3 1.2 6.5 0s4.5-1.2 6.5 0M12 13V9.5M12 6.6v.01"/>',
+  star:'<path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9L12 3.5Z"/>',
+  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  search:'<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/>',
+  x:'<path d="M7 7l10 10M17 7L7 17"/>'};
+/* rediseño del 18 dic 2026 (2.ª pasada, pedido de Marcos: "mejora las páginas iniciales"): cada pantalla abre con icono,
+   título y una línea de para qué sirve (BVH). */
+var BVH={1:["cake","Tu edad","La app es para mayores de 18. Lee y acepta cómo usamos tus datos."],2:["shield","Antes de entrenar","7 preguntas rápidas (PAR-Q+ 2025). Si contestas sí a alguna, pide el visto bueno de tu médico."],
+  3:["user","Tú","Con esto calculamos tu gasto de energía."],4:["target","Tu objetivo","Puedes cambiarlo después en Ajustes."],
+  5:["gym","Tu entreno","Armamos tu rutina con lo que tienes y el tiempo que te da."],6:["food","Tu comida","Marca lo que te gusta, lo que no y tus alergias. Tu plan sale solo con lo que sí comes."],
+  7:["heart","Tu relación con la comida","Cuestionario SCOFF. Nos ayuda a cuidarte: si hace falta, el plan va sin números."],8:["star","Tu plan","Revísalo y toca Empezar. Puedes pedir otras opciones."]};
+function bvHd(i){var x=BVH[i];return '<div class="bvhd"><span class="bvhi">'+bvIc(x[0])+'</span><div><h2>'+x[1]+'</h2><p class="bvsub">'+x[2]+'</p></div></div>';}
 function bvIc(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+BVI[n]+'</svg>';}
 function bvSec(t,body,hint){return '<section class="bvsec">'+(t?'<h3 class="bvst">'+t+'</h3>':'')+(hint?'<p class="bvhint">'+hint+'</p>':'')+body+'</section>';}
 function bvOpts(k,L,multi,cls){return '<div class="bvopts'+(cls?' '+cls:'')+'">'+L.map(function(o){var on=multi?bvR[k].indexOf(o[0])>=0:bvR[k]===o[0];
-  return '<button type="button" class="chip" data-bvk="'+k+'" data-bvv="'+esc(o[0])+'"'+(multi?' data-bvm="1"':'')+' aria-pressed="'+on+'">'+(multi?'<span class="bvck">'+bvIc("ok")+'</span>':'')+'<span>'+esc(o[1])+'</span></button>';}).join("")+'</div>';}
+  return '<button type="button" class="chip" data-bvk="'+k+'" data-bvv="'+esc(o[0])+'"'+(multi?' data-bvm="1"':'')+' aria-pressed="'+on+'">'+(multi?'<span class="bvck">'+bvIc("ok")+'</span>':'')+(o[2]?'<span class="bvoi" aria-hidden="true">'+o[2]+'</span>':'')+'<span class="bvot">'+esc(o[1])+(o[3]?'<small>'+esc(o[3])+'</small>':'')+'</span></button>';}).join("")+'</div>';}
 function bvSN(attr,v){return '<div class="bvsn" role="group">'+
   '<button type="button" '+attr+' data-v="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" '+attr+' data-v="0" aria-pressed="'+(v===0)+'">No</button></div>';}
 function bvYN(k,i){var v=bvR[k][i],L=k==="parq"?BVPARQ:BVSCOFF;return '<div class="bvyn'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+(i+1)+'</span><p>'+esc(L[i])+'</p></div>'+
@@ -6340,54 +6550,139 @@ function bvPlan(){
   var rut=genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
   var die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
     salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:bvSi(bvR.scoff),
-    gusta:bvR.gusta.filter(function(g){return bvR.fuera.indexOf(g)<0;}),noPlat:bvR.noPlat,semilla:bvR.sem});
+    gusta:bvGusta(),gustaA:bvR.gustaA,siPlat:bvR.siPlat,noPlat:bvR.noPlat,semilla:bvR.sem});
+  bvAlerTxt(die);
   return {rut:rut,die:die,parq:bvSi(bvR.parq)>0||!!bvR.parqG};}
+/* grupos de proteína que prefiere: los de antes (bvR.gusta) y los de los alimentos que marcó con "me gusta" */
+function bvGusta(){var g=bvR.gusta.slice(),P={res:1,cdo:1,ave:1,pes:1,hue:1,lac:1,leg:1};
+  bvR.gustaA.forEach(function(x){var a=ALIM[x];if(a&&P[a.g])bvAdd(g,a.g);});return g.filter(function(x){return bvR.fuera.indexOf(x)<0;});}
+/* alergias escritas que la app no reconoce: aviso en el plan (se guarda en las notas de la dieta) */
+function bvAlerTxt(die){if(bvR.alerTxt.length&&!die.porSalud)die.notas.unshift("Escribiste alergias que la app no reconoce: "+bvR.alerTxt.join(", ")+". Revisa los ingredientes de cada platillo o pide un plan a un nutriólogo.");}
 
 function bvHTML(){
   var h="",e;
-  if(bvP===0)return '<div class="bvbox bvhero"><span class="bvmark" aria-hidden="true"></span><p class="eyebrow">Plan de Volumen</p><h2>Hola</h2>'+
-    '<p class="bvlead">Esta app arma tu rutina de gym y tu plan de comida con reglas de estudios publicados, y te ayuda a no abandonar.</p>'+
-    '<ul class="bvfeat"><li><span>'+bvIc("gym")+'</span>Tu rutina de gym</li><li><span>'+bvIc("food")+'</span>Tu plan de comida</li><li><span>'+bvIc("lock")+'</span>Tus respuestas se quedan en este equipo.</li></ul>'+
+  if(bvP===0)return '<div class="bvbox bvhero"><div class="bvhcard"><img class="bvlogo" src="icons/icon-192.png" alt="" width="72" height="72">'+
+    '<p class="eyebrow">Plan de Volumen</p><h2>Tu rutina y tu comida, hechas para ti</h2>'+
+    '<p class="bvlead">Contesta unas preguntas y la app arma tu plan con reglas de estudios publicados. Luego te ayuda a no abandonar.</p>'+
+    '<span class="bvpill">'+bvIc("clock")+'8 pasos cortos</span></div>'+
+    '<ol class="bvsteps"><li><span>'+bvIc("user")+'</span><div><b>Cuéntanos de ti</b><small>Edad, medidas, objetivo y salud</small></div></li>'+
+    '<li><span>'+bvIc("food")+'</span><div><b>Elige lo que te gusta</b><small>Comidas, alergias y cuánto tiempo tienes</small></div></li>'+
+    '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Rutina de gym y 2 menús por semana</small></div></li></ol>'+
+    '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo. No hay publicidad.</span></p>'+
     '<div class="bvb col"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
     '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div></div>';
-  if(bvP===1){e=bvEdad();h='<h2>Tu edad</h2>'+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
+  if(bvP===1){e=bvEdad();h=bvHd(1)+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
     (e!=null&&e<18?'<p class="alert">La app es solo para mayores de 18 años.</p>':
     bvSec("Tus datos",'<div class="bvlg">'+lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg")+'</div>'));}
-  if(bvP===2){h='<h2>Antes de entrenar</h2><p class="bvsub">Cuestionario PAR-Q+ (2025). Si contestas sí a alguna, pide el visto bueno de tu médico.</p>'+bvCta("parq",BVPARQ.length)+
+  if(bvP===2){h=bvHd(2)+bvCta("parq",BVPARQ.length)+
     '<div class="bvqs">'+BVPARQ.map(function(q,i){return bvYN("parq",i);}).join("")+'</div>'+
     (bvSi(bvR.parq)?'<p class="alert">Contestaste sí a alguna: tu rutina sale cuando marques que ya tienes el visto bueno de tu médico. Tu plan de comida sí sale.</p>'+
       '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>':'');}
-  if(bvP===3)h='<h2>Tú</h2>'+bvSec("Sexo",bvOpts("sexo",[["h","Hombre"],["m","Mujer"]],0,"tiles"))+
+  if(bvP===3)h=bvHd(3)+bvSec("Sexo",bvOpts("sexo",[["h","Hombre"],["m","Mujer"]],0,"tiles"))+
     bvSec("Medidas",'<div class="bvrow">'+bvNum("peso","Peso",35,250,0.1,"kg")+bvNum("estatura","Estatura",130,220,1,"cm")+'</div>')+
     bvSec("¿Cuánto has entrenado con pesas?",bvOpts("nivel",[[0,"Nunca"],[1,"Menos de 1 año"],[2,"Más de 1 año"]],0,"tiles t3"));
-  if(bvP===4){var im=bvImc(),L=[["ganar","Ganar músculo"],["bajar","Bajar grasa"],["recomp","Recomposición"],["mantener","Mantener"]];
+  if(bvP===4){var im=bvImc(),L=[["ganar","Ganar músculo","💪","Comes un poco más de lo que gastas"],["bajar","Bajar grasa","🔥","Comes un poco menos, cuidando el músculo"],
+      ["recomp","Recomposición","⚖️","Comes lo que gastas y entrenas fuerte"],["mantener","Mantener","🎯","Te quedas como estás, con mejores hábitos"]];
     if(im!=null&&im<18.5)L=L.filter(function(o){return o[0]!=="bajar";});
-    h='<h2>Tu objetivo</h2>'+bvSec("",bvOpts("objetivo",L,0,"tiles"))+(im!=null&&im<18.5?'<p class="small muted">Con tu peso y estatura no se recomienda bajar de peso.</p>':'');}
+    h=bvHd(4)+bvSec("",bvOpts("objetivo",L,0,"tiles big"))+(im!=null&&im<18.5?'<p class="small muted">Con tu peso y estatura no se recomienda bajar de peso.</p>':'');}
   if(bvP===5){var eq=bvR.lugar==="casa"?EJEQ.casa.concat(bvR.extra):EJEQ.gym;
     var ex=EJX.filter(function(x){return ejPuede(x,eq)&&(bvR.nivel===2||x.nv===1);});
-    h='<h2>Tu entreno</h2>'+
+    h=bvHd(5)+
       bvSec("Días por semana",bvOpts("dias",[[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]],0,"num"))+
       bvSec("Minutos por sesión",bvOpts("min",[[30,"30"],[45,"45"],[60,"60"],[75,"75"],[90,"90"],[120,"120"]],0,"num"))+
-      bvSec("¿Dónde entrenas?",bvOpts("lugar",[["gym","Gym"],["casa","Casa con mancuernas"]],0,"tiles")+
+      bvSec("¿Dónde entrenas?",bvOpts("lugar",[["gym","Gym","🏋️"],["casa","Casa con mancuernas","🏠"]],0,"tiles")+
         (bvR.lugar==="casa"?'<p class="bvhint">¿Qué más tienes?</p>'+bvOpts("extra",[["ban","Banco"],["dom","Barra de dominadas"]],1):''))+
       bvSec("¿Te molesta alguna zona?",bvOpts("zonas",Object.keys(BVZN).map(function(k){return [k,BVZN[k]];}),1))+
       bvSec("Músculo que quieres priorizar",bvOpts("enfasis",[["","Ninguno"]].concat(["Pecho","Espalda","Hombro lateral","Bíceps","Tríceps","Cuádriceps","Glúteos","Pantorrilla"].map(function(g){return [g,g];}))),"Opcional")+
       bvSec("",more("bvno","Ejercicios que no quieres ("+bvR.no.length+")",bvOpts("no",ex.map(function(x){return [x.id,x.n];}),1)));}
-  if(bvP===6){var A=Object.keys(ALG).map(function(k){return [k,ALG[k].replace(/ \(.*\)/,"")];});
-    h='<h2>Tu comida</h2>'+bvSaludHTML();if(bvR.salud!==1)h+=bvSec("Alergias",bvOpts("alergias",A,1))+
-      bvSec("Lo que no comes",bvOpts("fuera",Object.keys(BVFU).map(function(k){return [k,BVFU[k]];}),1))+
-      bvSec("Proteínas que más te gustan",bvOpts("gusta",Object.keys(BVFU).filter(function(k){return bvR.fuera.indexOf(k)<0&&bvR.alergias.indexOf({lac:"leche",hue:"huevo",pes:"pescado"}[k])<0;}).map(function(k){return [k,BVFU[k]];}),1),"Opcional")+
-      bvSec("",more("bvnopl","Platillos que no quieres ("+bvR.noPlat.length+")",bvOpts("noPlat",PLAT.filter(function(pl){return platOk(pl,bvR.alergias,bvR.fuera);}).map(function(pl){return [pl.id,pl.n];}),1)))+
+  if(bvP===6){var A=Object.keys(ALG).map(function(k){return [k,ALG[k].replace(/ \(.*\)/,""),GUS_ALI[k]||""];});
+    h=bvHd(6)+bvSaludHTML();if(bvR.salud!==1)h+=bvSec("Alergias",bvOpts("alergias",A,1,"alg"),"Ante la duda, márcala: se quita todo lo que la lleve.")+
+      bvGusHTML()+
       bvSec("Comidas al día",bvOpts("comidas",[[3,"3"],[4,"4 (con pre-entreno)"]],0,"tiles"))+
       bvSec("¿Usas proteína en polvo?",bvOpts("polvo",[[true,"Sí"],[false,"No"]],0,"tiles"))+
       (bvR.sexo==="m"?'<label class="bvc"><input type="checkbox" data-bvck="emb"'+(bvR.emb?' checked':'')+'> <span>Estoy embarazada o dando lactancia.</span></label>':'');}
-  if(bvP===7)h='<h2>Tu relación con la comida</h2><p class="bvsub">Cuestionario SCOFF. Nos ayuda a cuidarte: si hace falta, el plan va sin números.</p>'+bvCta("scoff",BVSCOFF.length)+
+  if(bvP===7)h=bvHd(7)+bvCta("scoff",BVSCOFF.length)+
     '<div class="bvqs">'+BVSCOFF.map(function(q,i){return bvYN("scoff",i);}).join("")+'</div>';
   if(bvP===8)h=bvPlanHTML(bvPlan());
   var f=bvP>0&&bvP<8?bvFt(bvP===1&&bvEdad()!=null&&bvEdad()<18?'':'<button type="button" class="btn pri" data-bvgo="1">Siguiente</button>'):'';
   var bar='<div class="bvtop"><div class="bvprog" aria-hidden="true">'+[1,2,3,4,5,6,7,8].map(function(i){return '<i'+(i<=bvP?' class="on"':'')+'></i>';}).join("")+'</div>'+
     '<p class="eyebrow"><b>'+bvP+' de 8</b> · '+esc(BVN[bvP])+'</p></div>';
   return '<div class="bvbox">'+bar+h+f+'</div>';}
+
+/* ===== gustos de comida (18 dic 2026, ver gustos.js) ===== */
+var BVGM=[["si","👍","Me gusta"],["no","👎","No me gusta"],["al","⚠️","Alergia"]];
+function bvAdd(L,x){if(L.indexOf(x)<0)L.push(x);}
+function bvDel(L,x){var i=L.indexOf(x);if(i>=0)L.splice(i,1);}
+/* estado de un alimento de la lista: al (alergia marcada), alx (lleva un alérgeno marcado), no, nog (no come el grupo), si o "" */
+function bvGEst(it){var A=ALIM[it.ids[0]];
+  if(it.ids.some(function(x){return bvR.alerA.indexOf(x)>=0;}))return "al";
+  if(it.ids.some(function(x){return ALIM[x].al.some(function(a){return bvR.alergias.indexOf(a)>=0;});}))return "alx";
+  if(it.ids.some(function(x){return bvR.fuera.indexOf(x)>=0;}))return "no";
+  if(bvR.fuera.indexOf(A.g)>=0)return "nog";
+  if(it.ids.some(function(x){return bvR.gustaA.indexOf(x)>=0;}))return "si";return "";}
+/* marcar en el modo elegido; tocar otra vez lo quita */
+function bvGMarca(ids,m,toggle){var A0=ids.filter(function(x){return ALIM[x];});if(!A0.length)return;
+  var ya=m==="si"?A0.every(function(x){return bvR.gustaA.indexOf(x)>=0;}):m==="no"?A0.every(function(x){return bvR.fuera.indexOf(x)>=0&&bvR.alerA.indexOf(x)<0;}):A0.every(function(x){return bvR.alerA.indexOf(x)>=0;});
+  A0.forEach(function(x){bvDel(bvR.gustaA,x);bvDel(bvR.fuera,x);bvDel(bvR.alerA,x);});
+  bvR.gnote="";
+  if(ya&&toggle)return;
+  if(m==="si")A0.forEach(function(x){bvAdd(bvR.gustaA,x);});
+  if(m==="no")A0.forEach(function(x){bvAdd(bvR.fuera,x);});
+  if(m==="al"){var nuevos=[];A0.forEach(function(x){bvAdd(bvR.alerA,x);bvAdd(bvR.fuera,x);ALIM[x].al.forEach(function(a){if(bvR.alergias.indexOf(a)<0){bvR.alergias.push(a);nuevos.push(a);}});});
+    if(nuevos.length)bvR.gnote="También marqué alergia a "+nuevos.map(function(a){return ALG[a].replace(/ \(.*\)/,"");}).join(" y ")+", porque "+(A0.length>1?"esos alimentos la llevan":"ese alimento la lleva")+". Así se quita todo lo que la lleve. Si no es así, quítala arriba en Alergias.";}}
+function bvGPlat(id,m){var si=bvR.siPlat,no=bvR.noPlat,ya=m==="si"?si.indexOf(id)>=0:no.indexOf(id)>=0;bvDel(si,id);bvDel(no,id);if(ya)return;bvAdd(m==="si"?si:no,id);}
+/* platillos que quedan con lo marcado, por tiempo de comida */
+function bvGQuedan(){var fu=bvR.fuera.slice();if(bvR.polvo===false)fu.push("proteina-polvo");var c={des:0,pre:0,fuerte:0};
+  PLAT.forEach(function(pl){if(platOk(pl,bvR.alergias,fu)&&bvR.noPlat.indexOf(pl.id)<0&&!(bvR.emb&&pl.crudo))c[pl.t]++;});return c;}
+function bvGusHTML(){
+  var m=bvR.gmode,tab=bvR.gtab,h="",cnt={si:bvR.gustaA.length+bvR.siPlat.length,no:bvR.fuera.filter(function(x){return ALIM[x];}).length+bvR.noPlat.length,al:bvR.alerA.length};
+  h+='<div class="bvgm" role="radiogroup" aria-label="Qué vas a marcar">'+BVGM.map(function(x){return '<button type="button" role="radio" class="m-'+x[0]+'" data-gm="'+x[0]+'" aria-checked="'+(m===x[0])+'"><span class="gi" aria-hidden="true">'+x[1]+(cnt[x[0]]?'<b>'+cnt[x[0]]+'</b>':'')+'</span>'+x[2]+'</button>';}).join("")+'</div>';
+  h+='<p class="bvhint">'+(m==="si"?"Toca lo que te gusta: esos platillos salen primero.":m==="no"?"Toca lo que no comes: no te va a salir.":"Toca lo que te da alergia: se quita eso y todo lo que lleve su alérgeno.")+'</p>';
+  h+='<div class="bvgt" role="tablist"><button type="button" role="tab" data-gt="ali" aria-selected="'+(tab==="ali")+'">Alimentos</button><button type="button" role="tab" data-gt="pla" aria-selected="'+(tab==="pla")+'">Platillos</button></div>';
+  if(tab==="ali"){
+    var C=GUS_CAT.filter(function(c){return c[0]===bvR.gcat;})[0]||GUS_CAT[0];
+    h+='<div class="bvgc">'+GUS_CAT.map(function(c){var n=GUS_IT.filter(function(it){return it.c===c[0]&&bvGEst(it);}).length;
+      return '<button type="button" data-gc="'+c[0]+'" aria-pressed="'+(c[0]===C[0])+'"><span aria-hidden="true">'+c[2]+'</span>'+esc(c[1])+(n?' <b>'+n+'</b>':'')+'</button>';}).join("")+'</div>';
+    if(C[3]){var off=bvR.fuera.indexOf(C[3])>=0;h+='<label class="bvgall"><input type="checkbox" data-gg="'+C[3]+'"'+(off?' checked':'')+'> <span>No como nada de '+esc(C[1].toLowerCase())+'</span></label>';}
+    var EL={si:"👍",no:"👎",nog:"👎",al:"⚠️",alx:"⚠️"},TX={si:"Me gusta",no:"No me gusta",nog:"No lo comes",al:"Alergia",alx:"Por alergia"};
+    h+='<div class="bvgg">'+GUS_IT.filter(function(it){return it.c===C[0];}).map(function(it){var e=bvGEst(it),dis=e==="alx"||e==="nog";
+      return '<button type="button" class="bvfood'+(e?' s-'+e:'')+'" data-gf="'+it.k+'"'+(dis?' disabled':'')+' aria-pressed="'+(!!e&&!dis)+'"><span class="fe" aria-hidden="true">'+it.e+'</span><span class="fn">'+esc(it.n)+'</span>'+
+        (e?'<span class="fb"><i aria-hidden="true">'+EL[e]+'</i>'+TX[e]+'</span>':'')+'</button>';}).join("")+'</div>';}
+  else{
+    if(m==="al")h+='<p class="small muted">Las alergias se marcan en Alimentos o arriba. Aquí marca platillos que te gustan o no.</p>';
+    var fu=bvR.fuera.slice();if(bvR.polvo===false)fu.push("proteina-polvo");
+    var T=[["des","Desayunos y licuados"],["pre","Pre-entreno"],["fuerte","Comidas y cenas"]],ok=PLAT.filter(function(pl){return platOk(pl,bvR.alergias,fu);});
+    h+=T.map(function(t){var L=ok.filter(function(pl){return pl.t===t[0];});if(!L.length)return "";
+      return '<p class="bvgh">'+t[1]+' <span>'+L.length+'</span></p><div class="bvgp">'+L.map(function(pl){var e=bvR.siPlat.indexOf(pl.id)>=0?"si":bvR.noPlat.indexOf(pl.id)>=0?"no":"";
+        return '<button type="button" class="bvplat'+(e?' s-'+e:'')+'" data-gp="'+pl.id+'" aria-pressed="'+!!e+'"><span class="fe" aria-hidden="true">'+gusPlatIc(pl,ALIM)+'</span><span class="fn">'+esc(pl.n)+'</span>'+
+          (e?'<span class="fb" aria-label="'+(e==="si"?"Me gusta":"No me gusta")+'">'+(e==="si"?"👍":"👎")+'</span>':'')+'</button>';}).join("")+'</div>';}).join("");}
+  if(bvR.gnote)h+='<p class="bvgn">'+esc(bvR.gnote)+'</p>';
+  /* escribirlo */
+  var R=bvR.gres,w='<div class="bvgw"><label for="bvgq">¿No está en la lista? Escríbelo</label><div class="bvgwi"><input id="bvgq" type="text" maxlength="120" autocomplete="off" enterkeyhint="search" placeholder="Ej.: chilaquiles, nuez, mariscos" value="'+esc(bvR.gq)+'" data-gq="1">'+
+    '<button type="button" class="btn ghost sm" data-gb="1">'+bvIc("search")+'Buscar</button></div><p class="bvhint">Se marca como <b>'+BVGM.filter(function(x){return x[0]===m;})[0][2].toLowerCase()+'</b>. Lo que escribes no se manda a la IA.</p>';
+  if(R&&R.length)w+='<ul class="bvgr">'+R.map(function(r,i){var ids=r.ids.slice(),txt;
+      if(m!=="al")r.alIds.forEach(function(x){bvAdd(ids,x);});
+      var pl=!r.ids.length&&!r.al.length&&m!=="al"?r.pl:[];
+      if(m==="al"&&(r.al.length||r.ids.length))txt=(r.al.length?"Alergia a "+r.al.map(function(a){return ALG[a].replace(/ \(.*\)/,"");}).join(", "):"")+(r.ids.length?(r.al.length?" y ":"")+bvGNom(r.ids):"");
+      else if(ids.length)txt=bvGNom(ids);
+      else if(pl.length)txt=pl.length+" platillo"+(pl.length>1?"s":"")+": "+pl.slice(0,3).map(function(id){return PLAT.filter(function(x){return x.id===id;})[0].n;}).join(", ")+(pl.length>3?"…":"");
+      if(txt)return '<li><span><b>«'+esc(r.t)+'»</b> → '+esc(txt)+'</span><button type="button" class="btn pri sm" data-gr="'+i+'">Marcar</button></li>';
+      return '<li class="nf"><span><b>«'+esc(r.t)+'»</b>: no lo encontré en la app.'+(m==="al"?' Lo guardo para avisarte en tu plan.':' Si es otro nombre de algo de la lista, márcalo arriba.')+'</span></li>';}).join("")+'</ul>';
+  if(bvR.alerTxt.length)w+='<div class="bvgx"><p class="small">Alergias que la app no reconoce (revisa cada platillo):</p><div>'+bvR.alerTxt.map(function(t,i){return '<button type="button" class="chip" data-gx="'+i+'">'+esc(t)+' '+bvIc("x")+'</button>';}).join("")+'</div></div>';
+  w+='</div>';
+  var q=bvGQuedan(),cu=bvR.comidas!==3,falta=[];if(!q.des&&!q.pre)falta.push("desayuno");if(cu&&!q.pre)falta.push("pre-entreno");if(q.fuerte<2)falta.push("comida y cena");
+  var st='<p class="bvgq'+(falta.length?' warn':'')+'">'+(falta.length?'Con lo que marcaste no quedan platillos de '+falta.join(", ")+'. Quita algo o pide un plan a un nutriólogo.':
+    'Quedan <b>'+(q.des+q.pre+q.fuerte)+'</b> platillos para ti: '+q.des+' desayunos, '+q.pre+' pre-entrenos y '+q.fuerte+' comidas y cenas.')+'</p>';
+  return bvSec("Tus gustos",h+st)+bvSec("",w);}
+function bvGNom(ids){var N=[];GUS_IT.forEach(function(it){if(it.ids.some(function(x){return ids.indexOf(x)>=0;}))N.push(it.n);});
+  return N.length>4?N.slice(0,4).join(", ")+" y "+(N.length-4)+" más":N.join(", ");}
+function bvGAplica(r){var m=bvR.gmode;
+  if(m==="al"){r.al.forEach(function(a){bvAdd(bvR.alergias,a);});if(r.ids.length)bvGMarca(r.ids,"al",false);return;}
+  var ids=r.ids.slice();r.alIds.forEach(function(x){bvAdd(ids,x);});
+  if(ids.length){bvGMarca(ids,m,false);return;}
+  r.pl.forEach(function(id){bvDel(bvR.siPlat,id);bvDel(bvR.noPlat,id);bvAdd(m==="si"?bvR.siPlat:bvR.noPlat,id);});}
+function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT});bvR.gres=R;
+  if(bvR.gmode==="al")R.forEach(function(r){if(!r.al.length&&!r.ids.length){var t=r.t.replace(/[<>"'`\\]/g,"").slice(0,40);if(t&&bvR.alerTxt.indexOf(t)<0&&bvR.alerTxt.length<10)bvR.alerTxt.push(t);}});}
 
 /* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).
    Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como PAR-Q+ y SCOFF. Al rehacer el plan se pregunta otra vez. */
@@ -6397,7 +6692,7 @@ function bvSaludHTML(){var v=bvR.salud;
     (v===1?'<p class="alert">'+esc(GDI_SALUD)+'</p>':'');}
 function bvPlanHTML(P){
   var r=P.rut,d=P.die,sn=d.sinNumeros,DN={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"},rt="",cm="";
-  var h='<h2>Tu plan</h2><p class="bvsub">Revísalo y toca Empezar. Puedes pedir otras opciones.</p>';
+  var h=bvHd(8);
   if(P.parq&&!bvR.vb)rt='<p class="alert">Tu rutina sale cuando tengas el visto bueno de tu médico.</p><label class="bvc"><input type="checkbox" data-bvck="vb"> <span>Ya lo tengo.</span></label>';
   else{var K=Object.keys(r.dias);
     rt='<ul class="bvdays">'+K.map(function(k){var x=r.dias[k];return '<li><span class="bvdd">'+DN[k]+'</span><span class="bvdx"><b>'+esc(x.t)+'</b><small>'+x.ex.length+' ejercicios · '+x.min+' min</small></span></li>';}).join("")+'</ul>';
@@ -6412,7 +6707,7 @@ function bvPlanHTML(P){
       var ML=[["des","Desayuno"],["pre","Pre-entreno"],["com","Comida"],["cen","Cena"]];
       cm+=d.menus.map(function(m,i){return '<div class="bvmenu"><p class="bvmt">Menú '+"AB".charAt(i)+'</p><ul>'+ML.filter(function(x){return m[x[0]];}).map(function(x){
         return '<li><span>'+x[1]+'</span>'+esc(m[x[0]].n)+'</li>';}).join("")+'</ul></div>';}).join("");}}
-  d.notas.forEach(function(x){cm+='<p class="small muted">'+esc(x)+'</p>';});
+  d.notas.forEach(function(x){cm+='<p class="'+(/^Escribiste alergias/.test(x)?'alert':'small muted')+'">'+esc(x)+'</p>';});
   h+=bvSec('<span class="bvsi">'+bvIc("gym")+'</span>Rutina',rt)+bvSec('<span class="bvsi">'+bvIc("food")+'</span>Comida',cm);
   h+='<div class="bvalt"><p>¿No te convence? Te armo otra con ejercicios y platillos distintos, con las mismas reglas.</p><button type="button" class="btn ghost sm" data-bvsem="1">'+bvIc("re")+'Ver otras opciones</button></div>';
   return h+bvFt('<button type="button" class="btn pri" data-bvfin="1">Empezar</button>');}
@@ -6424,7 +6719,8 @@ function bvLater(){
   var rut=genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel==null?0:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
   if(k>=7){die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
       salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:2,           // SCOFF sin contestar: sin números ni déficit
-      gusta:bvR.gusta.filter(function(g){return bvR.fuera.indexOf(g)<0;}),noPlat:bvR.noPlat,semilla:bvR.sem});
+      gusta:bvGusta(),gustaA:bvR.gustaA,siPlat:bvR.siPlat,noPlat:bvR.noPlat,semilla:bvR.sem});
+    bvAlerTxt(die);
     die.notas=die.notas.map(function(x){return /^Por tus respuestas sobre la comida/.test(x)?"Sin calorías ni peso hasta que termines de configurar.":x;});}
   else die={bmr:0,get:0,kcal:0,p:0,l:0,h:0,ritmo:0,sinNumeros:true,pend:true,objetivo:bvR.objetivo||"mantener",notas:[],menus:[],faltan:[]};
   var r={};BVRK.forEach(function(x){r[x]=bvR[x];});r.edad=bvEdad();if(bvR.emb)r.emb=1;
@@ -6443,6 +6739,7 @@ function bvSigue(){var B=PF.BV;if(!B||!B.pend)return;var o=B.r&&typeof B.r==="ob
   bvR.edad0=typeof o.edad==="number"?o.edad:null;bvR.parqG=B.parq===1;bvR.emb=!!o.emb;bvR.salud=bvP>=7?(B.salud?1:0):null;
   bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=bvR.lgP=true;bvR.sigue=true;bvOpen();}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-bvsig]"))bvSigue();});
+function bvKeep(){var b=$("bv"),y=b.scrollTop;bvRender();b.scrollTop=y;}
 function bvRender(){var b=$("bv");if(!b)return;b.innerHTML=bvHTML();b.scrollTop=0;}
 function bvOpen(){var b=$("bv");if(!b)return;b.hidden=false;document.documentElement.classList.add("bvon");bvRender();}
 function bvClose(){var b=$("bv");if(b)b.hidden=true;document.documentElement.classList.remove("bvon");}
@@ -6460,7 +6757,7 @@ function bvGuarda(p){
   location.reload();}
 
 /* "Rehacer mi plan" (Ajustes, solo perfiles de la bienvenida): vuelve a abrirla con las respuestas de antes, menos fecha y cuestionarios */
-var BVRK=["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extra","zonas","no","enfasis","comidas","polvo","alergias","fuera","gusta","noPlat","sem"];
+var BVRK=["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extra","zonas","no","enfasis","comidas","polvo","alergias","fuera","gusta","noPlat","gustaA","alerA","siPlat","alerTxt","sem"];
 function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach(function(k){var v=o[k];if(v==null)return;
     if(Array.isArray(bvR[k])){if(Array.isArray(v))bvR[k]=v.filter(function(x){return typeof x==="string";});}else bvR[k]=v;});
   if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
@@ -6478,13 +6775,23 @@ function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach
       if(o.dataset.bvm){var L=bvR[k],i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);}else bvR[k]=v;
       if(k==="lugar"&&v==="gym")bvR.extra=[];
       var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
+    var gm=t.closest("[data-gm]");if(gm){bvR.gmode=gm.dataset.gm;if(bvR.gmode==="al")bvR.gtab="ali";bvR.gres=null;bvR.gnote="";bvKeep();return;}
+    var gt=t.closest("[data-gt]");if(gt){bvR.gtab=gt.dataset.gt;bvKeep();return;}
+    var gc=t.closest("[data-gc]");if(gc){bvR.gcat=gc.dataset.gc;bvKeep();return;}
+    var gf=t.closest("[data-gf]");if(gf){var it=GUS_IT.filter(function(x){return x.k===gf.dataset.gf;})[0];if(it)bvGMarca(it.ids,bvR.gmode,true);bvKeep();return;}
+    var gp=t.closest("[data-gp]");if(gp){bvGPlat(gp.dataset.gp,bvR.gmode==="si"?"si":"no");bvKeep();return;}
+    if(t.closest("[data-gb]")){bvGBusca();bvKeep();return;}
+    var gr=t.closest("[data-gr]");if(gr){var R=bvR.gres&&bvR.gres[+gr.dataset.gr];if(R)bvGAplica(R);bvR.gres.splice(+gr.dataset.gr,1);bvKeep();return;}
+    var gx=t.closest("[data-gx]");if(gx){bvR.alerTxt.splice(+gx.dataset.gx,1);bvKeep();return;}
     var sl=t.closest("[data-bvsal]");if(sl){bvR.salud=+sl.dataset.bvsal;var y3=b.scrollTop;bvRender();b.scrollTop=y3;return;}
     var yn=t.closest("[data-bvyn]");if(yn){bvR[yn.dataset.bvyn][+yn.dataset.i]=+yn.dataset.v;var y2=b.scrollTop;bvRender();b.scrollTop=y2;return;}});
   b.addEventListener("change",function(e){var t=e.target;
     if(t.dataset.bvlg){bvR[t.dataset.bvlg==="t"?"lgT":"lgP"]=t.checked;return;}
+    if(t.dataset.gg){var g=t.dataset.gg;if(t.checked)bvAdd(bvR.fuera,g);else bvDel(bvR.fuera,g);bvKeep();return;}
     if(t.dataset.bvck){bvR[t.dataset.bvck]=t.checked;var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
     if(t.dataset.bvn){var k=t.dataset.bvn;bvR[k]=k==="nac"?t.value:(t.value===""?null:+t.value);if(k==="nac"){bvRender();}}});
-  b.addEventListener("input",function(e){var t=e.target;if(t.dataset.bvn&&t.dataset.bvn!=="nac")bvR[t.dataset.bvn]=t.value===""?null:+t.value;});
+  b.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.gq){e.preventDefault();bvR.gq=e.target.value;bvGBusca();bvKeep();}});
+  b.addEventListener("input",function(e){var t=e.target;if(t.dataset.gq){bvR.gq=t.value;return;}if(t.dataset.bvn&&t.dataset.bvn!=="nac")bvR[t.dataset.bvn]=t.value===""?null:+t.value;});
 })();
 
 /* ===== cambiar ejercicio y zonas con molestia (fase 2 de la app pública, paso 7, 15 dic 2026)
@@ -6588,7 +6895,9 @@ function niaPayload(D,r,BP){
   r=r||{};var no=[];
   function add(L){(L||[]).forEach(function(x){if(no.indexOf(x)<0)no.push(x);});}
   (Array.isArray(r.alergias)?r.alergias:[]).forEach(function(k){if(NIA_NO_AL.hasOwnProperty(k))add(NIA_NO_AL[k]);});
-  (Array.isArray(r.fuera)?r.fuera:[]).forEach(function(k){if(NIA_NO_FU.hasOwnProperty(k))add(NIA_NO_FU[k]);});
+  (Array.isArray(r.fuera)?r.fuera:[]).forEach(function(k){if(NIA_NO_FU.hasOwnProperty(k))add(NIA_NO_FU[k]);
+    /* 18 dic 2026: alimentos sueltos que no come o le dan alergia (ids de ALIM): su nombre sin lo de paréntesis */
+    else if(BP&&BP.ALIM&&BP.ALIM.hasOwnProperty(k))add([BP.ALIM[k].n.replace(/\s*\(.*\)/,"").replace(/\s+\d.*$/,"").toLowerCase()]);});
   if(r.polvo===false)add(["proteína en polvo"]);
   var cuatro=D.menus.some(function(m){return !!m.pre;});
   function com(x){if(!x)return null;

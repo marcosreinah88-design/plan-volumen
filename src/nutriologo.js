@@ -33,7 +33,9 @@ function niaPayload(D,r,BP){
   r=r||{};var no=[];
   function add(L){(L||[]).forEach(function(x){if(no.indexOf(x)<0)no.push(x);});}
   (Array.isArray(r.alergias)?r.alergias:[]).forEach(function(k){if(NIA_NO_AL.hasOwnProperty(k))add(NIA_NO_AL[k]);});
-  (Array.isArray(r.fuera)?r.fuera:[]).forEach(function(k){if(NIA_NO_FU.hasOwnProperty(k))add(NIA_NO_FU[k]);});
+  (Array.isArray(r.fuera)?r.fuera:[]).forEach(function(k){if(NIA_NO_FU.hasOwnProperty(k))add(NIA_NO_FU[k]);
+    /* 18 dic 2026: alimentos sueltos que no come o le dan alergia (ids de ALIM): su nombre sin lo de paréntesis */
+    else if(BP&&BP.ALIM&&BP.ALIM.hasOwnProperty(k))add([BP.ALIM[k].n.replace(/\s*\(.*\)/,"").replace(/\s+\d.*$/,"").toLowerCase()]);});
   if(r.polvo===false)add(["proteína en polvo"]);
   var cuatro=D.menus.some(function(m){return !!m.pre;});
   function com(x){if(!x)return null;
