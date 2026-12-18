@@ -4,3 +4,7 @@ project_id = "vdfcqfgnxuphcpaesizf"
 [functions.nutriologo]
 # Igual que en el panel: "Verify JWT" apagado. La función valida la sesión anónima con admin.auth.getUser(token).
 verify_jwt = false
+
+[functions.borrar-datos]
+# Fase 3 (derechos ARCO): igual que nutriologo, revisa la sesión anónima ella misma.
+verify_jwt = false
