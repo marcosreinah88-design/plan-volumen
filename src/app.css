@@ -1473,3 +1473,24 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .bvprog i{transition:background-color .35s ease}
 .chk.pop:checked::after{animation:fxchk .28s ease-out}
 @keyframes fxchk{from{opacity:0;transform:translateY(-2px) rotate(45deg) scale(.3)}}
+
+/* buscar ajustes (18 dic 2026): barra arriba de Más; los resultados reemplazan la lista mientras escribes */
+.masgr{display:grid;gap:18px}
+#busr:empty{display:none}
+.masgr[hidden]{display:none}
+.bus{position:relative;display:flex;align-items:center}
+.bus .busi{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.bus .busi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.bus input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 40px 11px 38px;font:inherit;font-size:1rem;color:var(--fg)}
+.bus input::placeholder{color:var(--muted)}
+.bus input:focus{outline:2px solid var(--gym);outline-offset:1px}
+.bus input::-webkit-search-cancel-button{display:none}
+.busx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer}
+.busx[hidden]{display:none}
+.busl .masi .mtx{white-space:normal}
+.busl .masi .mtx b{display:block;font-weight:600}
+.busl .masi .mtx small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);margin-top:1px}
+.busno{text-align:center;padding:8px 12px}
+/* resaltar el ajuste al llegar desde la búsqueda (con movimiento reducido queda solo el contorno, sin latido) */
+.bushl{outline:2px solid var(--gym);outline-offset:3px;border-radius:12px;animation:bushl 1s ease-out 2}
+@keyframes bushl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gym) 45%,transparent)}100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--gym) 0%,transparent)}}
