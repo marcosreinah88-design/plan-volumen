@@ -440,4 +440,9 @@
   var NG=ngDe(PF.DIETA);
   if(NG)N2=NG;
   /* el plan que va con cada fecha: así los días pasados conservan sus comidas (con dieta generada, la misma para todas) */
-  function DV(d){return NG?NG:d&&+d>=+N2.cut?N2:N1;}
+  /* Actualizar el plan (18 dic 2026): la dieta anterior pasa a PF.DIETAH con su "desde"; los días de antes de la nueva usan la que estaba vigente */
+  var NGD=NG&&/^\d{4}-\d\d-\d\d$/.test(PF.DIETA.desde||"")?fromIso(PF.DIETA.desde):null,NGH=[];
+  if(NGD&&Array.isArray(PF.DIETAH))PF.DIETAH.slice(-12).forEach(function(D){var a=D&&/^\d{4}-\d\d-\d\d$/.test(D.desde||"")?fromIso(D.desde):null,g=a&&+a<+NGD?ngDe(D):null;if(g)NGH.push({d:a,g:g});});
+  NGH.sort(function(a,b){return a.d-b.d;});
+  function ngAt(d){if(!d||!NGH.length||+d>=+NGD)return NG;for(var i=NGH.length-1;i>0;i--)if(+d>=+NGH[i].d)return NGH[i].g;return NGH[0].g;}
+  function DV(d){return NG?ngAt(d):d&&+d>=+N2.cut?N2:N1;}

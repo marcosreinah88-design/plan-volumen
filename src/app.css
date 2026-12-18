@@ -1129,6 +1129,7 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .intl li span{color:var(--muted)}
 .intro[hidden]{display:none}
 .intro .btn{justify-self:start}
+.intro .actb{display:flex;flex-wrap:wrap;gap:8px}
 .fsum{flex:1;min-width:0}
 
 /* ===== rediseño simple (14 dic 2026): Más, bienvenida, resumen del día, Ahora toca ===== */
@@ -1417,6 +1418,82 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .cjop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
 .cjop img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--line2)}
 .cjop span{display:grid;gap:2px}.cjop small{color:var(--muted);font-size:.8rem}
+/* tu horario (src/horario.js, 18 dic 2026) */
+.hoaj{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface2)}
+.hoaj span{display:grid;gap:2px}.hoaj small{color:var(--muted);font-size:.78rem}
+.hosec{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.hosec h4{font-size:.95rem;margin:0}
+.hodias .chip{min-width:52px;justify-content:center}
+.hoblq{display:grid;gap:8px}
+.hob{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface2)}
+.hob input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 .95rem var(--mono);padding:6px 8px;min-height:38px}
+.hob input[type=text]{font-family:inherit;flex:1 1 140px;min-width:0}
+.hob .x,.hoeat{appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--muted);border-radius:10px;min-height:38px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.8rem;font-weight:600}
+.hob .x svg,.hoeat svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hoeat[aria-pressed="true"]{color:var(--food);border-color:var(--food);background:var(--food-soft)}
+.hocp{display:grid;gap:6px}
+.holist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.holist li{display:flex;align-items:center;gap:10px;padding:6px 0}
+.hoctx{color:var(--muted);font-size:.85rem;padding-left:4px!important}
+.hoctx .mono{min-width:92px;font-size:.82rem}
+.hosug{border:1px solid var(--line);border-radius:12px;padding:8px 10px!important;background:var(--surface2)}
+.hosug input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:600 1rem var(--mono);padding:6px 8px;min-height:40px;width:118px}
+.hosug span{display:grid;gap:2px;min-width:0}.hosug small{color:var(--muted);font-size:.78rem}
+.hosug .lnk{font-size:.78rem}
+.howarn{color:var(--warn,#d97706)!important}
+/* bienvenida más corta (18 dic 2026): cuestionarios como lista con "Ninguna me aplica" */
+.bvnone{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .12s ease,background-color .15s,color .15s}
+.bvnone:active,.bvt:active{transform:scale(.98)}
+.bvnone[aria-pressed="true"]{background:var(--pri);color:#fff}
+.bvnone .bvck,.bvt .bvck{display:none;width:18px;height:18px}
+.bvnone .bvck svg,.bvt .bvck svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.bvnone[aria-pressed="true"] .bvck{display:inline-block}
+.bvchk{gap:8px}
+.bvt{appearance:none;font:inherit;color:var(--fg);text-align:left;display:flex;gap:12px;align-items:flex-start;cursor:pointer;padding:12px 14px;background:var(--surface2)}
+.bvt::before{content:"";width:22px;height:22px;flex:none;border-radius:7px;border:1.5px solid var(--line2);margin-top:1px}
+.bvt p{font-size:.92rem;line-height:1.45}
+.bvt.on{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 12%,var(--surface2))}
+.bvt.on::before{display:none}
+.bvt.on .bvck{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--warn);color:#fff;flex:none}
+.bvt.on .bvck svg{width:15px;height:15px}
+/* ===== efectos (18 dic 2026, pedido de Marcos): animaciones cortas al marcar; nada en bucle. Todo se apaga con prefers-reduced-motion (regla global de arriba) ===== */
+@keyframes fxok{0%{background:color-mix(in srgb,var(--ok) 22%,var(--surface))}100%{background:var(--surface)}}
+.meal.fxok{animation:fxok .65s ease-out}
+@keyframes exdone{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 50%,transparent)}100%{box-shadow:0 0 0 14px color-mix(in srgb,var(--ok) 0%,transparent)}}
+.ex.exdone{animation:exdone .9s ease-out}
+@keyframes fxall{0%{transform:none}30%{transform:scale(1.03)}100%{transform:none}}
+.dsum.fxall{animation:fxall .6s cubic-bezier(.2,.8,.2,1)}
+.dsum.fxall .db i{box-shadow:0 0 8px color-mix(in srgb,var(--ok) 60%,transparent);transition:box-shadow .9s}
+@keyframes navb{0%{transform:translateY(-1px) scale(1)}40%{transform:translateY(-3px) scale(1.14)}100%{transform:translateY(-1px) scale(1)}}
+.nav button.navb svg{animation:navb .35s ease}
+@keyframes bvfw{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+@keyframes bvbk{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+.bvbox.bvfw>*:not(.bvtop){animation:bvfw .3s cubic-bezier(.2,.8,.2,1) both}
+.bvbox.bvbk>*:not(.bvtop){animation:bvbk .3s cubic-bezier(.2,.8,.2,1) both}
+.bvprog i{transition:background-color .35s ease}
+.chk.pop:checked::after{animation:fxchk .28s ease-out}
+@keyframes fxchk{from{opacity:0;transform:translateY(-2px) rotate(45deg) scale(.3)}}
+
+/* buscar ajustes (18 dic 2026): barra arriba de Más; los resultados reemplazan la lista mientras escribes */
+.masgr{display:grid;gap:18px}
+#busr:empty{display:none}
+.masgr[hidden]{display:none}
+.bus{position:relative;display:flex;align-items:center}
+.bus .busi{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.bus .busi svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round}
+.bus input{flex:1;min-width:0;-webkit-appearance:none;appearance:none;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:11px 40px 11px 38px;font:inherit;font-size:1rem;color:var(--fg)}
+.bus input::placeholder{color:var(--muted)}
+.bus input:focus{outline:2px solid var(--gym);outline-offset:1px}
+.bus input::-webkit-search-cancel-button{display:none}
+.busx{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:50%;border:0;background:none;color:var(--muted);font-size:1.3rem;line-height:1;cursor:pointer}
+.busx[hidden]{display:none}
+.busl .masi .mtx{white-space:normal}
+.busl .masi .mtx b{display:block;font-weight:600}
+.busl .masi .mtx small{display:block;font-weight:400;font-size:.8rem;color:var(--muted);margin-top:1px}
+.busno{text-align:center;padding:8px 12px}
+/* resaltar el ajuste al llegar desde la búsqueda (con movimiento reducido queda solo el contorno, sin latido) */
+.bushl{outline:2px solid var(--gym);outline-offset:3px;border-radius:12px;animation:bushl 1s ease-out 2}
+@keyframes bushl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gym) 45%,transparent)}100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--gym) 0%,transparent)}}
 /* rutina en pausa por el PAR-Q+ (Entreno, norutHTML) */
 .norut{display:grid;gap:12px}
 .norut h2{margin:0;font-size:1.15rem}

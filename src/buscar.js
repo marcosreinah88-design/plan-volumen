@@ -1,0 +1,80 @@
+/* ===== buscar ajustes (18 dic 2026, pedido de Marcos): barra arriba de Más para encontrar cualquier ajuste sin abrir pantalla por pantalla.
+   busL() = lo que se puede encontrar, según el equipo y el perfil (en Claude no hay Avisos ni Tus datos; Borrar y Privacidad solo
+   con perfil de la bienvenida). Cada renglón: t título, s qué es, w dónde está, k palabras que la gente usa para buscarlo, ic ícono,
+   y a dónde lleva: aj (sección de Ajustes) | v (otra pantalla) | go (función). sel/card = qué resaltar al llegar.
+   Busca sin acentos ni mayúsculas; cada palabra que escribes tiene que salir en el título, el lugar o las palabras extra.
+   Al tocar un resultado abre esa pantalla, abre el plegable si hace falta, baja hasta el ajuste y lo resalta un momento. */
+var BUS={q:""};
+function busN(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
+/* lista → resultados ordenados: primero los que empiezan con lo que escribiste, luego los que lo tienen en el título */
+function busFind(L,q){var qn=busN(q);if(!qn)return [];var ws=qn.split(" ");
+  return L.map(function(x,i){var tn=busN(x.t),hay=tn+" "+busN(x.s)+" "+busN(x.w)+" "+busN(x.k);
+      if(!ws.every(function(w){return hay.indexOf(w)>=0;}))return null;
+      var sc=tn.indexOf(qn)===0||(" "+tn).indexOf(" "+qn)>=0?3:ws.every(function(w){return tn.indexOf(w)>=0;})?2:1;
+      return {x:x,sc:sc,i:i};})
+    .filter(Boolean).sort(function(a,b){return b.sc-a.sc||a.i-b.i;}).slice(0,8).map(function(r){return r.x;});}
+function busL(){
+  var pwa=typeof PWA!=="undefined"&&PWA,bv=typeof PF!=="undefined"&&!!PF.BV,pend=typeof bvPendOn==="function"&&bvPendOn();
+  var G="Ajustes › General",A="Ajustes › Avisos",D="Ajustes › Tus datos y respaldo",C="Ajustes › Acerca de la app";
+  var L=[
+    {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Más › Tu día",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
+    {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
+    {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
+    {t:"Sonidos",s:"No, bajos o normales",w:G,k:"sonido volumen ruido silencio silenciar callar efectos apagar audio",ic:"gear",aj:"General",sel:"[data-ajsnd]"},
+    {t:"Vacaciones",s:"Fechas en que cambia tu horario",w:G,k:"fechas viaje universidad escuela regresar clases descanso",ic:"gear",aj:"General",sel:"#vacI"},
+    {t:"Tu plan",s:"Calorías, proteína y bloque actual",w:G,k:"calorias kcal proteina meta dieta bloque semana",ic:"gear",aj:"General",card:"Tu plan"},
+    {t:"Horario del gym",s:"Qué entrenas cada día",w:G,k:"gym entrenar entreno dias rutina hora",ic:"gear",aj:"General",sel:'[data-mk="ajgym"]'}];
+  if(pend)L.push({t:"Terminar de configurar",s:"Las preguntas que te faltan",w:G,k:"preguntas bienvenida configurar plan pendiente",ic:"gear",aj:"General",sel:"[data-bvsig]"});
+  else if(bv)L.push({t:"Actualizar mi plan",s:"Rehacer tu rutina y tu dieta",w:G,k:"rehacer cambiar rutina dieta plan nuevo preguntas otra vez",ic:"gear",aj:"General",sel:"[data-bvre]"});
+  if(pwa){
+    L.push({t:"Avisos",s:"Activar, apagar o mandar uno de prueba",w:A,k:"notificaciones notificacion recordatorios alarmas activar apagar prueba no me llegan",ic:"bell",aj:"Avisos",card:"Avisos"});
+    (typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
+    L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"},
+      {t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
+    if(bv)L.push({t:"Aviso de privacidad y términos",s:"Lo que aceptaste",w:D,k:"privacidad terminos legal condiciones arco datos personales",ic:"cloud",aj:"Tus datos",card:"Aviso de privacidad y términos"});
+    if(typeof brOn==="function"&&brOn())L.push({t:"Borrar mis datos",s:"Borra todo de este equipo y de la nube",w:D,k:"borrar eliminar cuenta todo datos",ic:"cloud",aj:"Tus datos",card:"Borrar mis datos"});
+    if(typeof tanIA==="function"&&tanIA())L.push({t:"IA para la Tanita",s:"Tu clave para escanear la hoja",w:C,k:"inteligencia artificial gemini clave escanear tanita bascula hoja",ic:"info",aj:"Acerca",card:"IA para la Tanita"});}
+  L.push({t:"Fuentes",s:"De dónde salen la rutina y la dieta",w:C,k:"bibliografia referencias estudios fuentes ciencia",ic:"info",aj:"Acerca",card:"Bibliografía"},
+    {t:"Versión y actualizar",s:"Buscar la versión nueva",w:C,k:"version actualizar actualizacion update nueva",ic:"info",aj:"Acerca",card:"Versión"},
+    {t:"Cuerpo",s:"Peso, medidas y Tanita",w:"Más › Tu progreso",k:"peso medidas cintura brazo tanita grasa musculo",ic:"ruler",v:"progreso",sub:"cu"},
+    {t:"Fotos",s:"Tus fotos del día",w:"Más › Tu progreso",k:"galeria foto fotos camara",ic:"camera",v:"progreso",sub:"fot"},
+    {t:"Medallas",s:"Premios por constancia",w:"Más › Tu progreso",k:"premios logros medalla",ic:"medal",v:"progreso",sub:"med"},
+    {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
+    {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
+    {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
+  return L;}
+if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
+function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
+  '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
+  '<button type="button" class="busx" data-busx="1" aria-label="Borrar la búsqueda"'+(BUS.q?'':' hidden')+'>×</button></div><div id="busr" aria-live="polite"></div>';}
+var BUSR=[];
+function busPinta(){var r=$("busr"),g=$("masgr"),x=document.querySelector(".busx");if(!r)return;
+  var on=!!busN(BUS.q);if(g)g.hidden=on;if(x)x.hidden=!BUS.q;
+  if(!on){r.innerHTML="";BUSR=[];return;}
+  BUSR=busFind(busL(),BUS.q);
+  r.innerHTML=BUSR.length?'<div class="card masl busl">'+BUSR.map(function(o,i){
+      return '<button type="button" class="masi" data-bus="'+i+'"><span class="mic">'+ic(o.ic)+'</span><span class="mtx"><b>'+esc(o.t)+'</b><small>'+esc(o.w)+'</small></span><span class="chv" aria-hidden="true">›</span></button>';}).join("")+'</div>':
+    '<p class="small muted busno">No encontré «'+esc(BUS.q.trim())+'». Prueba con otra palabra, como “sonidos”, “tema” o “avisos”.</p>';}
+/* llegar al ajuste: abre los plegables que lo tapan, baja hasta él y lo resalta */
+function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
+  if(o.sel)el=V.querySelector(o.sel);
+  if(!el&&o.card){V.querySelectorAll(".ajc h3").forEach(function(h){if(!el&&h.textContent.trim()===o.card)el=h.closest(".ajc");});}
+  if(!el)return;
+  for(var p=el;p&&p!==V;p=p.parentElement){if(p.tagName==="DETAILS"&&!p.open){p.open=true;if(p.dataset.mk)MORE[p.dataset.mk]=true;}}
+  var hl=el.closest(".ajl,.avcat")||(el.tagName==="BUTTON"||el.tagName==="DETAILS"?el:el.closest(".ajc,.card"))||el;
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
+  try{hl.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});}catch(e){hl.scrollIntoView();}
+  fx(hl,"bushl",2000);}
+function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
+  if(o.go==="hor"){renderMas();horAbrir();return;}
+  if(o.go==="blk"){goBlk();return;}
+  if(o.aj)show("ajustes",{aj:o.aj});else if(o.v==="progreso")show("progreso",{sub:o.sub});else if(o.v)show(o.v);
+  if(o.sel||o.card)setTimeout(function(){busMark(o);},60);}
+if(typeof document!=="undefined")(function(){var m=$("v-mas");if(!m)return;
+  m.addEventListener("input",function(e){if(e.target.id!=="busq")return;BUS.q=e.target.value;busPinta();});
+  m.addEventListener("keydown",function(e){if(e.target.id!=="busq")return;
+    if(e.key==="Enter"){e.preventDefault();if(BUSR.length)busGo(BUSR[0]);else e.target.blur();}
+    else if(e.key==="Escape"){BUS.q="";e.target.value="";busPinta();}});
+  m.addEventListener("click",function(e){var b=e.target.closest("[data-bus]");if(b){busGo(BUSR[+b.dataset.bus]);return;}
+    if(e.target.closest("[data-busx]")){BUS.q="";var q=$("busq");if(q){q.value="";q.focus();}busPinta();}});})();
+if(typeof module!=="undefined")module.exports={busN:busN,busFind:busFind,busL:busL};
