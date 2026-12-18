@@ -27,3 +27,6 @@ Se guardan en el propio iPhone (no en este repositorio). En **Progreso → Respa
 - **Sincronización cifrada**: el gist guarda `plan-volumen-datos.cifrado.json` (AES-256-GCM, llave PBKDF2-SHA256 310 000 vueltas derivada de la clave de GitHub). Si el archivo se altera o se cambió de clave, la app no lo usa ni lo sobrescribe.
 - **Avisos** (`src/avisos.js`, `supabase/functions/avisos/`, `supabase/sql/avisos.sql`, dic 2026): la nube solo guarda la suscripción push y la hora + un código al azar de cada aviso (el texto se queda en el celular); tablas con RLS y sin reglas, solo funciones por `auth.uid()`; llaves VAPID solo en secretos de Supabase; registros sin datos personales.
 - **Mac** (`mac/`): sandbox, sin Node en la página, navegación solo a la app, enlaces solo https en el navegador, permisos negados, http bloqueado, clave en el Llavero (`safeStorage`), app empaquetada en asar con verificación de integridad y fuses (sin RunAsNode/NODE_OPTIONS/inspect). Se arma con `node mac/build_mac.js <zips de Electron verificados> <salida>`.
+
+## Licencia
+Todos los derechos reservados. El código es público solo para verlo; no se permite usarlo, copiarlo ni modificarlo sin permiso por escrito. Ver [LICENSE](LICENSE).
