@@ -1509,3 +1509,21 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .norut .btn[disabled]{opacity:.5;cursor:not-allowed}
 /* CAPTCHA invisible (Turnstile): casi siempre no se ve; si Cloudflare duda, la casilla sale abajo al centro, sobre todo lo demás */
 .tsbox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 24px)}
+/* deportes (src/deportes.js, 18 dic 2026): tarjeta en Hoy y editor en Más → Tus deportes */
+.depc{display:grid;gap:10px}
+.depc .sec-h .lnk{margin-left:auto}
+.depv{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.depv p{flex:1 1 180px;margin:0}
+.depr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.depr.done{border-color:color-mix(in srgb,var(--ok) 40%,var(--line));background:color-mix(in srgb,var(--ok) 8%,var(--surface))}
+.depe{font-size:1.5rem;line-height:1}
+.dept{display:grid;gap:1px;min-width:0}
+.dept b{font-size:.95rem}
+.depr select,.dpsec select{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 .9rem var(--body);padding:6px 8px;min-height:36px}
+.depadd{display:grid;gap:8px}
+.depadd .chips{flex-wrap:wrap}
+.depgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:6px 0 4px}
+.dept1{appearance:none;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:12px;padding:10px;font:600 .88rem var(--body);cursor:pointer;min-height:44px}
+.dept1 span{font-size:1.25rem;line-height:1}
+.dept1[aria-pressed="true"]{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.dpsec .chips{flex-wrap:wrap}

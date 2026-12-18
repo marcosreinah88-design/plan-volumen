@@ -18,6 +18,7 @@ function busL(){
   var G="Ajustes › General",A="Ajustes › Avisos",D="Ajustes › Tus datos y respaldo",C="Ajustes › Acerca de la app";
   var L=[
     {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Más › Tu día",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
+    {t:"Tus deportes",s:"Natación, fútbol, tenis… y qué días los haces",w:"Más › Tu día",k:"deporte deportes natacion nadar alberca tenis padel basquet basketball baloncesto futbol soccer voleibol correr running bici ciclismo caminar yoga box artes marciales baile escalar actividad otro entrenamiento",ic:"ball",go:"dep"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
     {t:"Sonidos",s:"No, bajos o normales",w:G,k:"sonido volumen ruido silencio silenciar callar efectos apagar audio",ic:"gear",aj:"General",sel:"[data-ajsnd]"},
@@ -67,6 +68,7 @@ function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
   fx(hl,"bushl",2000);}
 function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="hor"){renderMas();horAbrir();return;}
+  if(o.go==="dep"){renderMas();depAbrir();return;}
   if(o.go==="blk"){goBlk();return;}
   if(o.aj)show("ajustes",{aj:o.aj});else if(o.v==="progreso")show("progreso",{sub:o.sub});else if(o.v)show(o.v);
   if(o.sel||o.card)setTimeout(function(){busMark(o);},60);}
