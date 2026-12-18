@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-9NSlChg5mEoZe+44wwLZoUrnS+kB5njKXI76WxDvpdA=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-95Heg+22NSpuyTI35x6tS8gasVSMFJPeqiwZJynn7tg=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1024,26 +1024,39 @@ label.btn{position:relative;cursor:pointer}
 :root{--md-bro:#C98A55;--md-pla:#BCC6CE;--md-oro:#E9BC3A;--md-rib:#6B93FF}
 #pgseg button.dot{position:relative}
 #pgseg button.dot::after{content:"";position:absolute;top:6px;right:4px;width:6px;height:6px;border-radius:50%;background:var(--food)}
-.mdbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
-.mdbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--md-bro),var(--md-pla),var(--md-oro))}
 .mdg{margin:6px 0 -4px;font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
-.mdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
-.md{display:grid;grid-template-columns:48px 1fr;gap:12px;align-items:start;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
-.md.nw{border-color:var(--food)}
-.mdsvg{width:48px;height:56px;display:block}
-.md.off .mdsvg{opacity:.75}
-.mdt{display:grid;gap:3px;min-width:0;position:relative}
-.mdt b{font-size:.92rem;padding-right:44px}
-.mdt b em{font-style:normal;font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--food);background:var(--food-soft);border-radius:99px;padding:2px 6px;margin-left:4px;vertical-align:2px}
+.mdsum{display:flex;gap:14px;flex-wrap:wrap;font-size:.85rem;color:var(--muted)}
+.mdsum span{display:inline-flex;align-items:center;gap:6px}.mdsum b{color:var(--fg);font-variant-numeric:tabular-nums}
+.mdsum i{width:12px;height:12px;border-radius:50%}
+.mdsum i.bro{background:var(--md-bro)}.mdsum i.pla{background:var(--md-pla)}.mdsum i.oro{background:var(--md-oro)}
+.mdhero{display:grid;gap:8px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.mdhr{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center}
+.mdhr>div{display:grid;gap:2px;min-width:0}
+.mdhn{font-size:1.1rem}
+.mdhr small,.mdnx,.mddet small{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.mdsvg{width:40px;height:47px;display:block}
+.mdsvg.big{width:72px;height:84px}
+.mdalso{margin:-4px 0 0}
+.mdgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.md{position:relative;display:grid;justify-items:center;align-content:start;gap:3px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 6px 8px;color:var(--fg);font:inherit;cursor:pointer;text-align:center;min-width:0}
+.md b{font-size:.8rem;line-height:1.2;max-width:100%;overflow-wrap:anywhere;min-height:2.4em;display:flex;align-items:center}
+.md.off .mdsvg{opacity:.6}.md.off b{color:var(--muted)}
+.md.nw{border-color:var(--food);box-shadow:0 0 0 1px var(--food) inset}
+.md.on{border-color:var(--gym)}
+.mdnew{position:absolute;top:-7px;left:50%;transform:translateX(-50%);font-style:normal;font-size:.64rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--on-acc,#fff);background:var(--food);border-radius:99px;padding:1px 7px}
+.mdnew.in{position:static;transform:none;margin-left:6px;vertical-align:1px}
 .mdl{font-size:.75rem;font-weight:700;color:var(--muted)}
 .mdl.bro{color:var(--md-bro)}.mdl.pla{color:var(--fg)}.mdl.oro{color:var(--md-oro)}
-.mdp{height:5px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:2px}
+.mdp{height:6px;border-radius:99px;background:var(--line);overflow:hidden}
 .mdp i{display:block;height:100%;border-radius:99px;background:var(--gym)}
-.mdt small{font-size:.75rem;color:var(--muted);font-variant-numeric:tabular-nums}
-.mdt small.mdd{color:var(--muted)}
-.mdpips{position:absolute;top:4px;right:0;display:flex;gap:4px}
-.mdpips i{width:9px;height:9px;border-radius:50%;background:var(--line)}
-.mdpips i.bro{background:var(--md-bro)}.mdpips i.pla{background:var(--md-pla)}.mdpips i.oro{background:var(--md-oro)}
+.mddet{grid-column:1/-1;display:grid;gap:6px;background:var(--surface2);border:1px solid var(--gym);border-radius:14px;padding:10px 12px}
+.mddet p{margin:0}
+.mdlv{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:4px;font-size:.8rem}
+.mdlv li{display:grid;grid-template-columns:12px 1fr auto;gap:8px;align-items:center}
+.mdlv li span:last-child{color:var(--muted);font-variant-numeric:tabular-nums}
+.mdlv i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.mdlv li.no{color:var(--muted)}
+.mdlv li.bro i{background:var(--md-bro)}.mdlv li.pla i{background:var(--md-pla)}.mdlv li.oro i{background:var(--md-oro)}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .mdl.bro{color:#9A5B28}:root:not([data-theme="dark"]) .mdl.oro{color:#8F6B00}}
 :root[data-theme="light"] .mdl.bro{color:#9A5B28}:root[data-theme="light"] .mdl.oro{color:#8F6B00}
 /* foto del día al terminar el entreno (13 nov 2026) */
@@ -1190,15 +1203,24 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .mdot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--warn)}
 .mdot[hidden]{display:none}
 .masi .mdot{position:static;display:inline-block;vertical-align:middle;margin-left:4px}
-.masl{padding:4px 16px;display:grid}
-.masi{appearance:none;background:none;border:0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 0;text-align:left;cursor:pointer;width:100%}
+/* Más ordenado (18 dic 2026): grupos con título, una línea por renglón, estado a la derecha */
+.masg{display:grid;gap:8px}
+.masg .ajg{margin:0 4px}
+.masl{padding:0 0 0 14px;display:grid}
+.masi{appearance:none;background:none;border:0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:11px 14px 11px 0;min-height:52px;text-align:left;cursor:pointer;width:100%;color:var(--ink)}
 .masi:first-child{border-top:0}
-.masi .mic{width:36px;height:36px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;color:var(--gym);flex:none}
-.masi .mic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.masi .mtx{display:grid;gap:1px;min-width:0;flex:1}
-.masi .mtx b{font-size:1rem}
-.masi .mtx small{color:var(--muted);font-size:.82rem;line-height:1.3}
-.masi .chv{color:var(--muted);font-size:1.3rem}
+.masi:active{opacity:.6}
+.masi .mic{width:30px;height:30px;border-radius:8px;background:var(--surface2);display:grid;place-items:center;color:var(--gym);flex:none}
+.masi .mic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.masi .mtx{display:block;flex:1;min-width:0;font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.masi .mval{color:var(--muted);font-size:.85rem;flex:none}
+.masi .chv{color:var(--muted);font-size:1.3rem;line-height:1;flex:none}
+/* subpáginas: "‹ regresar" fijo en la barra de arriba en lugar del nombre de la app */
+.topback{display:flex;align-items:center;gap:4px;min-height:36px;padding:4px 10px 4px 0;font-size:1.02rem;margin-right:auto}
+/* en la subpágina Fotos el título ya está arriba: no repetirlo en la tarjeta */
+.pgsubm #pgfot>.sec-h:first-child h3{visibility:hidden;width:0;margin:0}
+.topback[hidden],.brand[hidden],#pgseg[hidden]{display:none}
+.bk-ch{width:10px;height:10px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 2px 0 4px;border-radius:1px}
 .tour{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .tour[hidden]{display:none}
 .tbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 22px;max-width:360px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:var(--shadow)}
@@ -1466,7 +1488,8 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 
 <header class="top">
   <div class="in">
-    <div class="brand"><i aria-hidden="true"></i>Volumen</div>
+    <button type="button" class="back topback" id="topback" data-back hidden aria-label="Regresar"><span class="bk-ch" aria-hidden="true"></span><span id="topbackt">Más</span></button>
+    <div class="brand" id="brand"><i aria-hidden="true"></i>Volumen</div>
     <div class="meta">
       <button class="pill gym" id="blkpill" type="button" hidden></button>
       <button class="pill" id="syncpill" type="button" title="Dónde se guardan tus registros"><span class="sync" id="syncdot"></span><span id="synctxt">Este equipo</span></button>
@@ -1519,8 +1542,8 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 
   <!-- PROGRESO -->
   <section class="view" id="v-progreso" aria-label="Progreso" hidden>
-    <div class="sec-h"><h2>Progreso</h2><span class="r eyebrow" id="pgsub"></span></div>
-    <div class="seg" id="pgseg" role="group" aria-label="Sección de progreso"><button type="button" data-pg="res">Resumen</button><button type="button" data-pg="ej">Fuerza</button><button type="button" data-pg="cu">Cuerpo</button><button type="button" data-pg="fot">Fotos</button><button type="button" data-pg="med">Medallas</button></div>
+    <div class="sec-h"><h2 id="pgh">Progreso</h2><span class="r eyebrow" id="pgsub"></span></div>
+    <div class="seg" id="pgseg" role="group" aria-label="Sección de progreso"><button type="button" data-pg="res">Resumen</button><button type="button" data-pg="ej">Fuerza</button><button type="button" data-pg="cu">Cuerpo</button></div>
     <div class="card" id="pgw" style="display:grid;gap:12px"></div>
     <div class="card" id="pgweek" style="display:grid;gap:12px"></div>
     <div class="card" id="pgdias" style="display:grid;gap:12px"></div>
@@ -1540,8 +1563,7 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 
   <!-- AJUSTES -->
   <section class="view" id="v-ajustes" aria-label="Ajustes" hidden>
-    <button type="button" class="back" data-back="mas">‹ Más</button>
-    <div class="sec-h"><h2>Ajustes</h2></div>
+    <div class="sec-h"><h2 id="ajh">Ajustes</h2></div>
     <div class="view" id="ajbody" style="gap:12px"></div>
   </section>
 
@@ -3227,6 +3249,7 @@ function foldH(k,html){var m=/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(html);return m?mor
 document.addEventListener("toggle",function(e){var t=e.target;if(t&&t.dataset&&t.dataset.mk)MORE[t.dataset.mk]=t.open;},true);
 function ic(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+ICON[n]+'</svg>';}
 ICON.batch=ICON.meal;
+ICON.info='<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>';
 ICON.cre='<rect x="2.6" y="8.6" width="18.8" height="6.8" rx="3.4" transform="rotate(-40 12 12)"/><path d="M9.6 9.1l4.8 5.8"/>';
 var toastT=0;
 function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("on");clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove("on");},Math.min(7000,Math.max(2600,String(msg).length*45)));}
@@ -4789,15 +4812,21 @@ function mgHTML(t){var o=mgData(t),c=o.c;
   h+=more("mgq","¿Cómo se calcula?",'<p class="small muted">Cruza tu tendencia de peso de 3 semanas con lo que cambió tu cintura, llevado a 4 semanas. Si subes de peso y la cintura casi no se mueve, lo que subes es sobre todo músculo; si la cintura sube junto con el peso, es sobre todo grasa. La cinta tiene alrededor de 1 cm de error, por eso menos de 1 cm cuenta como "no se movió". Es una estimación: la Tanita y las fotos ayudan a confirmarla.</p>');
   return h+'</div>';}
 function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
-var recAll=false,pgSeg=(function(){try{return localStorage.getItem("pvm:pgseg")||"res";}catch(e){return "res";}})();
+/* pgMain = la sección de la pestaña Progreso (Resumen, Fuerza o Cuerpo; se recuerda). pgSeg = lo que se ve ahora.
+   Desde Más (dic 2026) Cuerpo, Fotos, Medallas y Revisión del bloque se abren como subpágina (pgSub): sin la barra de secciones,
+   con su título y "‹ regresar" arriba. Al volver a la pestaña Progreso sale otra vez pgMain. */
+var recAll=false,pgMain=(function(){try{var v=localStorage.getItem("pvm:pgseg");return /^(res|ej|cu)$/.test(v||"")?v:"res";}catch(e){return "res";}})(),pgSeg=pgMain,pgSub=false;
 var pgMore=false;
-var PGS={res:["pgw","pgweek","pgdias","pgmore","pgblk","pgmus"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"]};
-function setPgSeg(v){pgSeg=v;try{localStorage.setItem("pvm:pgseg",v);}catch(e){}}
-function pgSegUI(){if(SN&&pgSeg==="cu")pgSeg="res";Object.keys(PGS).forEach(function(k){PGS[k].forEach(function(id){$(id).hidden=k!==pgSeg||(!pgMore&&(id==="pgblk"||id==="pgmus"))||(SN&&id==="pgw");});});
-  $("pgseg").querySelectorAll("[data-pg]").forEach(function(b){var x=b.dataset.pg;b.hidden=(x==="fot"||x==="med")&&x!==pgSeg;});
+var PGS={res:["pgw","pgweek","pgdias","pgmore","pgblk","pgmus"],ej:["pgex","pgrec"],cu:["pgcm","pgtan"],med:["pgmed"],fot:["pgfot"],blk:["pgblk","pgmus"]};
+var PGT={cu:"Cuerpo",fot:"Fotos",med:"Medallas",blk:"Revisión del bloque"};
+function setPgSeg(v){pgSeg=v;if(/^(res|ej|cu)$/.test(v)){pgMain=v;try{localStorage.setItem("pvm:pgseg",v);}catch(e){}}}
+function pgSegUI(){if(SN&&pgSeg==="cu")pgSeg=pgMain="res";
+  var on={};(PGS[pgSeg]||PGS.res).forEach(function(id){on[id]=true;});
+  Object.keys(PGS).forEach(function(k){PGS[k].forEach(function(id){$(id).hidden=!on[id]||(pgSeg==="res"&&!pgMore&&(id==="pgblk"||id==="pgmus"))||(SN&&id==="pgw");});});
+  $("pgseg").hidden=pgSub;$("v-progreso").classList.toggle("pgsubm",pgSub);$("pgh").textContent=pgSub?PGT[pgSeg]||"Progreso":"Progreso";
   var pm=$("pgmore");pm.textContent=pgMore?"Ver menos":"Ver revisión del bloque y series por músculo";$("pgseg").querySelectorAll("[data-pg]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.pg===pgSeg);});}
 $("pgmore").addEventListener("click",function(){pgMore=!pgMore;pgSegUI();if(pgMore){renderProgreso();var c=$("pgblk");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});}});
-$("pgseg").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(!b)return;setPgSeg(b.dataset.pg);pgSegUI();if(pgSeg==="med"){renderMedallas();vin($("pgmed"));}if(pgSeg==="fot"){renderFotos();vin($("pgfot"));}window.scrollTo(0,0);});
+$("pgseg").addEventListener("click",function(e){var b=e.target.closest("[data-pg]");if(!b)return;setPgSeg(b.dataset.pg);pgSegUI();window.scrollTo(0,0);});
 function renderProgreso(){pgSegUI();
   var W=getDoc("weights",{e:[]}),E=W.e.map(function(r){return {d:fromIso(r[0]),kg:r[1],s:r[0]};}).sort(function(a,b){return a.d-b.d;});
   var last=E.length?E[E.length-1]:null;
@@ -4827,7 +4856,7 @@ function renderProgreso(){pgSegUI();
   $("pgrec").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Mejores series</h3><span class="r eyebrow">fuerza estimada</span></div>'+(ids.length?'<ul class="rec">'+ids.slice(0,recAll?999:6).map(function(id){var b=B[id],dd=fromIso(b.d);return '<li><button type="button" class="recb" data-exs="'+esc(id)+'"><span>'+esc(b.n)+'<small>'+dd.getDate()+' '+MES3[dd.getMonth()]+'</small></span><span>'+kgs(b.kg)+' lb × '+b.r+' · <b>'+kgs(b.e)+'</b></span></button></li>';}).join("")+'</ul>'+(ids.length>6?'<button type="button" class="btn ghost sm" data-recall>'+(recAll?'Ver menos':'Ver las '+ids.length)+'</button>':''):'<p class="empty">Cuando marques series en Entreno, aquí aparece tu mejor serie de cada ejercicio.</p>');
   renderDias();renderExStats();renderBlk();renderMus();
   renderMedidas();renderTanita();if(pgSeg==="med")renderMedallas();if(pgSeg==="fot")renderFotos();
-  var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
+  var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre||(pgSub&&pgSeg!=="blk")?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
 }
 /* ===== revisión de fin de bloque (pedida por Marcos el 12 dic 2026): cada 6 semanas, una pantalla con lo que dejó el bloque.
    Sesiones y dieta por semana (las semanas en pausa no cuentan), fuerza por músculo (1RM est. de las 2 primeras sesiones
@@ -4904,7 +4933,7 @@ function renderBlk(){var el=$("pgblk");if(!el)return;var cur=blkCur();
   h+=more("blk","Fuerza y series por músculo",bdet);
   el.innerHTML=h;}
 $("pgblk").addEventListener("click",function(e){var b=e.target.closest("[data-blk]");if(!b||b.disabled)return;blkSel=Math.max(1,Math.min(blkCur(),blkSel+(+b.dataset.blk)));renderBlk();});
-function goBlk(){blkSel=blkDef();setPgSeg("res");pgMore=true;show("progreso");var c=$("pgblk");if(c&&c.scrollIntoView)c.scrollIntoView({block:"start"});}
+function goBlk(){blkSel=blkDef();show("progreso",{sub:"blk"});}
 /* ===== fin revisión de bloque ===== */
 var fmtI=new Intl.NumberFormat("es-MX",{maximumFractionDigits:0});
 /* ===== F4 · medidas de cintura y brazo cada 4 semanas ===== */
@@ -5926,7 +5955,7 @@ function renderGuia(){
   var max=32,vol=rows.map(function(r){return '<tr><td><b>'+r[0]+'</b><small>'+r[2]+'</small></td><td class="n">'+r[1]+(r[3]?' <small>+'+r[3]+'</small>':'')+'</td><td class="bar"><div class="meter" role="img" aria-label="'+r[1]+' series directas"><i class="ind" style="width:'+((r[1]+r[3])/max*100)+'%"></i><i class="dir" style="width:'+(r[1]/max*100)+'%"></i></div></td></tr>';}).join("");
   var lca=(GD.mie.notes||[]).filter(function(n){return /LCA/.test(n)&&!/límites/.test(n);});
   var gi=0,why=FR.why.replace(/\s*\(2,945 kcal y 141 g de proteína al día\)/,"").replace("Todo el detalle está en Mi día y en Los números.","El número de cada día está en Hoy y el promedio en Comida › Números.").replace(/<div class="box"><h3>([^<]*)<\/h3>(<p>[\s\S]*?<\/p>)<\/div>/g,function(m0,t,b){return more("gw"+(gi++),t,b,"gbox");});
-  $("v-guia").innerHTML='<button type="button" class="back" data-back="mas">‹ Más</button><div class="sec-h"><h2>Guía</h2><span class="r eyebrow">'+(bi.pre?'':'Bloque '+bi.block+' · semana '+(bi.wk+1))+'</span></div>'+
+  $("v-guia").innerHTML='<div class="sec-h"><h2>Guía</h2><span class="r eyebrow">'+(bi.pre?'':'Bloque '+bi.block+' · semana '+(bi.wk+1))+'</span></div>'+
     /* lo básico para quien nunca ha ido al gym (rediseño 14 dic 2026) */
     '<section class="card basics"><h2 style="font-size:1.35rem">Lo básico</h2><ul>'+
     '<li><b>Serie y reps.</b> "3 × 8–12" = 3 series de 8 a 12 repeticiones. Una serie es hacer el ejercicio varias veces seguidas sin parar.</li>'+
@@ -5946,39 +5975,43 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.18-ea6d29";
+var APPV="2026.12.18-fab0ce";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
+var ajTab=null,AJT={General:"General",Avisos:"Avisos","Tus datos":"Tus datos y respaldo",Acerca:"Acerca de la app"};
+function ajPlan(){var bi=blockInfo(TODAY);
+  return ajRow("Tu plan","",'<ul class="ajp">'+(SN?'':'<li><span>Calorías al día (meta)</span><b>'+fmt.format(cmAvg().k)+' kcal</b></li><li><span>Proteína al día</span><b>'+cmAvg().p+' g</b></li>')+'<li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+more("ajgym","Horario del gym",'<ul class="ajp">'+
+    ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+'</ul>')+(bvPendOn()?'<p class="small muted">Te faltan unas preguntas para armar todo tu plan. Tus registros no se borran.</p><button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>':PF.BV?'<p class="small muted">Contesta otra vez la bienvenida y se arman de nuevo tu rutina y tu dieta. Tus registros no se borran.</p><button type="button" class="btn ghost sm" data-bvre="1">Rehacer mi plan</button>':'<p class="small muted">Para cambiar la rutina, la dieta o los horarios, pídemelo en el chat y se actualiza aquí sola.</p>'));
+}
 function renderAjustes(){
   var C=sget("cfg")||{},th=(function(){try{return localStorage.getItem("pvm:theme")||"auto";}catch(e){return "auto";}})();
   var seg=function(attr,cur,opts){return '<div class="seg ajseg" role="group">'+opts.map(function(o){return '<button type="button" '+attr+'="'+o[0]+'" aria-pressed="'+(cur===o[0])+'">'+o[1]+'</button>';}).join("")+'</div>';};
   /* agrupado (13 dic 2026): lo de todos los días arriba; claves, IA y referencias al final */
-  var h='',grp=function(t){return '<h3 class="ajg">'+t+'</h3>';},nOn=AVCAT.filter(function(c){return avCatOn(c[0]);}).length;
-  h+=grp("General");
+  /* 18 dic 2026: desde Más se abre una sola sección (ajTab); sin ajTab (p. ej. desde la bienvenida) se ve todo */
+  var h='',one=!!ajTab,grp=function(t){h+=one?'':'<h3 class="ajg">'+AJT[t]+'</h3>';return !one||ajTab===t;},nOn=AVCAT.filter(function(c){return avCatOn(c[0]);}).length;
+  $("ajh").textContent=AJT[ajTab]||"Ajustes";
+  if(grp("General")){
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Las cargas del gym siempre van en lb</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
     '<div class="ajl"><span><b>Tema</b><small>Automático sigue el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vst=VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
   h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"Fuera de estas fechas vuelve solo el horario de la universidad.")+'</p>')+
     '<div class="vacf"><label><span>Desde</span><input type="date" id="vacI" value="'+VR.i+'"></label><label><span>Último día</span><input type="date" id="vacF" value="'+VR.f+'"></label></div>'+
     '<div class="gbtns"><button class="btn pri sm" type="button" data-vac="save">Guardar fechas</button>'+(vst==="Activas"?'<button class="btn ghost sm" type="button" data-vac="end">Ya regresé a la universidad</button>':'')+'</div>');
+  h+=ajPlan();}
   if(PWA){
-    h+=grp("Avisos");
-    h+=ajRow("Avisos",avOn()?"Activos aquí":"",avCard()+more("avcats",'Qué avisos quieres <span class="ftag">'+nOn+' de '+AVCAT.length+'</span>','<p class="small muted">Vale para todos tus equipos.</p><div class="avcats">'+AVCAT.map(function(c){var on=avCatOn(c[0]);return '<button type="button" class="avcat" data-avc="'+c[0]+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>';}).join("")+'</div>',"ghs"));
-    h+=grp("Tus datos");
+    if(grp("Avisos"))h+=ajRow("Avisos",avOn()?"Activos aquí":"",avCard()+more("avcats",'Qué avisos quieres <span class="ftag">'+nOn+' de '+AVCAT.length+'</span>','<p class="small muted">Vale para todos tus equipos.</p><div class="avcats">'+AVCAT.map(function(c){var on=avCatOn(c[0]);return '<button type="button" class="avcat" data-avc="'+c[0]+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>';}).join("")+'</div>',"ghs"));
+    if(grp("Tus datos")){
     h+=ajRow("Sincronización",ghOn()?"Conectada":"Apagada",ghCard(true));
     h+='<div class="card" id="pgbk" style="display:grid;gap:10px"></div>';
     h+=lgAjHTML();                                                               // fase 3: aviso de privacidad y términos
-    h+=brHTML();                                                                 // fase 3: borrar mis datos (solo perfiles de la bienvenida)
-    h+=grp("Más");
-    if(tanIA())h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso → Cuerpo → <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
-  }else h+=grp("Más");
-  var bi=blockInfo(TODAY);
-  h+=ajRow("Tu plan","",'<ul class="ajp">'+(SN?'':'<li><span>Calorías al día (meta)</span><b>'+fmt.format(cmAvg().k)+' kcal</b></li><li><span>Proteína al día</span><b>'+cmAvg().p+' g</b></li>')+'<li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+more("ajgym","Horario del gym",'<ul class="ajp">'+
-    ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+'</ul>')+(bvPendOn()?'<p class="small muted">Te faltan unas preguntas para armar todo tu plan. Tus registros no se borran.</p><button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>':PF.BV?'<p class="small muted">Contesta otra vez la bienvenida y se arman de nuevo tu rutina y tu dieta. Tus registros no se borran.</p><button type="button" class="btn ghost sm" data-bvre="1">Rehacer mi plan</button>':'<p class="small muted">Para cambiar la rutina, la dieta o los horarios, pídemelo en el chat y se actualiza aquí sola.</p>'));
+    h+=brHTML();}                                                                // fase 3: borrar mis datos (solo perfiles de la bienvenida)
+  }
+  if(grp("Acerca")){
+    if(PWA&&tanIA())h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso → Cuerpo → <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
   h+=ajRow("Bibliografía","",'<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details><details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>');
-  h+=ajRow("Acerca de la app","",'<ul class="ajp"><li><span>Versión</span><b class="mono">'+APPV+'</b></li><li><span>Dónde se guardan tus datos</span><b>'+(PWA?(ghOn()?'En este equipo y en tu GitHub':'Solo en este equipo'):'En tu cuenta de Claude')+'</b></li></ul>'+
-    (PWA?'<p class="small muted">La app se actualiza sola cada vez que la abres con internet. Si acabamos de cambiar algo y no lo ves, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));
+  h+=ajRow("Versión","",'<ul class="ajp"><li><span>Versión</span><b class="mono">'+APPV+'</b></li><li><span>Dónde se guardan tus datos</span><b>'+(PWA?(ghOn()?'En este equipo y en tu GitHub':'Solo en este equipo'):'En tu cuenta de Claude')+'</b></li></ul>'+
+    (PWA?'<p class="small muted">La app se actualiza sola cada vez que la abres con internet. Si acabamos de cambiar algo y no lo ves, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));}
   $("ajbody").innerHTML=h;
   if(PWA)renderBackupCard();
 }
@@ -6058,8 +6091,9 @@ function mdStats(){
   /* bloque: 5 de 6 semanas ganadas; si hubo semanas en pausa, todas menos una de las que sí contaron (mínimo 3) */
   for(var b=0;b+6<=won.length;b+=6){var bw0=won.slice(b,b+6),val=bw0.filter(function(x){return x!==null;}).length,n=bw0.filter(function(x){return x===true;}).length,bend=addD(START,(b+6)*7-1);if(val>=3&&n>=Math.min(5,val-1)&&ddiff(bend,TODAY)<=0)v.blq++;}
   /* cuerpo */
-  v.pes=(getDoc("weights",{e:[]}).e||[]).length;
-  var TL=tanList();v.tan=Math.max(0,TL.length-1);
+  /* solo hasta TODAY (mdBack regresa el reloj para fechar medallas viejas) */
+  var tI=iso(TODAY);v.pes=(getDoc("weights",{e:[]}).e||[]).filter(function(r){return r[0]<=tI;}).length;
+  var TL=tanList().filter(function(x){return x.d<=tI;});v.tan=Math.max(0,TL.length-1);
   var lt=TL[TL.length-1],t0=TL[0];if(lt&&t0&&lt.d!==t0.d&&typeof lt.mm==="number"&&typeof t0.mm==="number")v.mus=Math.max(0,Math.round((lt.mm-t0.mm)*10)/10);
   return v;
 }
@@ -6069,28 +6103,62 @@ function mdTier(f,val){var t=-1;f[4].forEach(function(x,i){if(val>=x)t=i;});retu
 function mdNum(f,n){if(f[0]==="vol")return n>=1e6?fmt1.format(Math.round(n/1e5)/10)+" M":fmtI.format(Math.round(n/1000))+" mil";return f[0]==="mus"?fmt1.format(n):fmtI.format(n);}
 function mdGet(k){try{var x=JSON.parse(localStorage.getItem("pvmmd:"+k)||"null");return x&&typeof x==="object"&&!Array.isArray(x)?x:null;}catch(e){return null;}}
 function mdSet(k,o){try{localStorage.setItem("pvmmd:"+k,JSON.stringify(o));}catch(e){}}
-function mdSVG(t,icon){var col=t<0?"var(--line2)":"var(--md-"+MDT[t][0]+")";
-  return '<svg class="mdsvg" viewBox="0 0 48 56" aria-hidden="true"><path d="M15 2h7l4 14h-7z M26 2h7l-4 14h-7z" fill="'+(t<0?'var(--line)':'var(--md-rib)')+'"/>'+
+function mdSVG(t,icon,cl){var col=t<0?"var(--line2)":"var(--md-"+MDT[t][0]+")";
+  return '<svg class="mdsvg'+(cl?' '+cl:'')+'" viewBox="0 0 48 56" aria-hidden="true"><path d="M15 2h7l4 14h-7z M26 2h7l-4 14h-7z" fill="'+(t<0?'var(--line)':'var(--md-rib)')+'"/>'+
     '<circle cx="24" cy="33" r="19" fill="'+col+'"/><circle cx="24" cy="33" r="15" fill="none" stroke="'+(t<0?'var(--surface)':'rgba(255,255,255,.45)')+'" stroke-width="1.5"/>'+
     '<g transform="translate(14 23) scale(.8333)" fill="none" stroke="'+(t<0?'var(--faint)':'#1B1F23')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[icon]+'</g></svg>';}
+/* cuándo ganaste cada nivel (18 dic 2026, "no sé cuál fue la que me gané"): pvmmd:when = {id:[fecha bronce, plata, oro]}, solo en el equipo */
+function mdWhen(){var w=mdGet("when")||{},o={};Object.keys(w).forEach(function(k){var a=w[k];if(Array.isArray(a))o[k]=[0,1,2].map(function(i){return typeof a[i]==="string"&&/^\d{4}-\d\d-\d\d$/.test(a[i])?a[i]:null;});});return o;}
+/* medallas que ya tenías sin fecha: busca el primer día en que alcanzaste cada nivel (búsqueda binaria; el reloj se regresa un rato y se restablece) */
+function mdBack(v,W){var need=[];MDF.forEach(function(f){var t=mdTier(f,v[f[0]]);for(var i=0;i<=t;i++)if(!(W[f[0]]&&W[f[0]][i]))need.push([f,i]);});
+  if(!need.length)return false;
+  var T0=TODAY,memo={},n=ddiff(TODAY,START);if(n<0)return false;
+  var at=function(k){if(!(k in memo)){TODAY=addD(START,k);try{memo[k]=mdStats();}catch(e){memo[k]=null;}finally{TODAY=T0;}}return memo[k];};
+  need.forEach(function(q){var f=q[0],i=q[1],lo=0,hi=n,ok=function(k){var x=at(k);return !!x&&mdTier(f,x[f[0]])>=i;};
+    if(!W[f[0]])W[f[0]]=[null,null,null];
+    if(!ok(hi)){W[f[0]][i]=iso(TODAY);return;}
+    while(lo<hi){var m=(lo+hi)>>1;if(ok(m))hi=m;else lo=m+1;}
+    W[f[0]][i]=iso(addD(START,lo));});
+  return true;}
+var mdOpen=null;
+function mdAgo(dt){var n=ddiff(TODAY,fromIso(dt));return n<=0?"hoy":n===1?"ayer":"hace "+n+" días";}
+function mdNext(f,val,t){var nx=t<2?f[4][t+1]:null;return nx?{nx:nx,pr:Math.min(100,Math.round(val/nx*100)),tx:mdNum(f,val)+' de '+mdNum(f,nx)+' '+mdU(f,nx)+' para '+MDT[t+1][1].toLowerCase()}:null;}
 function renderMedallas(){var el=$("pgmed");if(!el)return;collectDays();
-  var v=mdStats(),nw=mdGet("new")||{},got=0,tot=MDF.length*3,h="";
-  MDF.forEach(function(f){got+=mdTier(f,v[f[0]])+1;});
-  h+='<div class="sec-h"><h3 style="font-size:1.05rem">Medallas</h3><span class="r eyebrow">'+got+' de '+tot+'</span></div>';
-  h+='<div class="mdbar" role="progressbar" aria-label="Medallas ganadas" aria-valuemin="0" aria-valuemax="'+tot+'" aria-valuenow="'+got+'"><i style="width:'+pct(got,tot)+'%"></i></div>';
-  h+='<p class="small muted">Cada medalla tiene bronce, plata y oro. Salen de lo que ya marcas en la app: series, comidas, agua, creatina, peso y Tanita.</p>';
+  var v=mdStats(),nw=mdGet("new")||{},W=mdWhen(),got=0,tot=MDF.length*3,h="",cnt=[0,0,0],won=[];
+  if(mdBack(v,W))mdSet("when",W);
+  MDF.forEach(function(f){var t=mdTier(f,v[f[0]]);got+=t+1;for(var i=0;i<=t;i++){cnt[i]++;won.push([f,i,(W[f[0]]||[])[i]||""]);}});
+  /* la más reciente primero; empate el mismo día: el nivel más alto */
+  won.sort(function(a,b){return a[2]<b[2]?1:a[2]>b[2]?-1:b[1]-a[1];});
+  /* "nueva" = el nivel más alto de esa medalla, ganado en los últimos 7 días */
+  var isNew=function(f,i){var d=(W[f[0]]||[])[i];return i===mdTier(f,v[f[0]])&&!!d&&ddiff(TODAY,fromIso(d))<7;};
+  h+='<div class="sec-h"><span class="eyebrow">'+got+' de '+tot+' ganadas</span></div>';                 /* el título "Medallas" ya está arriba (subpágina de Más) */
+  h+='<div class="mdsum" aria-label="'+cnt[2]+' de oro, '+cnt[1]+' de plata, '+cnt[0]+' de bronce">'+[2,1,0].map(function(i){return '<span><i class="'+MDT[i][0]+'"></i><b>'+cnt[i]+'</b> '+MDT[i][1].toLowerCase()+'</span>';}).join("")+'</div>';
+  /* la última que ganaste, grande */
+  var L=won[0];
+  if(L){var f=L[0],t=mdTier(f,v[f[0]]),nx=mdNext(f,v[f[0]],t);
+    h+='<div class="mdhero"><span class="eyebrow">Tu última medalla'+(isNew(f,L[1])?' <em class="mdnew in">nueva</em>':'')+'</span><div class="mdhr">'+mdSVG(L[1],f[3],"big")+
+      '<div><b class="mdhn">'+esc(f[2])+'</b><span class="mdl '+MDT[L[1]][0]+'">'+MDT[L[1]][1]+'</span>'+
+      '<small>'+(L[2]?'Ganada '+mdAgo(L[2])+' · '+fmtD(L[2]):'Ganada antes')+'</small></div></div>'+
+      (nx?'<div class="mdp"><i style="width:'+nx.pr+'%"></i></div><small class="mdnx">'+nx.tx+'</small>':'<small class="mdnx">Ya tienes el oro.</small>')+'</div>';
+    var more=won.slice(1).filter(function(x){return isNew(x[0],x[1]);});
+    if(more.length)h+='<p class="small muted mdalso">También esta semana: '+more.slice(0,3).map(function(x){return esc(x[0][2])+' ('+MDT[x[1]][1].toLowerCase()+')';}).join(", ")+(more.length>3?' y '+(more.length-3)+' más':'')+'.</p>';
+  }else{var best=null;MDF.forEach(function(f){var p=v[f[0]]/f[4][0];if(!best||p>best[1])best=[f,p];});
+    if(best){var bf=best[0],bn=mdNext(bf,v[bf[0]],-1);h+='<div class="mdhero"><span class="eyebrow">Aún no tienes medallas</span><div class="mdhr">'+mdSVG(-1,bf[3],"big")+'<div><b class="mdhn">La más cercana: '+esc(bf[2])+'</b><small>'+bn.tx+'</small></div></div><div class="mdp"><i style="width:'+bn.pr+'%"></i></div></div>';}}
+  /* todas, chiquitas; un toque abre el detalle */
   MDG.forEach(function(g){var fs=MDF.filter(function(f){return f[1]===g[0];});
     h+='<h4 class="mdg">'+g[1]+'</h4><div class="mdgrid">';
-    fs.forEach(function(f){var val=v[f[0]],t=mdTier(f,val),nx=t<2?f[4][t+1]:null,isN=nw[f[0]]!=null;
-      var lbl=t<0?'Sin ganar':MDT[t][1],pr=nx?Math.min(100,Math.round(val/nx*100)):100;
-      h+='<div class="md'+(t<0?' off':'')+(isN?' nw':'')+'" role="group" aria-label="'+esc(f[2])+': '+lbl+', '+mdNum(f,val)+' '+f[5]+'">'+mdSVG(t,f[3])+
-        '<div class="mdt"><b>'+esc(f[2])+(isN?' <em>nueva</em>':'')+'</b><span class="mdl'+(t<0?'':' '+MDT[t][0])+'">'+lbl+'</span>'+
-        '<div class="mdp"><i style="width:'+pr+'%"></i></div><small>'+(nx?mdNum(f,val)+' de '+mdNum(f,nx)+' '+mdU(f,nx)+' para '+MDT[t+1][1].toLowerCase():'Completa · '+mdNum(f,val)+' '+f[5])+'</small>'+
-        '<small class="mdd">'+f[6]+'</small><span class="mdpips" aria-hidden="true">'+[0,1,2].map(function(i){return '<i class="'+(i<=t?MDT[i][0]:'')+'"></i>';}).join("")+'</span></div></div>';});
+    fs.forEach(function(f){var val=v[f[0]],t=mdTier(f,val),nwT=t>=0&&isNew(f,t),op=mdOpen===f[0],lbl=t<0?'Sin ganar':MDT[t][1];
+      h+='<button type="button" class="md'+(t<0?' off':'')+(nwT?' nw':'')+(op?' on':'')+'" data-md="'+f[0]+'" aria-expanded="'+op+'" aria-label="'+esc(f[2])+': '+lbl+(nwT?', nueva':'')+'">'+
+        (nwT?'<em class="mdnew" aria-hidden="true">nueva</em>':'')+mdSVG(t,f[3])+'<b>'+esc(f[2])+'</b><span class="mdl'+(t<0?'':' '+MDT[t][0])+'">'+lbl+'</span></button>';
+      if(op){var nx=mdNext(f,val,t),wd=W[f[0]]||[];
+        h+='<div class="mddet">'+'<p class="small">'+f[6]+'</p>'+
+          (nx?'<div class="mdp"><i style="width:'+nx.pr+'%"></i></div><small>'+nx.tx+'</small>':'<small>Completa · '+mdNum(f,val)+' '+f[5]+'</small>')+
+          '<ul class="mdlv">'+[0,1,2].map(function(i){return '<li class="'+(i<=t?MDT[i][0]:'no')+'"><i></i><span>'+MDT[i][1]+' · '+mdNum(f,f[4][i])+' '+mdU(f,f[4][i])+'</span><span>'+(i<=t?(wd[i]?fmtD(wd[i]):'ganada'):'')+'</span></li>';}).join("")+'</ul></div>';}});
     h+='</div>';});
   el.innerHTML=h;
   if(Object.keys(nw).length){mdSet("new",{});mdDot();}
 }
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#pgmed [data-md]");if(!b)return;mdOpen=mdOpen===b.dataset.md?null:b.dataset.md;renderMedallas();var n=document.querySelector('#pgmed [data-md="'+b.dataset.md+'"]');if(n)n.focus({preventScroll:true});});
 function mdNew(){return !!Object.keys(mdGet("new")||{}).length;}
 function mdDot(){var on=mdNew(),b=document.querySelector('#pgseg [data-pg="med"]');if(b)b.classList.toggle("dot",on);var m=$("masdot");if(m)m.hidden=!on;}
 /* revisa si ganaste algo nuevo y avisa con un toast */
@@ -6098,8 +6166,11 @@ var mdT=0;
 function mdSoon(){clearTimeout(mdT);mdT=setTimeout(mdCheck,1800);}
 function mdCheck(){var v;try{v=mdStats();}catch(e){return;}
   var had=mdGet("got"),first=!had,got=had||{},nw=mdGet("new")||{},fresh=[];
-  MDF.forEach(function(f){var t=mdTier(f,v[f[0]]),p=got[f[0]]!=null?got[f[0]]:-1;if(t>p){fresh.push([f,t]);nw[f[0]]=t;}got[f[0]]=Math.max(t,p);});
-  mdSet("got",got);
+  var W=mdWhen(),wc=false;
+  MDF.forEach(function(f){var t=mdTier(f,v[f[0]]),p=got[f[0]]!=null?got[f[0]]:-1;if(t>p){fresh.push([f,t]);nw[f[0]]=t;
+    /* la primera vez no sabemos la fecha: la busca mdBack() al abrir Medallas */
+    if(!first){if(!W[f[0]])W[f[0]]=[null,null,null];for(var i=Math.max(0,p+1);i<=t;i++)if(!W[f[0]][i]){W[f[0]][i]=iso(TODAY);wc=true;}}}got[f[0]]=Math.max(t,p);});
+  mdSet("got",got);if(wc)mdSet("when",W);
   if(!fresh.length){mdDot();return;}
   mdSet("new",nw);mdDot();
   if(view==="progreso"&&pgSeg==="med"){renderMedallas();}
@@ -6107,31 +6178,54 @@ function mdCheck(){var v;try{v=mdStats();}catch(e){return;}
   if(view==="mas")renderMas();
 }
 var R={hoy:renderHoy,entreno:renderEntreno,comida:renderComida,progreso:renderProgreso,mas:renderMas,guia:renderGuia,ajustes:renderAjustes};
-/* Más (rediseño 14 dic 2026): lo que no se usa a diario, en una sola lista */
+/* Más (rediseño 14 dic 2026; ordenado 18 dic 2026): lo que no se usa a diario. Una línea por renglón; cada uno abre su propia
+   subpágina con "‹ regresar" fijo arriba (también regresa el botón atrás del navegador y deslizar desde la orilla izquierda). */
 var MASL=[
-  [["guia","Guía para empezar","Qué es una serie, cuánto peso usar y por qué la rutina es así","book"],["pg:cu","Cuerpo","Tanita, cintura y brazo","ruler"],["pg:fot","Fotos","Tus fotos del día","camera"],["pg:med","Medallas","Lo que has ganado","medal"],["blk","Revisión del bloque","Cómo te fue en las 6 semanas","chart"]],
-  [["aj:General","Ajustes","Unidades, tema y vacaciones","gear"],["aj:Avisos","Avisos","Qué te llega al celular","bell"],["aj:Tus datos","Sincronización y respaldo","Para ver lo mismo en el iPhone y la Mac","cloud"]]];
+  ["Tu progreso",[["pg:cu","Cuerpo","ruler"],["pg:fot","Fotos","camera"],["pg:med","Medallas","medal"],["blk","Revisión del bloque","chart"]]],
+  ["Aprende",[["guia","Guía para empezar","book"]]],
+  ["Ajustes",[["aj:General","General","gear"],["aj:Avisos","Avisos","bell"],["aj:Tus datos","Tus datos y respaldo","cloud"],["aj:Acerca","Acerca de la app","info"]]]];
+function masVal(k){if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
 function renderMas(){
   var md=mdNew();
-  $("v-mas").innerHTML='<div class="sec-h"><h2>Más</h2></div>'+MASL.map(function(G){return '<div class="card masl">'+G.map(function(x){
-    if(!PWA&&/^aj:(Avisos|Tus datos)/.test(x[0]))return '';
-    return '<button type="button" class="masi" data-mas="'+x[0]+'"><span class="mic">'+ic(x[3])+'</span><span class="mtx"><b>'+x[1]+(x[0]==="pg:med"&&md?' <i class="mdot"></i>':'')+'</b><small>'+x[2]+'</small></span><span class="chv">›</span></button>';}).join("")+'</div>';}).join("")+
+  $("v-mas").innerHTML='<div class="sec-h"><h2>Más</h2></div>'+MASL.map(function(G){var it=G[1].filter(function(x){return PWA||!/^aj:(Avisos|Tus datos)/.test(x[0]);});return '<div class="masg"><h3 class="ajg">'+G[0]+'</h3><div class="card masl">'+it.map(function(x){
+    var v=PWA?masVal(x[0]):'';
+    return '<button type="button" class="masi" data-mas="'+x[0]+'"><span class="mic">'+ic(x[2])+'</span><b class="mtx">'+x[1]+(x[0]==="pg:med"&&md?' <i class="mdot" aria-label="nueva"></i>':'')+'</b>'+(v?'<span class="mval">'+v+'</span>':'')+'<span class="chv" aria-hidden="true">›</span></button>';}).join("")+'</div></div>';}).join("")+
     '<p class="small muted" style="text-align:center">Versión '+APPV+'</p>';
 }
 $("v-mas").addEventListener("click",function(e){var b=e.target.closest("[data-mas]");if(!b)return;var a=b.dataset.mas;
   if(a==="guia"){show("guia");return;}
-  if(a==="blk"){pgMore=true;goBlk();return;}
-  if(a.indexOf("pg:")===0){setPgSeg(a.slice(3));show("progreso");return;}
-  if(a.indexOf("aj:")===0){show("ajustes");var t=a.slice(3);if(t!=="General"){var hs=document.querySelectorAll("#ajbody .ajg");for(var i=0;i<hs.length;i++)if(hs[i].textContent===t){hs[i].scrollIntoView({block:"start"});window.scrollBy(0,-70);break;}}}
+  if(a==="blk"){goBlk();return;}
+  if(a.indexOf("pg:")===0){show("progreso",{sub:a.slice(3)});return;}
+  if(a.indexOf("aj:")===0){show("ajustes",{aj:a.slice(3)});return;}
 });
-document.addEventListener("click",function(e){var b=e.target.closest("[data-back]");if(b)show(b.dataset.back);});
+/* subpáginas: Guía, Ajustes y las de Progreso abiertas desde Más. subFrom = la pestaña de donde vienes (a donde regresa "‹"). */
+var NAVN={hoy:"Hoy",entreno:"Entreno",comida:"Comida",progreso:"Progreso",mas:"Más"},subFrom="mas",subHist=false,popSkip=0;
+function inSub(){return view==="guia"||view==="ajustes"||(view==="progreso"&&pgSub);}
+function goBack(){show(NAVN[subFrom]?subFrom:"mas");}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-back]");if(b){e.preventDefault();goBack();}});
+/* botón atrás del navegador / Android: la subpágina deja una entrada en el historial */
+window.addEventListener("popstate",function(){subHist=false;if(popSkip){popSkip--;return;}if(inSub())goBack();});
+/* deslizar desde la orilla izquierda regresa (la app de inicio del iPhone no tiene gesto propio) */
+(function(){var x0=null,y0=0;
+  document.addEventListener("touchstart",function(e){var t=e.touches[0];x0=inSub()&&e.touches.length===1&&t.clientX<28?t.clientX:null;y0=t.clientY;},{passive:true});
+  document.addEventListener("touchend",function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=Math.abs(t.clientY-y0);x0=null;if(dx>70&&dy<60&&inSub())goBack();},{passive:true});
+})();
 /* animación de entrada: se pone la clase un momento y se quita, así lo que se vuelve a pintar después no se anima de nuevo */
 function vin(el){if(!el)return;el.classList.remove("vin");void el.offsetWidth;el.classList.add("vin");clearTimeout(el._vt);el._vt=setTimeout(function(){el.classList.remove("vin");},700);}
-function show(v){
+/* o.sub = subpágina de Progreso (cu, fot, med, blk); o.aj = sección de Ajustes (sin ella se ve todo Ajustes) */
+function show(v,o){o=o||{};
+  var was=inSub(),from=view;
+  if(v==="progreso"){pgSub=!!o.sub;pgSeg=o.sub||pgMain;if(o.sub==="blk")pgMore=false;}else pgSub=false;
+  if(v==="ajustes")ajTab=o.aj||null;
   view=v;
+  var sub=inSub();
+  if(sub&&!was)subFrom=NAVN[from]?from:"mas";
+  if(sub&&!subHist&&window.history&&history.pushState){try{history.pushState({pvsub:1},"");subHist=true;}catch(er){}}
+  if(!sub&&subHist){subHist=false;try{popSkip++;history.back();}catch(er){popSkip=0;}}
   Object.keys(R).forEach(function(k){$("v-"+k).hidden=k!==v;});
-  var nv=v==="guia"||v==="ajustes"?"mas":v;
+  var nv=sub?subFrom:v;
   $("nav").querySelectorAll("button").forEach(function(b){if(b.dataset.v===nv)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
+  $("topback").hidden=!sub;$("brand").hidden=sub;$("topbackt").textContent=NAVN[subFrom]||"Más";
   R[v]();window.scrollTo(0,0);vin($("v-"+v));
   if(v==="entreno"){var first=document.querySelector("#exlist .ex:not(.complete)");if(first&&doneSets(TODAY)>0)first.scrollIntoView({block:"center"});}
 }

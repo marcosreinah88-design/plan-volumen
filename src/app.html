@@ -9,7 +9,8 @@
 
 <header class="top">
   <div class="in">
-    <div class="brand"><i aria-hidden="true"></i>Volumen</div>
+    <button type="button" class="back topback" id="topback" data-back hidden aria-label="Regresar"><span class="bk-ch" aria-hidden="true"></span><span id="topbackt">Más</span></button>
+    <div class="brand" id="brand"><i aria-hidden="true"></i>Volumen</div>
     <div class="meta">
       <button class="pill gym" id="blkpill" type="button" hidden></button>
       <button class="pill" id="syncpill" type="button" title="Dónde se guardan tus registros"><span class="sync" id="syncdot"></span><span id="synctxt">Este equipo</span></button>
@@ -62,8 +63,8 @@
 
   <!-- PROGRESO -->
   <section class="view" id="v-progreso" aria-label="Progreso" hidden>
-    <div class="sec-h"><h2>Progreso</h2><span class="r eyebrow" id="pgsub"></span></div>
-    <div class="seg" id="pgseg" role="group" aria-label="Sección de progreso"><button type="button" data-pg="res">Resumen</button><button type="button" data-pg="ej">Fuerza</button><button type="button" data-pg="cu">Cuerpo</button><button type="button" data-pg="fot">Fotos</button><button type="button" data-pg="med">Medallas</button></div>
+    <div class="sec-h"><h2 id="pgh">Progreso</h2><span class="r eyebrow" id="pgsub"></span></div>
+    <div class="seg" id="pgseg" role="group" aria-label="Sección de progreso"><button type="button" data-pg="res">Resumen</button><button type="button" data-pg="ej">Fuerza</button><button type="button" data-pg="cu">Cuerpo</button></div>
     <div class="card" id="pgw" style="display:grid;gap:12px"></div>
     <div class="card" id="pgweek" style="display:grid;gap:12px"></div>
     <div class="card" id="pgdias" style="display:grid;gap:12px"></div>
@@ -83,8 +84,7 @@
 
   <!-- AJUSTES -->
   <section class="view" id="v-ajustes" aria-label="Ajustes" hidden>
-    <button type="button" class="back" data-back="mas">‹ Más</button>
-    <div class="sec-h"><h2>Ajustes</h2></div>
+    <div class="sec-h"><h2 id="ajh">Ajustes</h2></div>
     <div class="view" id="ajbody" style="gap:12px"></div>
   </section>
 
