@@ -58,5 +58,16 @@ fs.readdirSync(path.join(R,'supabase/functions')).forEach(d=>{const s=rd('supaba
 fs.readdirSync(path.join(R,'.github/workflows')).forEach(f=>{const s=rd('.github/workflows/'+f);
   [...s.matchAll(/uses:\s*([^\s#]+)/g)].forEach(u=>ok(/^\.\//.test(u[1])||/@[0-9a-f]{40}$/.test(u[1]),f+': acción sin fijar por commit: '+u[1]));});
 
+// 7. flujos de GitHub: permisos mínimos y sin inyección de datos del PR en comandos
+fs.readdirSync(path.join(R,'.github/workflows')).forEach(f=>{const s=rd('.github/workflows/'+f);
+  ok(/^permissions:\s*\n\s+contents: read/m.test(s),f+': falta "permissions: contents: read" arriba');
+  ok(!/write-all|pull_request_target|workflow_run/.test(s),f+': permisos amplios o disparador peligroso (pull_request_target/workflow_run)');
+  ok(!/\$\{\{\s*github\.(event|head_ref)/.test(s),f+': usa datos del evento (título, rama, comentario) dentro del flujo: riesgo de inyección');});
+
+// 8. CAPTCHA: la alta de usuario anónimo manda el token de Turnstile
+const NIA=rd('src/nutriologo.js');
+ok(/function niaAlta\(\)[\s\S]*?gotrue_meta_security:\{captcha_token:t\}/.test(NIA),'nutriologo.js: la alta anónima ya no manda el CAPTCHA');
+ok(!/niaAuth\("signup"/.test(NIA.replace(/function niaAlta\(\)[\s\S]*?\n(?=\/\*|function )/,'')),'nutriologo.js: alta anónima fuera de niaAlta (sin CAPTCHA)');
+
 if(fallas.length){console.error('SEGURIDAD: '+fallas.length+' falla(s)\n - '+fallas.join('\n - '));process.exit(1);}
 console.log('seguridad: todo bien');
