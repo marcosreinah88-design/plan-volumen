@@ -1497,3 +1497,8 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 /* resaltar el ajuste al llegar desde la búsqueda (con movimiento reducido queda solo el contorno, sin latido) */
 .bushl{outline:2px solid var(--gym);outline-offset:3px;border-radius:12px;animation:bushl 1s ease-out 2}
 @keyframes bushl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gym) 45%,transparent)}100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--gym) 0%,transparent)}}
+/* rutina en pausa por el PAR-Q+ (Entreno, norutHTML) */
+.norut{display:grid;gap:12px}
+.norut h2{margin:0;font-size:1.15rem}
+.norut p{margin:0}
+.norut .btn[disabled]{opacity:.5;cursor:not-allowed}
