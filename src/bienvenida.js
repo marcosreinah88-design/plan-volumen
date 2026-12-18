@@ -35,11 +35,27 @@ function bvEdad(){if(!bvR.nac||!/^\d{4}-\d\d-\d\d$/.test(bvR.nac))return null;va
   if(TODAY.getMonth()<n.getMonth()||(TODAY.getMonth()===n.getMonth()&&TODAY.getDate()<n.getDate()))e--;return e;}
 function bvImc(){return bvR.peso&&bvR.estatura?bvR.peso/Math.pow(bvR.estatura/100,2):null;}
 function bvSi(a){return a.filter(function(x){return x===1;}).length;}
-function bvOpts(k,L,multi){return '<div class="bvopts">'+L.map(function(o){var on=multi?bvR[k].indexOf(o[0])>=0:bvR[k]===o[0];
-  return '<button type="button" class="chip" data-bvk="'+k+'" data-bvv="'+esc(o[0])+'"'+(multi?' data-bvm="1"':'')+' aria-pressed="'+on+'">'+esc(o[1])+'</button>';}).join("")+'</div>';}
-function bvYN(k,i){var v=bvR[k][i];return '<div class="bvyn"><p>'+esc((k==="parq"?BVPARQ:BVSCOFF)[i])+'</p><div class="seg">'+
-  '<button type="button" data-bvyn="'+k+'" data-i="'+i+'" data-v="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" data-bvyn="'+k+'" data-i="'+i+'" data-v="0" aria-pressed="'+(v===0)+'">No</button></div></div>';}
-function bvNum(k,lab,min,max,step){return '<label class="bvf"><span>'+lab+'</span><input type="number" inputmode="decimal" data-bvn="'+k+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+(bvR[k]!=null?bvR[k]:"")+'"></label>';}
+/* diseño (18 dic 2026, pedido de Marcos: "las pantallas del inicio se ven terrible"): barra de avance de 8 pasos, cada grupo de
+   preguntas en su tarjeta (bvSec), opciones como mosaicos o chips con palomita, Sí/No compactos y botones fijos abajo (bvFt).
+   Mismas preguntas, mismos data-* y misma lógica que antes. */
+var BVI={ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',gym:'<path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/>',
+  food:'<path d="M7 3v8a2.5 2.5 0 0 0 5 0V3M9.5 11v10M17 3c-1.7 1.2-2.5 3.4-2.5 6.5 0 1.4.9 2.5 2.5 2.5V21"/>',
+  heart:'<path d="M12 20s-7.5-4.4-7.5-10a4.2 4.2 0 0 1 7.5-2.6A4.2 4.2 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10Z"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/>',
+  re:'<path d="M20 11a8 8 0 0 0-14.6-4.5M4 4v4h4M4 13a8 8 0 0 0 14.6 4.5M20 20v-4h-4"/>'};
+function bvIc(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+BVI[n]+'</svg>';}
+function bvSec(t,body,hint){return '<section class="bvsec">'+(t?'<h3 class="bvst">'+t+'</h3>':'')+(hint?'<p class="bvhint">'+hint+'</p>':'')+body+'</section>';}
+function bvOpts(k,L,multi,cls){return '<div class="bvopts'+(cls?' '+cls:'')+'">'+L.map(function(o){var on=multi?bvR[k].indexOf(o[0])>=0:bvR[k]===o[0];
+  return '<button type="button" class="chip" data-bvk="'+k+'" data-bvv="'+esc(o[0])+'"'+(multi?' data-bvm="1"':'')+' aria-pressed="'+on+'">'+(multi?'<span class="bvck">'+bvIc("ok")+'</span>':'')+'<span>'+esc(o[1])+'</span></button>';}).join("")+'</div>';}
+function bvSN(attr,v){return '<div class="bvsn" role="group">'+
+  '<button type="button" '+attr+' data-v="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" '+attr+' data-v="0" aria-pressed="'+(v===0)+'">No</button></div>';}
+function bvYN(k,i){var v=bvR[k][i],L=k==="parq"?BVPARQ:BVSCOFF;return '<div class="bvyn'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+(i+1)+'</span><p>'+esc(L[i])+'</p></div>'+
+  bvSN('data-bvyn="'+k+'" data-i="'+i+'"',v)+'</div>';}
+function bvNum(k,lab,min,max,step,u){return '<label class="bvf"><span>'+lab+'</span><span class="bvin"><input type="number" inputmode="decimal" data-bvn="'+k+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+(bvR[k]!=null?bvR[k]:"")+'">'+(u?'<i>'+u+'</i>':'')+'</span></label>';}
+/* cuántas de un cuestionario ya se contestaron */
+function bvCta(k,n){var c=bvR[k].filter(function(x){return x!=null;}).length;return '<p class="bvcta"><b>'+c+'</b> de '+n+' contestadas</p>';}
+/* barra de abajo: aviso de lo que falta + Atrás / Siguiente (o lo que toque) */
+function bvFt(sig){return '<div class="bvft"><p class="small bverr" id="bverr" role="alert"></p><div class="bvb"><button type="button" class="btn ghost" data-bvgo="-1">Atrás</button>'+sig+'</div></div>';}
 
 /* ¿puede pasar a la siguiente pantalla? devuelve el texto de lo que falta */
 function bvFalta(){
@@ -62,69 +78,77 @@ function bvPlan(){
 
 function bvHTML(){
   var h="",e;
-  if(bvP===0)h='<h2>Hola</h2><p>Esta app arma tu rutina de gym y tu plan de comida con reglas de estudios publicados, y te ayuda a no abandonar.</p>'+
-    '<p class="small muted">Tus respuestas se quedan en este equipo.</p><div class="bvb"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
-    '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div>';
-  if(bvP===1){e=bvEdad();h='<h2>Tu edad</h2><label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>'+
+  if(bvP===0)return '<div class="bvbox bvhero"><span class="bvmark" aria-hidden="true"></span><p class="eyebrow">Plan de Volumen</p><h2>Hola</h2>'+
+    '<p class="bvlead">Esta app arma tu rutina de gym y tu plan de comida con reglas de estudios publicados, y te ayuda a no abandonar.</p>'+
+    '<ul class="bvfeat"><li><span>'+bvIc("gym")+'</span>Tu rutina de gym</li><li><span>'+bvIc("food")+'</span>Tu plan de comida</li><li><span>'+bvIc("lock")+'</span>Tus respuestas se quedan en este equipo.</li></ul>'+
+    '<div class="bvb col"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
+    '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div></div>';
+  if(bvP===1){e=bvEdad();h='<h2>Tu edad</h2>'+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
     (e!=null&&e<18?'<p class="alert">La app es solo para mayores de 18 años.</p>':
-    lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg"));}
-  if(bvP===2){h='<h2>Antes de entrenar</h2><p class="small muted">Cuestionario PAR-Q+ (2025). Si contestas sí a alguna, pide el visto bueno de tu médico.</p>'+
-    BVPARQ.map(function(q,i){return bvYN("parq",i);}).join("")+
+    bvSec("Tus datos",'<div class="bvlg">'+lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg")+'</div>'));}
+  if(bvP===2){h='<h2>Antes de entrenar</h2><p class="bvsub">Cuestionario PAR-Q+ (2025). Si contestas sí a alguna, pide el visto bueno de tu médico.</p>'+bvCta("parq",BVPARQ.length)+
+    '<div class="bvqs">'+BVPARQ.map(function(q,i){return bvYN("parq",i);}).join("")+'</div>'+
     (bvSi(bvR.parq)?'<p class="alert">Contestaste sí a alguna: tu rutina sale cuando marques que ya tienes el visto bueno de tu médico. Tu plan de comida sí sale.</p>'+
-      '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> Ya tengo el visto bueno de mi médico para hacer ejercicio.</label>':'');}
-  if(bvP===3)h='<h2>Tú</h2>'+bvOpts("sexo",[["h","Hombre"],["m","Mujer"]])+bvNum("peso","Peso (kg)",35,250,0.1)+bvNum("estatura","Estatura (cm)",130,220)+
-    '<p class="small">¿Cuánto has entrenado con pesas?</p>'+bvOpts("nivel",[[0,"Nunca"],[1,"Menos de 1 año"],[2,"Más de 1 año"]]);
+      '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>':'');}
+  if(bvP===3)h='<h2>Tú</h2>'+bvSec("Sexo",bvOpts("sexo",[["h","Hombre"],["m","Mujer"]],0,"tiles"))+
+    bvSec("Medidas",'<div class="bvrow">'+bvNum("peso","Peso",35,250,0.1,"kg")+bvNum("estatura","Estatura",130,220,1,"cm")+'</div>')+
+    bvSec("¿Cuánto has entrenado con pesas?",bvOpts("nivel",[[0,"Nunca"],[1,"Menos de 1 año"],[2,"Más de 1 año"]],0,"tiles t3"));
   if(bvP===4){var im=bvImc(),L=[["ganar","Ganar músculo"],["bajar","Bajar grasa"],["recomp","Recomposición"],["mantener","Mantener"]];
     if(im!=null&&im<18.5)L=L.filter(function(o){return o[0]!=="bajar";});
-    h='<h2>Tu objetivo</h2>'+bvOpts("objetivo",L)+(im!=null&&im<18.5?'<p class="small muted">Con tu peso y estatura no se recomienda bajar de peso.</p>':'');}
+    h='<h2>Tu objetivo</h2>'+bvSec("",bvOpts("objetivo",L,0,"tiles"))+(im!=null&&im<18.5?'<p class="small muted">Con tu peso y estatura no se recomienda bajar de peso.</p>':'');}
   if(bvP===5){var eq=bvR.lugar==="casa"?EJEQ.casa.concat(bvR.extra):EJEQ.gym;
     var ex=EJX.filter(function(x){return ejPuede(x,eq)&&(bvR.nivel===2||x.nv===1);});
-    h='<h2>Tu entreno</h2><p class="small">Días por semana</p>'+bvOpts("dias",[[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]])+
-      '<p class="small">Minutos por sesión</p>'+bvOpts("min",[[30,"30"],[45,"45"],[60,"60"],[75,"75"],[90,"90"],[120,"120"]])+
-      '<p class="small">¿Dónde entrenas?</p>'+bvOpts("lugar",[["gym","Gym"],["casa","Casa con mancuernas"]])+
-      (bvR.lugar==="casa"?'<p class="small">¿Qué más tienes?</p>'+bvOpts("extra",[["ban","Banco"],["dom","Barra de dominadas"]],1):'')+
-      '<p class="small">¿Te molesta alguna zona?</p>'+bvOpts("zonas",Object.keys(BVZN).map(function(k){return [k,BVZN[k]];}),1)+
-      '<p class="small">Músculo que quieres priorizar (opcional)</p>'+bvOpts("enfasis",[["","Ninguno"]].concat(["Pecho","Espalda","Hombro lateral","Bíceps","Tríceps","Cuádriceps","Glúteos","Pantorrilla"].map(function(g){return [g,g];})))+
-      more("bvno","Ejercicios que no quieres ("+bvR.no.length+")",bvOpts("no",ex.map(function(x){return [x.id,x.n];}),1));}
+    h='<h2>Tu entreno</h2>'+
+      bvSec("Días por semana",bvOpts("dias",[[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]],0,"num"))+
+      bvSec("Minutos por sesión",bvOpts("min",[[30,"30"],[45,"45"],[60,"60"],[75,"75"],[90,"90"],[120,"120"]],0,"num"))+
+      bvSec("¿Dónde entrenas?",bvOpts("lugar",[["gym","Gym"],["casa","Casa con mancuernas"]],0,"tiles")+
+        (bvR.lugar==="casa"?'<p class="bvhint">¿Qué más tienes?</p>'+bvOpts("extra",[["ban","Banco"],["dom","Barra de dominadas"]],1):''))+
+      bvSec("¿Te molesta alguna zona?",bvOpts("zonas",Object.keys(BVZN).map(function(k){return [k,BVZN[k]];}),1))+
+      bvSec("Músculo que quieres priorizar",bvOpts("enfasis",[["","Ninguno"]].concat(["Pecho","Espalda","Hombro lateral","Bíceps","Tríceps","Cuádriceps","Glúteos","Pantorrilla"].map(function(g){return [g,g];}))),"Opcional")+
+      bvSec("",more("bvno","Ejercicios que no quieres ("+bvR.no.length+")",bvOpts("no",ex.map(function(x){return [x.id,x.n];}),1)));}
   if(bvP===6){var A=Object.keys(ALG).map(function(k){return [k,ALG[k].replace(/ \(.*\)/,"")];});
-    h='<h2>Tu comida</h2>'+bvSaludHTML();if(bvR.salud!==1)h+='<p class="small">Alergias</p>'+bvOpts("alergias",A,1)+
-      '<p class="small">Lo que no comes</p>'+bvOpts("fuera",Object.keys(BVFU).map(function(k){return [k,BVFU[k]];}),1)+
-      '<p class="small">Proteínas que más te gustan (opcional)</p>'+bvOpts("gusta",Object.keys(BVFU).filter(function(k){return bvR.fuera.indexOf(k)<0&&bvR.alergias.indexOf({lac:"leche",hue:"huevo",pes:"pescado"}[k])<0;}).map(function(k){return [k,BVFU[k]];}),1)+
-      more("bvnopl","Platillos que no quieres ("+bvR.noPlat.length+")",bvOpts("noPlat",PLAT.filter(function(pl){return platOk(pl,bvR.alergias,bvR.fuera);}).map(function(pl){return [pl.id,pl.n];}),1))+
-      '<p class="small">Comidas al día</p>'+bvOpts("comidas",[[3,"3"],[4,"4 (con pre-entreno)"]])+
-      '<p class="small">¿Usas proteína en polvo?</p>'+bvOpts("polvo",[[true,"Sí"],[false,"No"]])+
-      (bvR.sexo==="m"?'<label class="bvc"><input type="checkbox" data-bvck="emb"'+(bvR.emb?' checked':'')+'> Estoy embarazada o dando lactancia.</label>':'');}
-  if(bvP===7)h='<h2>Tu relación con la comida</h2><p class="small muted">Cuestionario SCOFF. Nos ayuda a cuidarte: si hace falta, el plan va sin números.</p>'+
-    BVSCOFF.map(function(q,i){return bvYN("scoff",i);}).join("");
+    h='<h2>Tu comida</h2>'+bvSaludHTML();if(bvR.salud!==1)h+=bvSec("Alergias",bvOpts("alergias",A,1))+
+      bvSec("Lo que no comes",bvOpts("fuera",Object.keys(BVFU).map(function(k){return [k,BVFU[k]];}),1))+
+      bvSec("Proteínas que más te gustan",bvOpts("gusta",Object.keys(BVFU).filter(function(k){return bvR.fuera.indexOf(k)<0&&bvR.alergias.indexOf({lac:"leche",hue:"huevo",pes:"pescado"}[k])<0;}).map(function(k){return [k,BVFU[k]];}),1),"Opcional")+
+      bvSec("",more("bvnopl","Platillos que no quieres ("+bvR.noPlat.length+")",bvOpts("noPlat",PLAT.filter(function(pl){return platOk(pl,bvR.alergias,bvR.fuera);}).map(function(pl){return [pl.id,pl.n];}),1)))+
+      bvSec("Comidas al día",bvOpts("comidas",[[3,"3"],[4,"4 (con pre-entreno)"]],0,"tiles"))+
+      bvSec("¿Usas proteína en polvo?",bvOpts("polvo",[[true,"Sí"],[false,"No"]],0,"tiles"))+
+      (bvR.sexo==="m"?'<label class="bvc"><input type="checkbox" data-bvck="emb"'+(bvR.emb?' checked':'')+'> <span>Estoy embarazada o dando lactancia.</span></label>':'');}
+  if(bvP===7)h='<h2>Tu relación con la comida</h2><p class="bvsub">Cuestionario SCOFF. Nos ayuda a cuidarte: si hace falta, el plan va sin números.</p>'+bvCta("scoff",BVSCOFF.length)+
+    '<div class="bvqs">'+BVSCOFF.map(function(q,i){return bvYN("scoff",i);}).join("")+'</div>';
   if(bvP===8)h=bvPlanHTML(bvPlan());
-  var f=bvP>0&&bvP<8?'<div class="bvb"><button type="button" class="btn ghost" data-bvgo="-1">Atrás</button>'+
-    (bvP===1&&bvEdad()!=null&&bvEdad()<18?'':'<button type="button" class="btn pri" data-bvgo="1">Siguiente</button>')+'</div><p class="small bverr" id="bverr" role="alert"></p>':'';
-  return '<div class="bvbox"><p class="eyebrow">'+(bvP?bvP+" de 8 · ":"")+esc(BVN[bvP])+'</p>'+h+f+'</div>';}
+  var f=bvP>0&&bvP<8?bvFt(bvP===1&&bvEdad()!=null&&bvEdad()<18?'':'<button type="button" class="btn pri" data-bvgo="1">Siguiente</button>'):'';
+  var bar='<div class="bvtop"><div class="bvprog" aria-hidden="true">'+[1,2,3,4,5,6,7,8].map(function(i){return '<i'+(i<=bvP?' class="on"':'')+'></i>';}).join("")+'</div>'+
+    '<p class="eyebrow"><b>'+bvP+' de 8</b> · '+esc(BVN[bvP])+'</p></div>';
+  return '<div class="bvbox">'+bar+h+f+'</div>';}
 
 /* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).
    Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como PAR-Q+ y SCOFF. Al rehacer el plan se pregunta otra vez. */
 function bvSaludHTML(){var v=bvR.salud;
-  return '<div class="bvyn"><p>¿Tienes alguna enfermedad que necesite una dieta indicada por tu médico? Por ejemplo: del riñón, diabetes, presión alta, del hígado o del corazón.</p><div class="seg">'+
-    '<button type="button" data-bvsal="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" data-bvsal="0" aria-pressed="'+(v===0)+'">No</button></div></div>'+
+  return '<div class="bvyn solo'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+bvIc("heart")+'</span><p>¿Tienes alguna enfermedad que necesite una dieta indicada por tu médico? Por ejemplo: del riñón, diabetes, presión alta, del hígado o del corazón.</p></div>'+
+    '<div class="bvsn" role="group"><button type="button" data-bvsal="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" data-bvsal="0" aria-pressed="'+(v===0)+'">No</button></div></div>'+
     (v===1?'<p class="alert">'+esc(GDI_SALUD)+'</p>':'');}
 function bvPlanHTML(P){
-  var r=P.rut,d=P.die,sn=d.sinNumeros,h='<h2>Tu plan</h2>',DN={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"};
-  h+='<h3>Rutina</h3>';
-  if(P.parq&&!bvR.vb)h+='<p class="alert">Tu rutina sale cuando tengas el visto bueno de tu médico.</p><label class="bvc"><input type="checkbox" data-bvck="vb"> Ya lo tengo.</label>';
-  else{h+='<ul class="bvl">'+Object.keys(r.dias).map(function(k){var x=r.dias[k];return '<li><b>'+DN[k]+'</b> '+esc(x.t)+' · '+x.ex.length+' ejercicios · '+x.min+' min</li>';}).join("")+'</ul>';
-    if(r.faltan.length)h+='<p class="small">Sin ejercicio seguro para '+esc(r.faltan.map(function(x){return x.g.toLowerCase();}).join(", "))+'. Pregúntale a un fisioterapeuta o entrenador.</p>';
-    h+='<p class="small">'+esc(GR_RIR)+'</p>';
-    if(r.cortos.length)h+='<p class="small muted">Con '+bvR.min+' min no llegas al mínimo de series de '+esc(r.cortos.map(function(x){return x.toLowerCase();}).join(", "))+'. Si puedes, sube los minutos o los días.</p>';}
-  h+='<h3>Comida</h3>';
-  if(d.porSalud)h+='<p class="alert">'+esc(GDI_SALUD)+'</p>';
-  else if(sn)h+='<p class="alert">Por tus respuestas, tu plan va sin calorías ni peso. Si te preocupa cómo comes, habla con un profesional de la salud. En México: Línea de la Vida 800 911 2000 (gratis, 24 h).</p>';
-  if(d.porSalud);
-  else if(d.faltan.length)h+='<p class="alert">Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p>';
-  else{if(!sn)h+='<p>'+d.kcal.toLocaleString("es-MX")+' kcal y '+d.p+' g de proteína al día.</p>';
-    h+=d.menus.map(function(m,i){return '<p class="small"><b>Menú '+"AB".charAt(i)+'</b>: '+[m.des,m.pre,m.com,m.cen].filter(function(x){return x;}).map(function(x){return esc(x.n);}).join(" · ")+'</p>';}).join("");}
-  d.notas.forEach(function(x){h+='<p class="small muted">'+esc(x)+'</p>';});
-  h+='<p class="small muted">¿No te convence? Te armo otra con ejercicios y platillos distintos, con las mismas reglas.</p><button type="button" class="btn ghost" data-bvsem="1">Ver otras opciones</button>';
-  return h+'<div class="bvb"><button type="button" class="btn ghost" data-bvgo="-1">Atrás</button><button type="button" class="btn pri" data-bvfin="1">Empezar</button></div>';}
+  var r=P.rut,d=P.die,sn=d.sinNumeros,DN={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"},rt="",cm="";
+  var h='<h2>Tu plan</h2><p class="bvsub">Revísalo y toca Empezar. Puedes pedir otras opciones.</p>';
+  if(P.parq&&!bvR.vb)rt='<p class="alert">Tu rutina sale cuando tengas el visto bueno de tu médico.</p><label class="bvc"><input type="checkbox" data-bvck="vb"> <span>Ya lo tengo.</span></label>';
+  else{var K=Object.keys(r.dias);
+    rt='<ul class="bvdays">'+K.map(function(k){var x=r.dias[k];return '<li><span class="bvdd">'+DN[k]+'</span><span class="bvdx"><b>'+esc(x.t)+'</b><small>'+x.ex.length+' ejercicios · '+x.min+' min</small></span></li>';}).join("")+'</ul>';
+    if(r.faltan.length)rt+='<p class="small">Sin ejercicio seguro para '+esc(r.faltan.map(function(x){return x.g.toLowerCase();}).join(", "))+'. Pregúntale a un fisioterapeuta o entrenador.</p>';
+    rt+='<p class="bvnote">'+esc(GR_RIR)+'</p>';
+    if(r.cortos.length)rt+='<p class="small muted">Con '+bvR.min+' min no llegas al mínimo de series de '+esc(r.cortos.map(function(x){return x.toLowerCase();}).join(", "))+'. Si puedes, sube los minutos o los días.</p>';
+    rt='<p class="bvmeta">'+K.length+' días por semana</p>'+rt;}
+  if(d.porSalud)cm='<p class="alert">'+esc(GDI_SALUD)+'</p>';
+  else{if(sn)cm='<p class="alert">Por tus respuestas, tu plan va sin calorías ni peso. Si te preocupa cómo comes, habla con un profesional de la salud. En México: Línea de la Vida 800 911 2000 (gratis, 24 h).</p>';
+    if(d.faltan.length)cm+='<p class="alert">Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.</p>';
+    else{if(!sn)cm+='<div class="bvstats"><div><b>'+d.kcal.toLocaleString("es-MX")+'</b><span>kcal al día</span></div><div><b>'+d.p+' g</b><span>de proteína al día</span></div></div>';
+      var ML=[["des","Desayuno"],["pre","Pre-entreno"],["com","Comida"],["cen","Cena"]];
+      cm+=d.menus.map(function(m,i){return '<div class="bvmenu"><p class="bvmt">Menú '+"AB".charAt(i)+'</p><ul>'+ML.filter(function(x){return m[x[0]];}).map(function(x){
+        return '<li><span>'+x[1]+'</span>'+esc(m[x[0]].n)+'</li>';}).join("")+'</ul></div>';}).join("");}}
+  d.notas.forEach(function(x){cm+='<p class="small muted">'+esc(x)+'</p>';});
+  h+=bvSec('<span class="bvsi">'+bvIc("gym")+'</span>Rutina',rt)+bvSec('<span class="bvsi">'+bvIc("food")+'</span>Comida',cm);
+  h+='<div class="bvalt"><p>¿No te convence? Te armo otra con ejercicios y platillos distintos, con las mismas reglas.</p><button type="button" class="btn ghost sm" data-bvsem="1">'+bvIc("re")+'Ver otras opciones</button></div>';
+  return h+bvFt('<button type="button" class="btn pri" data-bvfin="1">Empezar</button>');}
 
 function bvRender(){var b=$("bv");if(!b)return;b.innerHTML=bvHTML();b.scrollTop=0;}
 function bvOpen(){var b=$("bv");if(!b)return;b.hidden=false;document.documentElement.classList.add("bvon");bvRender();}
