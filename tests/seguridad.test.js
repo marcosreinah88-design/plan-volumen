@@ -14,8 +14,11 @@ const html=rd('index.html');const m=/<meta http-equiv="Content-Security-Policy" 
 ok(m,'index.html sin CSP');
 if(m){const csp={};m[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{const p=d.split(/\s+/);csp[p[0]]=p.slice(1);});
   ok(csp['default-src']&&csp['default-src'].join(' ')==="'none'","default-src debe ser 'none'");
-  ok(csp['script-src']&&csp['script-src'].length&&csp['script-src'].every(x=>/^'sha256-[A-Za-z0-9+/=]+'$/.test(x)),'script-src solo con huellas sha256');
-  ['object-src','frame-src','base-uri','form-action'].forEach(k=>ok(csp[k]&&csp[k].join(' ')==="'none'",k+" debe ser 'none'"));
+  // único sitio de fuera permitido para scripts y marcos: el CAPTCHA de Cloudflare (Turnstile), y solo si hay Site key en src/nube.js
+  const TS=/,ts:"([^"]+)"\}/.test(rd('src/nube.js')),CF='https://challenges.cloudflare.com';
+  ok(csp['script-src']&&csp['script-src'].length&&csp['script-src'].every(x=>/^'sha256-[A-Za-z0-9+/=]+'$/.test(x)||(TS&&x===CF)),'script-src solo con huellas sha256 (y Turnstile)');
+  ok(csp['frame-src']&&csp['frame-src'].join(' ')===(TS?CF:"'none'"),"frame-src debe ser 'none' (o solo Turnstile)");
+  ['object-src','base-uri','form-action'].forEach(k=>ok(csp[k]&&csp[k].join(' ')==="'none'",k+" debe ser 'none'"));
   const CON=["'self'",'https://api.github.com','https://gist.githubusercontent.com','https://generativelanguage.googleapis.com'];
   (csp['connect-src']||[]).forEach(x=>ok(CON.indexOf(x)>=0||/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(x),'connect-src nuevo sin revisar: '+x));
   const scripts=[...html.matchAll(/<script(?![^>]*type="application\/json")[^>]*>/g)];

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-XqFpqg+GsCJ4jbafQcv9q437nbafyrBg2MU2SGKlzSE=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-Nkiqqmn6nFCHitmz3bCiIAYLiCGTMHwMyfrnGvc/o2k=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1573,6 +1573,8 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .norut h2{margin:0;font-size:1.15rem}
 .norut p{margin:0}
 .norut .btn[disabled]{opacity:.5;cursor:not-allowed}
+/* CAPTCHA invisible (Turnstile): casi siempre no se ve; si Cloudflare duda, la casilla sale abajo al centro, sobre todo lo demás */
+.tsbox{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10000;max-width:calc(100vw - 24px)}
 
 </style>
 
@@ -6118,7 +6120,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.18-a697d7";
+var APPV="2026.12.18-05b04e";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -6488,7 +6490,7 @@ $("acct").addEventListener("click",function(e){
    - Si LEGAL_V cambia, quien ya tiene plan ve la pantalla de nuevo al abrir la app y no sigue sin aceptar (o puede ir a borrar
      sus datos). Cambiar un texto de abajo = subir LEGAL_V.
    - Ajustes → Tus datos → "Aviso de privacidad y términos": leer ambos y ver cuándo se aceptaron. ===== */
-var LEGAL_V="2026-12-18b",LGK="pvmui:lg";
+var LEGAL_V="2026-12-18c",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -6506,7 +6508,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
-  '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase.</li></ul>'+
+  '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app.</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
@@ -6514,6 +6516,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
   '<h3>4. Con quién se comparten</h3><p>No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
   '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos.</li>'+
+  '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo la primera vez que usas la revisión con IA o los avisos (al crear tu identificador anónimo). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
   '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
   '<p>Si tú activas la sincronización con GitHub, tus registros viajan cifrados (AES-256) a un gist secreto <b>de tu propia cuenta</b>, con tu clave. El responsable no tiene acceso.</p>'+
@@ -7372,8 +7375,10 @@ function horGuarda(quitar){var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.s
    Proyecto de Supabase de la app. url = Project URL; pub = Publishable key (sb_publishable_…).
    La publishable key es pública por diseño (Supabase: va en el navegador; la protegen las reglas RLS de la base y la
    función del servidor). Las claves secretas (Gemini, secret key de Supabase) viven SOLO en Supabase, nunca aquí.
-   Vacío = la app funciona igual, sin nutriólogo IA. build.py agrega url a la CSP (connect-src). ===== */
-var NUBE={url:"https://vdfcqfgnxuphcpaesizf.supabase.co",pub:"sb_publishable_XSjzhZBJijYQ0YwpAowBkw_HvF35X2z"};
+   Vacío = la app funciona igual, sin nutriólogo IA. build.py agrega url a la CSP (connect-src).
+   ts = Site key de Cloudflare Turnstile (CAPTCHA invisible, 18 dic 2026). También es pública por diseño; la Secret key vive
+   SOLO en Supabase (Auth → Bot and Abuse Protection). Vacío = sin CAPTCHA y sin Cloudflare en la CSP. ===== */
+var NUBE={url:"https://vdfcqfgnxuphcpaesizf.supabase.co",pub:"sb_publishable_XSjzhZBJijYQ0YwpAowBkw_HvF35X2z",ts:""};
 
 /* ===== nutriólogo IA (fase 2 de la app pública, paso 8, 17 dic 2026)
    Solo para planes de la bienvenida (perfil con DIETA y BV), sin modo sin números, en la PWA y con NUBE configurada.
@@ -7435,23 +7440,47 @@ function niaPost(url,headers,body,ms){
   return fetch(url,{method:"POST",headers:headers,body:JSON.stringify(body),credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined})
     .then(function(r){clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {st:r.status,j:j};});},function(e){clearTimeout(to);throw e;});}
 function niaAuth(path,body){return niaPost(NUBE.url+"/auth/v1/"+path,{"apikey":NUBE.pub,"content-type":"application/json"},body);}
-/* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo */
+/* CAPTCHA invisible (Cloudflare Turnstile, 18 dic 2026, Marcos eligió "Sí, ahora"): antes de crear un usuario anónimo NUEVO se pide
+   un token a Turnstile y va en gotrue_meta_security.captcha_token (igual que supabase-js signInAnonymously). Supabase lo revisa con
+   la Secret key, que vive solo en Supabase. Renovar la sesión no lo pide. El script de Cloudflare se carga solo en ese momento
+   (no al abrir la app). Casi siempre no se ve nada; si Cloudflare duda, sale una casilla abajo. NUBE.ts vacío = sin CAPTCHA. */
+var TS_P=null;
+function tsCarga(){if(window.turnstile)return Promise.resolve();
+  if(!TS_P)TS_P=new Promise(function(ok,ko){var s=document.createElement("script");
+    s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
+    s.addEventListener("load",function(){if(window.turnstile)ok();else{TS_P=null;ko(new Error("captcha"));}});
+    s.addEventListener("error",function(){TS_P=null;if(s.parentNode)s.parentNode.removeChild(s);ko(new Error("captcha"));});
+    document.head.appendChild(s);});
+  return TS_P;}
+function tsToken(){if(!NUBE.ts)return Promise.resolve("");
+  return tsCarga().then(function(){return new Promise(function(ok,ko){
+    var d=document.createElement("div"),id=null,fin=false;d.className="tsbox";document.body.appendChild(d);
+    function cierra(){fin=true;clearTimeout(to);try{if(id!==null&&id!==undefined)window.turnstile.remove(id);}catch(e){}if(d.parentNode)d.parentNode.removeChild(d);}
+    function falla(){if(!fin){cierra();ko(new Error("captcha"));}return true;}
+    var to=setTimeout(falla,120000);
+    try{id=window.turnstile.render(d,{sitekey:NUBE.ts,action:"sesion",appearance:"interaction-only",language:"es",
+      callback:function(t){if(!fin){cierra();ok(String(t||""));}},"error-callback":falla,"timeout-callback":falla,"unsupported-callback":falla});}
+    catch(e){falla();}});});}
+function niaAlta(){return tsToken().then(function(t){
+  return niaAuth("signup",t?{data:{},gotrue_meta_security:{captcha_token:t}}:{});}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});}
+/* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo (con CAPTCHA) */
 function niaToken(nuevo){var s=niaSes();
   if(!nuevo&&s&&s.e-60000>Date.now())return Promise.resolve(s.a);
   var p=!nuevo&&s&&s.r?niaAuth("token?grant_type=refresh_token",{refresh_token:s.r}).then(function(x){return x.st===200?niaGuarda(x.j):null;}):Promise.resolve(null);
-  return p.then(function(a){return a||niaAuth("signup",{}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});});}
+  return p.then(function(a){return a||niaAlta();});}
 function niaPide(env,otra){
   return niaToken(otra).then(function(a){return niaPost(NUBE.url+"/functions/v1/nutriologo",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},env,70000);})
     .then(function(x){if(x.st===401&&!otra)return niaPide(env,true);return x;});}
 var NIA_ERR={limite:"Ya usaste tus revisiones de hoy. Mañana hay más.",cuota:"La IA ya no tiene cupo hoy. Tu plan sigue igual; intenta mañana.",
-  ia:"La IA no contestó bien. Intenta más tarde.",red:"Sin conexión con el servidor. Intenta más tarde.",sesion:"No se pudo abrir la sesión. Intenta más tarde."};
+  ia:"La IA no contestó bien. Intenta más tarde.",red:"Sin conexión con el servidor. Intenta más tarde.",sesion:"No se pudo abrir la sesión. Intenta más tarde.",
+  captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez."};
 function niaRevisar(){if(NIA.busy||!niaOn())return;
   var env=niaEnvio(),h=niaHuella(JSON.stringify(env));NIA.busy=true;NIA.err="";renderComida();
   niaPide(env,false).then(function(x){var j=x.j||{};
     if(x.st===200&&j.ok&&j.res&&Array.isArray(j.res.puntos)&&Array.isArray(j.hechos)){
       try{localStorage.setItem("pvmia:ult",JSON.stringify({h:h,f:iso(new Date()),res:j.res,hechos:j.hechos,quedan:+j.quedan||0}));}catch(e){}}
     else NIA.err=NIA_ERR[j.error]||NIA_ERR.ia;},
-    function(e){NIA.err=e&&e.message==="sesion"?NIA_ERR.sesion:NIA_ERR.red;})
+    function(e){var m=e&&e.message;NIA.err=m==="sesion"||m==="captcha"?NIA_ERR[m]:NIA_ERR.red;})
   .then(function(){NIA.busy=false;renderComida();});}
 
 function niaHTML(){if(!niaOn())return "";

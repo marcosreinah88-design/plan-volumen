@@ -58,23 +58,47 @@ function niaPost(url,headers,body,ms){
   return fetch(url,{method:"POST",headers:headers,body:JSON.stringify(body),credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined})
     .then(function(r){clearTimeout(to);return r.json().catch(function(){return {};}).then(function(j){return {st:r.status,j:j};});},function(e){clearTimeout(to);throw e;});}
 function niaAuth(path,body){return niaPost(NUBE.url+"/auth/v1/"+path,{"apikey":NUBE.pub,"content-type":"application/json"},body);}
-/* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo */
+/* CAPTCHA invisible (Cloudflare Turnstile, 18 dic 2026, Marcos eligió "Sí, ahora"): antes de crear un usuario anónimo NUEVO se pide
+   un token a Turnstile y va en gotrue_meta_security.captcha_token (igual que supabase-js signInAnonymously). Supabase lo revisa con
+   la Secret key, que vive solo en Supabase. Renovar la sesión no lo pide. El script de Cloudflare se carga solo en ese momento
+   (no al abrir la app). Casi siempre no se ve nada; si Cloudflare duda, sale una casilla abajo. NUBE.ts vacío = sin CAPTCHA. */
+var TS_P=null;
+function tsCarga(){if(window.turnstile)return Promise.resolve();
+  if(!TS_P)TS_P=new Promise(function(ok,ko){var s=document.createElement("script");
+    s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
+    s.addEventListener("load",function(){if(window.turnstile)ok();else{TS_P=null;ko(new Error("captcha"));}});
+    s.addEventListener("error",function(){TS_P=null;if(s.parentNode)s.parentNode.removeChild(s);ko(new Error("captcha"));});
+    document.head.appendChild(s);});
+  return TS_P;}
+function tsToken(){if(!NUBE.ts)return Promise.resolve("");
+  return tsCarga().then(function(){return new Promise(function(ok,ko){
+    var d=document.createElement("div"),id=null,fin=false;d.className="tsbox";document.body.appendChild(d);
+    function cierra(){fin=true;clearTimeout(to);try{if(id!==null&&id!==undefined)window.turnstile.remove(id);}catch(e){}if(d.parentNode)d.parentNode.removeChild(d);}
+    function falla(){if(!fin){cierra();ko(new Error("captcha"));}return true;}
+    var to=setTimeout(falla,120000);
+    try{id=window.turnstile.render(d,{sitekey:NUBE.ts,action:"sesion",appearance:"interaction-only",language:"es",
+      callback:function(t){if(!fin){cierra();ok(String(t||""));}},"error-callback":falla,"timeout-callback":falla,"unsupported-callback":falla});}
+    catch(e){falla();}});});}
+function niaAlta(){return tsToken().then(function(t){
+  return niaAuth("signup",t?{data:{},gotrue_meta_security:{captcha_token:t}}:{});}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});}
+/* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo (con CAPTCHA) */
 function niaToken(nuevo){var s=niaSes();
   if(!nuevo&&s&&s.e-60000>Date.now())return Promise.resolve(s.a);
   var p=!nuevo&&s&&s.r?niaAuth("token?grant_type=refresh_token",{refresh_token:s.r}).then(function(x){return x.st===200?niaGuarda(x.j):null;}):Promise.resolve(null);
-  return p.then(function(a){return a||niaAuth("signup",{}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});});}
+  return p.then(function(a){return a||niaAlta();});}
 function niaPide(env,otra){
   return niaToken(otra).then(function(a){return niaPost(NUBE.url+"/functions/v1/nutriologo",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},env,70000);})
     .then(function(x){if(x.st===401&&!otra)return niaPide(env,true);return x;});}
 var NIA_ERR={limite:"Ya usaste tus revisiones de hoy. Mañana hay más.",cuota:"La IA ya no tiene cupo hoy. Tu plan sigue igual; intenta mañana.",
-  ia:"La IA no contestó bien. Intenta más tarde.",red:"Sin conexión con el servidor. Intenta más tarde.",sesion:"No se pudo abrir la sesión. Intenta más tarde."};
+  ia:"La IA no contestó bien. Intenta más tarde.",red:"Sin conexión con el servidor. Intenta más tarde.",sesion:"No se pudo abrir la sesión. Intenta más tarde.",
+  captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez."};
 function niaRevisar(){if(NIA.busy||!niaOn())return;
   var env=niaEnvio(),h=niaHuella(JSON.stringify(env));NIA.busy=true;NIA.err="";renderComida();
   niaPide(env,false).then(function(x){var j=x.j||{};
     if(x.st===200&&j.ok&&j.res&&Array.isArray(j.res.puntos)&&Array.isArray(j.hechos)){
       try{localStorage.setItem("pvmia:ult",JSON.stringify({h:h,f:iso(new Date()),res:j.res,hechos:j.hechos,quedan:+j.quedan||0}));}catch(e){}}
     else NIA.err=NIA_ERR[j.error]||NIA_ERR.ia;},
-    function(e){NIA.err=e&&e.message==="sesion"?NIA_ERR.sesion:NIA_ERR.red;})
+    function(e){var m=e&&e.message;NIA.err=m==="sesion"||m==="captcha"?NIA_ERR[m]:NIA_ERR.red;})
   .then(function(){NIA.busy=false;renderComida();});}
 
 function niaHTML(){if(!niaOn())return "";

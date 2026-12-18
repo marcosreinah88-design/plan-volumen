@@ -17,10 +17,14 @@ js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read()
 js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambiar.js','horario.js','nube.js','nutriologo.js','borrar.js','avisos.js','efectos.js','buscar.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
-_nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
+_nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
 assert _nube, 'src/nube.js sin NUBE'
 NUBE_URL=_nube.group(1)
 assert NUBE_URL=='' or re.fullmatch(r'https://[a-z0-9]+\.supabase\.co',NUBE_URL), 'NUBE.url debe ser https://<proyecto>.supabase.co'
+# CAPTCHA (Cloudflare Turnstile): con Site key, la CSP deja cargar su script y su marco, y nada más de Cloudflare
+NUBE_TS=_nube.group(3)
+assert NUBE_TS=='' or (NUBE_URL and re.fullmatch(r'[0-9]x[0-9A-Za-z_-]{20,}',NUBE_TS)), 'NUBE.ts debe ser la Site key de Turnstile'
+TS_HOST=' https://challenges.cloudflare.com' if NUBE_TS else ''
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 import datetime
@@ -98,9 +102,9 @@ html=head+body+tail
 hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
     hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()+"'")
-csp=("default-src 'none'; script-src "+" ".join(hashes)+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
+csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
      "font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com"+(" "+NUBE_URL if NUBE_URL else "")+"; "
-     "manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+     "manifest-src 'self'; worker-src 'self'; frame-src "+(TS_HOST.strip() or "'none'")+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
 open(out+'index.html','w',encoding='utf-8').write(html)
