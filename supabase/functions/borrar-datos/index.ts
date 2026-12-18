@@ -1,7 +1,7 @@
 /* ===== Borrar mis datos (fase 3 de la app pública, derechos ARCO, 18 dic 2026)
    Función de servidor (Supabase Edge Function "borrar-datos"). La llama la app desde Ajustes → Borrar mis datos
    (src/borrar.js) con la sesión anónima del equipo. Borra todo lo que la nube tiene de esa persona:
-   - sus filas de public.uso_ia (conteo de revisiones por día),
+   - sus filas de public.uso_ia (conteo de revisiones por día), con la función SQL borrar_uso (supabase/sql/nutriologo.sql),
    - su usuario anónimo de Supabase Auth.
    No hay más: la nube no guarda planes, respuestas ni datos de salud. Solo borra usuarios anónimos (la app no crea otros).
    Se despliega sola con .github/workflows/supabase-funciones.yml. "Verify JWT" apagado (config.toml): revisa la sesión ella misma. ===== */
@@ -35,7 +35,7 @@ Deno.serve(async function (req) {
   if (u.error || !u.data || !u.data.user) return json(req, 401, { ok: false, error: "sesion" });
   var user = u.data.user;
   if (!user.is_anonymous) return json(req, 403, { ok: false, error: "no-anonimo" });
-  var d1 = await admin.from("uso_ia").delete().eq("usuario", user.id);
+  var d1 = await admin.rpc("borrar_uso", { u: user.id });   // la tabla no da permisos directos: va por la función SQL
   if (d1.error) return json(req, 500, { ok: false, error: "base" });
   var d2 = await admin.auth.admin.deleteUser(user.id);
   if (d2.error) return json(req, 500, { ok: false, error: "auth" });

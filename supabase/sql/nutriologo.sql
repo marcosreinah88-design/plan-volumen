@@ -50,6 +50,13 @@ begin
   return lim_u - nu;
 end $$;
 
+-- Borrar mis datos (fase 3, ARCO): borra el conteo de esa persona. La llama solo la función borrar-datos (service_role);
+-- la tabla no tiene permisos directos para la API, por eso va por aquí igual que usar_ia.
+create or replace function public.borrar_uso(u uuid) returns void
+language sql security definer set search_path = '' as $$
+  delete from public.uso_ia where usuario = u;
+$$;
+
 -- Si la IA falla, la vez no cuenta.
 create or replace function public.devolver_ia(u uuid) returns void
 language sql security definer set search_path = '' as $$
@@ -60,5 +67,7 @@ $$;
 revoke all on function public.usar_ia(uuid, int, int) from public, anon, authenticated;
 revoke all on function public.devolver_ia(uuid) from public, anon, authenticated;
 revoke all on function public.limpiar_viejos() from public, anon, authenticated;
+revoke all on function public.borrar_uso(uuid) from public, anon, authenticated;
+grant execute on function public.borrar_uso(uuid) to service_role;
 grant execute on function public.usar_ia(uuid, int, int) to service_role;
 grant execute on function public.devolver_ia(uuid) to service_role;
