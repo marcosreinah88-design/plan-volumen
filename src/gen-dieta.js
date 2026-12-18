@@ -25,7 +25,8 @@
      meta de proteína. Gramos redondeados a 5. Los 2 menús no repiten comida ni cena.
    Entrada (o): {sexo:"h"|"m", edad, peso (kg), estatura (cm), nivel:0|1|2, dias:0–6, objetivo:"ganar"|"bajar"|"recomp"|"mantener",
      comidas:3|4, polvo:true|false, alergias:[claves de ALG], fuera:[ids de ALIM o grupos g], embarazo:bool, scoff:0–5,
-     semilla: número (opcional; cambia qué platillos salen), gusta:[grupos que prefiere], noPlat:[ids de platillos que no quiere]}
+     semilla: número (opcional; cambia qué platillos salen), gusta:[grupos que prefiere], noPlat:[ids de platillos que no quiere],
+     gustaA:[ids de ALIM que le gustan], siPlat:[ids de platillos que le gustan]}
    Salida: {bmr, get, kcal, p, l, h, ritmo (% por semana), sinNumeros, notas:[texto], menus:[{des,pre,com,cen,tot}],
      faltan:[comida sin opción]}. Cada comida del menú: {id, n, ing:[[alimento, gramos]], k, p, l, h}; el menú lleva fp y fo. ===== */
 var GDI_ACT=[1.2,1.2,1.375,1.375,1.55,1.55,1.725];
@@ -79,7 +80,11 @@ function genDieta(o,BP){
   function prin(pl){var b=null,bp=-1;pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],q=A.p*x[1];if(q>bp){bp=q;b=A.g;}});return b;}
   /* gustos: o.gusta = grupos de proteína que prefiere (res, cdo, ave, pes, hue, leg, lac): sus platillos van primero */
   var gusta=Array.isArray(o.gusta)?o.gusta:[];
-  function g1(pl){return gusta.length&&gusta.indexOf(prin(pl))>=0?0:1;}
+  /* 18 dic 2026: también alimentos que le gustan (o.gustaA, ids de ALIM) y platillos que le gustan (o.siPlat): van primero.
+     Solo cambia el orden en que se escogen; calorías, proteína y reglas de salud son las mismas. */
+  var gA=Array.isArray(o.gustaA)?o.gustaA:[],sP=Array.isArray(o.siPlat)?o.siPlat:[];
+  function g1(pl){if(sP.indexOf(pl.id)>=0)return 0;if(gA.length&&pl.ing.some(function(x){return gA.indexOf(x[0])>=0;}))return 0;
+    return gusta.length&&gusta.indexOf(prin(pl))>=0?0:1;}
   function elige(xs,k,tope){var o2=xs.slice().sort(function(a,b){return g1(a)-g1(b)||hs(sem+"|"+a.id)-hs(sem+"|"+b.id)||(a.id<b.id?-1:1);}),r=[],c={};
     o2.forEach(function(pl){if(r.length>=k)return;var q=prin(pl);if(tope&&(c[q]||0)>=tope)return;c[q]=(c[q]||0)+1;r.push(pl);});
     o2.forEach(function(pl){if(r.length<k&&r.indexOf(pl)<0)r.push(pl);});return r;}
