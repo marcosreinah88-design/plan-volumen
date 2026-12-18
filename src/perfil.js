@@ -303,6 +303,7 @@ var PERFIL0={
  "RUT": null,
  "DIETA": null,
  "BV": null,
+ "HORU": null,
  "RUTH": [],
  "DIETAH": []
 };

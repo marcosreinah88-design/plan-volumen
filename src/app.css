@@ -1418,3 +1418,26 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .cjop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
 .cjop img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--line2)}
 .cjop span{display:grid;gap:2px}.cjop small{color:var(--muted);font-size:.8rem}
+/* tu horario (src/horario.js, 18 dic 2026) */
+.hoaj{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--surface2)}
+.hoaj span{display:grid;gap:2px}.hoaj small{color:var(--muted);font-size:.78rem}
+.hosec{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.hosec h4{font-size:.95rem;margin:0}
+.hodias .chip{min-width:52px;justify-content:center}
+.hoblq{display:grid;gap:8px}
+.hob{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border:1px solid var(--line);border-radius:12px;padding:8px;background:var(--surface2)}
+.hob input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 .95rem var(--mono);padding:6px 8px;min-height:38px}
+.hob input[type=text]{font-family:inherit;flex:1 1 140px;min-width:0}
+.hob .x,.hoeat{appearance:none;border:1px solid var(--line2);background:var(--surface);color:var(--muted);border-radius:10px;min-height:38px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:.8rem;font-weight:600}
+.hob .x svg,.hoeat svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hoeat[aria-pressed="true"]{color:var(--food);border-color:var(--food);background:var(--food-soft)}
+.hocp{display:grid;gap:6px}
+.holist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.holist li{display:flex;align-items:center;gap:10px;padding:6px 0}
+.hoctx{color:var(--muted);font-size:.85rem;padding-left:4px!important}
+.hoctx .mono{min-width:92px;font-size:.82rem}
+.hosug{border:1px solid var(--line);border-radius:12px;padding:8px 10px!important;background:var(--surface2)}
+.hosug input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:600 1rem var(--mono);padding:6px 8px;min-height:40px;width:118px}
+.hosug span{display:grid;gap:2px;min-width:0}.hosug small{color:var(--muted);font-size:.78rem}
+.hosug .lnk{font-size:.78rem}
+.howarn{color:var(--warn,#d97706)!important}

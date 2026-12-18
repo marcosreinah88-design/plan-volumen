@@ -40,11 +40,14 @@ function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
 /* horario de la universidad que toca en esa fecha (sin vacaciones) */
 function uniGYMT(d){var s=semOf(d);return s?s.G:GYMT;}
 function uniSUE(d){var s=semOf(d);return s?s.S:SUE;}
-function gymT(d,k){return (vacOn(d)?VGYMT:uniGYMT(d))[k]||GYMT[k];}
-function sueOf(d){var k=KEYS[d.getDay()];if(!vacOn(d))return uniSUE(d)[k];var n=addD(d,1);
+/* tu horario (src/horario.js) manda primero en sus fechas */
+function gymT(d,k){if(horOn(d)){var hg=horDayK(d,k).g;if(hg)return hg;}return (vacOn(d)?VGYMT:uniGYMT(d))[k]||GYMT[k];}
+function sueOf(d){var k=KEYS[d.getDay()];if(horOn(d)){var hd=horDay(d);return [hd.w,hd.s,"De tu horario"];}if(!vacOn(d))return uniSUE(d)[k];var n=addD(d,1);
   /* última noche de vacaciones: a dormir a la hora de la universidad (la del día siguiente) */
   if(!vacOn(n))return [VSUE[k][0],uniSUE(n)[k][1],"Último día de vacaciones: mañana te levantas a las "+uniSUE(n)[KEYS[n.getDay()]][0]];return VSUE[k];}
-function clsOf(d){var k=KEYS[d.getDay()],s=semOf(d);return (vacOn(d)?VCLS:s?s.C:CLS)[k]||[];}
+function clsOf(d){if(horOn(d))return horDay(d).b;var k=KEYS[d.getDay()],s=semOf(d);return (vacOn(d)?VCLS:s?s.C:CLS)[k]||[];}
+/* horas de comida de esa fecha: las de tu horario o las del plan (HRS) */
+function hrOf(d){return horOn(d)?horDay(d).hr:DV(d).HRS[hk(d)];}
 function hk(d){var s=semOf(d);return vacOn(d)?VHK[KEYS[d.getDay()]]:s?s.H[KEYS[d.getDay()]]:DAYS[d.getDay()].h;}
 /* ===== pausas (pedido el 11 dic 2026): días sin gym ni dieta por algo de fuerza mayor (viven en el perfil).
    Se ven en el calendario y en las gráficas de cada ejercicio (franja), para que la baja de pesos al volver tenga contexto.
@@ -607,7 +610,7 @@ function renderWeek(){
   $("week").innerHTML=h;$("hwnav").innerHTML=wnavHTML(mon);$("v-hoy").classList.toggle("ro",roHoy());
 }
 function dayItems(d){
-  var k=KEYS[d.getDay()],V=DV(d),hr=V.HRS[hk(d)],it=[],GT=gymT(d,k),SU=sueOf(d);
+  var k=KEYS[d.getDay()],V=DV(d),hr=hrOf(d),it=[],GT=gymT(d,k),SU=sueOf(d);
   clsOf(d).forEach(function(c){it.push({type:"cls",s:mins(c[0]),e:mins(c[1]),t:c[2],a:c[0],b:c[1]});});
   V.ORDER.forEach(function(m){var s=mins(hr[m]);it.push({type:"meal",k:m,s:s,e:s+30,a:hr[m]});});
   var GM=GMat(d),cl=gymClosed(d),ge=GD[k]&&!cl?mins(GT)+GM[k]:null;
@@ -625,7 +628,8 @@ function dayItems(d){
      aquí se recorre al final del bloque para que nunca aparezca ahí, y se avisa en la consola para corregir HRS. */
   var busy=clsOf(d).filter(function(c){return !c[3];}).map(function(c){return [mins(c[0]),mins(c[1]),c[2]];});
   it.forEach(function(x){if(x.type==="gym"&&!x.cl)busy.push([x.s,x.e,"el gym"]);});
-  it.forEach(function(x){if(x.type!=="meal")return;for(var n=0,mv=true;mv&&n<5;n++){mv=false;busy.forEach(function(b){if(x.s>=b[0]&&x.s<b[1]){x.s=b[1]+10;x.e=x.s+30;x.a=hm(x.s);x.mv=b[2];mv=true;}});}
+  /* con tu horario las horas ya vienen revisadas (y las que cambiaste a mano se respetan) */
+  if(!horOn(d))it.forEach(function(x){if(x.type!=="meal")return;for(var n=0,mv=true;mv&&n<5;n++){mv=false;busy.forEach(function(b){if(x.s>=b[0]&&x.s<b[1]){x.s=b[1]+10;x.e=x.s+30;x.a=hm(x.s);x.mv=b[2];mv=true;}});}
     if(x.mv&&window.console)console.warn("Comida dentro de un bloque ocupado ("+x.mv+"), recorrida a las "+x.a+": corrige HRS",iso(d),x.k);});
   it.sort(function(x,y){return x.s-y.s||(x.type==="cls"?-1:1);});
   return it;
@@ -905,7 +909,7 @@ var TOUR=[["sun","Hoy te dice qué toca","Arriba está lo que sigue. Cuando coma
   ["gym","Entreno: anota y marca","Escribe el peso y las reps de cada serie y toca la palomita. La app te dice cuánto peso usar la próxima vez."],
   ["meal","Comida: qué cocinar y comprar","Tu menú de la semana, qué cocinar el domingo y el miércoles, y la lista del súper."],
   ["chart","Progreso y Más","Progreso: peso, fuerza y constancia. En Más están la guía, tu cuerpo, fotos, medallas y ajustes."]],tourI=-1;
-function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
+function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML()||horIntroHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
   if(tourI<0){var off=false;try{off=localStorage.getItem("pvmui:tour")==="1";}catch(e){}if(off)return;tourI=0;}
   renderTour();}
 function renderTour(){var el=$("tour");if(tourI<0||tourI>=TOUR.length){el.hidden=true;el.innerHTML="";return;}
@@ -1635,7 +1639,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   if(cmSeg==="num"&&!V.gen){var hi='';
     hi+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     hi+=FR.alerts;
-    var SM=!VT&&semOf(TODAY),hA=V.HRS[VT?"VL":SM?"PL":"LM"],hB=V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
+    var SM=!VT&&semOf(TODAY),HM=mondayOf(TODAY),hA=horOn(HM)?hrOf(HM):V.HRS[VT?"VL":SM?"PL":"LM"],hB=horOn(addD(HM,1))?hrOf(addD(HM,1)):V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
     h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes'+(PF.TX.vacNum||'')+'. El fin de semana se recorre según tu día.':(SM?'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+'). El viernes y el fin de semana se recorren según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026). El viernes y el fin de semana se recorren según tu día.'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
     h+=more("cminter","Cambiar un alimento por otro (intercambios)",hi);
@@ -2602,7 +2606,7 @@ function ghSync(manual){
 function avBuild(){
   var out=[],now=Date.now(),W=(sget("weights")||{e:[]}).e||[];
   for(var i=0;i<7;i++){(function(d){
-    var dd=sget(dk(d))||{m:{},s:{}},m=dd.m||{},hr=DV(d).HRS[hk(d)],id=iso(d);
+    var dd=sget(dk(d))||{m:{},s:{}},m=dd.m||{},hr=hrOf(d),id=iso(d);
     var add=function(min,tag,t,b){var c=/^(des|col|com|pre|cen)$/.test(tag)?"meal":(tag==="batch"||tag==="prep")?"cocina":tag;if(!avCatOn(c))return;var x=+d+min*60000;if(x>now)out.push({at:x,tag:id+"-"+tag,t:t,b:b});};
     dayItems(d).forEach(function(x){
       if(x.type==="meal"&&!m[x.k]){var tt=itemTitle(d,x);add(x.s,x.k,mealName(d,x.k)+" · "+x.a,tt[0].replace(/^[^:]*:\s*/,"")+" · "+tt[1]);}
@@ -2877,8 +2881,8 @@ function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
 var ajTab=null,AJT={General:"General",Avisos:"Avisos","Tus datos":"Tus datos y respaldo",Acerca:"Acerca de la app"};
 function ajPlan(){var bi=blockInfo(TODAY);
-  return ajRow("Tu plan","",'<ul class="ajp">'+(SN?'':'<li><span>Calorías al día (meta)</span><b>'+fmt.format(cmAvg().k)+' kcal</b></li><li><span>Proteína al día</span><b>'+cmAvg().p+' g</b></li>')+'<li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+more("ajgym","Horario del gym",'<ul class="ajp">'+
-    ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+'</ul>')+(bvPendOn()?'<p class="small muted">Te faltan unas preguntas para armar todo tu plan. Tus registros no se borran.</p><button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>':PF.BV?actAjHTML():'<p class="small muted">Para cambiar la rutina, la dieta o los horarios, pídemelo en el chat y se actualiza aquí sola.</p>'));
+  return ajRow("Tu plan","",'<ul class="ajp">'+(SN?'':'<li><span>Calorías al día (meta)</span><b>'+fmt.format(cmAvg().k)+' kcal</b></li><li><span>Proteína al día</span><b>'+cmAvg().p+' g</b></li>')+'<li><span>Bloque actual</span><b>'+(bi.pre?'Empieza el lunes 2 nov':'Bloque '+bi.block+' · semana '+(bi.wk+1)+' de 6')+'</b></li></ul>'+horAjHTML()+more("ajgym","Horario del gym",'<ul class="ajp">'+
+    ["lun","mar","mie","jue","vie","sab"].map(function(k){return '<li><span>Gym '+DAYS[KEYS.indexOf(k)].n.toLowerCase()+'</span><b>'+(GD[k]?GD[k].t:'')+' · '+gymT(TODAY,k)+'</b></li>';}).join("")+'</ul>')+(bvPendOn()?'<p class="small muted">Te faltan unas preguntas para armar todo tu plan. Tus registros no se borran.</p><button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>':PF.BV?actAjHTML():'<p class="small muted">Para cambiar la rutina o la dieta, pídemelo en el chat y se actualiza aquí sola.</p>'));
 }
 function renderAjustes(){
   var C=sget("cfg")||{},th=(function(){try{return localStorage.getItem("pvm:theme")||"auto";}catch(e){return "auto";}})();
