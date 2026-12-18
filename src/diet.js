@@ -429,7 +429,7 @@
       T[k]={n:NMS[k],kcal:Math.round((a[0].k+a[1].k)/2),p:Math.round((a[0].p+a[1].p)/2),h:Math.round((a[0].h+a[1].h)/2),l:Math.round((a[0].l+a[1].l)/2)};});
     var FAM={t:"Comida del domingo",d:"Un plato con la mitad de verduras, un cuarto de proteína (carne, pollo o pescado) y un cuarto de cereal (arroz, pasta, tortilla o papa).",k:T.com.kcal,p:T.com.p};
     var bas={},bo=[];MENUS.slice(0,2).forEach(function(M,i){[M.des,M.pre].forEach(function(x){if(!x||!x.ing)return;x.ing.forEach(function(y){var nm=ALIM[y[0]].n;if(!(nm in bas))bo.push(nm);bas[nm]=(bas[nm]||0)+y[1]*(i?3:4);});});});
-    return {id:3,gen:1,vacio:vacio?1:0,salud:D.porSalud?1:0,kcal:+D.kcal||0,prot:+D.p||0,sn:D.sinNumeros?1:0,cut:new Date(2000,0,1),T:T,ORDER:ORDER,
+    return {id:3,gen:1,vacio:vacio?1:0,salud:D.porSalud?1:0,pend:D.pend?1:0,kcal:+D.kcal||0,prot:+D.p||0,sn:D.sinNumeros?1:0,cut:new Date(2000,0,1),T:T,ORDER:ORDER,
       DES_B:MENUS[1].des&&MENUS[1].des.t!==MENUS[0].des.t?MENUS[1].des:null,COL_B:null,
       PRE:conPre?[MENUS[0].pre,MENUS[1].pre]:[cero,cero],FAM:FAM,DOM:{com:FAM,cen:MENUS[0].days.lun.cen},
       WED_BASE:"",bat:false,wedT:"Cocina del miércoles",wedH:"16:00",lab:function(i){return "AB".charAt(i);},

@@ -8,6 +8,11 @@
    decidido por Marcos). SCOFF con 2 o más "sí" = plan sin números (sinNumeros) y dónde pedir ayuda. IMC < 18.5 no deja
    "bajar grasa". Al terminar se guarda el perfil (RUT de genRutina, DIETA de genDieta y BV con las respuestas, sin las
    respuestas de salud: solo si hubo "sí") y la app se recarga para leerlo. Nada sale del equipo salvo la sincronización cifrada.
+   "Configurar después" (18 dic 2026, pedido por Marcos): de la pantalla 3 a la 7 se puede salir y terminar luego. La edad, los
+   términos y el PAR-Q+ (pantallas 1 y 2) no se saltan. Al salir en la pantalla k: rutina con lo que haya (nivel "Nunca" si no
+   llegó a contestarlo; el PAR-Q+ con "sí" la sigue bloqueando), plan de comida solo si ya contestó la pantalla 6 (enfermedad y
+   alergias); el SCOFF queda sin contestar, así que todo va sin números (sinNumeros) hasta terminar. BV.pend guarda la pantalla
+   donde se quedó; Hoy y Ajustes muestran "Terminar de configurar", que retoma ahí (sin volver a pedir edad, términos ni PAR-Q+).
    ===== */
 var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false};
 var BVN=["Inicio","Edad","Seguridad","Tú","Objetivo","Entreno","Comida","Tu relación con la comida","Tu plan"];
@@ -31,7 +36,7 @@ function bvNeed(){
     if(localStorage.getItem("pvm:perfil"))return false;
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^pvm:(d-|weights$|tanita$|medidas$)/.test(k))return false;}}catch(e){return false;}
   return true;}
-function bvEdad(){if(!bvR.nac||!/^\d{4}-\d\d-\d\d$/.test(bvR.nac))return null;var n=fromIso(bvR.nac),e=TODAY.getFullYear()-n.getFullYear();
+function bvEdad(){if(!bvR.nac&&typeof bvR.edad0==="number")return bvR.edad0;if(!bvR.nac||!/^\d{4}-\d\d-\d\d$/.test(bvR.nac))return null;var n=fromIso(bvR.nac),e=TODAY.getFullYear()-n.getFullYear();
   if(TODAY.getMonth()<n.getMonth()||(TODAY.getMonth()===n.getMonth()&&TODAY.getDate()<n.getDate()))e--;return e;}
 function bvImc(){return bvR.peso&&bvR.estatura?bvR.peso/Math.pow(bvR.estatura/100,2):null;}
 function bvSi(a){return a.filter(function(x){return x===1;}).length;}
@@ -55,7 +60,8 @@ function bvNum(k,lab,min,max,step,u){return '<label class="bvf"><span>'+lab+'</s
 /* cuántas de un cuestionario ya se contestaron */
 function bvCta(k,n){var c=bvR[k].filter(function(x){return x!=null;}).length;return '<p class="bvcta"><b>'+c+'</b> de '+n+' contestadas</p>';}
 /* barra de abajo: aviso de lo que falta + Atrás / Siguiente (o lo que toque) */
-function bvFt(sig){return '<div class="bvft"><p class="small bverr" id="bverr" role="alert"></p><div class="bvb"><button type="button" class="btn ghost" data-bvgo="-1">Atrás</button>'+sig+'</div></div>';}
+function bvFt(sig){return '<div class="bvft"><p class="small bverr" id="bverr" role="alert"></p><div class="bvb">'+(bvP>bvMin()?'<button type="button" class="btn ghost" data-bvgo="-1">Atrás</button>':'')+sig+'</div>'+
+  (bvP>=3?'<p class="small bvlat"><button type="button" class="lnk" data-bvlat="1">Configurar después</button> <span class="muted">· lo terminas luego desde Hoy</span></p>':'')+'</div>';}
 
 /* ¿puede pasar a la siguiente pantalla? devuelve el texto de lo que falta */
 function bvFalta(){
@@ -74,7 +80,7 @@ function bvPlan(){
   var die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
     salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:bvSi(bvR.scoff),
     gusta:bvR.gusta.filter(function(g){return bvR.fuera.indexOf(g)<0;}),noPlat:bvR.noPlat,semilla:bvR.sem});
-  return {rut:rut,die:die,parq:bvSi(bvR.parq)>0};}
+  return {rut:rut,die:die,parq:bvSi(bvR.parq)>0||!!bvR.parqG};}
 
 function bvHTML(){
   var h="",e;
@@ -150,6 +156,32 @@ function bvPlanHTML(P){
   h+='<div class="bvalt"><p>¿No te convence? Te armo otra con ejercicios y platillos distintos, con las mismas reglas.</p><button type="button" class="btn ghost sm" data-bvsem="1">'+bvIc("re")+'Ver otras opciones</button></div>';
   return h+bvFt('<button type="button" class="btn pri" data-bvfin="1">Empezar</button>');}
 
+function bvMin(){return bvR.sigue?3:0;}
+/* "Configurar después": guarda lo que haya con valores seguros y abre la app (ver la nota de arriba) */
+function bvLater(){
+  var k=Math.max(3,Math.min(7,bvP)),sexo=bvR.sexo==="m"?"m":"h",parq=bvSi(bvR.parq)>0||!!bvR.parqG,die;
+  var rut=genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel==null?0:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
+  if(k>=7){die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
+      salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:2,           // SCOFF sin contestar: sin números ni déficit
+      gusta:bvR.gusta.filter(function(g){return bvR.fuera.indexOf(g)<0;}),noPlat:bvR.noPlat,semilla:bvR.sem});
+    die.notas=die.notas.map(function(x){return /^Por tus respuestas sobre la comida/.test(x)?"Sin calorías ni peso hasta que termines de configurar.":x;});}
+  else die={bmr:0,get:0,kcal:0,p:0,l:0,h:0,ritmo:0,sinNumeros:true,pend:true,objetivo:bvR.objetivo||"mantener",notas:[],menus:[],faltan:[]};
+  var r={};BVRK.forEach(function(x){r[x]=bvR[x];});r.edad=bvEdad();if(bvR.emb)r.emb=1;
+  var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
+  p.RUT=parq&&!bvR.vb?null:rut;p.DIETA=die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:parq&&!bvR.vb?1:0,sn:1,salud:die.porSalud?1:0,pend:k};
+  bvGuarda(p);}
+/* "Terminar de configurar" (Hoy y Ajustes): retoma en la pantalla donde se quedó, con sus respuestas */
+function bvPendOn(){return !!(typeof PF!=="undefined"&&PF.BV&&PF.BV.pend);}
+function bvPendHTML(){if(!bvPendOn())return "";var k=+PF.BV.pend;
+  return '<p><b>Te falta terminar de configurar.</b> '+(k<7?'Tu plan de comida sale':'Las calorías y tu peso salen')+' cuando contestes unas preguntas más.</p>'+
+    '<button type="button" class="btn pri sm" data-bvsig="1">Terminar de configurar</button>';}
+function bvSigue(){var B=PF.BV;if(!B||!B.pend)return;var o=B.r&&typeof B.r==="object"?B.r:{};
+  BVRK.forEach(function(k){var v=o[k];if(v==null)return;if(Array.isArray(bvR[k])){if(Array.isArray(v))bvR[k]=v.filter(function(x){return typeof x==="string";});}else bvR[k]=v;});
+  if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
+  bvP=Math.max(3,Math.min(7,+B.pend||3));
+  bvR.edad0=typeof o.edad==="number"?o.edad:null;bvR.parqG=B.parq===1;bvR.emb=!!o.emb;bvR.salud=bvP>=7?(B.salud?1:0):null;
+  bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=bvR.lgP=true;bvR.sigue=true;bvOpen();}
+document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-bvsig]"))bvSigue();});
 function bvRender(){var b=$("bv");if(!b)return;b.innerHTML=bvHTML();b.scrollTop=0;}
 function bvOpen(){var b=$("bv");if(!b)return;b.hidden=false;document.documentElement.classList.add("bvon");bvRender();}
 function bvClose(){var b=$("bv");if(b)b.hidden=true;document.documentElement.classList.remove("bvon");}
@@ -159,6 +191,8 @@ function bvSave(){
   r.edad=bvEdad();
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
   p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0,salud:P.die.porSalud?1:0};
+  bvGuarda(p);}
+function bvGuarda(p){
   sput("perfil",{p:p});
   lgSave();                                                                       // constancia del consentimiento (versión y fecha)
   try{localStorage.setItem(BVK,"ok");}catch(e){}
@@ -169,13 +203,14 @@ var BVRK=["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extr
 function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach(function(k){var v=o[k];if(v==null)return;
     if(Array.isArray(bvR[k])){if(Array.isArray(v))bvR[k]=v.filter(function(x){return typeof x==="string";});}else bvR[k]=v;});
   if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
-  bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=false;bvR.lgP=false;bvP=1;bvOpen();}
+  bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=false;bvR.lgP=false;bvR.sigue=false;bvR.edad0=null;bvR.parqG=false;bvP=1;bvOpen();}
 (function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){if(e.target.closest("[data-bvre]"))bvRehacer();});})();
 (function(){var b=$("bv");if(!b)return;
   b.addEventListener("click",function(e){var t=e.target;
     if(t.closest("[data-bvya]")){try{localStorage.setItem(BVK,"ya");}catch(er){}bvClose();show("ajustes");toast("Conecta tu sincronización o carga tu respaldo en Ajustes.");return;}
     var g=t.closest("[data-bvgo]");if(g){var dir=+g.dataset.bvgo;if(dir>0){var f=bvFalta();if(f){$("bverr").textContent=f;return;}}bvP=Math.max(0,Math.min(8,bvP+dir));bvRender();return;}
     if(t.closest("[data-bvfin]")){bvSave();return;}
+    if(t.closest("[data-bvlat]")){bvLater();return;}
     if(t.closest("[data-bvsem]")){bvR.sem=(bvR.sem+1)%1e6;bvRender();return;}
     var o=t.closest("[data-bvk]");if(o){var k=o.dataset.bvk,v=o.dataset.bvv;
       if(typeof bvR[k]==="number"||k==="nivel"||k==="dias"||k==="min"||k==="comidas")v=+v;if(k==="polvo")v=v==="true";
