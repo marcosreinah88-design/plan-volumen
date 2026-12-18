@@ -44,6 +44,13 @@ function revisa(o){
         ["k","p","l","h"].forEach(function(c){t[c]+=x[c];});
       });
       ok(["k","p","l","h"].every(function(c){return t[c]===m.tot[c];}),tag+": total del menú no cuadra");
+      /* reglas de salud (18 dic 2026) */
+      ok(comidas.filter(function(x){return x.pr;}).length<=1,tag+": jamón en más de una comida del día");
+      if(m.tot.fi<D.GDI_FIB)ok(r.notas.some(function(x){return /fibra/.test(x);}),tag+": poca fibra sin aviso");
+      if(m.tot.fv<D.GDI_FV)ok(r.notas.some(function(x){return /fruta y verdura/.test(x);}),tag+": poca fruta y verdura sin aviso");
+      if(o.embarazo){var np=comidas.filter(function(x){return x.pes;}).length;
+        ok(i===0?np===0:np<=1&&!(m.des&&m.des.pes)&&!(m.pre&&m.pre.pes),tag+": embarazo con pescado de más");
+        ok(comidas.every(function(x){return !PL[x.id].crudo;}),tag+": embarazo con algo crudo");}
       if(Math.abs(m.tot.k-r.kcal)/r.kcal>D.GDI_TOL){fueraTol++;ok(r.notas.some(function(x){return /±5 %/.test(x);}),tag+": fuera de ±5 % sin aviso");}
       if(m.tot.p<r.p*0.9)ok(r.notas.some(function(x){return /proteína/.test(x);}),tag+": proteína baja sin aviso");
       ok(PL[m.com.id].c!=="cen"&&PL[m.cen.id].c!=="com",tag+": comida y cena cruzadas");
@@ -87,6 +94,9 @@ ok(mis<=tm*0.1,"comida y cena con la misma proteína en "+mis+" de "+tm+" menús
 var dist=0;for(var sm=0;sm<10;sm++){var rr=revisa(Object.assign({},base,{semilla:sm}));if(JSON.stringify(rr.menus)!==JSON.stringify(r1.menus))dist++;}
 ok(dist>=8,"otra semilla casi nunca cambia los menús ("+dist+" de 10)");
 
+/* embarazo con varias semillas y gustos de pescado: la regla se cumple igual */
+for(var se2=0;se2<30;se2++)revisa(Object.assign({},base,{objetivo:"mantener",embarazo:true,semilla:se2,gusta:["pes"]}));
+/* fibra y fruta/verdura no fallan por menú: algunos perfiles chicos no llegan; esos llevan nota */
 if(fallas.length){console.error("FALLAS ("+fallas.length+" de "+n+"):\n - "+fallas.join("\n - "));process.exit(1);}
 console.log("gen-dieta: "+corridas+" perfiles, "+n+" revisiones, todo bien. Con menú: "+conMenu+"; menús fuera de ±5 % (con aviso): "+fueraTol+".");
 console.log("Alergias sin plan completo (faltan platillos nuevos):\n  "+sinDes.join("\n  "));

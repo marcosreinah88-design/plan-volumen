@@ -17,6 +17,8 @@ Object.keys(P.ALIM).forEach(function(k){var a=P.ALIM[k];
   ok(a.p+a.l+a.h<=100.5,k+": más de 100 g de macros en 100 g");
   ok(a.al.every(function(x){return P.ALG[x];}),k+": alérgeno fuera de la lista");
   ok(typeof a.f==="string"&&a.f.length>4,k+": falta fuente");
+  ok(typeof a.fi==="number"&&a.fi>=0&&(a.g==="con"||a.fi<=15),k+": fibra (fi) falta o es rara");
+  ok(a.fi===0||a.g!=="res"&&a.g!=="ave"&&a.g!=="pes"&&a.g!=="hue"&&a.g!=="cdo",k+": un alimento animal no tiene fibra");
   /* kcal de Atwater (4/4/9) contra la tabla, ±12 % o ±15 kcal. Los condimentos (con) no: el chile en polvo es casi
      35 % fibra y la tabla la cuenta en carbohidratos. */
   if(a.g!=="con"){var at=4*a.p+4*a.h+9*a.l;ok(Math.abs(at-a.k)<=Math.max(15,0.12*a.k),k+": kcal no cuadran con sus macros ("+a.k+" vs "+Math.round(at)+")");}
