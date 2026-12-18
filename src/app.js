@@ -2963,8 +2963,9 @@ function mdStats(){
   /* bloque: 5 de 6 semanas ganadas; si hubo semanas en pausa, todas menos una de las que sí contaron (mínimo 3) */
   for(var b=0;b+6<=won.length;b+=6){var bw0=won.slice(b,b+6),val=bw0.filter(function(x){return x!==null;}).length,n=bw0.filter(function(x){return x===true;}).length,bend=addD(START,(b+6)*7-1);if(val>=3&&n>=Math.min(5,val-1)&&ddiff(bend,TODAY)<=0)v.blq++;}
   /* cuerpo */
-  v.pes=(getDoc("weights",{e:[]}).e||[]).length;
-  var TL=tanList();v.tan=Math.max(0,TL.length-1);
+  /* solo hasta TODAY (mdBack regresa el reloj para fechar medallas viejas) */
+  var tI=iso(TODAY);v.pes=(getDoc("weights",{e:[]}).e||[]).filter(function(r){return r[0]<=tI;}).length;
+  var TL=tanList().filter(function(x){return x.d<=tI;});v.tan=Math.max(0,TL.length-1);
   var lt=TL[TL.length-1],t0=TL[0];if(lt&&t0&&lt.d!==t0.d&&typeof lt.mm==="number"&&typeof t0.mm==="number")v.mus=Math.max(0,Math.round((lt.mm-t0.mm)*10)/10);
   return v;
 }
@@ -2974,28 +2975,62 @@ function mdTier(f,val){var t=-1;f[4].forEach(function(x,i){if(val>=x)t=i;});retu
 function mdNum(f,n){if(f[0]==="vol")return n>=1e6?fmt1.format(Math.round(n/1e5)/10)+" M":fmtI.format(Math.round(n/1000))+" mil";return f[0]==="mus"?fmt1.format(n):fmtI.format(n);}
 function mdGet(k){try{var x=JSON.parse(localStorage.getItem("pvmmd:"+k)||"null");return x&&typeof x==="object"&&!Array.isArray(x)?x:null;}catch(e){return null;}}
 function mdSet(k,o){try{localStorage.setItem("pvmmd:"+k,JSON.stringify(o));}catch(e){}}
-function mdSVG(t,icon){var col=t<0?"var(--line2)":"var(--md-"+MDT[t][0]+")";
-  return '<svg class="mdsvg" viewBox="0 0 48 56" aria-hidden="true"><path d="M15 2h7l4 14h-7z M26 2h7l-4 14h-7z" fill="'+(t<0?'var(--line)':'var(--md-rib)')+'"/>'+
+function mdSVG(t,icon,cl){var col=t<0?"var(--line2)":"var(--md-"+MDT[t][0]+")";
+  return '<svg class="mdsvg'+(cl?' '+cl:'')+'" viewBox="0 0 48 56" aria-hidden="true"><path d="M15 2h7l4 14h-7z M26 2h7l-4 14h-7z" fill="'+(t<0?'var(--line)':'var(--md-rib)')+'"/>'+
     '<circle cx="24" cy="33" r="19" fill="'+col+'"/><circle cx="24" cy="33" r="15" fill="none" stroke="'+(t<0?'var(--surface)':'rgba(255,255,255,.45)')+'" stroke-width="1.5"/>'+
     '<g transform="translate(14 23) scale(.8333)" fill="none" stroke="'+(t<0?'var(--faint)':'#1B1F23')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+ICON[icon]+'</g></svg>';}
+/* cuándo ganaste cada nivel (18 dic 2026, "no sé cuál fue la que me gané"): pvmmd:when = {id:[fecha bronce, plata, oro]}, solo en el equipo */
+function mdWhen(){var w=mdGet("when")||{},o={};Object.keys(w).forEach(function(k){var a=w[k];if(Array.isArray(a))o[k]=[0,1,2].map(function(i){return typeof a[i]==="string"&&/^\d{4}-\d\d-\d\d$/.test(a[i])?a[i]:null;});});return o;}
+/* medallas que ya tenías sin fecha: busca el primer día en que alcanzaste cada nivel (búsqueda binaria; el reloj se regresa un rato y se restablece) */
+function mdBack(v,W){var need=[];MDF.forEach(function(f){var t=mdTier(f,v[f[0]]);for(var i=0;i<=t;i++)if(!(W[f[0]]&&W[f[0]][i]))need.push([f,i]);});
+  if(!need.length)return false;
+  var T0=TODAY,memo={},n=ddiff(TODAY,START);if(n<0)return false;
+  var at=function(k){if(!(k in memo)){TODAY=addD(START,k);try{memo[k]=mdStats();}catch(e){memo[k]=null;}finally{TODAY=T0;}}return memo[k];};
+  need.forEach(function(q){var f=q[0],i=q[1],lo=0,hi=n,ok=function(k){var x=at(k);return !!x&&mdTier(f,x[f[0]])>=i;};
+    if(!W[f[0]])W[f[0]]=[null,null,null];
+    if(!ok(hi)){W[f[0]][i]=iso(TODAY);return;}
+    while(lo<hi){var m=(lo+hi)>>1;if(ok(m))hi=m;else lo=m+1;}
+    W[f[0]][i]=iso(addD(START,lo));});
+  return true;}
+var mdOpen=null;
+function mdAgo(dt){var n=ddiff(TODAY,fromIso(dt));return n<=0?"hoy":n===1?"ayer":"hace "+n+" días";}
+function mdNext(f,val,t){var nx=t<2?f[4][t+1]:null;return nx?{nx:nx,pr:Math.min(100,Math.round(val/nx*100)),tx:mdNum(f,val)+' de '+mdNum(f,nx)+' '+mdU(f,nx)+' para '+MDT[t+1][1].toLowerCase()}:null;}
 function renderMedallas(){var el=$("pgmed");if(!el)return;collectDays();
-  var v=mdStats(),nw=mdGet("new")||{},got=0,tot=MDF.length*3,h="";
-  MDF.forEach(function(f){got+=mdTier(f,v[f[0]])+1;});
+  var v=mdStats(),nw=mdGet("new")||{},W=mdWhen(),got=0,tot=MDF.length*3,h="",cnt=[0,0,0],won=[];
+  if(mdBack(v,W))mdSet("when",W);
+  MDF.forEach(function(f){var t=mdTier(f,v[f[0]]);got+=t+1;for(var i=0;i<=t;i++){cnt[i]++;won.push([f,i,(W[f[0]]||[])[i]||""]);}});
+  /* la más reciente primero; empate el mismo día: el nivel más alto */
+  won.sort(function(a,b){return a[2]<b[2]?1:a[2]>b[2]?-1:b[1]-a[1];});
+  /* "nueva" = el nivel más alto de esa medalla, ganado en los últimos 7 días */
+  var isNew=function(f,i){var d=(W[f[0]]||[])[i];return i===mdTier(f,v[f[0]])&&!!d&&ddiff(TODAY,fromIso(d))<7;};
   h+='<div class="sec-h"><h3 style="font-size:1.05rem">Medallas</h3><span class="r eyebrow">'+got+' de '+tot+'</span></div>';
-  h+='<div class="mdbar" role="progressbar" aria-label="Medallas ganadas" aria-valuemin="0" aria-valuemax="'+tot+'" aria-valuenow="'+got+'"><i style="width:'+pct(got,tot)+'%"></i></div>';
-  h+='<p class="small muted">Cada medalla tiene bronce, plata y oro. Salen de lo que ya marcas en la app: series, comidas, agua, creatina, peso y Tanita.</p>';
+  h+='<div class="mdsum" aria-label="'+cnt[2]+' de oro, '+cnt[1]+' de plata, '+cnt[0]+' de bronce">'+[2,1,0].map(function(i){return '<span><i class="'+MDT[i][0]+'"></i><b>'+cnt[i]+'</b> '+MDT[i][1].toLowerCase()+'</span>';}).join("")+'</div>';
+  /* la última que ganaste, grande */
+  var L=won[0];
+  if(L){var f=L[0],t=mdTier(f,v[f[0]]),nx=mdNext(f,v[f[0]],t);
+    h+='<div class="mdhero"><span class="eyebrow">Tu última medalla'+(isNew(f,L[1])?' <em class="mdnew in">nueva</em>':'')+'</span><div class="mdhr">'+mdSVG(L[1],f[3],"big")+
+      '<div><b class="mdhn">'+esc(f[2])+'</b><span class="mdl '+MDT[L[1]][0]+'">'+MDT[L[1]][1]+'</span>'+
+      '<small>'+(L[2]?'Ganada '+mdAgo(L[2])+' · '+fmtD(L[2]):'Ganada antes')+'</small></div></div>'+
+      (nx?'<div class="mdp"><i style="width:'+nx.pr+'%"></i></div><small class="mdnx">'+nx.tx+'</small>':'<small class="mdnx">Ya tienes el oro.</small>')+'</div>';
+    var more=won.slice(1).filter(function(x){return isNew(x[0],x[1]);});
+    if(more.length)h+='<p class="small muted mdalso">También esta semana: '+more.slice(0,3).map(function(x){return esc(x[0][2])+' ('+MDT[x[1]][1].toLowerCase()+')';}).join(", ")+(more.length>3?' y '+(more.length-3)+' más':'')+'.</p>';
+  }else{var best=null;MDF.forEach(function(f){var p=v[f[0]]/f[4][0];if(!best||p>best[1])best=[f,p];});
+    if(best){var bf=best[0],bn=mdNext(bf,v[bf[0]],-1);h+='<div class="mdhero"><span class="eyebrow">Aún no tienes medallas</span><div class="mdhr">'+mdSVG(-1,bf[3],"big")+'<div><b class="mdhn">La más cercana: '+esc(bf[2])+'</b><small>'+bn.tx+'</small></div></div><div class="mdp"><i style="width:'+bn.pr+'%"></i></div></div>';}}
+  /* todas, chiquitas; un toque abre el detalle */
   MDG.forEach(function(g){var fs=MDF.filter(function(f){return f[1]===g[0];});
     h+='<h4 class="mdg">'+g[1]+'</h4><div class="mdgrid">';
-    fs.forEach(function(f){var val=v[f[0]],t=mdTier(f,val),nx=t<2?f[4][t+1]:null,isN=nw[f[0]]!=null;
-      var lbl=t<0?'Sin ganar':MDT[t][1],pr=nx?Math.min(100,Math.round(val/nx*100)):100;
-      h+='<div class="md'+(t<0?' off':'')+(isN?' nw':'')+'" role="group" aria-label="'+esc(f[2])+': '+lbl+', '+mdNum(f,val)+' '+f[5]+'">'+mdSVG(t,f[3])+
-        '<div class="mdt"><b>'+esc(f[2])+(isN?' <em>nueva</em>':'')+'</b><span class="mdl'+(t<0?'':' '+MDT[t][0])+'">'+lbl+'</span>'+
-        '<div class="mdp"><i style="width:'+pr+'%"></i></div><small>'+(nx?mdNum(f,val)+' de '+mdNum(f,nx)+' '+mdU(f,nx)+' para '+MDT[t+1][1].toLowerCase():'Completa · '+mdNum(f,val)+' '+f[5])+'</small>'+
-        '<small class="mdd">'+f[6]+'</small><span class="mdpips" aria-hidden="true">'+[0,1,2].map(function(i){return '<i class="'+(i<=t?MDT[i][0]:'')+'"></i>';}).join("")+'</span></div></div>';});
+    fs.forEach(function(f){var val=v[f[0]],t=mdTier(f,val),nwT=t>=0&&isNew(f,t),op=mdOpen===f[0],lbl=t<0?'Sin ganar':MDT[t][1];
+      h+='<button type="button" class="md'+(t<0?' off':'')+(nwT?' nw':'')+(op?' on':'')+'" data-md="'+f[0]+'" aria-expanded="'+op+'" aria-label="'+esc(f[2])+': '+lbl+(nwT?', nueva':'')+'">'+
+        (nwT?'<em class="mdnew" aria-hidden="true">nueva</em>':'')+mdSVG(t,f[3])+'<b>'+esc(f[2])+'</b><span class="mdl'+(t<0?'':' '+MDT[t][0])+'">'+lbl+'</span></button>';
+      if(op){var nx=mdNext(f,val,t),wd=W[f[0]]||[];
+        h+='<div class="mddet">'+'<p class="small">'+f[6]+'</p>'+
+          (nx?'<div class="mdp"><i style="width:'+nx.pr+'%"></i></div><small>'+nx.tx+'</small>':'<small>Completa · '+mdNum(f,val)+' '+f[5]+'</small>')+
+          '<ul class="mdlv">'+[0,1,2].map(function(i){return '<li class="'+(i<=t?MDT[i][0]:'no')+'"><i></i><span>'+MDT[i][1]+' · '+mdNum(f,f[4][i])+' '+mdU(f,f[4][i])+'</span><span>'+(i<=t?(wd[i]?fmtD(wd[i]):'ganada'):'')+'</span></li>';}).join("")+'</ul></div>';}});
     h+='</div>';});
   el.innerHTML=h;
   if(Object.keys(nw).length){mdSet("new",{});mdDot();}
 }
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#pgmed [data-md]");if(!b)return;mdOpen=mdOpen===b.dataset.md?null:b.dataset.md;renderMedallas();var n=document.querySelector('#pgmed [data-md="'+b.dataset.md+'"]');if(n)n.focus({preventScroll:true});});
 function mdNew(){return !!Object.keys(mdGet("new")||{}).length;}
 function mdDot(){var on=mdNew(),b=document.querySelector('#pgseg [data-pg="med"]');if(b)b.classList.toggle("dot",on);var m=$("masdot");if(m)m.hidden=!on;}
 /* revisa si ganaste algo nuevo y avisa con un toast */
@@ -3003,8 +3038,11 @@ var mdT=0;
 function mdSoon(){clearTimeout(mdT);mdT=setTimeout(mdCheck,1800);}
 function mdCheck(){var v;try{v=mdStats();}catch(e){return;}
   var had=mdGet("got"),first=!had,got=had||{},nw=mdGet("new")||{},fresh=[];
-  MDF.forEach(function(f){var t=mdTier(f,v[f[0]]),p=got[f[0]]!=null?got[f[0]]:-1;if(t>p){fresh.push([f,t]);nw[f[0]]=t;}got[f[0]]=Math.max(t,p);});
-  mdSet("got",got);
+  var W=mdWhen(),wc=false;
+  MDF.forEach(function(f){var t=mdTier(f,v[f[0]]),p=got[f[0]]!=null?got[f[0]]:-1;if(t>p){fresh.push([f,t]);nw[f[0]]=t;
+    /* la primera vez no sabemos la fecha: la busca mdBack() al abrir Medallas */
+    if(!first){if(!W[f[0]])W[f[0]]=[null,null,null];for(var i=Math.max(0,p+1);i<=t;i++)if(!W[f[0]][i]){W[f[0]][i]=iso(TODAY);wc=true;}}}got[f[0]]=Math.max(t,p);});
+  mdSet("got",got);if(wc)mdSet("when",W);
   if(!fresh.length){mdDot();return;}
   mdSet("new",nw);mdDot();
   if(view==="progreso"&&pgSeg==="med"){renderMedallas();}
