@@ -2949,6 +2949,7 @@ function renderAjustes(){
     h+=grp("Tus datos");
     h+=ajRow("Sincronización",ghOn()?"Conectada":"Apagada",ghCard(true));
     h+='<div class="card" id="pgbk" style="display:grid;gap:10px"></div>';
+    h+=lgAjHTML();                                                               // fase 3: aviso de privacidad y términos
     h+=brHTML();                                                                 // fase 3: borrar mis datos (solo perfiles de la bienvenida)
     h+=grp("Más");
     if(tanIA())h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso → Cuerpo → <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
@@ -3229,7 +3230,7 @@ window.addEventListener("scroll",dtipHide,{passive:true});
 $("pgdias").addEventListener("click",function(e){if(e.target.closest("[data-dall]")){diasAll=!diasAll;renderDias();return;}var c=e.target.closest(".dc[data-d]");if(c){if(dtipEl===c)dtipHide();else dtipShow(c);return;}var b=e.target.closest("[data-ds]");if(!b)return;diasSeg=b.dataset.ds;try{localStorage.setItem("pvm:diasseg",diasSeg);}catch(er){}renderDias();});
 if(modeOf(TODAY)==="sup")wsel="sup";if(dayRK(TODAY))wsel=dayRK(TODAY);
 renderAll();show(started?"entreno":"hoy");
-if(bvNeed())bvOpen();
+if(bvNeed())bvOpen();else lgRevisa();                                          // fase 3: re-aceptar si cambió el aviso
 connect();
 ghBoot().then(function(){ghWipeCheck();if(ghOn()){ghPersist();ghSync();}if(view==="ajustes")renderAjustes();});
 setTimeout(mdCheck,2500);
