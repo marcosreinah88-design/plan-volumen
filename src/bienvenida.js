@@ -9,7 +9,7 @@
    "bajar grasa". Al terminar se guarda el perfil (RUT de genRutina, DIETA de genDieta y BV con las respuestas, sin las
    respuestas de salud: solo si hubo "sí") y la app se recarga para leerlo. Nada sale del equipo salvo la sincronización cifrada.
    ===== */
-var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null};
+var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false};
 var BVN=["Inicio","Edad","Seguridad","Tú","Objetivo","Entreno","Comida","Tu relación con la comida","Tu plan"];
 /* PAR-Q+ 2025, preguntas generales (traducción propia; el original está en eparmedx.com) */
 var BVPARQ=["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?",
@@ -43,7 +43,7 @@ function bvNum(k,lab,min,max,step){return '<label class="bvf"><span>'+lab+'</spa
 
 /* ¿puede pasar a la siguiente pantalla? devuelve el texto de lo que falta */
 function bvFalta(){
-  if(bvP===1){var e=bvEdad();if(e==null)return "Pon tu fecha de nacimiento.";if(e<18)return "";if(!bvR.aviso)return "Marca que entendiste el aviso.";}
+  if(bvP===1){var e=bvEdad();if(e==null)return "Pon tu fecha de nacimiento.";if(e<18)return "";if(!bvR.lgT||!bvR.lgP)return "Marca las dos casillas para seguir.";}
   if(bvP===2&&bvR.parq.length<BVPARQ.length||bvP===2&&bvR.parq.some(function(x){return x==null;}))return "Contesta las 7 preguntas.";
   if(bvP===3){if(!bvR.sexo)return "Elige sexo.";if(!(bvR.peso>=35&&bvR.peso<=250))return "Pon tu peso en kg (35–250).";
     if(!(bvR.estatura>=130&&bvR.estatura<=220))return "Pon tu estatura en cm (130–220).";if(bvR.nivel==null)return "Elige cuánto has entrenado.";}
@@ -67,7 +67,7 @@ function bvHTML(){
     '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div>';
   if(bvP===1){e=bvEdad();h='<h2>Tu edad</h2><label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>'+
     (e!=null&&e<18?'<p class="alert">La app es solo para mayores de 18 años.</p>':
-    '<label class="bvc"><input type="checkbox" data-bvck="aviso"'+(bvR.aviso?' checked':'')+'> Entiendo que es una app educativa: no sustituye a un médico, nutriólogo ni entrenador.</label>');}
+    lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg"));}
   if(bvP===2){h='<h2>Antes de entrenar</h2><p class="small muted">Cuestionario PAR-Q+ (2025). Si contestas sí a alguna, pide el visto bueno de tu médico.</p>'+
     BVPARQ.map(function(q,i){return bvYN("parq",i);}).join("")+
     (bvSi(bvR.parq)?'<p class="alert">Contestaste sí a alguna: tu rutina sale cuando marques que ya tienes el visto bueno de tu médico. Tu plan de comida sí sale.</p>'+
@@ -136,6 +136,7 @@ function bvSave(){
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
   p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0,salud:P.die.porSalud?1:0};
   sput("perfil",{p:p});
+  lgSave();                                                                       // constancia del consentimiento (versión y fecha)
   try{localStorage.setItem(BVK,"ok");}catch(e){}
   location.reload();}
 
@@ -144,7 +145,7 @@ var BVRK=["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extr
 function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach(function(k){var v=o[k];if(v==null)return;
     if(Array.isArray(bvR[k])){if(Array.isArray(v))bvR[k]=v.filter(function(x){return typeof x==="string";});}else bvR[k]=v;});
   if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
-  bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.aviso=false;bvP=1;bvOpen();}
+  bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=false;bvR.lgP=false;bvP=1;bvOpen();}
 (function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){if(e.target.closest("[data-bvre]"))bvRehacer();});})();
 (function(){var b=$("bv");if(!b)return;
   b.addEventListener("click",function(e){var t=e.target;
@@ -160,6 +161,7 @@ function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach
     var sl=t.closest("[data-bvsal]");if(sl){bvR.salud=+sl.dataset.bvsal;var y3=b.scrollTop;bvRender();b.scrollTop=y3;return;}
     var yn=t.closest("[data-bvyn]");if(yn){bvR[yn.dataset.bvyn][+yn.dataset.i]=+yn.dataset.v;var y2=b.scrollTop;bvRender();b.scrollTop=y2;return;}});
   b.addEventListener("change",function(e){var t=e.target;
+    if(t.dataset.bvlg){bvR[t.dataset.bvlg==="t"?"lgT":"lgP"]=t.checked;return;}
     if(t.dataset.bvck){bvR[t.dataset.bvck]=t.checked;var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
     if(t.dataset.bvn){var k=t.dataset.bvn;bvR[k]=k==="nac"?t.value:(t.value===""?null:+t.value);if(k==="nac"){bvRender();}}});
   b.addEventListener("input",function(e){var t=e.target;if(t.dataset.bvn&&t.dataset.bvn!=="nac")bvR[t.dataset.bvn]=t.value===""?null:+t.value;});
