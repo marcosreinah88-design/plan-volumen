@@ -31,7 +31,14 @@
 var GDI_ACT=[1.2,1.2,1.375,1.375,1.55,1.55,1.725];
 var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05,GDI_K=[5,4,12],GDI_FIB=25,GDI_FV=400;
 
+/* Fase 3 (18 dic 2026, decidido por Marcos): con enfermedad del riñón, diabetes, presión alta u otra de ese tipo (hígado,
+   corazón, otra con dieta indicada por su médico) NO hay plan de comida: o.salud = true → sin menús ni números. Una dieta
+   general puede dañar: en enfermedad renal crónica se limita la proteína (~0.8 g/kg, KDIGO 2024) y aquí damos 1.6–2.2 g/kg;
+   en diabetes con insulina o sulfonilureas cambiar calorías y carbohidratos puede bajar el azúcar (ADA, Standards of Care 2025,
+   terapia nutricional individual con nutriólogo); en presión alta la dieta va con su tratamiento (sodio, DASH; AHA/ACC 2017). */
+var GDI_SALUD="Con una enfermedad así, tu plan de comida lo debe hacer tu médico o un nutriólogo con cédula: un plan general podría hacerte daño.";
 function genDieta(o,BP){
+  if(o&&o.salud)return {bmr:0,get:0,kcal:0,p:0,l:0,h:0,ritmo:0,sinNumeros:true,porSalud:true,objetivo:"mantener",notas:[],menus:[],faltan:[]};
   BP=BP||(typeof PLAT!=="undefined"?{PLAT:PLAT,ALIM:ALIM,platMac:platMac,platOk:platOk}:null);
   var notas=[];
   var peso=+o.peso,cm=+o.estatura,edad=+o.edad,h=o.sexo==="m";
