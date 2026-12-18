@@ -1417,3 +1417,8 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .cjop{display:flex;gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:14px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
 .cjop img{width:72px;height:54px;object-fit:cover;border-radius:8px;flex:none;background:var(--line2)}
 .cjop span{display:grid;gap:2px}.cjop small{color:var(--muted);font-size:.8rem}
+/* rutina en pausa por el PAR-Q+ (Entreno, norutHTML) */
+.norut{display:grid;gap:12px}
+.norut h2{margin:0;font-size:1.15rem}
+.norut p{margin:0}
+.norut .btn[disabled]{opacity:.5;cursor:not-allowed}
