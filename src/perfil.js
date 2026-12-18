@@ -302,7 +302,9 @@ var PERFIL0={
  "PDINS": [],
  "RUT": null,
  "DIETA": null,
- "BV": null
+ "BV": null,
+ "RUTH": [],
+ "DIETAH": []
 };
 var PFTAG={b:1,i:1,em:1,strong:1,small:1,p:1,div:1,span:1,section:1,h2:1,h3:1,h4:1,ul:1,ol:1,li:1,a:1,br:1,table:1,thead:1,tbody:1,tr:1,th:1,td:1,sup:1,sub:1};
 function pfEsc(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}

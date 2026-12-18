@@ -1116,6 +1116,7 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .intl li span{color:var(--muted)}
 .intro[hidden]{display:none}
 .intro .btn{justify-self:start}
+.intro .actb{display:flex;flex-wrap:wrap;gap:8px}
 .fsum{flex:1;min-width:0}
 
 /* ===== rediseño simple (14 dic 2026): Más, bienvenida, resumen del día, Ahora toca ===== */
