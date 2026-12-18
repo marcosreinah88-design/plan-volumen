@@ -307,16 +307,6 @@ function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach
   if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
   bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=false;bvR.lgP=false;bvR.sigue=false;bvR.edad0=null;bvR.parqG=false;bvP=1;bvOpen();}
 (function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){if(e.target.closest("[data-bvre]"))bvRehacer();});})();
-/* Rutina en pausa por el PAR-Q+ (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
-   respuestas guardadas (BV.r), desde el lunes de esta semana, y BV.parq pasa a 0. La dieta y lo demás no cambian. */
-function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function(v){return Array.isArray(v)?v.filter(function(x){return typeof x==="string";}):[];};
-  var rut=genRutina({dias:o.dias||3,min:o.min||60,nivel:o.nivel==null?0:o.nivel,lugar:o.lugar||"gym",extra:A(o.extra),zonas:A(o.zonas),no:A(o.no),enfasis:o.enfasis||null,
-    desde:iso(mondayOf(TODAY)),semilla:typeof o.sem==="number"&&isFinite(o.sem)?o.sem:Math.floor(Math.random()*1e6)});
-  var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.BV)return;
-  p.RUT=rut;p.BV.parq=0;sput("perfil",{p:p});location.reload();}
-(function(){var v=$("v-entreno");if(!v)return;
-  v.addEventListener("change",function(e){if(e.target.id==="norutck"){var b=v.querySelector("[data-norut]");if(b)b.disabled=!e.target.checked;}});
-  v.addEventListener("click",function(e){var b=e.target.closest("[data-norut]");if(!b||b.disabled)return;var c=$("norutck");if(c&&c.checked)norutVb();});})();
 (function(){var b=$("bv");if(!b)return;
   b.addEventListener("click",function(e){var t=e.target;
     if(t.closest("[data-bvya]")){try{localStorage.setItem(BVK,"ya");}catch(er){}bvClose();show("ajustes");toast("Conecta tu sincronización o carga tu respaldo en Ajustes.");return;}
@@ -347,3 +337,13 @@ function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function
   b.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.gq){e.preventDefault();bvR.gq=e.target.value;bvGBusca();bvKeep();}});
   b.addEventListener("input",function(e){var t=e.target;if(t.dataset.gq){bvR.gq=t.value;return;}if(t.dataset.bvn&&t.dataset.bvn!=="nac")bvR[t.dataset.bvn]=t.value===""?null:+t.value;});
 })();
+/* Rutina en pausa por el PAR-Q+ (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
+   respuestas guardadas (BV.r), desde el lunes de esta semana, y BV.parq pasa a 0. La dieta y lo demás no cambian. */
+function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function(v){return Array.isArray(v)?v.filter(function(x){return typeof x==="string";}):[];};
+  var rut=genRutina({dias:o.dias||3,min:o.min||60,nivel:o.nivel==null?0:o.nivel,lugar:o.lugar||"gym",extra:A(o.extra),zonas:A(o.zonas),no:A(o.no),enfasis:o.enfasis||null,
+    desde:iso(mondayOf(TODAY)),semilla:typeof o.sem==="number"&&isFinite(o.sem)?o.sem:Math.floor(Math.random()*1e6)});
+  var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.BV)return;
+  p.RUT=rut;p.BV.parq=0;sput("perfil",{p:p});location.reload();}
+(function(){var v=$("v-entreno");if(!v)return;
+  v.addEventListener("change",function(e){if(e.target.id==="norutck"){var b=v.querySelector("[data-norut]");if(b)b.disabled=!e.target.checked;}});
+  v.addEventListener("click",function(e){var b=e.target.closest("[data-norut]");if(!b||b.disabled)return;var c=$("norutck");if(c&&c.checked)norutVb();});})();
