@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-lOp4WAQi2w0sAJnPeduAzNclzUiMOECN0JiFJd6U93o=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-PAGQBpcIWiY4EMglRsO2uta/L7tfoi9WehouOliUng4=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1981,6 +1981,8 @@ if(typeof module!=="undefined")module.exports={EJX:EJX,EJEQ:EJEQ,EJZN:EJZN,ejPue
    Sale de la auditoría de macros de Marcos (13 dic 2026, Excel SMAE "SMAE-plan-volumen.xlsx", hojas Auditoría y Gramos):
    mismos gramos (peso crudo o seco) y mismas fuentes (SMAE, USDA SR y etiquetas). Sus menús no cambian.
    - ALIM: alimentos por 100 g. k kcal, p proteína, l grasa (lípidos), h carbohidratos, g grupo, f fuente.
+     fi: fibra en g (18 dic 2026, valores de USDA SR Legacy del mismo alimento o el más parecido; en empacados, su análogo de USDA).
+     pr:1 = carne procesada (jamón): las Guías Alimentarias para la población mexicana 2023 piden comer menos.
      g: cer cereales y tubérculos, leg leguminosas, ver verduras, fru frutas, lac lácteos, res carne de res, ave pollo y pavo,
         pes pescado, hue huevo, cdo cerdo, gra grasas, azu azúcares, con condimentos, sup suplemento.
      al: alérgenos de la lista de la NOM-051 (ALG). et:1 = producto empacado: su receta cambia por marca, así que si alguien
@@ -1991,92 +1993,93 @@ if(typeof module!=="undefined")module.exports={EJX:EJX,EJEQ:EJEQ,EJZN:EJZN,ejPue
    - pub:1 (17 dic 2026, aprobado por Marcos: "basta con que cite fuente y pase pruebas"): platillos para otros usuarios.
      Recetas mexicanas comunes, en peso crudo o seco. No hay auditoría ni menú de Marcos: sus macros salen de ALIM, donde cada
      alimento cita su fuente (USDA SR Legacy, SMAE o etiqueta). Pueden llevar lo que Marcos no come (huevo, aguacate, etc.);
-     su plan no los usa (él sigue con N2 de diet.js). Sin c: sirven para comida o cena.
+     su plan no los usa (él sigue con N2 de diet.js). Sin c: sirven para comida o cena. crudo:1 = pescado o carne sin cocer
+     (no sale en embarazo).
    ===== */
 var ALG={gluten:"gluten (trigo, avena, cebada, centeno)",crustaceos:"crustáceos",huevo:"huevo",pescado:"pescado",cacahuate:"cacahuate",soya:"soya",leche:"leche",nueces:"nueces",sulfitos:"sulfitos"};
 var ALIM={
- "leche":{n:"Leche descremada",g:"lac",k:39.6,p:3.8,l:0.8,h:5.0,al:["leche"],f:"SMAE leche descremada 1 taza=240 ml: 95 kcal 9P 2L 12HC"},
- "yogur-griego":{n:"Yogur griego natural sin azúcar",g:"lac",k:59.0,p:10.2,l:0.4,h:3.6,al:["leche"],f:"USDA SR 01256 yogur griego natural descremado"},
- "platano":{n:"Plátano",g:"fru",k:89.0,p:1.1,l:0.3,h:22.9,al:[],f:"USDA SR 09040; mediano 118 g"},
- "avena":{n:"Avena en hojuela",g:"cer",k:379.0,p:13.2,l:6.5,h:67.7,al:["gluten"],f:"USDA SR 08120"},
- "crema-cacahuate":{n:"Crema de cacahuate natural",g:"gra",k:587.8,p:25.0,l:50.3,h:19.7,al:["cacahuate"],f:"USDA SR 16098 crema de cacahuate"},
- "miel":{n:"Miel",g:"azu",k:304.3,p:0.0,l:0.0,h:82.1,al:[],f:"USDA SR 19296; 1 cdita 7 g"},
- "proteina-polvo":{n:"Proteína en polvo de suero (1 scoop)",g:"sup",k:322.6,p:80.6,l:1.6,h:0.0,al:["leche"],et:1,f:"Etiqueta Isopure Zero Carb: scoop 31 g = 100 kcal, 25 P"},
- "pan-integral":{n:"Pan integral de caja",g:"cer",k:203.1,p:10.7,l:1.7,h:36.9,al:["gluten"],et:1,f:"Etiqueta Bimbo integral (OFF 7501030467090); rebanada 27.75 g"},
- "pan-tostado":{n:"Pan tostado",g:"cer",k:401.0,p:11.1,l:7.6,h:72.1,al:["gluten"],et:1,f:"Etiqueta Bimbo pan tostado (OFF 7501000111800)"},
- "cacahuate":{n:"Cacahuates",g:"gra",k:500.0,p:21.4,l:35.7,h:21.4,al:["cacahuate"],f:"SMAE: 14 cacahuates = 70 kcal 3P 5L 3HC (≈14 g)"},
- "res-molida":{n:"Res molida 90/10 (cruda)",g:"res",k:176.0,p:20.0,l:10.0,h:0.0,al:[],f:"USDA SR 23557 res molida 90/10 cruda"},
- "frijol":{n:"Frijol cocido",g:"leg",k:143.0,p:9.0,l:0.7,h:26.2,al:[],f:"USDA SR 16043 frijol pinto cocido; ½ taza 86 g"},
- "jitomate-lata":{n:"Jitomate triturado de lata",g:"ver",k:32.0,p:1.7,l:0.3,h:7.3,al:[],f:"USDA SR jitomate triturado enlatado"},
- "cebolla":{n:"Cebolla",g:"ver",k:40.0,p:1.1,l:0.0,h:9.4,al:[],f:"USDA SR 11282; mediana 110 g"},
- "pimiento":{n:"Pimiento",g:"ver",k:20.0,p:0.9,l:0.3,h:4.7,al:[],f:"USDA SR 11333; mediano 119 g"},
- "aceite":{n:"Aceite vegetal",g:"gra",k:884.5,p:0.0,l:100.0,h:0.0,al:[],f:"USDA SR; 1 cdita 4.5 g, 1 cda 13.6 g"},
- "chile-polvo":{n:"Chile en polvo",g:"con",k:282.5,p:12.5,l:15.0,h:50.0,al:[],f:"USDA SR 02009; 1 cda 8 g"},
- "arroz":{n:"Arroz (peso crudo)",g:"cer",k:365.0,p:7.1,l:0.6,h:79.9,al:[],f:"USDA SR 20444 arroz blanco crudo"},
- "tortilla-harina":{n:"Tortilla de harina chica",g:"cer",k:305.1,p:7.7,l:10.6,h:44.7,al:["gluten"],et:1,f:"Etiqueta Tía Rosa tortillinas (OFF 7501000111251); 25.5 g c/u"},
- "queso-oaxaca":{n:"Queso Oaxaca",g:"lac",k:286.0,p:24.0,l:20.0,h:1.4,al:["leche"],f:"Profeco 2012, queso Oaxaca Lala"},
- "jamon-pavo":{n:"Jamón de pavo",g:"ave",k:91.0,p:12.0,l:2.2,h:5.6,al:[],et:1,f:"Etiqueta FUD pavo virginia (OFF 7501040005831)"},
- "champinon":{n:"Champiñones",g:"ver",k:22.0,p:3.1,l:0.4,h:3.2,al:[],f:"USDA SR 11260"},
- "manzana":{n:"Manzana",g:"fru",k:52.0,p:0.3,l:0.2,h:13.8,al:[],f:"USDA SR 09003; mediana 182 g"},
- "pasta":{n:"Pasta (peso seco)",g:"cer",k:371.0,p:13.1,l:1.5,h:74.7,al:["gluten"],f:"USDA SR 20120 pasta seca"},
- "calabacita":{n:"Calabacita",g:"ver",k:17.0,p:1.2,l:0.3,h:3.1,al:[],f:"USDA SR 11477; mediana 196 g"},
- "parmesano":{n:"Queso parmesano rallado",g:"lac",k:420.0,p:28.0,l:28.0,h:14.0,al:["leche"],f:"USDA SR 01032 parmesano rallado; 1 cda 5 g"},
- "pan-hamburguesa":{n:"Pan de hamburguesa",g:"cer",k:261.2,p:9.4,l:4.6,h:47.5,al:["gluten"],et:1,f:"Etiqueta Bimbo Bimbollos (OFF 7501000111602); 56 g c/u"},
- "queso-amarillo":{n:"Queso amarillo",g:"lac",k:302.0,p:15.3,l:24.0,h:6.0,al:["leche"],et:1,f:"Etiqueta Lala americano (OFF 7501020537499), kcal por Atwater"},
- "jitomate":{n:"Jitomate",g:"ver",k:18.0,p:0.9,l:0.2,h:3.9,al:[],f:"USDA SR 11529; mediano 123 g"},
- "papa":{n:"Papa (cruda)",g:"cer",k:77.0,p:2.0,l:0.1,h:17.5,al:[],f:"USDA SR 11352 papa cruda con cáscara"},
- "pechuga":{n:"Pechuga de pollo (cruda)",g:"ave",k:120.0,p:22.5,l:2.6,h:0.0,al:[],f:"USDA SR 05062 pechuga sin piel cruda"},
- "salsa-soya":{n:"Salsa de soya",g:"con",k:53.1,p:8.1,l:0.6,h:5.0,al:["soya", "gluten"],et:1,f:"USDA SR 16124; 1 cda 16 g"},
- "maicena":{n:"Fécula de maíz",g:"cer",k:381.5,p:0.0,l:0.0,h:92.6,al:[],f:"USDA SR 20027; 1 cdita 2.7 g"},
- "brocoli":{n:"Brócoli",g:"ver",k:34.0,p:2.9,l:0.3,h:6.6,al:[],f:"USDA SR 11090; 1 taza 91 g"},
- "atun":{n:"Atún en agua, escurrido",g:"pes",k:116.0,p:25.5,l:0.8,h:0.0,al:["pescado"],f:"USDA SR 15121 atún en agua escurrido"},
- "pollo-cocido":{n:"Pollo cocido",g:"ave",k:165.1,p:31.1,l:3.6,h:0.0,al:[],f:"USDA SR 05064 pechuga cocida"},
- "tortilla-maiz":{n:"Tortilla de maíz",g:"cer",k:218.0,p:5.7,l:2.9,h:44.7,al:[],f:"USDA SR 18363; 30 g c/u (1 eq SMAE)"},
- "verdura":{n:"Verdura cocida",g:"ver",k:25.0,p:2.0,l:0.0,h:4.0,al:[],f:"SMAE verdura 1 eq"},
- "queso-panela":{n:"Queso panela",g:"lac",k:260.0,p:18.0,l:20.0,h:2.0,al:["leche"],f:"Etiqueta Lala panela (OFF 7501020552652)"},
- "tostada":{n:"Tostada horneada de maíz",g:"cer",k:358.0,p:7.5,l:5.0,h:71.7,al:[],et:1,f:"Etiqueta Sanissimo horneada (OFF 0658480001514); 12 g c/u"},
- "bistec":{n:"Bistec de res magro (crudo)",g:"res",k:116.0,p:23.6,l:2.4,h:0.0,al:[],f:"USDA SR top round magro crudo"},
- "bolillo":{n:"Bolillo",g:"cer",k:293.0,p:9.9,l:4.3,h:52.7,al:["gluten"],f:"USDA SR 18350 pan duro tipo bolillo"},
- "frijol-refrito":{n:"Frijol refrito",g:"leg",k:90.0,p:5.0,l:2.0,h:13.6,al:[],et:1,f:"USDA SR 16357 frijol refrito enlatado; ½ taza 126 g"},
- "mozzarella":{n:"Queso mozzarella",g:"lac",k:254.0,p:24.3,l:16.0,h:2.7,al:["leche"],f:"USDA SR 01028 mozzarella semidescremada"},
- "salmon":{n:"Salmón (crudo)",g:"pes",k:208.0,p:20.4,l:13.4,h:0.0,al:["pescado"],f:"USDA SR 15236 salmón de granja crudo"},
+ "leche":{n:"Leche descremada",g:"lac",k:39.6,p:3.8,l:0.8,h:5.0,fi:0,al:["leche"],f:"SMAE leche descremada 1 taza=240 ml: 95 kcal 9P 2L 12HC"},
+ "yogur-griego":{n:"Yogur griego natural sin azúcar",g:"lac",k:59.0,p:10.2,l:0.4,h:3.6,fi:0,al:["leche"],f:"USDA SR 01256 yogur griego natural descremado"},
+ "platano":{n:"Plátano",g:"fru",k:89.0,p:1.1,l:0.3,h:22.9,fi:2.6,al:[],f:"USDA SR 09040; mediano 118 g"},
+ "avena":{n:"Avena en hojuela",g:"cer",k:379.0,p:13.2,l:6.5,h:67.7,fi:10.1,al:["gluten"],f:"USDA SR 08120"},
+ "crema-cacahuate":{n:"Crema de cacahuate natural",g:"gra",k:587.8,p:25.0,l:50.3,h:19.7,fi:6.0,al:["cacahuate"],f:"USDA SR 16098 crema de cacahuate"},
+ "miel":{n:"Miel",g:"azu",k:304.3,p:0.0,l:0.0,h:82.1,fi:0.2,al:[],f:"USDA SR 19296; 1 cdita 7 g"},
+ "proteina-polvo":{n:"Proteína en polvo de suero (1 scoop)",g:"sup",k:322.6,p:80.6,l:1.6,h:0.0,fi:0,al:["leche"],et:1,f:"Etiqueta Isopure Zero Carb: scoop 31 g = 100 kcal, 25 P"},
+ "pan-integral":{n:"Pan integral de caja",g:"cer",k:203.1,p:10.7,l:1.7,h:36.9,fi:6.0,al:["gluten"],et:1,f:"Etiqueta Bimbo integral (OFF 7501030467090); rebanada 27.75 g"},
+ "pan-tostado":{n:"Pan tostado",g:"cer",k:401.0,p:11.1,l:7.6,h:72.1,fi:3.0,al:["gluten"],et:1,f:"Etiqueta Bimbo pan tostado (OFF 7501000111800)"},
+ "cacahuate":{n:"Cacahuates",g:"gra",k:500.0,p:21.4,l:35.7,h:21.4,fi:8.5,al:["cacahuate"],f:"SMAE: 14 cacahuates = 70 kcal 3P 5L 3HC (≈14 g)"},
+ "res-molida":{n:"Res molida 90/10 (cruda)",g:"res",k:176.0,p:20.0,l:10.0,h:0.0,fi:0,al:[],f:"USDA SR 23557 res molida 90/10 cruda"},
+ "frijol":{n:"Frijol cocido",g:"leg",k:143.0,p:9.0,l:0.7,h:26.2,fi:9.0,al:[],f:"USDA SR 16043 frijol pinto cocido; ½ taza 86 g"},
+ "jitomate-lata":{n:"Jitomate triturado de lata",g:"ver",k:32.0,p:1.7,l:0.3,h:7.3,fi:1.9,al:[],f:"USDA SR jitomate triturado enlatado"},
+ "cebolla":{n:"Cebolla",g:"ver",k:40.0,p:1.1,l:0.0,h:9.4,fi:1.7,al:[],f:"USDA SR 11282; mediana 110 g"},
+ "pimiento":{n:"Pimiento",g:"ver",k:20.0,p:0.9,l:0.3,h:4.7,fi:1.7,al:[],f:"USDA SR 11333; mediano 119 g"},
+ "aceite":{n:"Aceite vegetal",g:"gra",k:884.5,p:0.0,l:100.0,h:0.0,fi:0,al:[],f:"USDA SR; 1 cdita 4.5 g, 1 cda 13.6 g"},
+ "chile-polvo":{n:"Chile en polvo",g:"con",k:282.5,p:12.5,l:15.0,h:50.0,fi:34.8,al:[],f:"USDA SR 02009; 1 cda 8 g"},
+ "arroz":{n:"Arroz (peso crudo)",g:"cer",k:365.0,p:7.1,l:0.6,h:79.9,fi:1.3,al:[],f:"USDA SR 20444 arroz blanco crudo"},
+ "tortilla-harina":{n:"Tortilla de harina chica",g:"cer",k:305.1,p:7.7,l:10.6,h:44.7,fi:2.4,al:["gluten"],et:1,f:"Etiqueta Tía Rosa tortillinas (OFF 7501000111251); 25.5 g c/u"},
+ "queso-oaxaca":{n:"Queso Oaxaca",g:"lac",k:286.0,p:24.0,l:20.0,h:1.4,fi:0,al:["leche"],f:"Profeco 2012, queso Oaxaca Lala"},
+ "jamon-pavo":{n:"Jamón de pavo",g:"ave",k:91.0,p:12.0,l:2.2,h:5.6,fi:0,pr:1,al:[],et:1,f:"Etiqueta FUD pavo virginia (OFF 7501040005831)"},
+ "champinon":{n:"Champiñones",g:"ver",k:22.0,p:3.1,l:0.4,h:3.2,fi:1.0,al:[],f:"USDA SR 11260"},
+ "manzana":{n:"Manzana",g:"fru",k:52.0,p:0.3,l:0.2,h:13.8,fi:2.4,al:[],f:"USDA SR 09003; mediana 182 g"},
+ "pasta":{n:"Pasta (peso seco)",g:"cer",k:371.0,p:13.1,l:1.5,h:74.7,fi:3.2,al:["gluten"],f:"USDA SR 20120 pasta seca"},
+ "calabacita":{n:"Calabacita",g:"ver",k:17.0,p:1.2,l:0.3,h:3.1,fi:1.0,al:[],f:"USDA SR 11477; mediana 196 g"},
+ "parmesano":{n:"Queso parmesano rallado",g:"lac",k:420.0,p:28.0,l:28.0,h:14.0,fi:0,al:["leche"],f:"USDA SR 01032 parmesano rallado; 1 cda 5 g"},
+ "pan-hamburguesa":{n:"Pan de hamburguesa",g:"cer",k:261.2,p:9.4,l:4.6,h:47.5,fi:2.7,al:["gluten"],et:1,f:"Etiqueta Bimbo Bimbollos (OFF 7501000111602); 56 g c/u"},
+ "queso-amarillo":{n:"Queso amarillo",g:"lac",k:302.0,p:15.3,l:24.0,h:6.0,fi:0,al:["leche"],et:1,f:"Etiqueta Lala americano (OFF 7501020537499), kcal por Atwater"},
+ "jitomate":{n:"Jitomate",g:"ver",k:18.0,p:0.9,l:0.2,h:3.9,fi:1.2,al:[],f:"USDA SR 11529; mediano 123 g"},
+ "papa":{n:"Papa (cruda)",g:"cer",k:77.0,p:2.0,l:0.1,h:17.5,fi:2.1,al:[],f:"USDA SR 11352 papa cruda con cáscara"},
+ "pechuga":{n:"Pechuga de pollo (cruda)",g:"ave",k:120.0,p:22.5,l:2.6,h:0.0,fi:0,al:[],f:"USDA SR 05062 pechuga sin piel cruda"},
+ "salsa-soya":{n:"Salsa de soya",g:"con",k:53.1,p:8.1,l:0.6,h:5.0,fi:0.8,al:["soya", "gluten"],et:1,f:"USDA SR 16124; 1 cda 16 g"},
+ "maicena":{n:"Fécula de maíz",g:"cer",k:381.5,p:0.0,l:0.0,h:92.6,fi:0.9,al:[],f:"USDA SR 20027; 1 cdita 2.7 g"},
+ "brocoli":{n:"Brócoli",g:"ver",k:34.0,p:2.9,l:0.3,h:6.6,fi:2.6,al:[],f:"USDA SR 11090; 1 taza 91 g"},
+ "atun":{n:"Atún en agua, escurrido",g:"pes",k:116.0,p:25.5,l:0.8,h:0.0,fi:0,al:["pescado"],f:"USDA SR 15121 atún en agua escurrido"},
+ "pollo-cocido":{n:"Pollo cocido",g:"ave",k:165.1,p:31.1,l:3.6,h:0.0,fi:0,al:[],f:"USDA SR 05064 pechuga cocida"},
+ "tortilla-maiz":{n:"Tortilla de maíz",g:"cer",k:218.0,p:5.7,l:2.9,h:44.7,fi:6.3,al:[],f:"USDA SR 18363; 30 g c/u (1 eq SMAE)"},
+ "verdura":{n:"Verdura cocida",g:"ver",k:25.0,p:2.0,l:0.0,h:4.0,fi:2.5,al:[],f:"SMAE verdura 1 eq"},
+ "queso-panela":{n:"Queso panela",g:"lac",k:260.0,p:18.0,l:20.0,h:2.0,fi:0,al:["leche"],f:"Etiqueta Lala panela (OFF 7501020552652)"},
+ "tostada":{n:"Tostada horneada de maíz",g:"cer",k:358.0,p:7.5,l:5.0,h:71.7,fi:6.0,al:[],et:1,f:"Etiqueta Sanissimo horneada (OFF 0658480001514); 12 g c/u"},
+ "bistec":{n:"Bistec de res magro (crudo)",g:"res",k:116.0,p:23.6,l:2.4,h:0.0,fi:0,al:[],f:"USDA SR top round magro crudo"},
+ "bolillo":{n:"Bolillo",g:"cer",k:293.0,p:9.9,l:4.3,h:52.7,fi:2.3,al:["gluten"],f:"USDA SR 18350 pan duro tipo bolillo"},
+ "frijol-refrito":{n:"Frijol refrito",g:"leg",k:90.0,p:5.0,l:2.0,h:13.6,fi:4.8,al:[],et:1,f:"USDA SR 16357 frijol refrito enlatado; ½ taza 126 g"},
+ "mozzarella":{n:"Queso mozzarella",g:"lac",k:254.0,p:24.3,l:16.0,h:2.7,fi:0,al:["leche"],f:"USDA SR 01028 mozzarella semidescremada"},
+ "salmon":{n:"Salmón (crudo)",g:"pes",k:208.0,p:20.4,l:13.4,h:0.0,fi:0,al:["pescado"],f:"USDA SR 15236 salmón de granja crudo"},
  /* para otros usuarios (17 dic 2026): pueden traer lo que Marcos no come */
- "huevo":{n:"Huevo entero (crudo)",g:"hue",k:143.0,p:12.6,l:9.5,h:0.7,al:["huevo"],f:"USDA SR 01123 huevo entero crudo; 1 pieza 50 g"},
- "clara":{n:"Clara de huevo",g:"hue",k:52.0,p:10.9,l:0.2,h:0.7,al:["huevo"],f:"USDA SR 01124 clara cruda; 1 clara 33 g"},
- "aguacate":{n:"Aguacate",g:"gra",k:160.0,p:2.0,l:14.7,h:8.5,al:[],f:"USDA SR 09037 aguacate crudo; 1/3 pieza 30 g (1 eq SMAE grasa)"},
- "lenteja":{n:"Lenteja cocida",g:"leg",k:116.0,p:9.0,l:0.4,h:20.1,al:[],f:"USDA SR 16070 lenteja cocida; ½ taza 99 g"},
- "garbanzo":{n:"Garbanzo cocido",g:"leg",k:164.0,p:8.9,l:2.6,h:27.4,al:[],f:"USDA SR 16057 garbanzo cocido; ½ taza 82 g"},
- "camote":{n:"Camote (crudo)",g:"cer",k:86.0,p:1.6,l:0.1,h:20.1,al:[],f:"USDA SR 11507 camote crudo"},
- "arroz-integral":{n:"Arroz integral (peso crudo)",g:"cer",k:370.0,p:7.9,l:2.9,h:77.2,al:[],f:"USDA SR 20036 arroz integral crudo"},
- "quinoa":{n:"Quinoa (peso cruda)",g:"cer",k:368.0,p:14.1,l:6.1,h:64.2,al:[],f:"USDA SR 20035 quinoa cruda"},
- "elote":{n:"Elote (granos)",g:"cer",k:86.0,p:3.3,l:1.4,h:16.7,al:[],f:"USDA SR 11167 elote amarillo crudo, carbohidratos sin fibra (2 g); 1 taza 145 g"},
- "muslo":{n:"Muslo de pollo sin piel (crudo)",g:"ave",k:121.0,p:19.7,l:4.1,h:0.0,al:[],f:"USDA SR 05096 muslo de pollo solo carne crudo"},
- "cerdo":{n:"Lomo de cerdo, filete (crudo)",g:"cdo",k:120.0,p:21.0,l:3.4,h:0.0,al:[],f:"USDA SR 10060 filete de lomo de cerdo crudo"},
- "tilapia":{n:"Tilapia (cruda)",g:"pes",k:96.0,p:20.1,l:1.7,h:0.0,al:["pescado"],f:"USDA SR 15261 tilapia cruda"},
- "camaron":{n:"Camarón (crudo)",g:"pes",k:85.0,p:20.1,l:0.5,h:0.0,al:["crustaceos"],f:"USDA SR camarón crudo"},
- "queso-cottage":{n:"Queso cottage bajo en grasa",g:"lac",k:81.0,p:10.5,l:2.3,h:4.8,al:["leche"],f:"USDA SR cottage 2 %"},
- "yogur-natural":{n:"Yogur natural entero sin azúcar",g:"lac",k:61.0,p:3.5,l:3.3,h:4.7,al:["leche"],f:"USDA SR 01116 yogur natural entero"},
- "leche-soya":{n:"Bebida de soya sin azúcar",g:"lac",k:54.0,p:3.3,l:1.8,h:6.3,al:["soya"],et:1,f:"USDA SR bebida de soya; 1 taza 243 g"},
- "leche-almendra":{n:"Bebida de almendra sin azúcar",g:"lac",k:15.0,p:0.6,l:1.2,h:0.6,al:["nueces"],et:1,f:"USDA SR bebida de almendra sin azúcar"},
- "tofu":{n:"Tofu firme",g:"leg",k:144.0,p:17.3,l:8.7,h:2.8,al:["soya"],et:1,f:"USDA SR tofu firme con sulfato de calcio"},
- "nueces":{n:"Nueces",g:"gra",k:654.0,p:15.2,l:65.2,h:13.7,al:["nueces"],f:"USDA SR 12155 nuez de Castilla; 7 mitades 14 g"},
- "almendras":{n:"Almendras",g:"gra",k:579.0,p:21.2,l:49.9,h:21.6,al:["nueces"],f:"USDA SR 12061 almendra; 10 piezas 12 g"},
- "naranja":{n:"Naranja",g:"fru",k:47.0,p:0.9,l:0.1,h:11.8,al:[],f:"USDA SR 09200 naranja; mediana 131 g"},
- "papaya":{n:"Papaya",g:"fru",k:43.0,p:0.5,l:0.3,h:10.8,al:[],f:"USDA SR 09226 papaya; 1 taza 145 g"},
- "fresa":{n:"Fresa",g:"fru",k:32.0,p:0.7,l:0.3,h:7.7,al:[],f:"USDA SR 09316 fresa; 1 taza 152 g"},
- "mango":{n:"Mango",g:"fru",k:60.0,p:0.8,l:0.4,h:15.0,al:[],f:"USDA SR 09176 mango; 1 taza 165 g"},
- "pina":{n:"Piña",g:"fru",k:50.0,p:0.5,l:0.1,h:13.1,al:[],f:"USDA SR 09266 piña; 1 taza 165 g"},
- "melon":{n:"Melón",g:"fru",k:34.0,p:0.8,l:0.2,h:8.2,al:[],f:"USDA SR 09181 melón chino; 1 taza 160 g"},
- "espinaca":{n:"Espinaca",g:"ver",k:23.0,p:2.9,l:0.4,h:3.6,al:[],f:"USDA SR 11457 espinaca cruda"},
- "lechuga":{n:"Lechuga romana",g:"ver",k:17.0,p:1.2,l:0.3,h:3.3,al:[],f:"USDA SR 11251 lechuga romana"},
- "zanahoria":{n:"Zanahoria",g:"ver",k:41.0,p:0.9,l:0.2,h:9.6,al:[],f:"USDA SR 11124 zanahoria cruda; mediana 61 g"},
- "nopal":{n:"Nopal",g:"ver",k:16.0,p:1.3,l:0.1,h:3.3,al:[],f:"USDA SR 11963 nopales crudos"},
- "chayote":{n:"Chayote",g:"ver",k:19.0,p:0.8,l:0.1,h:4.5,al:[],f:"USDA SR 11149 chayote crudo"},
- "ejote":{n:"Ejote",g:"ver",k:31.0,p:1.8,l:0.2,h:7.0,al:[],f:"USDA SR 11052 ejote crudo"},
- "pepino":{n:"Pepino",g:"ver",k:15.0,p:0.7,l:0.1,h:3.6,al:[],f:"USDA SR 11205 pepino con cáscara"},
- "granola":{n:"Granola",g:"cer",k:471.0,p:10.0,l:20.0,h:64.0,al:["gluten", "nueces"],et:1,f:"USDA SR granola casera (avena, nuez); ¼ taza 30 g"},
- "crema":{n:"Crema ácida",g:"lac",k:198.0,p:2.4,l:19.4,h:4.6,al:["leche"],f:"USDA SR crema ácida cultivada; 1 cda 12 g"},
- "queso-fresco":{n:"Queso fresco",g:"lac",k:299.0,p:18.1,l:23.8,h:3.0,al:["leche"],f:"USDA SR queso fresco mexicano; 40 g = 1 eq SMAE"}
+ "huevo":{n:"Huevo entero (crudo)",g:"hue",k:143.0,p:12.6,l:9.5,h:0.7,fi:0,al:["huevo"],f:"USDA SR 01123 huevo entero crudo; 1 pieza 50 g"},
+ "clara":{n:"Clara de huevo",g:"hue",k:52.0,p:10.9,l:0.2,h:0.7,fi:0,al:["huevo"],f:"USDA SR 01124 clara cruda; 1 clara 33 g"},
+ "aguacate":{n:"Aguacate",g:"gra",k:160.0,p:2.0,l:14.7,h:8.5,fi:6.7,al:[],f:"USDA SR 09037 aguacate crudo; 1/3 pieza 30 g (1 eq SMAE grasa)"},
+ "lenteja":{n:"Lenteja cocida",g:"leg",k:116.0,p:9.0,l:0.4,h:20.1,fi:7.9,al:[],f:"USDA SR 16070 lenteja cocida; ½ taza 99 g"},
+ "garbanzo":{n:"Garbanzo cocido",g:"leg",k:164.0,p:8.9,l:2.6,h:27.4,fi:7.6,al:[],f:"USDA SR 16057 garbanzo cocido; ½ taza 82 g"},
+ "camote":{n:"Camote (crudo)",g:"cer",k:86.0,p:1.6,l:0.1,h:20.1,fi:3.0,al:[],f:"USDA SR 11507 camote crudo"},
+ "arroz-integral":{n:"Arroz integral (peso crudo)",g:"cer",k:370.0,p:7.9,l:2.9,h:77.2,fi:3.5,al:[],f:"USDA SR 20036 arroz integral crudo"},
+ "quinoa":{n:"Quinoa (peso cruda)",g:"cer",k:368.0,p:14.1,l:6.1,h:64.2,fi:7.0,al:[],f:"USDA SR 20035 quinoa cruda"},
+ "elote":{n:"Elote (granos)",g:"cer",k:86.0,p:3.3,l:1.4,h:16.7,fi:2.0,al:[],f:"USDA SR 11167 elote amarillo crudo, carbohidratos sin fibra (2 g); 1 taza 145 g"},
+ "muslo":{n:"Muslo de pollo sin piel (crudo)",g:"ave",k:121.0,p:19.7,l:4.1,h:0.0,fi:0,al:[],f:"USDA SR 05096 muslo de pollo solo carne crudo"},
+ "cerdo":{n:"Lomo de cerdo, filete (crudo)",g:"cdo",k:120.0,p:21.0,l:3.4,h:0.0,fi:0,al:[],f:"USDA SR 10060 filete de lomo de cerdo crudo"},
+ "tilapia":{n:"Tilapia (cruda)",g:"pes",k:96.0,p:20.1,l:1.7,h:0.0,fi:0,al:["pescado"],f:"USDA SR 15261 tilapia cruda"},
+ "camaron":{n:"Camarón (crudo)",g:"pes",k:85.0,p:20.1,l:0.5,h:0.0,fi:0,al:["crustaceos"],f:"USDA SR camarón crudo"},
+ "queso-cottage":{n:"Queso cottage bajo en grasa",g:"lac",k:81.0,p:10.5,l:2.3,h:4.8,fi:0,al:["leche"],f:"USDA SR cottage 2 %"},
+ "yogur-natural":{n:"Yogur natural entero sin azúcar",g:"lac",k:61.0,p:3.5,l:3.3,h:4.7,fi:0,al:["leche"],f:"USDA SR 01116 yogur natural entero"},
+ "leche-soya":{n:"Bebida de soya sin azúcar",g:"lac",k:54.0,p:3.3,l:1.8,h:6.3,fi:0.6,al:["soya"],et:1,f:"USDA SR bebida de soya; 1 taza 243 g"},
+ "leche-almendra":{n:"Bebida de almendra sin azúcar",g:"lac",k:15.0,p:0.6,l:1.2,h:0.6,fi:0.4,al:["nueces"],et:1,f:"USDA SR bebida de almendra sin azúcar"},
+ "tofu":{n:"Tofu firme",g:"leg",k:144.0,p:17.3,l:8.7,h:2.8,fi:2.3,al:["soya"],et:1,f:"USDA SR tofu firme con sulfato de calcio"},
+ "nueces":{n:"Nueces",g:"gra",k:654.0,p:15.2,l:65.2,h:13.7,fi:6.7,al:["nueces"],f:"USDA SR 12155 nuez de Castilla; 7 mitades 14 g"},
+ "almendras":{n:"Almendras",g:"gra",k:579.0,p:21.2,l:49.9,h:21.6,fi:12.5,al:["nueces"],f:"USDA SR 12061 almendra; 10 piezas 12 g"},
+ "naranja":{n:"Naranja",g:"fru",k:47.0,p:0.9,l:0.1,h:11.8,fi:2.4,al:[],f:"USDA SR 09200 naranja; mediana 131 g"},
+ "papaya":{n:"Papaya",g:"fru",k:43.0,p:0.5,l:0.3,h:10.8,fi:1.7,al:[],f:"USDA SR 09226 papaya; 1 taza 145 g"},
+ "fresa":{n:"Fresa",g:"fru",k:32.0,p:0.7,l:0.3,h:7.7,fi:2.0,al:[],f:"USDA SR 09316 fresa; 1 taza 152 g"},
+ "mango":{n:"Mango",g:"fru",k:60.0,p:0.8,l:0.4,h:15.0,fi:1.6,al:[],f:"USDA SR 09176 mango; 1 taza 165 g"},
+ "pina":{n:"Piña",g:"fru",k:50.0,p:0.5,l:0.1,h:13.1,fi:1.4,al:[],f:"USDA SR 09266 piña; 1 taza 165 g"},
+ "melon":{n:"Melón",g:"fru",k:34.0,p:0.8,l:0.2,h:8.2,fi:0.9,al:[],f:"USDA SR 09181 melón chino; 1 taza 160 g"},
+ "espinaca":{n:"Espinaca",g:"ver",k:23.0,p:2.9,l:0.4,h:3.6,fi:2.2,al:[],f:"USDA SR 11457 espinaca cruda"},
+ "lechuga":{n:"Lechuga romana",g:"ver",k:17.0,p:1.2,l:0.3,h:3.3,fi:2.1,al:[],f:"USDA SR 11251 lechuga romana"},
+ "zanahoria":{n:"Zanahoria",g:"ver",k:41.0,p:0.9,l:0.2,h:9.6,fi:2.8,al:[],f:"USDA SR 11124 zanahoria cruda; mediana 61 g"},
+ "nopal":{n:"Nopal",g:"ver",k:16.0,p:1.3,l:0.1,h:3.3,fi:2.2,al:[],f:"USDA SR 11963 nopales crudos"},
+ "chayote":{n:"Chayote",g:"ver",k:19.0,p:0.8,l:0.1,h:4.5,fi:1.7,al:[],f:"USDA SR 11149 chayote crudo"},
+ "ejote":{n:"Ejote",g:"ver",k:31.0,p:1.8,l:0.2,h:7.0,fi:2.7,al:[],f:"USDA SR 11052 ejote crudo"},
+ "pepino":{n:"Pepino",g:"ver",k:15.0,p:0.7,l:0.1,h:3.6,fi:0.5,al:[],f:"USDA SR 11205 pepino con cáscara"},
+ "granola":{n:"Granola",g:"cer",k:471.0,p:10.0,l:20.0,h:64.0,fi:7.0,al:["gluten", "nueces"],et:1,f:"USDA SR granola casera (avena, nuez); ¼ taza 30 g"},
+ "crema":{n:"Crema ácida",g:"lac",k:198.0,p:2.4,l:19.4,h:4.6,fi:0,al:["leche"],f:"USDA SR crema ácida cultivada; 1 cda 12 g"},
+ "queso-fresco":{n:"Queso fresco",g:"lac",k:299.0,p:18.1,l:23.8,h:3.0,fi:0,al:["leche"],f:"USDA SR queso fresco mexicano; 40 g = 1 eq SMAE"}
 };
 var PLAT=[
  {id:"licuado",n:"Licuado de plátano, avena y cacahuate con proteína",t:"des",ing:[["leche",240],["yogur-griego",150],["platano",118],["avena",60],["crema-cacahuate",30],["miel",14],["proteina-polvo",31]],esc:[],aud:[835,66,23,102],mx:"des"},
@@ -2174,7 +2177,7 @@ var PLAT=[
  {id:"omelette-cena",n:"Omelette de champiñón con frijoles",t:"fuerte",pub:1,ing:[["huevo",150],["clara",99],["champinon",70],["espinaca",40],["queso-panela",30],["aceite",5],["pan-integral",55.5],["frijol",86]],esc:["pan-integral"]},
  {id:"huevos-rancheros",n:"Huevos rancheros",t:"fuerte",pub:1,ing:[["huevo",150],["tortilla-maiz",90],["jitomate",100],["cebolla",20],["frijol-refrito",126],["aceite",9],["queso-fresco",20]],esc:["tortilla-maiz"]},
  {id:"tacos-camaron",n:"Tacos de camarón",t:"fuerte",pub:1,ing:[["camaron",150],["tortilla-maiz",150],["aceite",9],["pimiento",60],["cebolla",30],["aguacate",30]],esc:["tortilla-maiz"]},
- {id:"ceviche",n:"Ceviche de pescado con tostadas",t:"fuerte",pub:1,ing:[["tilapia",150],["jitomate",100],["pepino",100],["cebolla",30],["aguacate",30],["tostada",48]],esc:["tostada"]},
+ {id:"ceviche",n:"Ceviche de pescado con tostadas",t:"fuerte",pub:1,crudo:1,ing:[["tilapia",150],["jitomate",100],["pepino",100],["cebolla",30],["aguacate",30],["tostada",48]],esc:["tostada"]},
  {id:"pollo-arroz-integral",n:"Pollo al limón con arroz integral",t:"fuerte",pub:1,ing:[["pechuga",120],["arroz-integral",100],["brocoli",91],["aceite",9]],esc:["arroz-integral"]},
  {id:"salmon-papa",n:"Salmón con papa y ejotes",t:"fuerte",pub:1,ing:[["salmon",120],["papa",300],["ejote",100],["aceite",4.5]],esc:["papa"]},
  {id:"cerdo-pina",n:"Cerdo con piña y arroz",t:"fuerte",pub:1,ing:[["cerdo",120],["pina",165],["pimiento",60],["cebolla",30],["salsa-soya",16],["aceite",9],["arroz",100]],esc:["arroz"]},
@@ -2210,11 +2213,13 @@ if(typeof module!=="undefined")module.exports={ALG:ALG,ALIM:ALIM,PLAT:PLAT,platM
    Reglas (diseño aprobado por Marcos el 15 dic 2026):
    - División por días: 2–3 cuerpo completo; 4 torso/pierna; 5 torso/pierna + empuje/jalón/pierna; 6 empuje/jalón/pierna ×2.
      Así cada músculo sale 2 veces por semana (Schoenfeld 2016, frecuencia).
-   - Series por músculo a la semana: nunca 8–10, menos de 1 año 10–14, más de 1 año 12–18 (Schoenfeld 2017; Pelland 2024).
+   - Series por músculo a la semana: nunca 8–10, menos de 1 año 10–14, más de 1 año 12–18 (Schoenfeld 2017; Pelland 2024, 67 estudios: más series = más músculo con rendimientos que bajan;
+     contar 0.5 a los que solo ayudan es su método "fraccional", el que mejor ajustó).
      Se cuenta como en Progreso: 1 si el músculo es principal, 0.5 si solo ayuda. El generador apunta al número de abajo
      del rango (META) y el énfasis suma 3. Pantorrilla y abdomen, menos (META_CH).
    - Tiempo: ≈3 min por serie con descanso + 5 de calentamiento; si no cabe, se recorta (lo último que se agrega es aislado).
-   - Reps: las de la biblioteca (básicos 6–10, aislados 10–20). Descanso 2–3 min en básicos, 90 s en aislados (Schoenfeld 2016, descansos).
+   - Reps: las de la biblioteca (básicos 6–10, aislados 10–20). Descanso 2–3 min en básicos, 90 s en aislados (Schoenfeld 2016, descansos;
+     Singer 2024, metaanálisis: más de 60 s ayuda un poco al músculo, sin ventaja clara pasando ~90 s).
    - Filtros duros: solo equipo que tiene, nivel (quien nunca ha entrenado o lleva menos de 1 año no recibe ejercicios de nivel 2),
      sin ejercicios que carguen una zona con molestia y sin los que no quiere. Si un músculo se queda sin opción, va en `faltan`
      y la app manda a un profesional (no lo inventa).
@@ -2246,6 +2251,8 @@ function genRutina(o,BIB){
   var zonas=(o.zonas||[]).slice(),no=o.no||[];
   /* o.semilla (opcional): entre ejercicios igual de buenos para el músculo, escoge con la semilla en vez del orden de la
      biblioteca; así otra semilla da otros ejercicios equivalentes y la misma semilla da la misma rutina. */
+  /* Kassiano 2022 (revisión sistemática): variar ejercicios con orden puede ayudar; cambiarlos seguido y al azar estorba.
+     Por eso la semilla solo cambia al pedir "Ver otras opciones" o rehacer el plan, nunca cada semana. */
   var sem=o.semilla==null||!isFinite(+o.semilla)?null:String(Math.floor(+o.semilla));
   function hs(x){var h=2166136261;for(var i=0;i<x.length;i++){h^=x.charCodeAt(i);h=Math.imul(h,16777619)>>>0;}return h;}
   var cap=Math.floor((mi-MIN_CAL)/MIN_SERIE);
@@ -2310,14 +2317,19 @@ if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS
      Hombre 10·kg + 6.25·cm − 5·edad + 5; mujer igual − 161.
    - Gasto del día = basal × factor de actividad por días de gym: 0–1 → 1.2, 2–3 → 1.375, 4–5 → 1.55, 6 → 1.725
      (factores clásicos; son un punto de partida: cada 3 semanas se ajusta con la tendencia de peso).
-   - Ritmo: ganar músculo +0.5 % del peso por semana si entrena hace menos de 1 año, +0.25 % si más (Iraki 2019);
+   - Ritmo: ganar músculo +0.5 % del peso por semana si entrena hace menos de 1 año, +0.25 % si más (Iraki 2019;
+     Helms 2023: subir más rápido sumó sobre todo grasa, no músculo ni fuerza);
      bajar grasa −0.5 % por semana (Helms 2014: 0.5–1 %); recomposición y mantener = gasto del día.
      1 kg por semana ≈ 7 700 kcal → kcal diarias = % × peso × 1 100.
-   - Proteína: 1.6 g/kg (Morton 2018); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
+   - Proteína: 1.6 g/kg (Morton 2018; Nunes 2022, 62 estudios: el efecto aparece desde 1.6 g/kg en menores de 65); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
      IMC 25, para no inflarla. La proteína en polvo cuenta dentro.
    - Grasa: 25 % de las kcal, nunca menos de 20 % (Thomas 2016, posición ACSM/AND/DC: 20–35 %). Carbohidratos: el resto.
    - Límites que no se rompen: nunca por debajo del gasto basal; sin déficit con IMC < 18.5, embarazo o lactancia,
      o SCOFF con 2 o más "sí" (en ese caso además sinNumeros: la app no muestra kcal ni peso); bajar máximo 1 %/semana.
+   - Salud (18 dic 2026, aprobado por Marcos): fibra ≥25 g y fruta + verdura ≥400 g al día (OMS 2023, guía de carbohidratos;
+     OMS, alimentación sana), jamón y carnes procesadas lo menos posible y máximo en una comida del día (Guías Alimentarias
+     para la población mexicana 2023), y en embarazo pescado máximo 2–3 porciones por semana y nada crudo (FDA/EPA 2021).
+     Si un menú no llega a la fibra o a la fruta y verdura, va una nota.
    - Menús: 2 por semana que se repiten (formato de Marcos). Cada menú = desayuno (+ pre-entreno si son 4 comidas)
      + comida + cena, sin alérgenos ni alimentos excluidos. Las porciones se escalan con dos factores por menú: carne, pollo
      y pescado (1–2.5 veces) y lo demás (0.4–1.6 veces; verduras y proteína en polvo quedan igual), para quedar a ±5 % de las kcal y en la
@@ -2328,7 +2340,7 @@ if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS
    Salida: {bmr, get, kcal, p, l, h, ritmo (% por semana), sinNumeros, notas:[texto], menus:[{des,pre,com,cen,tot}],
      faltan:[comida sin opción]}. Cada comida del menú: {id, n, ing:[[alimento, gramos]], k, p, l, h}; el menú lleva fp y fo. ===== */
 var GDI_ACT=[1.2,1.2,1.375,1.375,1.55,1.55,1.725];
-var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05,GDI_K=[5,4,12];
+var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05,GDI_K=[5,4,12],GDI_FIB=25,GDI_FV=400;
 
 function genDieta(o,BP){
   BP=BP||(typeof PLAT!=="undefined"?{PLAT:PLAT,ALIM:ALIM,platMac:platMac,platOk:platOk}:null);
@@ -2360,7 +2372,7 @@ function genDieta(o,BP){
   var al=o.alergias||[],fu=(o.fuera||[]).slice();
   if(o.polvo===false)fu.push("proteina-polvo");
   var noPl=Array.isArray(o.noPlat)?o.noPlat:[];
-  var ok=BP.PLAT.filter(function(pl){return BP.platOk(pl,al,fu)&&noPl.indexOf(pl.id)<0;});
+  var ok=BP.PLAT.filter(function(pl){return BP.platOk(pl,al,fu)&&noPl.indexOf(pl.id)<0&&!(o.embarazo&&pl.crudo);});
   var DES=ok.filter(function(pl){return pl.t==="des";}),PRE=ok.filter(function(pl){return pl.t==="pre";}),
       FU=ok.filter(function(pl){return pl.t==="fuerte";});
   /* con más de 100 platillos no se prueban todas las combinaciones: se escogen unos cuantos de cada tiempo con la semilla
@@ -2394,7 +2406,9 @@ function genDieta(o,BP){
   function plato(pl,fp,fo){if(!pl)return null;var r={id:pl.id,n:pl.n,ing:[],k:0,p:0,l:0,h:0};
     pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]*fac(A,fp,fo);
       g=g>=20?Math.round(g/5)*5:Math.round(g);r.ing.push([x[0],g]);
-      ["k","p","l","h"].forEach(function(c){r[c]+=A[c]*g/100;});});
+      ["k","p","l","h"].forEach(function(c){r[c]+=A[c]*g/100;});
+      r.fi=(r.fi||0)+(A.fi||0)*g/100;if(A.g==="fru"||A.g==="ver")r.fv=(r.fv||0)+g;if(A.pr)r.pr=1;if(A.g==="pes")r.pes=1;});
+    r.fi=Math.round(r.fi||0);r.fv=Math.round(r.fv||0);
     ["k","p","l","h"].forEach(function(c){r[c]=Math.round(r[c]);});return r;}
   function suma(xs){var t={k:0,p:0,l:0,h:0};xs.forEach(function(x){if(x)["k","p","l","h"].forEach(function(c){t[c]+=x[c];});});return t;}
   function cl(v,r){return Math.max(r[0],Math.min(r[1],v));}
@@ -2405,9 +2419,15 @@ function genDieta(o,BP){
     fp=Math.round(fp*20)/20;fo=Math.round(fo*20)/20;
     var m={des:plato(d,fp,fo),pre:plato(pr,fp,fo),com:plato(co,fp,fo),cen:plato(ce,fp,fo),fp:fp,fo:fo};
     m.tot=suma([m.des,m.pre,m.com,m.cen]);
+    var xs=[m.des,m.pre,m.com,m.cen].filter(function(x){return x;});
+    m.tot.fi=xs.reduce(function(a,x){return a+x.fi;},0);m.tot.fv=xs.reduce(function(a,x){return a+x.fv;},0);
+    var nPr=xs.filter(function(x){return x.pr;}).length;
     var errK=Math.abs(m.tot.k-kcal)/kcal,faltaP=Math.max(0,p-m.tot.p)/p,faltaL=Math.max(0,lMin-m.tot.l)/lMin;
     m.pts=errK+(errK>GDI_TOL?1:0)+faltaP*2+faltaL+Math.abs(fp-1)*0.05+Math.abs(fo-1)*0.05+(g1(co)+g1(ce))*0.1;  /* gustos: pesan más que la diferencia de kcal dentro de ±5 % */
-    if(prin(co)===prin(ce))m.pts+=0.15;  /* variedad: comida y cena del mismo día con distinta proteína principal, si se puede */
+    if(prin(co)===prin(ce))m.pts+=0.15;
+    /* reglas de salud (aprobadas por Marcos el 18 dic 2026): fibra ≥25 g y fruta + verdura ≥400 g al día (OMS 2023);
+       carne procesada (jamón) lo menos posible y nunca en más de una comida del día (Guías Alimentarias México 2023) */
+    m.pts+=Math.max(0,GDI_FIB-m.tot.fi)/GDI_FIB*0.6+Math.max(0,GDI_FV-m.tot.fv)/GDI_FV*0.6+nPr*0.05+(nPr>1?5:0);  /* variedad: comida y cena del mismo día con distinta proteína principal, si se puede */
     return m;}
   if(!faltan.length){
     var cand=[];
@@ -2418,18 +2438,26 @@ function genDieta(o,BP){
         if(co.c==="cen"||ce.c==="com")return;
         cand.push(arma(d,pr,co,ce));});});});});
     cand.sort(function(a,b){return a.pts-b.pts||(a.com.id+a.cen.id<b.com.id+b.cen.id?-1:1);});
-    var A=cand[0];
+    /* embarazo o lactancia: pescado bajo en mercurio 2–3 porciones por semana como máximo (FDA/EPA 2021). El menú A se come
+       4 días y el B 3: el A va sin pescado y el B lo lleva en una sola comida o cena (3 porciones); nada de pescado crudo. */
+    function nPes(m,k){return k.filter(function(c){return m[c]&&m[c].pes;}).length;}
+    var emb=!!o.embarazo;
+    var A=cand.filter(function(m){return !emb||nPes(m,["des","pre","com","cen"])===0;})[0];
     if(A){menus.push(A);
-      var B=cand.filter(function(m){return m.com.id!==A.com.id&&m.cen.id!==A.cen.id&&m.com.id!==A.cen.id&&m.cen.id!==A.com.id;})[0];
+      var B=cand.filter(function(m){return m.com.id!==A.com.id&&m.cen.id!==A.cen.id&&m.com.id!==A.cen.id&&m.cen.id!==A.com.id&&
+        (!emb||nPes(m,["des","pre"])===0&&nPes(m,["com","cen"])<=1);})[0];
       if(B)menus.push(B);else faltan.push("segundo menú");}
     else faltan.push("comida y cena");
   }
   menus.forEach(function(m){delete m.pts;
     if(Math.abs(m.tot.k-kcal)/kcal>GDI_TOL)notas.push("Un menú no llega a ±5 % de tus calorías con las porciones posibles: revisa con un nutriólogo.");
-    if(m.tot.p<p*0.9)notas.push("Un menú queda abajo de tu meta de proteína"+(o.polvo===false?" (sin proteína en polvo cuesta más llegar).":"."));});
+    if(m.tot.p<p*0.9)notas.push("Un menú queda abajo de tu meta de proteína"+(o.polvo===false?" (sin proteína en polvo cuesta más llegar).":"."));
+    if(m.tot.fi<GDI_FIB)notas.push("Un menú trae menos de 25 g de fibra: suma fruta, verdura, frijol o avena cuando puedas.");
+    if(m.tot.fv<GDI_FV)notas.push("Un menú trae menos de 400 g de fruta y verdura: agrega una fruta o más verdura a tus comidas.");});
+  if(o.embarazo)notas.push("En embarazo: quesos y lácteos pasteurizados, nada de pescado ni carne crudos, y máximo 2 a 3 porciones de pescado por semana.");
   notas=notas.filter(function(x,i){return notas.indexOf(x)===i;});
   return {bmr:bmr,get:get,kcal:kcal,p:p,l:l,h:hc,ritmo:ritmo,sinNumeros:sinNumeros,objetivo:obj,notas:notas,menus:menus,faltan:faltan};}
-if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI_ACT:GDI_ACT,GDI_ESC:GDI_ESC,GDI_FP:GDI_FP,GDI_TOL:GDI_TOL};
+if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI_FIB:GDI_FIB,GDI_FV:GDI_FV,GDI_ACT:GDI_ACT,GDI_ESC:GDI_ESC,GDI_FP:GDI_FP,GDI_TOL:GDI_TOL};
 
   /* ---------- grupos SMAE (valores por 1 equivalente) ---------- */
   var G={
@@ -5788,7 +5816,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.17-e56c30";
+var APPV="2026.12.18-96cb40";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
