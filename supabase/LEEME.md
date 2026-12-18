@@ -20,7 +20,7 @@ la fecha y cuántas revisiones usó.
 5. `src/nube.js`: Project URL y publishable key (pública por diseño). `build.py` mete la URL en la CSP.
 
 ## Cambiar la función después
-Editar `functions/nutriologo/index.ts` en el repo (PR), y luego pegarla otra vez en el editor de Supabase → Deploy updates.
+Editar `functions/nutriologo/index.ts` en el repo (PR). Al fusionar, la acción `.github/workflows/supabase-funciones.yml` la despliega sola (necesita el secreto `SUPABASE_ACCESS_TOKEN` en GitHub). Si la acción falla, se puede pegar a mano en el editor de Supabase → Deploy updates. También se corre a mano en GitHub → Actions → "Desplegar funciones de Supabase" → Run workflow.
 Supabase no guarda versiones: la del repo es la buena.
 
 ## Límites

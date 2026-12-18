@@ -1,0 +1,6 @@
+# Configuración mínima para desplegar con la CLI de Supabase (acción .github/workflows/supabase-funciones.yml).
+project_id = "vdfcqfgnxuphcpaesizf"
+
+[functions.nutriologo]
+# Igual que en el panel: "Verify JWT" apagado. La función valida la sesión anónima con admin.auth.getUser(token).
+verify_jwt = false
