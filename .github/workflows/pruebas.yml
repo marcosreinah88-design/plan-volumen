@@ -1,0 +1,38 @@
+# Pruebas y revisión de seguridad en cada PR y en main (18 dic 2026, pedido de Marcos: "agrega ciberseguridad").
+# No ve ningún secreto. Revisa que index.html y sw.js estén armados con build.py, corre las pruebas de tests/
+# y tests/seguridad.test.js (CSP, claves pegadas por error, tablas de Supabase cerradas, acciones fijadas, etc.).
+name: Pruebas y seguridad
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pruebas-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Armar la app
+        run: |
+          python3 -m pip install --quiet "pillow==13.*"
+          python3 build.py
+          git diff --exit-code -- index.html sw.js manifest.webmanifest || { echo "::error::index.html/sw.js no están al día: corre python3 build.py y súbelos."; exit 1; }
+      - name: Seguridad
+        run: node tests/seguridad.test.js
+      - name: Pruebas
+        run: |
+          set -e
+          for f in tests/*.test.js; do echo "== $f"; node "$f" > /dev/null; done
+          node tests/avisos-webpush.test.mjs > /dev/null
