@@ -1124,15 +1124,24 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .mdot{position:absolute;top:8px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--warn)}
 .mdot[hidden]{display:none}
 .masi .mdot{position:static;display:inline-block;vertical-align:middle;margin-left:4px}
-.masl{padding:4px 16px;display:grid}
-.masi{appearance:none;background:none;border:0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:12px 0;text-align:left;cursor:pointer;width:100%}
+/* Más ordenado (18 dic 2026): grupos con título, una línea por renglón, estado a la derecha */
+.masg{display:grid;gap:8px}
+.masg .ajg{margin:0 4px}
+.masl{padding:0 0 0 14px;display:grid}
+.masi{appearance:none;background:none;border:0;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding:11px 14px 11px 0;min-height:52px;text-align:left;cursor:pointer;width:100%;color:var(--ink)}
 .masi:first-child{border-top:0}
-.masi .mic{width:36px;height:36px;border-radius:10px;background:var(--surface2);display:grid;place-items:center;color:var(--gym);flex:none}
-.masi .mic svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.masi .mtx{display:grid;gap:1px;min-width:0;flex:1}
-.masi .mtx b{font-size:1rem}
-.masi .mtx small{color:var(--muted);font-size:.82rem;line-height:1.3}
-.masi .chv{color:var(--muted);font-size:1.3rem}
+.masi:active{opacity:.6}
+.masi .mic{width:30px;height:30px;border-radius:8px;background:var(--surface2);display:grid;place-items:center;color:var(--gym);flex:none}
+.masi .mic svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.masi .mtx{display:block;flex:1;min-width:0;font-size:1rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.masi .mval{color:var(--muted);font-size:.85rem;flex:none}
+.masi .chv{color:var(--muted);font-size:1.3rem;line-height:1;flex:none}
+/* subpáginas: "‹ regresar" fijo en la barra de arriba en lugar del nombre de la app */
+.topback{display:flex;align-items:center;gap:4px;min-height:36px;padding:4px 10px 4px 0;font-size:1.02rem;margin-right:auto}
+/* en la subpágina Fotos el título ya está arriba: no repetirlo en la tarjeta */
+.pgsubm #pgfot>.sec-h:first-child h3{visibility:hidden;width:0;margin:0}
+.topback[hidden],.brand[hidden],#pgseg[hidden]{display:none}
+.bk-ch{width:10px;height:10px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 2px 0 4px;border-radius:1px}
 .tour{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .tour[hidden]{display:none}
 .tbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 22px;max-width:360px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:var(--shadow)}
