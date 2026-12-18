@@ -8,13 +8,13 @@
    - Si LEGAL_V cambia, quien ya tiene plan ve la pantalla de nuevo al abrir la app y no sigue sin aceptar (o puede ir a borrar
      sus datos). Cambiar un texto de abajo = subir LEGAL_V.
    - Ajustes → Tus datos → "Aviso de privacidad y términos": leer ambos y ver cuándo se aceptaron. ===== */
-var LEGAL_V="2026-12-18",LGK="pvmui:lg";
+var LEGAL_V="2026-12-18b",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
   'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades y cuestionarios de seguridad) '+
-  'solo para armar tu rutina y tu plan de comida y cuidarte. Se guardan en este equipo. A la nube va solo un identificador anónimo para limitar las revisiones con IA, '+
-  'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA ni la sincronización, '+
+  'solo para armar tu rutina y tu plan de comida y cuidarte. Se guardan en este equipo. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
+  'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
 var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
   '<h3>1. Quién es responsable de tus datos</h3><p>'+LEGAL_RESP+', persona física, con domicilio para recibir notificaciones en '+LEGAL_DOM+', es responsable del tratamiento de tus datos personales en la app Plan de Volumen. Contacto para todo lo de privacidad: '+lgMail()+'.</p>'+
@@ -25,23 +25,25 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
+  '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase.</li></ul>'+
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app.</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
-  '<li>Mostrarte tu avance dentro de la app.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li></ol>'+
+  '<li>Mostrarte tu avance dentro de la app.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li></ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
   '<h3>4. Con quién se comparten</h3><p>No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
-  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo y el conteo de revisiones.</li>'+
+  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos.</li>'+
+  '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
   '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
   '<p>Si tú activas la sincronización con GitHub, tus registros viajan cifrados (AES-256) a un gist secreto <b>de tu propia cuenta</b>, con tu clave. El responsable no tiene acceso.</p>'+
   '<p>Lo que recibe Google no va asociado a ti: no lleva identificador, ni tu IP (lo envía el servidor), ni datos personales. Por eso no es una transferencia de tus datos personales (arts. 35 y 36).</p>'+
-  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar la sincronización con GitHub.</li>'+
+  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li>'+
   '<li>Dejar en blanco lo opcional (gustos, platillos y ejercicios que no quieres, zonas que te molestan).</li><li>Borrar tus datos cuando quieras (punto 8).</li></ul>'+
   '<p>La app no manda publicidad ni comparte tus datos con nadie más, así que no hay listas de exclusión que llenar.</p>'+
   '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo cuando quieras borrando tus datos (punto 8).</p>'+
   '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
-  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
+  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
   '<h3>8. Tus derechos ARCO y cómo borrar tus datos</h3><p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y a revocar tu consentimiento.</p>'+
   '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube (cancelación y revocación).</li>'+
   '<li><b>Por correo</b>: escribe a '+lgMail()+' con tu nombre, qué pides y, si usaste la revisión con IA, que lo hiciste. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.</li>'+
