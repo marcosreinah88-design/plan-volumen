@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','bienvenida.js','cambiar.js','nube.js','nutriologo.js','borrar.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','bienvenida.js','cambiar.js','nube.js','nutriologo.js','borrar.js','avisos.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -139,9 +139,16 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   if(u.origin===location.origin){e.respondWith(app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
-/* avisos: los manda GitHub (Actions) y aquí se muestran */
+/* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
+   (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
+   Safari exige mostrar SIEMPRE un aviso por cada push: si el texto no aparece en 3 s, sale uno genérico. */
+function avTexto(k){return Promise.race([new Promise(function(ok){try{var r=indexedDB.open("pv-avisos",1);
+  r.onupgradeneeded=function(){if(!r.result.objectStoreNames.contains("t"))r.result.createObjectStore("t");};
+  r.onsuccess=function(){var db=r.result;try{var q=db.transaction("t").objectStore("t").get(k);q.onsuccess=function(){db.close();ok(q.result||null);};q.onerror=function(){db.close();ok(null);};}catch(x){db.close();ok(null);}};
+  r.onerror=function(){ok(null);};}catch(x){ok(null);}}),new Promise(function(ok){setTimeout(function(){ok(null);},3000);})]);}
 self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};}catch(x){d={t:"Plan de Volumen",b:e.data?e.data.text():""};}
-  e.waitUntil(self.registration.showNotification(d.t||"Plan de Volumen",{body:d.b||"",tag:d.tag||undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}}));});
+  var p=d&&typeof d.k==="string"?avTexto(d.k).then(function(x){return x&&x.t?{t:x.t,b:x.b,tag:x.g||d.k}:{t:"Plan de Volumen",b:"Tienes un pendiente. Toca para verlo.",tag:d.k};}):Promise.resolve(d);
+  e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
 '''%(ver,ver))
 def icon(n):

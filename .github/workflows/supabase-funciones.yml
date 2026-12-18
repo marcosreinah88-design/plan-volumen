@@ -40,3 +40,4 @@ jobs:
       # --yes: sin terminal la CLI pide confirmación y no despliega
       - run: supabase functions deploy nutriologo --project-ref "$PROJECT_ID" --yes
       - run: supabase functions deploy borrar-datos --project-ref "$PROJECT_ID" --yes   # fase 3: borrar mis datos (ARCO)
+      - run: supabase functions deploy avisos --project-ref "$PROJECT_ID" --yes          # avisos al celular para todos (18 dic 2026)
