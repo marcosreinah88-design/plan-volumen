@@ -42,12 +42,13 @@ jobs:
           fi
           umask 077
           F="$RUNNER_TEMP/avisos.env"
+          trap 'rm -f "$F"' EXIT
           node -e '
             const c = require("node:crypto"); let e;
             do { e = c.createECDH("prime256v1"); e.generateKeys(); } while (e.getPrivateKey().length !== 32);
             process.stdout.write("AVISOS_VAPID_PRIV=" + e.getPrivateKey().toString("base64url") + "\nAVISOS_VAPID_PUB=" + e.getPublicKey().toString("base64url") + "\n");
           ' > "$F"
-          supabase secrets set --env-file "$F" --project-ref "$PROJECT_ID" > /dev/null
+          supabase secrets set --env-file "$F" --project-ref "$PROJECT_ID" --yes > /dev/null   # --yes: sin terminal la CLI pide confirmación y no guarda
           echo "Llave pública (no es secreta): $(grep '^AVISOS_VAPID_PUB=' "$F" | cut -d= -f2)"
           rm -f "$F"
           echo "Listo: llaves guardadas en Supabase → Edge Functions → Secrets."
