@@ -35,6 +35,15 @@
 
 *{box-sizing:border-box}
 html,body{background:var(--bg)}
+/* Que se sienta app y no página (19 dic 2026): en el iPhone la pantalla se iba hacia los lados.
+   - overflow-x:clip: nada más ancho que la pantalla puede abrir scroll lateral (clip no rompe position:sticky como hidden).
+   - overscroll-behavior-x:none: sin rebote lateral ni "atrás" con el dedo. El rebote vertical se queda, como en las apps del iPhone.
+   - touch-action:manipulation: sin zoom por doble toque (el pellizco sigue para quien lo necesite).
+   - maximum-scale=1 en el viewport (build.py): el iPhone ya no hace zoom solo al tocar un campo de texto, que dejaba la página movida a un lado. */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none;touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports not (overflow-x:clip){html,body{overflow-x:hidden}}
+.chips,.seg,.tbl,.bvgc,.swl{overscroll-behavior-x:contain}
+.bv,.lb .box{overflow-x:hidden}
 body{color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
 /* iPhone con notch o Dynamic Island (app de inicio, barra de estado translúcida): la página empieza debajo de la hora y la batería.
    Sin este espacio la barra de arriba, que se pega a esa altura, tapaba la parte de arriba de la tarjeta de Hoy (18 dic 2026). */
@@ -349,7 +358,8 @@ td small{color:var(--muted);font-size:.8rem}
 .alert b{color:var(--warn)}
 .src ol{font-size:.82rem;display:grid;gap:6px;padding-left:20px;color:var(--muted)}
 .src h2{font-family:var(--display);font-weight:800;font-size:1.4rem;}
-.src section,.src{display:grid;gap:10px}
+.src section,.src{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.src li,.src .note{overflow-wrap:anywhere}
 
 /* ---------- PROGRESO ---------- */
 .wform{display:flex;gap:8px;align-items:stretch}
@@ -866,7 +876,7 @@ button.pill{appearance:none;background:transparent;cursor:pointer;font-family:va
 .gymcard.gcl{background:var(--surface);border-color:var(--line)}
 .gymcard.gcl .h b{color:var(--muted)}
 
-.ghs{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}.ghs h4{margin:0;font-size:.98rem}.ghs ol{margin:0;padding-left:1.2em;display:grid;gap:4px}.ghs a{color:var(--acc,inherit);text-decoration:underline}.ghf{display:flex;gap:8px}.ghf input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,transparent);color:inherit}
+.ghs{border-top:1px solid var(--line);padding-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.ghs h4{margin:0;font-size:.98rem}.ghs ol{margin:0;padding-left:1.2em;display:grid;gap:4px}.ghs a{color:var(--acc,inherit);text-decoration:underline}.ghf{display:flex;gap:8px}.ghf input{flex:1;min-width:0;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card,transparent);color:inherit}
 
 .ghs.gfirst{border-top:0;padding-top:0}
 .ajl{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.ajl>span{display:grid;gap:2px}.ajl small,.avcat small{color:var(--muted);font-size:.8rem}
