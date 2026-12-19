@@ -7,7 +7,8 @@
 --   amg_post   : el resumen del entreno que ELLA decidió publicar (rutina, ejercicios, series, y si quiso: pesos, récords,
 --                minutos) y, si la incluyó, la foto del entreno (JPEG, máx. 300 KB). Nunca peso corporal, medidas, comida,
 --                horario ni salud: la app no los manda.
---   amg_reac   : las reacciones fijas (¡Bien!, ¡Vamos!, Fuerte). No hay comentarios ni chat.
+--   amg_reac   : me gusta y las reacciones fijas (¡Bien!, ¡Vamos!, Fuerte). No hay comentarios ni chat.
+-- Historias, perfiles y me gusta: amigos2.sql (correrlo después de este).
 -- Quién lo ve: cada publicación solo la ven sus amigos aceptados (y ella). Nadie más.
 -- Cuánto dura: las fotos 30 días, las publicaciones 90 días. "Salir de Amigos" o "Borrar mis datos" borra todo (cascada).
 --
@@ -44,7 +45,7 @@ create index if not exists amg_post_t on public.amg_post (t desc);
 create table if not exists public.amg_reac (
   post bigint not null references public.amg_post (id) on delete cascade,
   usuario uuid not null references auth.users (id) on delete cascade,
-  r smallint not null check (r between 0 and 2),
+  r smallint not null check (r between 0 and 3),
   primary key (post, usuario)
 );
 alter table public.amg_perfil enable row level security;
@@ -173,7 +174,7 @@ language sql security definer set search_path = '' as $$
   delete from public.amg_post p where p.id = p_id and p.usuario = auth.uid();
 $$;
 
--- Reaccionar (r 0..2) o quitar mi reacción (r = -1), solo en lo mío o de mis amigos.
+-- Me gusta (0) o reacción (1..3), o quitar la mía (r = -1), solo en lo mío o de mis amigos.
 create or replace function public.amg_marcar(p_post bigint, p_r int) returns void
 language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid(); dueno uuid;
@@ -181,7 +182,7 @@ begin
   if u is null then raise exception 'sesion'; end if;
   select p.usuario into dueno from public.amg_post p where p.id = p_post;
   if dueno is null or not public.amg_ve(u, dueno) then raise exception 'post'; end if;
-  if p_r is null or p_r < 0 or p_r > 2 then
+  if p_r is null or p_r < 0 or p_r > 3 then
     delete from public.amg_reac x where x.post = p_post and x.usuario = u;
   else
     insert into public.amg_reac as x (post, usuario, r) values (p_post, u, p_r)
@@ -198,7 +199,8 @@ language sql stable security definer set search_path = '' as $$
         'reac', jsonb_build_array(
           (select count(*) from public.amg_reac r where r.post = p.id and r.r = 0),
           (select count(*) from public.amg_reac r where r.post = p.id and r.r = 1),
-          (select count(*) from public.amg_reac r where r.post = p.id and r.r = 2)),
+          (select count(*) from public.amg_reac r where r.post = p.id and r.r = 2),
+          (select count(*) from public.amg_reac r where r.post = p.id and r.r = 3)),
         'yo', (select r.r from public.amg_reac r where r.post = p.id and r.usuario = auth.uid())) as j
       from public.amg_post p join public.amg_perfil f on f.usuario = p.usuario
      where auth.uid() is not null and public.amg_ve(auth.uid(), p.usuario)
@@ -220,6 +222,10 @@ language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid();
 begin
   if u is null then raise exception 'sesion'; end if;
+  if to_regclass('public.amg_story') is not null then
+    execute 'delete from public.amg_story_vista where usuario = $1' using u;
+    execute 'delete from public.amg_story where usuario = $1' using u;
+  end if;
   delete from public.amg_reac where usuario = u;
   delete from public.amg_post where usuario = u;
   delete from public.amg_amigo where a = u or b = u;

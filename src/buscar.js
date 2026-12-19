@@ -17,7 +17,7 @@ function busL(){
   var pwa=typeof PWA!=="undefined"&&PWA,bv=typeof PF!=="undefined"&&!!PF.BV,pend=typeof bvPendOn==="function"&&bvPendOn();
   var G="Ajustes › General",A="Ajustes › Avisos",D="Ajustes › Tus datos y respaldo",C="Ajustes › Acerca de la app";
   var L=[
-    {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Más › Tu día",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
+    {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Amigos",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
     {t:"Tus deportes",s:"Natación, fútbol, tenis… y qué días los haces",w:"Más › Tu día",k:"deporte deportes natacion nadar alberca tenis padel basquet basketball baloncesto futbol soccer voleibol correr running bici ciclismo caminar yoga box artes marciales baile escalar actividad otro entrenamiento gps strava recorrido ruta",ic:"ball",go:"dep"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
@@ -32,7 +32,7 @@ function busL(){
     (typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
     L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"},
       {t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
-    if(typeof amgOn==="function"&&amgOn())L.push({t:"Amigos",s:"Tu muro, tus amigos y qué publicas",w:"Más › Tu día",k:"amigos red social muro publicar compartir publicacion solicitud agregar quitar eliminar seguir foto reacciones",ic:"users",go:"amg"});
+    if(typeof amgOn==="function"&&amgOn())L.push({t:"Amigos",s:"Tu muro, tus amigos y qué publicas",w:"Pestaña Amigos",k:"amigos red social muro publicar compartir publicacion solicitud agregar quitar eliminar seguir foto reacciones historias historia me gusta like perfil copiar rutina instagram",ic:"users",go:"amg"});
     if(bv)L.push({t:"Aviso de privacidad y términos",s:"Lo que aceptaste",w:D,k:"privacidad terminos legal condiciones arco datos personales",ic:"cloud",aj:"Tus datos",card:"Aviso de privacidad y términos"});
     if(typeof brOn==="function"&&brOn())L.push({t:"Borrar mis datos",s:"Borra todo de este equipo y de la nube",w:D,k:"borrar eliminar cuenta todo datos",ic:"cloud",aj:"Tus datos",card:"Borrar mis datos"});
     if(typeof tanIA==="function"&&tanIA())L.push({t:"IA para la Tanita",s:"Tu clave para escanear la hoja",w:C,k:"inteligencia artificial gemini clave escanear tanita bascula hoja",ic:"info",aj:"Acerca",card:"IA para la Tanita"});}
@@ -70,7 +70,7 @@ function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
 function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="hor"){renderMas();horAbrir();return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
-  if(o.go==="amg"){renderMas();amgAbrir();return;}
+  if(o.go==="amg"){amgAbrir();return;}
   if(o.go==="blk"){goBlk();return;}
   if(o.aj)show("ajustes",{aj:o.aj});else if(o.v==="progreso")show("progreso",{sub:o.sub});else if(o.v)show(o.v);
   if(o.sel||o.card)setTimeout(function(){busMark(o);},60);}
