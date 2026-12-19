@@ -15,23 +15,23 @@ alter table public.uso_ia enable row level security;
 -- Limpieza (fase 3, 18 dic 2026). Si falla (p. ej. permisos en auth), no rompe la revisión: solo no limpia.
 create or replace function public.limpiar_viejos() returns void
 language plpgsql security definer set search_path = '' as $$
-declare d date := (now() at time zone 'America/Mexico_City')::date;
+declare d date := (now() at time zone 'America/Mexico_City')::date; q text;
 begin
   delete from public.uso_ia where dia < d - 30;
   begin
-    -- quien tiene avisos activos (supabase/sql/avisos.sql) no se borra: su suscripción se quita sola tras 30 días sin abrir la app
+    -- no se borra quien tiene avisos activos (supabase/sql/avisos.sql: su suscripción se quita sola tras 30 días sin abrir
+    -- la app) ni quien está en Amigos (supabase/sql/amigos.sql) y la abrió en los últimos 180 días: perdería a sus amigos.
+    q := 'delete from auth.users au
+       where au.is_anonymous
+         and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval ''30 days''
+         and not exists (select 1 from public.uso_ia x where x.usuario = au.id)';
     if to_regclass('public.avisos_sub') is not null then
-      execute $q$delete from auth.users au
-       where au.is_anonymous
-         and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval '30 days'
-         and not exists (select 1 from public.uso_ia x where x.usuario = au.id)
-         and not exists (select 1 from public.avisos_sub s where s.usuario = au.id)$q$;
-    else
-      delete from auth.users au
-       where au.is_anonymous
-         and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval '30 days'
-         and not exists (select 1 from public.uso_ia x where x.usuario = au.id);
+      q := q || ' and not exists (select 1 from public.avisos_sub s where s.usuario = au.id)';
     end if;
+    if to_regclass('public.amg_perfil') is not null then
+      q := q || ' and not exists (select 1 from public.amg_perfil g where g.usuario = au.id and g.visto > now() - interval ''180 days'')';
+    end if;
+    execute q;
   exception when others then
     raise log 'limpiar_viejos: %', sqlerrm;
   end;

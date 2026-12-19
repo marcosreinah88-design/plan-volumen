@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-CjItf1Wg46GJYvf/yKu2rdymjcivWKy4KaqTIBJd6wE=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-1RAQcOTs6naB9db0Sc2j0aAMU3XhbhwLBVXJd3f4DbI=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -1636,6 +1636,64 @@ html.gpson{overflow:hidden}
 .deprt{flex:1 1 100%}
 .deprt .gpsmap{max-width:320px}
 .depgps{justify-self:start}
+/* Amigos (src/amigos.js, 18 dic 2026): muro, amigos, qué publicas y publicar al terminar el entreno */
+.amg{display:grid;gap:12px}
+.amgtabs button{flex:1 1 0}.amgn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:var(--on-acc);font-style:normal;font-size:.72rem;font-weight:700;margin-left:4px}
+.amgav{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.85rem;color:#0E1113}
+.amgav svg{width:20px;height:20px}
+.amgring{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.amgri{flex:none;width:58px;display:grid;justify-items:center;gap:5px;appearance:none;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:default}
+.amgri .amgav{width:52px;height:52px;box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line2)}
+.amgri.on .amgav{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--ok)}
+.amgri small{font-size:.72rem;color:var(--muted);max-width:58px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amgri.on small{color:var(--fg)}
+.amgadd{cursor:pointer}.amgadd .amgav{background:var(--surface2);color:var(--fg);box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--line)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.amgp{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;min-width:0}
+.amgph{display:flex;align-items:center;gap:10px}.amgpw{flex:1;min-width:0;display:grid}.amgpw small{color:var(--muted);font-size:.78rem}
+.amgpt{margin:0;font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:.3px}
+.amgmus{display:flex;flex-wrap:wrap;gap:6px}.amgmus span{font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--gym-soft);color:var(--gym)}
+.amgst{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
+.amgst div{background:var(--surface2);border-radius:12px;padding:9px 10px;display:grid}
+.amgst b{font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1}.amgst span{font-size:.72rem;color:var(--muted)}
+.amgpr{display:flex;align-items:center;gap:8px;background:var(--ok-soft);border-radius:12px;padding:9px 11px;font-size:.85rem}.amgpr svg{width:18px;height:18px;flex:none;color:var(--ok)}.amgpr b{color:var(--ok)}
+.amgex{list-style:none;margin:0;padding:0;display:grid}
+.amgex li{padding:9px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}.amgex li:last-child{border-bottom:0}
+.amgexh{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.amgexh b{font-weight:600}.amgexh span{font-size:.75rem;font-weight:700;color:var(--muted);white-space:nowrap}.amgexh span.up{color:var(--ok)}
+.amgsets{display:flex;flex-wrap:wrap;gap:5px}.amgsets span{font-size:.78rem;padding:3px 8px;border-radius:8px;background:var(--surface2);color:var(--fg);font-variant-numeric:tabular-nums}
+.amgsets span.top{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.amgft{display:grid;place-items:center;min-height:120px;border-radius:14px;overflow:hidden;background:var(--surface2)}
+.amgft img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
+.amgft0{aspect-ratio:4/3}
+.amgre{display:flex;flex-wrap:wrap;gap:6px}
+.amgre button{appearance:none;min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--fg);font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.amgre button[aria-pressed="true"]{border-color:var(--gym);background:var(--gym-soft)}
+.amgre b{font-weight:700;color:var(--muted)}
+.amgvac{display:grid;gap:4px}
+.amgmas{justify-self:center}
+.amgf{display:grid;gap:5px;font-size:.85rem}.amgf>span:first-child{color:var(--muted)}
+.amgf input{min-height:44px;box-sizing:border-box;border-radius:12px;border:1px solid var(--line2);background:var(--surface);color:var(--fg);padding:0 12px;font:inherit;font-size:1rem;width:100%}
+.amgat{display:flex;align-items:center;gap:6px}.amgat b{color:var(--muted)}
+.amgcol{display:flex;flex-wrap:wrap;gap:8px}
+.amgcol button{appearance:none;width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 2px var(--bg)}
+.amgcol button[aria-pressed="true"]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--fg)}
+.amgpriv{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:.82rem}
+.amgpriv>div{background:var(--surface2);border-radius:12px;padding:10px 12px}
+.amgpriv ul{margin:6px 0 0;padding-left:18px;color:var(--muted);display:grid;gap:3px}
+@media (max-width:380px){.amgpriv{grid-template-columns:1fr}}
+.amgbus{display:grid;gap:10px}
+.amgmsg{color:var(--warn)}.amgbus .amgmsg{color:var(--fg)}
+.amgh{margin:6px 0 0;font-size:.95rem}
+.amgl{list-style:none;margin:0;padding:4px 14px}
+.amgfi{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.amgfi:last-child{border-bottom:0}
+.amgfi>span:nth-child(2){flex:1;min-width:0;display:grid}.amgfi small{color:var(--muted);font-size:.78rem}
+.amgfb{display:flex;gap:6px;flex:none}
+.amgwarn{color:var(--warn)!important;border-color:var(--warn)!important}
+.amgsal{justify-self:start;background:transparent;border:1px solid var(--warn)}
+.amgedit{display:grid;gap:10px}
+.amgcard{display:grid;gap:10px}.amgcard>div:first-child{display:grid;gap:2px}
+.amgpubs .amgp{border-color:var(--line2)}
+@media (prefers-reduced-motion: reduce){.amgre button{transition:none}}
 
 </style>
 
@@ -4572,7 +4630,7 @@ function updWoStats(){
   if(fin&&!roWo())finFix(wd);
   var fh='';
   if(roWo())fh=n?'<div class="wo-done"><b>'+(n>=tot?'Entreno completo':'Rutina a medias')+'</b><p class="small muted">'+n+(n<tot?' de '+tot:'')+' series.</p></div>'+ftHTML(wd,true)+cmpHTML(k,wd,n>=tot):'';
-  else if(fin)fh='<div class="wo-done"><b>'+(n>=tot?'Entreno completo':'Rutina terminada')+'</b><p class="small muted">'+n+(n<tot?' de '+tot:'')+' series. Ahora toca tu comida de después del gym.</p><button class="btn ghost sm" type="button" data-fin="0">Seguir entrenando</button></div>'+ftHTML(wd,false)+cmpHTML(k,wd,n>=tot);
+  else if(fin)fh='<div class="wo-done"><b>'+(n>=tot?'Entreno completo':'Rutina terminada')+'</b><p class="small muted">'+n+(n<tot?' de '+tot:'')+' series. Ahora toca tu comida de después del gym.</p><button class="btn ghost sm" type="button" data-fin="0">Seguir entrenando</button></div>'+ftHTML(wd,false)+(typeof amgCardHTML==="function"?amgCardHTML(wd):"")+cmpHTML(k,wd,n>=tot);
   else if(n>=tot)fh='<button class="wo-done wo-tap" type="button" data-fin="1"><b>Entreno completo</b><p class="small muted">'+tot+' series. Ahora toca tu comida de después del gym.</p><span class="wo-cta">Toca para ver cómo te fue contra la vez pasada</span></button>';
   else if(n>0)fh='<button class="btn ghost wo-fin" type="button" data-fin="1">Terminar la rutina aquí ('+n+' de '+tot+' series)</button>';
   $("wofoot").innerHTML=fh;
@@ -6191,7 +6249,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-3506c8";
+var APPV="2026.12.19-a94591";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -6399,15 +6457,15 @@ var R={hoy:renderHoy,entreno:renderEntreno,comida:renderComida,progreso:renderPr
 /* Más (rediseño 14 dic 2026; ordenado 18 dic 2026): lo que no se usa a diario. Una línea por renglón; cada uno abre su propia
    subpágina con "‹ regresar" fijo arriba (también regresa el botón atrás del navegador y deslizar desde la orilla izquierda). */
 var MASL=[
-  ["Tu día",[["hor","Tu horario","clock"],["dep","Tus deportes","ball"]]],
+  ["Tu día",[["hor","Tu horario","clock"],["dep","Tus deportes","ball"],["amg","Amigos","users"]]],
   ["Tu progreso",[["pg:cu","Cuerpo","ruler"],["pg:fot","Fotos","camera"],["pg:med","Medallas","medal"],["blk","Revisión del bloque","chart"]]],
   ["Aprende",[["guia","Guía para empezar","book"]]],
   ["Ajustes",[["aj:General","General","gear"],["aj:Avisos","Avisos","bell"],["aj:Tus datos","Tus datos y respaldo","cloud"],["aj:Acerca","Acerca de la app","info"]]]];
-function masVal(k){if(k==="dep")return depMasVal();if(k==="hor"){var H=horGet();return H?(horOn(TODAY)?"Activo":"Desde el "+fmtD(H.desde)):"Sin poner";}if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
+function masVal(k){if(k==="dep")return depMasVal();if(k==="amg"){var ap=typeof amgPend==="function"?amgPend():0;return ap?ap+(ap>1?" solicitudes":" solicitud"):(typeof amgYoLocal==="function"&&amgYoLocal()?"":"Nuevo");}if(k==="hor"){var H=horGet();return H?(horOn(TODAY)?"Activo":"Desde el "+fmtD(H.desde)):"Sin poner";}if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
 function renderMas(){
   var md=mdNew();
   var bf=document.activeElement&&document.activeElement.id==="busq";
-  $("v-mas").innerHTML='<div class="sec-h"><h2>Más</h2></div>'+busHTML()+'<div id="masgr" class="masgr">'+MASL.map(function(G){var it=G[1].filter(function(x){return PWA||!/^aj:(Avisos|Tus datos)/.test(x[0]);});return '<div class="masg"><h3 class="ajg">'+G[0]+'</h3><div class="card masl">'+it.map(function(x){
+  $("v-mas").innerHTML='<div class="sec-h"><h2>Más</h2></div>'+busHTML()+'<div id="masgr" class="masgr">'+MASL.map(function(G){var it=G[1].filter(function(x){return PWA||!/^(aj:(Avisos|Tus datos)|amg$)/.test(x[0]);});return '<div class="masg"><h3 class="ajg">'+G[0]+'</h3><div class="card masl">'+it.map(function(x){
     var v=PWA||x[0]==="hor"||x[0]==="dep"?masVal(x[0]):'';
     return '<button type="button" class="masi" data-mas="'+x[0]+'"><span class="mic">'+ic(x[2])+'</span><b class="mtx">'+x[1]+(x[0]==="pg:med"&&md?' <i class="mdot" aria-label="nueva"></i>':'')+'</b>'+(v?'<span class="mval">'+v+'</span>':'')+'<span class="chv" aria-hidden="true">›</span></button>';}).join("")+'</div></div>';}).join("")+
     '<p class="small muted" style="text-align:center">Versión '+APPV+'</p></div>';
@@ -6417,6 +6475,7 @@ function renderMas(){
 $("v-mas").addEventListener("click",function(e){var b=e.target.closest("[data-mas]");if(!b)return;var a=b.dataset.mas;
   if(a==="hor"){horAbrir();return;}
   if(a==="dep"){depAbrir();return;}
+  if(a==="amg"){amgAbrir();return;}
   if(a==="guia"){show("guia");return;}
   if(a==="blk"){goBlk();return;}
   if(a.indexOf("pg:")===0){show("progreso",{sub:a.slice(3)});return;}
@@ -6562,14 +6621,15 @@ $("acct").addEventListener("click",function(e){
    - Si LEGAL_V cambia, quien ya tiene plan ve la pantalla de nuevo al abrir la app y no sigue sin aceptar (o puede ir a borrar
      sus datos). Cambiar un texto de abajo = subir LEGAL_V.
    - Ajustes → Tus datos → "Aviso de privacidad y términos": leer ambos y ver cuándo se aceptaron.
-   - 2026-12-18d (pedido de Marcos): deportes (deportes.js) y ubicación del GPS (gps.js) en el aviso y en los términos. ===== */
-var LEGAL_V="2026-12-18d",LGK="pvmui:lg";
+   - 2026-12-18d (pedido de Marcos): deportes (deportes.js) y ubicación del GPS (gps.js) en el aviso y en los términos.
+   - 2026-12-18e (pedido de Marcos): Amigos (amigos.js, supabase/sql/amigos.sql) en el aviso y en los términos. ===== */
+var LEGAL_V="2026-12-18e",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
   'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades y cuestionarios de seguridad) '+
-  'solo para armar tu rutina y tu plan de comida y cuidarte. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
-  'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos ni la sincronización, '+
+  'solo para armar tu rutina y tu plan de comida y cuidarte. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas y los entrenos que publiques (rutina, series, pesos y la foto si la incluyes); eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
+  'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
 var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
   '<h3>1. Quién es responsable de tus datos</h3><p>'+LEGAL_RESP+', persona física, con domicilio para recibir notificaciones en '+LEGAL_DOM+', es responsable del tratamiento de tus datos personales en la app Plan de Volumen. Contacto para todo lo de privacidad: '+lgMail()+'.</p>'+
@@ -6583,28 +6643,29 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
+  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, las reacciones que das y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
-  '<p>No pedimos tu nombre, correo ni teléfono para usar la app.</p>'+
+  '<p>No pedimos tu nombre, correo ni teléfono para usar la app. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
-  '<li>Mostrarte tu avance dentro de la app.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li></ol>'+
+  '<li>Mostrarte tu avance dentro de la app.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas a las personas que aceptaste como amigos, y mostrarte lo que ellas publican.</li></ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
-  '<h3>4. Con quién se comparten</h3><p>No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
-  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos.</li>'+
+  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas lo ven <b>solo las personas que tú aceptas como amigos</b>; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación, quitar a un amigo o salir de Amigos cuando quieras. No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
+  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto y tus reacciones.</li>'+
   '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo la primera vez que usas la revisión con IA o los avisos (al crear tu identificador anónimo). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
   '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
   '<p>Si tú activas la sincronización con GitHub, tus registros viajan cifrados (AES-256) a un gist secreto <b>de tu propia cuenta</b>, con tu clave. El responsable no tiene acceso. Tus deportes y los recorridos del GPS son parte de esos registros y viajan igual de cifrados.</p>'+
   '<p>Lo que recibe Google no va asociado a ti: no lleva identificador, ni tu IP (lo envía el servidor), ni datos personales. Por eso no es una transferencia de tus datos personales (arts. 35 y 36).</p>'+
-  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li><li>No usar el GPS (puedes anotar los kilómetros a mano) o quitarle a la app el permiso de ubicación en los ajustes de tu celular.</li>'+
+  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li><li>No entrar a Amigos, o publicar sin pesos y sin foto (lo eliges en Amigos → Qué publicas y al publicar).</li><li>No usar el GPS (puedes anotar los kilómetros a mano) o quitarle a la app el permiso de ubicación en los ajustes de tu celular.</li>'+
   '<li>Dejar en blanco lo opcional (gustos, platillos y ejercicios que no quieres, zonas que te molestan).</li><li>Borrar tus datos cuando quieras (punto 8).</li></ul>'+
   '<p>La app no manda publicidad ni comparte tus datos con nadie más, así que no hay listas de exclusión que llenar.</p>'+
   '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo cuando quieras borrando tus datos (punto 8).</p>'+
   '<p>Para la ubicación, el permiso lo das tú en tu celular la primera vez que tocas Empezar en el GPS. Puedes quitarlo cuando quieras en los ajustes del celular, y borrar una sesión con su recorrido quitándole la palomita en Hoy → Deportes.</p>'+
   '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
-  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
+  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las fotos se borran a los 30 días y las publicaciones a los 90. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
   '<h3>8. Tus derechos ARCO y cómo borrar tus datos</h3><p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y a revocar tu consentimiento.</p>'+
-  '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube (cancelación y revocación).</li>'+
+  '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube (cancelación y revocación). En Amigos → Qué publicas puedes salir de Amigos y borrar solo eso.</li>'+
   '<li><b>Por correo</b>: escribe a '+lgMail()+' con tu nombre, qué pides y, si usaste la revisión con IA, que lo hiciste. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.</li>'+
   '<li>Plazos: respuesta en máximo 20 días hábiles y, si procede, se cumple en 15 días hábiles más (art. 31).</li></ul>'+
   '<p>Si crees que no se respetan tus derechos, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>'+
@@ -6614,7 +6675,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>11. Cambios a este aviso</h3><p>Cualquier cambio se avisa dentro de la app, con la fecha de actualización arriba, antes de que aplique.</p>'+
   '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025).</p>';};
 var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
-  '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma una rutina de gimnasio y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
+  '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma una rutina de gimnasio y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
   '<h3>2. Quién puede usarla</h3><p>Solo personas de 18 años o más. Al usarla declaras que eres mayor de edad y que todo lo que contestas es verdad. Si das datos falsos, el plan puede no ser seguro para ti.</p>'+
   '<h3>3. No es atención médica</h3><ul><li>La app es <b>educativa</b>. No sustituye a un médico, a un nutriólogo con cédula profesional ni a un entrenador. No diagnostica ni trata enfermedades.</li>'+
   '<li>La revisión con IA solo comenta el plan que ya armó la app, citando una fuente. No cambia tus números ni tus elecciones y puede equivocarse.</li><li>Consulta a un profesional antes de empezar si tienes dudas sobre tu salud.</li></ul>'+
@@ -6629,7 +6690,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<li>Si usas el GPS en la calle, pon atención a tu alrededor y al tráfico: no veas la pantalla mientras corres o vas en bici. La distancia, el ritmo y la carga son aproximados.</li></ul>'+
   '<p><b>Aceptas los riesgos.</b> Sabes que hacer ejercicio con pesas y cambiar tu alimentación tienen riesgos, como lesiones musculares o articulares, mareo, baja de azúcar, malestar o, en casos raros, eventos del corazón. Decides hacerlo por tu cuenta y asumes esos riesgos.</p>'+
   '<p><b>Visto bueno médico.</b> Si contestaste "sí" en el PAR-Q+ y marcaste que tu médico te dio el visto bueno, declaras que es verdad.</p>'+
-  '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p>'+
+  '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas lo ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras. Publica solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
   '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar o terminar en cualquier momento, y la revisión con IA tiene un límite diario. Tus datos siguen en tu equipo aunque la app cambie; descarga tu respaldo en Ajustes.</p>'+
   '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas o de no consultar a un profesional. Esto no limita la responsabilidad que la ley no permite excluir.</p>'+
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
@@ -8021,6 +8082,260 @@ if(typeof document!=="undefined")document.addEventListener("click",function(e){v
 /* al abrir la app: vuelve a subir los avisos de los próximos 7 días */
 if(typeof document!=="undefined")setTimeout(function(){if(avnOn())avnSync(false);},4000);
 
+/* ===== Amigos: red social dentro de la app (pedida por Marcos el 18 dic 2026: "como Facebook, que solo tus amigos lo pueden
+   ver, pero que pueda agregar y eliminar amigos"; "que se pueda ver la foto que subieron de su rutina al final").
+   - Más → Tu día → Amigos (lightbox #lb): pestañas Muro / Amigos / Qué publicas. La primera vez: nombre, @usuario y color.
+   - Al terminar el entreno (Entreno → "Entreno completo") sale la tarjeta "¿Lo compartes con tus amigos?" → hoja de publicar:
+     resumen, casillas Incluir la foto (si hay foto del día) y Mostrar pesos, Publicar / Hoy no. Una publicación por día.
+   - Nube: supabase/sql/amigos.sql (tablas cerradas con RLS; la app solo llama las funciones amg_* por /rest/v1/rpc con la
+     sesión anónima del equipo, la misma de nutriologo.js/avisos.js: niaToken). Solo en la PWA y con NUBE lleno.
+   - Qué sube: lo que la persona publica (rutina, ejercicios, series; si quiere: pesos y reps, récords, minutos) y la foto si
+     la incluye (JPEG ≤ 300 KB, sin EXIF porque ya pasó por ftShrink). NUNCA peso corporal, medidas, Tanita, comida, horario
+     ni salud: amgDatos() no los lee.
+   - Este equipo guarda: pvmamg:yo (mi perfil, para pintar sin esperar), pvmamg:cfg (qué publico), pvmamg:pub (qué días ya
+     publiqué), pvmamg:no (ocultar la invitación). No se sincronizan. "Borrar mis datos" borra el usuario anónimo y todo lo
+     de la nube cae en cascada.
+   - Lo que llega de la nube se limpia con amgSanP()/amgSanD() y se pinta con esc(). Sin comentarios ni chat (no hay quién
+     los modere en la prueba). ===== */
+var AMG={yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",pub:null,carga:0};
+var AMG_COL=["#6B93FF","#F5A524","#3DDC97","#B597E0","#EE85AD","#F07468","#62C276","#7DA9EC"];
+var AMG_R=["¡Bien!","¡Vamos!","Fuerte"];
+var AMG_E={sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez.",
+  ocupado:"Ese usuario ya lo tiene alguien más. Prueba otro.",alias:"El usuario lleva de 3 a 20 letras sin acentos, números, punto o guion bajo.",
+  nombre:"Escribe un nombre de hasta 30 letras, sin comillas ni < >.",perfil:"Primero entra a Amigos.",dia:"Solo puedes publicar entrenos de la última semana.",
+  datos:"El entreno es muy largo para publicarlo.",foto:"La foto no se pudo subir. Prueba sin foto.",post:"Esa publicación ya no está.",red:"Sin conexión con el servidor. Intenta más tarde."};
+function amgOn(){return !!(typeof PWA!=="undefined"&&PWA&&typeof NUBE!=="undefined"&&NUBE.url&&NUBE.pub&&typeof niaToken==="function");}
+function amgLS(k,d){try{var v=JSON.parse(localStorage.getItem("pvmamg:"+k)||"null");return v==null?d:v;}catch(e){return d;}}
+function amgLSet(k,v){try{if(v==null)localStorage.removeItem("pvmamg:"+k);else localStorage.setItem("pvmamg:"+k,JSON.stringify(v));}catch(e){}}
+function amgCfg(){var c=amgLS("cfg",{});return {p:c.p!==0,r:c.r!==0,m:c.m===1};}
+function amgYoLocal(){var y=amgLS("yo",null);return y&&typeof y.alias==="string"?y:null;}
+function amgPend(){var y=amgYoLocal();return y&&+y.pend>0?+y.pend:0;}
+
+/* ---------- nube ---------- */
+/* si la sesión venció, se renueva con el refresh token (no se crea otro usuario: perderías a tus amigos) */
+function amgTok(force){if(force){var s=niaSes();if(s){s.e=0;try{localStorage.setItem("pvmia:s",JSON.stringify(s));}catch(e){}}}return niaToken(false);}
+function amgRpc(fn,body,otra){
+  return amgTok(!!otra).then(function(a){return niaPost(NUBE.url+"/rest/v1/rpc/"+fn,{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},body||{},45000);})
+    .then(function(x){if(x.st===401&&!otra)return amgRpc(fn,body,true);
+      if(x.st>=200&&x.st<300)return x.j;
+      var m=x.j&&typeof x.j.message==="string"?x.j.message:"";throw new Error(AMG_E[m]?m:"red");},
+      function(e){var m=e&&e.message;throw new Error(m==="sesion"||m==="captcha"?m:(AMG_E[m]?m:"red"));});}
+function amgErr(e){var m=e&&e.message;return AMG_E[m]||AMG_E.red;}
+
+/* ---------- limpiar lo que llega ---------- */
+function amgTxt(v,n){return typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").slice(0,n):"";}
+function amgNum(v,mx){v=+v;return isFinite(v)&&v>=0&&v<=mx?Math.round(v*10)/10:null;}
+function amgSanD(d){if(!d||typeof d!=="object")return null;
+  var o={t:amgTxt(d.t,40)||"Entreno",min:amgNum(d.min,600),vol:amgNum(d.vol,500000),ns:amgNum(d.ns,200),mus:[],ex:[],pr:[]};
+  if(Array.isArray(d.mus))o.mus=d.mus.slice(0,4).map(function(x){return amgTxt(x,24);}).filter(Boolean);
+  if(Array.isArray(d.ex))o.ex=d.ex.slice(0,15).map(function(e){if(!e||typeof e!=="object")return null;
+    var s=Array.isArray(e.s)?e.s.slice(0,10).map(function(x){return Array.isArray(x)?[x[0]==null?null:amgNum(x[0],2000),amgNum(x[1],200)]:null;}).filter(function(x){return x&&x[1]!=null;}):[];
+    return {n:amgTxt(e.n,60),s:s,d:amgTxt(e.d,12),up:e.up===1?1:0};}).filter(function(e){return e&&e.n;});
+  if(Array.isArray(d.pr))o.pr=d.pr.slice(0,5).map(function(x){return Array.isArray(x)?[amgTxt(x[0],60),amgNum(x[1],2000),amgNum(x[2],200)]:null;}).filter(function(x){return x&&x[0]&&x[1]!=null;});
+  return o;}
+function amgSanP(p){if(!p||typeof p!=="object"||!(+p.id>0))return null;var d=amgSanD(p.datos);if(!d)return null;
+  var r=Array.isArray(p.reac)?p.reac.slice(0,3).map(function(x){return Math.max(0,Math.min(99999,parseInt(x,10)||0));}):[0,0,0];while(r.length<3)r.push(0);
+  return {id:+p.id,dia:/^\d{4}-\d{2}-\d{2}$/.test(p.dia)?p.dia:"",t:typeof p.t==="string"?p.t:"",d:d,foto:p.foto===true,mio:p.mio===true,
+    alias:amgTxt(p.alias,20),nombre:amgTxt(p.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(p.color,10)||0)),reac:r,yo:p.yo===0||p.yo===1||p.yo===2?p.yo:-1};}
+function amgSanA(a){if(!a||typeof a!=="object"||typeof a.id!=="string"||!/^[0-9a-f-]{36}$/i.test(a.id))return null;
+  return {id:a.id,alias:amgTxt(a.alias,20),nombre:amgTxt(a.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(a.color,10)||0)),estado:a.estado==="ok"||a.estado==="enviada"?a.estado:"recibida"};}
+
+/* ---------- lo que se publica: SOLO el entreno ---------- */
+function amgDatos(d,o){
+  var k=woKey(d),G=GDat(d)[k],dd=dayDoc(d),td=iso(d),x=null,B=getDoc("best",{}),M={};
+  try{x=cmpData(k,d);}catch(e){x=null;}
+  var ex=[],pr=[],vol=0,ns=0;
+  exList(k,d).forEach(function(e){var id=exId(e),rows=(dd.s[id]||[]).filter(rowDone),s=rows.map(function(r){return [+r[0]||0,+r[1]||0];}).filter(function(z){return z[1]>0;});
+    if(!s.length)return;var n=String(e.n).split(" (")[0].split(",")[0],c=x&&x.X.filter(function(q){return exId(q.e)===id;})[0];
+    s.forEach(function(z){vol+=z[0]*z[1];ns++;});
+    var it={n:n,s:o.p?s.map(function(z){return [Math.round(z[0]*10)/10,z[1]];}):s.map(function(z){return [null,z[1]];}),d:"",up:0};
+    if(o.p&&c&&c.p&&c.tag&&c.st!=="new"){it.d=c.tag;it.up=c.st==="up"?1:0;}
+    ex.push(it);
+    if(o.p&&o.r&&B[id]&&B[id].d===td&&c&&c.p)pr.push([n,B[id].kg,B[id].r]);
+    var m=typeof musOf==="function"?musOf(e):null;if(m&&m.p)m.p.forEach(function(q){var nm=MUSN[q]||q;M[nm]=(M[nm]||0)+s.length;});});
+  var S=sess(d),min=S.st==="off"?null:Math.round(S.ms/60000);
+  return {v:1,t:(G&&G.t?String(G.t):"Entreno").slice(0,40),min:o.m&&min&&min<600?min:null,vol:o.p?Math.round(vol):null,ns:ns,
+    mus:Object.keys(M).sort(function(a,b){return M[b]-M[a];}).slice(0,3),ex:ex.slice(0,15),pr:pr.slice(0,5)};}
+
+/* ---------- pintar ---------- */
+function amgIni(n){var p=String(n||"?").trim().split(/\s+/);return ((p[0]||"?").charAt(0)+(p[1]?p[1].charAt(0):"")).toUpperCase();}
+function amgAv(n,c,cls){return '<span class="amgav'+(cls?' '+cls:'')+'" style="background:'+AMG_COL[c||0]+'" aria-hidden="true">'+esc(amgIni(n))+'</span>';}
+function amgCuando(t,dia){var x=t?new Date(t):null;if(!x||isNaN(x))return dia||"";
+  var hm=x.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"}),d0=iso(x),df=ddiff(fromIso(d0),TODAY);
+  if(df===0)return "Hoy, "+hm;if(df===-1)return "Ayer, "+hm;return DAYS[x.getDay()].n.toLowerCase().slice(0,3)+" "+x.getDate()+" "+MES3[x.getMonth()]+", "+hm;}
+function amgLb(v){return v>=10000?(Math.round(v/100)/10)+"k":kgs(v);}
+function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
+  h+='<header class="amgph">'+amgAv(p.nombre,p.color)+'<div class="amgpw"><b>'+esc(p.nombre)+'</b><small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+'</small></div>'+
+    (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
+  h+='<h4 class="amgpt">'+esc(D.t)+'</h4>';
+  if(D.mus.length)h+='<div class="amgmus">'+D.mus.map(function(m){return '<span>'+esc(m)+'</span>';}).join("")+'</div>';
+  var st=[];if(D.min)st.push([D.min,"minutos"]);if(D.ns)st.push([D.ns,"series"]);if(D.vol)st.push([amgLb(D.vol),"lb en total"]);
+  if(st.length)h+='<div class="amgst">'+st.map(function(s){return '<div><b>'+esc(String(s[0]))+'</b><span>'+s[1]+'</span></div>';}).join("")+'</div>';
+  D.pr.forEach(function(r){h+='<div class="amgpr">'+ic("medal")+'<span><b>Récord nuevo</b> · '+esc(r[0])+' '+kgs(r[1])+' lb × '+r[2]+'</span></div>';});
+  h+='<ul class="amgex">'+D.ex.map(function(e){var mx=-1,bi=-1;e.s.forEach(function(s,i){var v=s[0]==null?s[1]:s[0]*1000+s[1];if(v>mx){mx=v;bi=i;}});
+    return '<li><div class="amgexh"><b>'+esc(e.n)+'</b>'+(e.d?'<span class="'+(e.up?'up':'')+'">'+esc(e.d)+'</span>':'')+'</div><div class="amgsets">'+
+      e.s.map(function(s,i){return '<span'+(i===bi&&e.s.length>1?' class="top"':'')+'>'+(s[0]==null?s[1]+' reps':kgs(s[0])+'×'+s[1])+'</span>';}).join("")+'</div></li>';}).join("")+'</ul>';
+  if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgft="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'</div>';}
+  else if(prev&&prev.foto)h+='<div class="amgft amgft0"><span class="small muted">Aquí va tu foto del día</span></div>';
+  if(!prev)h+='<div class="amgre" role="group" aria-label="Reacciones">'+AMG_R.map(function(l,i){return '<button type="button" data-amgr="'+p.id+':'+i+'" aria-pressed="'+(p.yo===i)+'">'+l+(p.reac[i]?' <b>'+p.reac[i]+'</b>':'')+'</button>';}).join("")+'</div>';
+  return h+'</article>';}
+function amgFotos(){AMG.posts.forEach(function(p){if(!p.foto||AMG.foto[p.id])return;AMG.foto[p.id]="…";
+  amgRpc("amg_foto",{p_id:p.id}).then(function(b){AMG.foto[p.id]=typeof b==="string"&&/^[A-Za-z0-9+/=\s]+$/.test(b)&&b.length<420000?"data:image/jpeg;base64,"+b.replace(/\s/g,""):"x";},function(){AMG.foto[p.id]="x";})
+    .then(function(){var el=document.querySelector('[data-amgft="'+p.id+'"]');if(el&&!$("lb").hidden)el.innerHTML=AMG.foto[p.id]!=="x"?'<img src="'+AMG.foto[p.id]+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">No se pudo cargar la foto</span>';});});}
+
+function amgTabs(){var n=AMG.amigos.filter(function(a){return a.estado==="recibida";}).length;
+  return '<div class="seg amgtabs" role="tablist">'+[["muro","Muro"],["amigos","Amigos"+(n?' <i class="amgn">'+n+'</i>':'')],["pub","Qué publicas"]].map(function(t){
+    return '<button type="button" role="tab" data-amgtab="'+t[0]+'" aria-selected="'+(AMG.tab===t[0])+'" aria-pressed="'+(AMG.tab===t[0])+'">'+t[1]+'</button>';}).join("")+'</div>';}
+function amgAltaHTML(){var y=AMG.yo||{},c=+AMG.col||0;
+  return '<p>Comparte tus entrenos con tus amigos: ven la rutina que hiciste, tus series y pesos, y la foto si la pones. Solo los ven las personas que tú aceptes.</p>'+
+    amgPrivHTML()+
+    '<label class="amgf"><span>Tu nombre (puede ser un apodo)</span><input id="amgnm" type="text" maxlength="30" autocomplete="nickname" value="'+esc(y.nombre||"")+'"></label>'+
+    '<label class="amgf"><span>Tu usuario, para que te encuentren</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgal" type="text" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(y.alias||"")+'"></span></label>'+
+    '<div class="amgf"><span>Tu color</span><div class="amgcol" role="group" aria-label="Tu color">'+AMG_COL.map(function(x,i){return '<button type="button" data-amgcol="'+i+'" aria-pressed="'+(i===c)+'" aria-label="Color '+(i+1)+'" style="background:'+x+'"></button>';}).join("")+'</div></div>'+
+    (typeof lgAbre==="function"?'<p class="small muted">Al entrar, tus amigos verán lo que publiques. <button type="button" class="lnk" data-amglg="p">Lee el aviso de privacidad</button>.</p>':'');}
+function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li><li>Los entrenos que publiques: rutina, series y pesos</li><li>La foto, solo si la incluyes</li></ul></div>'+
+  '<div><b>Nunca se publica</b><ul><li>Peso corporal, medidas y Tanita</li><li>Comidas y dieta</li><li>Horario y clases</li><li>Notas de salud o lesiones</li></ul></div></div>';}
+function amgMuroHTML(){var hoy=iso(TODAY),ok=AMG.amigos.filter(function(a){return a.estado==="ok";}),y=AMG.yo;
+  var did={};AMG.posts.forEach(function(p){if(p.dia===hoy)did[p.mio?"__yo":p.alias]=1;});
+  var h='<div class="amgring">'+[{nombre:y.nombre,color:y.color,k:"__yo",l:"Tú"}].concat(ok.map(function(a){return {nombre:a.nombre,color:a.color,k:a.alias,l:a.nombre.split(" ")[0]};})).slice(0,12).map(function(a){
+    var on=!!did[a.k];return '<div class="amgri'+(on?' on':'')+'">'+amgAv(a.nombre,a.color)+'<small>'+esc(a.l)+'</small><span class="sr">'+(on?'entrenó hoy':'no ha publicado hoy')+'</span></div>';}).join("")+
+    '<button type="button" class="amgri amgadd" data-amgtab="amigos" aria-label="Agregar amigos"><span class="amgav">'+ic("plus")+'</span><small>Agregar</small></button></div>';
+  if(!AMG.posts.length)return h+'<div class="card amgvac"><b>Tu muro está vacío</b><p class="small muted">'+(ok.length?'Cuando tú o tus amigos terminen un entreno y lo publiquen, sale aquí.':'Agrega a tus amigos con su @usuario. Cuando terminen un entreno y lo publiquen, sale aquí.')+'</p></div>';
+  h+=AMG.posts.map(function(p){return amgPostHTML(p);}).join("");
+  if(!AMG.fin)h+='<button type="button" class="btn ghost amgmas" data-amg="mas">'+(AMG.busy==="mas"?'Cargando…':'Ver más')+'</button>';
+  return h;}
+function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){return a.estado==="recibida";}),env=A.filter(function(a){return a.estado==="enviada";}),ok=A.filter(function(a){return a.estado==="ok";});
+  function fila(a,btns){return '<li class="amgfi">'+amgAv(a.nombre,a.color)+'<span><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span><span class="amgfb">'+btns+'</span></li>';}
+  var h='<div class="card amgbus"><label class="amgf"><span>Busca a alguien por su usuario</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgq" type="text" maxlength="21" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="usuario"></span></label>'+
+    '<button type="button" class="btn pri" data-amg="sol"'+(AMG.busy==="sol"?' disabled':'')+'>Enviar solicitud</button>'+
+    (AMG.msg?'<p class="small amgmsg" role="status">'+esc(AMG.msg)+'</p>':'')+
+    '<p class="small muted">Tu usuario es <b>@'+esc(y.alias)+'</b>. <button type="button" class="lnk" data-amg="compartir">Pásaselo a tus amigos</button></p></div>';
+  if(rec.length)h+='<h4 class="amgh">Solicitudes ('+rec.length+')</h4><ul class="card amgl">'+rec.map(function(a){return fila(a,'<button type="button" class="btn pri sm" data-amgsi="'+a.id+'">Aceptar</button><button type="button" class="btn ghost sm" data-amgno="'+a.id+'">No</button>');}).join("")+'</ul>';
+  h+='<h4 class="amgh">Amigos ('+ok.length+')</h4>'+(ok.length?'<ul class="card amgl">'+ok.map(function(a){var c=AMG.conf==="q"+a.id;
+    return fila(a,c?'<button type="button" class="btn ghost sm amgwarn" data-amgq="'+a.id+'">Sí, quitar</button>':'<button type="button" class="btn ghost sm" data-amgqq="'+a.id+'">Quitar</button>');}).join("")+'</ul><p class="small muted">Si quitas a alguien, deja de ver tus entrenos y tú los suyos. No le llega aviso.</p>':'<p class="small muted">Todavía no tienes amigos aquí.</p>');
+  if(env.length)h+='<h4 class="amgh">Enviadas</h4><ul class="card amgl">'+env.map(function(a){return fila(a,'<button type="button" class="btn ghost sm" data-amgq="'+a.id+'">Cancelar</button>');}).join("")+'</ul>';
+  return h;}
+function amgPubHTML(){var c=amgCfg(),y=AMG.yo,col=AMG.col==null?y.color:+AMG.col;
+  function sw(k,t,s,on){return '<button type="button" class="avcat" data-amgc="'+k+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+t+'</b><small>'+s+'</small></span></button>';}
+  return '<p class="small muted">Solo tus amigos lo ven. La foto te la pregunto cada vez que publicas.</p><div class="avcats">'+
+    sw("p","Mostrar pesos y reps","Apagado: solo ejercicios y reps",c.p)+sw("r","Mostrar récords nuevos","Por ejemplo, press de banca 155 lb × 6",c.r)+sw("m","Mostrar minutos de la sesión","Lo que marcó el cronómetro",c.m)+'</div>'+
+    amgPrivHTML()+
+    '<h4 class="amgh">Tu perfil</h4><div class="card amgedit"><label class="amgf"><span>Nombre</span><input id="amgnm" type="text" maxlength="30" value="'+esc(y.nombre)+'"></label>'+
+    '<label class="amgf"><span>Usuario</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgal" type="text" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(y.alias)+'"></span></label>'+
+    '<div class="amgcol" role="group" aria-label="Tu color">'+AMG_COL.map(function(x,i){return '<button type="button" data-amgcol="'+i+'" aria-pressed="'+(i===col)+'" aria-label="Color '+(i+1)+'" style="background:'+x+'"></button>';}).join("")+'</div>'+
+    '<button type="button" class="btn ghost" data-amg="alta">Guardar perfil</button></div>'+
+    (AMG.conf==="salir"?'<button type="button" class="btn amgwarn amgsal" data-amg="salir">Sí, salir y borrar todo lo mío</button><p class="small muted">Se borran tu perfil, tus amigos, tus publicaciones con sus fotos y tus reacciones. No se puede deshacer.</p>':
+      '<button type="button" class="btn ghost amgwarn amgsal" data-amg="salirq">Salir de Amigos y borrar lo mío</button>');}
+function amgPinta(){var box=$("lbbox"),sc=box.scrollTop;
+  var h='<div class="h"><h3 id="lbt">Amigos</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg">';
+  if(!amgOn())h+='<p class="small muted">Amigos funciona en la app del celular con internet.</p>';
+  else if(!AMG.ok)h+=AMG.err?'<p class="small amgmsg">'+esc(AMG.err)+'</p><button type="button" class="btn ghost" data-amg="otra">Intentar otra vez</button>':'<p class="small muted">Cargando…</p>';
+  else if(!AMG.yo)h+=amgAltaHTML()+(AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'')+'<button type="button" class="btn pri" data-amg="alta"'+(AMG.busy?' disabled':'')+'>'+(AMG.busy==="alta"?'Entrando…':'Entrar a Amigos')+'</button>';
+  else{h+=amgTabs()+(AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'');
+    h+=AMG.tab==="amigos"?amgAmigosHTML():AMG.tab==="pub"?amgPubHTML():amgMuroHTML();}
+  box.innerHTML=h+'</div>';box.scrollTop=sc;
+  if(AMG.yo&&AMG.tab==="muro")amgFotos();}
+function amgEnLB(){return !$("lb").hidden&&!!$("lbbox").querySelector(".amg:not(.amgpubs)");}
+
+/* ---------- cargar y acciones ---------- */
+function amgCarga(){var n=++AMG.carga;AMG.err="";
+  return amgRpc("amg_yo",{}).then(function(y){if(n!==AMG.carga)return;
+    AMG.yo=y&&typeof y.alias==="string"?{alias:amgTxt(y.alias,20),nombre:amgTxt(y.nombre,30),color:Math.max(0,Math.min(7,parseInt(y.color,10)||0)),pend:+y.pend||0}:null;
+    amgLSet("yo",AMG.yo);AMG.ok=true;if(!AMG.yo)return;
+    return Promise.all([amgRpc("amg_muro",{p_antes:null,p_n:10}),amgRpc("amg_lista",{})]).then(function(r){if(n!==AMG.carga)return;
+      AMG.posts=(Array.isArray(r[0])?r[0]:[]).map(amgSanP).filter(Boolean);AMG.fin=AMG.posts.length<10;
+      AMG.amigos=(Array.isArray(r[1])?r[1]:[]).map(amgSanA).filter(Boolean);});})
+  .catch(function(e){if(n===AMG.carga)AMG.err=amgErr(e);})
+  .then(function(){if(n===AMG.carga&&amgEnLB())amgPinta();if(typeof view!=="undefined"&&view==="mas"&&typeof renderMas==="function")renderMas();});}
+function amgAbrir(tab){AMG.tab=tab||"muro";AMG.msg="";AMG.conf="";AMG.col=null;var y=amgYoLocal();if(y&&!AMG.yo){AMG.yo=y;}
+  lbFrom=document.activeElement;amgPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();if(amgOn())amgCarga();}
+function amgHaz(p,okMsg,tab){AMG.err="";return p.then(function(r){if(okMsg)toast(okMsg);return r;},function(e){AMG.err=amgErr(e);if(amgEnLB())amgPinta();throw e;});}
+function amgAlta(){var nm=($("amgnm")||{}).value||"",al=String(($("amgal")||{}).value||"").trim().replace(/^@/,"").toLowerCase(),c=AMG.col==null?(AMG.yo?AMG.yo.color:0):+AMG.col;
+  if(!/^[a-z0-9_.]{3,20}$/.test(al)){AMG.err=AMG_E.alias;amgPinta();return;}
+  if(!nm.trim()||/[<>"'`\\]/.test(nm)){AMG.err=AMG_E.nombre;amgPinta();return;}
+  var nuevo=!AMG.yo;AMG.busy="alta";amgPinta();
+  amgHaz(amgRpc("amg_guardar_perfil",{p_alias:al,p_nombre:nm.trim(),p_color:c}),nuevo?"Ya estás en Amigos":"Perfil guardado").then(function(){AMG.busy="";AMG.col=null;if(nuevo)AMG.tab="amigos";return amgCarga();},function(){AMG.busy="";amgPinta();});}
+function amgSolicitar(){var q=String(($("amgq")||{}).value||"").trim().replace(/^@/,"").toLowerCase();if(!q)return;
+  if(!/^[a-z0-9_.]{3,20}$/.test(q)){AMG.msg="Ese usuario no existe. Revisa cómo se escribe.";amgPinta();return;}
+  AMG.busy="sol";AMG.msg="";amgPinta();
+  amgRpc("amg_solicitar",{p_alias:q}).then(function(r){AMG.msg={enviada:"Listo: le mandaste solicitud a @"+q+".",ok:"Ahora tú y @"+q+" son amigos.",ya:"Ya son amigos.",tu:"Ese eres tú.","no-existe":"Nadie usa @"+q+". Revisa cómo se escribe.",limite:"Tienes muchas solicitudes sin contestar. Espera a que te acepten."}[r]||AMG_E.red;
+    return r==="ok"||r==="enviada"?amgCarga():null;},function(e){AMG.msg=amgErr(e);}).then(function(){AMG.busy="";if(amgEnLB())amgPinta();});}
+function amgCompartir(){var t="Agrégame en Plan de Volumen, en Más → Amigos: @"+(AMG.yo?AMG.yo.alias:"");
+  if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copiado");},function(){toast(t);});else toast(t);}
+function amgReac(id,r){var p=AMG.posts.filter(function(x){return x.id===id;})[0];if(!p)return;var nr=p.yo===r?-1:r;
+  if(p.yo>=0)p.reac[p.yo]=Math.max(0,p.reac[p.yo]-1);if(nr>=0)p.reac[nr]++;var was=p.yo;p.yo=nr;amgPinta();if(nr>=0&&typeof sfx==="function")sfx("comida");
+  amgRpc("amg_marcar",{p_post:id,p_r:nr}).catch(function(e){if(nr>=0)p.reac[nr]--;if(was>=0)p.reac[was]++;p.yo=was;AMG.err=amgErr(e);if(amgEnLB())amgPinta();});}
+
+/* ---------- publicar al terminar ---------- */
+function amgCardHTML(wd){if(!amgOn())return "";var d=iso(wd),y=amgYoLocal();
+  if(!y){if(amgLS("no",0))return "";return '<div class="card amgcard"><div><b>Comparte tus entrenos con tus amigos</b><span class="small muted">Ven tu rutina, tus pesos y tu foto. Solo las personas que aceptes.</span></div><div class="gbtns"><button type="button" class="btn ghost sm" data-amg="abrir">Conocer Amigos</button><button type="button" class="btn ghost sm" data-amg="nopub">Ahora no</button></div></div>';}
+  if(ddiff(wd,TODAY)<-7)return "";
+  var P=amgLS("pub",{}),id=P[d];
+  if(id>0)return '<div class="card amgcard"><div><b>Publicado en tu muro</b><span class="small muted">Tus amigos ya lo pueden ver.</span></div><div class="gbtns"><button type="button" class="btn ghost sm" data-amg="abrir">Ver muro</button><button type="button" class="btn ghost sm" data-amgpub="'+d+'">Volver a publicar</button></div></div>';
+  return '<div class="card amgcard"><div><b>¿Lo compartes con tus amigos?</b><span class="small muted">Tu rutina y tus series'+(FT.has&&FT.has[d]?', y tu foto si quieres':'')+'.</span></div><button type="button" class="btn pri sm" data-amgpub="'+d+'">Publicar…</button></div>';}
+function amgPubAbrir(d){var c=amgCfg();AMG.pub={d:d,foto:!!(FT.has&&FT.has[d]),hayFoto:!!(FT.has&&FT.has[d]),p:c.p,busy:false,err:""};lbFrom=document.activeElement;amgPubPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+function amgPubPinta(){var P=AMG.pub,c=amgCfg(),y=amgYoLocal()||{nombre:"Tú",color:0,alias:""},o={p:P.p,r:c.r&&P.p,m:c.m};
+  var D=amgSanD(amgDatos(fromIso(P.d),o)),pv={id:1,d:D,nombre:y.nombre,alias:y.alias,color:y.color,foto:false,mio:true,reac:[0,0,0],yo:-1};
+  function sw(k,t,s,on){return '<button type="button" class="avcat" data-amgpo="'+k+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+t+'</b><small>'+s+'</small></span></button>';}
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Publicar tu entreno</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg amgpubs">'+
+    amgPostHTML(pv,{foto:P.foto})+'<div class="avcats">'+(P.hayFoto?sw("foto","Incluir la foto","Solo la ven tus amigos",P.foto):'')+sw("p","Mostrar pesos y reps","Apagado: solo ejercicios y reps",P.p)+'</div>'+
+    (P.err?'<p class="small amgmsg" role="alert">'+esc(P.err)+'</p>':'')+
+    '<div class="gbtns"><button type="button" class="btn pri" data-amg="publicar"'+(P.busy?' disabled':'')+'>'+(P.busy?'Publicando…':'Publicar')+'</button><button type="button" class="btn ghost" data-close>Hoy no</button></div>'+
+    '<p class="small muted">Puedes borrarla después desde tu muro.</p></div>';}
+/* la foto del día ya viene chica (ftShrink); si pasa de 280 KB se vuelve a achicar */
+function amgB64(u8){var s="",i,n=0x8000;for(i=0;i<u8.length;i+=n)s+=String.fromCharCode.apply(null,u8.subarray(i,i+n));return btoa(s);}
+function amgFotoDe(d){return ftBytes(d).then(function(b){if(!b)return null;var u8=b instanceof Uint8Array?b:new Uint8Array(b.buffer||b);if(!ftIsJpg(u8))return null;
+  if(u8.length<=286720)return amgB64(u8);
+  return ftShrink(new Blob([u8],{type:"image/jpeg"})).then(function(x){var y=x instanceof Uint8Array?x:new Uint8Array(x.buffer||x);return y.length<=286720&&ftIsJpg(y)?amgB64(y):null;});});}
+function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.p,r:c.r&&P.p,m:c.m},datos=amgDatos(fromIso(P.d),o);
+  if(!datos.ex.length){P.err="Marca al menos una serie para publicar.";amgPubPinta();return;}
+  P.busy=true;P.err="";amgPubPinta();
+  (P.foto?amgFotoDe(P.d).catch(function(){return null;}):Promise.resolve(null)).then(function(f){
+    if(P.foto&&!f)throw new Error("foto");
+    return amgRpc("amg_publicar",{p_dia:P.d,p_datos:datos,p_foto:f});})
+  .then(function(id){var M=amgLS("pub",{});Object.keys(M).forEach(function(k){if(ddiff(fromIso(k),TODAY)<-30)delete M[k];});M[P.d]=+id||1;amgLSet("pub",M);
+    AMG.pub=null;closeLB();toast("Publicado para tus amigos");if(typeof sfx==="function")sfx("logro");if(typeof updWoStats==="function")updWoStats();},
+    function(e){P.busy=false;P.err=amgErr(e);if(!$("lb").hidden)amgPubPinta();});}
+
+/* ---------- eventos ---------- */
+(function(){if(typeof document==="undefined")return;
+  if(typeof ICON!=="undefined"){ICON.users='<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>';if(!ICON.plus)ICON.plus='<path d="M12 5v14M5 12h14"/>';}
+  document.addEventListener("click",function(e){var t=e.target,b;if(!t.closest)return;
+    b=t.closest("[data-amgpub]");if(b){amgPubAbrir(b.dataset.amgpub);return;}
+    b=t.closest("[data-amg]");if(!b)return;var a=b.dataset.amg;
+    if(a==="abrir"){amgAbrir("muro");return;}
+    if(a==="nopub"){amgLSet("no",1);if(typeof updWoStats==="function")updWoStats();return;}
+    if(a==="publicar"){amgPublicar();return;}
+    if(!amgEnLB())return;
+    if(a==="otra"){AMG.ok=false;AMG.err="";amgPinta();amgCarga();return;}
+    if(a==="alta"){amgAlta();return;}
+    if(a==="sol"){amgSolicitar();return;}
+    if(a==="compartir"){amgCompartir();return;}
+    if(a==="mas"){if(AMG.busy)return;var last=AMG.posts[AMG.posts.length-1];if(!last)return;AMG.busy="mas";amgPinta();
+      amgRpc("amg_muro",{p_antes:last.t,p_n:10}).then(function(r){var L=(Array.isArray(r)?r:[]).map(amgSanP).filter(Boolean);AMG.posts=AMG.posts.concat(L);AMG.fin=L.length<10;},function(e){AMG.err=amgErr(e);})
+        .then(function(){AMG.busy="";if(amgEnLB())amgPinta();});return;}
+    if(a==="salirq"){AMG.conf="salir";amgPinta();return;}
+    if(a==="salir"){amgHaz(amgRpc("amg_salir",{}),"Saliste de Amigos").then(function(){AMG.yo=null;AMG.posts=[];AMG.amigos=[];AMG.conf="";AMG.tab="muro";amgLSet("yo",null);amgLSet("pub",null);amgPinta();if(typeof renderMas==="function"&&view==="mas")renderMas();},function(){});return;}});
+  var lb=$("lb");if(!lb)return;
+  lb.addEventListener("click",function(e){var t=e.target,b;if(!t.closest)return;
+    if(AMG.pub&&$("lbbox").querySelector(".amgpubs")){b=t.closest("[data-amgpo]");if(b){var k=b.dataset.amgpo;AMG.pub[k]=!AMG.pub[k];amgPubPinta();}return;}
+    if(!amgEnLB())return;
+    if((b=t.closest("[data-amgtab]"))){AMG.tab=b.dataset.amgtab;AMG.msg="";AMG.conf="";AMG.err="";amgPinta();var lbb=$("lbbox");if(lbb)lbb.scrollTop=0;if(AMG.tab!=="pub")amgCarga();return;}
+    if((b=t.closest("[data-amgcol]"))){AMG.col=+b.dataset.amgcol;[].forEach.call($("lbbox").querySelectorAll("[data-amgcol]"),function(x){x.setAttribute("aria-pressed",String(+x.dataset.amgcol===AMG.col));});return;}
+    if((b=t.closest("[data-amgr]"))){var q=b.dataset.amgr.split(":");amgReac(+q[0],+q[1]);return;}
+    if((b=t.closest("[data-amgc]"))){var C=amgLS("cfg",{}),c=amgCfg(),kk=b.dataset.amgc;C[kk]=c[kk]?0:1;amgLSet("cfg",C);amgPinta();return;}
+    if((b=t.closest("[data-amgdq]"))){AMG.conf="del"+b.dataset.amgdq;amgPinta();return;}
+    if((b=t.closest("[data-amgdel]"))){var id=+b.dataset.amgdel;amgHaz(amgRpc("amg_borrar_post",{p_id:id}),"Publicación borrada").then(function(){var p=AMG.posts.filter(function(x){return x.id===id;})[0];
+        AMG.posts=AMG.posts.filter(function(x){return x.id!==id;});AMG.conf="";if(p&&p.dia){var M=amgLS("pub",{});delete M[p.dia];amgLSet("pub",M);}amgPinta();},function(){});return;}
+    if((b=t.closest("[data-amgsi]"))){amgHaz(amgRpc("amg_responder",{p_otro:b.dataset.amgsi,p_si:true}),"Ahora son amigos").then(amgCarga,function(){});return;}
+    if((b=t.closest("[data-amgno]"))){amgHaz(amgRpc("amg_responder",{p_otro:b.dataset.amgno,p_si:false}),"").then(amgCarga,function(){});return;}
+    if((b=t.closest("[data-amgqq]"))){AMG.conf="q"+b.dataset.amgqq;amgPinta();return;}
+    if((b=t.closest("[data-amgq]"))){AMG.conf="";amgHaz(amgRpc("amg_quitar",{p_otro:b.dataset.amgq}),"Listo").then(amgCarga,function(){});return;}
+    if((b=t.closest("[data-amglg]"))){if(typeof lgAbre==="function")lgAbre(b.dataset.amglg);return;}});
+  lb.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target&&e.target.id==="amgq"){e.preventDefault();amgSolicitar();}});
+})();
+if(typeof module!=="undefined")module.exports={amgSanD:amgSanD,amgSanP:amgSanP,amgSanA:amgSanA};
+
 /* ===== efectos: animaciones y sonidos sutiles (18 dic 2026, pedido de Marcos) =====
    Sonidos hechos con Web Audio en el momento (sin archivos de audio, sin librerías).
    Nivel por equipo en localStorage "pvm:snd": "0" apagados, sin valor = bajos (por defecto), "2" normales.
@@ -8088,6 +8403,7 @@ function busL(){
     (typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
     L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"},
       {t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
+    if(typeof amgOn==="function"&&amgOn())L.push({t:"Amigos",s:"Tu muro, tus amigos y qué publicas",w:"Más › Tu día",k:"amigos red social muro publicar compartir publicacion solicitud agregar quitar eliminar seguir foto reacciones",ic:"users",go:"amg"});
     if(bv)L.push({t:"Aviso de privacidad y términos",s:"Lo que aceptaste",w:D,k:"privacidad terminos legal condiciones arco datos personales",ic:"cloud",aj:"Tus datos",card:"Aviso de privacidad y términos"});
     if(typeof brOn==="function"&&brOn())L.push({t:"Borrar mis datos",s:"Borra todo de este equipo y de la nube",w:D,k:"borrar eliminar cuenta todo datos",ic:"cloud",aj:"Tus datos",card:"Borrar mis datos"});
     if(typeof tanIA==="function"&&tanIA())L.push({t:"IA para la Tanita",s:"Tu clave para escanear la hoja",w:C,k:"inteligencia artificial gemini clave escanear tanita bascula hoja",ic:"info",aj:"Acerca",card:"IA para la Tanita"});}
@@ -8125,6 +8441,7 @@ function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
 function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="hor"){renderMas();horAbrir();return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
+  if(o.go==="amg"){renderMas();amgAbrir();return;}
   if(o.go==="blk"){goBlk();return;}
   if(o.aj)show("ajustes",{aj:o.aj});else if(o.v==="progreso")show("progreso",{sub:o.sub});else if(o.v)show(o.v);
   if(o.sel||o.card)setTimeout(function(){busMark(o);},60);}
