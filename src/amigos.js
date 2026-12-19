@@ -59,6 +59,7 @@ function amgSanD(d){if(!d||typeof d!=="object")return null;
     if(typeof e.fx==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx))it.fx=e.fx;
     return it;}).filter(function(e){return e&&e.n;});
   if(Array.isArray(d.pr))o.pr=d.pr.slice(0,5).map(function(x){return Array.isArray(x)?[amgTxt(x[0],60),amgNum(x[1],2000),amgNum(x[2],200)]:null;}).filter(function(x){return x&&x[0]&&x[1]!=null;});
+  if(typeof d.con==="string"&&/^[a-z0-9_.]{3,20}$/.test(d.con))o.con=d.con;
   return o;}
 function amgSanP(p){if(!p||typeof p!=="object"||!(+p.id>0))return null;var d=amgSanD(p.datos);if(!d)return null;
   var r=Array.isArray(p.reac)?p.reac.slice(0,4).map(function(x){return Math.max(0,Math.min(99999,parseInt(x,10)||0));}):[0,0,0,0];while(r.length<4)r.push(0);
@@ -91,7 +92,7 @@ function amgDatos(d,o){
     var m=typeof musOf==="function"?musOf(e):null;if(m&&m.p)m.p.forEach(function(q){var nm=MUSN[q]||q;M[nm]=(M[nm]||0)+s.length;});});
   var S=sess(d),min=S.st==="off"?null:Math.round(S.ms/60000);
   return {v:1,t:(G&&G.t?String(G.t):"Entreno").slice(0,40),min:o.m&&min&&min<600?min:null,vol:o.p?Math.round(vol):null,ns:ns,
-    mus:Object.keys(M).sort(function(a,b){return M[b]-M[a];}).slice(0,3),ex:ex.slice(0,15),pr:pr.slice(0,5)};}
+    mus:Object.keys(M).sort(function(a,b){return M[b]-M[a];}).slice(0,3),ex:ex.slice(0,15),pr:pr.slice(0,5),con:AMG.con&&td===iso(TODAY)&&/^[a-z0-9_.]{3,20}$/.test(AMG.con)?AMG.con:undefined};}
 
 /* ---------- rutinas copiadas: se guardan en este equipo y se registran como rutina "cpN" ---------- */
 function amgRuts(){var L=amgLS("rut",[]);return Array.isArray(L)?L.filter(function(r){return r&&/^cp[1-9]$/.test(r.k)&&Array.isArray(r.ex)&&r.ex.length;}).slice(0,9):[];}
@@ -131,7 +132,7 @@ function amgFindP(id){var a=AMG.posts.concat(AMG.pp);for(var i=0;i<a.length;i++)
 function amgResumen(p){var r=p.reac,t=r[0]+r[1]+r[2]+r[3];if(!t)return "";var o=[];if(r[0])o.push('<b>'+r[0]+'</b> me gusta');for(var i=1;i<4;i++)if(r[i])o.push(r[i]+' '+AMG_R[i]);return '<p class="amglk">'+o.join(" · ")+'</p>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
-    '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+'</small></div>'+
+    '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
     (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
   if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgdbl="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i></div>';}
   else if(prev&&prev.foto)h+='<div class="amgft amgft0"><span class="small muted">Aquí va tu foto del día</span></div>';
