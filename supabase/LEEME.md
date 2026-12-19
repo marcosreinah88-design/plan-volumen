@@ -9,6 +9,7 @@ la fecha y cuántas revisiones usó.
 | `functions/borrar-datos/index.ts` | Se despliega sola con la acción (fase 3: botón "Borrar mis datos", borra uso_ia y el usuario anónimo) |
 | `sql/avisos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (avisos para todos: tablas, reloj cada 10 s, limpieza) |
 | `sql/amigos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (Amigos: perfiles, amistades, publicaciones, fotos, reacciones) |
+| `sql/amigos2.sql` | SQL Editor → correr DESPUÉS de `amigos.sql` (19 dic: historias de 24 h, me gusta, perfiles de amigos). Se puede correr más de una vez |
 | `functions/avisos/` | Se despliega sola con la acción (avisos al celular: GET da la llave pública, POST lo llama el reloj) |
 | `functions/nutriologo/index.ts` | Edge Functions → Deploy a new function → Via Editor, nombre `nutriologo` → pegar → Deploy function |
 
@@ -36,7 +37,10 @@ Supabase no guarda versiones: la del repo es la buena.
 Una sola vez: SQL Editor → correr otra vez `sql/nutriologo.sql` (la limpieza ya respeta a quien está en Amigos) y luego
 `sql/amigos.sql`. No hay función nueva que desplegar: la app llama las funciones SQL `amg_*` con su sesión anónima.
 Qué guarda la nube: perfil (nombre, @usuario, color), amistades, publicaciones que la persona decide hacer (entreno y foto si la
-incluye) y reacciones. Fotos 30 días, publicaciones 90. Se borra con "Salir de Amigos" o con "Borrar mis datos".
+incluye) y reacciones. Fotos 30 días, publicaciones 90.
+
+19 dic 2026: correr `sql/amigos2.sql` una vez (después de `amigos.sql`). Agrega el me gusta (las reacciones viejas se recorren +1),
+historias de 24 h con quién las vio, y ver el perfil de un amigo. Si se corre otra vez no cambia nada. Se borra con "Salir de Amigos" o con "Borrar mis datos".
 Espacio: plan gratis (500 MB de base). Una foto pesa ≤ 300 KB y se borra a los 30 días.
 
 ## Avisos al celular para todos (18 dic 2026)
