@@ -17,7 +17,7 @@
      si la incluye y sus historias. NUNCA peso corporal, medidas, Tanita, comida, horario ni salud: amgDatos() no los lee.
    - Este equipo guarda: pvmamg:yo, pvmamg:cfg, pvmamg:pub, pvmamg:no y pvmamg:rut (rutinas copiadas). No se sincronizan.
    - Lo que llega de la nube se limpia con amgSanD/amgSanP/amgSanA/amgSanH y se pinta con esc(). Sin comentarios ni chat. ===== */
-var AMG={yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",col:null,pub:null,carga:0,t0:0,
+var AMG={xo:{},yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",col:null,pub:null,carga:0,t0:0,
   ver:null,fi:null,pp:[],pfin:true,edit:false,hist:[],hf:{},sv:null,abre:{},lbp:null,hn:null,tap:{}};
 var AMG_COL=["#6B93FF","#F5A524","#3DDC97","#B597E0","#EE85AD","#F07468","#62C276","#7DA9EC"];
 var AMG_R=["Me gusta","¡Bien!","¡Vamos!","Fuerte"];
@@ -130,6 +130,28 @@ function amgHace(t){var x=new Date(t),m=Math.round((Date.now()-x)/60000);if(!isF
 function amgLb(v){return v>=10000?(Math.round(v/100)/10)+"k":kgs(v);}
 function amgFindP(id){var a=AMG.posts.concat(AMG.pp);for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
 function amgResumen(p){var r=p.reac,t=r[0]+r[1]+r[2]+r[3];if(!t)return "";var o=[];if(r[0])o.push('<b>'+r[0]+'</b> me gusta');for(var i=1;i<4;i++)if(r[i])o.push(r[i]+' '+AMG_R[i]);return '<p class="amglk">'+o.join(" · ")+'</p>';}
+/* Publicación visual (19 dic 2026, Marcos: "al igual que en fuerza en amigos esto da hueva leer"): mismo lenguaje que Progreso → Fuerza.
+   Cuerpo chiquito con lo que trabajó, iconos a color, la mejor serie en grande y las series como barras (la mejor en dorado).
+   Los números exactos de cada serie siguen ahí: se abren al tocar el ejercicio. No cambia lo que se publica ni cómo se guarda. */
+function amgMusK(D){var R={},K=[];Object.keys(MUSN).forEach(function(k){if(!R[MUSN[k]])R[MUSN[k]]=k;});
+  D.mus.forEach(function(n){var k=R[n];if(k&&K.indexOf(k)<0)K.push(k);});return K;}
+function amgCuerpoHTML(D){var K=typeof MUSN!=="undefined"?amgMusK(D):[],t=[];
+  K.forEach(function(k){var w=(typeof FZMN!=="undefined"&&FZMN[k])||MUSN[k];if(t.indexOf(w)<0)t.push(w);});
+  if(!K.length)D.mus.forEach(function(n){if(t.indexOf(n)<0)t.push(n);});
+  var tx=t.length<2?(t[0]||""):t.slice(0,-1).join(", ")+" y "+t[t.length-1];
+  return '<div class="amgtop">'+(K.length?fzMiniK(K):'')+'<div><h4 class="amgpt">'+esc(D.t)+'</h4>'+(tx?'<span>Trabajó '+esc(tx)+'</span>':'')+'</div></div>';}
+function amgCambio(e){if(!e.d)return "";var dn=/^[−-]/.test(e.d),eq=e.d==="igual",k=e.up?"sube":dn?"baja":eq?"igual":"sube";
+  return '<span class="amgxc '+(e.up?"up":dn?"dn":"eq")+'" title="Contra la vez pasada">'+cmI(k)+'<b>'+(eq?'Igual':esc(e.d))+'</b></span>';}
+function amgExHTML(e,key){var S=e.s,bi=-1,mx=-1;S.forEach(function(s,i){var v=s[0]==null?s[1]:s[0]*1000+s[1];if(v>mx){mx=v;bi=i;}});
+  var bs=S[bi]||[null,0],pesos=S.some(function(s){return s[0]!=null;}),V=S.map(function(s){return pesos?(s[0]||0):s[1];});
+  if(pesos&&Math.max.apply(null,V)===Math.min.apply(null,V))V=S.map(function(s){return s[1];});
+  var hi=Math.max.apply(null,V),lo=Math.min.apply(null,V),ab=!!AMG.xo[key],m=typeof musOf==="function"?musOf({n:e.n,id:e.id}):null;
+  var bars='<span class="amgxb" aria-hidden="true">'+S.map(function(s,i){var pc=hi>lo?38+62*(V[i]-lo)/(hi-lo):72;
+    return '<i class="'+(i===bi&&S.length>1?'best':'')+'"><u><b style="height:'+pc.toFixed(0)+'%"></b></u><small>×'+s[1]+'</small></i>';}).join("")+'</span>';
+  return '<li class="amgx"><button type="button" class="amgxh" data-amgxo="'+key+'" aria-expanded="'+ab+'" aria-label="'+esc(e.n)+': '+S.length+' series. Ver cada serie">'+
+    fzMiniK(m?m.p:null)+'<span class="amgxn"><b>'+esc(fzCorto(e.n))+'</b><em>'+(bs[0]==null?bs[1]+'<small> reps</small>':kgs(bs[0])+'<small> lb × '+bs[1]+'</small>')+'</em></span>'+
+    amgCambio(e)+bars+'</button>'+
+    '<div class="fzsp amgxd"'+(ab?'':' hidden')+'>'+S.map(function(s,i){return '<span'+(i===bi&&S.length>1?' class="best"':'')+'><i>'+(i+1)+'</i>'+(s[0]==null?'<b>'+s[1]+'</b> reps':'<b>'+kgs(s[0])+'</b> lb × '+s[1])+'</span>';}).join("")+'</div></li>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
     '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
@@ -139,16 +161,13 @@ function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entr
   if(!prev){h+='<div class="amgact" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgr="'+p.id+':0" aria-pressed="'+(p.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
       [1,2,3].map(function(i){return '<button type="button" class="amgrx" data-amgr="'+p.id+':'+i+'" aria-pressed="'+(p.yo===i)+'">'+AMG_R[i]+'</button>';}).join("")+
       (p.mio?'':'<button type="button" class="amgcp" data-amgcp="'+p.id+'">'+ic("copy")+'<span>Copiar rutina</span></button>')+'</div>'+amgResumen(p);}
-  h+='<h4 class="amgpt">'+esc(D.t)+'</h4>';
-  if(D.mus.length)h+='<div class="amgmus">'+D.mus.map(function(m){return '<span>'+esc(m)+'</span>';}).join("")+'</div>';
-  var st=[];if(D.min)st.push([D.min,"minutos"]);if(D.ns)st.push([D.ns,"series"]);if(D.vol)st.push([amgLb(D.vol),"lb en total"]);
-  if(st.length)h+='<div class="amgst">'+st.map(function(s){return '<div><b>'+esc(String(s[0]))+'</b><span>'+s[1]+'</span></div>';}).join("")+'</div>';
-  D.pr.forEach(function(r){h+='<div class="amgpr">'+ic("medal")+'<span><b>Récord nuevo</b> · '+esc(r[0])+' '+kgs(r[1])+' lb × '+r[2]+'</span></div>';});
+  h+=amgCuerpoHTML(D);
+  var st=[];if(D.min)st.push(["reloj",D.min,"minutos"]);if(D.ns)st.push(["listo",D.ns,"series"]);if(D.vol)st.push(["pesa",amgLb(D.vol),"lb cargadas"]);
+  if(st.length)h+='<div class="amgst">'+st.map(function(s){return '<div>'+cmI(s[0])+'<b>'+esc(String(s[1]))+'</b><span>'+s[2]+'</span></div>';}).join("")+'</div>';
+  D.pr.forEach(function(r){h+='<div class="amgpr">'+cmI("trofeo")+'<span><small>Récord nuevo</small><b>'+esc(fzCorto(r[0]))+'</b></span><em>'+kgs(r[1])+'<small> lb × '+r[2]+'</small></em></div>';});
   var all=prev||AMG.abre[p.id]||D.ex.length<=3,L=all?D.ex:D.ex.slice(0,3);
-  h+='<ul class="amgex">'+L.map(function(e){var mx=-1,bi=-1;e.s.forEach(function(s,i){var v=s[0]==null?s[1]:s[0]*1000+s[1];if(v>mx){mx=v;bi=i;}});
-    return '<li><div class="amgexh"><b>'+esc(e.n)+'</b>'+(e.d?'<span class="'+(e.up?'up':'')+'">'+esc(e.d)+'</span>':'')+'</div><div class="amgsets">'+
-      e.s.map(function(s,i){return '<span'+(i===bi&&e.s.length>1?' class="top"':'')+'>'+(s[0]==null?s[1]+' reps':kgs(s[0])+'×'+s[1])+'</span>';}).join("")+'</div></li>';}).join("")+'</ul>';
-  if(!all)h+='<button type="button" class="lnk amgvr" data-amgab="'+p.id+'">Ver toda la rutina ('+D.ex.length+' ejercicios)</button>';
+  h+='<ul class="amgxs">'+L.map(function(e,i){return amgExHTML(e,p.id+":"+i);}).join("")+'</ul>';
+  if(!all)h+='<button type="button" class="amgvr" data-amgab="'+p.id+'">'+cmI("pesa")+'<span>Ver los '+D.ex.length+' ejercicios</span></button>';
   return h+'</article>';}
 function amgFotos(L){(L||AMG.posts.concat(AMG.pp)).forEach(function(p){if(!p.foto||AMG.foto[p.id])return;AMG.foto[p.id]="…";
   amgRpc("amg_foto",{p_id:p.id}).then(function(b){AMG.foto[p.id]=typeof b==="string"&&/^[A-Za-z0-9+/=\s]+$/.test(b)&&b.length<420000?"data:image/jpeg;base64,"+b.replace(/\s/g,""):"x";},function(){AMG.foto[p.id]="x";})
@@ -378,6 +397,7 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if((b=t.closest("[data-amgr]"))){var q=b.dataset.amgr.split(":");amgReac(+q[0],+q[1]);if(+q[1]===0&&AMG.yo&&amgFindP(+q[0])&&amgFindP(+q[0]).yo===0)amgBurst(document.querySelector('[data-amgdbl="'+q[0]+'"]'));return;}
     if((b=t.closest("[data-amgdbl]"))){var id0=+b.dataset.amgdbl,now=Date.now();if(AMG.tap[id0]&&now-AMG.tap[id0]<350){AMG.tap[id0]=0;amgReac(id0,0,true);amgBurst(document.querySelector('[data-amgdbl="'+id0+'"]'));}else AMG.tap[id0]=now;return;}
     if((b=t.closest("[data-amgcp]"))){amgCopiar(+b.dataset.amgcp);return;}
+    if((b=t.closest("[data-amgxo]"))){var xk=b.dataset.amgxo,xa=!AMG.xo[xk];if(xa)AMG.xo[xk]=1;else delete AMG.xo[xk];b.setAttribute("aria-expanded",String(xa));var xd=b.nextElementSibling;if(xd)xd.hidden=!xa;return;}
     if((b=t.closest("[data-amgab]"))){AMG.abre[+b.dataset.amgab]=1;amgRepinta();return;}
     if((b=t.closest("[data-amgpost]"))){amgLbPost(+b.dataset.amgpost);return;}
     if((b=t.closest("[data-amgh]"))){amgSvAbre(b.dataset.amgh);return;}

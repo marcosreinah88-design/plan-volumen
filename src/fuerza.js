@@ -19,8 +19,10 @@ FZI_DEF.forEach(function(x){CMI[x[0]]=x[1];});
 /* nombre corto: lo que va antes de "(" o "," (p. ej. "Press inclinado con mancuernas") */
 function fzCorto(n){n=String(n||"");var i=n.search(/ \(|,| \+/);return i>0?n.slice(0,i):n;}
 /* el cuerpo chiquito: de frente o de espalda, según dónde está el músculo que más trabaja */
-function fzMini(e){var m=e?musOf(e):null;if(!m)return '<svg class="fi fzpesa" viewBox="0 0 24 24" aria-hidden="true">'+CMI.pesa+'</svg>';
-  var P={};m.p.forEach(function(k){P[k]=1;});
+function fzMini(e){var m=e?musOf(e):null;return fzMiniK(m?m.p:null);}
+/* lo mismo, con la lista de músculos (claves de MUSN) ya hecha: lo usan también las publicaciones de Amigos */
+function fzMiniK(L){if(!L)return '<svg class="fi fzpesa" viewBox="0 0 24 24" aria-hidden="true">'+CMI.pesa+'</svg>';
+  var m={p:L},P={};m.p.forEach(function(k){P[k]=1;});
   var nb=0,nf=0;m.p.forEach(function(k){if(MUSB[k]&&!MUSF[k])nb++;else nf++;});var back=nb>nf;
   var D=back?MUSB:MUSF,o="";
   Object.keys(D).forEach(function(k){var kk=k==="trpF"?"trp":k==="gemF"?"gem":k;if(back&&k==="trp")return;o+='<path class="'+(P[kk]?"mp":"m0")+'" d="'+D[k]+'"/>';});
