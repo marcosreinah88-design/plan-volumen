@@ -1835,7 +1835,8 @@ function renderProgreso(){pgSegUI();renderPgDep();   /* deportes (deportes.js) *
   var B=getDoc("best",{}),ids=Object.keys(B).filter(function(k){return k!=="_t"&&B[k]&&B[k].d;});
   var order={};GK.forEach(function(k,ki){(GD[k]?GD[k].ex:[]).forEach(function(e,ei){var id=exId(e);if(!(id in order))order[id]=ki*20+ei;});});
   ids.sort(function(a,b){return (order[a]==null?999:order[a])-(order[b]==null?999:order[b]);});
-  $("pgrec").innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Mejores series</h3><span class="r eyebrow">fuerza estimada</span></div>'+(ids.length?'<ul class="rec">'+ids.slice(0,recAll?999:6).map(function(id){var b=B[id],dd=fromIso(b.d);return '<li><button type="button" class="recb" data-exs="'+esc(id)+'"><span>'+esc(b.n)+'<small>'+dd.getDate()+' '+MES3[dd.getMonth()]+'</small></span><span>'+kgs(b.kg)+' lb × '+b.r+' · <b>'+kgs(b.e)+'</b></span></button></li>';}).join("")+'</ul>'+(ids.length>6?'<button type="button" class="btn ghost sm" data-recall>'+(recAll?'Ver menos':'Ver las '+ids.length)+'</button>':''):'<p class="empty">Cuando marques series en Entreno, aquí aparece tu mejor serie de cada ejercicio.</p>');
+  /* récords (Fuerza visual, 19 dic 2026): tarjetas con el cuerpo chiquito y el peso en grande; tocar una abre ese ejercicio arriba */
+  $("pgrec").innerHTML='<div class="fzh">'+cmI("trofeo")+'<h3>Tus récords</h3><span>lo más pesado de cada uno</span></div>'+(ids.length?fzRecHTML(B,ids,recAll)+(ids.length>6?'<button type="button" class="btn ghost sm" data-recall>'+(recAll?'Ver menos':'Ver los '+ids.length)+'</button>':''):'<p class="cmnote">'+cmI("trofeo")+'<span>Cuando marques series en Entreno, aquí salen tus récords.</span></p>');
   renderDias();renderExStats();renderBlk();renderMus();
   renderMedidas();renderTanita();if(pgSeg==="med")renderMedallas();if(pgSeg==="fot")renderFotos();
   var bi=blockInfo(TODAY);$("pgsub").textContent=bi.pre||(pgSub&&pgSeg!=="blk")?"":"Bloque "+bi.block+" · semana "+(bi.wk+1);
@@ -2329,6 +2330,11 @@ function renderDias(){
     (diasSeg==="sem"&&nW>2?'<button type="button" class="btn ghost sm dall" data-dall>'+(diasAll?'Ver menos':'Ver las '+nW+' semanas')+'</button>':'')+
     more("dias","¿Cómo se cuenta?",'<p class="small muted">Un día queda en verde cuando cumples gym y dieta (el domingo, solo dieta). El gym cuenta si marcaste al menos la mitad de las series y la dieta si marcaste todas las comidas menos una (3 de 4; antes del 13 dic, 4 de 5). Hoy se pinta en cuanto lo cumplas. Los días de pausa (rayados, como los finales del 22 nov al 6 dic) no cuentan ni a favor ni en contra: la racha sigue donde la dejaste.</p>');
 }
+/* Fuerza visual (19 dic 2026, pedido por Marcos: "como si un niño que no entiende nada de ejercicio lo fuera a leer").
+   Arriba los días y los ejercicios de ese día (uno a la vez, con el cuerpo chiquito), luego lo grande (tu mejor vez y cuánto subiste),
+   las barras de cada vez y las series del día que tocas. Lo técnico (gráfica, fuerza estimada, volumen, historial) quedó plegado.
+   Las piezas de dibujo están en src/fuerza.js. No cambia ningún dato. */
+var fzDay=null,fzSes=null;
 function renderExStats(){
   var box=$("pgex");if(!box)return;
   if(!HIST.loaded)loadHistory();
@@ -2344,23 +2350,38 @@ function renderExStats(){
   }
   var HC=exHistory(exStat,days,"c"),FX=HC.length?ogFactor(exStat,days):null;if(!HC.length)exGym="eq";
   var H=exHistory(exStat,days,exGym),cur=EX.filter(function(x){return x.id===exStat;})[0];
-  var opts="";GK.forEach(function(k){var list=EX.filter(function(x){return x.k===k;});if(!list.length)return;opts+='<optgroup label="'+DAYS[KEYS.indexOf(k)].n+' · '+SHORT[k]+'">'+list.map(function(x){return '<option value="'+x.id+'"'+(x.id===exStat?' selected':'')+'>'+esc(x.n)+(cnt[x.id]?' ('+cnt[x.id]+')':'')+'</option>';}).join("")+'</optgroup>';});
-  var h='<div class="sec-h"><h3 style="font-size:1.05rem">Por ejercicio</h3><span class="r eyebrow">'+(H.length?H.length+(H.length===1?' sesión':' sesiones'):'sin registros')+'</span></div>';
-  h+='<label class="sel"><span class="sr">Ejercicio</span><select id="exsel">'+opts+'</select></label>';
-  if(HC.length){h+='<div class="seg met" role="group" aria-label="Qué gym ver"><button type="button" data-exg="eq" aria-pressed="'+(exGym==="eq")+'">Uni + casa convertida</button><button type="button" data-exg="c" aria-pressed="'+(exGym==="c")+'">Solo casa</button></div>';
-    h+='<p class="small muted ogeq">'+(FX?'Equivalencia: <b style="color:var(--fg)">'+kgs(100)+' lb en casa ≈ '+kgs(Math.round(100*FX.f))+' lb en la uni</b> ('+ogFx(FX.f)+'). Sale de comparar tu 1RM estimado en la uni ('+fmtD(FX.u.d)+') con el de casa ('+fmtD(FX.c.d)+').'+(exGym==="eq"?' Los puntos punteados son sesiones en casa pasadas a pesos de la uni, para que la línea no brinque.':''):'Todavía no hay equivalencia: hace falta una sesión de este ejercicio en la uni cerca de una en casa. Mientras, las de casa solo salen en "Solo casa".')+'</p>';}
+  if(cur&&fzDay!==cur.k)fzDay=cur.k;
+  var dks=GK.filter(function(k){return EX.some(function(x){return x.k===k;});});
+  function dlab(k){var i=KEYS.indexOf(k);return DAYS[i]?DAYS[i].s:SHORT[k]||k;}
+  var h='<div class="fzh"><h3>Tu fuerza</h3><span>Toca un ejercicio</span></div>';
+  h+='<div class="fzdays" role="group" aria-label="Día de la rutina">'+dks.map(function(k){
+    return '<button type="button" class="fzd" data-fzd="'+k+'" aria-pressed="'+(k===fzDay)+'" style="--dc:'+dcol(k)+'"><span>'+esc(dlab(k))+'</span><b>'+esc(WSHORT[k]||SHORT[k]||"")+'</b></button>';}).join("")+'</div>';
+  h+='<div class="fzexs" role="group" aria-label="Ejercicio">'+EX.filter(function(x){return x.k===fzDay;}).map(function(x){
+    return '<button type="button" class="fzx'+(cnt[x.id]?'':' nada')+'" data-fzx="'+esc(x.id)+'" aria-pressed="'+(x.id===exStat)+'">'+fzMini(x)+'<span>'+esc(fzCorto(x.n))+'</span><small>'+(cnt[x.id]?cnt[x.id]+(cnt[x.id]===1?' vez':' veces'):'sin anotar')+'</small></button>';}).join("")+'</div>';
+  h+='<div class="fzcard">';
+  h+='<div class="fzname">'+(cur?fzMini(cur):'')+'<div><b>'+esc(cur?cur.n:exStat)+'</b>'+(cur&&fzMusTx(cur)?'<span>Trabaja: '+esc(fzMusTx(cur))+'</span>':'')+'</div></div>';
+  if(HC.length){h+='<div class="seg met fzgym" role="group" aria-label="Qué gym ver"><button type="button" data-exg="eq" aria-pressed="'+(exGym==="eq")+'">'+cmI("uni")+'Uni + casa</button><button type="button" data-exg="c" aria-pressed="'+(exGym==="c")+'">'+cmI("casa")+'Solo casa</button></div>';}
   if(!H.length){
-    h+='<p class="empty">'+(HIST.loading?'Cargando tu historial…':'Aún no hay series de este ejercicio. Cuando las marques en Entreno, aquí verás cómo suben el peso y las repeticiones.')+'</p>';
-    box.innerHTML=h;return;
+    h+='<p class="cmnote fzvacio">'+cmI("pesa")+'<span>'+(HIST.loading?'Cargando tu historial…':'Aún no lo anotas. Cuando marques series en Entreno, aquí verás cómo sube.')+'</span></p></div>';
+    box.innerHTML=h;box._H=H;return;
   }
-  var best=H.reduce(function(a,b){return b.e1>a.e1?b:a;}),bestSet=best.sets.reduce(function(a,x){return e1rm(x[0],x[1])>e1rm(a[0],a[1])?x:a;});
   var first=H[0],last=H[H.length-1],chg=first.e1>0&&H.length>1?Math.round((last.e1-first.e1)/first.e1*100):null;
-  h+='<div class="kpis"><div class="stat"><b>'+kgs(bestSet[0])+'×'+bestSet[1]+'</b><span>mejor serie (lb) · '+fmtD(best.d)+'</span></div><div class="stat'+(chg!=null&&chg>0?' ok':'')+'"><b>'+kgs(last.e1)+'</b><span>fuerza estimada (lb)'+(chg!=null?' · '+(chg>=0?'+':'')+chg+' % desde '+fmtD(first.d):'')+'</span></div><div class="stat"><b>'+fmt.format(Math.round(last.vol))+'</b><span>volumen última vez (lb)</span></div></div>';
+  if(fzSes==null||fzSes>=H.length)fzSes=H.length-1;
+  h+=fzTopHTML(H,chg);
   h+=pzRecHTML(H);
-  h+='<div class="seg met" role="group" aria-label="Qué graficar">'+Object.keys(MET).map(function(m){return '<button type="button" data-met="'+m+'" aria-pressed="'+(m===exMet)+'">'+MET[m][0]+'</button>';}).join("")+'</div>';
-  h+='<div class="exchart" id="exchart">'+exChartSVG(H,exMet)+'<div class="tip" id="extip" hidden></div></div>';
-  h+='<p class="small muted">'+(exMet==="top"?'Peso de tu serie más pesada de cada sesión; el número chico son sus repeticiones.':exMet==="e1"?'Fuerza estimada (1RM): el peso que podrías levantar una sola vez, calculado con la fórmula de Epley: peso × (1 + reps/30). Sirve para comparar sesiones con distintas reps.':exMet==="vol"?'Volumen: suma de peso × repeticiones de todas las series de la sesión.':'Repeticiones totales de la sesión, sumando todas las series.')+(H.length===1?' Desde tu segunda sesión verás la línea de progreso.':' Toca un punto para ver el detalle.')+'</p>';
-  h+='<details class="hist"'+(H.length<=6?' open':'')+'><summary class="small" style="cursor:pointer;color:var(--muted)">Historial de sesiones ('+H.length+')</summary><ul class="rec">'+H.slice().reverse().map(function(x,i,A){var d=fromIso(x.d),nx=A[i-1],pb=nx?pzBetween(x.d,nx.d):null;return (pb?'<li class="pzl"><span>'+esc(pb.p.t)+'</span><span>'+pzTx(pb.p)+' · sin entrenar</span></li>':'')+'<li><span>'+fmtD(x.d)+'<small>'+DAYS[d.getDay()].n+'</small></span><span>'+x.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'<small>1RM '+kgs(x.e1)+' · vol '+fmt.format(Math.round(x.vol))+'</small></span></li>';}).join("")+'</ul></details>';
+  h+='<div class="fzsec">'+cmI("barras")+'<b>Cada vez que lo hiciste</b></div>';
+  h+=fzBarsHTML(H,fzSes);
+  h+=fzSesHTML(H[fzSes]);
+  h+='</div>';
+  /* lo técnico, plegado */
+  var tec='';
+  tec+='<div class="kpis"><div class="stat"><b>'+kgs(last.e1)+'</b><span>fuerza estimada (lb)</span></div><div class="stat"><b>'+fmt.format(Math.round(last.vol))+'</b><span>volumen última vez (lb)</span></div><div class="stat"><b>'+H.length+'</b><span>'+(H.length===1?'sesión':'sesiones')+'</span></div></div>';
+  tec+='<div class="seg met" role="group" aria-label="Qué graficar">'+Object.keys(MET).map(function(m){return '<button type="button" data-met="'+m+'" aria-pressed="'+(m===exMet)+'">'+MET[m][0]+'</button>';}).join("")+'</div>';
+  tec+='<div class="exchart" id="exchart">'+exChartSVG(H,exMet)+'<div class="tip" id="extip" hidden></div></div>';
+  tec+='<p class="small muted">'+(exMet==="top"?'Peso de tu serie más pesada de cada vez.':exMet==="e1"?'Fuerza estimada: el peso que podrías levantar una sola vez (peso × (1 + reps/30)). Sirve para comparar días con distintas reps.':exMet==="vol"?'Volumen: peso × repeticiones de todas las series de ese día.':'Repeticiones de todas las series de ese día.')+'</p>';
+  if(HC.length)tec+='<p class="small muted ogeq">'+(FX?'Equivalencia: <b style="color:var(--fg)">'+kgs(100)+' lb en casa ≈ '+kgs(Math.round(100*FX.f))+' lb en la uni</b> ('+ogFx(FX.f)+'), de comparar la uni ('+fmtD(FX.u.d)+') con casa ('+fmtD(FX.c.d)+').':'Todavía no hay equivalencia casa → uni para este ejercicio.')+'</p>';
+  tec+='<ul class="rec fzhist">'+H.slice().reverse().map(function(x,i,A){var d=fromIso(x.d),nx=A[i-1],pb=nx?pzBetween(x.d,nx.d):null;return (pb?'<li class="pzl"><span>'+esc(pb.p.t)+'</span><span>'+pzTx(pb.p)+' · sin entrenar</span></li>':'')+'<li><span>'+fmtD(x.d)+'<small>'+DAYS[d.getDay()].n+'</small></span><span>'+x.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'<small>1RM '+kgs(x.e1)+' · vol '+fmt.format(Math.round(x.vol))+'</small></span></li>';}).join("")+'</ul>';
+  h+=more("fztec",cmI("libro")+'Ver gráfica y todos los datos',tec,"fzmas");
   h+=ogEqList(days);
   box.innerHTML=h;
   box._H=H;
@@ -2439,7 +2460,14 @@ function exTipH(i){
   return '<b>'+DAYS[d.getDay()].n+' '+fmtD(h.d)+(h.og?' · casa':'')+'</b>'+ogT+'<span>Mejor serie: '+kgs(h.top[0])+' lb × '+h.top[1]+'</span><span>'+h.sets.map(function(s){return kgs(s[0])+'×'+s[1];}).join(" · ")+'</span><span>fuerza est. '+kgs(h.e1)+' lb'+(dl?' ('+(dl>0?'+':'')+dl+')':'')+'</span>';
 }
 $("pgex").addEventListener("change",function(e){if(e.target.id==="exsel"){exStat=e.target.value;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();}});
-$("pgex").addEventListener("click",function(e){var gb=e.target.closest("[data-exg]");if(gb){exGym=gb.dataset.exg;renderExStats();return;}var b=e.target.closest("[data-met]");if(b){exMet=b.dataset.met;try{localStorage.setItem("pvm:exmet",exMet);}catch(er){}renderExStats();return;}});
+$("pgex").addEventListener("click",function(e){
+  /* Fuerza visual: día, ejercicio y barra de cada vez */
+  var fd=e.target.closest("[data-fzd]");if(fd){var k=fd.dataset.fzd,L=allEx().filter(function(x){return x.k===k;}),D=collectDays(),pick=null;
+    L.some(function(x){if(exHistory(x.id,D,"all").length){pick=x;return true;}return false;});pick=pick||L[0];
+    if(pick){fzDay=k;exStat=pick.id;fzSes=null;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();}return;}
+  var fx=e.target.closest("[data-fzx]");if(fx){exStat=fx.dataset.fzx;fzSes=null;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();if(typeof fx.scrollIntoView==="function"){var nb=$("pgex").querySelector('[data-fzx="'+exStat+'"]');if(nb&&nb.scrollIntoView)nb.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});}return;}
+  var fs=e.target.closest("[data-fzs]");if(fs){fzSes=+fs.dataset.fzs;var bx=$("pgex");bx.querySelectorAll("[data-fzs]").forEach(function(b){b.setAttribute("aria-pressed",b===fs);});var o=bx.querySelector(".fzses");if(o&&bx._H)o.outerHTML=fzSesHTML(bx._H[fzSes]);return;}
+  var gb=e.target.closest("[data-exg]");if(gb){exGym=gb.dataset.exg;renderExStats();return;}var b=e.target.closest("[data-met]");if(b){exMet=b.dataset.met;try{localStorage.setItem("pvm:exmet",exMet);}catch(er){}renderExStats();return;}});
 chBind($("pgex"),"#exchart",exTipH);
 $("pgrec").addEventListener("click",function(e){if(e.target.closest("[data-recall]")){recAll=!recAll;renderProgreso();return;}var b=e.target.closest("[data-exs]");if(b){exStat=b.dataset.exs;try{localStorage.setItem("pvm:exstat",exStat);}catch(er){}renderExStats();$("pgex").scrollIntoView({block:"start",behavior:"smooth"});}});
 /* horizonte de la gráfica de peso (15 dic 2026, Marcos quería ver la proyección al siguiente año): 0 = hasta hoy, o días hacia adelante */
