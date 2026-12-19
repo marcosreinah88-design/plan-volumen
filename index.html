@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-AHJ0zJU67LzFktfqjW4DGaYp1BNeM3MvnlpByccA6us=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-9+6RhEYWKioA7RrSijoy+ETswLV61qs9eDPx3OprAWI=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -2818,14 +2818,14 @@ html.gpson{overflow:hidden}
 
 /* ===== Comida visual (19 dic 2026, pedido por Marcos: menos texto, más de un vistazo). Ver src/comida.js y renderComida ===== */
 #cmbody{gap:14px}
-.menus .cmwk{justify-items:center;text-align:center;padding:8px 6px;gap:3px}
-.cmwk .cmwi{font-size:1.35rem;line-height:1;letter-spacing:2px;color:inherit}
-.cmwk>span:last-child{font-size:.7rem}
+.menus .cmwk{justify-items:center;text-align:center;padding:9px 6px;gap:3px}
+.cmwk .cmwd{font-family:var(--display);font-weight:800;font-size:1.15rem;line-height:1.05;text-wrap:balance}
 .cmdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
 .cmd{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:7px 2px 6px;display:grid;justify-items:center;gap:1px;cursor:pointer;min-width:0;transition:transform .12s}
 .cmd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .cmd b{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1}
-.cmd i{font-style:normal;font-size:1.05rem;line-height:1.2}
+.cmd i{display:block;margin-top:2px}
+.cmd i .fi{width:22px;height:22px}
 .cmd.hoy span{color:var(--food)}
 .cmd[aria-pressed="true"]{border-color:var(--food);background:var(--food-soft);transform:translateY(-2px)}
 .cmd:active{transform:scale(.95)}
@@ -2838,7 +2838,8 @@ html.gpson{overflow:hidden}
 details.cmm{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;border-left:4px solid var(--mc,var(--food))}
 details.cmm>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 14px 12px 12px}
 details.cmm>summary::-webkit-details-marker{display:none}
-.cmic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.75rem;background:color-mix(in srgb,var(--mc,var(--food)) 16%,transparent)}
+.cmic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
+.cmic .fi{width:30px;height:30px}
 .cmtx{display:grid;gap:1px;min-width:0}
 .cmtx em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--mc,var(--muted));text-transform:uppercase;letter-spacing:.05em}
 .cmtx b{font-size:.98rem;line-height:1.25;font-weight:700}
@@ -2852,19 +2853,20 @@ details.cmm[open] .cmch{transform:rotate(-135deg);margin:4px 2px 0}
 .cmtag.p{color:var(--c-a)}.cmtag.k{color:var(--c-c)}.cmtag.fr{color:var(--c-l)}
 ul.cming{list-style:none;padding:0;display:grid;gap:4px}
 .cming li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;background:var(--surface2);border-radius:12px;padding:6px 10px 6px 6px}
-.ce{font-size:1.25rem;line-height:1;text-align:center}
+.ce{display:grid;place-items:center}
+.ce .fi{width:22px;height:22px}
 .cn{font-size:.9rem;line-height:1.3;min-width:0}
 .cn b{color:var(--fg);font-weight:800}
 .cn i{font-style:normal;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:2px}
 .cn small{display:block;font-size:.74rem;color:var(--muted);line-height:1.25}
 .cmnote{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;color:var(--muted);line-height:1.35}
-.cmnote>span:first-child{flex:none}
+.cmnote>.fi{flex:none;width:18px;height:18px;margin-top:1px;color:var(--muted)}
 details.cmalt{border-top:1px dashed var(--line2);padding-top:8px}
 details.cmalt>summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--food);list-style:none;padding:2px 0}
 details.cmalt>summary::-webkit-details-marker{display:none}
 details.cmalt[open]>summary{margin-bottom:8px}
 .cmcre{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line2);border-radius:14px;padding:9px 12px}
-.cmcre>span:first-child{font-size:1.2rem}
+.cmcre>.fi{width:22px;height:22px;flex:none}
 .cmcre b{color:var(--fg)}
 .cmot{display:grid;gap:6px;margin-top:6px}
 .cmoth{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
@@ -2872,7 +2874,8 @@ details.cmalt[open]>summary{margin-bottom:8px}
 /* Cocinar */
 .cmck button{font-size:.9rem;padding:10px 8px}
 .cmcook{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px}
-.cmcih{font-size:2.4rem;line-height:1;letter-spacing:4px}
+.cmcih{display:flex;gap:8px}
+.cmcih .fi{width:44px;height:44px}
 .cmcook h3{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;text-transform:uppercase}
 ol.cmsteps{list-style:none;padding:0;display:grid;gap:8px}
 .cmsteps>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
@@ -2882,7 +2885,8 @@ ol.cmsteps{list-style:none;padding:0;display:grid;gap:8px}
 .cmst svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3}
 .cmst[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--on-acc)}
 li.cmfin{background:var(--ok-soft)!important;border-color:transparent!important}
-li.cmfin .cmst{border:0;font-size:1.6rem}
+li.cmfin .cmst{border:0;color:var(--ok)}
+li.cmfin .cmst .fi{width:30px;height:30px;color:var(--ok)}
 .cmsth{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .cmsth b{font-size:.98rem}
 .cmsteps>li ul{list-style:none;padding:0;margin-top:4px;display:grid;gap:3px}
@@ -2896,7 +2900,8 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
 .cmsr>div span{font-size:.76rem;color:var(--muted)}
 /* Súper */
 .cmsup{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
-.cmsupi{font-size:2.4rem;line-height:1}
+.cmsupi .fi{width:44px;height:44px}
+.cmsup.full .cmsupi .fi{color:var(--ok)}
 .cmsupt{display:grid;gap:6px}
 .cmsupt b{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;text-transform:uppercase}
 .cmsup .prog{height:10px;border-radius:5px}
@@ -2906,7 +2911,7 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
 .cmsg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 12px;display:grid;gap:4px}
 .cmsg.done{border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
 .cmsgh{display:flex;align-items:center;gap:8px;padding:2px 0 4px}
-.cmsgh>span:first-child{font-size:1.3rem}
+.cmsgh>.fi{width:24px;height:24px}
 .cmsgh h4{font-size:.95rem}
 .cmsgh .r{margin-left:auto}
 .cmsg ul{list-style:none;padding:0;display:grid;gap:2px}
@@ -2929,7 +2934,7 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
 .cmbar i{background:var(--mc)}
 .cmmac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .cmmac>div{display:grid;justify-items:start;gap:1px;padding:9px 10px;border-radius:14px;background:color-mix(in srgb,var(--mc) 13%,transparent);border-top:3px solid var(--mc)}
-.cmmac>div>span:first-child{font-size:1.2rem}
+.cmmac>div>.fi{width:24px;height:24px}
 .cmmac b{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1}
 .cmmac>div>span:last-child{font-size:.72rem;color:var(--muted)}
 .cmpc{display:grid;gap:8px}
@@ -2940,6 +2945,22 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
 .cmprb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
 .cmprb i{display:block;height:100%;background:var(--mc);border-radius:4px}
 @media (prefers-reduced-motion:reduce){.cmd,.cmch{transition:none}.cmd[aria-pressed="true"]{transform:none}}
+
+/* iconos propios (19 dic 2026, en vez de emojis): mismo trazo que la barra de abajo, relleno suave, color del grupo de alimentos */
+.fi{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.22em;overflow:visible}
+.fi .f{fill:currentColor;fill-opacity:.22;stroke:currentColor}
+.fi .d{fill:currentColor}
+.fi .dt{stroke-width:2.6}
+.fi.g-a{color:var(--c-a)}.fi.g-c{color:var(--c-c)}.fi.g-v{color:var(--c-v)}.fi.g-f{color:var(--c-f)}.fi.g-l{color:var(--c-l)}.fi.g-g{color:var(--c-g)}
+.fi.g-lg{color:var(--c-lg)}.fi.g-az{color:var(--c-az)}.fi.g-mx{color:var(--diet)}.fi.g-s{color:var(--muted)}.fi.g-u{color:inherit}
+#cmseg button .fi{width:17px;height:17px;margin-right:4px;vertical-align:-.25em}
+#cmseg button[aria-pressed="true"] .fi{color:inherit}
+.cmck button .fi{width:18px;height:18px;margin-right:5px;vertical-align:-.25em}
+.cmtag .fi{width:15px;height:15px}
+.cmtag.p .fi{color:inherit}
+.cn small .fi{width:13px;height:13px;margin-right:3px;color:var(--c-l)}
+details.cmalt>summary .fi,details.fold>summary .fi{width:17px;height:17px;margin-right:6px}
+.cmst .fi{color:inherit}
 
 </style>
 
@@ -2991,10 +3012,10 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
     <div class="sec-h"><h2>Comida</h2><span class="r eyebrow" id="cmsub"></span></div>
     <div class="menus" id="menus"></div>
     <div class="seg" id="cmseg" role="group" aria-label="Sección">
-      <button type="button" data-s="semana">📅 Semana</button>
-      <button type="button" data-s="batch">🍳 Cocinar</button>
-      <button type="button" data-s="super">🛒 Súper</button>
-      <button type="button" data-s="num">📊 Números</button>
+      <button type="button" data-s="semana"><svg class="fi g-u" viewBox="0 0 24 24" aria-hidden="true"><rect class="f" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" class="dt"/></svg>Semana</button>
+      <button type="button" data-s="batch"><svg class="fi g-u" viewBox="0 0 24 24" aria-hidden="true"><circle class="f" cx="10" cy="13" r="7"/><path d="M16.5 10.5 21.5 7"/><path d="M8 11.5c.8-1 2-1.5 3.2-1.4"/></svg>Cocinar</button>
+      <button type="button" data-s="super"><svg class="fi g-u" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M5.5 6h15l-1.8 8.2a2 2 0 0 1-2 1.6H8.6a2 2 0 0 1-2-1.7Z"/><path d="M2.5 3.5h2.2l.8 2.5"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/></svg>Súper</button>
+      <button type="button" data-s="num"><svg class="fi g-u" viewBox="0 0 24 24" aria-hidden="true"><path class="f" d="M4 13h4v7H4ZM10 8h4v12h-4ZM16 4h4v16h-4Z"/></svg>Números</button>
     </div>
     <div class="view" id="cmbody"></div>
   </section>
@@ -6226,6 +6247,8 @@ function cmAvg(){return {k:KCAL,p:PROT};}
    y una barra por comida; lo largo (de dónde salen, cómo ajustar, intercambios, fuentes) queda plegado.
    Piezas de dibujo en src/comida.js. No cambia ningún platillo, cantidad ni número. */
 var cmDay=null,cmCk=null,cmDone={};
+/* días de una semana del menú: del domingo (cocina) al sábado, p. ej. 13–19 dic o 27 dic – 2 ene */
+function cmRango(X){var a=addD(X.mon,-1),b=addD(X.mon,5);return a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate()+' '+MES3[b.getMonth()]:a.getDate()+' '+MES3[a.getMonth()]+' – '+b.getDate()+' '+MES3[b.getMonth()];}
 function cmDateOf(W,i){return addD(W.mon,i===0?-1:i-1);}
 function cmHr(dt){try{var h=hrOf(dt);return h&&typeof h==="object"?h:null;}catch(e){return null;}}
 function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
@@ -6237,15 +6260,15 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   var mOf=function(X,k){return (k==="jue"||k==="vie"||k==="sab")?X.P[1]:X.P[0];};
   var dayOf=function(X,k){var M=V.MENUS[mOf(X,k)];return k==="dom"?{com:V.FAM,cen:(M.dom&&M.dom.cen)||V.DOM.cen}:M.days[k];};
   /* semanas: 3 botones chicos con el icono de las 2 comidas de esa semana */
-  $("menus").innerHTML=[0,1,2].map(function(o){var X=cmWeek(o),a=V.MENUS[X.P[0]].days.lun,b=V.MENUS[X.P[1]].days.jue;
-    return '<button type="button" class="mn cmwk" data-m="'+o+'" aria-pressed="'+(o===cmWk)+'"><em>'+(o===0?(early?'Primera semana':'Esta semana'):o===1?'La siguiente':'En 2 semanas')+'</em><span class="cmwi" aria-hidden="true">'+(a?cmPlatoIc(a.com):'')+(b?cmPlatoIc(b.com):'')+'</span><span>'+X.mon.getDate()+' '+MES3[X.mon.getMonth()]+'</span></button>';}).join("");
+  $("menus").innerHTML=[0,1,2].map(function(o){var X=cmWeek(o);
+    return '<button type="button" class="mn cmwk" data-m="'+o+'" aria-pressed="'+(o===cmWk)+'"><em>'+(o===0?(early?'Primera semana':'Esta semana'):o===1?'La siguiente':'En 2 semanas')+'</em><b class="cmwd">'+cmRango(X)+'</b></button>';}).join("");
   $("menus").hidden=cmSeg==="num";
   var h="";
   if(cmSeg==="semana"){
     var tI=!early&&cmWk===0?TODAY.getDay():-1,sel=cmDay!=null?cmDay:(tI>=0?tI:1);
     /* fila de días: Dom … Sáb, con el icono de la comida de ese día */
     h+='<div class="cmdays" role="group" aria-label="Día">'+[0,1,2,3,4,5,6].map(function(i){var DY=DAYS[i],dd=dayOf(W,DY.k),dt=cmDateOf(W,i);
-      return '<button type="button" class="cmd'+(i===tI?' hoy':'')+'" data-cmd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DY.n+' '+dt.getDate()+'"><span>'+(i===tI?'Hoy':DY.s)+'</span><b>'+dt.getDate()+'</b><i aria-hidden="true">'+cmPlatoIc(dd.com)+'</i></button>';}).join("")+'</div>';
+      return '<button type="button" class="cmd'+(i===tI?' hoy':'')+'" data-cmd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DY.n+' '+dt.getDate()+'"><span>'+(i===tI?'Hoy':DY.s)+'</span><b>'+dt.getDate()+'</b><i>'+cmI(cmPlatoIc(dd.com))+'</i></button>';}).join("")+'</div>';
     var DY=DAYS[sel],dd=dayOf(W,DY.k),dt=cmDateOf(W,sel),mi=mOf(W,DY.k),M=V.MENUS[mi],HR=cmHr(dt);
     var ML=V.ORDER.filter(function(k){return k!=="col";}).map(function(k){
       var o=k==="des"?M.des:k==="pre"?(M.pre||V.PRE[0]):k==="com"?dd.com:dd.cen,alt=k==="des"?V.DES_B:k==="pre"?V.PRE[1]:null;
@@ -6256,40 +6279,40 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     h+='<div class="cmdia"><div class="cmdh"><div><span class="eyebrow">'+(sel===tI?'Hoy · ':'')+DY.n+' '+dt.getDate()+' '+MES3[dt.getMonth()]+'</span><h3>'+(DY.k==="dom"?'Comida familiar y cena '+V.lab(mi):'Menú '+V.lab(mi))+'</h3></div>'+
       (!SN&&tk?'<div class="cmtot"><span><b>'+fmt.format(tk)+'</b> kcal</span><span><b>'+tp+' g</b> proteína</span></div>':'')+'</div>';
     h+=ML.map(function(x){return cmMealHTML("cmm-"+x.k+"-"+mi+"-"+DY.k,mealName(dt,x.k),x.hr,x.o,x.alt,CM_COL[x.k]||"var(--food)",false);}).join("");
-    if(!V.gen)h+='<div class="cmcre"><span aria-hidden="true">💊</span><span><b>Creatina 5 g</b> al terminar el entreno'+(DY.k==="dom"?' (hoy, con el desayuno)':'')+'</span></div>';
+    if(!V.gen)h+='<div class="cmcre">'+cmI("capsula")+'<span><b>Creatina 5 g</b> al terminar el entreno'+(DY.k==="dom"?' (hoy, con el desayuno)':'')+'</span></div>';
     h+='</div>';
     var OT=V.MENUS.map(function(X,i){return [X,i];}).filter(function(x){return x[0].otro;});
-    if(OT.length){var ho='<p class="cmnote"><span aria-hidden="true">💡</span>Fuera de la rotación. Para usar uno, toca el nombre del menú en Hoy.</p>';
+    if(OT.length){var ho='<p class="cmnote">'+cmI("foco")+'<span>Fuera de la rotación. Para usar uno, toca el nombre del menú en Hoy.</span></p>';
       OT.forEach(function(x){var X=x[0],d1=X.days.lun,k=V.MENUS[0].des.k+V.PRE[0].k+d1.com.k+d1.cen.k;
         ho+='<div class="cmot"><div class="cmoth"><b>Menú '+V.lab(x[1])+'</b>'+(SN?'':'<span>'+fmt.format(k)+' kcal el día</span>')+'</div>'+cmMealHTML("cmot-c-"+x[1],"Comida","",d1.com,null,CM_COL.com,false)+cmMealHTML("cmot-e-"+x[1],"Cena","",d1.cen,null,CM_COL.cen,false)+'</div>';});
-      h+=more("cmotros","🗂️ Otros menús guardados ("+OT.length+")",ho);}
+      h+=more("cmotros",cmI("libro")+"Otros menús guardados ("+OT.length+")",ho);}
   }else if(cmSeg==="batch"){
     var dw=TODAY.getDay(),ck=cmCk!=null?cmCk:(cmWk===0&&dw>=1&&dw<=3?1:0);
     var S=[{when:"Domingo",hr:"12:00",MM:V.MENUS[W.P[0]],mi:W.P[0],H:V.MENUS[W.P[0]].h1,c:3,e:4,
         notas:["Todo va al refri y se come antes de que pasen 3 días.","Usa frijoles cocidos de bolsa para ahorrar tiempo."].concat(VT?["En vacaciones la comida es la familiar: cocina solo lo que va en las cenas."]:[])},
       {when:"Miércoles",hr:V.wedH,MM:V.MENUS[W.P[1]],mi:W.P[1],H:V.MENUS[W.P[1]].h2,c:3,e:3,
         notas:["La carne cruda la compras el domingo: congélala ese mismo día y pásala al refri el martes en la noche."].concat(VT?["En vacaciones cocina solo lo que va en las cenas."]:[])}];
-    h+='<div class="seg cmck" role="group" aria-label="Qué día cocinas">'+S.map(function(s,i){return '<button type="button" data-cmck="'+i+'" aria-pressed="'+(i===ck)+'">🍳 '+s.when+'</button>';}).join("")+'</div>';
+    h+='<div class="seg cmck" role="group" aria-label="Qué día cocinas">'+S.map(function(s,i){return '<button type="button" data-cmck="'+i+'" aria-pressed="'+(i===ck)+'">'+cmI("sarten")+s.when+'</button>';}).join("")+'</div>';
     var s=S[ck],dk=W.w+"-"+ck,DN=cmDone[dk]||{},nd=0,ns=s.H.steps.filter(function(x){return x[2];}).length;Object.keys(DN).forEach(function(k){if(DN[k])nd++;});
     var d1=s.MM.days[ck?"jue":"lun"]||{};
-    h+='<div class="cmcook"><div class="cmcih" aria-hidden="true">'+(d1.com?cmPlatoIc(d1.com):'')+(d1.cen?cmPlatoIc(d1.cen):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+s.MM.n+'</h3>'+
-      '<div class="cmtags"><span class="cmtag">⏱️ '+batchDur(s.H.min)+'</span><span class="cmtag">🍽️ '+s.c+' comidas</span><span class="cmtag">🌙 '+s.e+' cenas</span><span class="cmtag">🧊 al refri</span></div>'+
-      s.notas.map(function(n){return '<p class="cmnote"><span aria-hidden="true">💡</span>'+n+'</p>';}).join("")+'</div>';
+    h+='<div class="cmcook"><div class="cmcih">'+(d1.com?cmI(cmPlatoIc(d1.com)):'')+(d1.cen?cmI(cmPlatoIc(d1.cen)):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+s.MM.n+'</h3>'+
+      '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span><span class="cmtag">'+cmI("plato")+s.c+' comidas</span><span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+'al refri</span></div>'+
+      s.notas.map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
     h+='<div class="sec-h"><h3>Pasos</h3><span class="r eyebrow">'+(ns?nd+' de '+ns+' listos':'')+'</span></div>';
     h+='<ol class="cmsteps">'+s.H.steps.map(function(st,i){var fin=!st[2],on=!!DN[i];
-      if(fin)return '<li class="cmfin"><span class="cmst" aria-hidden="true">🎉</span><div><b>'+st[1]+'</b><span class="mono small muted">'+st[0]+'</span></div></li>';
+      if(fin)return '<li class="cmfin"><span class="cmst">'+cmI("listo")+'</span><div><b>'+st[1]+'</b><span class="mono small muted">'+st[0]+'</span></div></li>';
       var ps=cmCorta(st[2],/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])/).map(function(x){return x.replace(/\.$/,"");});
       return '<li'+(on?' class="ok"':'')+'><button type="button" class="cmst" data-cmst="'+i+'" aria-pressed="'+on+'" aria-label="Marcar paso '+(i+1)+'">'+(on?ic("check"):'<span>'+(i+1)+'</span>')+'</button><div><div class="cmsth"><b>'+st[1].replace(/\.$/,"")+'</b><span class="mono small muted">'+st[0]+'</span></div><ul>'+ps.map(function(p){return '<li>'+p+'</li>';}).join("")+'</ul></div></li>';}).join("")+'</ol>';
-    if(s.H.store&&s.H.store.length)h+='<div class="sec-h"><h3>Dónde va cada cosa</h3></div><div class="cmstore">'+s.H.store.map(function(r){var fr=/congel/i.test(r[2]);return '<div class="cmsr"><span class="ce" aria-hidden="true">'+(cmEmo(r[0])||"🥡")+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><span class="cmtag'+(fr?' fr':'')+'">'+(fr?'❄️ ':'🧊 ')+r[2]+'</span></div>';}).join("")+'</div>';
+    if(s.H.store&&s.H.store.length)h+='<div class="sec-h"><h3>Dónde va cada cosa</h3></div><div class="cmstore">'+s.H.store.map(function(r){var fr=/congel/i.test(r[2]);return '<div class="cmsr"><span class="ce">'+cmI(cmEmo(r[0])||"refri")+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><span class="cmtag'+(fr?' fr':'')+'">'+cmI(fr?"copo":"refri")+r[2]+'</span></div>';}).join("")+'</div>';
   }else if(cmSeg==="super"){
     var SL=weekShop(W),SH=getDoc("shop",{}),sh=SH[shopKey()]||{},tot=0,dn=0;
     SL.forEach(function(g,gi){g[1].forEach(function(it,ii){tot++;if(sh[gi+"-"+ii])dn++;});});
     var pc=tot?Math.round(dn/tot*100):0;
-    h+='<div class="cmsup'+(tot&&dn===tot?' full':'')+'"><span class="cmsupi" aria-hidden="true">'+(tot&&dn===tot?'🎉':'🛒')+'</span><div class="cmsupt"><span class="eyebrow">Menús '+V.lab(W.P[0])+' y '+V.lab(W.P[1])+'</span><b>'+(tot&&dn===tot?'¡Ya tienes todo!':dn+' de '+tot+' en el carrito')+'</b><div class="prog"><i style="width:'+pc+'%"></i></div></div></div>';
-    h+='<p class="cmnote"><span aria-hidden="true">👆</span>Toca cada cosa cuando la eches al carrito.</p>';
+    h+='<div class="cmsup'+(tot&&dn===tot?' full':'')+'"><span class="cmsupi">'+cmI(tot&&dn===tot?"listo":"carrito")+'</span><div class="cmsupt"><span class="eyebrow">Menús '+V.lab(W.P[0])+' y '+V.lab(W.P[1])+'</span><b>'+(tot&&dn===tot?'¡Ya tienes todo!':dn+' de '+tot+' en el carrito')+'</b><div class="prog"><i style="width:'+pc+'%"></i></div></div></div>';
+    h+='<p class="cmnote">'+cmI("toque")+'<span>Toca cada cosa cuando la eches al carrito.</span></p>';
     h+='<div class="cmshop">'+SL.map(function(g,gi){var gd=0;g[1].forEach(function(it,ii){if(sh[gi+"-"+ii])gd++;});
-      return '<div class="cmsg'+(gd===g[1].length?' done':'')+'"><div class="cmsgh"><span aria-hidden="true">'+cmGrupoIc(g[0])+'</span><h4>'+g[0]+'</h4><span class="r mono small muted">'+gd+'/'+g[1].length+'</span></div><ul>'+g[1].map(function(it,ii){var id="s"+cmWk+"-"+gi+"-"+ii,I=cmShopIt(it),on=!!sh[gi+"-"+ii];
-        return '<li><label for="'+id+'"'+(on?' class="ok"':'')+'><input type="checkbox" id="'+id+'" data-sh="'+gi+'-'+ii+'"'+(on?' checked':'')+'><span class="ce" aria-hidden="true">'+I.e+'</span><span class="cn">'+I.n+(I.x?'<small>'+(/congel/i.test(I.x)?'❄️ ':'')+I.x+'</small>':'')+'</span>'+(I.q?'<span class="cq">'+I.q+'</span>':'')+'</label></li>';}).join("")+'</ul></div>';}).join("")+'</div>';
+      return '<div class="cmsg'+(gd===g[1].length?' done':'')+'"><div class="cmsgh">'+cmI(cmGrupoIc(g[0]))+'<h4>'+g[0]+'</h4><span class="r mono small muted">'+gd+'/'+g[1].length+'</span></div><ul>'+g[1].map(function(it,ii){var id="s"+cmWk+"-"+gi+"-"+ii,I=cmShopIt(it),on=!!sh[gi+"-"+ii];
+        return '<li><label for="'+id+'"'+(on?' class="ok"':'')+'><input type="checkbox" id="'+id+'" data-sh="'+gi+'-'+ii+'"'+(on?' checked':'')+'><span class="ce">'+cmI(I.e)+'</span><span class="cn">'+I.n+(I.x?'<small>'+(/congel/i.test(I.x)?cmI("copo"):'')+I.x+'</small>':'')+'</span>'+(I.q?'<span class="cq">'+I.q+'</span>':'')+'</label></li>';}).join("")+'</ul></div>';}).join("")+'</div>';
     if(dn)h+='<button class="btn ghost sm" type="button" id="shreset" style="justify-self:start">Desmarcar todo</button>';
   }
   if(cmSeg==="num"){var av=cmAvg();
@@ -6297,8 +6320,8 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     var kp=av.p*4,kh=th*4,kl=tl*9,ks=kp+kh+kl||1;
     h+='<div class="cmnum"><span class="eyebrow">Tu meta de cada día</span><div class="cmbig"><b>'+fmt.format(av.k)+'</b><span>kcal</span></div>'+
       '<div class="cmbar" role="img" aria-label="De dónde salen las calorías: proteína '+Math.round(kp/ks*100)+' %, carbohidratos '+Math.round(kh/ks*100)+' %, grasa '+Math.round(kl/ks*100)+' %"><i class="p" style="width:'+(kp/ks*100)+'%"></i><i class="h" style="width:'+(kh/ks*100)+'%"></i><i class="l" style="width:'+(kl/ks*100)+'%"></i></div>'+
-      '<div class="cmmac"><div class="p"><span aria-hidden="true">💪</span><b>'+av.p+' g</b><span>proteína</span></div><div class="h"><span aria-hidden="true">🍚</span><b>≈ '+th+' g</b><span>carbohidratos</span></div><div class="l"><span aria-hidden="true">🥑</span><b>≈ '+tl+' g</b><span>grasa</span></div></div>'+
-      '<p class="cmnote"><span aria-hidden="true">📅</span>Cada día cambia un poco según el menú. El número de cada día está en Hoy.</p></div>';
+      '<div class="cmmac"><div class="p">'+cmI("pollo")+'<b>'+av.p+' g</b><span>proteína</span></div><div class="h">'+cmI("arroz")+'<b>≈ '+th+' g</b><span>carbohidratos</span></div><div class="l">'+cmI("aceite")+'<b>≈ '+tl+' g</b><span>grasa</span></div></div>'+
+      '<p class="cmnote">'+cmI("calendario")+'<span>Cada día cambia un poco según el menú. El número de cada día está en Hoy.</span></p></div>';
   }
   if(cmSeg==="num"&&!V.gen){var hi='';
     hi+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
@@ -6309,7 +6332,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
       return '<div class="cmpr" style="--mc:'+(CM_COL[k]||"var(--food)")+'"><div class="cmprh"><b>'+t.n+'</b><span class="mono small muted">'+(hA[k]===hB[k]?hA[k]:hA[k]+' / '+hB[k])+'</span><span class="r"><b>'+fmt.format(t.kcal)+'</b> kcal · <b>'+t.p+' g</b> prot.</span></div><div class="cmprb"><i style="width:'+(t.kcal/mx*100)+'%"></i></div></div>';}).join("")+'</div>';
     h+='<p class="small muted">'+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return 'Según el menú, cada día va de '+fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a))+' kcal. ';})()+(VT?'Con dos horas: la primera es de lunes a jueves y la segunda del viernes'+(PF.TX.vacNum||'')+'.':(SM?'Con dos horas: la primera es de lunes y miércoles y la segunda de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+').':'Con dos horas: la primera es de lunes y miércoles y la segunda de martes y jueves (horario de otoño 2026).'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
-    h+=more("cminter","🔄 Cambiar un alimento por otro (intercambios)",hi);
+    h+=more("cminter",cmI("intercambio")+"Cambiar un alimento por otro (intercambios)",hi);
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
   }
   /* nutriólogo IA (paso 8): solo dieta de la bienvenida; niaHTML() da "" si no aplica */
@@ -7547,7 +7570,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-0b3bdf";
+var APPV="2026.12.19-a84155";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -9849,25 +9872,98 @@ if(typeof module!=="undefined")module.exports={SFX:SFX,SFXP:SFXP,SNDG:SNDG};
    la descripción de cada platillo partida en renglones de ingredientes, y el renglón de cada cosa del súper.
    No cambia ningún platillo, cantidad ni número: solo cómo se ve. ===== */
 
+/* Iconos propios de la app (19 dic 2026: Marcos pidió quitar los emojis y dibujar iconos de la app, "échale ganas al diseño de cada uno").
+   Mismo trazo que los iconos de la barra (24×24, línea 1.7 redondeada) con un relleno suave. El color es el del grupo del
+   Sistema Mexicano de Equivalentes en que se basa la dieta (variables --c-* de app.css): a = origen animal, c = cereales y tubérculos,
+   v = verduras, f = frutas, l = leche, g = grasas, lg = leguminosas, az = azúcares; mx = platillo mixto, s = sazón/otros, u = interfaz. */
+/* [clave, grupo, paths]  .f = relleno suave del color del grupo */
+var CMI_DEF=[
+["licuado","l",'<path class="f" d="M6.5 8h11l-1.3 11.6a1.6 1.6 0 0 1-1.6 1.4H9.4a1.6 1.6 0 0 1-1.6-1.4Z"/><path d="M5.5 8h13M7 12.5h10"/><path d="M12.5 8l2-5h2.5"/>'],
+["pan","c",'<path class="f" d="M6 11.2A3.6 3.6 0 0 1 7.3 4.3C8.6 3.6 10.3 3.5 12 3.5s3.4.1 4.7.8a3.6 3.6 0 0 1 1.3 6.9V19a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M9.5 13.5l1 1M13 16l1 1M14 11.5l.8.8"/>'],
+["olla","mx",'<path class="f" d="M4.5 10.5h15V16a4.5 4.5 0 0 1-4.5 4.5H9A4.5 4.5 0 0 1 4.5 16Z"/><path d="M3 10.5h18M2 13h2.5M19.5 13H22M10 7.5h4"/><path d="M9 5.5c0-1 1-1.3 1-2.3M14 5.5c0-1 1-1.3 1-2.3"/>'],
+["pollo","a",'<path class="f" d="M14.8 3.2a5.8 5.8 0 0 1 4.1 9.9c-1.8 1.8-4.6 2.2-6.7 1.1l-2.6 2.6-1.4-1.4 2.6-2.6c-1.1-2.1-.7-4.9 1.1-6.7a5.8 5.8 0 0 1 2.9-2.9Z"/><path d="M9.6 16.8 8 18.4"/><path d="M8 18.4a1.7 1.7 0 1 1-2.2 2.4 1.7 1.7 0 1 1-2.4-2.2 1.7 1.7 0 1 1 2.4 0Z"/><path d="M15.5 6.5c1.2.3 2 1.1 2.3 2.3"/>'],
+["res","a",'<path class="f" d="M4 12.2C4 7.6 7.7 4 12.6 4 16.9 4 20 6.6 20 10.4c0 2.9-1.7 4.3-3.4 5.2-1.6.9-2.5 2.4-4 3.4-1.9 1.3-4.6 1.2-6.4-.6C4.8 17 4 15 4 12.2Z"/><circle cx="14.6" cy="10" r="2.2"/><path d="M7.5 9.5c.8-1.5 2.2-2.5 4-2.8"/>'],
+["pescado","a",'<path class="f" d="M21 12c-1.8-3.4-4.6-5.3-8-5.3-2.6 0-4.8 1.2-6.6 3L3 7.5v9l3.4-2.2c1.8 1.8 4 3 6.6 3 3.4 0 6.2-1.9 8-5.3Z"/><path d="M11.5 9.3c.9 1.6.9 3.8 0 5.4"/><circle cx="16.6" cy="11" r=".6" class="d"/>'],
+["arroz","c",'<path class="f" d="M5.2 11c.5-3 3.3-5.2 6.8-5.2s6.3 2.2 6.8 5.2"/><path class="f" d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9.5 8.3l.7.5M12.6 7.6l.7-.3M11.2 9.6l.6.5M14.6 9.2l.6.4"/><path d="M9 20.5h6"/>'],
+["pasta","c",'<path class="f" d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M5.5 11c1-1.4 2-1.4 3 0s2 1.4 3 0 2-1.4 3 0 2 1.4 3 0"/><path d="M14 9V3M16.5 9V3M14 6h2.5"/><path d="M9 20.5h6"/>'],
+["taco","c",'<path class="f" d="M3 10a9 9 0 0 0 18 0Z"/><path d="M6 10a6 6 0 0 0 12 0"/><path d="M3.5 10c.6-1.5 1.7-1.7 2.5-.6.8-1.6 2.2-1.6 3-.3.8-1.5 2.2-1.5 3 0 .8-1.5 2.2-1.5 3 .1.8-1.3 2.1-1.2 2.8.4.7-.9 1.6-.7 2.2.4"/>'],
+["tortilla","c",'<path class="f" d="M3 11c0-1.9 4-3.5 9-3.5s9 1.6 9 3.5-4 3.5-9 3.5S3 12.9 3 11Z"/><path d="M3 11v2.5c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V11"/><path d="M8 10.5h.01M13 9.6h.01M15.5 11.5h.01" class="dt"/>'],
+["quesadilla","c",'<path class="f" d="M3 15.5a9 9 0 0 1 18 0Z"/><path d="M3 15.5h18M8 15.5v2M12 15.5v3M16 15.5v1.6"/>'],
+["tostada","c",'<path class="f" d="M3 14c0-2 4-3.6 9-3.6s9 1.6 9 3.6-4 3.6-9 3.6-9-1.6-9-3.6Z"/><path d="M7 11c.6-1.2 1.8-1.3 2.4-.4M11 10.2c.7-1.3 2.2-1.3 2.8-.2M15.2 10.8c.5-1 1.6-1 2 0"/>'],
+["burrito","c",'<path class="f" d="M5.2 14.8 14.8 5.2a3 3 0 0 1 4.2 4.2L9.4 19a3 3 0 0 1-4.2-4.2Z"/><path d="M14.8 5.2a3 3 0 0 0 4.2 4.2"/><path d="M8.5 13 11 15.5M11.5 10l2.5 2.5"/>'],
+["sandwich","c",'<path class="f" d="M3.5 17.5 12 4l8.5 13.5Z"/><path d="M5.6 14.2h12.8M3.5 17.5h17v2h-17Z"/>'],
+["hamburguesa","a",'<path class="f" d="M4 11a8 6.5 0 0 1 16 0Z"/><path d="M3.5 14.2h17"/><path class="f" d="M4.5 17h15v1.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2Z"/><path d="M9 7.5h.01M12.5 6.6h.01M15 8.4h.01" class="dt"/>'],
+["papa","c",'<path class="f" d="M6.3 6.6C8.9 4 13.4 3.4 16.9 5.4s4.1 6.4 2.1 9.9-6.1 5.6-10 4.6S3.4 16.1 3.8 12.3c.3-2.5.7-3.9 2.5-5.7Z"/><path d="M9 10h.01M14 8.6h.01M15.2 14h.01M10 15.6h.01" class="dt"/>'],
+["frijol","lg",'<path class="f" d="M8.2 4.5c2.4-.8 5 1 4.7 3.7-.2 1.7-1.5 2.2-1.7 3.9-.3 2.4-2.9 3.7-5 2.6S3.8 11 4.8 8.9c.8-1.9 1.1-3.6 3.4-4.4Z"/><path class="f" d="M16 10.2c2.4-.7 4.9 1.1 4.6 3.7-.2 1.7-1.5 2.1-1.7 3.8-.3 2.4-2.9 3.6-5 2.6s-2.2-3.7-1.3-5.8c.9-1.8 1.1-3.6 3.4-4.3Z"/>'],
+["huevo","a",'<path class="f" d="M12 3c3.6 0 6.5 5.5 6.5 10.2a6.5 6.5 0 0 1-13 0C5.5 8.5 8.4 3 12 3Z"/><path d="M9 13.5a3 3 0 0 0 2.5 3"/>'],
+["queso","l",'<path class="f" d="M3 10.5 14 4l7 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 19Z"/><path d="M3 10.5h18"/><circle cx="8" cy="15" r="1.4"/><circle cx="15" cy="16.5" r="1"/><circle cx="16.5" cy="13" r=".6"/>'],
+["jamon","a",'<path class="f" d="M12 3.5a8.5 8.5 0 1 1 0 17 8.5 8.5 0 0 1 0-17Z"/><path d="M12 7a5 5 0 0 1 5 5"/><path d="M9 14.5c1 1 2.3 1.5 3.6 1.5"/>'],
+["brocoli","v",'<path class="f" d="M7.5 12A3.1 3.1 0 0 1 6.9 6a3.6 3.6 0 0 1 6.8-1.3A3.2 3.2 0 0 1 18 9a3 3 0 0 1-1.6 3Z"/><path d="M10 12 9 20.5h6L14 12M12 12v4M10.4 12l1.6 2.6M13.6 12 12 14.6"/>'],
+["jitomate","v",'<path class="f" d="M12 6.5c4.4 0 7.5 2.8 7.5 6.8S16.4 20.5 12 20.5 4.5 17.3 4.5 13.3 7.6 6.5 12 6.5Z"/><path d="M12 6.5 10 4.5M12 6.5l2-2M12 6.5V3.5M12 6.5l-3.5.8M12 6.5l3.5.8"/>'],
+["champinon","v",'<path class="f" d="M3.5 12.5a8.5 7.5 0 0 1 17 0Z"/><path d="M9.5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h2a1.5 1.5 0 0 0 1.5-1.5v-6.5"/><circle cx="9" cy="9" r=".9"/><circle cx="14.5" cy="8" r="1.1"/>'],
+["pimiento","v",'<path class="f" d="M7.2 8.2C5.1 9.7 4.6 13.3 5.6 16.3s3.1 4.1 4.6 3.3c1 .5 2.6.5 3.6 0 1.5.8 3.6-.3 4.6-3.3s.5-6.6-1.6-8.1c-1.7-1.2-3.4-.8-4.8 0-1.4-.8-3.1-1.2-4.8 0Z"/><path d="M12 8.2V5.8A1.8 1.8 0 0 1 13.8 4h1.7M12 8.2v5"/>'],
+["cebolla","v",'<path class="f" d="M12 3.5c0 3-6.5 5-6.5 10.3a6.5 6.5 0 0 0 13 0c0-5.3-6.5-7.3-6.5-10.3Z"/><path d="M12 8c-1.5 1.8-2.5 3.6-2.5 6s1 4.4 2.5 6.3M12 8c1.5 1.8 2.5 3.6 2.5 6s-1 4.4-2.5 6.3"/>'],
+["verdura","v",'<path class="f" d="M5 19C4 12 8 5 19 4c.5 9-5 15-14 15Z"/><path d="M5 19c3.5-4 6.5-7.5 10.5-11M9 11.5l.8 3.4M12.5 8.5l1 3"/>'],
+["platano","f",'<path class="f" d="M5 6.2c0 7.6 4.6 13.3 11.8 13.3 2 0 3.7-.6 3.7-1.6 0-.8-1-1-2-1C12.4 16.9 8.7 12.3 8.2 6.6 8.1 5.6 7.7 5 6.7 5S5 5.3 5 6.2Z"/><path d="M5.8 5.2 5 3M8.2 8.5c.8 4.3 3.6 7.4 7.4 8.4"/>'],
+["manzana","f",'<path class="f" d="M12 8c-1.6-1.1-4.6-1.6-6.2.6-1.7 2.2-1.6 6.3 0 9.2 1.5 2.8 4.1 3.9 6.2 2.9 2.1 1 4.7-.1 6.2-2.9 1.6-2.9 1.7-7 0-9.2-1.6-2.2-4.6-1.7-6.2-.6Z"/><path d="M12 8c0-2 .5-3.2 2-4.5"/><path class="f" d="M12.6 6.3c1.6 0 3.2-.8 3.6-2.6-1.8 0-3.1.8-3.6 2.6Z"/>'],
+["avena","c",'<path class="f" d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M7.5 9.2c.6-.8 1.6-.8 2.2 0M11 8.3c.7-.9 1.8-.9 2.4 0M14.6 9.2c.6-.8 1.6-.8 2.2 0"/><path d="M17 11 21 4.5"/><path d="M9 20.5h6"/>'],
+["miel","az",'<path class="f" d="M6.5 9h11v9.5a2.5 2.5 0 0 1-2.5 2.5H9a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 5h12v4H6Z"/><path d="M11 9v3a1 1 0 0 0 2 0V9"/><path d="M9.5 16h5"/>'],
+["leche","l",'<path class="f" d="M7 9.5 9 6.5h6l2 3V20a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1Z"/><path d="M9 6.5V3.5h6v3M7 9.5h10"/><path d="M12 12.8c1 1.2 1.6 2 1.6 2.8a1.6 1.6 0 0 1-3.2 0c0-.8.6-1.6 1.6-2.8Z"/>'],
+["yogur","l",'<path class="f" d="M6 9h12l-1.4 10.3a1.8 1.8 0 0 1-1.8 1.7H9.2a1.8 1.8 0 0 1-1.8-1.7Z"/><path d="M5 6.5h14V9H5Z"/><path d="M9.5 13.5h5"/>'],
+["cacahuate","g",'<path class="f" d="M12 3a3.6 3.6 0 0 1 3.5 4.7c-.3.9-.3 1.7.1 2.6A4.1 4.1 0 1 1 8.4 10.3c.4-.9.4-1.7.1-2.6A3.6 3.6 0 0 1 12 3Z"/><path d="M10.6 6h.01M13.2 7.2h.01M11 14h.01M13.4 16h.01M10.4 17.4h.01" class="dt"/>'],
+["aceite","g",'<path class="f" d="M10 3h4v3.5l1.8 2.4c.5.6.7 1.3.7 2V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-8.1c0-.7.2-1.4.7-2L10 6.5Z"/><path d="M9.5 6.5h5"/><path d="M12 12.5c1 1.2 1.6 2 1.6 2.8a1.6 1.6 0 0 1-3.2 0c0-.8.6-1.6 1.6-2.8Z"/>'],
+["proteina","a",'<path class="f" d="M6 9h12v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z"/><path d="M5 5.5h14V9H5Z"/><path d="M6 12.5h12M6 17h12"/><path d="M12 13.4v2.7M10.6 14.75h2.8"/>'],
+["sazon","s",'<path class="f" d="M7.5 10h9l.9 9a2 2 0 0 1-2 2.2H8.6a2 2 0 0 1-2-2.2Z"/><path d="M7.5 10a4.5 4.5 0 0 1 9 0"/><path d="M10.5 6.8h.01M12 6.2h.01M13.5 6.8h.01" class="dt"/>'],
+["chile","v",'<path class="f" d="M7.6 9.4c-1.6 4.1-.2 9 5.6 11 1 .3 1.4-.6.7-1.2-3.8-2.5-4.4-6.6-2.5-9.6.8-1.2.1-2.3-1.2-2.3h-.6c-1 0-1.7.7-2 2.1Z"/><path d="M9.6 7.3c.4-2.2 1.8-3.5 4-3.5"/>'],
+["caldo","mx",'<path class="f" d="M3.5 11.5h17a8.5 8.5 0 0 1-17 0Z"/><path d="M8.5 8.5c-1-1 1-2 0-3.2M12 8.5c-1-1 1-2 0-3.2M15.5 8.5c-1-1 1-2 0-3.2"/><path d="M9 20.5h6"/>'],
+["enrollado","lg",'<path class="f" d="M3 15.5c0 2.5 4 4.5 9 4.5s9-2 9-4.5"/><path d="M3 15.5h18"/><path class="f" d="M5.5 12.5a2 2 0 0 1 0-4h13a2 2 0 0 1 0 4Z"/><path d="M6 15.5v-3M18 15.5v-3"/>'],
+["cafe","s",'<path class="f" d="M4.5 9h12v6.5a4.5 4.5 0 0 1-4.5 4.5H9a4.5 4.5 0 0 1-4.5-4.5Z"/><path d="M16.5 10.5h1.5a2.5 2.5 0 0 1 0 5h-1.5"/><path d="M8.5 6.5c0-1 1-1.2 1-2.2M12 6.5c0-1 1-1.2 1-2.2"/>'],
+["ensalada","v",'<path class="f" d="M3.5 12h17a8.5 8.5 0 0 1-17 0Z"/><path d="M7 12c-.5-2.6 1-4.7 3.5-5.2.5 2.4-.8 4.6-3.5 5.2ZM12 12c0-2.8 1.8-4.7 4.4-5 .2 2.6-1.6 4.6-4.4 5Z"/><path d="M9 20.5h6"/>'],
+["plato","s",'<circle class="f" cx="12" cy="12.5" r="5.6"/><circle cx="12" cy="12.5" r="2.8"/><path d="M2.5 4v5.5M4 4v17M2.5 9.5h3M5.5 4v5.5M21 4c-1.8.5-2.5 2.5-2.5 5.5h2.5V21"/>'],
+["lata","a",'<path class="f" d="M4 9.5c0-1.4 3.6-2.5 8-2.5s8 1.1 8 2.5v5c0 1.4-3.6 2.5-8 2.5s-8-1.1-8-2.5Z"/><path d="M4 9.5c0 1.4 3.6 2.5 8 2.5s8-1.1 8-2.5"/>'],
+/* interfaz (sin color de grupo) */
+["foco","u",'<path d="M9 17.5h6M10 21h4"/><path class="f" d="M12 3a6 6 0 0 1 3.6 10.8c-.7.5-1.1 1.3-1.1 2.2v1.5h-5V16c0-.9-.4-1.7-1.1-2.2A6 6 0 0 1 12 3Z"/>'],
+["sin","u",'<circle class="f" cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/>'],
+["reloj","u",'<circle class="f" cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'],
+["pesa","u",'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>'],
+["flama","u",'<path class="f" d="M12 21a6.5 6.5 0 0 0 6.5-6.5c0-4.5-4-6.5-4.5-11-3 1.8-4.6 4.4-4.4 7.4-1-.7-1.6-1.7-1.8-3C6.3 9.6 5.5 12 5.5 14.5A6.5 6.5 0 0 0 12 21Z"/><path d="M12 21a2.8 2.8 0 0 1-2.8-2.8c0-2 1.6-2.8 2.8-4.7 1.2 1.9 2.8 2.7 2.8 4.7A2.8 2.8 0 0 1 12 21Z"/>'],
+["refri","u",'<path class="f" d="M7 3h10a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 17 21H7a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 7 3Z"/><path d="M5.5 10h13M9 6v1.5M9 13v3"/>'],
+["copo","u",'<path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/>'],
+["sarten","u",'<circle class="f" cx="10" cy="13" r="7"/><path d="M16.5 10.5 21.5 7"/><path d="M8 11.5c.8-1 2-1.5 3.2-1.4"/>'],
+["calendario","u",'<rect class="f" x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" class="dt"/>'],
+["carrito","u",'<path class="f" d="M5.5 6h15l-1.8 8.2a2 2 0 0 1-2 1.6H8.6a2 2 0 0 1-2-1.7Z"/><path d="M2.5 3.5h2.2l.8 2.5"/><circle cx="9" cy="19.5" r="1.4"/><circle cx="16.5" cy="19.5" r="1.4"/>'],
+["barras","u",'<path class="f" d="M4 13h4v7H4ZM10 8h4v12h-4ZM16 4h4v16h-4Z"/>'],
+["nota","u",'<path class="f" d="M5.5 3.5h9l4 4V19a1.5 1.5 0 0 1-1.5 1.5H5.5A1.5 1.5 0 0 1 4 19V5a1.5 1.5 0 0 1 1.5-1.5Z"/><path d="M14.5 3.5v4h4M8 12h8M8 16h5"/>'],
+["capsula","u",'<path class="f" d="M8.5 15.5 15.5 8.5a3.5 3.5 0 0 1 5 5l-7 7a3.5 3.5 0 0 1-5-5Z" transform="translate(-2.5 -2.5)"/><path d="M9.5 9.5l5 5"/>'],
+["luna","u",'<path class="f" d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10Z"/>'],
+["listo","u",'<circle class="f" cx="12" cy="12" r="8.5"/><path d="M8 12.3l2.8 2.8L16.2 9.5"/>'],
+["libro","u",'<path class="f" d="M4.5 19V5.5A2.5 2.5 0 0 1 7 3h12.5v14H7a2.5 2.5 0 0 0-2.5 2.5A2.5 2.5 0 0 0 7 22h12.5v-5"/>'],
+["toque","u",'<path class="f" d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10l5 1.2c1.2.3 2 1.4 1.8 2.6l-.8 5A2.5 2.5 0 0 1 15.5 21h-4a3 3 0 0 1-2.3-1.1l-3.4-4.2a1.5 1.5 0 0 1 2.2-2Z"/>'],
+["intercambio","u",'<path d="M4 8h14l-3-3M20 16H6l3 3"/>']
+];
+var CMI={};CMI_DEF.forEach(function(x){CMI[x[0]]=[x[1],x[2]];});
+function cmI(k,cls){var x=CMI[k]||CMI.plato;return '<svg class="fi g-'+x[0]+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+x[1]+'</svg>';}
 /* icono por palabra: gana la que sale primero en el texto (fuera de paréntesis). Solo nombres comunes en México */
-var CM_IC=[[/crema de cacahuate|cacahuate/i,"🥜"],[/teriyaki/i,"🥢"],[/licuado|batido|isopure|scoop|prote[ií]na en polvo/i,"🥤"],
-  [/leche/i,"🥛"],[/yogur/i,"🥣"],[/pl[aá]tano/i,"🍌"],[/manzana/i,"🍎"],[/fresa|mermelada/i,"🍓"],[/naranja|mandarina/i,"🍊"],[/lim[oó]n/i,"🍋"],
-  [/uva/i,"🍇"],[/pera/i,"🍐"],[/papaya|mango|pi[ñn]a|mel[oó]n|sand[ií]a|fruta/i,"🍉"],[/avena|granola|cereal/i,"🥣"],[/miel/i,"🍯"],
-  [/bolillo|pan /i,"🍞"],[/\bpan$/i,"🍞"],[/tostada/i,"🫓"],[/tortilla|tortillina/i,"🫓"],[/arroz/i,"🍚"],[/pasta|espagueti|fideo/i,"🍝"],
-  [/papa/i,"🥔"],[/frijol/i,"🫘"],[/lenteja|garbanzo/i,"🫘"],[/pollo|pechuga|pierna|muslo|tinga/i,"🍗"],[/hamburguesa/i,"🍔"],
-  [/cerdo|lomo/i,"🐖"],[/res\b|carne|bistec|picadillo|chili/i,"🥩"],[/at[uú]n|salm[oó]n|tilapia|pescado/i,"🐟"],[/camar[oó]n/i,"🦐"],[/huevo|claras/i,"🥚"],
-  [/jam[oó]n|tocino/i,"🥓"],[/queso|parmesano|panela|oaxaca|mozzarella/i,"🧀"],[/br[oó]coli/i,"🥦"],[/champi[ñn]/i,"🍄"],
-  [/pimiento/i,"🫑"],[/zanahoria/i,"🥕"],[/elote|ma[ií]z/i,"🌽"],[/pepino|calabacita|chayote/i,"🥒"],[/lechuga|espinaca|verdura/i,"🥬"],
-  [/jitomate|tomate|pico de gallo|caldillo/i,"🍅"],[/cebolla/i,"🧅"],[/ajo\b/i,"🧄"],[/aguacate/i,"🥑"],[/aceite/i,"🫒"],
-  [/salsa|chile/i,"🌶️"],[/nuez|almendra/i,"🌰"],[/caf[eé]/i,"☕"],[/agua\b/i,"💧"],[/sal\b|pimienta|comino|or[eé]gano|soya|maicena|sazón/i,"🧂"]];
+var CM_IC=[[/crema de cacahuate|cacahuate|nuez|almendra/i,"cacahuate"],[/isopure|scoop|prote[ií]na en polvo/i,"proteina"],[/licuado|batido|frapp/i,"licuado"],
+  [/leche/i,"leche"],[/yogur/i,"yogur"],[/pl[aá]tano/i,"platano"],[/manzana|fresa|naranja|mandarina|uva|pera|papaya|mango|pi[ñn]a|mel[oó]n|sand[ií]a|fruta/i,"manzana"],
+  [/miel|mermelada|az[uú]car/i,"miel"],[/avena|granola|cereal/i,"avena"],[/bolillo|\bpan\b|tostado/i,"pan"],[/tostada/i,"tostada"],[/tortilla|tortillina/i,"tortilla"],
+  [/arroz/i,"arroz"],[/pasta|espagueti|fideo/i,"pasta"],[/papa/i,"papa"],[/frijol|lenteja|garbanzo/i,"frijol"],
+  [/pollo|pechuga|pierna|muslo|tinga/i,"pollo"],[/hamburguesa/i,"hamburguesa"],[/cerdo|lomo|res\b|carne|bistec|picadillo|chili/i,"res"],
+  [/at[uú]n|salm[oó]n|tilapia|pescado|camar[oó]n/i,"pescado"],[/huevo|claras/i,"huevo"],[/jam[oó]n|tocino/i,"jamon"],[/queso|parmesano|panela|oaxaca|mozzarella/i,"queso"],
+  [/br[oó]coli/i,"brocoli"],[/champi[ñn]/i,"champinon"],[/pimiento/i,"pimiento"],[/jitomate|tomate|pico de gallo|caldillo/i,"jitomate"],[/cebolla|ajo\b/i,"cebolla"],
+  [/zanahoria|elote|ma[ií]z|pepino|calabacita|chayote|lechuga|espinaca|nopal|verdura/i,"verdura"],[/aguacate|aceite/i,"aceite"],[/salsa|chile/i,"chile"],
+  [/caf[eé]/i,"cafe"],[/\bsal\b|pimienta|comino|or[eé]gano|soya|maicena|teriyaki|sazón|canela|cocoa/i,"sazon"]];
+/* tipo de platillo por su nombre (gana sobre los ingredientes si sale antes) */
+var CM_PN=[[/licuado|batido|smoothie|frapp/i,"licuado"],[/hamburguesa/i,"hamburguesa"],[/s[aá]ndwich|torta\b/i,"sandwich"],[/burrito/i,"burrito"],[/taco/i,"taco"],
+  [/quesadilla|pizza/i,"quesadilla"],[/tostada/i,"tostada"],[/chilaquiles|enchilada|enfrijolada|entomatada/i,"enrollado"],[/pasta|espagueti|fideo/i,"pasta"],
+  [/sopa|caldo|pozole/i,"caldo"],[/ensalada/i,"ensalada"],[/mollete|pan tostado/i,"pan"]];
 function cmSinPar(s){var o="",d=0;for(var i=0;i<s.length;i++){var c=s[i];if(c==="(")d++;else if(c===")")d=Math.max(0,d-1);else if(!d)o+=c;}return o;}
 function cmEmo(s){var t=cmSinPar(String(s||"")),b=null,bi=1e9;CM_IC.forEach(function(r){var m=r[0].exec(t);if(m&&m.index<bi){bi=m.index;b=r[1];}});return b;}
 /* icono de un platillo: por su nombre (taco, licuado, pasta… de gustos.js), si no por sus ingredientes */
-function cmPlatoIc(o){if(!o)return "🍽️";var t=cmSinPar(o.t||""),b=null,bi=1e9;
-  if(/familiar|del domingo/i.test(t))return "🍲";
-  var L=(typeof GUS_PN!=="undefined"?GUS_PN:[]).concat(CM_IC);
-  L.forEach(function(r){var m=r[0].exec(t);if(m&&m.index<bi){bi=m.index;b=r[1];}});
-  return b||cmEmo(o.d)||"🍽️";}
+function cmPlatoIc(o){if(!o)return "plato";var t=cmSinPar(o.t||""),b=null,bi=1e9;
+  if(/familiar|del domingo/i.test(t))return "olla";
+  CM_PN.concat(CM_IC).forEach(function(r){var m=r[0].exec(t);if(m&&m.index<bi){bi=m.index;b=r[1];}});
+  return b||cmEmo(o.d)||"plato";}
 /* parte un texto en los separadores de nivel 0 (fuera de paréntesis); sep = expresión con la que empieza cada separador */
 function cmCorta(s,re){var out=[],d=0,cur="";for(var i=0;i<s.length;i++){var c=s[i];if(c==="(")d++;if(c===")")d=Math.max(0,d-1);
     if(!d){var m=re.exec(s.slice(i));if(m&&m.index===0&&m[0].length){out.push(cur);cur="";i+=m[0].length-1;continue;}}cur+=c;}
@@ -9878,39 +9974,39 @@ var CM_QRE=new RegExp("^("+CM_Q+"(?:\\s+(?:de\\s+)?(?:tazas?|taza|cditas?|cdas?|
 function cmPartes(d){var it=[],no=[];if(!d)return {it:it,no:no};
   cmCorta(String(d),/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])|\.$/).forEach(function(se){var se2=se.replace(/\.$/,""),pre="";
     var c=/^([^:()]{3,40}):\s+/.exec(se2);if(c){pre=c[1];se2=se2.slice(c[0].length);}
-    if(/^si\s/i.test(se2)){no.push({e:"💡",t:(pre?pre+": ":"")+se2});return;}
+    if(/^si\s/i.test(se2)){no.push({e:"foco",t:(pre?pre+": ":"")+se2});return;}
     var tieneQ=new RegExp(CM_Q).test(cmSinPar(se2));
-    if(!tieneQ&&!cmEmo(se2)){no.push({e:/^sin\b|^pide sin/i.test(se2)?"🚫":"💡",t:(pre?pre+": ":"")+se2});return;}
-    if(pre)no.push({e:"💡",t:pre});
+    if(!tieneQ&&!cmEmo(se2)){no.push({e:/^sin\b|^pide sin/i.test(se2)?"sin":"foco",t:(pre?pre+": ":"")+se2});return;}
+    if(pre)no.push({e:"foco",t:pre});
     var ps=cmCorta(se2,new RegExp("^(?:,\\s+|;\\s+|\\s+con\\s+(?="+CM_Q+")|\\s+y\\s+(?="+CM_Q+")|\\s+más\\s+(?="+CM_Q+"))","i")),lab="";
     ps.forEach(function(p,i){var p2=p.replace(/^(?:y|con|más|al lado,?|aparte,?|encima,?)\s+/i,"");if(/^o\s+/.test(p2)){lab="o";p2=p2.slice(2);}
       if(i<ps.length-1&&/^(?:al lado|encima|de postre|aparte|para acompañar|de tomar)$/i.test(p2)){lab=p2.charAt(0).toUpperCase()+p2.slice(1);return;}
       p2=p2.replace(/^de postre[,:]?\s+/i,function(){lab="De postre";return "";});
-      if(/^(?:pide\s+)?sin\b/i.test(p2)&&!new RegExp("^"+CM_Q).test(p2)){no.push({e:"🚫",t:p2.charAt(0).toUpperCase()+p2.slice(1)});return;}
-      if(/^\d+(?:[–-]\d+)?\s*min(?:utos)?\b/i.test(p2)||/^\d+\s*°/.test(p2)){no.push({e:"⏱️",t:p2});return;}
+      if(/^(?:pide\s+)?sin\b/i.test(p2)&&!new RegExp("^"+CM_Q).test(p2)){no.push({e:"sin",t:p2.charAt(0).toUpperCase()+p2.slice(1)});return;}
+      if(/^\d+(?:[–-]\d+)?\s*min(?:utos)?\b/i.test(p2)||/^\d+\s*°/.test(p2)){no.push({e:"reloj",t:p2});return;}
       var x="",m=/\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/.exec(p2);if(m){x=m[1];p2=p2.slice(0,m.index);}
       var q="",qm=CM_QRE.exec(p2);if(qm&&qm[1]){q=qm[1].trim();p2=p2.slice(qm[0].length);}
       var e=cmEmo(p2)||cmEmo(x);
-      if(!e&&!q){no.push({e:/\bmin\b|minutos|°/.test(p2)?"⏱️":"👉",t:(lab?lab+" ":"")+p2});lab="";return;}
-      if(!e)e="🍽️";
+      if(!e&&!q){no.push({e:/\bmin\b|minutos|°/.test(p2)?"reloj":"sarten",t:(lab?lab+" ":"")+p2});lab="";return;}
+      if(!e)e="plato";
       it.push({e:e,l:lab,q:q,n:p2,x:x});lab="";});});
   return {it:it,no:no};}
 function cmIngHTML(o){var P=cmPartes(o&&o.d);if(!P.it.length&&!P.no.length)return "";
-  return (P.it.length?'<ul class="cming">'+P.it.map(function(r){return '<li><span class="ce" aria-hidden="true">'+r.e+'</span><span class="cn">'+(r.q?'<b>'+r.q+'</b> ':'')+r.n+(r.x?' <small>'+r.x+'</small>':'')+'</span></li>';}).join("")+'</ul>':'')+
-    P.no.map(function(n){return '<p class="cmnote"><span aria-hidden="true">'+n.e+'</span>'+n.t.charAt(0).toUpperCase()+n.t.slice(1)+'</p>';}).join("");}
+  return (P.it.length?'<ul class="cming">'+P.it.map(function(r){return '<li><span class="ce">'+cmI(r.e)+'</span><span class="cn">'+(r.q?'<b>'+r.q+'</b> ':'')+r.n+(r.x?' <small>'+r.x+'</small>':'')+'</span></li>';}).join("")+'</ul>':'')+
+    P.no.map(function(n){return '<p class="cmnote">'+cmI(n.e)+'<span>'+n.t.charAt(0).toUpperCase()+n.t.slice(1)+'</span></p>';}).join("");}
 /* tarjeta plegable de una comida: icono grande, qué comida es y a qué hora, el nombre del platillo y sus kcal; al tocarla, los ingredientes */
 function cmMealHTML(key,lab,hr,o,alt,col,open){if(!o)return "";
   var nums=!SN&&o.k?'<span class="cmk"><b>'+fmt.format(o.k)+'</b>kcal</span>':'';
-  return '<details class="cmm" data-mk="'+esc(key)+'" style="--mc:'+col+'"'+((MORE[key]!=null?MORE[key]:open)?' open':'')+'><summary><span class="cmic" aria-hidden="true">'+cmPlatoIc(o)+'</span><span class="cmtx"><em>'+lab+(hr?' · '+hr:'')+'</em><b>'+o.t+'</b></span>'+nums+'<span class="cmch" aria-hidden="true"></span></summary>'+
-    '<div class="cmbd">'+(!SN&&o.p?'<div class="cmtags"><span class="cmtag p">💪 '+o.p+' g de proteína</span></div>':'')+cmIngHTML(o)+
-    (o.tip?'<details class="cmalt"><summary>📝 Notas</summary><p class="cmnote">'+o.tip+'</p></details>':'')+
-    (alt?'<details class="cmalt"><summary>'+cmPlatoIc(alt)+' Otra opción: '+alt.t+'</summary>'+cmIngHTML(alt)+'</details>':'')+'</div></details>';}
+  return '<details class="cmm" data-mk="'+esc(key)+'" style="--mc:'+col+'"'+((MORE[key]!=null?MORE[key]:open)?' open':'')+'><summary><span class="cmic">'+cmI(cmPlatoIc(o))+'</span><span class="cmtx"><em>'+lab+(hr?' · '+hr:'')+'</em><b>'+o.t+'</b></span>'+nums+'<span class="cmch" aria-hidden="true"></span></summary>'+
+    '<div class="cmbd">'+(!SN&&o.p?'<div class="cmtags"><span class="cmtag p">'+cmI("pesa")+o.p+' g de proteína</span></div>':'')+cmIngHTML(o)+
+    (o.tip?'<details class="cmalt"><summary>'+cmI("nota")+'Notas</summary><p class="cmnote"><span>'+o.tip+'</span></p></details>':'')+
+    (alt?'<details class="cmalt"><summary>'+cmI("intercambio")+'Otra opción: '+alt.t+'</summary>'+cmIngHTML(alt)+'</details>':'')+'</div></details>';}
 /* un renglón del súper: "Res molida 90/10, 210 g (congélala hasta el martes)" → nombre, cantidad y nota */
 function cmShopIt(s){s=String(s);var x="",m=/\s*\(([^()]*)\)\s*$/.exec(s);if(m){x=m[1];s=s.slice(0,m.index);}
   var q="",i=s.lastIndexOf(", ");if(i>0&&/^[\d½¼¾⅓⅔]/.test(s.slice(i+2))){q=s.slice(i+2);s=s.slice(0,i);}
-  return {e:cmEmo(s)||"🛒",n:s,q:q,x:x};}
-var CM_GIC={"desayuno y pre-entreno":"🥤","proteína":"🍗","cereales y tubérculos":"🍚","fruta y verdura":"🥦","grasas y sazón":"🧂","leguminosas":"🫘","lácteos":"🧀","otros":"🛒"};
-function cmGrupoIc(n){return CM_GIC[String(n).toLowerCase()]||cmEmo(n)||"🛒";}
+  return {e:cmEmo(s)||"carrito",n:s,q:q,x:x};}
+var CM_GIC={"desayuno y pre-entreno":"licuado","proteína":"pollo","cereales y tubérculos":"arroz","fruta y verdura":"brocoli","grasas y sazón":"aceite","leguminosas":"frijol","lácteos":"queso","otros":"carrito"};
+function cmGrupoIc(n){return CM_GIC[String(n).toLowerCase()]||cmEmo(n)||"carrito";}
 /* colores de cada comida del día */
 var CM_COL={des:"var(--c-f)",pre:"var(--c-c)",com:"var(--c-a)",cen:"var(--c-l)",col:"var(--c-v)"};
 
