@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-/ZKEdXiYNvGewOUH2AA13P0VA+ENSaYuPjqhmjLUNvM=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-AHJ0zJU67LzFktfqjW4DGaYp1BNeM3MvnlpByccA6us=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -2816,6 +2816,131 @@ html.gpson{overflow:hidden}
 .amgsvl ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.amgsvl li{display:flex;align-items:center;gap:10px}.amgsvl li span{flex:1}.amgsvl .amgav{width:30px;height:30px;font-size:.7rem}
 @media (prefers-reduced-motion: reduce){.amgsvb i.cur b{animation:none;width:100%}.amgbur.on{animation:none;opacity:0}.amghe svg{transition:none}}
 
+/* ===== Comida visual (19 dic 2026, pedido por Marcos: menos texto, más de un vistazo). Ver src/comida.js y renderComida ===== */
+#cmbody{gap:14px}
+.menus .cmwk{justify-items:center;text-align:center;padding:8px 6px;gap:3px}
+.cmwk .cmwi{font-size:1.35rem;line-height:1;letter-spacing:2px;color:inherit}
+.cmwk>span:last-child{font-size:.7rem}
+.cmdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cmd{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:7px 2px 6px;display:grid;justify-items:center;gap:1px;cursor:pointer;min-width:0;transition:transform .12s}
+.cmd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cmd b{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1}
+.cmd i{font-style:normal;font-size:1.05rem;line-height:1.2}
+.cmd.hoy span{color:var(--food)}
+.cmd[aria-pressed="true"]{border-color:var(--food);background:var(--food-soft);transform:translateY(-2px)}
+.cmd:active{transform:scale(.95)}
+.cmdia{display:grid;gap:8px}
+.cmdh{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;padding:2px 2px 4px}
+.cmdh h3{font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;text-transform:uppercase}
+.cmtot{display:flex;gap:6px}
+.cmtot span{font-size:.75rem;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 9px;white-space:nowrap}
+.cmtot b{color:var(--fg);font-weight:700}
+details.cmm{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;border-left:4px solid var(--mc,var(--food))}
+details.cmm>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 14px 12px 12px}
+details.cmm>summary::-webkit-details-marker{display:none}
+.cmic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.75rem;background:color-mix(in srgb,var(--mc,var(--food)) 16%,transparent)}
+.cmtx{display:grid;gap:1px;min-width:0}
+.cmtx em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--mc,var(--muted));text-transform:uppercase;letter-spacing:.05em}
+.cmtx b{font-size:.98rem;line-height:1.25;font-weight:700}
+.cmk{display:grid;justify-items:end;font-size:.66rem;color:var(--muted);line-height:1.05}
+.cmk b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--fg)}
+.cmch{width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 2px 4px;transition:transform .2s}
+details.cmm[open] .cmch{transform:rotate(-135deg);margin:4px 2px 0}
+.cmbd{display:grid;gap:10px;padding:0 14px 14px}
+.cmtags{display:flex;flex-wrap:wrap;gap:6px}
+.cmtag{display:inline-flex;align-items:center;gap:4px;font-size:.76rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.cmtag.p{color:var(--c-a)}.cmtag.k{color:var(--c-c)}.cmtag.fr{color:var(--c-l)}
+ul.cming{list-style:none;padding:0;display:grid;gap:4px}
+.cming li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;background:var(--surface2);border-radius:12px;padding:6px 10px 6px 6px}
+.ce{font-size:1.25rem;line-height:1;text-align:center}
+.cn{font-size:.9rem;line-height:1.3;min-width:0}
+.cn b{color:var(--fg);font-weight:800}
+.cn i{font-style:normal;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:2px}
+.cn small{display:block;font-size:.74rem;color:var(--muted);line-height:1.25}
+.cmnote{display:flex;gap:8px;align-items:flex-start;font-size:.84rem;color:var(--muted);line-height:1.35}
+.cmnote>span:first-child{flex:none}
+details.cmalt{border-top:1px dashed var(--line2);padding-top:8px}
+details.cmalt>summary{cursor:pointer;font-size:.84rem;font-weight:600;color:var(--food);list-style:none;padding:2px 0}
+details.cmalt>summary::-webkit-details-marker{display:none}
+details.cmalt[open]>summary{margin-bottom:8px}
+.cmcre{display:flex;gap:10px;align-items:center;font-size:.85rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line2);border-radius:14px;padding:9px 12px}
+.cmcre>span:first-child{font-size:1.2rem}
+.cmcre b{color:var(--fg)}
+.cmot{display:grid;gap:6px;margin-top:6px}
+.cmoth{display:flex;justify-content:space-between;gap:8px;font-size:.85rem}
+.cmoth span{color:var(--muted)}
+/* Cocinar */
+.cmck button{font-size:.9rem;padding:10px 8px}
+.cmcook{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:8px}
+.cmcih{font-size:2.4rem;line-height:1;letter-spacing:4px}
+.cmcook h3{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;text-transform:uppercase}
+ol.cmsteps{list-style:none;padding:0;display:grid;gap:8px}
+.cmsteps>li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px}
+.cmsteps>li.ok{opacity:.55}
+.cmsteps>li.ok .cmsth b{text-decoration:line-through}
+.cmst{appearance:none;width:38px;height:38px;border-radius:50%;border:2px solid var(--food);background:transparent;display:grid;place-items:center;font-weight:800;color:var(--food);cursor:pointer;font-size:1rem;padding:0}
+.cmst svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3}
+.cmst[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:var(--on-acc)}
+li.cmfin{background:var(--ok-soft)!important;border-color:transparent!important}
+li.cmfin .cmst{border:0;font-size:1.6rem}
+.cmsth{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.cmsth b{font-size:.98rem}
+.cmsteps>li ul{list-style:none;padding:0;margin-top:4px;display:grid;gap:3px}
+.cmsteps>li ul li{font-size:.86rem;line-height:1.35;color:var(--fg);opacity:.9;padding-left:14px;position:relative}
+.cmsteps>li ul li::before{content:"";position:absolute;left:2px;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--food)}
+li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.cmstore{display:grid;gap:6px}
+.cmsr{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:9px 12px 9px 8px}
+.cmsr>div{display:grid;min-width:0}
+.cmsr b{font-size:.9rem;line-height:1.25}
+.cmsr>div span{font-size:.76rem;color:var(--muted)}
+/* Súper */
+.cmsup{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.cmsupi{font-size:2.4rem;line-height:1}
+.cmsupt{display:grid;gap:6px}
+.cmsupt b{font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;text-transform:uppercase}
+.cmsup .prog{height:10px;border-radius:5px}
+.cmsup .prog i{background:var(--ok);border-radius:5px}
+.cmsup.full{border-color:var(--ok);background:var(--ok-soft)}
+.cmshop{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px}
+.cmsg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px 12px;display:grid;gap:4px}
+.cmsg.done{border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.cmsgh{display:flex;align-items:center;gap:8px;padding:2px 0 4px}
+.cmsgh>span:first-child{font-size:1.3rem}
+.cmsgh h4{font-size:.95rem}
+.cmsgh .r{margin-left:auto}
+.cmsg ul{list-style:none;padding:0;display:grid;gap:2px}
+.cmsg label{display:grid;grid-template-columns:22px 26px minmax(0,1fr) auto;gap:8px;align-items:center;cursor:pointer;padding:7px 2px;border-radius:10px}
+.cmsg input{appearance:none;-webkit-appearance:none;width:22px;height:22px;border:2px solid var(--line2);border-radius:7px;margin:0;display:grid;place-items:center;cursor:pointer}
+.cmsg input:checked{background:var(--ok);border-color:var(--ok)}
+.cmsg input:checked::after{content:"";width:6px;height:11px;border-right:2.5px solid var(--on-acc);border-bottom:2.5px solid var(--on-acc);transform:rotate(45deg) translate(-1px,-1px)}
+.cmsg .cq{font-size:.78rem;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.cmsg label.ok .cn,.cmsg label.ok .ce{opacity:.45}
+.cmsg label.ok .cn{text-decoration:line-through}
+.cmsg label.ok .cq{opacity:.45}
+/* Números */
+.cmnum{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:12px}
+.cmbig{display:flex;align-items:baseline;gap:6px}
+.cmbig b{font-family:var(--display);font-weight:800;font-size:3.2rem;line-height:.9}
+.cmbig span{color:var(--muted);font-weight:600}
+.cmbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px}
+.cmbar i{display:block;height:100%}
+.cmbar .p,.cmmac .p{--mc:var(--c-a)}.cmbar .h,.cmmac .h{--mc:var(--c-c)}.cmbar .l,.cmmac .l{--mc:var(--c-g)}
+.cmbar i{background:var(--mc)}
+.cmmac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.cmmac>div{display:grid;justify-items:start;gap:1px;padding:9px 10px;border-radius:14px;background:color-mix(in srgb,var(--mc) 13%,transparent);border-top:3px solid var(--mc)}
+.cmmac>div>span:first-child{font-size:1.2rem}
+.cmmac b{font-family:var(--display);font-weight:800;font-size:1.35rem;line-height:1}
+.cmmac>div>span:last-child{font-size:.72rem;color:var(--muted)}
+.cmpc{display:grid;gap:8px}
+.cmpr{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:grid;gap:6px}
+.cmprh{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.cmprh .r{margin-left:auto;font-size:.8rem;color:var(--muted)}
+.cmprh .r b{color:var(--fg)}
+.cmprb{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cmprb i{display:block;height:100%;background:var(--mc);border-radius:4px}
+@media (prefers-reduced-motion:reduce){.cmd,.cmch{transition:none}.cmd[aria-pressed="true"]{transform:none}}
+
 </style>
 
 <header class="top">
@@ -2866,10 +2991,10 @@ html.gpson{overflow:hidden}
     <div class="sec-h"><h2>Comida</h2><span class="r eyebrow" id="cmsub"></span></div>
     <div class="menus" id="menus"></div>
     <div class="seg" id="cmseg" role="group" aria-label="Sección">
-      <button type="button" data-s="semana">Semana</button>
-      <button type="button" data-s="batch">Cocinar</button>
-      <button type="button" data-s="super">Súper</button>
-      <button type="button" data-s="num">Números</button>
+      <button type="button" data-s="semana">📅 Semana</button>
+      <button type="button" data-s="batch">🍳 Cocinar</button>
+      <button type="button" data-s="super">🛒 Súper</button>
+      <button type="button" data-s="num">📊 Números</button>
     </div>
     <div class="view" id="cmbody"></div>
   </section>
@@ -5502,7 +5627,7 @@ $("tl").addEventListener("click",function(e){
   var s=e.target.closest("[data-start]");
   if(s){wsel=s.dataset.start;wtoday=false;wfor=sameDay(selDay,TODAY)||(ddiff(selDay,TODAY)>0&&!fwk(selDay))?null:selDay;show("entreno");return;}
   var b=e.target.closest("[data-batch]");
-  if(b){var bd=fromIso(b.dataset.batch),rf=+TODAY<+N2.cut?N2.cut:TODAY;cmWk=Math.max(0,Math.min(2,N2.weekIdx(bd)-N2.weekIdx(rf)));cmSeg="batch";show("comida");}
+  if(b){var bd=fromIso(b.dataset.batch),rf=+TODAY<+N2.cut?N2.cut:TODAY;cmWk=Math.max(0,Math.min(2,N2.weekIdx(bd)-N2.weekIdx(rf)));cmCk=bd.getDay()===3?1:0;cmSeg="batch";show("comida");}
 });
 $("tl").addEventListener("change",function(e){
   var c=e.target;if(!c.classList.contains("chk"))return;
@@ -6094,61 +6219,97 @@ function weekShop(W){var V=N2,out=[["Desayuno y pre-entreno",V.BASIC.map(functio
 /* un solo número de calorías y proteína para "tu plan" (rediseño 14 dic 2026): la meta del plan 2 (tabla de Números);
    el número de cada día (Hoy) sale de los platillos de ese día y cambia un poco */
 function cmAvg(){return {k:KCAL,p:PROT};}
+/* Comida visual (19 dic 2026, pedido por Marcos: "es puro texto y cualquiera se pierde… hazlo más visualmente agradable").
+   Semana: una fila de 7 días y abajo SOLO el día elegido, comida por comida (icono, hora, nombre y kcal; los ingredientes al tocar).
+   Cocinar: una sesión a la vez (domingo o miércoles), pasos con palomita (solo en pantalla) y dónde va cada cosa.
+   Súper: barra de avance grande y cada cosa con su icono y su cantidad aparte. Números: barra de proteína, carbohidratos y grasa
+   y una barra por comida; lo largo (de dónde salen, cómo ajustar, intercambios, fuentes) queda plegado.
+   Piezas de dibujo en src/comida.js. No cambia ningún platillo, cantidad ni número. */
+var cmDay=null,cmCk=null,cmDone={};
+function cmDateOf(W,i){return addD(W.mon,i===0?-1:i-1);}
+function cmHr(dt){try{var h=hrOf(dt);return h&&typeof h==="object"?h:null;}catch(e){return null;}}
 function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
-  var W=cmWeek(cmWk),W0=cmWeek(0),PL=function(P){return 'Menú '+V.lab(P[0])+' + Menú '+V.lab(P[1]);};
+  var W=cmWeek(cmWk);
   $("cmsub").textContent="";
-  $("menus").innerHTML=[0,1,2].map(function(o){var X=cmWeek(o);return '<button type="button" class="mn" data-m="'+o+'" aria-pressed="'+(o===cmWk)+'"><em>'+(o===0?(early?'Primera semana':'Esta semana'):o===1?'La siguiente':'En 2 semanas')+'</em><b>Menús '+V.lab(X.P[0])+' y '+V.lab(X.P[1])+'</b><span>Desde el lun '+X.mon.getDate()+' '+MES3[X.mon.getMonth()]+'</span></button>';}).join("");
-  $("cmseg").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s===cmSeg);});
   if(cmSeg==="inter")cmSeg="num";
   if(SN&&cmSeg==="num")cmSeg="semana";
   $("cmseg").querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.s===cmSeg);});
+  var mOf=function(X,k){return (k==="jue"||k==="vie"||k==="sab")?X.P[1]:X.P[0];};
+  var dayOf=function(X,k){var M=V.MENUS[mOf(X,k)];return k==="dom"?{com:V.FAM,cen:(M.dom&&M.dom.cen)||V.DOM.cen}:M.days[k];};
+  /* semanas: 3 botones chicos con el icono de las 2 comidas de esa semana */
+  $("menus").innerHTML=[0,1,2].map(function(o){var X=cmWeek(o),a=V.MENUS[X.P[0]].days.lun,b=V.MENUS[X.P[1]].days.jue;
+    return '<button type="button" class="mn cmwk" data-m="'+o+'" aria-pressed="'+(o===cmWk)+'"><em>'+(o===0?(early?'Primera semana':'Esta semana'):o===1?'La siguiente':'En 2 semanas')+'</em><span class="cmwi" aria-hidden="true">'+(a?cmPlatoIc(a.com):'')+(b?cmPlatoIc(b.com):'')+'</span><span>'+X.mon.getDate()+' '+MES3[X.mon.getMonth()]+'</span></button>';}).join("");
   $("menus").hidden=cmSeg==="num";
-  var M1=V.MENUS[W.P[0]],M2=V.MENUS[W.P[1]],h="";
-  var mOf=function(k){return (k==="jue"||k==="vie"||k==="sab")?W.P[1]:W.P[0];};
-  var dayOf=function(k){var X=V.MENUS[mOf(k)];return k==="dom"?{com:V.FAM,cen:(X.dom&&X.dom.cen)||V.DOM.cen}:X.days[k];};
+  var h="";
   if(cmSeg==="semana"){
-    var sk=0,sp=0;KEYS.forEach(function(k){var x=dayOf(k);sk+=V.MENUS[0].des.k+V.PRE[0].k+x.com.k+x.cen.k;sp+=V.MENUS[0].des.p+V.PRE[0].p+x.com.p+x.cen.p;});
-    var th=0,tl=0;V.ORDER.forEach(function(k){th+=V.T[k].h;tl+=V.T[k].l;});
-    h+='<div class="sec-h"><h2 style="font-size:1.35rem">Comida y cena</h2><span class="r eyebrow">toca un día</span></div><div class="daylist">';
-    [0,1,2,3,4,5,6].forEach(function(i){
-      var DY=DAYS[i],dd=dayOf(DY.k),mi=mOf(DY.k),isT=!early&&i===TODAY.getDay()&&cmWk===0;
-      h+='<details class="dayrow'+(isT?' today':'')+'" style="--wc:'+dcol(DY.k)+'"'+(isT?' open':'')+'><summary><div class="dh"><b>'+DY.s+'</b><span>'+(DY.k==="dom"?'Cena '+V.lab(mi):'Menú '+V.lab(mi))+'</span></div><div class="dm"><div><span class="eyebrow">Comida</span><b>'+dd.com.t+'</b></div><div><span class="eyebrow">Cena</span><b>'+dd.cen.t+'</b></div></div></summary><div class="more">'+dish(dd.com)+dish(dd.cen)+(SN?'':'<p class="small muted">Comida '+dd.com.k+' kcal · '+dd.com.p+' g P · cena '+dd.cen.k+' kcal · '+dd.cen.p+' g P</p>')+'</div></details>';
-    });
-    h+='</div>';var hf='<div class="fixed">';
-    if(!V.gen)hf+='<div class="box" style="border-left:4px solid var(--gym)"><div class="sec-h"><h3>Creatina</h3><span class="r mono small muted">5 g · 0 kcal · diario</span></div><p class="small">Al terminar el entreno (domingo: con el desayuno).</p></div>';
-    [["des",[M1.des,V.DES_B]],["pre",V.PRE],["com",[V.FAM,null]]].filter(function(f){return f[0]==="com"||V.ORDER.indexOf(f[0])>=0;}).forEach(function(f){var t=V.T[f[0]],o=f[1][0];hf+='<div class="box"><div class="sec-h"><h3>'+(f[0]==="com"?(V.gen?'Comida del domingo':'Comida familiar'):t.n)+'</h3>'+(SN?'':'<span class="r mono small muted">'+o.k+' kcal · '+o.p+' g P</span>')+'</div>'+dish(o)+(f[1][1]?'<details class="alt"><summary>Otra opción</summary>'+dish(f[1][1])+'</details>':'')+'</div>';});
-    hf+='</div>';h+=more("cmfix",V.gen?"Lo que se repite cada día: desayuno"+(V.ORDER.indexOf("pre")>=0?", pre-entreno":"")+" y comida del domingo":"Lo que se repite cada día: licuado, pre-entreno, creatina y comida familiar",hf);
+    var tI=!early&&cmWk===0?TODAY.getDay():-1,sel=cmDay!=null?cmDay:(tI>=0?tI:1);
+    /* fila de días: Dom … Sáb, con el icono de la comida de ese día */
+    h+='<div class="cmdays" role="group" aria-label="Día">'+[0,1,2,3,4,5,6].map(function(i){var DY=DAYS[i],dd=dayOf(W,DY.k),dt=cmDateOf(W,i);
+      return '<button type="button" class="cmd'+(i===tI?' hoy':'')+'" data-cmd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DY.n+' '+dt.getDate()+'"><span>'+(i===tI?'Hoy':DY.s)+'</span><b>'+dt.getDate()+'</b><i aria-hidden="true">'+cmPlatoIc(dd.com)+'</i></button>';}).join("")+'</div>';
+    var DY=DAYS[sel],dd=dayOf(W,DY.k),dt=cmDateOf(W,sel),mi=mOf(W,DY.k),M=V.MENUS[mi],HR=cmHr(dt);
+    var ML=V.ORDER.filter(function(k){return k!=="col";}).map(function(k){
+      var o=k==="des"?M.des:k==="pre"?(M.pre||V.PRE[0]):k==="com"?dd.com:dd.cen,alt=k==="des"?V.DES_B:k==="pre"?V.PRE[1]:null;
+      if(k==="com"&&DY.k==="dom")o=V.FAM;
+      return {k:k,o:o,alt:alt&&alt!==o&&alt.t?alt:null,hr:HR&&typeof HR[k]==="string"?HR[k]:""};}).filter(function(x){return x.o&&x.o.t;});
+    if(HR)ML.sort(function(a,b){return a.hr&&b.hr?mins(a.hr)-mins(b.hr):0;});
+    var tk=0,tp=0;ML.forEach(function(x){tk+=+x.o.k||0;tp+=+x.o.p||0;});
+    h+='<div class="cmdia"><div class="cmdh"><div><span class="eyebrow">'+(sel===tI?'Hoy · ':'')+DY.n+' '+dt.getDate()+' '+MES3[dt.getMonth()]+'</span><h3>'+(DY.k==="dom"?'Comida familiar y cena '+V.lab(mi):'Menú '+V.lab(mi))+'</h3></div>'+
+      (!SN&&tk?'<div class="cmtot"><span><b>'+fmt.format(tk)+'</b> kcal</span><span><b>'+tp+' g</b> proteína</span></div>':'')+'</div>';
+    h+=ML.map(function(x){return cmMealHTML("cmm-"+x.k+"-"+mi+"-"+DY.k,mealName(dt,x.k),x.hr,x.o,x.alt,CM_COL[x.k]||"var(--food)",false);}).join("");
+    if(!V.gen)h+='<div class="cmcre"><span aria-hidden="true">💊</span><span><b>Creatina 5 g</b> al terminar el entreno'+(DY.k==="dom"?' (hoy, con el desayuno)':'')+'</span></div>';
+    h+='</div>';
     var OT=V.MENUS.map(function(X,i){return [X,i];}).filter(function(x){return x[0].otro;});
-    if(OT.length){var ho='<p class="small muted">Fuera de la rotación. Para usar uno, toca el nombre del menú en Hoy.</p><div class="daylist">';
-      OT.forEach(function(x){var X=x[0],dd=X.days.lun,k=V.MENUS[0].des.k+V.PRE[0].k+dd.com.k+dd.cen.k,p=V.MENUS[0].des.p+V.PRE[0].p+dd.com.p+dd.cen.p;
-        ho+='<details class="dayrow" style="--wc:var(--food)"><summary><div class="dh"><b>'+V.lab(x[1])+'</b><span>'+fmt.format(k)+' kcal</span></div><div class="dm"><div><span class="eyebrow">Comida</span><b>'+dd.com.t+'</b></div><div><span class="eyebrow">Cena</span><b>'+dd.cen.t+'</b></div></div></summary><div class="more">'+dish(dd.com)+dish(dd.cen)+'<p class="small muted">Día completo con licuado y pre-entreno: '+fmt.format(k)+' kcal · '+p+' g de proteína</p></div></details>';});
-      ho+='</div>';h+=more("cmotros","Otros menús guardados ("+OT.length+")",ho);}
+    if(OT.length){var ho='<p class="cmnote"><span aria-hidden="true">💡</span>Fuera de la rotación. Para usar uno, toca el nombre del menú en Hoy.</p>';
+      OT.forEach(function(x){var X=x[0],d1=X.days.lun,k=V.MENUS[0].des.k+V.PRE[0].k+d1.com.k+d1.cen.k;
+        ho+='<div class="cmot"><div class="cmoth"><b>Menú '+V.lab(x[1])+'</b>'+(SN?'':'<span>'+fmt.format(k)+' kcal el día</span>')+'</div>'+cmMealHTML("cmot-c-"+x[1],"Comida","",d1.com,null,CM_COL.com,false)+cmMealHTML("cmot-e-"+x[1],"Cena","",d1.cen,null,CM_COL.cen,false)+'</div>';});
+      h+=more("cmotros","🗂️ Otros menús guardados ("+OT.length+")",ho);}
   }else if(cmSeg==="batch"){
-    var cook=function(when,MM,mi,H,lead){
-      var o='<div class="card" style="display:grid;gap:6px"><span class="eyebrow">'+when+' · '+batchDur(H.min)+'</span><h3 style="font-family:var(--display);font-weight:800;font-size:1.6rem;text-transform:uppercase;line-height:1">Menú '+V.lab(mi)+': '+MM.n+'</h3><p class="small muted">'+lead+'</p></div>';
-      o+='<div class="card"><ol class="steps">'+H.steps.map(function(s){return '<li><span class="t">'+s[0]+'</span><div><b>'+s[1]+'</b> '+s[2]+'</div></li>';}).join("")+'</ol></div>';
-      o+='<div class="tbl"><table><thead><tr><th>Qué</th><th>Para</th><th>Dónde</th></tr></thead><tbody>'+H.store.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>';}).join("")+'</tbody></table></div>';
-      return o;};
-    h+=cook("Domingo · 12:00",M1,W.P[0],M1.h1,'La cena de hoy y lo de lunes a miércoles: 3 comidas y 4 cenas. Todo va al refri y se come antes de que pasen 3 días. Usa frijoles cocidos de bolsa para ahorrar tiempo.'+(VT?' En vacaciones la comida es la familiar: cocina solo lo que va en las cenas.':''));
-    h+=cook("Miércoles · "+V.wedH,M2,W.P[1],M2.h2,'Lo de jueves a sábado: 3 comidas y 3 cenas. La carne cruda la compras el domingo: congélala ese mismo día y pásala al refri el martes en la noche para que esté lista el miércoles.'+(VT?' En vacaciones cocina solo lo que va en las cenas.':''));
+    var dw=TODAY.getDay(),ck=cmCk!=null?cmCk:(cmWk===0&&dw>=1&&dw<=3?1:0);
+    var S=[{when:"Domingo",hr:"12:00",MM:V.MENUS[W.P[0]],mi:W.P[0],H:V.MENUS[W.P[0]].h1,c:3,e:4,
+        notas:["Todo va al refri y se come antes de que pasen 3 días.","Usa frijoles cocidos de bolsa para ahorrar tiempo."].concat(VT?["En vacaciones la comida es la familiar: cocina solo lo que va en las cenas."]:[])},
+      {when:"Miércoles",hr:V.wedH,MM:V.MENUS[W.P[1]],mi:W.P[1],H:V.MENUS[W.P[1]].h2,c:3,e:3,
+        notas:["La carne cruda la compras el domingo: congélala ese mismo día y pásala al refri el martes en la noche."].concat(VT?["En vacaciones cocina solo lo que va en las cenas."]:[])}];
+    h+='<div class="seg cmck" role="group" aria-label="Qué día cocinas">'+S.map(function(s,i){return '<button type="button" data-cmck="'+i+'" aria-pressed="'+(i===ck)+'">🍳 '+s.when+'</button>';}).join("")+'</div>';
+    var s=S[ck],dk=W.w+"-"+ck,DN=cmDone[dk]||{},nd=0,ns=s.H.steps.filter(function(x){return x[2];}).length;Object.keys(DN).forEach(function(k){if(DN[k])nd++;});
+    var d1=s.MM.days[ck?"jue":"lun"]||{};
+    h+='<div class="cmcook"><div class="cmcih" aria-hidden="true">'+(d1.com?cmPlatoIc(d1.com):'')+(d1.cen?cmPlatoIc(d1.cen):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+s.MM.n+'</h3>'+
+      '<div class="cmtags"><span class="cmtag">⏱️ '+batchDur(s.H.min)+'</span><span class="cmtag">🍽️ '+s.c+' comidas</span><span class="cmtag">🌙 '+s.e+' cenas</span><span class="cmtag">🧊 al refri</span></div>'+
+      s.notas.map(function(n){return '<p class="cmnote"><span aria-hidden="true">💡</span>'+n+'</p>';}).join("")+'</div>';
+    h+='<div class="sec-h"><h3>Pasos</h3><span class="r eyebrow">'+(ns?nd+' de '+ns+' listos':'')+'</span></div>';
+    h+='<ol class="cmsteps">'+s.H.steps.map(function(st,i){var fin=!st[2],on=!!DN[i];
+      if(fin)return '<li class="cmfin"><span class="cmst" aria-hidden="true">🎉</span><div><b>'+st[1]+'</b><span class="mono small muted">'+st[0]+'</span></div></li>';
+      var ps=cmCorta(st[2],/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])/).map(function(x){return x.replace(/\.$/,"");});
+      return '<li'+(on?' class="ok"':'')+'><button type="button" class="cmst" data-cmst="'+i+'" aria-pressed="'+on+'" aria-label="Marcar paso '+(i+1)+'">'+(on?ic("check"):'<span>'+(i+1)+'</span>')+'</button><div><div class="cmsth"><b>'+st[1].replace(/\.$/,"")+'</b><span class="mono small muted">'+st[0]+'</span></div><ul>'+ps.map(function(p){return '<li>'+p+'</li>';}).join("")+'</ul></div></li>';}).join("")+'</ol>';
+    if(s.H.store&&s.H.store.length)h+='<div class="sec-h"><h3>Dónde va cada cosa</h3></div><div class="cmstore">'+s.H.store.map(function(r){var fr=/congel/i.test(r[2]);return '<div class="cmsr"><span class="ce" aria-hidden="true">'+(cmEmo(r[0])||"🥡")+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><span class="cmtag'+(fr?' fr':'')+'">'+(fr?'❄️ ':'🧊 ')+r[2]+'</span></div>';}).join("")+'</div>';
   }else if(cmSeg==="super"){
     var SL=weekShop(W),SH=getDoc("shop",{}),sh=SH[shopKey()]||{},tot=0,dn=0;
     SL.forEach(function(g,gi){g[1].forEach(function(it,ii){tot++;if(sh[gi+"-"+ii])dn++;});});
-    h+='<div class="sec-h"><p class="small muted">Esta semana comes los menús '+V.lab(W.P[0])+' y '+V.lab(W.P[1])+'. "Congélala" = para el miércoles. Toca para tachar.</p><span class="r mono small">'+dn+'/'+tot+'</span></div><div class="prog" style="--gym:var(--food)"><i style="width:'+(tot?dn/tot*100:0)+'%;background:var(--food)"></i></div>';
-    h+='<div class="shop">'+SL.map(function(g,gi){return '<div class="box"><h4>'+g[0]+'</h4><ul>'+g[1].map(function(it,ii){var id="s"+cmWk+"-"+gi+"-"+ii;return '<li><label for="'+id+'"><input type="checkbox" id="'+id+'" data-sh="'+gi+'-'+ii+'"'+(sh[gi+"-"+ii]?' checked':'')+'><span>'+it+'</span></label></li>';}).join("")+'</ul></div>';}).join("")+'</div>';
-    h+='<button class="btn ghost sm" type="button" id="shreset" style="justify-self:start">Desmarcar todo</button>';
+    var pc=tot?Math.round(dn/tot*100):0;
+    h+='<div class="cmsup'+(tot&&dn===tot?' full':'')+'"><span class="cmsupi" aria-hidden="true">'+(tot&&dn===tot?'🎉':'🛒')+'</span><div class="cmsupt"><span class="eyebrow">Menús '+V.lab(W.P[0])+' y '+V.lab(W.P[1])+'</span><b>'+(tot&&dn===tot?'¡Ya tienes todo!':dn+' de '+tot+' en el carrito')+'</b><div class="prog"><i style="width:'+pc+'%"></i></div></div></div>';
+    h+='<p class="cmnote"><span aria-hidden="true">👆</span>Toca cada cosa cuando la eches al carrito.</p>';
+    h+='<div class="cmshop">'+SL.map(function(g,gi){var gd=0;g[1].forEach(function(it,ii){if(sh[gi+"-"+ii])gd++;});
+      return '<div class="cmsg'+(gd===g[1].length?' done':'')+'"><div class="cmsgh"><span aria-hidden="true">'+cmGrupoIc(g[0])+'</span><h4>'+g[0]+'</h4><span class="r mono small muted">'+gd+'/'+g[1].length+'</span></div><ul>'+g[1].map(function(it,ii){var id="s"+cmWk+"-"+gi+"-"+ii,I=cmShopIt(it),on=!!sh[gi+"-"+ii];
+        return '<li><label for="'+id+'"'+(on?' class="ok"':'')+'><input type="checkbox" id="'+id+'" data-sh="'+gi+'-'+ii+'"'+(on?' checked':'')+'><span class="ce" aria-hidden="true">'+I.e+'</span><span class="cn">'+I.n+(I.x?'<small>'+(/congel/i.test(I.x)?'❄️ ':'')+I.x+'</small>':'')+'</span>'+(I.q?'<span class="cq">'+I.q+'</span>':'')+'</label></li>';}).join("")+'</ul></div>';}).join("")+'</div>';
+    if(dn)h+='<button class="btn ghost sm" type="button" id="shreset" style="justify-self:start">Desmarcar todo</button>';
   }
   if(cmSeg==="num"){var av=cmAvg();
     var th=0,tl=0;V.ORDER.forEach(function(k){th+=V.T[k].h;tl+=V.T[k].l;});
-    h+='<div class="macros"><div class="mac"><b>'+fmt.format(av.k)+'</b><span>kcal al día (tu meta)</span></div><div class="mac"><b>'+av.p+' g</b><span>proteína</span></div><div class="mac"><b>≈ '+th+' g</b><span>hidratos de carbono</span></div><div class="mac"><b>≈ '+tl+' g</b><span>grasas</span></div></div><p class="small muted">Cada día cambia un poco según el menú: el número de cada día está en Hoy.</p>';
+    var kp=av.p*4,kh=th*4,kl=tl*9,ks=kp+kh+kl||1;
+    h+='<div class="cmnum"><span class="eyebrow">Tu meta de cada día</span><div class="cmbig"><b>'+fmt.format(av.k)+'</b><span>kcal</span></div>'+
+      '<div class="cmbar" role="img" aria-label="De dónde salen las calorías: proteína '+Math.round(kp/ks*100)+' %, carbohidratos '+Math.round(kh/ks*100)+' %, grasa '+Math.round(kl/ks*100)+' %"><i class="p" style="width:'+(kp/ks*100)+'%"></i><i class="h" style="width:'+(kh/ks*100)+'%"></i><i class="l" style="width:'+(kl/ks*100)+'%"></i></div>'+
+      '<div class="cmmac"><div class="p"><span aria-hidden="true">💪</span><b>'+av.p+' g</b><span>proteína</span></div><div class="h"><span aria-hidden="true">🍚</span><b>≈ '+th+' g</b><span>carbohidratos</span></div><div class="l"><span aria-hidden="true">🥑</span><b>≈ '+tl+' g</b><span>grasa</span></div></div>'+
+      '<p class="cmnote"><span aria-hidden="true">📅</span>Cada día cambia un poco según el menú. El número de cada día está en Hoy.</p></div>';
   }
   if(cmSeg==="num"&&!V.gen){var hi='';
     hi+='<p class="small muted">Cambia un alimento por otro del mismo grupo, en la cantidad que dice.</p>'+more("cmeq","¿Qué es 1 eq, P, L, HC?",'<p class="small muted"><b>1 eq</b> es un equivalente (una porción); P = proteína, L = lípidos (grasa), HC = hidratos de carbono, en gramos.</p>')+'<div class="grid2">'+X.map(function(x){var g=G[x[0]];return '<div class="xcard" style="--gc:var('+g.c+')"><h3 class="gname" style="--gc:var('+g.c+')">'+g.n+'</h3><span class="m">1 eq = '+g.k+' kcal · '+g.p+' g P · '+g.l+' g L · '+g.h+' g HC</span><ul>'+x[1].map(function(r){return '<li><span>'+r[0]+'</span><span>'+r[1]+'</span></li>';}).join("")+'</ul></div>';}).join("")+'</div>'+FR.fuera;
     hi+=FR.alerts;
-    var SM=!VT&&semOf(TODAY),HM=mondayOf(TODAY),hA=horOn(HM)?hrOf(HM):V.HRS[VT?"VL":SM?"PL":"LM"],hB=horOn(addD(HM,1))?hrOf(addD(HM,1)):V.HRS[VT?"VV":SM?"PM":"MJ"],tk2=0,tp2=0,th2=0,tl2=0;
-    h+='<div class="tbl"><table><thead><tr><th>Tiempo</th><th>Hora</th><th class="n">kcal</th><th class="n">P</th><th class="n">HC</th><th class="n">L</th></tr></thead><tbody>'+V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}).map(function(k){var t=V.T[k];tk2+=t.kcal;tp2+=t.p;th2+=t.h;tl2+=t.l;return '<tr><td>'+t.n+'</td><td class="mono small hr2">'+(hA[k]===hB[k]?hA[k]:hA[k]+'<br>'+hB[k])+'</td><td class="n">'+t.kcal+'</td><td class="n">'+t.p+'</td><td class="n">'+t.h+'</td><td class="n">'+t.l+'</td></tr>';}).join("")+'</tbody><tfoot><tr><td>Total</td><td></td><td class="n">'+fmt.format(tk2)+'</td><td class="n">'+tp2+'</td><td class="n">'+th2+'</td><td class="n">'+tl2+'</td></tr></tfoot></table></div><p class="small muted">P = proteína, HC = hidratos de carbono, L = lípidos (grasa), en gramos. Comida y cena: promedio de los platillos de los tres menús; cada día va de '+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a));})()+' kcal. '+(VT?'Vacaciones · si hay dos horas, la de arriba es de lunes a jueves y la de abajo del viernes'+(PF.TX.vacNum||'')+'. El fin de semana se recorre según tu día.':(SM?'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+'). El viernes y el fin de semana se recorren según tu día.':'Si hay dos horas, la de arriba es de lunes y miércoles y la de abajo de martes y jueves (horario de otoño 2026). El viernes y el fin de semana se recorren según tu día.'))+'</p>';
+    var SM=!VT&&semOf(TODAY),HM=mondayOf(TODAY),hA=horOn(HM)?hrOf(HM):V.HRS[VT?"VL":SM?"PL":"LM"],hB=horOn(addD(HM,1))?hrOf(addD(HM,1)):V.HRS[VT?"VV":SM?"PM":"MJ"];
+    var OR=V.ORDER.slice().sort(function(a,b){return mins(hA[a])-mins(hA[b]);}),mx=0;OR.forEach(function(k){mx=Math.max(mx,V.T[k].kcal);});
+    h+='<div class="sec-h"><h3>Por comida</h3></div><div class="cmpc">'+OR.map(function(k){var t=V.T[k];
+      return '<div class="cmpr" style="--mc:'+(CM_COL[k]||"var(--food)")+'"><div class="cmprh"><b>'+t.n+'</b><span class="mono small muted">'+(hA[k]===hB[k]?hA[k]:hA[k]+' / '+hB[k])+'</span><span class="r"><b>'+fmt.format(t.kcal)+'</b> kcal · <b>'+t.p+' g</b> prot.</span></div><div class="cmprb"><i style="width:'+(t.kcal/mx*100)+'%"></i></div></div>';}).join("")+'</div>';
+    h+='<p class="small muted">'+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return 'Según el menú, cada día va de '+fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a))+' kcal. ';})()+(VT?'Con dos horas: la primera es de lunes a jueves y la segunda del viernes'+(PF.TX.vacNum||'')+'.':(SM?'Con dos horas: la primera es de lunes y miércoles y la segunda de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+').':'Con dos horas: la primera es de lunes y miércoles y la segunda de martes y jueves (horario de otoño 2026).'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
-    h+=more("cminter","Cambiar un alimento por otro (intercambios)",hi);
+    h+=more("cminter","🔄 Cambiar un alimento por otro (intercambios)",hi);
     h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
   }
   /* nutriólogo IA (paso 8): solo dieta de la bienvenida; niaHTML() da "" si no aplica */
@@ -6161,10 +6322,13 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.')+'</p></div>';
   $("cmbody").innerHTML=h;
 }
-$("menus").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cmWk=+b.dataset.m;renderComida();});
+$("menus").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cmWk=+b.dataset.m;cmDay=null;cmCk=null;renderComida();});
 $("cmseg").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;cmSeg=b.dataset.s;renderComida();});
-$("cmbody").addEventListener("change",function(e){var c=e.target;if(!c.dataset.sh)return;var SH=getDoc("shop",{}),sk=shopKey();if(!SH[sk])SH[sk]={};if(c.checked)SH[sk][c.dataset.sh]=1;else delete SH[sk][c.dataset.sh];sput("shop",SH);renderComida();});
-$("cmbody").addEventListener("click",function(e){if(e.target.id!=="shreset")return;var SH=getDoc("shop",{});SH[shopKey()]={};sput("shop",SH);renderComida();});
+$("cmbody").addEventListener("change",function(e){var c=e.target;if(!c.dataset.sh)return;var SH=getDoc("shop",{}),sk=shopKey();if(!SH[sk])SH[sk]={};if(c.checked)SH[sk][c.dataset.sh]=1;else delete SH[sk][c.dataset.sh];sput("shop",SH);renderComida();if(c.checked&&typeof sfx==="function")sfx("comida");});
+$("cmbody").addEventListener("click",function(e){if(e.target.id==="shreset"){var SH=getDoc("shop",{});SH[shopKey()]={};sput("shop",SH);renderComida();return;}
+  var b=e.target.closest("[data-cmd]");if(b){cmDay=+b.dataset.cmd;renderComida();var d=$("cmbody").querySelector(".cmdia");if(d&&typeof vin==="function")vin(d);return;}
+  b=e.target.closest("[data-cmck]");if(b){cmCk=+b.dataset.cmck;renderComida();return;}
+  b=e.target.closest("[data-cmst]");if(b){var W=cmWeek(cmWk),dk=W.w+"-"+(cmCk!=null?cmCk:(cmWk===0&&TODAY.getDay()>=1&&TODAY.getDay()<=3?1:0)),i=+b.dataset.cmst;if(!cmDone[dk])cmDone[dk]={};cmDone[dk][i]=!cmDone[dk][i];renderComida();if(cmDone[dk][i]&&typeof sfx==="function")sfx("serie");}});
 
 /* ================= PROGRESO ================= */
 function lastWeight(){var W=getDoc("weights",{e:[]});return W.e.length?W.e[W.e.length-1][1]:null;}
@@ -7383,7 +7547,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-c64511";
+var APPV="2026.12.19-0b3bdf";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -9678,6 +9842,77 @@ function fx(el,c,ms){if(!el)return;el.classList.remove(c);void el.offsetWidth;el
 /* iOS solo deja sonar después de un toque: el primer toque prepara el audio */
 if(typeof document!=="undefined")document.addEventListener("pointerdown",function sfxUnlock(){if(sndLvl())ensureAudio();document.removeEventListener("pointerdown",sfxUnlock,true);},true);
 if(typeof module!=="undefined")module.exports={SFX:SFX,SFXP:SFXP,SNDG:SNDG};
+
+/* ===== Comida visual (19 dic 2026). Pedido por Marcos: "la sección de comida se ve pésimo, es puro texto y cualquiera se pierde
+   y cero dan ganas de leerlo… hazlo más visualmente agradable", pensando en alguien con muy poca paciencia.
+   Aquí solo van las piezas de dibujo de la pestaña Comida (renderComida en app.js las usa): iconos de comida,
+   la descripción de cada platillo partida en renglones de ingredientes, y el renglón de cada cosa del súper.
+   No cambia ningún platillo, cantidad ni número: solo cómo se ve. ===== */
+
+/* icono por palabra: gana la que sale primero en el texto (fuera de paréntesis). Solo nombres comunes en México */
+var CM_IC=[[/crema de cacahuate|cacahuate/i,"🥜"],[/teriyaki/i,"🥢"],[/licuado|batido|isopure|scoop|prote[ií]na en polvo/i,"🥤"],
+  [/leche/i,"🥛"],[/yogur/i,"🥣"],[/pl[aá]tano/i,"🍌"],[/manzana/i,"🍎"],[/fresa|mermelada/i,"🍓"],[/naranja|mandarina/i,"🍊"],[/lim[oó]n/i,"🍋"],
+  [/uva/i,"🍇"],[/pera/i,"🍐"],[/papaya|mango|pi[ñn]a|mel[oó]n|sand[ií]a|fruta/i,"🍉"],[/avena|granola|cereal/i,"🥣"],[/miel/i,"🍯"],
+  [/bolillo|pan /i,"🍞"],[/\bpan$/i,"🍞"],[/tostada/i,"🫓"],[/tortilla|tortillina/i,"🫓"],[/arroz/i,"🍚"],[/pasta|espagueti|fideo/i,"🍝"],
+  [/papa/i,"🥔"],[/frijol/i,"🫘"],[/lenteja|garbanzo/i,"🫘"],[/pollo|pechuga|pierna|muslo|tinga/i,"🍗"],[/hamburguesa/i,"🍔"],
+  [/cerdo|lomo/i,"🐖"],[/res\b|carne|bistec|picadillo|chili/i,"🥩"],[/at[uú]n|salm[oó]n|tilapia|pescado/i,"🐟"],[/camar[oó]n/i,"🦐"],[/huevo|claras/i,"🥚"],
+  [/jam[oó]n|tocino/i,"🥓"],[/queso|parmesano|panela|oaxaca|mozzarella/i,"🧀"],[/br[oó]coli/i,"🥦"],[/champi[ñn]/i,"🍄"],
+  [/pimiento/i,"🫑"],[/zanahoria/i,"🥕"],[/elote|ma[ií]z/i,"🌽"],[/pepino|calabacita|chayote/i,"🥒"],[/lechuga|espinaca|verdura/i,"🥬"],
+  [/jitomate|tomate|pico de gallo|caldillo/i,"🍅"],[/cebolla/i,"🧅"],[/ajo\b/i,"🧄"],[/aguacate/i,"🥑"],[/aceite/i,"🫒"],
+  [/salsa|chile/i,"🌶️"],[/nuez|almendra/i,"🌰"],[/caf[eé]/i,"☕"],[/agua\b/i,"💧"],[/sal\b|pimienta|comino|or[eé]gano|soya|maicena|sazón/i,"🧂"]];
+function cmSinPar(s){var o="",d=0;for(var i=0;i<s.length;i++){var c=s[i];if(c==="(")d++;else if(c===")")d=Math.max(0,d-1);else if(!d)o+=c;}return o;}
+function cmEmo(s){var t=cmSinPar(String(s||"")),b=null,bi=1e9;CM_IC.forEach(function(r){var m=r[0].exec(t);if(m&&m.index<bi){bi=m.index;b=r[1];}});return b;}
+/* icono de un platillo: por su nombre (taco, licuado, pasta… de gustos.js), si no por sus ingredientes */
+function cmPlatoIc(o){if(!o)return "🍽️";var t=cmSinPar(o.t||""),b=null,bi=1e9;
+  if(/familiar|del domingo/i.test(t))return "🍲";
+  var L=(typeof GUS_PN!=="undefined"?GUS_PN:[]).concat(CM_IC);
+  L.forEach(function(r){var m=r[0].exec(t);if(m&&m.index<bi){bi=m.index;b=r[1];}});
+  return b||cmEmo(o.d)||"🍽️";}
+/* parte un texto en los separadores de nivel 0 (fuera de paréntesis); sep = expresión con la que empieza cada separador */
+function cmCorta(s,re){var out=[],d=0,cur="";for(var i=0;i<s.length;i++){var c=s[i];if(c==="(")d++;if(c===")")d=Math.max(0,d-1);
+    if(!d){var m=re.exec(s.slice(i));if(m&&m.index===0&&m[0].length){out.push(cur);cur="";i+=m[0].length-1;continue;}}cur+=c;}
+  out.push(cur);return out.map(function(x){return x.trim();}).filter(Boolean);}
+var CM_Q="(?:≈\\s*)?(?:\\d+(?:[.,]\\d+)?[½¼¾⅓⅔]?(?:[–-]\\d+)?|[½¼¾⅓⅔]|una?\\b|medi[oa]\\b|m[aá]ximo\\s+[½¼¾⅓⅔\\d]+)";
+var CM_QRE=new RegExp("^("+CM_Q+"(?:\\s+(?:de\\s+)?(?:tazas?|taza|cditas?|cdas?|cucharaditas?|cucharadas?|g|kg|ml|l|L|piezas?|rebanadas?|latas?|scoops?|porciones?|vasos?|cajitas?|palmas?(?:\\s+grandes?)?|plato\\s+hondo|grandes?|chicas?)\\b)?)\\s*(?:de\\s+)?","i");
+/* un platillo en renglones: {it:[{e,q,n,x}], no:[{e,t}]}. Cada pedazo del texto sale una vez: no se pierde nada */
+function cmPartes(d){var it=[],no=[];if(!d)return {it:it,no:no};
+  cmCorta(String(d),/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])|\.$/).forEach(function(se){var se2=se.replace(/\.$/,""),pre="";
+    var c=/^([^:()]{3,40}):\s+/.exec(se2);if(c){pre=c[1];se2=se2.slice(c[0].length);}
+    if(/^si\s/i.test(se2)){no.push({e:"💡",t:(pre?pre+": ":"")+se2});return;}
+    var tieneQ=new RegExp(CM_Q).test(cmSinPar(se2));
+    if(!tieneQ&&!cmEmo(se2)){no.push({e:/^sin\b|^pide sin/i.test(se2)?"🚫":"💡",t:(pre?pre+": ":"")+se2});return;}
+    if(pre)no.push({e:"💡",t:pre});
+    var ps=cmCorta(se2,new RegExp("^(?:,\\s+|;\\s+|\\s+con\\s+(?="+CM_Q+")|\\s+y\\s+(?="+CM_Q+")|\\s+más\\s+(?="+CM_Q+"))","i")),lab="";
+    ps.forEach(function(p,i){var p2=p.replace(/^(?:y|con|más|al lado,?|aparte,?|encima,?)\s+/i,"");if(/^o\s+/.test(p2)){lab="o";p2=p2.slice(2);}
+      if(i<ps.length-1&&/^(?:al lado|encima|de postre|aparte|para acompañar|de tomar)$/i.test(p2)){lab=p2.charAt(0).toUpperCase()+p2.slice(1);return;}
+      p2=p2.replace(/^de postre[,:]?\s+/i,function(){lab="De postre";return "";});
+      if(/^(?:pide\s+)?sin\b/i.test(p2)&&!new RegExp("^"+CM_Q).test(p2)){no.push({e:"🚫",t:p2.charAt(0).toUpperCase()+p2.slice(1)});return;}
+      if(/^\d+(?:[–-]\d+)?\s*min(?:utos)?\b/i.test(p2)||/^\d+\s*°/.test(p2)){no.push({e:"⏱️",t:p2});return;}
+      var x="",m=/\s*\(([^()]*(?:\([^()]*\)[^()]*)*)\)\s*$/.exec(p2);if(m){x=m[1];p2=p2.slice(0,m.index);}
+      var q="",qm=CM_QRE.exec(p2);if(qm&&qm[1]){q=qm[1].trim();p2=p2.slice(qm[0].length);}
+      var e=cmEmo(p2)||cmEmo(x);
+      if(!e&&!q){no.push({e:/\bmin\b|minutos|°/.test(p2)?"⏱️":"👉",t:(lab?lab+" ":"")+p2});lab="";return;}
+      if(!e)e="🍽️";
+      it.push({e:e,l:lab,q:q,n:p2,x:x});lab="";});});
+  return {it:it,no:no};}
+function cmIngHTML(o){var P=cmPartes(o&&o.d);if(!P.it.length&&!P.no.length)return "";
+  return (P.it.length?'<ul class="cming">'+P.it.map(function(r){return '<li><span class="ce" aria-hidden="true">'+r.e+'</span><span class="cn">'+(r.q?'<b>'+r.q+'</b> ':'')+r.n+(r.x?' <small>'+r.x+'</small>':'')+'</span></li>';}).join("")+'</ul>':'')+
+    P.no.map(function(n){return '<p class="cmnote"><span aria-hidden="true">'+n.e+'</span>'+n.t.charAt(0).toUpperCase()+n.t.slice(1)+'</p>';}).join("");}
+/* tarjeta plegable de una comida: icono grande, qué comida es y a qué hora, el nombre del platillo y sus kcal; al tocarla, los ingredientes */
+function cmMealHTML(key,lab,hr,o,alt,col,open){if(!o)return "";
+  var nums=!SN&&o.k?'<span class="cmk"><b>'+fmt.format(o.k)+'</b>kcal</span>':'';
+  return '<details class="cmm" data-mk="'+esc(key)+'" style="--mc:'+col+'"'+((MORE[key]!=null?MORE[key]:open)?' open':'')+'><summary><span class="cmic" aria-hidden="true">'+cmPlatoIc(o)+'</span><span class="cmtx"><em>'+lab+(hr?' · '+hr:'')+'</em><b>'+o.t+'</b></span>'+nums+'<span class="cmch" aria-hidden="true"></span></summary>'+
+    '<div class="cmbd">'+(!SN&&o.p?'<div class="cmtags"><span class="cmtag p">💪 '+o.p+' g de proteína</span></div>':'')+cmIngHTML(o)+
+    (o.tip?'<details class="cmalt"><summary>📝 Notas</summary><p class="cmnote">'+o.tip+'</p></details>':'')+
+    (alt?'<details class="cmalt"><summary>'+cmPlatoIc(alt)+' Otra opción: '+alt.t+'</summary>'+cmIngHTML(alt)+'</details>':'')+'</div></details>';}
+/* un renglón del súper: "Res molida 90/10, 210 g (congélala hasta el martes)" → nombre, cantidad y nota */
+function cmShopIt(s){s=String(s);var x="",m=/\s*\(([^()]*)\)\s*$/.exec(s);if(m){x=m[1];s=s.slice(0,m.index);}
+  var q="",i=s.lastIndexOf(", ");if(i>0&&/^[\d½¼¾⅓⅔]/.test(s.slice(i+2))){q=s.slice(i+2);s=s.slice(0,i);}
+  return {e:cmEmo(s)||"🛒",n:s,q:q,x:x};}
+var CM_GIC={"desayuno y pre-entreno":"🥤","proteína":"🍗","cereales y tubérculos":"🍚","fruta y verdura":"🥦","grasas y sazón":"🧂","leguminosas":"🫘","lácteos":"🧀","otros":"🛒"};
+function cmGrupoIc(n){return CM_GIC[String(n).toLowerCase()]||cmEmo(n)||"🛒";}
+/* colores de cada comida del día */
+var CM_COL={des:"var(--c-f)",pre:"var(--c-c)",com:"var(--c-a)",cen:"var(--c-l)",col:"var(--c-v)"};
 
 /* ===== buscar ajustes (18 dic 2026, pedido de Marcos): barra arriba de Más para encontrar cualquier ajuste sin abrir pantalla por pantalla.
    busL() = lo que se puede encontrar, según el equipo y el perfil (en Claude no hay Avisos ni Tus datos; Borrar y Privacidad solo
