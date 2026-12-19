@@ -131,7 +131,8 @@ function renderDep(){var el=$("depc");if(!el)return;var d=selDay,dd=dayDoc(d),fu
     if(sameDay(d,TODAY)&&typeof gpsLee==="function"&&typeof navigator!=="undefined"&&navigator.geolocation){var gc=gpsLee();
       h+='<button type="button" class="btn ghost sm depgps" data-gps="abrir">'+(gc?'📍 Grabación de GPS en curso · Abrir':'📍 Correr, caminar o bici con GPS')+'</button>';}}
   el.hidden=false;el.innerHTML=h;}
-function depMarca(k,on,min){var dd=dayDoc(selDay);if(!dd.dp)dd.dp={};var v=depSanSes(k,dd.dp[k])||{m:0};v.m=on?Math.max(5,Math.min(600,min||60)):0;dd.dp[k]=v;saveDay(selDay);
+function depMarca(k,on,min){var dd=dayDoc(selDay);if(!dd.dp)dd.dp={};/* quitar la palomita borra la sesión con todos sus datos (también el recorrido del GPS), como dice el aviso de privacidad */
+  var v=on?(depSanSes(k,dd.dp[k])||{m:0}):{m:0};v.m=on?Math.max(5,Math.min(600,min||60)):0;dd.dp[k]=v;saveDay(selDay);
   if(on){if(typeof sfx==="function")sfx("ejercicio");toast(depNom(k)+": "+depMinTx(v.m)+" anotado. Abajo puedes poner qué tan duro fue.");}
   renderDep();if(typeof renderTimeline==="function")renderTimeline();if(typeof renderNext==="function")renderNext();}
 /* un dato de la sesión (esfuerzo, metros, km, partido…) */
