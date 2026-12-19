@@ -2759,7 +2759,7 @@ html.gpson{overflow:hidden}
 .cmd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .cmd b{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1}
 .cmd i{display:block;margin-top:2px}
-.cmd i .fi{width:22px;height:22px}
+.cmd i .fi{width:24px;height:24px}
 .cmd.hoy span{color:var(--food)}
 .cmd[aria-pressed="true"]{border-color:var(--food);background:var(--food-soft);transform:translateY(-2px)}
 .cmd:active{transform:scale(.95)}
@@ -2772,8 +2772,8 @@ html.gpson{overflow:hidden}
 details.cmm{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;border-left:4px solid var(--mc,var(--food))}
 details.cmm>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:12px 14px 12px 12px}
 details.cmm>summary::-webkit-details-marker{display:none}
-.cmic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
-.cmic .fi{width:30px;height:30px}
+.cmic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
+.cmic .fi{width:36px;height:36px}
 .cmtx{display:grid;gap:1px;min-width:0}
 .cmtx em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--mc,var(--muted));text-transform:uppercase;letter-spacing:.05em}
 .cmtx b{font-size:.98rem;line-height:1.25;font-weight:700}
@@ -2788,7 +2788,7 @@ details.cmm[open] .cmch{transform:rotate(-135deg);margin:4px 2px 0}
 ul.cming{list-style:none;padding:0;display:grid;gap:4px}
 .cming li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;align-items:center;background:var(--surface2);border-radius:12px;padding:6px 10px 6px 6px}
 .ce{display:grid;place-items:center}
-.ce .fi{width:22px;height:22px}
+.ce .fi{width:24px;height:24px}
 .cn{font-size:.9rem;line-height:1.3;min-width:0}
 .cn b{color:var(--fg);font-weight:800}
 .cn i{font-style:normal;font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-right:2px}
@@ -2880,13 +2880,8 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
 .cmprb i{display:block;height:100%;background:var(--mc);border-radius:4px}
 @media (prefers-reduced-motion:reduce){.cmd,.cmch{transition:none}.cmd[aria-pressed="true"]{transform:none}}
 
-/* iconos propios (19 dic 2026, en vez de emojis): mismo trazo que la barra de abajo, relleno suave, color del grupo de alimentos */
-.fi{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.22em;overflow:visible}
-.fi .f{fill:currentColor;fill-opacity:.22;stroke:currentColor}
-.fi .d{fill:currentColor}
-.fi .dt{stroke-width:2.6}
-.fi.g-a{color:var(--c-a)}.fi.g-c{color:var(--c-c)}.fi.g-v{color:var(--c-v)}.fi.g-f{color:var(--c-f)}.fi.g-l{color:var(--c-l)}.fi.g-g{color:var(--c-g)}
-.fi.g-lg{color:var(--c-lg)}.fi.g-az{color:var(--c-az)}.fi.g-mx{color:var(--diet)}.fi.g-s{color:var(--muted)}.fi.g-u{color:inherit}
+/* iconos propios a color (19 dic 2026, en vez de emojis): cada parte trae su color en el dibujo (src/comida.js) */
+.fi{width:1.2em;height:1.2em;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.22em;overflow:visible}
 #cmseg button .fi{width:17px;height:17px;margin-right:4px;vertical-align:-.25em}
 #cmseg button[aria-pressed="true"] .fi{color:inherit}
 .cmck button .fi{width:18px;height:18px;margin-right:5px;vertical-align:-.25em}
