@@ -239,12 +239,16 @@ function flush(k){
     });
   })();
 }
+/* el botón verde de arriba solo sale si este equipo tiene la sincronización con GitHub conectada (19 dic 2026, Marcos:
+   "si les aparece, quitáselos para que no sea molesto"). A quien no la tiene no le sirve de nada. */
+function syncVis(){var p=$("syncpill");if(p)p.hidden=!(PWA&&typeof ghOn==="function"&&ghOn());}
 function setSync(m){
   S.mode=m;var d=$("syncdot"),t=$("synctxt");
   d.classList.toggle("on",m==="on"||m==="busy");
   t.textContent=m==="on"?(PWA?"Sincronizado":"Guardado"):m==="busy"?"Guardando…":PWA?(typeof ghOn==="function"&&ghOn()?"Sin sincronizar":"En tu equipo"):"Este equipo";
   var gh=PWA&&typeof ghOn==="function"&&ghOn();
   $("syncpill").title=m==="busy"?"Guardando tus registros…":m==="local"?(PWA?(gh?"No se pudo sincronizar con GitHub; lo que anotas sigue guardado en este equipo. Revisa Ajustes → Sincronización → Historial.":"Tus registros se guardan solo en este equipo. Para verlos en tu otro equipo conecta GitHub en Ajustes → Sincronización, y guarda un respaldo cada semana en Ajustes → Respaldo."):"Tus registros se guardan solo en este navegador"):(PWA?"Sincronizado: lo que anotas aparece también en tu otro equipo.":"Tus registros se guardan en tu cuenta y te siguen a cualquier dispositivo");
+  syncVis();
 }
 function dk(d){return "d-"+iso(d);}
 function dayDoc(d){var k=dk(d),v=sget(k);if(!v){v={day:iso(d),m:{},s:{},w:0};S.cache[k]=v;}if(!v.m)v.m={};if(!v.s)v.s={};return v;}
@@ -2480,14 +2484,14 @@ function ghSet(k,v){
     try{if(v)localStorage.setItem("pvmgh:tok",v);else localStorage.removeItem("pvmgh:tok");}catch(e){}
     if(v&&window.pvSecure&&typeof window.pvSecure.set==="function")window.pvSecure.set(v).then(function(ok){if(ok&&GH.tok===v){try{localStorage.removeItem("pvmgh:tok");}catch(e){}}},function(){});
     else if(!v&&window.pvSecure&&typeof window.pvSecure.set==="function")window.pvSecure.set("").catch(function(){});
-    return;}
+    syncVis();return;}
   try{if(v)localStorage.setItem("pvmgh:"+k,v);else localStorage.removeItem("pvmgh:"+k);}catch(e){}}
 function ghBoot(){
   var ls="";try{ls=localStorage.getItem("pvmgh:tok")||"";}catch(e){}
   GH.tok=ls;
   if(!(window.pvSecure&&typeof window.pvSecure.get==="function"))return Promise.resolve();
   return window.pvSecure.get().then(function(v){
-    if(v){GH.tok=v;try{localStorage.removeItem("pvmgh:tok");}catch(e){}return;}
+    if(v){GH.tok=v;try{localStorage.removeItem("pvmgh:tok");}catch(e){}syncVis();return;}
     if(ls)return window.pvSecure.set(ls).then(function(ok){if(ok){try{localStorage.removeItem("pvmgh:tok");}catch(e){}}});
   }).catch(function(){});
 }
