@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-0zuLJO5mbCDC8DSX1O1iNLeweTLaa71JqcJVNp0xknQ=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-LxYCt3apLFIRPqn7/JUj0dDTzYk/BXcDvbVRi3P8Y+Q=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -2705,16 +2705,42 @@ html.gpson{overflow:hidden}
 .amgp{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:10px;min-width:0}
 .amgph{display:flex;align-items:center;gap:10px}.amgpw{flex:1;min-width:0;display:grid}.amgpw small{color:var(--muted);font-size:.78rem}
 .amgpt{margin:0;font-family:var(--display);font-size:1.9rem;font-weight:800;line-height:1;text-transform:uppercase;letter-spacing:.3px}
-.amgmus{display:flex;flex-wrap:wrap;gap:6px}.amgmus span{font-size:.75rem;padding:3px 9px;border-radius:99px;background:var(--gym-soft);color:var(--gym)}
+.amgtop{display:flex;align-items:center;gap:12px;min-width:0}
+.amgtop .fzmini{height:72px;flex:none}
+.amgtop>div{display:grid;gap:4px;min-width:0}
+.amgtop span{font-size:.8rem;color:var(--muted);line-height:1.3}
 .amgst{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:8px}
-.amgst div{background:var(--surface2);border-radius:12px;padding:9px 10px;display:grid}
-.amgst b{font-family:var(--display);font-size:1.6rem;font-weight:800;line-height:1}.amgst span{font-size:.72rem;color:var(--muted)}
-.amgpr{display:flex;align-items:center;gap:8px;background:var(--ok-soft);border-radius:12px;padding:9px 11px;font-size:.85rem}.amgpr svg{width:18px;height:18px;flex:none;color:var(--ok)}.amgpr b{color:var(--ok)}
-.amgex{list-style:none;margin:0;padding:0;display:grid}
-.amgex li{padding:9px 0;border-bottom:1px solid var(--line);display:grid;gap:6px}.amgex li:last-child{border-bottom:0}
-.amgexh{display:flex;justify-content:space-between;gap:8px;font-size:.9rem}.amgexh b{font-weight:600}.amgexh span{font-size:.75rem;font-weight:700;color:var(--muted);white-space:nowrap}.amgexh span.up{color:var(--ok)}
-.amgsets{display:flex;flex-wrap:wrap;gap:5px}.amgsets span{font-size:.78rem;padding:3px 8px;border-radius:8px;background:var(--surface2);color:var(--fg);font-variant-numeric:tabular-nums}
-.amgsets span.top{background:var(--ok-soft);color:var(--ok);font-weight:700}
+.amgst div{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:9px 10px;display:grid;justify-items:start;gap:1px}
+.amgst .fi{width:24px;height:24px;margin-bottom:3px}
+.amgst b{font-family:var(--display);font-size:1.7rem;font-weight:800;line-height:1}.amgst span{font-size:.72rem;font-weight:600;color:var(--muted)}
+.amgpr{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-top:4px solid #E5B52C;border-radius:16px;padding:10px 12px}
+.amgpr>.fi{width:34px;height:34px}
+.amgpr>span{flex:1;min-width:0;display:grid}.amgpr>span small{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#C99A14}
+.amgpr>span b{font-size:.92rem;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amgpr>em{font-style:normal;font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1;white-space:nowrap}.amgpr>em small{font-family:var(--body);font-size:.75rem;font-weight:700;color:var(--muted)}
+.amgxs{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.amgx{display:grid;gap:8px}
+.amgxh{appearance:none;width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:6px;align-items:center;text-align:left;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px 12px 10px 8px;cursor:pointer;color:inherit;font:inherit;transition:transform .12s}
+.amgxh:active{transform:scale(.98)}
+.amgxh[aria-expanded="true"]{border-color:var(--gym)}
+.amgxh .fzmini{grid-row:1/3;height:62px}
+.amgxh .fzpesa{grid-row:1/3;width:40px;height:40px;margin:0 6px}
+.amgxn{display:grid;min-width:0}
+.amgxn b{font-size:.86rem;font-weight:600;line-height:1.2;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amgxn em{font-style:normal;font-family:var(--display);font-weight:800;font-size:1.55rem;line-height:1.05}.amgxn em small{font-family:var(--body);font-size:.76rem;font-weight:700;color:var(--muted)}
+.amgxc{display:inline-flex;align-items:center;gap:4px;padding:4px 9px 4px 5px;border-radius:999px;font-size:.78rem;white-space:nowrap;background:var(--surface);border:1px solid var(--line);align-self:start}
+.amgxc .fi{width:18px;height:18px}.amgxc b{font-weight:800}
+.amgxc.up{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+.amgxc.dn{color:#E0962A}
+.amgxb{grid-column:2/4;display:flex;align-items:flex-end;gap:6px;height:46px}
+.amgxb i{flex:1;max-width:42px;height:100%;display:grid;grid-template-rows:1fr auto;gap:2px;font-style:normal}
+.amgxb u{display:flex;align-items:flex-end;min-height:0;text-decoration:none}
+.amgxb i b{display:block;width:100%;border-radius:7px;background:var(--gym);opacity:.55}
+.amgxb i.best b{background:#E5B52C;opacity:1}
+.amgxb small{font-size:.62rem;font-weight:700;color:var(--muted);text-align:center;line-height:1}
+.amgxd{padding:0 2px}
+.amgxd>span.best{border-color:#E5B52C}
+.amgxd>span.best i{background:rgba(229,181,44,.2);color:#C99A14}
 .amgft{display:grid;place-items:center;min-height:120px;border-radius:14px;overflow:hidden;background:var(--surface2)}
 .amgft img{display:block;width:100%;height:auto;max-height:520px;object-fit:cover}
 .amgft0{aspect-ratio:4/3}
@@ -2762,8 +2788,8 @@ html.gpson{overflow:hidden}
 .amgun{font-weight:700}
 .amgp{padding:0;gap:0;overflow:hidden}
 .amgp>.amgph{padding:12px 14px}
-.amgp>.amgpt,.amgp>.amgmus,.amgp>.amgst,.amgp>.amgpr,.amgp>.amgex,.amgp>.amglk,.amgp>.amgvr{margin-left:14px;margin-right:14px}
-.amgp>.amgpt{margin-top:6px}.amgp>*+.amgmus,.amgp>*+.amgst,.amgp>*+.amgpr,.amgp>*+.amgex{margin-top:10px}
+.amgp>.amgtop,.amgp>.amgst,.amgp>.amgpr,.amgp>.amgxs,.amgp>.amglk,.amgp>.amgvr{margin-left:14px;margin-right:14px}
+.amgp>.amgtop{margin-top:10px}.amgp>*+.amgst,.amgp>*+.amgpr,.amgp>*+.amgxs{margin-top:10px}
 .amgp>:last-child{margin-bottom:14px}
 .amgp>.amgft{border-radius:0;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .amgp>.amgft img{max-height:none;aspect-ratio:4/5}
@@ -2780,7 +2806,7 @@ html.gpson{overflow:hidden}
 .amgcp{appearance:none;margin-left:auto;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 10px;border-radius:99px;border:0;background:var(--surface2);color:var(--fg);font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}
 .amgcp svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none}
 .amglk{font-size:.84rem;margin-top:8px;margin-bottom:0}.amglk b{font-weight:700}
-.amgvr{justify-self:start;margin-top:6px;font-size:.84rem;color:var(--muted)}
+.amgvr{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px;padding:10px;border-radius:14px;border:1px dashed var(--line2);background:none;color:var(--fg);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer}.amgvr .fi{width:20px;height:20px}
 .amgpf{display:flex;align-items:center;gap:18px;padding:4px 2px}
 .amgav.xl{width:84px;height:84px;font-size:1.7rem}
 .amgpfd{display:grid;gap:2px;min-width:0}.amgpfd h3{margin:0;font-size:1.2rem}.amgpfd small{color:var(--muted)}
@@ -3092,7 +3118,7 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .fzrc b small{font-family:var(--body);font-size:.75rem;color:var(--muted)}
 .fzrc em{font-style:normal;font-size:.72rem;color:var(--muted)}
 .fzrc:active{transform:scale(.96)}
-@media (prefers-reduced-motion: reduce){.fzd,.fzx,.fzrc,.fzb i b{transition:none}}
+@media (prefers-reduced-motion: reduce){.fzd,.fzx,.fzrc,.fzb i b,.amgxh{transition:none}}
 
 </style>
 
@@ -7732,7 +7758,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-ca35e4";
+var APPV="2026.12.19-d5acda";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -9589,7 +9615,7 @@ if(typeof document!=="undefined")setTimeout(function(){if(avnOn())avnSync(false)
      si la incluye y sus historias. NUNCA peso corporal, medidas, Tanita, comida, horario ni salud: amgDatos() no los lee.
    - Este equipo guarda: pvmamg:yo, pvmamg:cfg, pvmamg:pub, pvmamg:no y pvmamg:rut (rutinas copiadas). No se sincronizan.
    - Lo que llega de la nube se limpia con amgSanD/amgSanP/amgSanA/amgSanH y se pinta con esc(). Sin comentarios ni chat. ===== */
-var AMG={yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",col:null,pub:null,carga:0,t0:0,
+var AMG={xo:{},yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",col:null,pub:null,carga:0,t0:0,
   ver:null,fi:null,pp:[],pfin:true,edit:false,hist:[],hf:{},sv:null,abre:{},lbp:null,hn:null,tap:{}};
 var AMG_COL=["#6B93FF","#F5A524","#3DDC97","#B597E0","#EE85AD","#F07468","#62C276","#7DA9EC"];
 var AMG_R=["Me gusta","¡Bien!","¡Vamos!","Fuerte"];
@@ -9702,6 +9728,28 @@ function amgHace(t){var x=new Date(t),m=Math.round((Date.now()-x)/60000);if(!isF
 function amgLb(v){return v>=10000?(Math.round(v/100)/10)+"k":kgs(v);}
 function amgFindP(id){var a=AMG.posts.concat(AMG.pp);for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null;}
 function amgResumen(p){var r=p.reac,t=r[0]+r[1]+r[2]+r[3];if(!t)return "";var o=[];if(r[0])o.push('<b>'+r[0]+'</b> me gusta');for(var i=1;i<4;i++)if(r[i])o.push(r[i]+' '+AMG_R[i]);return '<p class="amglk">'+o.join(" · ")+'</p>';}
+/* Publicación visual (19 dic 2026, Marcos: "al igual que en fuerza en amigos esto da hueva leer"): mismo lenguaje que Progreso → Fuerza.
+   Cuerpo chiquito con lo que trabajó, iconos a color, la mejor serie en grande y las series como barras (la mejor en dorado).
+   Los números exactos de cada serie siguen ahí: se abren al tocar el ejercicio. No cambia lo que se publica ni cómo se guarda. */
+function amgMusK(D){var R={},K=[];Object.keys(MUSN).forEach(function(k){if(!R[MUSN[k]])R[MUSN[k]]=k;});
+  D.mus.forEach(function(n){var k=R[n];if(k&&K.indexOf(k)<0)K.push(k);});return K;}
+function amgCuerpoHTML(D){var K=typeof MUSN!=="undefined"?amgMusK(D):[],t=[];
+  K.forEach(function(k){var w=(typeof FZMN!=="undefined"&&FZMN[k])||MUSN[k];if(t.indexOf(w)<0)t.push(w);});
+  if(!K.length)D.mus.forEach(function(n){if(t.indexOf(n)<0)t.push(n);});
+  var tx=t.length<2?(t[0]||""):t.slice(0,-1).join(", ")+" y "+t[t.length-1];
+  return '<div class="amgtop">'+(K.length?fzMiniK(K):'')+'<div><h4 class="amgpt">'+esc(D.t)+'</h4>'+(tx?'<span>Trabajó '+esc(tx)+'</span>':'')+'</div></div>';}
+function amgCambio(e){if(!e.d)return "";var dn=/^[−-]/.test(e.d),eq=e.d==="igual",k=e.up?"sube":dn?"baja":eq?"igual":"sube";
+  return '<span class="amgxc '+(e.up?"up":dn?"dn":"eq")+'" title="Contra la vez pasada">'+cmI(k)+'<b>'+(eq?'Igual':esc(e.d))+'</b></span>';}
+function amgExHTML(e,key){var S=e.s,bi=-1,mx=-1;S.forEach(function(s,i){var v=s[0]==null?s[1]:s[0]*1000+s[1];if(v>mx){mx=v;bi=i;}});
+  var bs=S[bi]||[null,0],pesos=S.some(function(s){return s[0]!=null;}),V=S.map(function(s){return pesos?(s[0]||0):s[1];});
+  if(pesos&&Math.max.apply(null,V)===Math.min.apply(null,V))V=S.map(function(s){return s[1];});
+  var hi=Math.max.apply(null,V),lo=Math.min.apply(null,V),ab=!!AMG.xo[key],m=typeof musOf==="function"?musOf({n:e.n,id:e.id}):null;
+  var bars='<span class="amgxb" aria-hidden="true">'+S.map(function(s,i){var pc=hi>lo?38+62*(V[i]-lo)/(hi-lo):72;
+    return '<i class="'+(i===bi&&S.length>1?'best':'')+'"><u><b style="height:'+pc.toFixed(0)+'%"></b></u><small>×'+s[1]+'</small></i>';}).join("")+'</span>';
+  return '<li class="amgx"><button type="button" class="amgxh" data-amgxo="'+key+'" aria-expanded="'+ab+'" aria-label="'+esc(e.n)+': '+S.length+' series. Ver cada serie">'+
+    fzMiniK(m?m.p:null)+'<span class="amgxn"><b>'+esc(fzCorto(e.n))+'</b><em>'+(bs[0]==null?bs[1]+'<small> reps</small>':kgs(bs[0])+'<small> lb × '+bs[1]+'</small>')+'</em></span>'+
+    amgCambio(e)+bars+'</button>'+
+    '<div class="fzsp amgxd"'+(ab?'':' hidden')+'>'+S.map(function(s,i){return '<span'+(i===bi&&S.length>1?' class="best"':'')+'><i>'+(i+1)+'</i>'+(s[0]==null?'<b>'+s[1]+'</b> reps':'<b>'+kgs(s[0])+'</b> lb × '+s[1])+'</span>';}).join("")+'</div></li>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
     '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
@@ -9711,16 +9759,13 @@ function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entr
   if(!prev){h+='<div class="amgact" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgr="'+p.id+':0" aria-pressed="'+(p.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
       [1,2,3].map(function(i){return '<button type="button" class="amgrx" data-amgr="'+p.id+':'+i+'" aria-pressed="'+(p.yo===i)+'">'+AMG_R[i]+'</button>';}).join("")+
       (p.mio?'':'<button type="button" class="amgcp" data-amgcp="'+p.id+'">'+ic("copy")+'<span>Copiar rutina</span></button>')+'</div>'+amgResumen(p);}
-  h+='<h4 class="amgpt">'+esc(D.t)+'</h4>';
-  if(D.mus.length)h+='<div class="amgmus">'+D.mus.map(function(m){return '<span>'+esc(m)+'</span>';}).join("")+'</div>';
-  var st=[];if(D.min)st.push([D.min,"minutos"]);if(D.ns)st.push([D.ns,"series"]);if(D.vol)st.push([amgLb(D.vol),"lb en total"]);
-  if(st.length)h+='<div class="amgst">'+st.map(function(s){return '<div><b>'+esc(String(s[0]))+'</b><span>'+s[1]+'</span></div>';}).join("")+'</div>';
-  D.pr.forEach(function(r){h+='<div class="amgpr">'+ic("medal")+'<span><b>Récord nuevo</b> · '+esc(r[0])+' '+kgs(r[1])+' lb × '+r[2]+'</span></div>';});
+  h+=amgCuerpoHTML(D);
+  var st=[];if(D.min)st.push(["reloj",D.min,"minutos"]);if(D.ns)st.push(["listo",D.ns,"series"]);if(D.vol)st.push(["pesa",amgLb(D.vol),"lb cargadas"]);
+  if(st.length)h+='<div class="amgst">'+st.map(function(s){return '<div>'+cmI(s[0])+'<b>'+esc(String(s[1]))+'</b><span>'+s[2]+'</span></div>';}).join("")+'</div>';
+  D.pr.forEach(function(r){h+='<div class="amgpr">'+cmI("trofeo")+'<span><small>Récord nuevo</small><b>'+esc(fzCorto(r[0]))+'</b></span><em>'+kgs(r[1])+'<small> lb × '+r[2]+'</small></em></div>';});
   var all=prev||AMG.abre[p.id]||D.ex.length<=3,L=all?D.ex:D.ex.slice(0,3);
-  h+='<ul class="amgex">'+L.map(function(e){var mx=-1,bi=-1;e.s.forEach(function(s,i){var v=s[0]==null?s[1]:s[0]*1000+s[1];if(v>mx){mx=v;bi=i;}});
-    return '<li><div class="amgexh"><b>'+esc(e.n)+'</b>'+(e.d?'<span class="'+(e.up?'up':'')+'">'+esc(e.d)+'</span>':'')+'</div><div class="amgsets">'+
-      e.s.map(function(s,i){return '<span'+(i===bi&&e.s.length>1?' class="top"':'')+'>'+(s[0]==null?s[1]+' reps':kgs(s[0])+'×'+s[1])+'</span>';}).join("")+'</div></li>';}).join("")+'</ul>';
-  if(!all)h+='<button type="button" class="lnk amgvr" data-amgab="'+p.id+'">Ver toda la rutina ('+D.ex.length+' ejercicios)</button>';
+  h+='<ul class="amgxs">'+L.map(function(e,i){return amgExHTML(e,p.id+":"+i);}).join("")+'</ul>';
+  if(!all)h+='<button type="button" class="amgvr" data-amgab="'+p.id+'">'+cmI("pesa")+'<span>Ver los '+D.ex.length+' ejercicios</span></button>';
   return h+'</article>';}
 function amgFotos(L){(L||AMG.posts.concat(AMG.pp)).forEach(function(p){if(!p.foto||AMG.foto[p.id])return;AMG.foto[p.id]="…";
   amgRpc("amg_foto",{p_id:p.id}).then(function(b){AMG.foto[p.id]=typeof b==="string"&&/^[A-Za-z0-9+/=\s]+$/.test(b)&&b.length<420000?"data:image/jpeg;base64,"+b.replace(/\s/g,""):"x";},function(){AMG.foto[p.id]="x";})
@@ -9950,6 +9995,7 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if((b=t.closest("[data-amgr]"))){var q=b.dataset.amgr.split(":");amgReac(+q[0],+q[1]);if(+q[1]===0&&AMG.yo&&amgFindP(+q[0])&&amgFindP(+q[0]).yo===0)amgBurst(document.querySelector('[data-amgdbl="'+q[0]+'"]'));return;}
     if((b=t.closest("[data-amgdbl]"))){var id0=+b.dataset.amgdbl,now=Date.now();if(AMG.tap[id0]&&now-AMG.tap[id0]<350){AMG.tap[id0]=0;amgReac(id0,0,true);amgBurst(document.querySelector('[data-amgdbl="'+id0+'"]'));}else AMG.tap[id0]=now;return;}
     if((b=t.closest("[data-amgcp]"))){amgCopiar(+b.dataset.amgcp);return;}
+    if((b=t.closest("[data-amgxo]"))){var xk=b.dataset.amgxo,xa=!AMG.xo[xk];if(xa)AMG.xo[xk]=1;else delete AMG.xo[xk];b.setAttribute("aria-expanded",String(xa));var xd=b.nextElementSibling;if(xd)xd.hidden=!xa;return;}
     if((b=t.closest("[data-amgab]"))){AMG.abre[+b.dataset.amgab]=1;amgRepinta();return;}
     if((b=t.closest("[data-amgpost]"))){amgLbPost(+b.dataset.amgpost);return;}
     if((b=t.closest("[data-amgh]"))){amgSvAbre(b.dataset.amgh);return;}
@@ -10367,8 +10413,10 @@ FZI_DEF.forEach(function(x){CMI[x[0]]=x[1];});
 /* nombre corto: lo que va antes de "(" o "," (p. ej. "Press inclinado con mancuernas") */
 function fzCorto(n){n=String(n||"");var i=n.search(/ \(|,| \+/);return i>0?n.slice(0,i):n;}
 /* el cuerpo chiquito: de frente o de espalda, según dónde está el músculo que más trabaja */
-function fzMini(e){var m=e?musOf(e):null;if(!m)return '<svg class="fi fzpesa" viewBox="0 0 24 24" aria-hidden="true">'+CMI.pesa+'</svg>';
-  var P={};m.p.forEach(function(k){P[k]=1;});
+function fzMini(e){var m=e?musOf(e):null;return fzMiniK(m?m.p:null);}
+/* lo mismo, con la lista de músculos (claves de MUSN) ya hecha: lo usan también las publicaciones de Amigos */
+function fzMiniK(L){if(!L)return '<svg class="fi fzpesa" viewBox="0 0 24 24" aria-hidden="true">'+CMI.pesa+'</svg>';
+  var m={p:L},P={};m.p.forEach(function(k){P[k]=1;});
   var nb=0,nf=0;m.p.forEach(function(k){if(MUSB[k]&&!MUSF[k])nb++;else nf++;});var back=nb>nf;
   var D=back?MUSB:MUSF,o="";
   Object.keys(D).forEach(function(k){var kk=k==="trpF"?"trp":k==="gemF"?"gem":k;if(back&&k==="trp")return;o+='<path class="'+(P[kk]?"mp":"m0")+'" d="'+D[k]+'"/>';});
