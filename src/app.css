@@ -2893,3 +2893,56 @@ details.cmalt>summary .fi,details.fold>summary .fi{width:17px;height:17px;margin
 /* 19 dic 2026: en el iPhone (app de inicio) la barra de abajo subía en las pestañas cortas, como Amigos con el muro vacío.
    Safari se queda con una altura menor y solo se corrige al desplazar la página; una página que no se desplaza no se corregía.
    Ahora toda pestaña mide al menos la pantalla + 1 px (así siempre se puede desplazar) y al cambiar de pestaña se reacomoda. */
+
+/* ===== Entrenar juntos (19 dic 2026, src/juntos.js) ===== */
+#jtbar.jtstk{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:6}
+.jt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.jtav{display:flex}
+.jtring{--p:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line2) 0)}
+.jtring+.jtring{margin-left:-10px}
+.jtring .amgav{width:36px;height:36px;font-size:.8rem;box-shadow:0 0 0 2px var(--surface)}
+.jtt{display:grid;gap:2px;font-size:.86rem;line-height:1.3}
+.jtt b{font-size:.95rem}
+.jtt b span,.jtt>span{color:var(--muted);font-weight:500}
+.jtt .jtrest{color:var(--gym);font-weight:600}
+.jtend{display:grid;gap:4px;justify-items:end}
+.jtend .lnk{font-size:.78rem;color:var(--muted)}
+.jtl{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--ok)}
+.jtl i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:jtp 1.8s infinite}
+@keyframes jtp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.jtx{display:flex;align-items:center;gap:8px;margin:0 12px 12px;padding:8px 10px;border-radius:12px;background:var(--surface2);font-size:.84rem}
+.jtx .amgav{width:24px;height:24px;font-size:.62rem}
+.jtx .who{font-weight:600}
+.jtx .w{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jtx .dots{display:flex;gap:5px;margin-left:auto;flex:none}
+.jtx .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2)}
+.jtx .dots i.on{background:var(--c);border-color:var(--c)}
+.jtx.both{background:var(--ok-soft);color:var(--ok);font-weight:700;justify-content:center}
+.jtx.both svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.jtrow{display:flex;align-items:center;gap:12px}
+.jtrow>div{display:grid;gap:2px;flex:1}
+.jtrow .btn{flex:none}
+.jtmini{padding:12px 14px}
+.jtinv{border-color:color-mix(in srgb,var(--gym) 40%,var(--line))}
+.jtico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gym-soft);color:var(--gym);flex:none}
+.jtico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jtin{display:grid;gap:12px;border-color:color-mix(in srgb,var(--gym) 55%,var(--line));background:linear-gradient(160deg,var(--gym-soft),var(--surface) 70%)}
+.jtin .amgav{width:52px;height:52px;font-size:1.05rem}
+.jtin h3{font-size:1.2rem;line-height:1.15}
+.jtin p{margin:0}
+.jtchips{display:flex;flex-wrap:wrap;gap:6px}
+.jtchips span{font-size:.8rem;font-weight:600;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.jtsh{display:grid;gap:8px}
+.jtr2{display:flex;align-items:center;gap:10px;padding:6px 0}
+.jtr2>div{display:grid;flex:1}
+.jtr2 span{color:var(--muted);font-size:.82rem}
+.jtsh p{margin:4px 0 0}
+.jtfin{display:grid;gap:14px;text-align:center}
+.jtfin h3{font-family:var(--display);font-weight:900;font-size:2rem;line-height:1;color:var(--ok)}
+.jtfin p{margin:0}
+.jtcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jtcol{display:grid;gap:6px;justify-items:center;background:var(--surface2);border-radius:14px;padding:12px 8px}
+.jtcol .amgav{width:44px;height:44px}
+.jtn{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1}
+.jtn small{display:block;font-family:var(--body);font-size:.72rem;font-weight:600;color:var(--muted);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.jtl i{animation:none}}

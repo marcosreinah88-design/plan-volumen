@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-A2ECvrSKXbE1DBXlHKZnU+J5w+3NhKze47qYof0otYA=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ydJHKUiMulwWw9aJQCsTu5z0gVT2+w6bBgR4UKCpSOE=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -2960,6 +2960,59 @@ details.cmalt>summary .fi,details.fold>summary .fi{width:17px;height:17px;margin
    Safari se queda con una altura menor y solo se corrige al desplazar la página; una página que no se desplaza no se corregía.
    Ahora toda pestaña mide al menos la pantalla + 1 px (así siempre se puede desplazar) y al cambiar de pestaña se reacomoda. */
 
+/* ===== Entrenar juntos (19 dic 2026, src/juntos.js) ===== */
+#jtbar.jtstk{position:sticky;top:calc(env(safe-area-inset-top,0px) + 62px);z-index:6}
+.jt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line2);border-radius:16px;padding:10px 12px;box-shadow:0 6px 18px rgba(0,0,0,.22)}
+.jtav{display:flex}
+.jtring{--p:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line2) 0)}
+.jtring+.jtring{margin-left:-10px}
+.jtring .amgav{width:36px;height:36px;font-size:.8rem;box-shadow:0 0 0 2px var(--surface)}
+.jtt{display:grid;gap:2px;font-size:.86rem;line-height:1.3}
+.jtt b{font-size:.95rem}
+.jtt b span,.jtt>span{color:var(--muted);font-weight:500}
+.jtt .jtrest{color:var(--gym);font-weight:600}
+.jtend{display:grid;gap:4px;justify-items:end}
+.jtend .lnk{font-size:.78rem;color:var(--muted)}
+.jtl{display:flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--ok)}
+.jtl i{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:jtp 1.8s infinite}
+@keyframes jtp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 60%,transparent)}70%{box-shadow:0 0 0 7px transparent}100%{box-shadow:0 0 0 0 transparent}}
+.jtx{display:flex;align-items:center;gap:8px;margin:0 12px 12px;padding:8px 10px;border-radius:12px;background:var(--surface2);font-size:.84rem}
+.jtx .amgav{width:24px;height:24px;font-size:.62rem}
+.jtx .who{font-weight:600}
+.jtx .w{color:var(--muted);font-size:.78rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jtx .dots{display:flex;gap:5px;margin-left:auto;flex:none}
+.jtx .dots i{width:14px;height:14px;border-radius:50%;border:2px solid var(--line2)}
+.jtx .dots i.on{background:var(--c);border-color:var(--c)}
+.jtx.both{background:var(--ok-soft);color:var(--ok);font-weight:700;justify-content:center}
+.jtx.both svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.jtrow{display:flex;align-items:center;gap:12px}
+.jtrow>div{display:grid;gap:2px;flex:1}
+.jtrow .btn{flex:none}
+.jtmini{padding:12px 14px}
+.jtinv{border-color:color-mix(in srgb,var(--gym) 40%,var(--line))}
+.jtico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--gym-soft);color:var(--gym);flex:none}
+.jtico svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.jtin{display:grid;gap:12px;border-color:color-mix(in srgb,var(--gym) 55%,var(--line));background:linear-gradient(160deg,var(--gym-soft),var(--surface) 70%)}
+.jtin .amgav{width:52px;height:52px;font-size:1.05rem}
+.jtin h3{font-size:1.2rem;line-height:1.15}
+.jtin p{margin:0}
+.jtchips{display:flex;flex-wrap:wrap;gap:6px}
+.jtchips span{font-size:.8rem;font-weight:600;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.jtsh{display:grid;gap:8px}
+.jtr2{display:flex;align-items:center;gap:10px;padding:6px 0}
+.jtr2>div{display:grid;flex:1}
+.jtr2 span{color:var(--muted);font-size:.82rem}
+.jtsh p{margin:4px 0 0}
+.jtfin{display:grid;gap:14px;text-align:center}
+.jtfin h3{font-family:var(--display);font-weight:900;font-size:2rem;line-height:1;color:var(--ok)}
+.jtfin p{margin:0}
+.jtcols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jtcol{display:grid;gap:6px;justify-items:center;background:var(--surface2);border-radius:14px;padding:12px 8px}
+.jtcol .amgav{width:44px;height:44px}
+.jtn{font-family:var(--display);font-weight:800;font-size:1.6rem;line-height:1}
+.jtn small{display:block;font-family:var(--body);font-size:.72rem;font-weight:600;color:var(--muted);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.jtl i{animation:none}}
+
 </style>
 
 <header class="top">
@@ -2979,6 +3032,7 @@ details.cmalt>summary .fi,details.fold>summary .fi{width:17px;height:17px;margin
   <!-- HOY -->
   <section class="view" id="v-hoy" aria-label="Hoy">
     <div class="card intro" id="intro" hidden></div>
+    <div id="jtin" hidden></div>
     <div class="hero" id="hero"></div>
     <div class="wnav" id="hwnav"></div>
     <div class="week" id="week" aria-label="Semana"></div>
@@ -3001,6 +3055,7 @@ details.cmalt>summary .fi,details.fold>summary .fi{width:17px;height:17px;margin
     <div class="chips" id="wdays" aria-label="Día de entreno"></div>
     <div id="wohead"></div>
     <div class="card" id="woreco" hidden></div>
+    <div id="jtbar" hidden></div>
     <div class="view" id="exlist" style="gap:12px"></div>
     <div id="wofoot"></div>
   </section>
@@ -5560,7 +5615,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-tour
   if(a==="open"){tourI=0;renderTour();return;}
   if(a==="next"&&tourI<TOUR.length-1){tourI++;renderTour();return;}
   tourI=TOUR.length;try{localStorage.setItem("pvmui:tour","1");}catch(er){}renderTour();});
-function renderHoy(){var hb=$("habits");if(hb)hb.hidden=fwk(selDay);renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderDep();renderHabits();}
+function renderHoy(){var hb=$("habits");if(hb)hb.hidden=fwk(selDay);renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderIe();renderNext();renderTimeline();renderDep();renderHabits();if(typeof jtHoy==="function")jtHoy();}
 
 /* ===== F5 · planes si-entonces ===== */
 var IESUG=[["Si un día no me da el tiempo","hago la sesión corta de 30–40 min"],["Si falto un entreno","al día siguiente voy, aunque sea la sesión corta"],["Si tengo exámenes","el domingo elijo modo ocupado y no dejo de ir"]];
@@ -5845,7 +5900,7 @@ function renderEntreno(){
       '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+srTxt(e.sr)+'</span><span>· descansa '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'</div>'+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+(sug.s||sug.t)+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk,bo))+
       noteH(e,id,barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro?'':altH(e))+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(ro?'':cjBtn(id))+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+barSw(e,id,bo,ro)+'<div class="sets">'+setsH+'</div></article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"")+zdCards();
-  updWoStats();sessBox();
+  updWoStats();sessBox();if(typeof jtEntreno==="function")jtEntreno();
   var pc=$("wdays").querySelector('[aria-pressed="true"]');if(pc){var w=$("wdays");w.scrollLeft=pc.offsetLeft-(w.clientWidth-pc.offsetWidth)/2;}
 }
 /* cronómetro de la sesión completa: se guarda en el día de hoy (ss inicio, se fin, lt última serie) */
@@ -6052,7 +6107,7 @@ $("exlist").addEventListener("click",function(e){
   var wasC=o.art.classList.contains("complete"),allB=!!document.querySelector("#wofoot .wo-tap");
   o.art.classList.toggle("complete",dn>=n);
   updateLast(o.id,o.e);
-  updWoStats();sessUI();
+  updWoStats();sessUI();if(typeof jtSoon==="function")jtSoon();
   if(o.row[2]){var allA=document.querySelector("#wofoot .wo-tap");
     if(allA&&!allB){sfx("logro");}else if(dn>=n&&!wasC){sfx("ejercicio");fx(o.art,"exdone",900);}else sfx("serie");}
   if(o.row[2]&&!past){
@@ -7568,7 +7623,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-f63e19";
+var APPV="2026.12.19-c8086a";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -7945,13 +8000,14 @@ $("acct").addEventListener("click",function(e){
    - Ajustes → Tus datos → "Aviso de privacidad y términos": leer ambos y ver cuándo se aceptaron.
    - 2026-12-18d (pedido de Marcos): deportes (deportes.js) y ubicación del GPS (gps.js) en el aviso y en los términos.
    - 2026-12-18e (pedido de Marcos): Amigos (amigos.js, supabase/sql/amigos.sql) en el aviso y en los términos.
-   - 2026-12-19a (pedido de Marcos): Amigos como pestaña: historias de 24 h, me gusta, quién vio tu historia y copiar rutinas (amigos2.sql). ===== */
-var LEGAL_V="2026-12-19a",LGK="pvmui:lg";
+   - 2026-12-19a (pedido de Marcos): Amigos como pestaña: historias de 24 h, me gusta, quién vio tu historia y copiar rutinas (amigos2.sql).
+   - 2026-12-19b (pedido de Marcos): Entrenar juntos (juntos.js, supabase/sql/juntos.sql). ===== */
+var LEGAL_V="2026-12-19b",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
   'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades y cuestionarios de seguridad) '+
-  'solo para armar tu rutina y tu plan de comida y cuidarte. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
+  'solo para armar tu rutina y tu plan de comida y cuidarte. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
   'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
 var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
@@ -7966,15 +8022,15 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
-  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud. En la nube (Supabase, EE. UU.).</li>'+
+  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Si <b>entrenas junto con un amigo</b>: la rutina de esa sesión, qué series llevas, si estás descansando y si ya terminaste y, si tienes encendido mostrar pesos, el peso y las reps de cada serie; solo lo ve esa persona. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
   '<li>Mostrarte tu avance dentro de la app.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, y decirte quién vio tus historias.</li></ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
-  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
-  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio y tus me gusta y reacciones.</li>'+
+  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona. No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
+  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio, tus me gusta y reacciones y las sesiones en que entrenas junto con un amigo.</li>'+
   '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo la primera vez que usas la revisión con IA o los avisos (al crear tu identificador anónimo). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
   '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
@@ -7986,7 +8042,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo cuando quieras borrando tus datos (punto 8).</p>'+
   '<p>Para la ubicación, el permiso lo das tú en tu celular la primera vez que tocas Empezar en el GPS. Puedes quitarlo cuando quieras en los ajustes del celular, y borrar una sesión con su recorrido quitándole la palomita en Hoy → Deportes.</p>'+
   '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
-  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias, y quién las vio, se borran a las 24 horas; las fotos de las publicaciones a los 30 días y las publicaciones a los 90. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
+  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias, y quién las vio, se borran a las 24 horas; las fotos de las publicaciones a los 30 días y las publicaciones a los 90. Las sesiones de entrenar juntos se borran a las 24 horas. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
   '<h3>8. Tus derechos ARCO y cómo borrar tus datos</h3><p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y a revocar tu consentimiento.</p>'+
   '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube (cancelación y revocación). En Amigos → Perfil → Editar perfil puedes salir de Amigos y borrar solo eso.</li>'+
   '<li><b>Por correo</b>: escribe a '+lgMail()+' con tu nombre, qué pides y, si usaste la revisión con IA, que lo hiciste. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.</li>'+
@@ -8013,7 +8069,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<li>Si usas el GPS en la calle, pon atención a tu alrededor y al tráfico: no veas la pantalla mientras corres o vas en bici. La distancia, el ritmo y la carga son aproximados.</li></ul>'+
   '<p><b>Aceptas los riesgos.</b> Sabes que hacer ejercicio con pesas y cambiar tu alimentación tienen riesgos, como lesiones musculares o articulares, mareo, baja de azúcar, malestar o, en casos raros, eventos del corazón. Decides hacerlo por tu cuenta y asumes esos riesgos.</p>'+
   '<p><b>Visto bueno médico.</b> Si contestaste "sí" en el PAR-Q+ y marcaste que tu médico te dio el visto bueno, declaras que es verdad.</p>'+
-  '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas y tus historias los ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras, darle me gusta y copiar tu rutina a su app. En tus historias ves quién las vio. Publica y sube a tus historias solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones, historias o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
+  '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas y tus historias los ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras, darle me gusta y copiar tu rutina a su app. Si entrenan juntos, ve tu avance de esa sesión. En tus historias ves quién las vio. Publica y sube a tus historias solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones, historias o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
   '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar o terminar en cualquier momento, y la revisión con IA tiene un límite diario. Tus datos siguen en tu equipo aunque la app cambie; descarga tu respaldo en Ajustes.</p>'+
   '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas o de no consultar a un profesional. Esto no limita la responsabilidad que la ley no permite excluir.</p>'+
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
@@ -9466,6 +9522,7 @@ function amgSanD(d){if(!d||typeof d!=="object")return null;
     if(typeof e.fx==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx))it.fx=e.fx;
     return it;}).filter(function(e){return e&&e.n;});
   if(Array.isArray(d.pr))o.pr=d.pr.slice(0,5).map(function(x){return Array.isArray(x)?[amgTxt(x[0],60),amgNum(x[1],2000),amgNum(x[2],200)]:null;}).filter(function(x){return x&&x[0]&&x[1]!=null;});
+  if(typeof d.con==="string"&&/^[a-z0-9_.]{3,20}$/.test(d.con))o.con=d.con;
   return o;}
 function amgSanP(p){if(!p||typeof p!=="object"||!(+p.id>0))return null;var d=amgSanD(p.datos);if(!d)return null;
   var r=Array.isArray(p.reac)?p.reac.slice(0,4).map(function(x){return Math.max(0,Math.min(99999,parseInt(x,10)||0));}):[0,0,0,0];while(r.length<4)r.push(0);
@@ -9498,7 +9555,7 @@ function amgDatos(d,o){
     var m=typeof musOf==="function"?musOf(e):null;if(m&&m.p)m.p.forEach(function(q){var nm=MUSN[q]||q;M[nm]=(M[nm]||0)+s.length;});});
   var S=sess(d),min=S.st==="off"?null:Math.round(S.ms/60000);
   return {v:1,t:(G&&G.t?String(G.t):"Entreno").slice(0,40),min:o.m&&min&&min<600?min:null,vol:o.p?Math.round(vol):null,ns:ns,
-    mus:Object.keys(M).sort(function(a,b){return M[b]-M[a];}).slice(0,3),ex:ex.slice(0,15),pr:pr.slice(0,5)};}
+    mus:Object.keys(M).sort(function(a,b){return M[b]-M[a];}).slice(0,3),ex:ex.slice(0,15),pr:pr.slice(0,5),con:AMG.con&&td===iso(TODAY)&&/^[a-z0-9_.]{3,20}$/.test(AMG.con)?AMG.con:undefined};}
 
 /* ---------- rutinas copiadas: se guardan en este equipo y se registran como rutina "cpN" ---------- */
 function amgRuts(){var L=amgLS("rut",[]);return Array.isArray(L)?L.filter(function(r){return r&&/^cp[1-9]$/.test(r.k)&&Array.isArray(r.ex)&&r.ex.length;}).slice(0,9):[];}
@@ -9538,7 +9595,7 @@ function amgFindP(id){var a=AMG.posts.concat(AMG.pp);for(var i=0;i<a.length;i++)
 function amgResumen(p){var r=p.reac,t=r[0]+r[1]+r[2]+r[3];if(!t)return "";var o=[];if(r[0])o.push('<b>'+r[0]+'</b> me gusta');for(var i=1;i<4;i++)if(r[i])o.push(r[i]+' '+AMG_R[i]);return '<p class="amglk">'+o.join(" · ")+'</p>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
-    '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+'</small></div>'+
+    '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
     (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
   if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgdbl="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i></div>';}
   else if(prev&&prev.foto)h+='<div class="amgft amgft0"><span class="small muted">Aquí va tu foto del día</span></div>';
@@ -9832,6 +9889,181 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if(e.key==="Enter"&&e.target&&e.target.id==="amgq"){e.preventDefault();amgSolicitar();}});
 })();
 if(typeof module!=="undefined")module.exports={amgSanD:amgSanD,amgSanP:amgSanP,amgSanA:amgSanA,amgSanH:amgSanH,amgSanF:amgSanF};
+
+/* ===== Entrenar juntos.
+   19 dic 2026 (Marcos): "una rutina compartida, tipo 2 amigos con la app que van a hacer la misma rutina al mismo tiempo entonces
+   se sincroniza".
+   - Entreno (hoy, con Amigos): tarjeta "Entrena con un amigo" (#jtbar) → hoja (#lb) con tus amigos aceptados → invitación con la
+     rutina de hoy (nombre, ejercicios, series y descanso; jtRutina()). Solo 2 personas; una sesión a la vez.
+   - Quien recibe la ve en Hoy (#jtin) y en Entreno: "Unirme" guarda la rutina como rutina copiada "cpN" oculta (x:1) y la pone
+     como la de hoy (amgEntrenar). Cada quien anota sus pesos en su app, como siempre.
+   - En vivo (#jtbar, barra fija arriba de los ejercicios + un renglón en cada ejercicio): cuántas series lleva cada quien, en
+     qué ejercicio va el otro, si descansa, y "Los dos terminaron". Se pregunta a la nube cada 4 s mientras la app está a la vista
+     (jtLoop); sin sesión, se revisa si te invitaron cada 45 s en Hoy y Entreno.
+   - Qué sube de ti (jtEst()): por ejercicio qué series llevas (0 = no), y peso×reps solo si tienes "Mostrar pesos" (amgCfg().p);
+     cuándo acaba tu descanso y si terminaste. Nada de peso corporal, medidas, comida, horario ni salud.
+   - Al terminar los dos: "Terminaron juntos" y "Publicar juntos" (la publicación lleva con:@usuario).
+   - Nube: supabase/sql/juntos.sql (tabla amg_junto cerrada; funciones amg_j_*). Invitación 30 min, sesión 6 h, se borra a las 24 h.
+   - Este equipo guarda pvmamg:jt {id,k,mia} (qué rutina de hoy es la de la sesión). Lo que llega se limpia con jtSanS/jtSanE. ===== */
+var JT={s:null,k:null,iv:0,chk:0,t0:0,busy:"",prev:null,conf:"",lista:null};
+var JT_E={amigo:"Solo puedes invitar a amigos que ya aceptaste.",junto:"Esa invitación ya no está.",limite:"Ya mandaste muchas invitaciones hoy."};
+function jtOn(){return typeof amgOn==="function"&&amgOn()&&!!amgYoLocal();}
+function jtErr(e){var m=e&&e.message;return JT_E[m]||(typeof amgErr==="function"?amgErr(e):"Sin conexión con el servidor.");}
+function jtTxt(v,n){return typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").slice(0,n):"";}
+function jtN(v,mx){v=+v;return isFinite(v)&&v>=0&&v<=mx?Math.round(v*10)/10:null;}
+/* ---------- limpiar lo que llega ---------- */
+function jtSanE(e){if(!e||typeof e!=="object")return null;
+  var s=Array.isArray(e.s)?e.s.slice(0,15).map(function(x){return Array.isArray(x)?x.slice(0,10).map(function(z){
+    if(!Array.isArray(z))return 0;return [z[0]==null?null:jtN(z[0],2000),jtN(z[1],200)||0];}):[];}):[];
+  return {s:s,d:jtN(e.d,4102444800)||0,f:e.f===1?1:0,m:jtN(e.m,600),r:jtN(e.r,50)||0};}
+function jtSanR(r){if(!r||typeof r!=="object"||!Array.isArray(r.ex))return null;
+  var ex=r.ex.slice(0,15).map(function(e){if(!e||typeof e!=="object")return null;var o={n:jtTxt(e.n,60),sr:typeof e.sr==="string"&&/^\d{1,2} × \d{1,3}(–\d{1,3})?$/.test(e.sr)?e.sr:"",
+      rest:jtTxt(e.rest,20)||"90 s",i:Math.max(0,Math.min(40,parseInt(e.i,10)||0))};
+    if(typeof e.id==="string"&&/^[a-z0-9-]{3,48}$/.test(e.id))o.id=e.id;if(typeof e.fx==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx))o.fx=e.fx;
+    return o.n&&o.sr?o:null;}).filter(Boolean);
+  return ex.length?{t:jtTxt(r.t,40)||"Entreno",ex:ex}:null;}
+function jtSanS(j){if(!j||typeof j!=="object"||!(+j.id>0))return null;var rut=jtSanR(j.rut);if(!rut)return null;
+  return {id:+j.id,estado:["inv","on","fin","no"].indexOf(j.estado)>=0?j.estado:"no",mia:j.mia===true,rut:rut,yo:jtSanE(j.yo),su:jtSanE(j.su),
+    alias:jtTxt(j.alias,20),nombre:jtTxt(j.nombre,30)||"Tu amigo",color:Math.max(0,Math.min(7,parseInt(j.color,10)||0)),t:typeof j.t==="string"?j.t:""};}
+/* ---------- local ---------- */
+function jtLoc(){var v=amgLS("jt",null);return v&&+v.id>0?v:null;}
+function jtActiva(){var S=JT.s;return S&&(S.estado==="inv"||S.estado==="on")?S:null;}
+function jtVivo(){var S=JT.s;return S&&S.estado==="on"?S:null;}
+function jtTomar(j){var S=jtSanS(j),old=JT.s;if(!S){JT.s=null;return null;}
+  var L=jtLoc();if(L&&L.id===S.id)JT.k=L.k;else if(S.mia)JT.k=null;
+  JT.prev=old&&old.id===S.id?old.su:null;JT.s=S;return S;}
+/* ---------- la rutina que se comparte (la de hoy, en el orden en que se ve) ---------- */
+function jtRutina(){var k=wsel,G=WG()[k];if(!G)return null;
+  var ex=G.ex.map(function(e,i){if(!/^\d{1,2} × \d/.test(e.sr||""))return null;var o={n:String(e.n).split(" (")[0].slice(0,60),sr:e.sr,rest:String(e.rest||"90 s").slice(0,20),i:i};
+    if(e.id&&/^[a-z0-9-]{3,48}$/.test(e.id))o.id=e.id;if(e.fx&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx))o.fx=e.fx;return o;}).filter(Boolean).slice(0,15);
+  return ex.length?{t:String(G.t||"Entreno").slice(0,40),ex:ex}:null;}
+/* índice del ejercicio de la rutina compartida que corresponde a la tarjeta i de Entreno */
+function jtIx(i){var S=JT.s;if(!S)return -1;if(S.mia){for(var j=0;j<S.rut.ex.length;j++)if(S.rut.ex[j].i===i)return j;return -1;}return i<S.rut.ex.length?i:-1;}
+function jtExDe(j){var S=JT.s,G=GDat(TODAY)[JT.k];if(!S||!G)return null;return S.mia?G.ex[S.rut.ex[j].i]:G.ex[j];}
+function jtNs(j){var r=JT.s.rut.ex[j];return Math.max(1,Math.min(10,nsets(r.sr)));}
+/* mi avance como lo ve mi amigo */
+function jtEst(){var S=JT.s;if(!S||!JT.k)return null;var dd=dayDoc(TODAY),p=amgCfg().p,s=[],r=0,B=getDoc("best",{}),td=iso(TODAY);
+  S.rut.ex.forEach(function(x,j){var e=jtExDe(j),n=jtNs(j),rows=e?(dd.s[exId(e)]||[]):[],a=[];
+    for(var q=0;q<n;q++){var w=rows[q];a.push(w&&w[2]?[p?Math.round((+w[0]||0)*10)/10:null,+w[1]||0]:0);}
+    s.push(a);if(e&&B[exId(e)]&&B[exId(e)].d===td)r++;});
+  var d=0;if(typeof TM!=="undefined"&&TM.end&&TM.end>Date.now()&&$("timer")&&$("timer").classList.contains("on")&&!$("timer").classList.contains("end"))d=Math.round(TM.end/1000);
+  var S1=sess(TODAY),m=S1.st==="off"?null:Math.round(S1.ms/60000);
+  var f=s.every(function(a){return a.every(function(z){return z!==0;});})||dayDoc(TODAY).fin===1?1:0;
+  return {s:s,d:d,f:f,m:m!=null&&m<600?m:null,r:Math.min(50,r)};}
+function jtCnt(E){return E?E.s.reduce(function(a,x){return a+x.filter(function(z){return z!==0;}).length;},0):0;}
+function jtTot(){var S=JT.s;return S?S.rut.ex.reduce(function(a,x,j){return a+jtNs(j);},0):0;}
+function jtDone(E,j){return !!(E&&E.s[j]&&E.s[j].length&&E.s[j].every(function(z){return z!==0;}));}
+function jtDonde(E){var S=JT.s;for(var j=0;j<S.rut.ex.length;j++){var a=E&&E.s[j]?E.s[j]:[],n=jtNs(j);for(var q=0;q<n;q++)if(!a[q])return {j:j,q:q};}return null;}
+function jtCorto(n){return String(n).split(" (")[0].split(",")[0];}
+/* ---------- nube ---------- */
+function jtCheck(force){if(!jtOn()||JT.busy)return Promise.resolve();if(!force&&Date.now()-JT.chk<45000)return Promise.resolve();JT.chk=Date.now();
+  return amgRpc("amg_j_mia",{}).then(function(j){var S=jtTomar(j);if(S&&S.estado==="on"&&!JT.k)jtRetoma(S);jtPintaTodo();jtLoop();},function(){});}
+/* la sesión sigue en la nube pero este equipo no sabe qué rutina era (app reinstalada o cambio de día): se vuelve a poner */
+function jtRetoma(S){var k=S.mia?(dayRK(TODAY)||KEYS[TODAY.getDay()]):jtGuardaRut(S);if(!k)return;JT.k=k;amgLSet("jt",{id:S.id,k:k,mia:S.mia?1:0,d:iso(TODAY)});
+  if(!S.mia&&dayRK(TODAY)!==k)setRK(TODAY,k);}
+function jtSync(){var S=jtActiva();if(!S||JT.busy)return Promise.resolve();
+  var est=S.estado==="on"&&JT.k?jtEst():null;JT.t0=Date.now();
+  return amgRpc("amg_j_estado",{p_id:S.id,p_est:est}).then(function(j){var before=JT.s;jtTomar(j);jtAvisos(before);jtPintaTodo();jtLoop();},function(e){if(e&&e.message==="junto"){JT.s=null;jtPintaTodo();jtLoop();}});}
+var jtSoonT=0;
+function jtSoon(){if(!jtVivo())return;clearTimeout(jtSoonT);jtSoonT=setTimeout(jtSync,700);}
+function jtLoop(){var on=!!jtActiva()&&!(typeof document!=="undefined"&&document.hidden);
+  if(on&&!JT.iv)JT.iv=setInterval(jtSync,4000);if(!on&&JT.iv){clearInterval(JT.iv);JT.iv=0;}}
+function jtAvisos(before){var S=JT.s;if(!S||!before||before.id!==S.id)return;
+  if(before.estado==="inv"&&S.estado==="on"&&S.mia){toast(S.nombre+" se unió. ¡A darle!");if(typeof sfx==="function")sfx("logro");return;}
+  if(before.estado==="inv"&&S.estado==="no"&&S.mia){toast(S.nombre+" no se unió esta vez");return;}
+  if(before.estado==="on"&&S.estado==="fin"){toast("Terminó la sesión con "+S.nombre);return;}
+  var P=JT.prev,Y=S.yo;if(!P||S.estado!=="on")return;
+  for(var j=0;j<S.rut.ex.length;j++){if(jtDone(S.su,j)&&!jtDone(P,j)){
+    var art=document.querySelector('#exlist .ex[data-i="'+(S.mia?S.rut.ex[j].i:j)+'"]');
+    if(jtDone(Y,j)){toast("¡Los dos terminaron "+jtCorto(S.rut.ex[j].n).toLowerCase()+"!");if(typeof sfx==="function")sfx("ejercicio");if(art&&typeof fx==="function")fx(art,"exdone",900);}
+    else toast(S.nombre+" terminó "+jtCorto(S.rut.ex[j].n).toLowerCase());return;}}
+  if(S.su&&S.su.f===1&&!P.f)toast(S.nombre+" terminó todo");}
+/* ---------- acciones ---------- */
+function jtElegir(){var was=$("lb").hidden;if(was)lbFrom=document.activeElement;JT.lista=null;JT.err="";jtElegirPinta();$("lb").hidden=false;
+  amgRpc("amg_lista",{}).then(function(r){JT.lista=(Array.isArray(r)?r:[]).map(amgSanA).filter(function(a){return a&&a.estado==="ok";});},function(e){JT.lista=[];JT.err=jtErr(e);}).then(jtElegirPinta);}
+function jtElegirPinta(){var b=$("lbbox");if($("lb").hidden&&JT.lista)return;var L=JT.lista,G=WG()[wsel];
+  b.innerHTML='<div class="h"><h3 id="lbt">¿Con quién entrenas hoy?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="jtsh">'+
+    (L==null?'<p class="small muted">Cargando tus amigos…</p>':!L.length?'<p class="small muted">'+(JT.err?esc(JT.err):'Todavía no tienes amigos en Amigos. Agrégalos por su @usuario.')+'</p>'+(JT.err?'':'<button type="button" class="btn ghost" data-amg="abrir">Ir a Amigos</button>'):
+      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color)+'<div><b>'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
+    '<p class="small muted">Le llega en su app: '+esc(G?G.t:"tu rutina")+', '+(G?G.ex.length:0)+' ejercicios. Cada quien anota sus pesos.</p></div>';}
+function jtInvitar(id){var rut=jtRutina();if(!rut||JT.busy)return;JT.busy="inv";jtElegirPinta();
+  amgRpc("amg_j_invitar",{p_otro:id,p_rut:rut}).then(function(j){var S=jtTomar(j);JT.busy="";if(!S)return;JT.k=wsel;amgLSet("jt",{id:S.id,k:wsel,mia:1,d:iso(TODAY)});
+    closeLB();toast("Invitación mandada a "+S.nombre);jtPintaTodo();jtLoop();},
+    function(e){JT.busy="";JT.err=jtErr(e);JT.lista=[];jtElegirPinta();});}
+function jtUnirme(si){var S=jtActiva();if(!S||S.mia||JT.busy)return;JT.busy="resp";jtPintaTodo();
+  amgRpc("amg_j_responder",{p_id:S.id,p_si:!!si}).then(function(j){JT.busy="";var N=jtTomar(j);
+    if(!si||!N||N.estado!=="on"){JT.s=null;jtPintaTodo();jtLoop();return;}
+    var k=jtGuardaRut(N);if(!k){toast("Ya tienes 9 rutinas copiadas. Quita una en tu perfil de Amigos.");return;}
+    JT.k=k;amgLSet("jt",{id:N.id,k:k,mia:0,d:iso(TODAY)});amgEntrenar(k);jtLoop();jtSync();},
+    function(e){JT.busy="";toast(jtErr(e));JT.s=null;jtPintaTodo();});}
+/* la rutina de tu amigo queda como rutina copiada oculta (no sale en tu perfil, pero los días que la hiciste la siguen mostrando) */
+function jtGuardaRut(S){var L=amgRuts(),used={};L.forEach(function(r){used[r.k]=1;});var k=null;
+  for(var i=1;i<=9;i++)if(!used["cp"+i]){k="cp"+i;break;}
+  if(!k){var old=L.filter(function(r){return r.x;})[0];if(!old)return null;k=old.k;L=L.filter(function(r){return r!==old;});}
+  L.push({k:k,t:S.rut.t,de:S.nombre,alias:S.alias,x:1,f:iso(TODAY),ex:S.rut.ex.map(function(e){var o={n:e.n,sr:e.sr,rest:e.rest,note:""};if(e.id)o.id=e.id;if(e.fx)o.fx=e.fx;return o;})});
+  amgLSet("rut",L);amgRutReg();return k;}
+function jtSalir(){var S=JT.s;if(!S)return;JT.conf="";var id=S.id;
+  amgRpc("amg_j_salir",{p_id:id}).then(function(){},function(){});JT.s=null;amgLSet("jt",null);jtPintaTodo();jtLoop();}
+/* ---------- pintar ---------- */
+function jtAv(n,c,cls){return amgAv(n,c,cls);}
+function jtInvHTML(S){return '<div class="card jtin"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<h3>'+esc(S.nombre)+' te invita a entrenar juntos</h3></div>'+
+  '<div class="jtchips"><span>'+esc(S.rut.t)+'</span><span>'+S.rut.ex.length+' ejercicios</span><span>'+jtTot()+' series</span></div>'+
+  '<div class="gbtns"><button class="btn pri" type="button" data-jt="si"'+(JT.busy?' disabled':'')+'>'+(JT.busy==="resp"?'Uniéndote…':'Unirme')+'</button><button class="btn ghost" type="button" data-jt="no"'+(JT.busy?' disabled':'')+'>Ahora no</button></div>'+
+  '<p class="small muted">Su rutina queda como tu rutina de hoy. Tus pesos son tuyos.</p></div>';}
+function jtHoy(){var el=$("jtin");if(!el)return;var S=jtActiva(),h="";
+  if(S&&!S.mia&&S.estado==="inv")h=jtInvHTML(S);
+  else if(S&&S.estado==="on")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">'+esc(S.rut.t)+' · tú '+jtCnt(S.yo)+', '+esc(S.nombre)+' '+jtCnt(S.su)+' de '+jtTot()+'</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';
+  el.innerHTML=h;el.hidden=!h;}
+function jtBarHTML(S){var T=jtTot(),cy=jtCnt(S.yo),cs=jtCnt(S.su),y=amgYoLocal()||{nombre:"Tú",color:0},w=jtDonde(S.su),st,now=Date.now()/1000;
+  if(!S.su||!cs)st=esc(S.nombre)+' todavía no marca series';
+  else if(!w||S.su.f===1)st=esc(S.nombre)+' ya terminó todo';
+  else if(S.su.d>now&&S.su.d-now<900){var left=Math.round(S.su.d-now);st='<span class="jtrest">'+esc(S.nombre)+' descansa · '+Math.floor(left/60)+':'+pad(left%60)+'</span>';}
+  else st=esc(S.nombre)+' va en '+esc(jtCorto(S.rut.ex[w.j].n).toLowerCase())+' · serie '+(w.q+1);
+  return '<div class="jt" role="group" aria-label="Entrenando con '+esc(S.nombre)+'"><div class="jtav"><span class="jtring" style="--c:'+AMG_COL[y.color||0]+';--p:'+(T?cy/T*100:0)+'">'+jtAv(y.nombre,y.color)+'</span><span class="jtring" style="--c:'+AMG_COL[S.color]+';--p:'+(T?cs/T*100:0)+'">'+jtAv(S.nombre,S.color)+'</span></div>'+
+    '<div class="jtt"><b>Tú '+cy+' · '+esc(S.nombre)+' '+cs+' <span>de '+T+'</span></b><span aria-live="polite">'+st+'</span></div>'+
+    '<div class="jtend"><span class="jtl"><i></i>En vivo</span>'+(JT.conf==="salir"?'<button type="button" class="lnk" data-jt="salir">Sí, salir</button>':'<button type="button" class="lnk" data-jt="salirq">Salir</button>')+'</div></div>';}
+function jtFinHTML(S){var y=amgYoLocal()||{nombre:"Tú",color:0},pub=amgLS("pub",{})[iso(TODAY)];
+  function col(n,c,E,yo){return '<div class="jtcol">'+jtAv(n,c)+'<b>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
+  return '<div class="card jtfin"><h3>Terminaron juntos</h3><div class="jtcols">'+col(y.nombre,y.color,S.yo,1)+col(S.nombre,S.color,S.su,0)+'</div>'+
+    '<div class="gbtns">'+(pub?'':'<button class="btn pri" type="button" data-jt="pub">Publicar juntos</button>')+'<button class="btn ghost" type="button" data-jt="listo">Listo</button></div>'+
+    (pub?'<p class="small muted">Ya publicaste el entreno de hoy.</p>':'<p class="small muted">La publicación dice "entrenó con @'+esc(S.alias)+'". Solo la ven tus amigos.</p>')+'</div>';}
+function jtEntreno(){var el=$("jtbar");if(!el)return;var h="",S=jtActiva(),todayK=dayRK(TODAY)||KEYS[TODAY.getDay()],hoy=!roWo()&&!wfor&&!wtoday;
+  [].forEach.call(document.querySelectorAll("#exlist .jtx"),function(x){x.remove();});
+  if(!jtOn()||!hoy||NORUT){el.innerHTML="";el.hidden=true;return;}
+  if(S&&S.estado==="inv"&&!S.mia)h=jtInvHTML(S);
+  else if(S&&S.estado==="inv")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Esperando a '+esc(S.nombre)+'…</b><span class="small muted">Le llegó tu invitación en su app.</span></div><button class="btn ghost sm" type="button" data-jt="cancelar">Cancelar</button></div></div>';
+  else if(S&&S.estado==="on"&&JT.k&&wsel!==JT.k)h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">Están haciendo '+esc(S.rut.t)+'.</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';
+  else if(S&&S.estado==="on"&&JT.k&&wsel===JT.k){
+    if(S.yo&&S.yo.f===1&&S.su&&S.su.f===1)h=jtFinHTML(S);else h=jtBarHTML(S);
+    [].forEach.call(document.querySelectorAll("#exlist .ex"),function(a){var j=jtIx(+a.dataset.i);if(j<0)return;var r=document.createElement("div");
+      if(jtDone(S.yo,j)&&jtDone(S.su,j)){r.className="jtx both";r.innerHTML=ic("check")+'Los dos terminaron';}
+      else{var a2=S.su&&S.su.s[j]?S.su.s[j]:[],n=jtNs(j),dn=a2.filter(function(z){return z!==0;}),lw=dn[dn.length-1],dots="";
+        for(var q=0;q<n;q++)dots+='<i class="'+(a2[q]?'on':'')+'"></i>';
+        r.className="jtx";r.style.setProperty("--c",AMG_COL[S.color]);
+        r.innerHTML=jtAv(S.nombre,S.color)+'<span class="who">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
+      a.appendChild(r);});}
+  else if(!S&&wsel===todayK&&!(dayDoc(TODAY).fin===1)&&WG()[wsel]&&WG()[wsel].ex.length&&wsel!=="sup")
+    h='<div class="card jtmini jtinv"><div class="jtrow"><span class="jtico">'+ic("users")+'</span><div><b>Entrena con un amigo</b><span class="small muted">Hacen esta rutina y cada uno ve cómo va el otro.</span></div><button class="btn ghost sm" type="button" data-jt="elegir">Invitar</button></div></div>';
+  el.innerHTML=h;el.hidden=!h;el.classList.toggle("jtstk",h.indexOf('class="jt"')>=0);}
+function jtPintaTodo(){if(typeof view==="undefined")return;if(view==="hoy")jtHoy();if(view==="entreno")jtEntreno();if(!$("lb").hidden&&$("lbbox").querySelector(".jtsh"))jtElegirPinta();}
+/* ---------- eventos ---------- */
+(function(){if(typeof document==="undefined")return;
+  document.addEventListener("click",function(e){var t=e.target,b;if(!t.closest)return;
+    if((b=t.closest("[data-jtinv]"))){jtInvitar(b.dataset.jtinv);return;}
+    b=t.closest("[data-jt]");if(!b)return;var a=b.dataset.jt,S=JT.s;
+    if(a==="elegir"){jtElegir();return;}
+    if(a==="si"){jtUnirme(true);return;}if(a==="no"){jtUnirme(false);return;}
+    if(a==="cancelar"){jtSalir();toast("Invitación cancelada");return;}
+    if(a==="salirq"){JT.conf="salir";jtEntreno();return;}
+    if(a==="salir"||a==="listo"){jtSalir();return;}
+    if(a==="ir"){if(S&&JT.k&&GD[JT.k]){wsel=JT.k;wtoday=false;wfor=null;}show("entreno");return;}
+    if(a==="pub"&&S){AMG.con=S.alias;amgPubAbrir(iso(TODAY));return;}});
+  document.addEventListener("visibilitychange",function(){if(document.hidden){jtLoop();return;}if(jtActiva())jtSync();else jtCheck(true);});
+  /* al abrir: si había una sesión de hoy en este equipo, la retoma; si no, revisa si te invitaron */
+  setTimeout(function(){var L=jtLoc();if(L&&L.d!==iso(TODAY))amgLSet("jt",null);jtCheck(true);},2500);
+  setInterval(function(){if(!jtActiva()&&typeof view!=="undefined"&&(view==="hoy"||view==="entreno")&&!document.hidden)jtCheck(false);},15000);
+})();
+if(typeof module!=="undefined")module.exports={jtSanE:jtSanE,jtSanR:jtSanR,jtSanS:jtSanS};
 
 /* ===== efectos: animaciones y sonidos sutiles (18 dic 2026, pedido de Marcos) =====
    Sonidos hechos con Web Audio en el momento (sin archivos de audio, sin librerías).
