@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-eaJL+/uVGCtHw0Fzxlto6lrUoJA0u2MgrMwH3nhdxow=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-A2ECvrSKXbE1DBXlHKZnU+J5w+3NhKze47qYof0otYA=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -142,7 +142,7 @@ body{font-variant-numeric:tabular-nums}
 .sync.on{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
 
 /* ---------- vistas ---------- */
-main{max-width:760px;margin:0 auto;padding-block:18px calc(var(--navh) + 96px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{min-height:calc(100vh + 1px);min-height:calc(100lvh + 1px);max-width:760px;margin:0 auto;padding-block:18px calc(var(--navh) + 96px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .view{display:grid;gap:18px;min-width:0}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;min-width:0}
 .sec-h{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
@@ -2956,6 +2956,9 @@ li.cmfin>div{display:flex;justify-content:space-between;align-items:center;gap:8
 .cn small .fi{width:13px;height:13px;margin-right:3px;color:var(--c-l)}
 details.cmalt>summary .fi,details.fold>summary .fi{width:17px;height:17px;margin-right:6px}
 .cmst .fi{color:inherit}
+/* 19 dic 2026: en el iPhone (app de inicio) la barra de abajo subía en las pestañas cortas, como Amigos con el muro vacío.
+   Safari se queda con una altura menor y solo se corrige al desplazar la página; una página que no se desplaza no se corregía.
+   Ahora toda pestaña mide al menos la pantalla + 1 px (así siempre se puede desplazar) y al cambiar de pestaña se reacomoda. */
 
 </style>
 
@@ -7565,7 +7568,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-8d5858";
+var APPV="2026.12.19-f63e19";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -7811,6 +7814,7 @@ window.addEventListener("popstate",function(){subHist=false;if(popSkip){popSkip-
 /* animación de entrada: se pone la clase un momento y se quita, así lo que se vuelve a pintar después no se anima de nuevo */
 function vin(el){if(!el)return;el.classList.remove("vin");void el.offsetWidth;el.classList.add("vin");clearTimeout(el._vt);el._vt=setTimeout(function(){el.classList.remove("vin");},700);}
 /* o.sub = subpágina de Progreso (cu, fot, med, blk); o.aj = sección de Ajustes (sin ella se ve todo Ajustes) */
+var navHeal=null; /* lo pone el arreglo de la barra en iPhone (más abajo): reacomoda lo fijo al cambiar de pestaña */
 function show(v,o){o=o||{};
   var was=inSub(),from=view;
   if(v==="progreso"){pgSub=!!o.sub;pgSeg=o.sub||pgMain;if(o.sub==="blk")pgMore=false;}else pgSub=false;
@@ -7825,7 +7829,7 @@ function show(v,o){o=o||{};
   $("nav").querySelectorAll("button").forEach(function(b){if(b.dataset.v===nv)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   var mp=$("maspill");if(mp){if(nv==="mas")mp.setAttribute("aria-current","page");else mp.removeAttribute("aria-current");}
   $("topback").hidden=!sub;$("brand").hidden=sub;$("topbackt").textContent=NAVN[subFrom]||"Más";
-  R[v]();window.scrollTo(0,0);vin($("v-"+v));
+  R[v]();window.scrollTo(0,0);vin($("v-"+v));if(navHeal)navHeal(120);
   if(v==="entreno"){var first=document.querySelector("#exlist .ex:not(.complete)");if(first&&doneSets(TODAY)>0)first.scrollIntoView({block:"center"});}
 }
 $("hero").addEventListener("click",function(e){
@@ -7874,6 +7878,7 @@ function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R
   }
   /* espera a que la pantalla deje de cambiar de alto (el teclado tarda ~0.3 s en bajar) y entonces reacomoda */
   function healSoon(ms){clearTimeout(fixT);fixT=setTimeout(heal,ms==null?350:ms);}
+  navHeal=function(ms){if(!root.classList.contains("kb"))healSoon(ms);};
   function settle(){
     var el=kbEl;kbEl=null;root.classList.remove("kb");
     heal();
@@ -9176,23 +9181,23 @@ function niaAuth(path,body){return niaPost(NUBE.url+"/auth/v1/"+path,{"apikey":N
    un token a Turnstile y va en gotrue_meta_security.captcha_token (igual que supabase-js signInAnonymously). Supabase lo revisa con
    la Secret key, que vive solo en Supabase. Renovar la sesión no lo pide. El script de Cloudflare se carga solo en ese momento
    (no al abrir la app). Casi siempre no se ve nada; si Cloudflare duda, sale una casilla abajo. NUBE.ts vacío = sin CAPTCHA. */
-var TS_P=null;
+var TS_P=null,TS_ERR=""; /* TS_ERR: código de error de Turnstile (p. ej. 110200 = dominio no autorizado), para que se vea en el aviso */
 function tsCarga(){if(window.turnstile)return Promise.resolve();
   if(!TS_P)TS_P=new Promise(function(ok,ko){var s=document.createElement("script");
     s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
     s.addEventListener("load",function(){if(window.turnstile)ok();else{TS_P=null;ko(new Error("captcha"));}});
-    s.addEventListener("error",function(){TS_P=null;if(s.parentNode)s.parentNode.removeChild(s);ko(new Error("captcha"));});
+    s.addEventListener("error",function(){TS_P=null;TS_ERR="script";if(s.parentNode)s.parentNode.removeChild(s);ko(new Error("captcha"));});
     document.head.appendChild(s);});
   return TS_P;}
 function tsToken(){if(!NUBE.ts)return Promise.resolve("");
   return tsCarga().then(function(){return new Promise(function(ok,ko){
     var d=document.createElement("div"),id=null,fin=false;d.className="tsbox";document.body.appendChild(d);
     function cierra(){fin=true;clearTimeout(to);try{if(id!==null&&id!==undefined)window.turnstile.remove(id);}catch(e){}if(d.parentNode)d.parentNode.removeChild(d);}
-    function falla(){if(!fin){cierra();ko(new Error("captcha"));}return true;}
+    function falla(c){if(!fin){TS_ERR=typeof c==="string"&&/^[0-9a-z-]{1,24}$/i.test(c)?c:(c===undefined?"tiempo":"x");cierra();ko(new Error("captcha"));}return true;}
     var to=setTimeout(falla,120000);
     try{id=window.turnstile.render(d,{sitekey:NUBE.ts,action:"sesion",appearance:"interaction-only",language:"es",
-      callback:function(t){if(!fin){cierra();ok(String(t||""));}},"error-callback":falla,"timeout-callback":falla,"unsupported-callback":falla});}
-    catch(e){falla();}});});}
+      callback:function(t){if(!fin){TS_ERR="";cierra();ok(String(t||""));}},"error-callback":falla,"timeout-callback":function(){return falla("tiempo");},"unsupported-callback":function(){return falla("navegador");}});}
+    catch(e){falla("render");}});});}
 function niaAlta(){return tsToken().then(function(t){
   return niaAuth("signup",t?{data:{},gotrue_meta_security:{captcha_token:t}}:{});}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});}
 /* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo (con CAPTCHA) */
@@ -9444,7 +9449,7 @@ function amgRpc(fn,body,otra){
       if(x.st>=200&&x.st<300)return x.j;
       var m=x.j&&typeof x.j.message==="string"?x.j.message:"";throw new Error(AMG_E[m]?m:"red");},
       function(e){var m=e&&e.message;throw new Error(m==="sesion"||m==="captcha"?m:(AMG_E[m]?m:"red"));});}
-function amgErr(e){var m=e&&e.message;return AMG_E[m]||AMG_E.red;}
+function amgErr(e){var m=e&&e.message;return (AMG_E[m]||AMG_E.red)+(m==="captcha"&&typeof TS_ERR!=="undefined"&&TS_ERR?" (código "+TS_ERR+")":"");}
 
 /* ---------- limpiar lo que llega ---------- */
 function amgTxt(v,n){return typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").slice(0,n):"";}

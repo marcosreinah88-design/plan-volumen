@@ -42,7 +42,7 @@ function amgRpc(fn,body,otra){
       if(x.st>=200&&x.st<300)return x.j;
       var m=x.j&&typeof x.j.message==="string"?x.j.message:"";throw new Error(AMG_E[m]?m:"red");},
       function(e){var m=e&&e.message;throw new Error(m==="sesion"||m==="captcha"?m:(AMG_E[m]?m:"red"));});}
-function amgErr(e){var m=e&&e.message;return AMG_E[m]||AMG_E.red;}
+function amgErr(e){var m=e&&e.message;return (AMG_E[m]||AMG_E.red)+(m==="captcha"&&typeof TS_ERR!=="undefined"&&TS_ERR?" (código "+TS_ERR+")":"");}
 
 /* ---------- limpiar lo que llega ---------- */
 function amgTxt(v,n){return typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").slice(0,n):"";}

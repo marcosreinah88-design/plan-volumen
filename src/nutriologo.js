@@ -62,23 +62,23 @@ function niaAuth(path,body){return niaPost(NUBE.url+"/auth/v1/"+path,{"apikey":N
    un token a Turnstile y va en gotrue_meta_security.captcha_token (igual que supabase-js signInAnonymously). Supabase lo revisa con
    la Secret key, que vive solo en Supabase. Renovar la sesión no lo pide. El script de Cloudflare se carga solo en ese momento
    (no al abrir la app). Casi siempre no se ve nada; si Cloudflare duda, sale una casilla abajo. NUBE.ts vacío = sin CAPTCHA. */
-var TS_P=null;
+var TS_P=null,TS_ERR=""; /* TS_ERR: código de error de Turnstile (p. ej. 110200 = dominio no autorizado), para que se vea en el aviso */
 function tsCarga(){if(window.turnstile)return Promise.resolve();
   if(!TS_P)TS_P=new Promise(function(ok,ko){var s=document.createElement("script");
     s.src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";s.async=true;
     s.addEventListener("load",function(){if(window.turnstile)ok();else{TS_P=null;ko(new Error("captcha"));}});
-    s.addEventListener("error",function(){TS_P=null;if(s.parentNode)s.parentNode.removeChild(s);ko(new Error("captcha"));});
+    s.addEventListener("error",function(){TS_P=null;TS_ERR="script";if(s.parentNode)s.parentNode.removeChild(s);ko(new Error("captcha"));});
     document.head.appendChild(s);});
   return TS_P;}
 function tsToken(){if(!NUBE.ts)return Promise.resolve("");
   return tsCarga().then(function(){return new Promise(function(ok,ko){
     var d=document.createElement("div"),id=null,fin=false;d.className="tsbox";document.body.appendChild(d);
     function cierra(){fin=true;clearTimeout(to);try{if(id!==null&&id!==undefined)window.turnstile.remove(id);}catch(e){}if(d.parentNode)d.parentNode.removeChild(d);}
-    function falla(){if(!fin){cierra();ko(new Error("captcha"));}return true;}
+    function falla(c){if(!fin){TS_ERR=typeof c==="string"&&/^[0-9a-z-]{1,24}$/i.test(c)?c:(c===undefined?"tiempo":"x");cierra();ko(new Error("captcha"));}return true;}
     var to=setTimeout(falla,120000);
     try{id=window.turnstile.render(d,{sitekey:NUBE.ts,action:"sesion",appearance:"interaction-only",language:"es",
-      callback:function(t){if(!fin){cierra();ok(String(t||""));}},"error-callback":falla,"timeout-callback":falla,"unsupported-callback":falla});}
-    catch(e){falla();}});});}
+      callback:function(t){if(!fin){TS_ERR="";cierra();ok(String(t||""));}},"error-callback":falla,"timeout-callback":function(){return falla("tiempo");},"unsupported-callback":function(){return falla("navegador");}});}
+    catch(e){falla("render");}});});}
 function niaAlta(){return tsToken().then(function(t){
   return niaAuth("signup",t?{data:{},gotrue_meta_security:{captcha_token:t}}:{});}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});}
 /* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo (con CAPTCHA) */

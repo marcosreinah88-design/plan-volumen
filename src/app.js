@@ -3205,6 +3205,7 @@ window.addEventListener("popstate",function(){subHist=false;if(popSkip){popSkip-
 /* animación de entrada: se pone la clase un momento y se quita, así lo que se vuelve a pintar después no se anima de nuevo */
 function vin(el){if(!el)return;el.classList.remove("vin");void el.offsetWidth;el.classList.add("vin");clearTimeout(el._vt);el._vt=setTimeout(function(){el.classList.remove("vin");},700);}
 /* o.sub = subpágina de Progreso (cu, fot, med, blk); o.aj = sección de Ajustes (sin ella se ve todo Ajustes) */
+var navHeal=null; /* lo pone el arreglo de la barra en iPhone (más abajo): reacomoda lo fijo al cambiar de pestaña */
 function show(v,o){o=o||{};
   var was=inSub(),from=view;
   if(v==="progreso"){pgSub=!!o.sub;pgSeg=o.sub||pgMain;if(o.sub==="blk")pgMore=false;}else pgSub=false;
@@ -3219,7 +3220,7 @@ function show(v,o){o=o||{};
   $("nav").querySelectorAll("button").forEach(function(b){if(b.dataset.v===nv)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});
   var mp=$("maspill");if(mp){if(nv==="mas")mp.setAttribute("aria-current","page");else mp.removeAttribute("aria-current");}
   $("topback").hidden=!sub;$("brand").hidden=sub;$("topbackt").textContent=NAVN[subFrom]||"Más";
-  R[v]();window.scrollTo(0,0);vin($("v-"+v));
+  R[v]();window.scrollTo(0,0);vin($("v-"+v));if(navHeal)navHeal(120);
   if(v==="entreno"){var first=document.querySelector("#exlist .ex:not(.complete)");if(first&&doneSets(TODAY)>0)first.scrollIntoView({block:"center"});}
 }
 $("hero").addEventListener("click",function(e){
@@ -3268,6 +3269,7 @@ function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R
   }
   /* espera a que la pantalla deje de cambiar de alto (el teclado tarda ~0.3 s en bajar) y entonces reacomoda */
   function healSoon(ms){clearTimeout(fixT);fixT=setTimeout(heal,ms==null?350:ms);}
+  navHeal=function(ms){if(!root.classList.contains("kb"))healSoon(ms);};
   function settle(){
     var el=kbEl;kbEl=null;root.classList.remove("kb");
     heal();
