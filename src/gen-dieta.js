@@ -104,7 +104,7 @@ function genDieta(o,BP){
   function fac(A,fp,fo){return GF[A.g]?1:GP[A.g]?fp:fo;}
   function parte(pls){var t={pk:0,pp:0,ok:0,op:0,fk:0,fpp:0};pls.forEach(function(pl){if(pl)pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]/100;
     if(GF[A.g]){t.fk+=A.k*g;t.fpp+=A.p*g;}else if(GP[A.g]){t.pk+=A.k*g;t.pp+=A.p*g;}else{t.ok+=A.k*g;t.op+=A.p*g;}});});return t;}
-  function plato(pl,fp,fo){if(!pl)return null;var r={id:pl.id,n:pl.n,ing:[],k:0,p:0,l:0,h:0};
+  function plato(pl,fp,fo){if(!pl)return null;var r={id:pl.id,n:pl.n,ing:[],k:0,p:0,l:0,h:0};if(pl.pos)r.pos=pl.pos;
     pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]*fac(A,fp,fo);
       g=g>=20?Math.round(g/5)*5:Math.round(g);r.ing.push([x[0],g]);
       ["k","p","l","h"].forEach(function(c){r[c]+=A[c]*g/100;});

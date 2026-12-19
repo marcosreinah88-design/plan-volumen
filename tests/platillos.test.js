@@ -30,6 +30,14 @@ P.PLAT.forEach(function(p){var t=p.id||"(sin id)";
   ok(["des","pre","fuerte"].indexOf(p.t)>=0,t+": tiempo desconocido");
   ok(p.ing.length>0&&p.ing.every(function(x){return P.ALIM[x[0]]&&x[1]>0;}),t+": ingrediente desconocido o sin gramos");
   ok(p.esc.every(function(k){return p.ing.some(function(x){return x[0]===k;});}),t+": esc con algo que no lleva");
+  /* sabor (19 dic 2026, "las dietas deben de ser organolépticas"): fruta junto a algo salado (carne, huevo, frijol, verdura,
+     chile, soya) va aparte, de postre (pos), y el nombre no la mezcla. Excepciones: piña guisada con cerdo (al pastor, agridulce) y tofu licuado con fruta (licuado dulce). */
+  var sal=p.ing.some(function(x){return ["res","ave","pes","hue","cdo","leg","ver","con"].indexOf(P.ALIM[x[0]].g)>=0;}),
+      dulce=["cerdo-pina","tacos-pastor","licuado-soya-tofu"].indexOf(p.id)>=0;
+  p.ing.forEach(function(x){var A=P.ALIM[x[0]];if(A.g!=="fru"||!sal||dulce)return;
+    ok(p.pos===x[0],t+": "+A.n.toLowerCase()+" revuelta con algo salado: debe ir aparte (pos)");});
+  if(p.pos){var F=P.ALIM[p.pos];ok(F&&F.g==="fru"&&p.ing.some(function(x){return x[0]===p.pos;}),t+": pos no es una fruta del platillo");
+    ok(F&&p.n.toLowerCase().indexOf(F.n.toLowerCase())<0,t+": el nombre menciona la fruta de postre");}
   ok(p.t!=="fuerte"||p.esc.length>0,t+": un plato fuerte necesita algo que escalar");
   var m=P.platMac(p);
   if(p.pub){

@@ -406,7 +406,11 @@
     var MS=D.menus.filter(function(m){return m&&okC(m.des)&&okC(m.com)&&okC(m.cen)&&(m.pre==null||okC(m.pre));}).slice(0,2);
     var cero={t:"Sin plan",d:"",k:0,p:0,h:0,l:0};
     function cant(y){return y[0]==="proteina-polvo"?(Math.round(y[1]/31*2)/2)+" scoop":Math.round(y[1])+" g de "+ALIM[y[0]].n.charAt(0).toLowerCase()+ALIM[y[0]].n.slice(1);}
-    function plato(x){if(!x)return null;var r={t:x.n,d:x.ing.map(cant).join(", ")+".",k:+x.k||0,p:+x.p||0,h:+x.h||0,l:+x.l||0,ing:x.ing};return r;}
+    /* 19 dic 2026: nombre y fruta de postre (pos) salen del banco actual por id (si lleva los mismos alimentos), para que los planes ya guardados
+       también se arreglen (antes: "Esquite con manzana" con la manzana revuelta). La fruta de postre va al final, aparte. */
+    function plato(x){if(!x)return null;var B=typeof PLAT!=="undefined"&&typeof x.id==="string"?PLAT.filter(function(q){return q.id===x.id&&q.ing.length===x.ing.length&&q.ing.every(function(y){return x.ing.some(function(z){return z[0]===y[0];});});})[0]:null,
+      n=B?B.n:x.n,po=B?B.pos:x.pos,dentro=x.ing.filter(function(y){return y[0]!==po;}),fuera=x.ing.filter(function(y){return y[0]===po;});
+      var r={t:n,d:dentro.map(cant).join(", ")+"."+(fuera.length?" De postre: "+fuera.map(cant).join(", ")+".":""),k:+x.k||0,p:+x.p||0,h:+x.h||0,l:+x.l||0,ing:x.ing};return r;}
     function shop(L,n){var g={},o=[];L.forEach(function(x){x[0].ing.forEach(function(y){var A=ALIM[y[0]],c=GN[A.g]||"Otros",q=y[1]*x[1];
       if(!g[c]){g[c]={};o.push(c);}g[c][A.n]=(g[c][A.n]||0)+q;});});
       return o.map(function(c){return [c,Object.keys(g[c]).map(function(nm){var q=g[c][nm];return nm.indexOf("scoop")>=0?[nm,Math.round(q/31),"scoop"]:[nm,q>=1000?Math.round(q/100)/10:Math.round(q/10)*10,q>=1000?"kg":"g"];})];});}
