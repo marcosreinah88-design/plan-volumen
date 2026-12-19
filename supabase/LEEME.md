@@ -8,6 +8,7 @@ la fecha y cuántas revisiones usó.
 | `sql/nutriologo.sql` | SQL Editor → New query → pegar → Run (una vez; se puede repetir sin romper nada) |
 | `functions/borrar-datos/index.ts` | Se despliega sola con la acción (fase 3: botón "Borrar mis datos", borra uso_ia y el usuario anónimo) |
 | `sql/avisos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (avisos para todos: tablas, reloj cada 10 s, limpieza) |
+| `sql/amigos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (Amigos: perfiles, amistades, publicaciones, fotos, reacciones) |
 | `functions/avisos/` | Se despliega sola con la acción (avisos al celular: GET da la llave pública, POST lo llama el reloj) |
 | `functions/nutriologo/index.ts` | Edge Functions → Deploy a new function → Via Editor, nombre `nutriologo` → pegar → Deploy function |
 
@@ -30,6 +31,13 @@ Supabase no guarda versiones: la del repo es la buena.
 - 3 revisiones por persona al día y 400 en total (`LIM_USUARIO`, `LIM_DIA` en index.ts), debajo del cupo gratis de Gemini.
 - Si la IA falla, la vez no cuenta. Si se acaba el cupo, la app sigue igual sin IA.
 - Proyecto Free de Supabase: se pausa tras ~1 semana sin uso (llega correo antes). Se reactiva desde el dashboard.
+
+## Amigos (18 dic 2026)
+Una sola vez: SQL Editor → correr otra vez `sql/nutriologo.sql` (la limpieza ya respeta a quien está en Amigos) y luego
+`sql/amigos.sql`. No hay función nueva que desplegar: la app llama las funciones SQL `amg_*` con su sesión anónima.
+Qué guarda la nube: perfil (nombre, @usuario, color), amistades, publicaciones que la persona decide hacer (entreno y foto si la
+incluye) y reacciones. Fotos 30 días, publicaciones 90. Se borra con "Salir de Amigos" o con "Borrar mis datos".
+Espacio: plan gratis (500 MB de base). Una foto pesa ≤ 300 KB y se borra a los 30 días.
 
 ## Avisos al celular para todos (18 dic 2026)
 Una sola vez, en este orden:
