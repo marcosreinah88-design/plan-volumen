@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-1RAQcOTs6naB9db0Sc2j0aAMU3XhbhwLBVXJd3f4DbI=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-v5K7nnPPM6oWOSHlrHXU8Yfrq/in808CnnNeoJvkBdc=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -2418,6 +2418,9 @@ if(typeof module!=="undefined")module.exports={EJX:EJX,EJEQ:EJEQ,EJZN:EJZN,ejPue
      alimento cita su fuente (USDA SR Legacy, SMAE o etiqueta). Pueden llevar lo que Marcos no come (huevo, aguacate, etc.);
      su plan no los usa (él sigue con N2 de diet.js). Sin c: sirven para comida o cena. crudo:1 = pescado o carne sin cocer
      (no sale en embarazo).
+   - pos (19 dic 2026, Marcos: "las dietas deben de ser organolépticas"): la fruta que va APARTE, de postre o para después, no
+     revuelta en el platillo (antes salía "Esquite con manzana"). Sigue contando en kcal, fibra y fruta y verdura; la app la
+     muestra como "De postre: …" y el nombre del platillo no la menciona. La fruta que sí va dentro (licuado, avena, yogur) no lleva pos.
    ===== */
 var ALG={gluten:"gluten (trigo, avena, cebada, centeno)",crustaceos:"crustáceos",huevo:"huevo",pescado:"pescado",cacahuate:"cacahuate",soya:"soya",leche:"leche",nueces:"nueces",sulfitos:"sulfitos"};
 var ALIM={
@@ -2510,57 +2513,57 @@ var PLAT=[
  {id:"pan-platano-cacahuate",n:"Pan tostado con plátano y cacahuate",t:"pre",ing:[["pan-integral",55.5],["crema-cacahuate",10.7],["platano",118],["miel",14],["leche",240]],esc:[],aud:[418,19,9,73],mx:"pre.0"},
  {id:"pre-para-llevar",n:"Pre-entreno para llevar",t:"pre",ing:[["pan-tostado",31.5],["miel",14],["platano",118],["cacahuate",14],["yogur-griego",150]],esc:[],aud:[432,23,8,70],mx:"pre.1"},
  {id:"chili-arroz",n:"Chili con arroz",t:"fuerte",c:"com",ing:[["res-molida",70],["frijol",86],["jitomate-lata",133.3],["cebolla",36.7],["pimiento",39.7],["aceite",6],["chile-polvo",4],["arroz",123.3],["tortilla-harina",25.5]],esc:["arroz", "tortilla-harina"],aud:[904,36,18,149],mx:"chili"},
- {id:"quesadillas-jamon",n:"Quesadillas de jamón y champiñones",t:"fuerte",c:"cen",ing:[["tortilla-harina",153],["queso-oaxaca",35],["jamon-pavo",36],["champinon",70],["pimiento",29.8],["aceite",4.5],["manzana",182]],esc:["tortilla-harina"],aud:[755,28,29,100],mx:"ques"},
+ {id:"quesadillas-jamon",n:"Quesadillas de jamón y champiñones",t:"fuerte",c:"cen",pos:"manzana",ing:[["tortilla-harina",153],["queso-oaxaca",35],["jamon-pavo",36],["champinon",70],["pimiento",29.8],["aceite",4.5],["manzana",182]],esc:["tortilla-harina"],aud:[755,28,29,100],mx:"ques"},
  {id:"pasta-bolonesa",n:"Pasta boloñesa",t:"fuerte",c:"com",ing:[["pasta",160],["aceite",6],["res-molida",60],["cebolla",36.7],["champinon",75],["calabacita",98],["jitomate-lata",266.7],["parmesano",5]],esc:["pasta"],aud:[907,43,17,148],mx:"bolo"},
  {id:"hamburguesa-papas",n:"Hamburguesa con papas",t:"fuerte",c:"cen",ing:[["res-molida",80],["pan-hamburguesa",56.2],["queso-amarillo",15],["jitomate",50],["cebolla",20],["papa",500],["aceite",4.5]],esc:["pan-hamburguesa", "papa"],aud:[775,34,19,119],mx:"hamb"},
  {id:"pollo-teriyaki",n:"Pollo teriyaki con brócoli y arroz",t:"fuerte",c:"com",ing:[["pechuga",80],["aceite",10.6],["salsa-soya",16],["miel",14],["maicena",2.7],["brocoli",91],["arroz",153.3]],esc:["arroz"],aud:[841,33,14,143],mx:"teri"},
- {id:"pasta-atun",n:"Pasta con atún",t:"fuerte",c:"cen",ing:[["pasta",150],["aceite",5.6],["atun",70],["jitomate",246],["champinon",50],["pimiento",59.5],["parmesano",5],["manzana",182]],esc:["pasta"],aud:[870,44,11,152],mx:"patun"},
+ {id:"pasta-atun",n:"Pasta con atún",t:"fuerte",c:"cen",pos:"manzana",ing:[["pasta",150],["aceite",5.6],["atun",70],["jitomate",246],["champinon",50],["pimiento",59.5],["parmesano",5],["manzana",182]],esc:["pasta"],aud:[870,44,11,152],mx:"patun"},
  {id:"papas-chili",n:"Papas con chili",t:"fuerte",c:"cen",ing:[["papa",500],["res-molida",70],["frijol",86],["jitomate-lata",133.3],["cebolla",36.7],["pimiento",39.7],["aceite",4.5],["chile-polvo",4],["tortilla-harina",25.5]],esc:["papa", "tortilla-harina"],aud:[826,37,16,138],mx:"papasChili"},
  {id:"bowl-tinga",n:"Bowl de tinga",t:"fuerte",c:"com",ing:[["pechuga",70],["jitomate",123],["cebolla",28],["arroz",138.8],["calabacita",60],["pimiento",60],["queso-panela",20],["tortilla-harina",25.5]],esc:["arroz", "tortilla-harina"],aud:[776,34,10,135],mx:"bowlTinga"},
- {id:"tostadas-tinga",n:"Tostadas de tinga",t:"fuerte",c:"cen",ing:[["tostada",60],["pechuga",60],["jitomate",123],["cebolla",28],["queso-panela",20],["arroz",77.1],["manzana",182]],esc:["tostada", "arroz"],aud:[748,29,10,138],mx:"tostTinga"},
+ {id:"tostadas-tinga",n:"Tostadas de tinga",t:"fuerte",c:"cen",pos:"manzana",ing:[["tostada",60],["pechuga",60],["jitomate",123],["cebolla",28],["queso-panela",20],["arroz",77.1],["manzana",182]],esc:["tostada", "arroz"],aud:[748,29,10,138],mx:"tostTinga"},
  {id:"croquetas-atun",n:"Croquetas de atún",t:"fuerte",c:"cen",ing:[["atun",60],["papa",500],["cebolla",30],["pimiento",30],["aceite",9],["brocoli",91],["tortilla-harina",51]],esc:["papa", "tortilla-harina"],aud:[739,33,16,121],mx:"croq"},
  {id:"tortitas-atun",n:"Tortitas de atún en caldillo",t:"fuerte",c:"cen",ing:[["atun",60],["papa",500],["cebolla",30],["pimiento",30],["aceite",4.5],["jitomate",246],["brocoli",91],["tortilla-harina",51]],esc:["papa", "tortilla-harina"],aud:[743,35,12,130],mx:"tort"},
  {id:"bistec-mexicana",n:"Bistec a la mexicana",t:"fuerte",c:"com",ing:[["bistec",75],["jitomate",123],["cebolla",37],["aceite",9],["arroz",154.2],["queso-panela",20],["tortilla-harina",25.5]],esc:["arroz", "tortilla-harina"],aud:[896,36,19,143],mx:"bistec"},
- {id:"molletes",n:"Molletes",t:"fuerte",c:"cen",ing:[["bolillo",120],["frijol-refrito",126],["mozzarella",30],["jamon-pavo",18],["jitomate",60],["cebolla",20],["manzana",182]],esc:["bolillo"],aud:[671,29,13,111],mx:"moll"},
+ {id:"molletes",n:"Molletes",t:"fuerte",c:"cen",pos:"manzana",ing:[["bolillo",120],["frijol-refrito",126],["mozzarella",30],["jamon-pavo",18],["jitomate",60],["cebolla",20],["manzana",182]],esc:["bolillo"],aud:[671,29,13,111],mx:"moll"},
  {id:"pollo-mexicana",n:"Pollo a la mexicana",t:"fuerte",c:"com",ing:[["pechuga",75],["jitomate",123],["cebolla",37],["pimiento",40],["aceite",9],["arroz",138.8],["queso-panela",20],["tortilla-harina",25.5]],esc:["arroz", "tortilla-harina"],aud:[851,34,19,133],mx:"polloMex"},
- {id:"enfrijoladas",n:"Enfrijoladas",t:"fuerte",c:"cen",ing:[["tortilla-maiz",180],["aceite",9],["frijol",86],["pechuga",45],["queso-panela",20],["manzana",182]],esc:["tortilla-maiz"],aud:[796,32,20,128],mx:"enfri"},
+ {id:"enfrijoladas",n:"Enfrijoladas",t:"fuerte",c:"cen",pos:"manzana",ing:[["tortilla-maiz",180],["aceite",9],["frijol",86],["pechuga",45],["queso-panela",20],["manzana",182]],esc:["tortilla-maiz"],aud:[796,32,20,128],mx:"enfri"},
  {id:"salmon-arroz",n:"Salmón al ajo con arroz",t:"fuerte",c:"com",ing:[["salmon",90],["arroz",107.9],["brocoli",91],["tortilla-harina",51]],esc:["arroz", "tortilla-harina"],aud:[768,33,19,115],mx:"salmon"},
  {id:"picadillo-arroz",n:"Picadillo con arroz",t:"fuerte",c:"com",ing:[["res-molida",105],["papa",125],["calabacita",98],["jitomate",60],["cebolla",20],["aceite",4.5],["arroz",107.9],["tortilla-harina",25.5]],esc:["papa", "arroz", "tortilla-harina"],aud:[828,35,19,127],mx:"pic"},
  {id:"papas-picadillo",n:"Papas rellenas de picadillo",t:"fuerte",c:"cen",ing:[["papa",500],["res-molida",90],["calabacita",98],["jitomate",60],["aceite",4.5],["queso-panela",20]],esc:["papa"],aud:[663,34,18,93],mx:"papasPic"},
- {id:"pizzas-tortilla",n:"Pizzas de tortilla",t:"fuerte",c:"cen",ing:[["tortilla-harina",127.5],["jitomate",123],["mozzarella",40],["jamon-pavo",54],["champinon",50],["pimiento",30],["manzana",182]],esc:["tortilla-harina"],aud:[673,29,22,94],mx:"pizza"},
+ {id:"pizzas-tortilla",n:"Pizzas de tortilla",t:"fuerte",c:"cen",pos:"manzana",ing:[["tortilla-harina",127.5],["jitomate",123],["mozzarella",40],["jamon-pavo",54],["champinon",50],["pimiento",30],["manzana",182]],esc:["tortilla-harina"],aud:[673,29,22,94],mx:"pizza"},
  {id:"arroz-pollo",n:"Arroz con pollo",t:"fuerte",c:"com",ing:[["pechuga",95],["aceite",6.8],["arroz",154.2],["jitomate",123],["calabacita",98],["pimiento",40],["tortilla-harina",25.5]],esc:["arroz", "tortilla-harina"],aud:[861,37,14,144],mx:"arrozPollo"},
- {id:"tostadas-picadillo",n:"Tostadas de picadillo",t:"fuerte",c:"cen",ing:[["tostada",60],["res-molida",80],["calabacita",98],["jitomate",60],["queso-panela",25],["arroz",61.7],["manzana",182]],esc:["tostada", "arroz"],aud:[768,32,17,123],mx:"tostPic"},
+ {id:"tostadas-picadillo",n:"Tostadas de picadillo",t:"fuerte",c:"cen",pos:"manzana",ing:[["tostada",60],["res-molida",80],["calabacita",98],["jitomate",60],["queso-panela",25],["arroz",61.7],["manzana",182]],esc:["tostada", "arroz"],aud:[768,32,17,123],mx:"tostPic"},
  {id:"bistec-encebollado",n:"Bistec encebollado",t:"fuerte",c:"com",ing:[["bistec",85],["cebolla",110],["aceite",9],["arroz",138.8],["calabacita",62],["tortilla-harina",25.5]],esc:["arroz", "tortilla-harina"],aud:[817,34,15,135],mx:"bistecEnc"},
  /* platillos para otros usuarios (pub:1) */
- {id:"huevos-mexicana",n:"Huevos a la mexicana con frijoles",t:"des",pub:1,ing:[["huevo",150],["jitomate",80],["cebolla",30],["aceite",5],["tortilla-maiz",90],["frijol",86],["naranja",131]],esc:["tortilla-maiz"]},
- {id:"omelette-espinaca",n:"Omelette de espinaca y panela con pan",t:"des",pub:1,ing:[["huevo",150],["espinaca",60],["queso-panela",20],["aceite",5],["pan-integral",55.5],["fresa",250]],esc:["pan-integral"]},
+ {id:"huevos-mexicana",n:"Huevos a la mexicana con frijoles",t:"des",pub:1,pos:"naranja",ing:[["huevo",150],["jitomate",80],["cebolla",30],["aceite",5],["tortilla-maiz",90],["frijol",86],["naranja",131]],esc:["tortilla-maiz"]},
+ {id:"omelette-espinaca",n:"Omelette de espinaca y panela con pan",t:"des",pub:1,pos:"fresa",ing:[["huevo",150],["espinaca",60],["queso-panela",20],["aceite",5],["pan-integral",55.5],["fresa",250]],esc:["pan-integral"]},
  {id:"avena-platano-nuez",n:"Avena con leche, plátano y nuez",t:"des",pub:1,ing:[["avena",60],["leche",240],["platano",118],["nueces",14],["miel",7]],esc:["avena"]},
  {id:"avena-soya-fresa",n:"Avena con bebida de soya, fresa y almendra",t:"des",pub:1,ing:[["avena",60],["leche-soya",243],["fresa",150],["almendras",12]],esc:["avena"]},
  {id:"yogur-granola",n:"Yogur griego con granola y papaya",t:"des",pub:1,ing:[["yogur-griego",200],["granola",40],["papaya",145],["miel",7]],esc:["granola"]},
  {id:"licuado-soya-tofu",n:"Licuado de soya, tofu, plátano y fresa",t:"des",pub:1,ing:[["leche-soya",243],["tofu",100],["platano",118],["fresa",100],["miel",14]],esc:[]},
- {id:"tacos-huevo-frijol",n:"Tacos de huevo con frijol",t:"des",pub:1,ing:[["huevo",100],["frijol",86],["tortilla-maiz",90],["aceite",5],["queso-fresco",20],["naranja",131]],esc:["tortilla-maiz"]},
+ {id:"tacos-huevo-frijol",n:"Tacos de huevo con frijol",t:"des",pub:1,pos:"naranja",ing:[["huevo",100],["frijol",86],["tortilla-maiz",90],["aceite",5],["queso-fresco",20],["naranja",131]],esc:["tortilla-maiz"]},
  {id:"chilaquiles-huevo",n:"Chilaquiles horneados con huevo",t:"des",pub:1,ing:[["tostada",48],["jitomate",150],["cebolla",20],["chile-polvo",2],["huevo",100],["crema",15],["queso-fresco",20]],esc:["tostada"]},
- {id:"sandwich-aguacate-huevo",n:"Sándwich de aguacate y huevo",t:"des",pub:1,ing:[["pan-integral",55.5],["aguacate",50],["huevo",100],["jitomate",50],["manzana",182]],esc:["pan-integral"]},
- {id:"tostadas-aguacate-huevo",n:"Tostadas de aguacate y huevo",t:"des",pub:1,ing:[["tostada",36],["aguacate",50],["huevo",100],["frijol-refrito",63],["naranja",131]],esc:["tostada"]},
+ {id:"sandwich-aguacate-huevo",n:"Sándwich de aguacate y huevo",t:"des",pub:1,pos:"manzana",ing:[["pan-integral",55.5],["aguacate",50],["huevo",100],["jitomate",50],["manzana",182]],esc:["pan-integral"]},
+ {id:"tostadas-aguacate-huevo",n:"Tostadas de aguacate y huevo",t:"des",pub:1,pos:"naranja",ing:[["tostada",36],["aguacate",50],["huevo",100],["frijol-refrito",63],["naranja",131]],esc:["tostada"]},
  {id:"cottage-papaya",n:"Queso cottage con papaya y almendras",t:"des",pub:1,ing:[["queso-cottage",200],["papaya",290],["almendras",12],["miel",7]],esc:[]},
- {id:"quesadillas-panela",n:"Quesadillas de maíz con panela",t:"des",pub:1,ing:[["tortilla-maiz",90],["queso-panela",60],["jitomate",50],["manzana",182]],esc:["tortilla-maiz"]},
+ {id:"quesadillas-panela",n:"Quesadillas de maíz con panela",t:"des",pub:1,pos:"manzana",ing:[["tortilla-maiz",90],["queso-panela",60],["jitomate",50],["manzana",182]],esc:["tortilla-maiz"]},
  {id:"tofu-revuelto",n:"Tofu revuelto a la mexicana",t:"des",pub:1,ing:[["tofu",150],["jitomate",60],["cebolla",30],["espinaca",30],["aceite",5],["tortilla-maiz",90],["frijol",86]],esc:["tortilla-maiz"]},
- {id:"huevo-papa",n:"Huevo con papa y melón",t:"des",pub:1,ing:[["huevo",100],["papa",150],["cebolla",30],["aceite",5],["tortilla-maiz",60],["melon",160]],esc:["papa", "tortilla-maiz"]},
+ {id:"huevo-papa",n:"Huevo con papa",t:"des",pub:1,pos:"melon",ing:[["huevo",100],["papa",150],["cebolla",30],["aceite",5],["tortilla-maiz",60],["melon",160]],esc:["papa", "tortilla-maiz"]},
  {id:"avena-proteina",n:"Avena con proteína y plátano",t:"des",pub:1,ing:[["avena",60],["leche-almendra",240],["proteina-polvo",31],["platano",118]],esc:["avena"]},
- {id:"tacos-jamon-frijol",n:"Tacos de jamón con frijol y aguacate",t:"des",pub:1,ing:[["tortilla-maiz",90],["frijol-refrito",126],["jamon-pavo",54],["aguacate",30],["papaya",145]],esc:["tortilla-maiz"]},
+ {id:"tacos-jamon-frijol",n:"Tacos de jamón con frijol y aguacate",t:"des",pub:1,pos:"papaya",ing:[["tortilla-maiz",90],["frijol-refrito",126],["jamon-pavo",54],["aguacate",30],["papaya",145]],esc:["tortilla-maiz"]},
  {id:"licuado-proteina-fresa",n:"Licuado de proteína con fresa y avena",t:"des",pub:1,ing:[["leche",240],["proteina-polvo",31],["fresa",150],["avena",40],["miel",7]],esc:["avena"]},
- {id:"tortillas-miel-platano",n:"Tortillas de maíz con miel, plátano y jamón",t:"pre",pub:1,ing:[["tortilla-maiz",60],["miel",14],["platano",118],["jamon-pavo",36]],esc:["tortilla-maiz"]},
+ {id:"tortillas-miel-platano",n:"Tacos de frijol con jamón",t:"pre",pub:1,pos:"platano",ing:[["tortilla-maiz",60],["frijol-refrito",63],["jamon-pavo",36],["platano",118]],esc:["tortilla-maiz"]},
  {id:"yogur-platano-miel",n:"Yogur griego con plátano y miel",t:"pre",pub:1,ing:[["yogur-griego",150],["platano",118],["miel",14]],esc:[]},
- {id:"tostadas-frijol-jamon",n:"Tostadas de frijol con jamón",t:"pre",pub:1,ing:[["tostada",36],["frijol-refrito",63],["jamon-pavo",36],["naranja",131]],esc:["tostada"]},
+ {id:"tostadas-frijol-jamon",n:"Tostadas de frijol con jamón",t:"pre",pub:1,pos:"naranja",ing:[["tostada",36],["frijol-refrito",63],["jamon-pavo",36],["naranja",131]],esc:["tostada"]},
  {id:"avena-rapida",n:"Avena rápida con manzana",t:"pre",pub:1,ing:[["avena",40],["leche",240],["miel",7],["manzana",182]],esc:["avena"]},
  {id:"yogur-manzana-nuez",n:"Yogur griego con manzana y nuez",t:"pre",pub:1,ing:[["yogur-griego",150],["manzana",182],["nueces",7],["miel",7]],esc:[]},
- {id:"sandwich-pavo",n:"Sándwich de pavo con naranja",t:"pre",pub:1,ing:[["pan-integral",55.5],["jamon-pavo",54],["jitomate",30],["naranja",131]],esc:["pan-integral"]},
+ {id:"sandwich-pavo",n:"Sándwich de pavo",t:"pre",pub:1,pos:"naranja",ing:[["pan-integral",55.5],["jamon-pavo",54],["jitomate",30],["naranja",131]],esc:["pan-integral"]},
  {id:"camote-yogur",n:"Camote con miel y yogur",t:"pre",pub:1,ing:[["camote",200],["miel",14],["yogur-griego",150]],esc:["camote"]},
  {id:"licuado-soya-platano",n:"Licuado de soya con plátano y avena",t:"pre",pub:1,ing:[["leche-soya",243],["platano",118],["avena",30]],esc:["avena"]},
  {id:"tortilla-cacahuate",n:"Tortilla con crema de cacahuate y plátano",t:"pre",pub:1,ing:[["tortilla-harina",51],["crema-cacahuate",16],["platano",118]],esc:["tortilla-harina"]},
- {id:"esquite",n:"Esquite con manzana",t:"pre",pub:1,ing:[["elote",200],["queso-fresco",15],["crema",12],["chile-polvo",1],["manzana",182]],esc:["elote"]},
+ {id:"esquite",n:"Esquite",t:"pre",pub:1,pos:"manzana",ing:[["elote",200],["queso-fresco",15],["crema",12],["chile-polvo",1],["manzana",182]],esc:["elote"]},
  {id:"cottage-pina",n:"Queso cottage con piña",t:"pre",pub:1,ing:[["queso-cottage",150],["pina",165],["miel",7]],esc:[]},
- {id:"papa-jamon",n:"Papa con jamón y plátano",t:"pre",pub:1,ing:[["papa",200],["jamon-pavo",54],["jitomate",50],["platano",118]],esc:["papa"]},
+ {id:"papa-jamon",n:"Papa con jamón",t:"pre",pub:1,pos:"platano",ing:[["papa",200],["jamon-pavo",54],["jitomate",50],["platano",118]],esc:["papa"]},
  {id:"tacos-pollo-frijol",n:"Tacos de pollo con frijol",t:"fuerte",pub:1,ing:[["pechuga",90],["frijol",86],["tortilla-maiz",150],["cebolla",30],["jitomate",60],["aceite",5],["aguacate",30]],esc:["tortilla-maiz"]},
  {id:"tacos-bistec-papa",n:"Tacos de bistec con papa",t:"fuerte",pub:1,ing:[["bistec",90],["papa",200],["tortilla-maiz",120],["cebolla",30],["aceite",9]],esc:["papa", "tortilla-maiz"]},
  {id:"fajitas-pollo",n:"Fajitas de pollo con frijoles",t:"fuerte",pub:1,ing:[["pechuga",100],["pimiento",120],["cebolla",60],["aceite",9],["tortilla-harina",102],["frijol",86]],esc:["tortilla-harina"]},
@@ -2595,7 +2598,7 @@ var PLAT=[
  {id:"res-brocoli",n:"Res con brócoli y arroz",t:"fuerte",pub:1,ing:[["bistec",110],["brocoli",150],["salsa-soya",16],["maicena",5],["aceite",9],["arroz",100]],esc:["arroz"]},
  {id:"tacos-picadillo",n:"Tacos de picadillo",t:"fuerte",pub:1,ing:[["res-molida",100],["papa",100],["zanahoria",61],["jitomate",60],["tortilla-maiz",120],["aceite",5]],esc:["tortilla-maiz", "papa"]},
  {id:"torta-pollo",n:"Torta de pollo",t:"fuerte",pub:1,ing:[["bolillo",120],["pollo-cocido",90],["frijol-refrito",63],["aguacate",30],["jitomate",50],["queso-panela",30]],esc:["bolillo"]},
- {id:"sandwich-atun",n:"Sándwich de atún con manzana",t:"fuerte",pub:1,ing:[["pan-integral",83.2],["atun",100],["yogur-griego",30],["pepino",50],["jitomate",50],["manzana",182]],esc:["pan-integral"]},
+ {id:"sandwich-atun",n:"Sándwich de atún",t:"fuerte",pub:1,pos:"manzana",ing:[["pan-integral",83.2],["atun",100],["yogur-griego",30],["pepino",50],["jitomate",50],["manzana",182]],esc:["pan-integral"]},
  {id:"ensalada-atun-papa",n:"Ensalada de atún con papa y ejotes",t:"fuerte",pub:1,ing:[["atun",100],["papa",300],["ejote",100],["zanahoria",61],["aceite",9],["tostada",24]],esc:["papa", "tostada"]},
  {id:"omelette-cena",n:"Omelette de champiñón con frijoles",t:"fuerte",pub:1,ing:[["huevo",150],["clara",99],["champinon",70],["espinaca",40],["queso-panela",30],["aceite",5],["pan-integral",55.5],["frijol",86]],esc:["pan-integral"]},
  {id:"huevos-rancheros",n:"Huevos rancheros",t:"fuerte",pub:1,ing:[["huevo",150],["tortilla-maiz",90],["jitomate",100],["cebolla",20],["frijol-refrito",126],["aceite",9],["queso-fresco",20]],esc:["tortilla-maiz"]},
@@ -2841,7 +2844,7 @@ function genDieta(o,BP){
   function fac(A,fp,fo){return GF[A.g]?1:GP[A.g]?fp:fo;}
   function parte(pls){var t={pk:0,pp:0,ok:0,op:0,fk:0,fpp:0};pls.forEach(function(pl){if(pl)pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]/100;
     if(GF[A.g]){t.fk+=A.k*g;t.fpp+=A.p*g;}else if(GP[A.g]){t.pk+=A.k*g;t.pp+=A.p*g;}else{t.ok+=A.k*g;t.op+=A.p*g;}});});return t;}
-  function plato(pl,fp,fo){if(!pl)return null;var r={id:pl.id,n:pl.n,ing:[],k:0,p:0,l:0,h:0};
+  function plato(pl,fp,fo){if(!pl)return null;var r={id:pl.id,n:pl.n,ing:[],k:0,p:0,l:0,h:0};if(pl.pos)r.pos=pl.pos;
     pl.ing.forEach(function(x){var A=BP.ALIM[x[0]],g=x[1]*fac(A,fp,fo);
       g=g>=20?Math.round(g/5)*5:Math.round(g);r.ing.push([x[0],g]);
       ["k","p","l","h"].forEach(function(c){r[c]+=A[c]*g/100;});
@@ -3305,7 +3308,11 @@ if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI
     var MS=D.menus.filter(function(m){return m&&okC(m.des)&&okC(m.com)&&okC(m.cen)&&(m.pre==null||okC(m.pre));}).slice(0,2);
     var cero={t:"Sin plan",d:"",k:0,p:0,h:0,l:0};
     function cant(y){return y[0]==="proteina-polvo"?(Math.round(y[1]/31*2)/2)+" scoop":Math.round(y[1])+" g de "+ALIM[y[0]].n.charAt(0).toLowerCase()+ALIM[y[0]].n.slice(1);}
-    function plato(x){if(!x)return null;var r={t:x.n,d:x.ing.map(cant).join(", ")+".",k:+x.k||0,p:+x.p||0,h:+x.h||0,l:+x.l||0,ing:x.ing};return r;}
+    /* 19 dic 2026: nombre y fruta de postre (pos) salen del banco actual por id (si lleva los mismos alimentos), para que los planes ya guardados
+       también se arreglen (antes: "Esquite con manzana" con la manzana revuelta). La fruta de postre va al final, aparte. */
+    function plato(x){if(!x)return null;var B=typeof PLAT!=="undefined"&&typeof x.id==="string"?PLAT.filter(function(q){return q.id===x.id&&q.ing.length===x.ing.length&&q.ing.every(function(y){return x.ing.some(function(z){return z[0]===y[0];});});})[0]:null,
+      n=B?B.n:x.n,po=B?B.pos:x.pos,dentro=x.ing.filter(function(y){return y[0]!==po;}),fuera=x.ing.filter(function(y){return y[0]===po;});
+      var r={t:n,d:dentro.map(cant).join(", ")+"."+(fuera.length?" De postre: "+fuera.map(cant).join(", ")+".":""),k:+x.k||0,p:+x.p||0,h:+x.h||0,l:+x.l||0,ing:x.ing};return r;}
     function shop(L,n){var g={},o=[];L.forEach(function(x){x[0].ing.forEach(function(y){var A=ALIM[y[0]],c=GN[A.g]||"Otros",q=y[1]*x[1];
       if(!g[c]){g[c]={};o.push(c);}g[c][A.n]=(g[c][A.n]||0)+q;});});
       return o.map(function(c){return [c,Object.keys(g[c]).map(function(nm){var q=g[c][nm];return nm.indexOf("scoop")>=0?[nm,Math.round(q/31),"scoop"]:[nm,q>=1000?Math.round(q/100)/10:Math.round(q/10)*10,q>=1000?"kg":"g"];})];});}
@@ -6249,7 +6256,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.19-a94591";
+var APPV="2026.12.19-944584";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
