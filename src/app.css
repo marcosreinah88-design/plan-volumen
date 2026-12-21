@@ -3214,3 +3214,53 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .rsfire span{font-size:.9rem;font-weight:600;line-height:1.25}
 #pgdias .fztop .fzbig b{font-size:1.9rem}
 @media (prefers-reduced-motion: reduce){.rsgm,.rsbr b,.rsdb i b,.rsd{transition:none}}
+/* ===== Cuerpo visual (21 dic 2026, src/cuerpo.js, pedido por Marcos: "así como mejoraste fuerza"). Mismo lenguaje que Fuerza visual:
+   tarjetas redondas, iconos a color, un número grande, poco texto; lo técnico plegado en "Ver todos los datos". ===== */
+#pgcm,#pgtan{gap:12px}
+.cuhero{display:flex;align-items:center;gap:14px;background:var(--surface2);border:1px solid var(--line);border-top:4px solid var(--ok);border-radius:20px;padding:14px}
+.cuhero>.fi{width:58px;height:58px;flex:none}
+.cuhero>div{display:grid;justify-items:start;gap:2px;min-width:0}
+.cuhero span{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cuhero b{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1}
+.cuhero b small,.cubox b small{font-family:var(--body);font-size:.9rem;font-weight:700;color:var(--muted)}
+.cuhero em,.cubox em{font-style:normal;font-size:.78rem;color:var(--muted)}
+.cuduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cubox{display:grid;justify-items:start;gap:1px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.cubox>.fi{width:30px;height:30px;margin-bottom:4px}
+.cubox>span{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.cubox b{font-family:var(--display);font-weight:800;font-size:2rem;line-height:1.05}
+.cubox.vacio{opacity:.6}
+.cuchip{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:3px 9px 3px 4px;font-size:.8rem;font-weight:800;margin:3px 0 1px;background:var(--surface);border:1px solid var(--line)}
+.cuchip .fi{width:16px;height:16px}
+.cuchip.up{color:var(--ok);background:var(--ok-soft);border-color:transparent}
+.cuchip.dn{color:var(--warn);background:var(--warn-soft);border-color:transparent}
+.cuchip.eq{color:var(--gym);background:var(--gym-soft);border-color:transparent}
+.cumeta{display:grid;gap:12px}
+.cumr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center}
+.cumr>.fi{width:28px;height:28px}
+.cumt{display:grid;gap:5px;min-width:0}
+.cumh{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.cumh b{font-size:.92rem}
+.cumh span{display:inline-flex;align-items:center;gap:4px;font-size:.8rem;color:var(--muted);font-weight:600}
+.cumh span .fi{width:16px;height:16px}
+.cumr.ok .cumh span{color:var(--ok)}
+.cumb{height:14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.cumb i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--gym),var(--ok));transition:width .5s ease}
+.cumf{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+.cucd{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:.88rem}
+.cucd>.fi{width:26px;height:26px;flex:none}
+.cucd b{font-family:var(--display);font-weight:800;font-size:1.2rem}
+.cucd .btn{margin-left:auto}
+.cucd.hoy{border-color:var(--diet);background:var(--diet-soft)}
+.cuver{display:flex;gap:10px;align-items:center;margin:0;border-radius:14px;padding:10px 12px;font-size:.88rem;line-height:1.35}
+.cuver>.fi{width:28px;height:28px;flex:none}
+.cuver.ok{background:var(--ok-soft)}.cuver.dn{background:var(--warn-soft)}.cuver.eq{background:var(--gym-soft)}
+.cuojo{margin:0}
+.cuojo>.fi{width:20px;height:20px}
+.cubars{height:150px}
+.cubars .fzb{cursor:default}
+.cucomo{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cucomo li{display:flex;gap:10px;align-items:flex-start;font-size:.86rem;line-height:1.35}
+.cucomo .fi{width:24px;height:24px;flex:none}
+.cusel button{border-radius:999px}
+@media (prefers-reduced-motion: reduce){.cumb i{transition:none}}
