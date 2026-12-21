@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-47nTKc488r5ViKsQwD/endFugISgyfOFai+rwo3OGB0=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-MjPPmTQsCBv+xwWHdt6Ro1hshdqv8uGmI/a4ca/fF6o=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -3145,6 +3145,8 @@ details.fzmas>summary .fi{width:20px;height:20px}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--vj:#0B8F86;--vj-soft:rgba(11,143,134,.12);--vj-sand:#A86A00;--vj-on:#FFFFFF}}
 :root[data-theme="light"]{--vj:#0B8F86;--vj-soft:rgba(11,143,134,.12);--vj-sand:#A86A00;--vj-on:#FFFFFF}
 .vjc{display:grid;gap:14px;border-color:var(--vj)}
+/* sin viaje la tarjeta queda escondida: display:grid le ganaba a hidden y se veía una caja vacía (20 dic 2026) */
+.vjc[hidden]{display:none}
 .vjban{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px;background:linear-gradient(135deg,var(--vj-soft),rgba(242,200,121,.14))}
 .vjban>svg{width:46px;height:46px;flex:none}
 .vjban b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;text-transform:uppercase;line-height:1}
@@ -3198,6 +3200,33 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .vjsets button svg{width:26px;height:26px}
 .vjsets button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.vjsets button{transition:none}}
+
+/* ---------- HOY: tarjeta del día simple (20 dic 2026) ----------
+   El día en una línea, un solo aviso y dos fichas grandes con anillo (Entreno y Comida). Tocar una ficha abre el selector. */
+.hzh{display:flex;align-items:center;gap:8px;min-width:0}
+.hzh>b{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:.01em}
+.hzh>span{color:var(--muted);font-size:.85rem;font-weight:600}
+.hzav{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.hzav i{width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.hzav svg{width:15px;height:15px;fill:none;stroke:var(--tc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hzg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hzt{appearance:none;position:relative;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:14px 8px 12px;color:var(--fg);font-family:inherit;cursor:pointer;min-width:0}
+.hzt[data-chg]{border-color:color-mix(in srgb,var(--gym) 55%,var(--line))}
+.hzr{position:relative;width:64px;height:64px;display:grid;place-items:center}
+.hzr>svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hzr circle{fill:none;stroke-width:5}
+.hzr .trk{stroke:var(--line)}
+.hzr .val{stroke:var(--rc);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.hzr>svg+svg{width:26px;height:26px;fill:none;stroke:var(--rc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hztx{display:grid;gap:2px;min-width:0;width:100%}
+.hztx b{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hztx>span{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.hztx small{display:block;font-size:.72rem;color:var(--faint)}
+.hzv{position:absolute;top:9px;right:9px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;opacity:.45}
+.hzt[aria-expanded="true"] .hzv{transform:rotate(180deg)}
+.hzg.fxall{animation:fxall .6s cubic-bezier(.2,.8,.2,1)}
+.ro .hzt{pointer-events:none}.ro .hzv{display:none}
+@media (prefers-reduced-motion: reduce){.hzr .val{transition:none}}
 /* agua deslizando la barra (21 dic 2026): bolita con gota y flechas sobre la barra, globito con los ml mientras arrastras y marcas de litros abajo */
 .wsd{position:relative;padding:6px 15px 0;touch-action:pan-y;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 .wsdt{position:relative}
@@ -5562,38 +5591,57 @@ function setRing(id,p,big,unit,label,sub){
 }
 function relName(d){var x=ddiff(d,TODAY);return x===0?"Hoy":x===1?"Mañana":x===-1?"Ayer":"";}
 
+/* rediseño 20 dic 2026 (pedido de Marcos: "mucha información y ruido visual"): la tarjeta del día queda en
+   una línea con el día y un solo aviso, y dos fichas grandes con anillo: Entreno y Comida. Tocar una ficha abre
+   el mismo selector de rutina o de menú de antes. La fecha grande se quitó porque la fila de la semana ya la enseña. */
+var HZI={pesa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
+  luna:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  plato:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17a8.5 8.5 0 0 1-17 0zM8 8.5V6M12 8.5V5M16 8.5V6"/></svg>',
+  mal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2.5"/><path d="M9 7.5V5.5h6v2"/></svg>',
+  flecha:'<svg class="hzv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>'};
+function hzRing(p,c,ic){var o=(150.8*(1-Math.max(0,Math.min(1,p)))).toFixed(1);
+  return '<span class="hzr" style="--rc:'+c+'"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="trk" cx="28" cy="28" r="24"/><circle class="val" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="'+o+'"/></svg>'+ic+'</span>';}
 function renderHero(){
-  var d=selDay,k=KEYS[d.getDay()],DY=DAYS[d.getDay()],V=DV(d),mi=dayMenu(d),M=V.MENUS[mi],bi=blockInfo(d),rel=relName(d),wm=V.weekMenu(d),chg=mi!==wm;
+  var d=selDay,k=KEYS[d.getDay()],DY=DAYS[d.getDay()],V=DV(d),mi=dayMenu(d),M=V.MENUS[mi],rel=relName(d),wm=V.weekMenu(d),chg=mi!==wm;
   var md=modeOf(d),rk=dayRK(d),pk=rk||(md==="sup"?null:(md==="ocu"&&OCU.indexOf(k)<0?null:(GD[k]?k:null)));
-  var gymTag=rk?'<span class="tag" style="--tc:var(--gym)"><i></i>'+GD[rk].t+' <small class="chg">cambiada</small></span>':md==="sup"?'<span class="tag" style="--tc:var(--gym)"><i></i>Supervivencia · 2–3 sesiones cortas</span>':pk?'<span class="tag" style="--tc:var(--gym)"><i></i>'+GD[k].t+' · '+gymT(d,k)+(md==="ocu"?' · 2 series':'')+'</span>':'<span class="tag" style="--tc:var(--muted)"><i></i>Descanso'+(md==="ocu"&&GD[k]?' · semana ocupada':'')+'</span>';
-  if(gymClosed(d))gymTag='<span class="tag" style="--tc:var(--muted)"><i></i>Gimnasio cerrado</span>';
-  if(NORUT)gymTag='<span class="tag" style="--tc:var(--muted)"><i></i>Rutina en pausa · falta visto bueno médico</span>';
-  var vt=vacOn(d)?'<span class="tag" style="--tc:var(--ok)"><i></i>Vacaciones · hasta el '+(function(f){return f.getDate()+' '+MES3[f.getMonth()];})(fromIso(vacR().f))+'</span>':'';
-  if(fwk(d))vt+='<span class="tag" style="--tc:var(--gym)"><i></i>Vista previa · se marca cuando llegue el día</span>';
-  var pzd=pzOf(d);if(pzd&&pzd.vj){vt='<span class="tag" style="--tc:var(--vj)"><i></i>Modo viaje · '+pzTx(pzd)+'</span>'+vt;if(vjDia(d))gymTag='<span class="tag" style="--tc:var(--vj)"><i></i>'+esc(vjRut(d).t)+' de viaje · 20 min</span>';}
-  else if(pzd)vt='<span class="tag" style="--tc:var(--muted)"><i></i>Pausa · '+esc(pzd.t.toLowerCase())+' ('+pzTx(pzd)+')</span>'+vt;
+  /* ficha de entreno: qué toca, en pocas palabras */
+  var gt,gs="",gi=HZI.pesa,gc="var(--gym)",rest=false;
+  if(NORUT){gt="En pausa";gs="Falta el visto bueno médico";gi=HZI.luna;gc="var(--muted)";rest=true;}
+  else if(gymClosed(d)){gt="Gym cerrado";gs="No cuenta en tu racha";gi=HZI.luna;gc="var(--muted)";rest=true;}
+  else if(vjDia(d)){gt=vjRut(d).t;gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
+  else if(rk){gt=GD[rk].t;gs="Cambiada";}
+  else if(md==="sup"){gt="Sesión corta";gs="30–40 min";}
+  else if(pk){gt=GD[k].t;gs=gymT(d,k)+(md==="ocu"?' · 2 series':'');}
+  else{gt="Descanso";gs="Día libre";gi=HZI.luna;gc="var(--muted)";rest=true;}
+  /* un solo aviso arriba, el más importante; "vista previa" ya lo dice la fila de la semana */
+  var pzd=pzOf(d),av="";
+  if(pzd&&pzd.vj)av='<span class="hzav" style="--tc:var(--vj)">'+HZI.mal+'De viaje</span>';
+  else if(pzd)av='<span class="hzav" style="--tc:var(--muted)"><i></i>Pausa</span>';
+  else if(vacOn(d))av='<span class="hzav" style="--tc:var(--ok)"><i></i>Vacaciones</span>';
+  var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+esc(t)+'</b><span id="'+id+'">'+esc(sub)+'</span></span>'+HZI.flecha+'</button>';};
+  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+esc(gt)+'</b><span id="hzgs">'+esc(gs)+'</span></span></div>':
+    tile(' data-rpick'+(rk?' data-chg':''),rpick,hzRing(0,gc,gi),gt,gs,"hzgs");
+  var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),'Menú '+V.lab(mi),'','hzfs');
   $("hero").style.setProperty("--dc",dcol(k));
-  $("hero").innerHTML='<div class="hero-top"><div class="bigdate"><span class="n">'+d.getDate()+'</span><div class="w"><b>'+DY.n+'</b><span>'+MES[d.getMonth()]+' '+d.getFullYear()+(rel?' · '+rel:'')+'</span></div></div></div>'+
-    '<div class="hero-tags">'+(NORUT?gymTag:gymTag.replace('<span class="tag"','<button type="button" class="tag mtag'+(rk?' chg':'')+'" data-rpick aria-expanded="'+rpick+'"').replace(/<\/span>$/,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>'))+
-    (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+x+'" aria-pressed="'+(x===pk)+'"><b>'+GD[x].t+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':DAYS[KEYS.indexOf(x)].n)+'</span></button>';}).join("")+'</div></div>':'')+'<button type="button" class="tag mtag'+(chg?' chg':'')+'" data-mpick style="--tc:var(--food)" aria-expanded="'+mpick+'"><i></i>Menú '+V.lab(mi)+' · '+M.n+(chg?' <small>cambiado</small>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>'+
-    (mpick?'<div class="mpick"><p class="small muted">¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+V.lab(wm)+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+V.lab(i)+(i===wm?' <em>toca</em>':'')+'</b><span>'+X.n+'</span></button>';}).join("")+'</div></div>':'')+
-    vt+'<div class="dsum" id="dsum"></div>';
+  $("hero").innerHTML='<div class="hzh"><b>'+esc(DY.n+' '+d.getDate())+'</b><span>'+esc(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
+    '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
+    (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+esc(x)+'" aria-pressed="'+(x===pk)+'"><b>'+esc(GD[x].t)+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':esc(DAYS[KEYS.indexOf(x)].n))+'</span></button>';}).join("")+'</div></div>':'')+
+    (mpick?'<div class="mpick"><p class="small muted">'+esc(M.n)+'. ¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+esc(V.lab(wm))+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+esc(V.lab(i))+(i===wm?' <em>toca</em>':'')+'</b><span>'+esc(X.n)+'</span></button>';}).join("")+'</div></div>':'');
   updRings();
 }
 function updRings(){
-  var d=selDay,k=KEYS[d.getDay()],m=mealsDone(d),tot=planTotal(d),ds=doneSets(d);
-  var gl=dayGoal(d),el=$("dsum");
-  /* rediseño 14 dic 2026: en vez de 3 anillos, una línea con barras chicas */
-  if(el){var bar=function(p,c){return '<i class="db"><i style="width:'+Math.min(100,Math.max(0,p*100))+'%;background:'+c+'"></i></i>';};
-    /* 15 dic 2026: la unidad va en la etiqueta y el número en una sola línea, para que las 3 barras queden a la misma altura */
-    el.innerHTML=(SN?'<div><span>Comidas</span><b>'+m.n+'<small>/'+m.of+'</small></b>'+bar(m.of?m.n/m.of:0,"var(--ok)")+'</div>':
-      '<div><span>Comida · kcal</span><b>'+fmt.format(m.kc)+'<small>/'+fmt.format(gl.k)+'</small></b>'+bar(m.kc/gl.k,"var(--ok)")+'</div>'+
-      '<div><span>Proteína · g</span><b>'+m.p+'<small>/'+gl.p+'</small></b>'+bar(m.p/gl.p,"var(--ok)")+'</div>')+
-      '<div><span>Entreno · series</span><b>'+(tot?ds+'<small>/'+tot+'</small>':gymClosed(d)?'<small>gym cerrado</small>':'<small>descanso</small>')+'</b>'+bar(tot?ds/tot:0,"var(--gym)")+'</div>';return;}
-  setRing("rk",m.kc/gl.k,fmt.format(m.kc),"kcal","Calorías","de "+fmt.format(gl.k));
-  setRing("rp",m.p/gl.p,m.p,"g prot","Proteína","de "+gl.p+" g");
-  if(tot)setRing("rs",ds/tot,ds,"series","Entreno","de "+tot);
-  else if(gymClosed(d))setRing("rs",0,"—","cerrado","Entreno","gimnasio cerrado");else setRing("rs",0,"—","descanso","Entreno","día libre");
+  var d=selDay,m=mealsDone(d),tot=planTotal(d),ds=doneSets(d),gl=dayGoal(d),g=$("dsum");if(!g)return;
+  var set=function(t,p,sub,lab){var r=t.querySelector(".val");if(r)r.setAttribute("stroke-dashoffset",(150.8*(1-Math.max(0,Math.min(1,p)))).toFixed(1));
+    var s=t.querySelector(".hztx>span");if(s&&sub!=null)s.innerHTML=sub;t.setAttribute("aria-label",lab);};
+  var T=g.querySelectorAll(".hzt");if(T.length<2)return;
+  var gt=T[0].querySelector("b").textContent;
+  /* sin series marcadas se queda la hora del gym; ya empezado, cuántas van */
+  if(tot)set(T[0],ds/tot,ds?ds+' de '+tot+' series':null,"Entreno: "+gt+", "+ds+" de "+tot+" series");
+  else set(T[0],0,null,"Entreno: "+gt);
+  var mt=T[1].querySelector("b").textContent;
+  if(SN)set(T[1],m.of?m.n/m.of:0,m.n+' de '+m.of+' comidas',"Comida: "+mt+", "+m.n+" de "+m.of+" comidas");
+  else set(T[1],m.kc/gl.k,fmt.format(m.kc)+' de '+fmt.format(gl.k)+' kcal<small>Proteína '+m.p+' de '+gl.p+' g</small>',
+    "Comida: "+mt+", "+fmt.format(m.kc)+" de "+fmt.format(gl.k)+" calorías y "+m.p+" de "+gl.p+" gramos de proteína");
 }
 /* ===== semanas pasadas: se pueden ver, no editar ===== */
 function locked(d){return ddiff(d,mondayOf(TODAY))<0;}
@@ -8018,7 +8066,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.21-33dc22";
+var APPV="2026.12.21-dd2ffa";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
