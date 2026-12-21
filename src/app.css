@@ -3059,6 +3059,8 @@ details.fzmas>summary .fi{width:20px;height:20px}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--vj:#0B8F86;--vj-soft:rgba(11,143,134,.12);--vj-sand:#A86A00;--vj-on:#FFFFFF}}
 :root[data-theme="light"]{--vj:#0B8F86;--vj-soft:rgba(11,143,134,.12);--vj-sand:#A86A00;--vj-on:#FFFFFF}
 .vjc{display:grid;gap:14px;border-color:var(--vj)}
+/* sin viaje la tarjeta queda escondida: display:grid le ganaba a hidden y se veía una caja vacía (20 dic 2026) */
+.vjc[hidden]{display:none}
 .vjban{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px;background:linear-gradient(135deg,var(--vj-soft),rgba(242,200,121,.14))}
 .vjban>svg{width:46px;height:46px;flex:none}
 .vjban b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;text-transform:uppercase;line-height:1}
@@ -3112,3 +3114,30 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .vjsets button svg{width:26px;height:26px}
 .vjsets button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.vjsets button{transition:none}}
+
+/* ---------- HOY: tarjeta del día simple (20 dic 2026) ----------
+   El día en una línea, un solo aviso y dos fichas grandes con anillo (Entreno y Comida). Tocar una ficha abre el selector. */
+.hzh{display:flex;align-items:center;gap:8px;min-width:0}
+.hzh>b{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1;letter-spacing:.01em}
+.hzh>span{color:var(--muted);font-size:.85rem;font-weight:600}
+.hzav{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:600;padding:5px 10px;border-radius:999px;background:var(--surface2);border:1px solid var(--line);white-space:nowrap}
+.hzav i{width:7px;height:7px;border-radius:50%;background:var(--tc)}
+.hzav svg{width:15px;height:15px;fill:none;stroke:var(--tc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hzg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.hzt{appearance:none;position:relative;display:grid;justify-items:center;align-content:start;gap:8px;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:18px;padding:14px 8px 12px;color:var(--fg);font-family:inherit;cursor:pointer;min-width:0}
+.hzt[data-chg]{border-color:color-mix(in srgb,var(--gym) 55%,var(--line))}
+.hzr{position:relative;width:64px;height:64px;display:grid;place-items:center}
+.hzr>svg:first-child{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.hzr circle{fill:none;stroke-width:5}
+.hzr .trk{stroke:var(--line)}
+.hzr .val{stroke:var(--rc);stroke-linecap:round;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.hzr>svg+svg{width:26px;height:26px;fill:none;stroke:var(--rc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hztx{display:grid;gap:2px;min-width:0;width:100%}
+.hztx b{font-family:var(--display);font-weight:800;font-size:1.4rem;line-height:1.05;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hztx>span{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.hztx small{display:block;font-size:.72rem;color:var(--faint)}
+.hzv{position:absolute;top:9px;right:9px;width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;opacity:.45}
+.hzt[aria-expanded="true"] .hzv{transform:rotate(180deg)}
+.hzg.fxall{animation:fxall .6s cubic-bezier(.2,.8,.2,1)}
+.ro .hzt{pointer-events:none}.ro .hzv{display:none}
+@media (prefers-reduced-motion: reduce){.hzr .val{transition:none}}

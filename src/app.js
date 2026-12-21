@@ -579,38 +579,57 @@ function setRing(id,p,big,unit,label,sub){
 }
 function relName(d){var x=ddiff(d,TODAY);return x===0?"Hoy":x===1?"Mañana":x===-1?"Ayer":"";}
 
+/* rediseño 20 dic 2026 (pedido de Marcos: "mucha información y ruido visual"): la tarjeta del día queda en
+   una línea con el día y un solo aviso, y dos fichas grandes con anillo: Entreno y Comida. Tocar una ficha abre
+   el mismo selector de rutina o de menú de antes. La fecha grande se quitó porque la fila de la semana ya la enseña. */
+var HZI={pesa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>',
+  luna:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',
+  plato:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12h17a8.5 8.5 0 0 1-17 0zM8 8.5V6M12 8.5V5M16 8.5V6"/></svg>',
+  mal:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7.5" width="16" height="12" rx="2.5"/><path d="M9 7.5V5.5h6v2"/></svg>',
+  flecha:'<svg class="hzv" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>'};
+function hzRing(p,c,ic){var o=(150.8*(1-Math.max(0,Math.min(1,p)))).toFixed(1);
+  return '<span class="hzr" style="--rc:'+c+'"><svg viewBox="0 0 56 56" aria-hidden="true"><circle class="trk" cx="28" cy="28" r="24"/><circle class="val" cx="28" cy="28" r="24" stroke-dasharray="150.8" stroke-dashoffset="'+o+'"/></svg>'+ic+'</span>';}
 function renderHero(){
-  var d=selDay,k=KEYS[d.getDay()],DY=DAYS[d.getDay()],V=DV(d),mi=dayMenu(d),M=V.MENUS[mi],bi=blockInfo(d),rel=relName(d),wm=V.weekMenu(d),chg=mi!==wm;
+  var d=selDay,k=KEYS[d.getDay()],DY=DAYS[d.getDay()],V=DV(d),mi=dayMenu(d),M=V.MENUS[mi],rel=relName(d),wm=V.weekMenu(d),chg=mi!==wm;
   var md=modeOf(d),rk=dayRK(d),pk=rk||(md==="sup"?null:(md==="ocu"&&OCU.indexOf(k)<0?null:(GD[k]?k:null)));
-  var gymTag=rk?'<span class="tag" style="--tc:var(--gym)"><i></i>'+GD[rk].t+' <small class="chg">cambiada</small></span>':md==="sup"?'<span class="tag" style="--tc:var(--gym)"><i></i>Supervivencia · 2–3 sesiones cortas</span>':pk?'<span class="tag" style="--tc:var(--gym)"><i></i>'+GD[k].t+' · '+gymT(d,k)+(md==="ocu"?' · 2 series':'')+'</span>':'<span class="tag" style="--tc:var(--muted)"><i></i>Descanso'+(md==="ocu"&&GD[k]?' · semana ocupada':'')+'</span>';
-  if(gymClosed(d))gymTag='<span class="tag" style="--tc:var(--muted)"><i></i>Gimnasio cerrado</span>';
-  if(NORUT)gymTag='<span class="tag" style="--tc:var(--muted)"><i></i>Rutina en pausa · falta visto bueno médico</span>';
-  var vt=vacOn(d)?'<span class="tag" style="--tc:var(--ok)"><i></i>Vacaciones · hasta el '+(function(f){return f.getDate()+' '+MES3[f.getMonth()];})(fromIso(vacR().f))+'</span>':'';
-  if(fwk(d))vt+='<span class="tag" style="--tc:var(--gym)"><i></i>Vista previa · se marca cuando llegue el día</span>';
-  var pzd=pzOf(d);if(pzd&&pzd.vj){vt='<span class="tag" style="--tc:var(--vj)"><i></i>Modo viaje · '+pzTx(pzd)+'</span>'+vt;if(vjDia(d))gymTag='<span class="tag" style="--tc:var(--vj)"><i></i>'+esc(vjRut(d).t)+' de viaje · 20 min</span>';}
-  else if(pzd)vt='<span class="tag" style="--tc:var(--muted)"><i></i>Pausa · '+esc(pzd.t.toLowerCase())+' ('+pzTx(pzd)+')</span>'+vt;
+  /* ficha de entreno: qué toca, en pocas palabras */
+  var gt,gs="",gi=HZI.pesa,gc="var(--gym)",rest=false;
+  if(NORUT){gt="En pausa";gs="Falta el visto bueno médico";gi=HZI.luna;gc="var(--muted)";rest=true;}
+  else if(gymClosed(d)){gt="Gym cerrado";gs="No cuenta en tu racha";gi=HZI.luna;gc="var(--muted)";rest=true;}
+  else if(vjDia(d)){gt=esc(vjRut(d).t);gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
+  else if(rk){gt=GD[rk].t;gs="Cambiada";}
+  else if(md==="sup"){gt="Sesión corta";gs="30–40 min";}
+  else if(pk){gt=GD[k].t;gs=gymT(d,k)+(md==="ocu"?' · 2 series':'');}
+  else{gt="Descanso";gs="Día libre";gi=HZI.luna;gc="var(--muted)";rest=true;}
+  /* un solo aviso arriba, el más importante; "vista previa" ya lo dice la fila de la semana */
+  var pzd=pzOf(d),av="";
+  if(pzd&&pzd.vj)av='<span class="hzav" style="--tc:var(--vj)">'+HZI.mal+'De viaje</span>';
+  else if(pzd)av='<span class="hzav" style="--tc:var(--muted)"><i></i>Pausa</span>';
+  else if(vacOn(d))av='<span class="hzav" style="--tc:var(--ok)"><i></i>Vacaciones</span>';
+  var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+t+'</b><span id="'+id+'">'+sub+'</span></span>'+HZI.flecha+'</button>';};
+  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+gt+'</b><span id="hzgs">'+gs+'</span></span></div>':
+    tile(' data-rpick'+(rk?' data-chg':''),rpick,hzRing(0,gc,gi),gt,gs,"hzgs");
+  var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),'Menú '+V.lab(mi),'','hzfs');
   $("hero").style.setProperty("--dc",dcol(k));
-  $("hero").innerHTML='<div class="hero-top"><div class="bigdate"><span class="n">'+d.getDate()+'</span><div class="w"><b>'+DY.n+'</b><span>'+MES[d.getMonth()]+' '+d.getFullYear()+(rel?' · '+rel:'')+'</span></div></div></div>'+
-    '<div class="hero-tags">'+(NORUT?gymTag:gymTag.replace('<span class="tag"','<button type="button" class="tag mtag'+(rk?' chg':'')+'" data-rpick aria-expanded="'+rpick+'"').replace(/<\/span>$/,'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>'))+
-    (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+x+'" aria-pressed="'+(x===pk)+'"><b>'+GD[x].t+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':DAYS[KEYS.indexOf(x)].n)+'</span></button>';}).join("")+'</div></div>':'')+'<button type="button" class="tag mtag'+(chg?' chg':'')+'" data-mpick style="--tc:var(--food)" aria-expanded="'+mpick+'"><i></i>Menú '+V.lab(mi)+' · '+M.n+(chg?' <small>cambiado</small>':'')+'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>'+
-    (mpick?'<div class="mpick"><p class="small muted">¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+V.lab(wm)+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+V.lab(i)+(i===wm?' <em>toca</em>':'')+'</b><span>'+X.n+'</span></button>';}).join("")+'</div></div>':'')+
-    vt+'<div class="dsum" id="dsum"></div>';
+  $("hero").innerHTML='<div class="hzh"><b>'+DY.n+' '+d.getDate()+'</b><span>'+(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
+    '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
+    (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+x+'" aria-pressed="'+(x===pk)+'"><b>'+GD[x].t+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':DAYS[KEYS.indexOf(x)].n)+'</span></button>';}).join("")+'</div></div>':'')+
+    (mpick?'<div class="mpick"><p class="small muted">'+esc(M.n)+'. ¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+V.lab(wm)+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+V.lab(i)+(i===wm?' <em>toca</em>':'')+'</b><span>'+X.n+'</span></button>';}).join("")+'</div></div>':'');
   updRings();
 }
 function updRings(){
-  var d=selDay,k=KEYS[d.getDay()],m=mealsDone(d),tot=planTotal(d),ds=doneSets(d);
-  var gl=dayGoal(d),el=$("dsum");
-  /* rediseño 14 dic 2026: en vez de 3 anillos, una línea con barras chicas */
-  if(el){var bar=function(p,c){return '<i class="db"><i style="width:'+Math.min(100,Math.max(0,p*100))+'%;background:'+c+'"></i></i>';};
-    /* 15 dic 2026: la unidad va en la etiqueta y el número en una sola línea, para que las 3 barras queden a la misma altura */
-    el.innerHTML=(SN?'<div><span>Comidas</span><b>'+m.n+'<small>/'+m.of+'</small></b>'+bar(m.of?m.n/m.of:0,"var(--ok)")+'</div>':
-      '<div><span>Comida · kcal</span><b>'+fmt.format(m.kc)+'<small>/'+fmt.format(gl.k)+'</small></b>'+bar(m.kc/gl.k,"var(--ok)")+'</div>'+
-      '<div><span>Proteína · g</span><b>'+m.p+'<small>/'+gl.p+'</small></b>'+bar(m.p/gl.p,"var(--ok)")+'</div>')+
-      '<div><span>Entreno · series</span><b>'+(tot?ds+'<small>/'+tot+'</small>':gymClosed(d)?'<small>gym cerrado</small>':'<small>descanso</small>')+'</b>'+bar(tot?ds/tot:0,"var(--gym)")+'</div>';return;}
-  setRing("rk",m.kc/gl.k,fmt.format(m.kc),"kcal","Calorías","de "+fmt.format(gl.k));
-  setRing("rp",m.p/gl.p,m.p,"g prot","Proteína","de "+gl.p+" g");
-  if(tot)setRing("rs",ds/tot,ds,"series","Entreno","de "+tot);
-  else if(gymClosed(d))setRing("rs",0,"—","cerrado","Entreno","gimnasio cerrado");else setRing("rs",0,"—","descanso","Entreno","día libre");
+  var d=selDay,m=mealsDone(d),tot=planTotal(d),ds=doneSets(d),gl=dayGoal(d),g=$("dsum");if(!g)return;
+  var set=function(t,p,sub,lab){var r=t.querySelector(".val");if(r)r.setAttribute("stroke-dashoffset",(150.8*(1-Math.max(0,Math.min(1,p)))).toFixed(1));
+    var s=t.querySelector(".hztx>span");if(s&&sub!=null)s.innerHTML=sub;t.setAttribute("aria-label",lab);};
+  var T=g.querySelectorAll(".hzt");if(T.length<2)return;
+  var gt=T[0].querySelector("b").textContent;
+  /* sin series marcadas se queda la hora del gym; ya empezado, cuántas van */
+  if(tot)set(T[0],ds/tot,ds?ds+' de '+tot+' series':null,"Entreno: "+gt+", "+ds+" de "+tot+" series");
+  else set(T[0],0,null,"Entreno: "+gt);
+  var mt=T[1].querySelector("b").textContent;
+  if(SN)set(T[1],m.of?m.n/m.of:0,m.n+' de '+m.of+' comidas',"Comida: "+mt+", "+m.n+" de "+m.of+" comidas");
+  else set(T[1],m.kc/gl.k,fmt.format(m.kc)+' de '+fmt.format(gl.k)+' kcal<small>Proteína '+m.p+' de '+gl.p+' g</small>',
+    "Comida: "+mt+", "+fmt.format(m.kc)+" de "+fmt.format(gl.k)+" calorías y "+m.p+" de "+gl.p+" gramos de proteína");
 }
 /* ===== semanas pasadas: se pueden ver, no editar ===== */
 function locked(d){return ddiff(d,mondayOf(TODAY))<0;}
