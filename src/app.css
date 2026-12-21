@@ -3053,3 +3053,62 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .fzrc em{font-style:normal;font-size:.72rem;color:var(--muted)}
 .fzrc:active{transform:scale(.96)}
 @media (prefers-reduced-motion: reduce){.fzd,.fzx,.fzrc,.fzb i b,.amgxh{transition:none}}
+
+/* ===== Modo viaje (viaje.js, 20 dic 2026): turquesa de mar y arena, fotos grandes, poco texto ===== */
+:root{--vj:#33D1C4;--vj-soft:rgba(51,209,196,.14);--vj-sand:#F2C879;--vj-on:#062421}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--vj:#0B8F86;--vj-soft:rgba(11,143,134,.12);--vj-sand:#A86A00;--vj-on:#FFFFFF}}
+:root[data-theme="light"]{--vj:#0B8F86;--vj-soft:rgba(11,143,134,.12);--vj-sand:#A86A00;--vj-on:#FFFFFF}
+.vjc{display:grid;gap:14px;border-color:var(--vj)}
+.vjban{display:flex;align-items:center;gap:12px;border-radius:16px;padding:12px;background:linear-gradient(135deg,var(--vj-soft),rgba(242,200,121,.14))}
+.vjban>svg{width:46px;height:46px;flex:none}
+.vjban b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;text-transform:uppercase;line-height:1}
+.vjban span{font-size:.82rem;color:var(--muted)}
+.vjban .btn{margin-left:auto;min-height:44px}
+.vjrut{display:grid;gap:10px}
+.vjh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vjt{font-family:var(--display);font-weight:800;font-size:1.7rem;text-transform:uppercase;line-height:1}
+.vjchips{display:flex;flex-wrap:wrap;gap:6px}
+.vjchips span{display:inline-flex;align-items:center;gap:6px;background:var(--surface2);border-radius:20px;padding:6px 11px;font-size:.82rem;font-weight:600}
+.vjchips svg{width:16px;height:16px;color:var(--vj)}
+.vjfotos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.vjfotos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:#fff;display:block}
+.vjprog i{background:var(--vj)}
+.btn.vjbtn{background:var(--vj);color:var(--vj-on);border-color:transparent;width:100%;min-height:50px;font-weight:700}
+.btn.vjbtn svg{width:24px;height:24px}
+.vjbtn-g svg{width:20px;height:20px}
+.vjracha{display:flex;align-items:center;gap:8px;margin:0;font-size:.88rem;color:var(--muted)}
+.vjracha svg{width:18px;height:18px;color:#FF8A3D}.vjracha.ok{color:var(--ok);font-weight:600}
+.vjdesc{display:grid;justify-items:center;text-align:center;gap:4px;padding:6px}.vjdesc svg{width:60px;height:60px}
+.vjdesc b{font-family:var(--display);font-weight:800;font-size:1.5rem;text-transform:uppercase}
+.vjhero{display:grid;justify-items:center;text-align:center;gap:8px;margin:4px 0 14px}.vjhero svg{width:84px;height:84px}
+.vjhero b{font-family:var(--display);font-weight:800;font-size:1.9rem;text-transform:uppercase;line-height:1}
+.vjtres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.vjtres div{background:var(--surface2);border-radius:16px;padding:12px 6px;display:grid;justify-items:center;gap:6px;text-align:center;font-size:.82rem;font-weight:600}
+.vjtres svg{width:28px;height:28px;color:var(--vj)}.vjtres .fu svg{color:#FF8A3D}
+.vjq{margin:0 0 6px}
+.vjops{display:grid;gap:8px;margin-bottom:12px}
+.vjops button{display:flex;align-items:center;gap:10px;border:2px solid var(--line);background:var(--surface2);color:var(--fg);border-radius:14px;padding:12px 14px;font:inherit;font-weight:700;text-align:left;min-height:50px;cursor:pointer}
+.vjops button[aria-pressed="true"]{border-color:var(--vj);background:var(--vj-soft)}
+.vjops small{margin-left:auto;color:var(--muted);font-weight:500}
+.vjotro{display:grid;gap:6px;margin-bottom:12px;font-size:.88rem}.vjotro input{font-size:16px;min-height:44px}
+.vjn{margin-left:auto;margin-right:8px}
+.vjrest{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;background:var(--pri);color:#fff;border-radius:14px;padding:10px 12px;margin-bottom:12px;font-weight:700}
+.vjrest svg{width:20px;height:20px}.vjrest b{font-family:var(--display);font-size:1.5rem}
+.vjrest button{margin-left:auto;border:0;background:rgba(255,255,255,.22);color:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-weight:700;min-height:40px;cursor:pointer}
+.vjex{border:1px solid var(--line);border-radius:18px;padding:12px;display:grid;gap:10px;margin-bottom:12px;background:var(--surface)}
+.vjex.done{border-color:var(--ok);background:linear-gradient(var(--ok-soft),var(--ok-soft)),var(--surface)}
+.vjexn{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
+.vjexn b{font-family:var(--display);font-weight:800;font-size:1.4rem;text-transform:uppercase;line-height:1.05}
+.vjexn span{font-family:var(--display);font-weight:800;font-size:1.2rem;color:var(--vj)}
+.vjpics{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.vjpics figure{margin:0;display:grid;gap:4px;text-align:center;font-size:.72rem;color:var(--muted)}
+.vjpics img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:#fff;display:block}
+.vjpics>svg{width:20px;height:20px;color:var(--muted)}
+.vjtip{display:flex;align-items:center;gap:8px;margin:0;font-size:.85rem;color:var(--muted)}.vjtip svg{width:18px;height:18px;flex:none;color:var(--vj-sand)}
+.vjsets{display:flex;gap:10px}
+.vjsets button{width:56px;height:56px;border-radius:50%;border:3px dashed var(--line2);background:none;color:var(--muted);font-family:var(--display);font-weight:800;font-size:1.3rem;display:grid;place-items:center;cursor:pointer;transition:transform .12s}
+.vjsets button:active{transform:scale(.94)}
+.vjsets button[aria-pressed="true"]{border:3px solid var(--ok);background:var(--ok);color:var(--on-acc)}
+.vjsets button svg{width:26px;height:26px}
+.vjsets button:disabled{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.vjsets button{transition:none}}
