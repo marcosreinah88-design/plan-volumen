@@ -613,8 +613,8 @@ function renderHero(){
   $("hero").style.setProperty("--dc",dcol(k));
   $("hero").innerHTML='<div class="hzh"><b>'+esc(DY.n+' '+d.getDate())+'</b><span>'+esc(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
     '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
-    (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+x+'" aria-pressed="'+(x===pk)+'"><b>'+GD[x].t+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':DAYS[KEYS.indexOf(x)].n)+'</span></button>';}).join("")+'</div></div>':'')+
-    (mpick?'<div class="mpick"><p class="small muted">'+esc(M.n)+'. ¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+V.lab(wm)+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+V.lab(i)+(i===wm?' <em>toca</em>':'')+'</b><span>'+X.n+'</span></button>';}).join("")+'</div></div>':'');
+    (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+esc(x)+'" aria-pressed="'+(x===pk)+'"><b>'+esc(GD[x].t)+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':esc(DAYS[KEYS.indexOf(x)].n))+'</span></button>';}).join("")+'</div></div>':'')+
+    (mpick?'<div class="mpick"><p class="small muted">'+esc(M.n)+'. ¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+esc(V.lab(wm))+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+esc(V.lab(i))+(i===wm?' <em>toca</em>':'')+'</b><span>'+esc(X.n)+'</span></button>';}).join("")+'</div></div>':'');
   updRings();
 }
 function updRings(){
