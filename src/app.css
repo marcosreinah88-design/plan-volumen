@@ -1569,7 +1569,6 @@ html.gpson{overflow:hidden}
 .gpslk{position:fixed;inset:0;z-index:61;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-content:center;gap:12px;text-align:center;font-weight:600}
 .deprt{flex:1 1 100%}
 .deprt .gpsmap{max-width:320px}
-.depgps{justify-self:start}
 /* Amigos (src/amigos.js, 18 dic 2026): muro, amigos, qué publicas y publicar al terminar el entreno */
 .amg{display:grid;gap:12px}
 .amgtabs button{flex:1 1 0}.amgn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:var(--on-acc);font-style:normal;font-size:.72rem;font-weight:700;margin-left:4px}
@@ -2622,7 +2621,28 @@ html.gpson{overflow:hidden}
 .gpslk{position:fixed;inset:0;z-index:61;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-content:center;gap:12px;text-align:center;font-weight:600}
 .deprt{flex:1 1 100%}
 .deprt .gpsmap{max-width:320px}
-.depgps{justify-self:start}
+/* tarjeta Deportes en Hoy, rediseño 21 dic 2026: encabezado con engrane, mosaicos que se deslizan (un toque = anotado) y, para correr/caminar/bici, "Con GPS" o "Ya lo hice" */
+.deph{display:flex;align-items:center;gap:10px;min-height:36px}
+.deph h3{font-size:1.05rem;margin:0}
+.deph .depcfg{margin-left:auto}
+.depcfg{appearance:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);cursor:pointer;padding:0}
+.depcfg svg{width:18px;height:18px}
+.deptl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
+.deptl::-webkit-scrollbar{display:none}
+.dtl{appearance:none;flex:0 0 76px;scroll-snap-align:start;display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:600 .78rem var(--body);cursor:pointer;transition:transform .12s,border-color .12s}
+.dtl span{font-size:2rem;line-height:1}
+.dtl:active{transform:scale(.94);border-color:var(--ok)}
+.depotro{margin:2px 0 -4px}
+.depq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 12px;padding:12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--pri) 45%,var(--line));background:color-mix(in srgb,var(--pri) 9%,var(--surface2))}
+.depqe{font-size:2rem;line-height:1}
+.depq b{font-size:1.05rem}
+.depq .x{appearance:none;border:0;background:none;color:var(--muted);width:40px;height:40px;display:grid;place-items:center;cursor:pointer;padding:0}
+.depq .x svg{width:20px;height:20px}
+.depq .btn{grid-column:1/-1;justify-content:center;min-height:48px;font-size:1rem}
+.depq .btn svg{width:18px;height:18px}
+.depgo{appearance:none;display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;border-radius:14px;border:0;background:var(--pri);color:#fff;font:600 .95rem var(--body);cursor:pointer;text-align:left}
+.depgo b{margin-left:auto}
+.depdot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
 /* Amigos (src/amigos.js, 18 dic 2026): muro, amigos, qué publicas y publicar al terminar el entreno */
 .amg{display:grid;gap:12px}
 .amgtabs button{flex:1 1 0}.amgn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:var(--on-acc);font-style:normal;font-size:.72rem;font-weight:700;margin-left:4px}
@@ -3156,3 +3176,70 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .wsd.drag .wsdb,.wsd:focus-visible .wsdb{opacity:1;transform:translateX(-50%) translateY(0)}
 .wsdl{position:relative;height:16px;margin-top:10px}
 .wsdl span{position:absolute;top:0;transform:translateX(-50%);font:500 .68rem var(--mono);color:var(--muted)}
+
+/* ===== Resumen visual (21 dic 2026, pedido por Marcos: "así como mejoraste fuerza… mejora resumen"). Ver src/resumen.js.
+   Mismo lenguaje que Fuerza y Comida: tarjetas redondas, iconos a color, un número grande, barras simples y lo técnico plegado. ===== */
+#pgw,#pgweek,#pgdias{gap:12px}
+.fzbig.rsz.ok{border-top-color:var(--ok)}.fzbig.rsz.ok span{color:var(--ok)}
+.fzbig.rsz.lo{border-top-color:var(--gym)}
+.fzbig.rsz.hi,.fzbig.rsz.dn{border-top-color:#E0962A}.fzbig.rsz.hi span,.fzbig.rsz.dn span{color:#E0962A}
+.fzbig.rsnow{border-top-color:var(--gym)}
+.rsg{display:grid;gap:6px;padding:26px 2px 0}
+.rsgt{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:3px;height:14px}
+.rsgt>i{display:block;border-radius:99px}
+.rsgt>i.lo{background:color-mix(in srgb,var(--gym) 45%,var(--surface2))}
+.rsgt>i.ok{background:var(--ok)}
+.rsgt>i.hi{background:color-mix(in srgb,#E0962A 60%,var(--surface2))}
+.rsgm{position:absolute;top:50%;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--fg);border:4px solid var(--surface);box-shadow:0 2px 6px rgba(0,0,0,.35);transition:left .5s ease}
+.rsgm span{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font-family:var(--display);font-weight:800;font-size:1rem;line-height:1;color:var(--fg)}
+.rsgm.ok{background:var(--ok)}.rsgm.hi,.rsgm.dn{background:#E0962A}.rsgm.lo{background:var(--gym)}
+.rsgl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rsgl span:nth-child(2){color:var(--ok)}
+.rstip{margin:0}
+.rstip b{color:var(--fg)}
+.rsform input{font-size:1.25rem;font-weight:700}
+.rsbars{height:150px}
+.rsbars .fzb em{font-size:.92rem}
+.fzsec .muted{margin-left:auto}
+.rsdet .fzsp>span i,.rsdia .fzsp>span i{width:auto;padding:0 6px;border-radius:99px;font-size:.62rem;text-transform:uppercase}
+.rsmg{display:flex;align-items:flex-start;gap:10px;background:var(--surface2);border:1px solid var(--line);border-left:4px solid var(--line2);border-radius:16px;padding:10px 12px}
+.rsmg>.fi{width:28px;height:28px;flex:none;margin-top:2px}
+.rsmg span{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rsmg b{display:block;font-size:1rem;line-height:1.25}
+.rsmg p{margin:2px 0 0;font-size:.82rem;color:var(--muted)}
+.rsmg.mu{border-left-color:var(--ok)}.rsmg.gr{border-left-color:#E0962A}.rsmg.mx,.rsmg.lo{border-left-color:var(--gym)}
+.rstres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.rst{display:grid;justify-items:start;align-content:start;gap:0;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px 10px 11px;min-width:0}
+.rst>.fi{width:28px;height:28px;margin-bottom:4px}
+.rst span{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.rst b{font-family:var(--display);font-weight:800;font-size:1.75rem;line-height:1.05}
+.rst b small{font-family:var(--body);font-size:.78rem;font-weight:700;color:var(--muted)}
+.rst em{font-style:normal;font-size:.7rem;color:var(--muted);min-height:1.1em;line-height:1.2}
+.rsbr{display:block;width:100%;height:7px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:7px}
+.rsbr b{display:block;height:100%;border-radius:99px;transition:width .5s ease}
+.rsbr.g b{background:var(--gym)}.rsbr.f b{background:var(--diet)}.rsbr.a b{background:#4C9BE0}
+.rsdays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.rsd{appearance:none;border:1px solid var(--line);background:var(--surface2);border-radius:14px;padding:6px 2px 6px;display:grid;justify-items:center;gap:4px;cursor:pointer;min-width:0;color:inherit;transition:transform .12s}
+.rsd em{height:18px;display:grid;place-items:center}
+.rsd em .fi{width:18px;height:18px}
+.rsdb{display:flex;gap:3px;align-items:flex-end;height:58px}
+.rsdb i{display:flex;align-items:flex-end;width:9px;height:100%;border-radius:99px;background:var(--line);overflow:hidden}
+.rsdb i b{display:block;width:100%;border-radius:99px;transition:height .5s ease}
+.rsdb i.g b{background:var(--gym)}.rsdb i.f b{background:var(--diet)}
+.rsd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase}
+.rsd.hoy{border-color:var(--gym)}.rsd.hoy span{color:var(--gym)}
+.rsd.fut{opacity:.5}
+.rsd[aria-pressed="true"]{background:var(--gym-soft);transform:translateY(-2px)}
+.rsd[aria-pressed="true"] span{color:var(--fg)}
+.rsd:active{transform:scale(.95)}
+.rsleg{display:flex;flex-wrap:wrap;gap:12px;font-size:.72rem;color:var(--muted)}
+.rsleg span{display:inline-flex;align-items:center;gap:5px}
+.rsleg i{width:9px;height:9px;border-radius:99px;display:inline-block}.rsleg i.g{background:var(--gym)}.rsleg i.f{background:var(--diet)}
+.rsleg .fi{width:14px;height:14px}
+.rsdia .fzsp>span .fi{width:18px;height:18px}
+.rsfire{display:flex;align-items:center;gap:12px;border-radius:18px;padding:12px 14px;background:linear-gradient(135deg,rgba(255,138,61,.20),rgba(255,210,74,.08) 70%),var(--surface2);border:1px solid color-mix(in srgb,#FF8A3D 40%,var(--line))}
+.rsfire>.fi{width:52px;height:52px;flex:none}
+.rsfire b{font-family:var(--display);font-weight:900;font-size:3.4rem;line-height:.9}
+.rsfire span{font-size:.9rem;font-weight:600;line-height:1.25}
+#pgdias .fztop .fzbig b{font-size:1.9rem}
+@media (prefers-reduced-motion: reduce){.rsgm,.rsbr b,.rsdb i b,.rsd{transition:none}}
