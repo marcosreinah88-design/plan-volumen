@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-kD3FcvQGwpAT3i9ctNds/A0WgY8/JFcWnjT9tg4efbs=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-bS2+NxLwd2Si8cLoGy84QiOxDMo+v6EK5jCFR8pv6Ak=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -3178,6 +3178,21 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .vjsets button svg{width:26px;height:26px}
 .vjsets button:disabled{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.vjsets button{transition:none}}
+/* agua deslizando la barra (21 dic 2026): bolita con gota y flechas sobre la barra, globito con los ml mientras arrastras y marcas de litros abajo */
+.wsd{position:relative;padding:6px 15px 0;touch-action:pan-y;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wsdt{position:relative}
+.wsd .wbar{height:18px}
+.wsd.drag .wbar i,.wsd.drag .wsdk{transition:none}
+.wsdk{position:absolute;top:50%;left:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#fff;border:3px solid var(--c-l);box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;transition:left .35s,transform .15s;pointer-events:none}
+.wsdk svg{width:22px;height:22px;overflow:visible}
+.wsdk .wsdg{fill:var(--c-l)}
+.wsdk .wsdc{fill:none;stroke:color-mix(in srgb,var(--c-l) 70%,#0A2A5E);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wsd.drag .wsdk,.wsd:focus-visible .wsdk{transform:scale(1.15)}
+.wsd:focus-visible .wsdk{outline:2px solid var(--fg);outline-offset:2px}
+.wsdb{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;font:700 .8rem var(--mono);color:#fff;background:var(--c-l);border-radius:8px;padding:3px 8px;opacity:0;transition:opacity .15s,transform .15s}
+.wsd.drag .wsdb,.wsd:focus-visible .wsdb{opacity:1;transform:translateX(-50%) translateY(0)}
+.wsdl{position:relative;height:16px;margin-top:10px}
+.wsdl span{position:absolute;top:0;transform:translateX(-50%);font:500 .68rem var(--mono);color:var(--muted)}
 
 </style>
 
@@ -5650,6 +5665,39 @@ function mugSVG(on){return '<svg viewBox="0 0 44 44" aria-hidden="true">'+(on?'<
 function cafN(dd){return dd.cf!=null?dd.cf:(dd.m&&dd.m.caf?1:0);}
 function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));dd.cf=n;if(dd.m)delete dd.m.caf;dd._auth=Date.now();saveDay(selDay);cafPop=v>0;renderHabits();if(v>0)sfx("cafe");if(v>0)toast(n===1?"Primer café del día":"Llevas "+n+" cafés hoy");}
 function waterMl(dd){return dd.ml!=null?dd.ml:(dd.w||0)*375;}
+/* agua deslizando la barra (pedido por Marcos el 21 dic 2026: "que también se pueda agregar deslizando la barra para aumentar o reducir").
+   La barra de Agua tiene una bolita: arrástrala (o toca la barra) y sube o baja de 50 en 50 ml; la jarra y el total cambian en vivo y al soltar se guarda en dd.ml
+   como los botones. Si ya pasaste la meta y dejas la bolita al final, no se baja a la meta. Teclado: flechas ±50, Re Pág/Av Pág ±250, Inicio/Fin. */
+var WSTEP=50,wsd=null;
+function wsdHTML(ml){var pc=Math.min(100,ml/WGOAL*100),tk="";
+  for(var l=0;l*1000<=WGOAL;l++)tk+='<span style="left:'+(l*1000/WGOAL*100)+'%">'+(l?l+' L':'0')+'</span>';
+  return '<div class="wsd" id="wsd" role="slider" tabindex="0" aria-label="Agua: desliza para subir o bajar" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'" aria-valuetext="'+fmt.format(ml)+' ml">'+
+    '<div class="wsdt"><div class="wbar"><i style="width:'+pc+'%"></i></div><span class="wsdk" style="left:'+pc+'%"><b class="wsdb">'+fmt.format(ml)+' ml</b>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="wsdc" d="M5 9 2 12l3 3M19 9l3 3-3 3"/><path class="wsdg" d="M12 5c2.6 3.2 4 5.4 4 7.3a4 4 0 0 1-8 0C8 10.4 9.4 8.2 12 5Z"/></svg></span></div>'+
+    '<div class="wsdl" aria-hidden="true">'+tk+'</div></div>';}
+/* valor según dónde está el dedo; al final de la barra respeta lo que ya llevabas si pasaste la meta */
+function wsdVal(x,from){var t=document.querySelector("#wsd .wsdt");if(!t)return from;var r=t.getBoundingClientRect(),f=r.width?Math.max(0,Math.min(1,(x-r.left)/r.width)):0,v=Math.round(f*WGOAL/WSTEP)*WSTEP;return v>=WGOAL&&from>WGOAL?from:v;}
+/* pinta en vivo sin guardar: barra, bolita, globito, total de arriba y jarra */
+function wsdShow(n){var el=$("wsd");if(!el)return;var pc=Math.min(100,n/WGOAL*100),i=el.querySelector(".wbar i"),k=el.querySelector(".wsdk"),b=el.querySelector(".wsdb"),t=document.querySelector("#habits .wmlt"),j=document.querySelector("#habits .jug");
+  if(i)i.style.width=pc+"%";if(k)k.style.left=pc+"%";if(b)b.textContent=fmt.format(n)+" ml";
+  el.setAttribute("aria-valuenow",n);el.setAttribute("aria-valuetext",fmt.format(n)+" ml");
+  if(t){t.textContent=fmt.format(n)+" / "+fmt.format(WGOAL)+" ml";t.classList.toggle("ok",n>=WGOAL);t.classList.toggle("muted",n<WGOAL);}
+  if(j&&j._ml!==n){var w=document.createElement("div");w.innerHTML=jugSVG(n);var nj=w.firstChild;nj._ml=n;j.parentNode.replaceChild(nj,j);}}
+/* guarda el total nuevo (como addWater) y avisa cuánto cambió */
+function setWater(n,from){var dd=dayDoc(selDay),v;n=Math.max(0,Math.min(10000,Math.round(n)));v=n-from;if(!v){renderHabits();return;}
+  dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)sfx("agua");toast((v>0?"+":"−")+fmt.format(Math.abs(v))+" ml · llevas "+fmt.format(n)+" ml");}
+function wsdEnd(ok){var s=wsd;wsd=null;if(!s)return;if(s.raf)cancelAnimationFrame(s.raf);if(ok&&s.n!=null)setWater(s.n,s.from);else renderHabits();}
+$("habits").addEventListener("pointerdown",function(e){var el=e.target.closest("#wsd");if(!el||(e.button!=null&&e.button>0))return;
+  wsd={id:e.pointerId,from:waterMl(dayDoc(selDay)),n:null,raf:0};try{el.setPointerCapture(e.pointerId);}catch(_){}el.classList.add("drag");
+  wsd.n=wsdVal(e.clientX,wsd.from);wsdShow(wsd.n);});
+document.addEventListener("pointermove",function(e){if(!wsd||e.pointerId!==wsd.id)return;var n=wsdVal(e.clientX,wsd.from);if(n===wsd.n)return;wsd.n=n;
+  if(!wsd.raf)wsd.raf=requestAnimationFrame(function(){if(wsd){wsd.raf=0;wsdShow(wsd.n);}});});
+document.addEventListener("pointerup",function(e){if(wsd&&e.pointerId===wsd.id)wsdEnd(true);});
+/* si el teléfono decide que era scroll, no se guarda nada */
+document.addEventListener("pointercancel",function(e){if(wsd&&e.pointerId===wsd.id)wsdEnd(false);});
+$("habits").addEventListener("keydown",function(e){if(!e.target||e.target.id!=="wsd")return;var from=waterMl(dayDoc(selDay)),d={ArrowRight:WSTEP,ArrowUp:WSTEP,ArrowLeft:-WSTEP,ArrowDown:-WSTEP,PageUp:250,PageDown:-250}[e.key],n;
+  if(d!=null)n=from+d;else if(e.key==="Home")n=0;else if(e.key==="End")n=Math.max(from,WGOAL);else return;
+  e.preventDefault();setWater(n,from);var s=$("wsd");if(s)s.focus();});
 var WGOAL=3000;
 /* medicamento de la mañana: se guarda en el día como la hora en que lo marcaste */
 function renderMed(){
@@ -5721,8 +5769,8 @@ function faltaAv(d,add){
 function renderHabits(){
   var d=selDay,dd=dayDoc(d),w=dd.w||0,k=KEYS[d.getDay()],fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY);
   var ml=waterMl(dd),pc=Math.min(100,ml/WGOAL*100),dis=fut||locked(d)?' disabled':'';
-  var hb='<div class="sec-h" style="gap:8px"><h3 style="font-size:1rem">Agua</h3><span class="r mono small'+(ml>=WGOAL?' ok':' muted')+'">'+fmt.format(ml)+' / '+fmt.format(WGOAL)+' ml</span></div>'+
-    '<div class="wrow"><div class="wctl"><div class="wbar" role="progressbar" aria-label="Agua" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'"><i style="width:'+pc+'%"></i></div>'+
+  var hb='<div class="sec-h" style="gap:8px"><h3 style="font-size:1rem">Agua</h3><span class="r mono small wmlt'+(ml>=WGOAL?' ok':' muted')+'">'+fmt.format(ml)+' / '+fmt.format(WGOAL)+' ml</span></div>'+
+    '<div class="wrow"><div class="wctl">'+(dis?'<div class="wbar" role="progressbar" aria-label="Agua" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'"><i style="width:'+pc+'%"></i></div>':wsdHTML(ml))+
     '<div class="wadd">'+[250,500,1000].map(function(v){return '<button type="button" class="btn ghost sm" data-ml="'+v+'"'+dis+'>+'+fmt.format(v)+'</button>';}).join("")+'</div>'+
     '<form class="wcus" id="wcus"><input type="number" inputmode="numeric" step="1" min="1" max="5000" id="wmli" placeholder="Otra" aria-label="Mililitros de agua"'+dis+'><span>ml</span><button class="btn ghost sm" type="submit"'+dis+'>Sumar</button><button class="btn ghost sm" type="button" data-ml="-250"'+(dis||!ml?' disabled':'')+' aria-label="Quitar 250 ml">−250</button></form></div>'+jugSVG(ml)+'</div>'+
     '';
@@ -7829,7 +7877,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.21-31c80f";
+var APPV="2026.12.21-d1980f";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
