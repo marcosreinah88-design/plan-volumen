@@ -1994,23 +1994,25 @@ function cmStat(L,key,label){var V=L.filter(function(x){return x[key]!=null;});
   if(V.length>1&&a.d!==b.d){var df=Math.round((b[key]-a[key])*10)/10;sub=label+' · '+(df>0?'+':'')+fmt1.format(df)+' cm desde el '+cmFmtD(a.d);}
   return '<div class="stat"><b>'+fmt1.format(b[key])+' cm</b><span>'+sub+'</span></div>';}
 function renderMedidas(){var el=$("pgcm");if(!el)return;
-  var L=cmList(),lastCi=null,lastBr=null,h='<div class="sec-h"><h3 style="font-size:1.05rem">Medidas</h3><span class="r eyebrow">cada 4 semanas</span></div>';
+  /* Cuerpo visual (21 dic 2026, src/cuerpo.js): cuadros grandes de brazo y cintura, veredicto en palabras, barras del brazo; lo demás plegado */
+  var L=cmList(),lastCi=null,lastBr=null,due=cmDueOn(TODAY);
   L.forEach(function(x){if(x.ci!=null)lastCi=x.ci;if(x.br!=null)lastBr=x.br;});
-  h+='<form class="wform cmf" id="cmf">'+
+  var h='<div class="fzh">'+cmI("cinta")+'<h3>Brazo y cintura</h3><span>cada 4 semanas</span></div>';
+  if(L.length){var br=cuMedSerie(L,"br"),ci=cuMedSerie(L,"ci");
+    h+='<div class="cuduo">'+cuMedBox("musculo","Brazo",br,"br",1)+cuMedBox("cinta","Cintura",ci,"ci",-1)+'</div>';
+    h+=cuVeredicto(br,ci);
+    h+=cuMedBars(br);}
+  else h+='<p class="cmnote fzvacio">'+cmI("cinta")+'<span>Mide tu brazo y tu cintura cada 4 semanas. Así sabes si lo que subes es músculo.</span></p>';
+  var last=L.length?L[L.length-1]:null,open=cmForm||due;
+  h+=due?'<div class="cucd hoy">'+cmI("calendario")+'<span><b>Toca medir hoy</b></span></div>':'<div class="cucd">'+cmI("calendario")+'<span>Próxima medición: <b>'+cmFmtD(iso(addD(fromIso(last.d),28)))+'</b></span>'+(open?'':'<button type="button" class="btn ghost sm" data-cuf="1">Anotar</button>')+'</div>';
+  if(open)h+='<form class="wform cmf" id="cmf">'+
     '<label class="cmfd"><small>fecha</small><input type="date" id="cmd" value="'+iso(TODAY)+'" max="'+iso(TODAY)+'" aria-label="Fecha de la medición"></label>'+
-    '<label><small>cintura cm</small><input type="number" inputmode="decimal" step="0.1" min="40" max="200" id="cmci" placeholder="'+(lastCi!=null?fmt1.format(lastCi):"80")+'" aria-label="Cintura en centímetros"></label>'+
     '<label><small>brazo cm</small><input type="number" inputmode="decimal" step="0.1" min="15" max="70" id="cmbr" placeholder="'+(lastBr!=null?fmt1.format(lastBr):"30")+'" aria-label="Brazo en centímetros"></label>'+
+    '<label><small>cintura cm</small><input type="number" inputmode="decimal" step="0.1" min="40" max="200" id="cmci" placeholder="'+(lastCi!=null?fmt1.format(lastCi):"80")+'" aria-label="Cintura en centímetros"></label>'+
     '<button class="btn pri" type="submit">Guardar</button></form>';
-  h+='<p class="small muted">Cintura: de pie y relajado, cinta a la altura del ombligo, al final de soltar el aire normal. Brazo: el derecho, relajado y colgando, a la mitad entre el hombro y el codo. Mide siempre igual: en ayunas por la mañana, el mismo día que tu foto.</p>';
-  if(L.length){
-    var last=L[L.length-1];
-    h+='<div class="kpis">'+cmStat(L,"ci","cintura")+cmStat(L,"br","brazo")+'</div>';
-    h+=cmDueOn(TODAY)?'<p class="small"><b>Toca medir hoy</b></p>':'<p class="small">Próxima medición: <b>'+cmFmtD(iso(addD(fromIso(last.d),28)))+'</b></p>';
-    h+='<p class="small muted">Si el brazo sube y la cintura casi no se mueve, lo que subes es sobre todo músculo. Si la cintura sube más rápido que el brazo, revisa tu ritmo de peso en Resumen.</p>';
-    h+='<details><summary class="small" style="cursor:pointer;color:var(--muted)">Ver mediciones ('+L.length+')</summary><ul class="rec">'+L.slice().reverse().map(function(x){var q=fromIso(x.d);return '<li><span>'+q.getDate()+' '+MES3[q.getMonth()]+' '+q.getFullYear()+'</span><span>cintura '+(x.ci!=null?fmt1.format(x.ci):"—")+' · brazo '+(x.br!=null?fmt1.format(x.br):"—")+' <button type="button" class="btn ghost sm" data-cmdel="'+esc(x.d)+'" aria-label="Borrar medición del '+esc(x.d)+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul></details>';
-  } else {
-    h+='<p class="small muted">Aún no hay medidas guardadas.</p>';
-  }
+  var como='<ul class="cucomo"><li>'+cmI("musculo")+'<span><b>Brazo:</b> el derecho, relajado y colgando, a la mitad entre el hombro y el codo.</span></li><li>'+cmI("cinta")+'<span><b>Cintura:</b> de pie y relajado, a la altura del ombligo, al soltar el aire normal.</span></li><li>'+cmI("reloj")+'<span><b>Siempre igual:</b> en ayunas por la mañana, el mismo día que tu foto.</span></li></ul>';
+  h+=more("cucomo","¿Cómo medir?",como);
+  if(L.length)h+=more("cumed","Ver todas las mediciones ("+L.length+")",'<ul class="rec">'+L.slice().reverse().map(function(x){var q=fromIso(x.d);return '<li><span>'+q.getDate()+' '+MES3[q.getMonth()]+' '+q.getFullYear()+'</span><span>cintura '+(x.ci!=null?fmt1.format(x.ci):"—")+' · brazo '+(x.br!=null?fmt1.format(x.br):"—")+' <button type="button" class="btn ghost sm" data-cmdel="'+esc(x.d)+'" aria-label="Borrar medición del '+esc(x.d)+'" style="padding:2px 8px;margin-left:6px">×</button></span></li>';}).join("")+'</ul>');
   el.innerHTML=h;}
 $("pgcm").addEventListener("submit",function(e){
   if(e.target.id!=="cmf")return;e.preventDefault();
@@ -2022,7 +2024,7 @@ $("pgcm").addEventListener("submit",function(e){
   var prev=cmDoc().e[dv]||{},x={};
   if(ci!==null)x.ci=Math.round(ci*10)/10;else if(typeof prev.ci==="number"&&!prev.del)x.ci=prev.ci;
   if(br!==null)x.br=Math.round(br*10)/10;else if(typeof prev.br==="number"&&!prev.del)x.br=prev.br;
-  cmSave(dv,x);renderMedidas();toast("Medidas guardadas");
+  cmSave(dv,x);cmForm=false;renderMedidas();toast("Medidas guardadas");
 });
 $("pgcm").addEventListener("click",function(e){var b=e.target.closest("[data-cmdel]");if(!b)return;cmDel(b.dataset.cmdel);renderMedidas();toast("Medición borrada");});
 function wsumMedHTML(){return cmDueOn(TODAY)?'<p class="small"><b>Toca medir cintura y brazo</b> (cada 4 semanas). <a href="#" data-cmgo="1">Anotar medidas</a></p>':"";}
@@ -2071,11 +2073,13 @@ function tanBar(lbl,from,cur,g,kgUnit,unit){
    '<div class="tbt"><i class="tg" style="left:'+P(g[0])+'%;width:'+(P(g[1])-P(g[0]))+'%"></i><i class="tf" style="left:'+Math.min(P(from),P(cur))+'%;width:'+Math.abs(P(cur)-P(from))+'%"></i><i class="t0" style="left:'+P(from)+'%" title="primera medición"></i><i class="tc'+(inG?' in':'')+'" style="left:'+P(cur)+'%"></i></div></div>';}
 function renderTanita(){
   var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=TANITA?ddiff(TANITA,TODAY):null;
-  var h='<div class="sec-h"><h3 style="font-size:1.05rem">Composición corporal</h3>'+(dd?'<span class="r eyebrow">Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
-  if(none&&!tanForm)h+='<p class="empty">Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu avance contra la meta.</p>';
-  if(L.length>1)h+='<div class="seg tsel" role="group" aria-label="Medición">'+L.map(function(x,j){var q=fromIso(x.d);return '<button type="button" data-tsel="'+j+'" aria-pressed="'+(j===i)+'"'+(x.h||x.cond||x.nota?' class="hasn" title="Tiene nota"':'')+'>'+q.getDate()+' '+MES3[q.getMonth()]+(q.getFullYear()!==TODAY.getFullYear()?' '+String(q.getFullYear()).slice(2):'')+'</button>';}).join("")+'</div>';
+  /* Cuerpo visual (21 dic 2026, src/cuerpo.js): tu músculo en grande, grasa y peso con flecha, barras hacia la meta; la tabla completa plegada */
+  var h='<div class="fzh">'+cmI("musculo")+'<h3>Tu cuerpo</h3>'+(dd?'<span>Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
+  if(none&&!tanForm)h+='<p class="cmnote fzvacio">'+cmI("bascula")+'<span>Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu músculo, tu grasa y tu meta.</span></p>';
+  if(L.length>1)h+='<div class="seg tsel cusel" role="group" aria-label="Medición">'+L.map(function(x,j){var q=fromIso(x.d);return '<button type="button" data-tsel="'+j+'" aria-pressed="'+(j===i)+'"'+(x.h||x.cond||x.nota?' class="hasn" title="Tiene nota"':'')+'>'+q.getDate()+' '+MES3[q.getMonth()]+(q.getFullYear()!==TODAY.getFullYear()?' '+String(q.getFullYear()).slice(2):'')+'</button>';}).join("")+'</div>';
   if(tanNote&&!tanForm)h+='<form class="tform" id="tnf">'+tanNoteFields(c)+'<div class="wide" style="display:flex;gap:8px"><button class="btn pri" type="submit">Guardar nota</button><button class="btn ghost" type="button" data-tnote="0">Cancelar</button></div></form>';
-  else h+=tanNoteView(c);
+  if(!none&&!tanForm){h+=cuTanTop(c,p,b);if(!tanNote)h+=cuRiesgo(c);h+=cuTanMeta(c,b);}
+  if(TANITA&&!tanForm)h+=cuTanCuenta(dl);
   var mmLow=c.mm!=null&&c.mm<56.7;
   var T=[
    ["Peso",c.kg!=null?tanW(c.kg):"—","",tanDelta(c,p,"kg",1,true)],
@@ -2088,12 +2092,12 @@ function renderTanita(){
    ["Agua extracelular",c.ecw!=null?fmt1.format(c.ecw)+' <small>%</small>':"—","del agua total (ECW/TBW)",tanDelta(c,p,"ecw",0)],
    ["Masa ósea",c.os!=null?tanW(c.os):"—","",tanDelta(c,p,"os",0,true)]];
   T=T.filter(function(t){return t[1]!=="—";});
-  h+='<div class="tgrid">'+T.map(function(t){return '<div class="tcell"><span class="tl">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[3]||"")+(t[2]?'<span class="ts">'+t[2]+'</span>':'')+'</div>';}).join("")+'</div>';
-  if(c.cx)h+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
-  if(c.seg){h+='<div class="tseg"><span class="tl">Músculo por segmento <small>(0 = promedio)</small></span><div>'+["bd","tr","bi","pd","pi"].map(function(k){var v=c.seg[k];return '<div class="sg '+(v==null?"":v<0?"neg":v>0?"pos":"zer")+'"><b>'+(v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v))+'</b><span>'+SEGN[k]+'</span></div>';}).join("")+'</div></div>';}
-  if(!none&&TGOAL)h+='<div class="tgo"><span class="tl">Hacia la meta de 6 meses <small>(punto gris = primera medición)</small></span>'+
-    (c.kg!=null?tanBar("Peso",b.kg,c.kg,TGOAL.kg,true,bwU()):"")+(c.mm!=null?tanBar("Masa muscular",b.mm,c.mm,TGOAL.mm,true,bwU()):"")+(c.gp!=null?tanBar("Grasa",b.gp,c.gp,TGOAL.gp,false,"%"):"")+'</div>';
-  if(TANITA)h+='<div class="cd-bar tcd"><b class="disp" style="font-size:2.2rem;color:var(--food)">'+Math.max(0,dl)+'</b><p class="small muted">días para la próxima Tanita ('+TANITA.getDate()+' '+MES3[TANITA.getMonth()]+' '+TANITA.getFullYear()+'). Ve en ayunas, sin entrenar antes y a la misma hora que la anterior para poder compararlas.</p></div>';
+  var tec='<div class="tgrid">'+T.map(function(t){return '<div class="tcell"><span class="tl">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[3]||"")+(t[2]?'<span class="ts">'+t[2]+'</span>':'')+'</div>';}).join("")+'</div>';
+  if(c.cx)tec+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
+  if(c.seg){tec+='<div class="tseg"><span class="tl">Músculo por segmento <small>(0 = promedio)</small></span><div>'+["bd","tr","bi","pd","pi"].map(function(k){var v=c.seg[k];return '<div class="sg '+(v==null?"":v<0?"neg":v>0?"pos":"zer")+'"><b>'+(v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v))+'</b><span>'+SEGN[k]+'</span></div>';}).join("")+'</div></div>';}
+  if(!none&&!tanForm){if(!tanNote)tec=tanNoteView(c)+tec;
+    if(TANITA)tec+='<p class="small muted">Para la próxima Tanita ve en ayunas, sin entrenar antes y a la misma hora que la anterior, así se pueden comparar.</p>';
+    h+=more("cutec","Ver todos los datos",tec);}
   if(!tanForm)h+='<div style="display:flex;gap:8px;flex-wrap:wrap">'+(tanIA()?(gemKey()?'<label class="btn pri sm">Escanear hoja con IA<input type="file" class="fpick" accept="image/*,application/pdf" data-tscan></label>':'<button type="button" class="btn pri sm" data-tadd="1">Escanear hoja con IA</button>'):'')+'<button type="button" class="btn ghost sm" data-tadd="1">Agregar medición nueva</button>'+(tanNote||none?'':'<button type="button" class="btn ghost sm" data-tnote="1">'+(c.h||c.cond||c.nota?'Editar nota':'Agregar nota')+'</button>')+(c.d?'<button type="button" class="btn ghost sm" data-tdel="'+c.d+'">Borrar esta medición</button>':'')+'</div>';
   else{var u=bwU();function pk(v){return v!=null?bw(v):"";}function pn(v){return v!=null?v:"";}function F(id,l,un,st,ph){return '<label><span>'+l+'</span><input type="number" inputmode="decimal" step="'+st+'" id="'+id+'" placeholder="'+ph+'"><em>'+un+'</em></label>';}
     h+='<form class="tform" id="tf">'+(tanIA()?'<div class="wide tai" id="t_ai">'+tanAiBox()+'</div>':'')+'<label class="wide"><span>Fecha</span><input type="date" id="t_d" value="'+iso(TODAY)+'" max="'+iso(TODAY)+'"></label>'+
