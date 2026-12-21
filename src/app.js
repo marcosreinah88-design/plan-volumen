@@ -838,6 +838,39 @@ function mugSVG(on){return '<svg viewBox="0 0 44 44" aria-hidden="true">'+(on?'<
 function cafN(dd){return dd.cf!=null?dd.cf:(dd.m&&dd.m.caf?1:0);}
 function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));dd.cf=n;if(dd.m)delete dd.m.caf;dd._auth=Date.now();saveDay(selDay);cafPop=v>0;renderHabits();if(v>0)sfx("cafe");if(v>0)toast(n===1?"Primer café del día":"Llevas "+n+" cafés hoy");}
 function waterMl(dd){return dd.ml!=null?dd.ml:(dd.w||0)*375;}
+/* agua deslizando la barra (pedido por Marcos el 21 dic 2026: "que también se pueda agregar deslizando la barra para aumentar o reducir").
+   La barra de Agua tiene una bolita: arrástrala (o toca la barra) y sube o baja de 50 en 50 ml; la jarra y el total cambian en vivo y al soltar se guarda en dd.ml
+   como los botones. Si ya pasaste la meta y dejas la bolita al final, no se baja a la meta. Teclado: flechas ±50, Re Pág/Av Pág ±250, Inicio/Fin. */
+var WSTEP=50,wsd=null;
+function wsdHTML(ml){var pc=Math.min(100,ml/WGOAL*100),tk="";
+  for(var l=0;l*1000<=WGOAL;l++)tk+='<span style="left:'+(l*1000/WGOAL*100)+'%">'+(l?l+' L':'0')+'</span>';
+  return '<div class="wsd" id="wsd" role="slider" tabindex="0" aria-label="Agua: desliza para subir o bajar" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'" aria-valuetext="'+fmt.format(ml)+' ml">'+
+    '<div class="wsdt"><div class="wbar"><i style="width:'+pc+'%"></i></div><span class="wsdk" style="left:'+pc+'%"><b class="wsdb">'+fmt.format(ml)+' ml</b>'+
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="wsdc" d="M5 9 2 12l3 3M19 9l3 3-3 3"/><path class="wsdg" d="M12 5c2.6 3.2 4 5.4 4 7.3a4 4 0 0 1-8 0C8 10.4 9.4 8.2 12 5Z"/></svg></span></div>'+
+    '<div class="wsdl" aria-hidden="true">'+tk+'</div></div>';}
+/* valor según dónde está el dedo; al final de la barra respeta lo que ya llevabas si pasaste la meta */
+function wsdVal(x,from){var t=document.querySelector("#wsd .wsdt");if(!t)return from;var r=t.getBoundingClientRect(),f=r.width?Math.max(0,Math.min(1,(x-r.left)/r.width)):0,v=Math.round(f*WGOAL/WSTEP)*WSTEP;return v>=WGOAL&&from>WGOAL?from:v;}
+/* pinta en vivo sin guardar: barra, bolita, globito, total de arriba y jarra */
+function wsdShow(n){var el=$("wsd");if(!el)return;var pc=Math.min(100,n/WGOAL*100),i=el.querySelector(".wbar i"),k=el.querySelector(".wsdk"),b=el.querySelector(".wsdb"),t=document.querySelector("#habits .wmlt"),j=document.querySelector("#habits .jug");
+  if(i)i.style.width=pc+"%";if(k)k.style.left=pc+"%";if(b)b.textContent=fmt.format(n)+" ml";
+  el.setAttribute("aria-valuenow",n);el.setAttribute("aria-valuetext",fmt.format(n)+" ml");
+  if(t){t.textContent=fmt.format(n)+" / "+fmt.format(WGOAL)+" ml";t.classList.toggle("ok",n>=WGOAL);t.classList.toggle("muted",n<WGOAL);}
+  if(j&&j._ml!==n){var w=document.createElement("div");w.innerHTML=jugSVG(n);var nj=w.firstChild;nj._ml=n;j.parentNode.replaceChild(nj,j);}}
+/* guarda el total nuevo (como addWater) y avisa cuánto cambió */
+function setWater(n,from){var dd=dayDoc(selDay),v;n=Math.max(0,Math.min(10000,Math.round(n)));v=n-from;if(!v){renderHabits();return;}
+  dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)sfx("agua");toast((v>0?"+":"−")+fmt.format(Math.abs(v))+" ml · llevas "+fmt.format(n)+" ml");}
+function wsdEnd(ok){var s=wsd;wsd=null;if(!s)return;if(s.raf)cancelAnimationFrame(s.raf);if(ok&&s.n!=null)setWater(s.n,s.from);else renderHabits();}
+$("habits").addEventListener("pointerdown",function(e){var el=e.target.closest("#wsd");if(!el||(e.button!=null&&e.button>0))return;
+  wsd={id:e.pointerId,from:waterMl(dayDoc(selDay)),n:null,raf:0};try{el.setPointerCapture(e.pointerId);}catch(_){}el.classList.add("drag");
+  wsd.n=wsdVal(e.clientX,wsd.from);wsdShow(wsd.n);});
+document.addEventListener("pointermove",function(e){if(!wsd||e.pointerId!==wsd.id)return;var n=wsdVal(e.clientX,wsd.from);if(n===wsd.n)return;wsd.n=n;
+  if(!wsd.raf)wsd.raf=requestAnimationFrame(function(){if(wsd){wsd.raf=0;wsdShow(wsd.n);}});});
+document.addEventListener("pointerup",function(e){if(wsd&&e.pointerId===wsd.id)wsdEnd(true);});
+/* si el teléfono decide que era scroll, no se guarda nada */
+document.addEventListener("pointercancel",function(e){if(wsd&&e.pointerId===wsd.id)wsdEnd(false);});
+$("habits").addEventListener("keydown",function(e){if(!e.target||e.target.id!=="wsd")return;var from=waterMl(dayDoc(selDay)),d={ArrowRight:WSTEP,ArrowUp:WSTEP,ArrowLeft:-WSTEP,ArrowDown:-WSTEP,PageUp:250,PageDown:-250}[e.key],n;
+  if(d!=null)n=from+d;else if(e.key==="Home")n=0;else if(e.key==="End")n=Math.max(from,WGOAL);else return;
+  e.preventDefault();setWater(n,from);var s=$("wsd");if(s)s.focus();});
 var WGOAL=3000;
 /* medicamento de la mañana: se guarda en el día como la hora en que lo marcaste */
 function renderMed(){
@@ -909,8 +942,8 @@ function faltaAv(d,add){
 function renderHabits(){
   var d=selDay,dd=dayDoc(d),w=dd.w||0,k=KEYS[d.getDay()],fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY);
   var ml=waterMl(dd),pc=Math.min(100,ml/WGOAL*100),dis=fut||locked(d)?' disabled':'';
-  var hb='<div class="sec-h" style="gap:8px"><h3 style="font-size:1rem">Agua</h3><span class="r mono small'+(ml>=WGOAL?' ok':' muted')+'">'+fmt.format(ml)+' / '+fmt.format(WGOAL)+' ml</span></div>'+
-    '<div class="wrow"><div class="wctl"><div class="wbar" role="progressbar" aria-label="Agua" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'"><i style="width:'+pc+'%"></i></div>'+
+  var hb='<div class="sec-h" style="gap:8px"><h3 style="font-size:1rem">Agua</h3><span class="r mono small wmlt'+(ml>=WGOAL?' ok':' muted')+'">'+fmt.format(ml)+' / '+fmt.format(WGOAL)+' ml</span></div>'+
+    '<div class="wrow"><div class="wctl">'+(dis?'<div class="wbar" role="progressbar" aria-label="Agua" aria-valuemin="0" aria-valuemax="'+WGOAL+'" aria-valuenow="'+ml+'"><i style="width:'+pc+'%"></i></div>':wsdHTML(ml))+
     '<div class="wadd">'+[250,500,1000].map(function(v){return '<button type="button" class="btn ghost sm" data-ml="'+v+'"'+dis+'>+'+fmt.format(v)+'</button>';}).join("")+'</div>'+
     '<form class="wcus" id="wcus"><input type="number" inputmode="numeric" step="1" min="1" max="5000" id="wmli" placeholder="Otra" aria-label="Mililitros de agua"'+dis+'><span>ml</span><button class="btn ghost sm" type="submit"'+dis+'>Sumar</button><button class="btn ghost sm" type="button" data-ml="-250"'+(dis||!ml?' disabled':'')+' aria-label="Quitar 250 ml">−250</button></form></div>'+jugSVG(ml)+'</div>'+
     '';

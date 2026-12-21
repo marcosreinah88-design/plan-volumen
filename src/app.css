@@ -3141,3 +3141,18 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .hzg.fxall{animation:fxall .6s cubic-bezier(.2,.8,.2,1)}
 .ro .hzt{pointer-events:none}.ro .hzv{display:none}
 @media (prefers-reduced-motion: reduce){.hzr .val{transition:none}}
+/* agua deslizando la barra (21 dic 2026): bolita con gota y flechas sobre la barra, globito con los ml mientras arrastras y marcas de litros abajo */
+.wsd{position:relative;padding:6px 15px 0;touch-action:pan-y;cursor:pointer;outline:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.wsdt{position:relative}
+.wsd .wbar{height:18px}
+.wsd.drag .wbar i,.wsd.drag .wsdk{transition:none}
+.wsdk{position:absolute;top:50%;left:0;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#fff;border:3px solid var(--c-l);box-shadow:0 2px 8px rgba(0,0,0,.35);display:grid;place-items:center;transition:left .35s,transform .15s;pointer-events:none}
+.wsdk svg{width:22px;height:22px;overflow:visible}
+.wsdk .wsdg{fill:var(--c-l)}
+.wsdk .wsdc{fill:none;stroke:color-mix(in srgb,var(--c-l) 70%,#0A2A5E);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wsd.drag .wsdk,.wsd:focus-visible .wsdk{transform:scale(1.15)}
+.wsd:focus-visible .wsdk{outline:2px solid var(--fg);outline-offset:2px}
+.wsdb{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%) translateY(4px);white-space:nowrap;font:700 .8rem var(--mono);color:#fff;background:var(--c-l);border-radius:8px;padding:3px 8px;opacity:0;transition:opacity .15s,transform .15s}
+.wsd.drag .wsdb,.wsd:focus-visible .wsdb{opacity:1;transform:translateX(-50%) translateY(0)}
+.wsdl{position:relative;height:16px;margin-top:10px}
+.wsdl span{position:absolute;top:0;transform:translateX(-50%);font:500 .68rem var(--mono);color:var(--muted)}
