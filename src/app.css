@@ -1569,7 +1569,6 @@ html.gpson{overflow:hidden}
 .gpslk{position:fixed;inset:0;z-index:61;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-content:center;gap:12px;text-align:center;font-weight:600}
 .deprt{flex:1 1 100%}
 .deprt .gpsmap{max-width:320px}
-.depgps{justify-self:start}
 /* Amigos (src/amigos.js, 18 dic 2026): muro, amigos, qué publicas y publicar al terminar el entreno */
 .amg{display:grid;gap:12px}
 .amgtabs button{flex:1 1 0}.amgn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:var(--on-acc);font-style:normal;font-size:.72rem;font-weight:700;margin-left:4px}
@@ -2622,7 +2621,28 @@ html.gpson{overflow:hidden}
 .gpslk{position:fixed;inset:0;z-index:61;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-content:center;gap:12px;text-align:center;font-weight:600}
 .deprt{flex:1 1 100%}
 .deprt .gpsmap{max-width:320px}
-.depgps{justify-self:start}
+/* tarjeta Deportes en Hoy, rediseño 21 dic 2026: encabezado con engrane, mosaicos que se deslizan (un toque = anotado) y, para correr/caminar/bici, "Con GPS" o "Ya lo hice" */
+.deph{display:flex;align-items:center;gap:10px;min-height:36px}
+.deph h3{font-size:1.05rem;margin:0}
+.deph .depcfg{margin-left:auto}
+.depcfg{appearance:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);cursor:pointer;padding:0}
+.depcfg svg{width:18px;height:18px}
+.deptl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
+.deptl::-webkit-scrollbar{display:none}
+.dtl{appearance:none;flex:0 0 76px;scroll-snap-align:start;display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:600 .78rem var(--body);cursor:pointer;transition:transform .12s,border-color .12s}
+.dtl span{font-size:2rem;line-height:1}
+.dtl:active{transform:scale(.94);border-color:var(--ok)}
+.depotro{margin:2px 0 -4px}
+.depq{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 12px;padding:12px;border-radius:18px;border:1px solid color-mix(in srgb,var(--pri) 45%,var(--line));background:color-mix(in srgb,var(--pri) 9%,var(--surface2))}
+.depqe{font-size:2rem;line-height:1}
+.depq b{font-size:1.05rem}
+.depq .x{appearance:none;border:0;background:none;color:var(--muted);width:40px;height:40px;display:grid;place-items:center;cursor:pointer;padding:0}
+.depq .x svg{width:20px;height:20px}
+.depq .btn{grid-column:1/-1;justify-content:center;min-height:48px;font-size:1rem}
+.depq .btn svg{width:18px;height:18px}
+.depgo{appearance:none;display:flex;align-items:center;gap:8px;width:100%;padding:12px 14px;border-radius:14px;border:0;background:var(--pri);color:#fff;font:600 .95rem var(--body);cursor:pointer;text-align:left}
+.depgo b{margin-left:auto}
+.depdot{width:9px;height:9px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
 /* Amigos (src/amigos.js, 18 dic 2026): muro, amigos, qué publicas y publicar al terminar el entreno */
 .amg{display:grid;gap:12px}
 .amgtabs button{flex:1 1 0}.amgn{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--warn);color:var(--on-acc);font-style:normal;font-size:.72rem;font-weight:700;margin-left:4px}
