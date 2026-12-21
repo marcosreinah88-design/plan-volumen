@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-bQjQ9Vn6FtBdVbad5XUGFzkzHd4nHeh17yqyH3oOMOc=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-f5CqIUnC+h/Z0OTLKwGpTxcxicNrjZU2Luhu/A61zxg=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -5471,7 +5471,7 @@ function renderHero(){
   var gt,gs="",gi=HZI.pesa,gc="var(--gym)",rest=false;
   if(NORUT){gt="En pausa";gs="Falta el visto bueno médico";gi=HZI.luna;gc="var(--muted)";rest=true;}
   else if(gymClosed(d)){gt="Gym cerrado";gs="No cuenta en tu racha";gi=HZI.luna;gc="var(--muted)";rest=true;}
-  else if(vjDia(d)){gt=esc(vjRut(d).t);gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
+  else if(vjDia(d)){gt=vjRut(d).t;gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
   else if(rk){gt=GD[rk].t;gs="Cambiada";}
   else if(md==="sup"){gt="Sesión corta";gs="30–40 min";}
   else if(pk){gt=GD[k].t;gs=gymT(d,k)+(md==="ocu"?' · 2 series':'');}
@@ -5481,12 +5481,12 @@ function renderHero(){
   if(pzd&&pzd.vj)av='<span class="hzav" style="--tc:var(--vj)">'+HZI.mal+'De viaje</span>';
   else if(pzd)av='<span class="hzav" style="--tc:var(--muted)"><i></i>Pausa</span>';
   else if(vacOn(d))av='<span class="hzav" style="--tc:var(--ok)"><i></i>Vacaciones</span>';
-  var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+t+'</b><span id="'+id+'">'+sub+'</span></span>'+HZI.flecha+'</button>';};
-  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+gt+'</b><span id="hzgs">'+gs+'</span></span></div>':
+  var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+esc(t)+'</b><span id="'+id+'">'+esc(sub)+'</span></span>'+HZI.flecha+'</button>';};
+  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+esc(gt)+'</b><span id="hzgs">'+esc(gs)+'</span></span></div>':
     tile(' data-rpick'+(rk?' data-chg':''),rpick,hzRing(0,gc,gi),gt,gs,"hzgs");
   var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),'Menú '+V.lab(mi),'','hzfs');
   $("hero").style.setProperty("--dc",dcol(k));
-  $("hero").innerHTML='<div class="hzh"><b>'+DY.n+' '+d.getDate()+'</b><span>'+(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
+  $("hero").innerHTML='<div class="hzh"><b>'+esc(DY.n+' '+d.getDate())+'</b><span>'+esc(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
     '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
     (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+x+'" aria-pressed="'+(x===pk)+'"><b>'+GD[x].t+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':DAYS[KEYS.indexOf(x)].n)+'</span></button>';}).join("")+'</div></div>':'')+
     (mpick?'<div class="mpick"><p class="small muted">'+esc(M.n)+'. ¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+V.lab(wm)+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+V.lab(i)+(i===wm?' <em>toca</em>':'')+'</b><span>'+X.n+'</span></button>';}).join("")+'</div></div>':'');
@@ -7925,7 +7925,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.21-8613f9";
+var APPV="2026.12.21-739537";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}

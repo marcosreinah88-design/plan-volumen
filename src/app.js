@@ -596,7 +596,7 @@ function renderHero(){
   var gt,gs="",gi=HZI.pesa,gc="var(--gym)",rest=false;
   if(NORUT){gt="En pausa";gs="Falta el visto bueno médico";gi=HZI.luna;gc="var(--muted)";rest=true;}
   else if(gymClosed(d)){gt="Gym cerrado";gs="No cuenta en tu racha";gi=HZI.luna;gc="var(--muted)";rest=true;}
-  else if(vjDia(d)){gt=esc(vjRut(d).t);gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
+  else if(vjDia(d)){gt=vjRut(d).t;gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
   else if(rk){gt=GD[rk].t;gs="Cambiada";}
   else if(md==="sup"){gt="Sesión corta";gs="30–40 min";}
   else if(pk){gt=GD[k].t;gs=gymT(d,k)+(md==="ocu"?' · 2 series':'');}
@@ -606,12 +606,12 @@ function renderHero(){
   if(pzd&&pzd.vj)av='<span class="hzav" style="--tc:var(--vj)">'+HZI.mal+'De viaje</span>';
   else if(pzd)av='<span class="hzav" style="--tc:var(--muted)"><i></i>Pausa</span>';
   else if(vacOn(d))av='<span class="hzav" style="--tc:var(--ok)"><i></i>Vacaciones</span>';
-  var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+t+'</b><span id="'+id+'">'+sub+'</span></span>'+HZI.flecha+'</button>';};
-  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+gt+'</b><span id="hzgs">'+gs+'</span></span></div>':
+  var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+esc(t)+'</b><span id="'+id+'">'+esc(sub)+'</span></span>'+HZI.flecha+'</button>';};
+  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+esc(gt)+'</b><span id="hzgs">'+esc(gs)+'</span></span></div>':
     tile(' data-rpick'+(rk?' data-chg':''),rpick,hzRing(0,gc,gi),gt,gs,"hzgs");
   var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),'Menú '+V.lab(mi),'','hzfs');
   $("hero").style.setProperty("--dc",dcol(k));
-  $("hero").innerHTML='<div class="hzh"><b>'+DY.n+' '+d.getDate()+'</b><span>'+(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
+  $("hero").innerHTML='<div class="hzh"><b>'+esc(DY.n+' '+d.getDate())+'</b><span>'+esc(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
     '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
     (rpick&&!NORUT?'<div class="mpick"><p class="small muted">¿Qué rutina hiciste '+(rel==="Hoy"?'hoy':'este día')+'?</p><div class="mpk">'+GK.filter(function(x){return !!GD[x];}).concat(["sup"]).map(function(x){return '<button type="button" data-rk="'+x+'" aria-pressed="'+(x===pk)+'"><b>'+GD[x].t+(x===k&&GD[k]?' <em>del día</em>':'')+'</b><span>'+(x==="sup"?'Sesión corta, 30–40 min':DAYS[KEYS.indexOf(x)].n)+'</span></button>';}).join("")+'</div></div>':'')+
     (mpick?'<div class="mpick"><p class="small muted">'+esc(M.n)+'. ¿Qué menú comiste '+(rel==="Hoy"?'hoy':'este día')+'? '+(rel==="Hoy"?'Hoy':'Ese día')+' toca el Menú '+V.lab(wm)+'.</p><div class="mpk">'+V.MENUS.map(function(X,i){return '<button type="button" data-mn="'+i+'" aria-pressed="'+(i===mi)+'"><b>Menú '+V.lab(i)+(i===wm?' <em>toca</em>':'')+'</b><span>'+X.n+'</span></button>';}).join("")+'</div></div>':'');
