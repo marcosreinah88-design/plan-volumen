@@ -800,10 +800,10 @@ function ocH(k,oc,q){return '<div class="ocb"><span class="small muted">¿Comist
 function gymBlock(d,k){
   var g=GDat(d)[k],tot=planTotal(d)||entTotal(k,d),ds=doneSets(d),fut=ddiff(d,TODAY)>0,dd=dayDoc(d),st="";
   if(dd.ss&&dd.se)st="duró "+dur(Math.round((dd.se-dd.ss)/60000));else if(dd.ss&&sameDay(d,TODAY))st="en curso desde "+hhmm(dd.ss);
-  return '<div class="gymcard">'+(st?'<div class="h"><span class="r mono small" style="color:var(--gym)">'+st+'</span></div>':'')+'<div class="h"><b>'+g.t+'</b><span class="r mono small muted">'+ds+'/'+tot+' series</span></div><div class="prog"><i style="width:'+Math.min(100,ds/tot*100)+'%"></i></div>'+
+  return '<div class="gymcard">'+(st?'<div class="h"><span class="r mono small" style="color:var(--gym)">'+st+'</span></div>':'')+'<div class="h"><b>'+esc(g.t)+'</b><span class="r mono small muted">'+ds+'/'+tot+' series</span></div><div class="prog"><i style="width:'+Math.min(100,ds/tot*100)+'%"></i></div>'+
     '<div class="gbtns"><button class="btn pri" type="button" data-start="'+k+'">'+ic("play")+(locked(d)?'Ver entreno':ds?'Seguir entreno':fut?'Ver entreno':'Empezar entreno')+'</button>'+(ds?'':'<button class="btn ghost" type="button" data-gc="1">'+ic("lock")+'Gimnasio cerrado</button>')+(ds||locked(d)||ddiff(d,TODAY)<0||typeof vjAbrir!=="function"?'':'<button class="btn ghost vjbtn-g" type="button" data-vj="abrir">'+VJI.maleta+'De viaje</button>')+'</div></div>';
 }
-function gymClosedBlock(d,k){var g=GDat(d)[k]||GD[k];return '<div class="gymcard gcl"><div class="h"><span class="eyebrow">Entreno · '+g.t+'</span></div><div class="h"><b>Gimnasio cerrado</b></div><p class="small muted">No cuenta en tu racha.</p><div class="gbtns"><button class="btn ghost sm" type="button" data-gc="0">Deshacer</button></div></div>';
+function gymClosedBlock(d,k){var g=GDat(d)[k]||GD[k];return '<div class="gymcard gcl"><div class="h"><span class="eyebrow">Entreno · '+esc(g.t)+'</span></div><div class="h"><b>Gimnasio cerrado</b></div><p class="small muted">No cuenta en tu racha.</p><div class="gbtns"><button class="btn ghost sm" type="button" data-gc="0">Deshacer</button></div></div>';
 }
 function renderTimeline(){
   var d=selDay,its=dayItems(d),isT=sameDay(d,TODAY),n=nowMin(),past=ddiff(d,TODAY)<0,dd=dayDoc(d),h="",nowPut=false,rel=relName(d);
@@ -1238,7 +1238,7 @@ function nextTest(){for(var d=day0(TODAY),i=0;i<120;i++,d=addD(d,1)){var bi=bloc
 /* notas largas del ejercicio (técnica, prueba, ayuda): plegadas para que la tarjeta no se sature; las cortas se ven siempre */
 var noteOpen={};
 /* tarjeta corta (15 dic 2026, Marcos: "sigue muy lleno de información"): todo lo que no es el peso de hoy va en "Detalles" */
-function noteH(e,id,pre,post){var t=(pre||'')+(e.note?'<p class="ex-note">'+noteTx(e.note)+'</p>':'')+bwH(e)+(post||'');if(!t)return "";var on=!!noteOpen[id];
+function noteH(e,id,pre,post){var t=(pre||'')+(e.note?'<p class="ex-note">'+esc(noteTx(e.note))+'</p>':'')+bwH(e)+(post||'');if(!t)return "";var on=!!noteOpen[id];
   return '<button type="button" class="lnk ntog" data-note="'+id+'" aria-expanded="'+on+'" aria-controls="nt-'+id+'">Detalles<i class="chv" aria-hidden="true"></i></button><div class="ex-nt" id="nt-'+id+'"'+(on?'':' hidden')+'>'+t+'</div>';}
 function noteTx(n){if(n.indexOf("{prueba}")<0)return n;var t=nextTest(),x=!t?"":sameDay(t,TODAY)?"hoy toca":blockInfo(TODAY).wk===4&&ddiff(t,TODAY)<7?"este viernes "+t.getDate()+" "+MES3[t.getMonth()]:"la próxima: viernes "+t.getDate()+" "+MES3[t.getMonth()];return n.replace("{prueba}",x);}
 function bwH(e){if(!e.bwx)return "";var w=lastWeight();return '<p class="ex-note">'+(w?'Tu último peso: <b>'+bw(w)+' '+bwU()+'</b>. Anota ese número menos la ayuda.':'Pésate en ayunas (lunes, miércoles y viernes) y aquí verás tu número para restarle la ayuda.')+'</p>';}
@@ -1346,9 +1346,9 @@ function renderEntreno(){
     }
     var lastS=last&&last.s?last.s.filter(function(s){return +s[1]>0;}):[];
     var lastH=lastS.length?'<p class="ex-last">La vez pasada ('+(uk?'kg':'lb')+(bo?', sin barra':'')+'): <b>'+lastS.map(function(s){return kgs(Math.max(0,uk?lb2kg(s[0],false)-barKgOf(bo):s[0]-bo))+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
-    var detB=barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH+(e.note?'<p class="ex-note">'+noteTx(e.note)+'</p>':'')+bwH(e)+(ro||e._sw?'':altH(e)),non=!!noteOpen[id],mus=musOf(e);
+    var detB=barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH+(e.note?'<p class="ex-note">'+esc(noteTx(e.note))+'</p>':'')+bwH(e)+(ro||e._sw?'':altH(e)),non=!!noteOpen[id],mus=musOf(e);
     return '<article class="ex en'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+(bo?' data-nb="'+bo+'"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'">'+(exImg(e,0)?'<img src="'+exImg(e,0)+'" alt=""><img src="'+exImg(e,1)+'" alt="">':'<span class="noim">Tuyo</span>')+'<span class="num">'+(i+1)+'</span></button>'+
-      '<div class="ex-info">'+swTag(e)+'<h3>'+e.n+'</h3>'+enMetaHTML(e,n,reps)+enPuntos(n)+'</div>'+
+      '<div class="ex-info">'+swTag(e)+'<h3>'+esc(e.n)+'</h3>'+enMetaHTML(e,n,reps)+enPuntos(n)+'</div>'+
       (mus?'<button type="button" class="enmus" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'" aria-label="Ver qué músculos trabaja '+esc(e.n)+'">'+fzMini(e)+'</button>':'')+'</div>'+
       (mus?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(mus,false)+musTxt(mus)+'</button>':'')+
       '<div class="enmid">'+enHoyHTML(sug)+swNew(e,last,ro)+(ro?'':stallH(e,id,DH,ogd,uk,bo))+(typeof hvExTop==="function"?hvExTop(e,id,i,g,ro,sug,last,uk,bo):'')+'</div>'+
@@ -1736,7 +1736,7 @@ $("pgmus").addEventListener("click",function(e){var b=e.target.closest("[data-mu
 
 function openLB(e){
   lbFrom=document.activeElement;
-  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+e.n+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(exImg(e,0)?'<div class="imgs"><figure><img src="'+exImg(e,0)+'" alt="Posición inicial de '+esc(e.n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+exImg(e,1)+'" alt="Posición final de '+esc(e.n)+'"><figcaption>Final</figcaption></figure></div>':'')+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return MUSN[k];}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return MUSN[k];}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+e.sr+'</span><span>· descanso '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+'</div>'+(e.note?'<p class="small">'+e.note+'</p>':'')+'<p class="small muted">Imágenes: Free Exercise DB (dominio público). Úsalas como referencia de posición.</p>';
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(exImg(e,0)?'<div class="imgs"><figure><img src="'+exImg(e,0)+'" alt="Posición inicial de '+esc(e.n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+exImg(e,1)+'" alt="Posición final de '+esc(e.n)+'"><figcaption>Final</figcaption></figure></div>':'')+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return MUSN[k];}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return MUSN[k];}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span><span>· descanso '+esc(e.rest)+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+'<p class="small muted">Imágenes: Free Exercise DB (dominio público). Úsalas como referencia de posición.</p>';
   $("lb").hidden=false;$("lbbox").querySelector("[data-close]").focus();
 }
 function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();}
@@ -2435,7 +2435,7 @@ function dtipHTML(d){
   var h='<b class="tt">'+DAYS[d.getDay()].n+' '+d.getDate()+' '+MES3[d.getMonth()]+'</b>';
   if(st.fut)return h+'<p>Todavía no llega.</p>';
   if(st.pz)h+='<p class="tp"><i></i>Pausa: '+esc(st.pz.t.toLowerCase())+' ('+pzTx(st.pz)+'). No cuenta en contra.</p>';
-  if(g&&tot){h+='<p class="tg'+(st.go?' ok':'')+'"><i></i>'+g.t+' · '+ds+'/'+tot+' series'+(dd.ss&&dd.se?' · '+dur((dd.se-dd.ss)/60000):'')+'</p>';
+  if(g&&tot){h+='<p class="tg'+(st.go?' ok':'')+'"><i></i>'+esc(g.t)+' · '+ds+'/'+tot+' series'+(dd.ss&&dd.se?' · '+dur((dd.se-dd.ss)/60000):'')+'</p>';
     var names={};allEx(GDat(d)).forEach(function(x){names[x.id]=x.n;});
     var done=Object.keys(dd.s).filter(function(id){return (dd.s[id]||[]).some(rowDone);}).map(function(id){
       var rows=dd.s[id].filter(rowDone),top=rows.reduce(function(a,r){return (+r[0]||0)>(+a[0]||0)?r:a;},rows[0]);
