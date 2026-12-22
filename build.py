@@ -117,6 +117,7 @@ ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier
 open(out+'manifest.webmanifest','w',encoding='utf-8').write(json.dumps({
  "name":"Plan de Volumen","short_name":"Volumen","start_url":"./","scope":"./","display":"standalone",
  "background_color":"#0E1113","theme_color":"#0E1113","lang":"es",
+ "version":APPV,
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))
 open(out+'sw.js','w',encoding='utf-8').write('''/* versión %s: cada build cambia este número y el teléfono baja la app nueva */
 var C="pv-%s",FILES=["./","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
@@ -161,8 +162,9 @@ self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};
   e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
 '''%(ver,ver))
-# versión de esta build en un archivo chiquito: la app lo revisa con datos y, si cambió, baja la app nueva mientras está abierta
-open(out+'version.txt','w',encoding='utf-8').write(APPV+'\n')
+# la versión de esta build también va en el manifest ("version", el navegador lo ignora): la app lo revisa con datos y, si
+# cambió, baja la app nueva mientras está abierta. Va en el manifest y no en un archivo aparte porque la copia de Vercel solo
+# publica index.html, manifest.webmanifest, sw.js, icons y ex.
 def icon(n):
     S=n*4;im=Image.new('RGB',(S,S),'#0E1113');d=ImageDraw.Draw(im)
     r=int(S*0.30);cx=cy=S//2
