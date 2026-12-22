@@ -213,6 +213,7 @@ function sanDoc(k,v){
   if(k==="cfg"&&o.bar!=null){if(!obj(o.bar))delete o.bar;else Object.keys(o.bar).forEach(function(q){var v=o.bar[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.bar[q];});}
   if(k==="cfg"&&o.sw!=null){var swf=swSanFijo(o.sw);if(swf)o.sw=swf;else delete o.sw;}
   if(k==="cfg"&&o.coc!=null){var ccr=cocSan(o.coc);if(ccr)o.coc=ccr;else delete o.coc;}   /* día y hora de cocinar (cocina.js) */
+  if(k==="cfg"&&o.mt!=null){var mtr=mtSan(o.mt);if(mtr)o.mt=mtr;else delete o.mt;}   /* metas de músculo y grasa (metas.js) */
   if(k==="cfg"&&o.pz!=null){var pzr=pzSan(o.pz);if(pzr)o.pz=pzr;else delete o.pz;}   /* pausas propias (pausa.js) */
   if(k==="cfg"&&o.vj!=null){var vjr=vjSanR(o.vj);if(vjr)o.vj=vjr;else delete o.vj;}
   /* del original (v): las sesiones de correr llevan repeticiones y pasan el límite de niveles de sanV; depSanPlan solo deja pasar lo que conoce */
@@ -1906,7 +1907,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     h+='<p class="small muted">'+(function(){var a=V.MENUS.slice(0,3).map(function(M){var d=M.days.lun;return M.des.k+V.PRE[0].k+d.com.k+d.cen.k;});return 'Según el menú, cada día va de '+fmt.format(Math.min.apply(null,a))+' a '+fmt.format(Math.max.apply(null,a))+' kcal. ';})()+(VT?'Con dos horas: la primera es de lunes a jueves y la segunda del viernes'+(PF.TX.vacNum||'')+'.':(SM?'Con dos horas: la primera es de lunes y miércoles y la segunda de martes y jueves ('+SM.t.toLowerCase()+(PF.TX.semNum||'')+').':'Con dos horas: la primera es de lunes y miércoles y la segunda de martes y jueves (horario de otoño 2026).'))+'</p>';
     h+='<section class="guide-why" style="display:grid;gap:10px">'+foldH("cmkcal",FR.kcal)+foldH("cmaj",FR.ajustar)+foldH("cmsin",FR.sinllevar)+'</section>';
     h+=more("cminter",cmI("intercambio")+"Cambiar un alimento por otro (intercambios)",hi);
-    h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
+    h+='<details class="src-d"><summary>Fuentes de la dieta</summary>'+srcTx(FR.dietsrc)+'</details>';
   }
   /* nutriólogo IA (paso 8): solo dieta de la bienvenida; niaHTML() da "" si no aplica */
   if(cmSeg==="num"&&V.gen)h+=niaHTML();
@@ -2230,17 +2231,17 @@ function tanBar(lbl,from,cur,g,kgUnit,unit){
 function renderTanita(){
   var L=tanList(),none=!L.length,i=tanSel==null?L.length-1:Math.max(0,Math.min(L.length-1,tanSel)),c=none?{}:L[i],p=i>0?L[i-1]:null,b=L[0],dd=none?null:fromIso(c.d),dl=TANITA?ddiff(TANITA,TODAY):null;
   /* Cuerpo visual (21 dic 2026, src/cuerpo.js): tu músculo en grande, grasa y peso con flecha, barras hacia la meta; la tabla completa plegada */
-  var h='<div class="fzh">'+cmI("musculo")+'<h3>Tu cuerpo</h3>'+(dd?'<span>Tanita · '+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
-  if(none&&!tanForm)h+='<p class="cmnote fzvacio">'+cmI("bascula")+'<span>Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu músculo, tu grasa y tu meta.</span></p>';
+  var h='<div class="fzh">'+cmI("musculo")+'<h3>Tu cuerpo</h3>'+(dd?'<span>'+(PF.BV?'':'Tanita · ')+dd.getDate()+' '+MES3[dd.getMonth()]+' '+dd.getFullYear()+'</span>':'')+'</div>';
+  if(none&&!tanForm)h+='<p class="cmnote fzvacio">'+cmI("bascula")+'<span>'+(PF.BV?'Si te mides en una báscula que da músculo y grasa, anótalo aquí. Verás cómo cambias y podrás ponerte una meta.':'Todavía no hay mediciones en este equipo. Agrega tu Tanita (o carga tu respaldo) y aquí verás tu músculo, tu grasa y tu meta.')+'</span></p>';
   if(L.length>1)h+='<div class="seg tsel cusel" role="group" aria-label="Medición">'+L.map(function(x,j){var q=fromIso(x.d);return '<button type="button" data-tsel="'+j+'" aria-pressed="'+(j===i)+'"'+(x.h||x.cond||x.nota?' class="hasn" title="Tiene nota"':'')+'>'+q.getDate()+' '+MES3[q.getMonth()]+(q.getFullYear()!==TODAY.getFullYear()?' '+String(q.getFullYear()).slice(2):'')+'</button>';}).join("")+'</div>';
   if(tanNote&&!tanForm)h+='<form class="tform" id="tnf">'+tanNoteFields(c)+'<div class="wide" style="display:flex;gap:8px"><button class="btn pri" type="submit">Guardar nota</button><button class="btn ghost" type="button" data-tnote="0">Cancelar</button></div></form>';
-  if(!none&&!tanForm){h+=cuTanTop(c,p,b);if(!tanNote)h+=cuRiesgo(c);h+=cuTanMeta(c,b);}
+  if(!none&&!tanForm){h+=cuTanTop(c,p,b);if(!tanNote)h+=cuRiesgo(c);h+=cuTanMeta(c,b);if(i===L.length-1)h+=mtHTML();}
   if(TANITA&&!tanForm)h+=cuTanCuenta(dl);
   var mmLow=c.mm!=null&&c.mm<56.7;
   var T=[
    ["Peso",c.kg!=null?tanW(c.kg):"—","",tanDelta(c,p,"kg",1,true)],
    ["Grasa corporal",c.gp!=null?fmt1.format(c.gp)+' <small>%</small>':"—",c.gk!=null?tanW(c.gk).replace(/<\/?small>/g,"")+" de grasa":"",tanDelta(c,p,"gp",-1)],
-   ["Masa muscular",c.mm!=null?tanW(c.mm):"—",'<span class="'+(mmLow?"lo":"okk")+'">'+(mmLow?"baja":"en rango")+'</span> · deseable '+bw(56.7)+'–'+bw(71.9),tanDelta(c,p,"mm",1,true)],
+   ["Masa muscular",c.mm!=null?tanW(c.mm):"—",PF.BV?"":'<span class="'+(mmLow?"lo":"okk")+'">'+(mmLow?"baja":"en rango")+'</span> · deseable '+bw(56.7)+'–'+bw(71.9),tanDelta(c,p,"mm",1,true)],
    ["Masa magra",c.mg!=null?tanW(c.mg):"—","todo lo que no es grasa",tanDelta(c,p,"mg",1,true)],
    ["Grasa visceral",c.vis!=null?fmt1.format(c.vis):"—",c.vis!=null?'<span class="'+(c.vis<=12?"okk":"lo")+'">'+(c.vis<=12?"saludable":"alta")+'</span> · sano de 1 a 12':"",tanDelta(c,p,"vis",-1)],
    ["Metabolismo basal",c.bmr!=null?fmtI.format(c.bmr)+' <small>kcal</small>':"—","lo que gastas en reposo",tanDelta(c,p,"bmr",1)],
@@ -2249,7 +2250,7 @@ function renderTanita(){
    ["Masa ósea",c.os!=null?tanW(c.os):"—","",tanDelta(c,p,"os",0,true)]];
   T=T.filter(function(t){return t[1]!=="—";});
   var tec='<div class="tgrid">'+T.map(function(t){return '<div class="tcell"><span class="tl">'+t[0]+'</span><b>'+t[1]+'</b>'+(t[3]||"")+(t[2]?'<span class="ts">'+t[2]+'</span>':'')+'</div>';}).join("")+'</div>';
-  if(c.cx)tec+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
+  if(c.cx)tec+='<p class="small muted"><b style="color:var(--ink)">Complexión: '+esc(c.cx)+'.</b> '+(!PF.BV&&/oculta/i.test(c.cx)?'Quiere decir poco músculo para tu peso, no que tengas obesidad. Se corrige subiendo músculo, que es justo lo que hace este plan.':'')+'</p>';
   if(c.seg){tec+='<div class="tseg"><span class="tl">Músculo por segmento <small>(0 = promedio)</small></span><div>'+["bd","tr","bi","pd","pi"].map(function(k){var v=c.seg[k];return '<div class="sg '+(v==null?"":v<0?"neg":v>0?"pos":"zer")+'"><b>'+(v==null?"—":(v>0?"+":v<0?"−":"")+Math.abs(v))+'</b><span>'+SEGN[k]+'</span></div>';}).join("")+'</div></div>';}
   if(!none&&!tanForm){if(!tanNote)tec=tanNoteView(c)+tec;
     if(TANITA)tec+='<p class="small muted">Para la próxima Tanita ve en ayunas, sin entrenar antes y a la misma hora que la anterior, así se pueden comparar.</p>';
@@ -2279,7 +2280,7 @@ $("pgtan").addEventListener("submit",function(e){
   function n(id){var v=$(id).value;if(v===""||v==null)return null;v=parseFloat(String(v).replace(",","."));return isFinite(v)?v:null;}
   var x={},kgF={kg:1,gk:1,mm:1,mg:1,os:1},cnt=0;
   ["kg","gp","gk","mm","mg","vis","bmr","tbw","ecw","os"].forEach(function(k){var v=n("t_"+k);if(v==null)return;if(kgF[k])v=Math.round(fromU(v)*100)/100;x[k]=v;cnt++;});
-  if(x.kg!=null&&!(x.kg>=40&&x.kg<=200)){toast("Revisa el peso");return;}
+  if(x.kg!=null&&!(x.kg>=35&&x.kg<=250)){toast("Revisa el peso");return;}
   if(x.gp!=null&&!(x.gp>2&&x.gp<60)){toast("Revisa el % de grasa");return;}
   var seg={},sc=0;Object.keys(SEGN).forEach(function(k){var v=$("t_s_"+k).value;if(v!==""){seg[k]=+v;sc++;}});if(sc)x.seg=seg;
   var cx=$("t_cx").value.trim();if(cx)x.cx=cx;
@@ -3190,6 +3191,8 @@ function ftSync(){
 }
 ftLoad();
 
+/* fuentes: lo que va entre <!--PV--> es solo de la rutina o la despensa de Marcos; entre <!--BV--> va lo de los demás */
+function srcTx(h){return h.replace(/<!--PV-->([\s\S]*?)<!--\/PV-->/g,PF.BV?"":"$1").replace(/<!--BV-->([\s\S]*?)<!--\/BV-->/g,PF.BV?"$1":"");}
 /* ================= GUÍA ================= */
 function renderGuia(){
   var bi=blockInfo(TODAY);
@@ -3214,8 +3217,8 @@ function renderGuia(){
     '<section class="card" style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Bloques de 6 semanas</h2><div class="blk">'+blk+'</div>'+more("gprog","Cómo subir de peso, reps de sobra (RIR) y fuerza estimada (1RM)",'<p class="small">Usa <b>doble progresión</b>: cuando llegues al número más alto de reps en todas las series, con buena técnica, sube el peso lo mínimo posible (2.5–5 %) y vuelve al número más bajo de reps. La app te muestra lo que hiciste la última vez para que sepas qué superar.</p><p class="small"><b>RIR</b> (repeticiones en reserva): cuántas reps más podrías hacer antes de no poder con una más. RIR 2 = terminas la serie sintiendo que te quedaban 2. <b>1RM est.</b> (en Progreso): el peso que podrías levantar una sola vez, calculado con tu mejor serie; sirve para comparar series con distinto peso y reps.</p><p class="note info">Si te molestan los codos, cambia barra por polea o mancuerna en ese ejercicio y quita 1 serie de brazo ese día.'+(PF.BV?'':' Si después de 2 bloques los brazos ya no progresan y te recuperas bien, agrega 1 serie al curl inclinado y 1 a la extensión sobre la cabeza.')+'</p>')+'</section>'+
     (PF.TX.lcaB?'<section class="card lcap" id="lcap"><h2 style="font-size:1.35rem">'+esc(PF.TX.lcaH||"")+'</h2>'+lca.map(function(n){return '<p class="small">'+n+'</p>';}).join("")+more("glca","Cómo ir quitando límites",PF.TX.lcaB)+'</section>':'')+
     '<div class="guide-why" style="display:grid;gap:10px">'+why+'</div>'+
-    '<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details>'+
-    '<details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>';
+    '<details class="src-d"><summary>Fuentes de la rutina</summary>'+srcTx(FR.gymsrc)+'</details>'+
+    '<details class="src-d"><summary>Fuentes de la dieta</summary>'+srcTx(FR.dietsrc)+'</details>';
 }
 
 /* ================= navegación ================= */
@@ -3286,7 +3289,7 @@ function renderAjustes(){
   }
   if(grp("Acerca")){
     if(PWA&&tanIA())h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso › Cuerpo › <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
-  h+=ajRow("Bibliografía","",'<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details><details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>');
+  h+=ajRow("Bibliografía","",'<details class="src-d"><summary>Fuentes de la rutina</summary>'+srcTx(FR.gymsrc)+'</details><details class="src-d"><summary>Fuentes de la dieta</summary>'+srcTx(FR.dietsrc)+'</details>');
   h+=ajRow("Versión","",'<ul class="ajp"><li><span>Versión</span><b class="mono">'+APPV+'</b></li><li><span>Dónde se guardan tus datos</span><b>'+(PWA?(ghOn()?'En este equipo y en tu GitHub':'Solo en este equipo'):'En tu cuenta de Claude')+'</b></li></ul>'+
     (PWA?'<p class="small muted">La app busca versión nueva cada vez que la abres con internet y te avisa cuando está lista. Si no te sale, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));}
   $("ajbody").innerHTML=h;
@@ -3320,7 +3323,7 @@ ICON.mbody='<circle cx="12" cy="4.8" r="2"/><path d="M5 9.5h14M12 9.5V15M9 21l3-
 var MDG=[["gym","Gym"],["die","Dieta y hábitos"],["fue","Fuerza"],["cue","Cuerpo"]];
 /* familia: [id, grupo, nombre, ícono, [bronce, plata, oro], unidad, qué cuenta] */
 var MDF=[
-  ["ses","gym","Entrenos","gym",[10,50,150],"entrenos","Días de gym con al menos la mitad de las series."],
+  ["ses","gym","Entrenos","gym",[10,50,150],"entrenos",NOGYM?"Días en que hiciste el deporte que te tocaba.":"Días de gym con al menos la mitad de las series."],
   ["com","gym","Rutina completa","check",[5,25,75],"rutinas","Días en que marcaste todas las series de la rutina."],
   ["sem","gym","Semanas ganadas","mcal",[2,6,20],"semanas","Semanas en que cumpliste el modo que elegiste (completa, ocupada o supervivencia)."],
   ["dos","gym","Nunca faltar dos veces","mshield",[14,42,84],"días","Tiempo sin faltar a dos entrenos seguidos. Una falta suelta no rompe nada."],
@@ -3334,11 +3337,18 @@ var MDF=[
   ["vol","fue","Peso movido","mstack",[250000,1000000,2500000],"lb","Peso × reps de todas tus series marcadas."],
   ["hor","fue","Horas de gym","prep",[10,50,150],"horas","Tiempo que marcó el cronómetro de tus entrenos."],
   ["pes","cue","Peso anotado","scale",[10,30,90],"registros","Veces que registraste tu peso."],
-  ["tan","cue","Tanita","chart",[1,3,6],"mediciones",PF.TX.mdTan||"Mediciones de Tanita después de la primera."],
-  ["mus","cue","Músculo ganado","mbody",[1,2,3],"kg",PF.TX.mdMus||"Masa muscular de tu última Tanita contra la primera."]
+  ["tan","cue",PF.BV?"Mediciones":"Tanita","chart",[1,3,6],"mediciones",PF.TX.mdTan||(PF.BV?"Veces que mediste tu músculo y tu grasa, después de la primera.":"Mediciones de Tanita después de la primera.")],
+  ["mus","cue","Músculo ganado","mbody",[1,2,3],"kg",PF.TX.mdMus||(PF.BV?"Músculo de tu última medición contra la primera.":"Masa muscular de tu última Tanita contra la primera.")]
 ];
 /* creatina: solo cuenta entre las medallas de quien la toma o la tomó */
-function mdL(){var cr=!PF.BV||tmTodas().some(function(t){return t.id==="cre";});return MDF.filter(function(f){return f[0]!=="cre"||cr;});}
+/* solo las medallas que esta persona puede ganar (22 dic 2026). Lo ya ganado se queda siempre. Sin PF.BV salen todas */
+function mdSobra(){var o={};if(!PF.BV)return o;var D=PF.DIETA,q=function(L){L.forEach(function(k){o[k]=1;});};
+  if(!tmTodas().some(function(t){return t.id==="cre";}))q(["cre"]);
+  if(NOGYM)q(["com","sem","blq","rec","vol","hor"]);          /* sin gym no hay series, pesos ni bloques */
+  if(D&&D.porSalud)q(["die","rac","per"]);                    /* la app no le da dieta */
+  if(SN)q(["agu","pes","tan","mus"]);else{if(!agM())q(["agu"]);if(!tanList().length)q(["tan","mus"]);}
+  return o;}
+function mdL(){var X=mdSobra(),G=PF.BV?mdGet("got")||{}:{};return MDF.filter(function(f){return !X[f[0]]||(G[f[0]]>=0&&!(SN&&f[1]==="cue"));});}
 function mdStats(){
   var v={ses:0,com:0,sem:0,dos:0,blq:0,die:0,rac:0,per:0,agu:0,cre:0,rec:0,vol:0,hor:0,pes:0,tan:0,mus:0};
   var D=collectDays(),best={},min=0,cr=0,miss=0,run0=null,pzr=0;
@@ -3425,8 +3435,8 @@ function renderMedallas(){var el=$("pgmed");if(!el)return;collectDays();
   }else{var best=null;mdL().forEach(function(f){var p=v[f[0]]/f[4][0];if(!best||p>best[1])best=[f,p];});
     if(best){var bf=best[0],bn=mdNext(bf,v[bf[0]],-1);h+='<div class="mdhero"><span class="eyebrow">Aún no tienes medallas</span><div class="mdhr">'+mdSVG(-1,bf[3],"big")+'<div><b class="mdhn">La más cercana: '+esc(bf[2])+'</b><small>'+bn.tx+'</small></div></div><div class="mdp"><i style="width:'+bn.pr+'%"></i></div></div>';}}
   /* todas, chiquitas; un toque abre el detalle */
-  MDG.forEach(function(g){var fs=mdL().filter(function(f){return f[1]===g[0];});
-    h+='<h4 class="mdg">'+g[1]+'</h4><div class="mdgrid">';
+  MDG.forEach(function(g){var fs=mdL().filter(function(f){return f[1]===g[0];});if(!fs.length)return;
+    h+='<h4 class="mdg">'+(g[0]==="gym"?GYT:g[1])+'</h4><div class="mdgrid">';
     fs.forEach(function(f){var val=v[f[0]],t=mdTier(f,val),nwT=t>=0&&isNew(f,t),op=mdOpen===f[0],lbl=t<0?'Sin ganar':MDT[t][1];
       h+='<button type="button" class="md'+(t<0?' off':'')+(nwT?' nw':'')+(op?' on':'')+'" data-md="'+f[0]+'" aria-expanded="'+op+'" aria-label="'+esc(f[2])+': '+lbl+(nwT?', nueva':'')+'">'+
         (nwT?'<em class="mdnew" aria-hidden="true">nueva</em>':'')+mdSVG(t,f[3])+'<b>'+esc(f[2])+'</b><span class="mdl'+(t<0?'':' '+MDT[t][0])+'">'+lbl+'</span></button>';
