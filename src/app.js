@@ -35,7 +35,8 @@ var VHK={dom:"VD",lun:"VL",mar:"VL",mie:"VL",jue:"VL",vie:"VV",sab:"VS"};
    ocupados) y H (clave de HRS por día). Viven en el perfil. Fuera de un semestre sigue GYMT/SUE/CLS y las vacaciones van primero. ===== */
 var SEMS=PF.SEMS;
 function semOf(d){var x=iso(d);for(var i=0;i<SEMS.length;i++)if(x>=SEMS[i].i&&x<=SEMS[i].f)return SEMS[i];return null;}
-function vacR(){var v=(sget("cfg")||{}).vac;return v&&v.i&&v.f?v:VAC0;}
+function vacR(){if(PF.BV)return VAC0;   /* el público usa "Otros horarios" (horario.js); este cuadro no le cambiaba ninguna hora */
+  var v=(sget("cfg")||{}).vac;return v&&v.i&&v.f?v:VAC0;}
 function vacOn(d){var v=vacR(),x=iso(d);return !v.off&&x>=v.i&&x<=v.f;}
 /* horario de la universidad que toca en esa fecha (sin vacaciones) */
 function uniGYMT(d){var s=semOf(d);return s?s.G:GYMT;}
@@ -211,6 +212,7 @@ function sanDoc(k,v){
   if(k==="cfg"&&o.ag!=null&&!(typeof o.ag==="number"&&o.ag===Math.floor(o.ag)&&(o.ag===0||(o.ag>=500&&o.ag<=6000))))delete o.ag;
   if(k==="cfg"&&o.bar!=null){if(!obj(o.bar))delete o.bar;else Object.keys(o.bar).forEach(function(q){var v=o.bar[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.bar[q];});}
   if(k==="cfg"&&o.sw!=null){var swf=swSanFijo(o.sw);if(swf)o.sw=swf;else delete o.sw;}
+  if(k==="cfg"&&o.coc!=null){var ccr=cocSan(o.coc);if(ccr)o.coc=ccr;else delete o.coc;}   /* día y hora de cocinar (cocina.js) */
   if(k==="cfg"&&o.pz!=null){var pzr=pzSan(o.pz);if(pzr)o.pz=pzr;else delete o.pz;}   /* pausas propias (pausa.js) */
   if(k==="cfg"&&o.vj!=null){var vjr=vjSanR(o.vj);if(vjr)o.vj=vjr;else delete o.vj;}
   /* del original (v): las sesiones de correr llevan repeticiones y pasan el límite de niveles de sanV; depSanPlan solo deja pasar lo que conoce */
@@ -718,7 +720,7 @@ function renderWeek(){
   for(var i=0;i<7;i++){
     var d=addD(mon,i),k=KEYS[d.getDay()],m=mealsDone(d),tot=planTotal(d),ds=doneSets(d);
     var mw=k==="dom"?m.n/m.of*100:m.n/m.of*50, sw=tot?Math.min(1,ds/tot)*50:0,ngk=NOGYM?ngDia(d):null;if(ngk&&ngk.ok)sw=50;
-    h+='<button type="button" class="wd'+(sameDay(d,TODAY)?' today':'')+'" data-d="'+iso(d)+'" aria-pressed="'+sameDay(d,selDay)+'" style="--wc:'+dcol(k)+'" aria-label="'+DAYS[d.getDay()].n+' '+d.getDate()+'"><span class="l">'+DAYS[d.getDay()].s+'</span><span class="d">'+d.getDate()+'</span><span class="g">'+(NOGYM?(ngk.k?depCorto(ngk.k):'Libre'):WSHORT[k])+'</span><span class="bar"><i class="m" style="width:'+mw+'%"></i><i class="s" style="width:'+sw+'%"></i></span></button>';
+    h+='<button type="button" class="wd'+(sameDay(d,TODAY)?' today':'')+'" data-d="'+iso(d)+'" aria-pressed="'+sameDay(d,selDay)+'" style="--wc:'+dcol(k)+'" aria-label="'+DAYS[d.getDay()].n+' '+d.getDate()+'"><span class="l">'+DAYS[d.getDay()].s+'</span><span class="d">'+d.getDate()+'</span><span class="g">'+(NOGYM?(ngk.k?depCorto(ngk.k):'Libre'):k==='dom'&&cocTipo(d)!=='batch'?'Descanso':WSHORT[k]==='Descanso'&&cocTipo(d)==='batch'?'Cocinar':WSHORT[k])+'</span><span class="bar"><i class="m" style="width:'+mw+'%"></i><i class="s" style="width:'+sw+'%"></i></span></button>';
   }
   $("week").innerHTML=h;$("hwnav").innerHTML=wnavHTML(mon);$("v-hoy").classList.toggle("ro",roHoy());
 }
@@ -739,8 +741,7 @@ function dayItems(d){
   if(pzMia(d))it=it.filter(function(x){return x.type!=="gym"||doneSets(d)>0;});   /* en pausa no se pide entreno (pausa.js) */
   else depItems(d).forEach(function(x){it.push(x);});   /* deportes con día y hora (deportes.js) */
   it.push({type:"wake",s:mins(SU[0]),e:mins(SU[0])+1,a:SU[0]});it.push({type:"sleep",s:mins(SU[1]),e:mins(SU[1])+1,a:SU[1]});
-  if(k==="mie")it.push({type:"prep",s:mins(V.wedH),e:mins(V.wedH)+cookOf(d,"prep").min,a:V.wedH});
-  if(k==="dom")it.push({type:"batch",s:mins("12:00"),e:mins("12:00")+cookOf(d,"batch").min,a:"12:00"});
+  var cct=cocTipo(d);if(cct){var cch=cocDe(V)[cct==="batch"?"a":"b"][1];it.push({type:cct,s:mins(cch),e:mins(cch)+cookOf(d,cct).min,a:cch});}   /* día y hora de cocinar (cocina.js) */
   /* regla de Marcos (10 dic 2026): ninguna comida dentro de un bloque ocupado (clase, prácticas, trabajo, compromiso, gym).
      Las horas de HRS ya respetan los bloques; si un cambio de horario deja una comida dentro de uno,
      aquí se recorre al final del bloque para que nunca aparezca ahí, y se avisa en la consola para corregir HRS. */
@@ -756,7 +757,7 @@ function dayItems(d){
    del par; el miércoles, la mitad jueves–sábado del segundo. Plan 1: un solo menú por semana. */
 /* vacaciones: si los 3 días de esa mitad (ini = lunes o jueves) la comida es la familiar, solo se compran y cocinan las cenas (h1v/h2v) */
 function mitOf(V,M,n,ini){var v=!!V.FAM&&!!M["h"+n+"v"]&&[0,1,2].every(function(i){return vacOn(addD(ini,i));});return {H:M["h"+n+(v?"v":"")],v:v};}
-function cookOf(d,kind){var V=DV(d);
+function cookOf(d,kind){var V=DV(d);d=cocRef(d,kind);
   if(V.weekPair){var P=V.weekPair(d),mi=kind==="batch"?P[0]:P[1],M=V.MENUS[mi],q=mitOf(V,M,kind==="batch"?1:2,addD(d,1));return {mi:mi,M:M,H:q.H,min:q.H.min,v:q.v};}
   var m=V.weekMenu(d),M1=V.MENUS[m];return {mi:m,M:M1,H:null,min:kind==="batch"?V.batchMin:V.wedMin};}
 function batchDur(m){return m<60?m+" min":m%60?Math.floor(m/60)+" h "+(m%60)+" min":m/60+" h";}
@@ -1179,7 +1180,7 @@ $("tl").addEventListener("click",function(e){
   var s=e.target.closest("[data-start]");
   if(s){wsel=s.dataset.start;wtoday=false;wfor=sameDay(selDay,TODAY)||(ddiff(selDay,TODAY)>0&&!fwk(selDay))?null:selDay;show("entreno");return;}
   var b=e.target.closest("[data-batch]");
-  if(b){var bd=fromIso(b.dataset.batch),rf=+TODAY<+N2.cut?N2.cut:TODAY;cmWk=Math.max(0,Math.min(2,N2.weekIdx(bd)-N2.weekIdx(rf)));cmCk=bd.getDay()===3?1:0;cmSeg="batch";show("comida");}
+  if(b){var bd=fromIso(b.dataset.batch),rf=+TODAY<+N2.cut?N2.cut:TODAY;var bk=cocTipo(bd);cmWk=Math.max(0,Math.min(2,N2.weekIdx(cocRef(bd,bk))-N2.weekIdx(rf)));cmCk=bk==="prep"?1:0;cmSeg="batch";show("comida");}
 });
 $("tl").addEventListener("change",function(e){
   var c=e.target;if(!c.classList.contains("chk"))return;
@@ -1856,24 +1857,26 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
         ho+='<div class="cmot"><div class="cmoth"><b>Menú '+V.lab(x[1])+'</b>'+(SN?'':'<span>'+fmt.format(k)+' kcal el día</span>')+'</div>'+cmMealHTML("cmot-c-"+x[1],"Comida","",d1.com,null,CM_COL.com,false)+cmMealHTML("cmot-e-"+x[1],"Cena","",d1.cen,null,CM_COL.cen,false)+'</div>';});
       h+=more("cmotros",cmI("libro")+"Otros menús guardados ("+OT.length+")",ho);}
   }else if(cmSeg==="batch"){
-    var dw=TODAY.getDay(),ck=cmCk!=null?cmCk:(cmWk===0&&dw>=1&&dw<=3?1:0);
+    var coc=cocDe(V),dw=TODAY.getDay(),ck=cmCk!=null?cmCk:(cmWk===0&&dw>=1&&dw<=(coc.b[0]==="mar"?2:3)?1:0);
     var MT=cmMits(W),cruda=function(q){return !q.v||V.gen||q.H.shop.some(function(g){return g[1].some(function(it){return /^(Res|Pechuga|Bistec)/.test(it[0]);});});};
-    var S=[{when:"Domingo",hr:"12:00",MM:V.MENUS[W.P[0]],mi:W.P[0],H:MT[0].H,v:MT[0].v,c:3,e:4,
+    var S=[{when:cocMay(coc.a[0]),hr:coc.a[1],MM:V.MENUS[W.P[0]],mi:W.P[0],H:MT[0].H,v:MT[0].v,c:3,e:4,
         notas:[MT[0].H.store.some(function(r){return /congel/i.test(r[2]);})?"Lo del refri se come antes de que pasen 3 días.":"Todo va al refri y se come antes de que pasen 3 días."].concat(MT[0].v?["En vacaciones la comida es la familiar: aquí solo salen las cenas."]:["Usa frijoles cocidos de bolsa para ahorrar tiempo."])},
-      {when:"Miércoles",hr:V.wedH,MM:V.MENUS[W.P[1]],mi:W.P[1],H:MT[1].H,v:MT[1].v,c:3,e:3,
+      {when:cocMay(coc.b[0]),hr:coc.b[1],MM:V.MENUS[W.P[1]],mi:W.P[1],H:MT[1].H,v:MT[1].v,c:3,e:3,
         notas:(cruda(MT[1])?["La carne cruda la compras el domingo: congélala ese mismo día y pásala al refri el martes en la noche."]:[]).concat(MT[1].v?["En vacaciones la comida es la familiar: aquí solo salen las cenas."]:[])}];
+    if(V.gen)S.forEach(function(s,i){s.notas=cocNotas(coc,i);});
     h+='<div class="seg cmck" role="group" aria-label="Qué día cocinas">'+S.map(function(s,i){return '<button type="button" data-cmck="'+i+'" aria-pressed="'+(i===ck)+'">'+cmI("sarten")+s.when+'</button>';}).join("")+'</div>';
     var s=S[ck],dk=W.w+"-"+ck+(s.v?"v":""),DN=cmDone[dk]||{},nd=0,ns=s.H.steps.filter(function(x){return x[2];}).length;Object.keys(DN).forEach(function(k){if(DN[k])nd++;});
     var d1=s.MM.days[ck?"jue":"lun"]||{};
     h+='<div class="cmcook"><div class="cmcih">'+(d1.com&&!s.v?cmI(cmPlatoIc(d1.com)):'')+(d1.cen?cmI(cmPlatoIc(d1.cen)):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+(s.v?'solo cenas':s.MM.n)+'</h3>'+
-      '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span>'+(s.v?'':'<span class="cmtag">'+cmI("plato")+s.c+' comidas</span>')+'<span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+(s.H.store.some(function(r){return /congel/i.test(r[2]);})?'refri y congelador':'al refri')+'</span></div>'+
+      '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span>'+(s.v?'':'<span class="cmtag">'+cmI("plato")+s.c+' comidas</span>')+'<span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+(s.H.store.some(function(r){return /congel/i.test(cocLug(V,coc,ck,r[2]));})?'refri y congelador':'al refri')+'</span></div>'+
       s.notas.map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
+    if(V.gen)h+='<button type="button" class="lnk" data-cocab="1">Cambiar día u hora</button>';
     h+='<div class="sec-h"><h3>Pasos</h3><span class="r eyebrow">'+(ns?nd+' de '+ns+' listos':'')+'</span></div>';
     h+='<ol class="cmsteps">'+s.H.steps.map(function(st,i){var fin=!st[2],on=!!DN[i];
       if(fin)return '<li class="cmfin"><span class="cmst">'+cmI("listo")+'</span><div><b>'+st[1]+'</b><span class="mono small muted">'+st[0]+'</span></div></li>';
-      var ps=cmCorta(st[2],/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])/).map(function(x){return x.replace(/\.$/,"");});
+      var ps=cmCorta(V.gen?cocPaso(coc,ck,st[2]):st[2],/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])/).map(function(x){return x.replace(/\.$/,"");});
       return '<li'+(on?' class="ok"':'')+'><button type="button" class="cmst" data-cmst="'+i+'" aria-pressed="'+on+'" aria-label="Marcar paso '+(i+1)+'">'+(on?ic("check"):'<span>'+(i+1)+'</span>')+'</button><div><div class="cmsth"><b>'+st[1].replace(/\.$/,"")+'</b><span class="mono small muted">'+st[0]+'</span></div><ul>'+ps.map(function(p){return '<li>'+p+'</li>';}).join("")+'</ul></div></li>';}).join("")+'</ol>';
-    if(s.H.store&&s.H.store.length)h+='<div class="sec-h"><h3>Dónde va cada cosa</h3></div><div class="cmstore">'+s.H.store.map(function(r){var fr=/congel/i.test(r[2]);return '<div class="cmsr"><span class="ce">'+cmI(cmEmo(r[0])||"refri")+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><span class="cmtag'+(fr?' fr':'')+'">'+cmI(fr?"copo":"refri")+r[2]+'</span></div>';}).join("")+'</div>';
+    if(s.H.store&&s.H.store.length)h+='<div class="sec-h"><h3>Dónde va cada cosa</h3></div><div class="cmstore">'+s.H.store.map(function(r){r=[r[0],r[1],cocLug(V,coc,ck,r[2])];var fr=/congel/i.test(r[2]);return '<div class="cmsr"><span class="ce">'+cmI(cmEmo(r[0])||"refri")+'</span><div><b>'+r[0]+'</b><span>'+r[1]+'</span></div><span class="cmtag'+(fr?' fr':'')+'">'+cmI(fr?"copo":"refri")+r[2]+'</span></div>';}).join("")+'</div>';
   }else if(cmSeg==="super"){
     var SL=weekShop(W),SH=getDoc("shop",{}),sh=SH[shopKey()]||{},tot=0,dn=0;
     SL.forEach(function(g,gi){g[1].forEach(function(it,ii){tot++;if(sh[gi+"-"+ii])dn++;});});
@@ -3249,7 +3252,7 @@ if(PWA){setTimeout(function(){verChk(false);},4000);setInterval(function(){verCh
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Mis tomas","A la hora que pusiste en cada una"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si aún no escribes qué harás si algo se complica"]];
 /* las que le sirven a cada quien: creatina y tomas solo si las tiene */
 function avCats(){var L=tmTodas().filter(function(t){return tmActiva(t)&&t.av;}),cv=L.some(function(t){return t.id==="cre"&&t.v;}),o=L.filter(function(t){return !(t.id==="cre"&&t.v);});
-  return AVCAT.filter(function(c){return c[0]==="cre"?cv:c[0]==="med"?o.length>0:true;}).map(function(c){return c[0]==="med"&&o.length===1&&o[0].v?["med","Medicamento","15 minutos antes del desayuno"]:c;});}
+  return AVCAT.filter(function(c){return c[0]==="cre"?cv:c[0]==="med"?o.length>0:true;}).map(function(c){return c[0]==="med"&&o.length===1&&o[0].v?["med","Medicamento","15 minutos antes del desayuno"]:c[0]==="cocina"&&N2.gen?["cocina","Cocinar",cocAvTx()]:c;});}
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
 var ajTab=null,AJT={General:"General",Avisos:"Avisos","Tus datos":"Tus datos y respaldo",Acerca:"Acerca de la app"};
@@ -3269,7 +3272,7 @@ function renderAjustes(){
     '<div class="ajl"><span><b>Tema</b><small>«Auto» usa el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>'+
     '<div class="ajl"><span><b>Sonidos</b><small>Al marcar series, comidas y agua. Solo en este equipo; la alarma del descanso suena aparte</small></span>'+seg("data-ajsnd",String(sndLvl()),[["0","No"],["1","Bajos"],["2","Normales"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vno=VR.i==="2000-01-01",vst=vno?"Sin fechas":VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
-  h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"En estas fechas cambia tu horario. Al terminar, tu horario normal vuelve solo.")+'</p>')+
+  if(!PF.BV)h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"En estas fechas cambia tu horario. Al terminar, tu horario normal vuelve solo.")+'</p>')+
     '<div class="vacf"><label><span>Desde</span><input type="date" id="vacI" value="'+(vno?"":VR.i)+'"></label><label><span>Último día</span><input type="date" id="vacF" value="'+(vno?"":VR.f)+'"></label></div>'+
     '<div class="gbtns"><button class="btn pri sm" type="button" data-vac="save">Guardar fechas</button>'+(vst==="Activas"?'<button class="btn ghost sm" type="button" data-vac="end">Ya terminaron mis vacaciones</button>':'')+'</div>');
   h+=ajPlan();}
@@ -3462,7 +3465,7 @@ var MASL=[
   ["Tu progreso",[["pg:fot","Fotos","camera"],["pg:med","Medallas","medal"],["blk","Revisión del bloque","chart"]]],
   ["Aprende",[["guia","Guía para empezar","book"]]],
   ["Ajustes",[["aj:General","General","gear"],["aj:Avisos","Avisos","bell"],["aj:Tus datos","Tus datos y respaldo","cloud"],["aj:Acerca","Acerca de la app","info"]]]];
-function masVal(k){if(k==="pau")return pzMasVal();if(k==="zon")return zuMasVal();if(k==="tom")return tmMasVal();if(k==="dep")return depMasVal();if(k==="hor"){var H=horGet();return H?(horOn(TODAY)?"Activo":"Desde el "+fmtD(H.desde)):"Sin poner";}if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
+function masVal(k){if(k==="pau")return pzMasVal();if(k==="zon")return zuMasVal();if(k==="tom")return tmMasVal();if(k==="dep")return depMasVal();if(k==="hor")return horMasVal();if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
 function renderMas(){
   var md=mdNew();
   var bf=document.activeElement&&document.activeElement.id==="busq";

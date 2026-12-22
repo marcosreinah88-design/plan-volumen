@@ -507,7 +507,7 @@
     return {id:3,gen:1,vacio:vacio?1:0,salud:D.porSalud?1:0,pend:D.pend?1:0,arm:D.porArmar?1:0,kcal:+D.kcal||0,prot:+D.p||0,sn:D.sinNumeros?1:0,cut:new Date(2000,0,1),T:T,ORDER:ORDER,
       DES_B:MENUS[1].des&&MENUS[1].des.t!==MENUS[0].des.t?MENUS[1].des:null,COL_B:null,
       PRE:conPre?[MENUS[0].pre,MENUS[1].pre]:[cero,cero],FAM:FAM,DOM:{com:FAM,cen:MENUS[0].days.lun.cen},
-      WED_BASE:"",bat:false,wedT:"Cocina del miércoles",wedH:"16:00",lab:function(i){return "AB".charAt(i);},
+      WED_BASE:"",bat:false,wedT:"Cocinar",wedH:"16:00",lab:function(i){return "AB".charAt(i);},
       PAIRS:[[0,1],[0,1],[0,1]],weekIdx:N2.weekIdx,pairIdx:function(){return 0;},weekPair:function(){return [0,1];},
       weekMenu:function(d){return d.getDay()>=4?1:0;},
       BASIC:bo.map(function(nm){var q=bas[nm];return nm.indexOf("scoop")>=0?"Proteína en polvo, "+Math.round(q/31)+" scoops":nm+", "+(q>=1000?Math.round(q/100)/10+" kg":Math.round(q/10)*10+" g");}),
