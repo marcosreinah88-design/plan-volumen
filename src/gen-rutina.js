@@ -36,7 +36,7 @@ var GR_GRUPOS={
 var GR_MUS={"Pecho":["pecS","pec"],"Espalda":["lat","rom"],"Hombro frontal":["dA"],"Hombro lateral":["dL"],"Hombro posterior":["dP"],"Bíceps":["bic","brq"],"Tríceps":["tri"],"Cuádriceps":["cua"],"Isquiotibiales":["isq"],"Glúteos":["glu"],"Pantorrilla":["gem","sol"],"Abdomen":["abs","obl"]};
 var META=[8,10,12],META_CH=[4,6,8],CHICOS={"Pantorrilla":1,"Abdomen":1};
 var MIN_SERIE=3,MIN_CAL=5;
-var GR_RIR="Termina cada serie a 1–2 reps del fallo: con buena técnica, te quedarían 1 o 2 más.";
+var GR_RIR="Termina cada serie cuando todavía te queden 1 o 2 reps con buena técnica.",GR_RIR0="Termina cada serie a 1–2 reps del fallo: con buena técnica, te quedarían 1 o 2 más.";   /* RIR0: texto de antes del 22 dic 2026, sigue en rutinas guardadas */
 
 function genRutina(o,BIB){
   BIB=BIB||(typeof EJX!=="undefined"?{EJX:EJX,EJEQ:EJEQ,ejPuede:ejPuede}:null);

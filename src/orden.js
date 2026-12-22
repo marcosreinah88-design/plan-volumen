@@ -10,7 +10,7 @@
 /* ---------- ayuda de la primera vez en cada pestaña ---------- */
 var ORTIP={entreno:"Abre un ejercicio, anota peso y reps, y toca la palomita al terminar cada serie.",
   comida:"Toca una comida para ver qué lleva y cómo se prepara.",
-  progreso:"Aquí ves si vas bien. Toca un cuadro para ver más."};
+  progreso:"Aquí ves tus avances. Con los botones de arriba cambias de sección."};
 function orTipOn(v){try{return !!ORTIP[v]&&!localStorage.getItem("pvmui:tip-"+v)&&!!localStorage.getItem("pvmui:tour");}catch(e){return false;}}
 function orTip(v){var sec=$("v-"+v);if(!sec)return;var old=sec.querySelector(".ortip");
   if(!orTipOn(v)){if(old)old.remove();return;}if(old)return;

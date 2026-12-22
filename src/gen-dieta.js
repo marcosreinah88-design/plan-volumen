@@ -161,7 +161,7 @@ function genDieta(o,BP){
     else faltan.push("comida y cena");
   }
   menus.forEach(function(m){delete m.pts;
-    if(Math.abs(m.tot.k-kcal)/kcal>GDI_TOL)notas.push("Un menú no llega a ±5 % de tus calorías con las porciones posibles: revisa con un nutriólogo.");
+    if(Math.abs(m.tot.k-kcal)/kcal>GDI_TOL)notas.push("Un menú queda a más de 5 % de tu meta de calorías: revísalo con un nutriólogo.");
     if(m.tot.p<p*0.9)notas.push("Un menú queda abajo de tu meta de proteína"+(o.polvo===false?" (sin proteína en polvo cuesta más llegar).":"."));
     if(m.tot.fi<GDI_FIB)notas.push("Un menú trae menos de 25 g de fibra: suma fruta, verdura, frijol o avena cuando puedas.");
     if(m.tot.fv<GDI_FV)notas.push("Un menú trae menos de 400 g de fruta y verdura: agrega una fruta o más verdura a tus comidas.");});

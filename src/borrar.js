@@ -29,19 +29,19 @@ function brNube(){if(!NUBE.url||!NUBE.pub)return Promise.resolve();
     return niaPost(NUBE.url+"/functions/v1/borrar-datos",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},{v:1},30000)
       .then(function(x){if(x.st===200||x.st===401)return;throw new Error("nube");});});}
 function brHTML(){if(!brOn())return "";
-  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA y avisos). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
+  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA, avisos y Amigos). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
     more("brq","Qué no se borra",'<p class="small muted">Tus otros equipos (usa este botón en cada uno) y, si conectaste la sincronización, tu copia cifrada en tu cuenta de GitHub: bórrala en gist.github.com. Lo que ya revisó la IA no se guarda en la nube.</p>');
   if(BR.err)o+='<p class="small" role="status">'+esc(BR.err)+'</p>';
   if(BR.paso===0)o+='<button type="button" class="btn ghost sm" data-br="1" style="justify-self:start">Borrar mis datos</button>';
   else o+='<label class="small" for="brTx">Escribe <b>BORRAR</b> para confirmar</label><input id="brTx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:200px">'+
-    '<div class="gbtns"><button type="button" class="btn sm" data-br="ok" style="background:var(--warn);color:#fff"'+(BR.busy?' disabled':'')+'>'+(BR.busy?'Borrando…':BR.soloEq?'Borrar solo este equipo':'Borrar todo')+'</button>'+
+    '<div class="gbtns"><button type="button" class="btn sm" data-br="ok" style="background:var(--warn);color:#fff"'+(BR.busy?' disabled':'')+'>'+(BR.busy?'Borrando…':BR.soloEq?'Borrar solo lo de este equipo':'Borrar todo')+'</button>'+
     '<button type="button" class="btn ghost sm" data-br="no"'+(BR.busy?' disabled':'')+'>Cancelar</button></div>';
   return ajRow("Borrar mis datos","",o);}
 function brPinta(){var v=$("v-ajustes");if(v&&!v.hidden)renderAjustes();}
 function brGo(){var t=$("brTx");if(!t||t.value.trim().toUpperCase()!=="BORRAR"){BR.err="Falta escribir BORRAR.";brPinta();return;}
   BR.busy=true;BR.err="";brPinta();
   (BR.soloEq?Promise.resolve():brNube()).then(function(){return brLocal().then(function(){location.reload();});},
-    function(){BR.busy=false;BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo este equipo: la nube se limpia sola en 60 días como máximo.";brPinta();});}
+    function(){BR.busy=false;BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola en 60 días como máximo.";brPinta();});}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes")||document;a.addEventListener("click",function(e){var b=e.target.closest("[data-br]");if(!b||BR.busy)return;
   var k=b.dataset.br;if(k==="1"){BR.paso=1;BR.err="";brPinta();}else if(k==="no"){BR.paso=0;BR.err="";BR.soloEq=false;brPinta();}else if(k==="ok")brGo();});})();
 if(typeof module!=="undefined")module.exports={brClaves:brClaves};
