@@ -1,6 +1,6 @@
 # Plan de Volumen
 
-App de dieta (SMAE) y rutina de gym. Se instala en el iPhone desde Safari y se actualiza sola cada vez que hay cambios en este repositorio.
+App para tu deporte (gym, yoga, correr, fútbol y más) y tu dieta (SMAE). Se instala en el iPhone desde Safari y se actualiza sola cada vez que hay cambios en este repositorio.
 
 **Abrir:** https://marcosreinah88-design.github.io/plan-volumen/
 

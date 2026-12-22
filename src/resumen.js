@@ -63,20 +63,20 @@ function rsBar(a,b,cls){return '<i class="rsbr '+cls+'"><b style="width:'+(b?Mat
 /* W = {ts,tp,tm,tmo,water,gmin,upto,D:[{d,ds,tot,m,ml}]} (lo arma renderProgreso con los mismos cálculos de antes) */
 function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu semana</h3><span>'+mon.getDate()+'–'+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div>';
   h+='<div class="rstres">'+
-    '<div class="rst gym">'+cmI("pesa")+'<span>Gym</span><b>'+W.ts+'<small>/'+W.tp+'</small></b><em>series</em>'+rsBar(W.ts,W.tp,"g")+'</div>'+
+    '<div class="rst gym">'+cmI("pesa")+'<span>'+GYT+'</span><b>'+W.ts+'<small>/'+W.tp+'</small></b><em>'+(NOGYM?'sesiones':'series')+'</em>'+rsBar(W.ts,W.tp,"g")+'</div>'+
     '<div class="rst com">'+cmI("plato")+'<span>Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+
     '<div class="rst agua">'+cmI("gota")+'<span>Agua</span><b>'+fmt1.format(Math.round(W.water/100)/10)+'<small> L</small></b><em>'+(W.upto?'≈ '+fmt1.format(Math.round(W.water/W.upto/100)/10)+' L al día':'')+'</em>'+rsBar(W.water,WGOAL*Math.max(1,W.upto),"a")+'</div></div>';
   var sel=null;W.D.forEach(function(x,i){if(sameDay(x.d,TODAY))sel=i;});if(sel==null)sel=W.D.length-1;
   h+='<div class="rsdays" role="group" aria-label="Cada día de la semana">'+W.D.map(function(x,i){var st=dayStat(x.d),ok=!st.fut&&!st.pre&&st.both&&!st.pz;
-    return '<button type="button" class="rsd'+(sameDay(x.d,TODAY)?' hoy':'')+(st.fut?' fut':'')+'" data-rsd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DAYS[x.d.getDay()].n+': '+x.ds+' de '+x.tot+' series, '+x.m.n+' de '+x.m.of+' comidas">'+
+    return '<button type="button" class="rsd'+(sameDay(x.d,TODAY)?' hoy':'')+(st.fut?' fut':'')+'" data-rsd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DAYS[x.d.getDay()].n+': '+x.ds+' de '+x.tot+(NOGYM?' sesiones, ':' series, ')+x.m.n+' de '+x.m.of+' comidas">'+
       '<em>'+(ok?cmI("listo"):'')+'</em><div class="rsdb"><i class="g"><b style="height:'+(x.tot?Math.min(100,Math.round(x.ds/x.tot*100)):0)+'%"></b></i><i class="f"><b style="height:'+(x.m.of?Math.round(x.m.n/x.m.of*100):0)+'%"></b></i></div><span>'+DAYS[x.d.getDay()].s+'</span></button>';}).join("")+'</div>';
-  h+='<div class="rsleg"><span><i class="g"></i>gym</span><span><i class="f"></i>comida</span><span>'+cmI("listo")+'día en verde</span></div>';
+  h+='<div class="rsleg"><span><i class="g"></i>'+GYT.toLowerCase()+'</span><span><i class="f"></i>comida</span><span>'+cmI("listo")+'día en verde</span></div>';
   h+=rsDiaHTML(W.D[sel]);
   if(W.gmin>=1)h+='<p class="cmnote">'+cmI("reloj")+'<span>Esta semana entrenaste <b>'+dur(W.gmin)+'</b></span></p>';
   return h;}
 function rsDiaHTML(x){if(!x)return "";var st=dayStat(x.d);
   return '<div class="fzses rsdia"><span class="fzsd">'+DAYS[x.d.getDay()].n+' '+x.d.getDate()+' '+MES3[x.d.getMonth()]+(st.fut?' · todavía no llega':'')+'</span><div class="fzsp">'+
-    (x.tot?'<span>'+cmI("pesa")+'<b>'+x.ds+'/'+x.tot+'</b> series</span>':'<span>'+cmI("luna")+'descanso</span>')+
+    (x.tot?'<span>'+cmI("pesa")+'<b>'+x.ds+'/'+x.tot+'</b> '+(NOGYM?(x.tot===1?'sesión':'sesiones'):'series')+'</span>':'<span>'+cmI("luna")+'descanso</span>')+
     '<span>'+cmI("plato")+'<b>'+x.m.n+'/'+x.m.of+'</b> comidas</span><span>'+cmI("gota")+'<b>'+fmt1.format(Math.round(x.ml/100)/10)+'</b> L</span></div></div>';}
 var RSWK=null;
 $("pgweek").addEventListener("click",function(e){var b=e.target.closest("[data-rsd]");if(!b||!RSWK)return;
@@ -88,4 +88,4 @@ function rsRachaHTML(S2,mc){
     '<div class="rsfire">'+cmI("fuego")+'<b>'+S2.cur+'</b><span>'+(S2.cur===1?'día seguido':'días seguidos')+'<br>en verde</span></div>'+
     '<div class="fztop"><div class="fzbig gold">'+cmI("trofeo")+'<span>Tu mejor racha</span><b>'+S2.best+'<small> '+(S2.best===1?'día':'días')+'</small></b></div>'+
     '<div class="fzbig up">'+cmI("listo")+'<span>Verdes en '+MESL[TODAY.getMonth()].toLowerCase()+'</span><b>'+mc.b+'<small> '+(mc.b===1?'día':'días')+'</small></b></div></div>'+
-    '<p class="cmnote">'+cmI("foco")+'<span>Un día es verde cuando cumples el gym y la comida.</span></p>';}
+    '<p class="cmnote">'+cmI("foco")+'<span>Un día es verde cuando cumples '+(NOGYM?'tu deporte':'el gym')+' y la comida.</span></p>';}

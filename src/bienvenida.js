@@ -17,12 +17,17 @@
    objetivo va en la pantalla 3 y el SCOFF en la 6; las pantallas 4 y 7 ya no se muestran (un BV.pend viejo de 4 o 7 retoma en 3
    o 6). PAR-Q+ y SCOFF se contestan como lista: "Ninguna me aplica" de un toque, o marcar las que sí (las demás quedan en no).
    Lo opcional (zonas, músculo a priorizar, ejercicios que no quiere, gustos, comidas al día) va plegado en "Más opciones".
+   Cualquier deporte (22 dic 2026, pedido de Marcos: "no se enfoca en el gym, es para cualquier tipo de deporte y dieta para el
+   deporte"): la portada habla de tu deporte y la pantalla 5 pregunta primero qué haces (bvR.gym y bvR.deps). Solo si elige gym salen
+   las preguntas de pesas (el nivel se movió de la 3 a la 5) y se arma RUT; de los demás se piden días y minutos y se guardan en
+   cfg.dep (deportes.js); yoga pide su nivel y trae rutina (yoga.js). Sin gym: BV.ng = 1 (NOGYM en app.js). Los días y minutos de
+   cada deporte entran al gasto de la dieta (gen-dieta.js).
    ===== */
 var BVSEQ=[0,1,2,3,5,6,8];
 function bvStep(p){var i=BVSEQ.indexOf(p);return i<0?BVSEQ.indexOf(p===4?3:6):i;}
 function bvMove(dir){var i=bvStep(bvP)+dir;i=Math.max(0,Math.min(BVSEQ.length-1,i));return BVSEQ[i];}
-var BVK="pvmui:bv",bvP=0,bvR={dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],gustaA:[],alerA:[],siPlat:[],alerTxt:[],gmode:"no",gtab:"ali",gcat:"res",gq:"",gres:null,gnote:"",sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false,act:false,sem0:null};
-var BVN=["Inicio","Edad","Salud","Tú","Objetivo","Entreno","Comida","Comida","Tu plan"];
+var BVK="pvmui:bv",bvP=0,bvR={gym:null,ning:false,deps:{},dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],gustaA:[],alerA:[],siPlat:[],alerTxt:[],gmode:"no",gtab:"ali",gcat:"res",gq:"",gres:null,gnote:"",sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false,act:false,sem0:null};
+var BVN=["Inicio","Edad","Salud","Tú","Objetivo","Tu deporte","Comida","Comida","Tu plan"];
 /* PAR-Q+ 2025, preguntas generales (traducción propia; el original está en eparmedx.com) */
 var BVPARQ=["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?",
  "¿Sientes dolor en el pecho en reposo, en tus actividades diarias o al hacer ejercicio?",
@@ -84,7 +89,7 @@ var BVI={ok:'<path d="M5 12.5l4.2 4.2L19 7"/>',gym:'<path d="M6.5 7v10M3.5 9.5v5
    título y una línea de para qué sirve (BVH). */
 var BVH={1:["cake","Tu edad","La app es para mayores de 18."],2:["shield","Antes de entrenar","Para cuidarte. Si no te pasa nada de esto, toca «Ninguna me aplica»."],
   3:["user","Tú","Con esto sabemos cuánto debes comer."],4:["target","Tu objetivo","Puedes cambiarlo después en Ajustes."],
-  5:["gym","Tu entreno","Si no sabes qué poner, déjalo así: ya viene lo más común."],6:["food","Tu comida","Dos preguntas de salud y tus alergias. Lo demás es opcional."],
+  5:["gym","Tu deporte","Elige todo lo que haces o quieres empezar a hacer."],6:["food","Tu comida","Dos preguntas de salud y tus alergias. Lo demás es opcional."],
   7:["heart","Tu relación con la comida","Cuestionario SCOFF. Nos ayuda a cuidarte: si hace falta, el plan va sin números."],8:["star","Tu plan","Revísalo y toca Empezar. Si no te gusta, pide otras opciones."]};
 function bvHd(i){var x=bvR.act&&i===8?["star","Tu plan nuevo","Revísalo y toca Guardar. Tus registros no se borran y los días pasados conservan su plan."]:BVH[i];return '<div class="bvhd"><span class="bvhi">'+bvIc(x[0])+'</span><div><h2>'+x[1]+'</h2><p class="bvsub">'+x[2]+'</p></div></div>';}
 function bvIc(n){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+BVI[n]+'</svg>';}
@@ -114,7 +119,8 @@ function bvFalta(){
   if(bvP===1){var e=bvEdad();if(e==null)return "Pon tu fecha de nacimiento.";if(e<18)return "";if(!bvR.lgT||!bvR.lgP)return "Marca las dos casillas para seguir.";}
   if(bvP===2&&!bvListo("parq"))return "Toca «Ninguna me aplica» o marca las que sí.";
   if(bvP===3){if(!bvR.sexo)return "Elige sexo.";if(!(bvR.peso>=35&&bvR.peso<=250))return "Pon tu peso en kg (35–250).";
-    if(!(bvR.estatura>=130&&bvR.estatura<=220))return "Pon tu estatura en cm (130–220).";if(bvR.nivel==null)return "Elige cuánto has entrenado.";if(!bvR.objetivo)return "Elige qué quieres lograr.";}
+    if(!(bvR.estatura>=130&&bvR.estatura<=220))return "Pon tu estatura en cm (130–220).";if(!bvR.objetivo)return "Elige qué quieres lograr.";}
+  if(bvP===5)return bvDepFalta();
   if(bvP===4&&!bvR.objetivo)return "Elige un objetivo.";
   if(bvP===6&&bvR.salud==null)return "Contesta si tienes alguna de esas enfermedades.";
   if(bvP===6&&!bvListo("scoff"))return "Toca «No me pasa ninguna» o marca las que sí.";
@@ -122,8 +128,8 @@ function bvFalta(){
 
 function bvPlan(){
   var sexo=bvR.sexo==="m"?"m":"h";
-  var rut=genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
-  var die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
+  var rut=bvR.gym!==true?null:genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
+  var die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel||0,dias:bvR.gym===true?bvR.dias:0,deps:bvR.deps,sinGym:bvR.gym!==true,objetivo:bvR.objetivo,comidas:bvR.comidas,
     salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:bvSi(bvR.scoff),
     gusta:bvGusta(),gustaA:bvR.gustaA,siPlat:bvR.siPlat,noPlat:bvR.noPlat,semilla:bvR.sem});
   bvAlerTxt(die);
@@ -137,12 +143,12 @@ function bvAlerTxt(die){if(bvR.alerTxt.length&&!die.porSalud)die.notas.unshift("
 function bvHTML(){
   var h="",e;
   if(bvP===0)return '<div class="bvbox bvhero"><div class="bvhcard"><img class="bvlogo" src="icons/icon-192.png" alt="" width="72" height="72">'+
-    '<p class="eyebrow">Plan de Volumen</p><h2>Tu rutina y tu comida, hechas para ti</h2>'+
-    '<p class="bvlead">Contesta unas preguntas y la app arma tu plan con reglas de estudios publicados. Luego te ayuda a no abandonar.</p>'+
+    '<p class="eyebrow">Plan de Volumen</p><h2>Tu deporte y tu comida, hechos para ti</h2>'+
+    '<p class="bvlead">Gym, yoga, correr, fútbol, natación o lo que hagas. Contesta unas preguntas y la app arma tu plan con reglas de estudios publicados.</p>'+
     '<span class="bvpill">'+bvIc("clock")+'6 pasos · unos 2 minutos</span></div>'+
     '<ol class="bvsteps"><li><span>'+bvIc("user")+'</span><div><b>Cuéntanos de ti</b><small>Edad, peso, estatura y qué quieres lograr</small></div></li>'+
-    '<li><span>'+bvIc("food")+'</span><div><b>Dinos cuánto tiempo tienes</b><small>Días de gym y alergias. Lo demás es opcional</small></div></li>'+
-    '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Qué hacer en el gym y qué comer cada día</small></div></li></ol>'+
+    '<li><span>'+bvIc("gym")+'</span><div><b>Elige tu deporte</b><small>Uno o varios, qué días y cuánto tiempo</small></div></li>'+
+    '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Qué te toca y qué comer cada día para rendir</small></div></li></ol>'+
     '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo. No hay publicidad.</span></p>'+
     '<div class="bvb col"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
     '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div></div>';
@@ -154,11 +160,13 @@ function bvHTML(){
       '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>':'');}
   if(bvP===3)h=bvHd(3)+bvSec("Sexo",bvOpts("sexo",[["h","Hombre"],["m","Mujer"]],0,"tiles"))+
     bvSec("Medidas",(bvR.act?'<p class="bvhint">Pon tu peso de hoy: con él se recalculan tus calorías.</p>':'')+'<div class="bvrow">'+bvNum("peso","Peso",35,250,0.1,"kg")+bvNum("estatura","Estatura",130,220,1,"cm")+'</div>')+
-    bvSec("¿Cuánto has entrenado con pesas?",bvOpts("nivel",[[0,"Nunca"],[1,"Menos de 1 año"],[2,"Más de 1 año"]],0,"tiles t3"))+bvObjHTML();
+    bvObjHTML();
   if(bvP===4)h=bvHd(4)+bvObjHTML();
   if(bvP===5){var eq=bvR.lugar==="casa"?EJEQ.casa.concat(bvR.extra):EJEQ.gym;
     var ex=EJX.filter(function(x){return ejPuede(x,eq)&&(bvR.nivel===2||x.nv===1);});
-    h=bvHd(5)+
+    h=bvHd(5)+bvDepHTML()+(bvR.gym!==true?"":
+      '<h3 class="bvdph">🏋️ Gym</h3>'+
+      bvSec("¿Cuánto has entrenado con pesas?",bvOpts("nivel",[[0,"Nunca"],[1,"Menos de 1 año"],[2,"Más de 1 año"]],0,"tiles t3"))+
       bvSec("¿Cuántos días a la semana puedes ir?",bvOpts("dias",[[2,"2"],[3,"3"],[4,"4"],[5,"5"],[6,"6"]],0,"num"))+
       bvSec("¿Cuántos minutos tienes cada vez?",bvOpts("min",[[30,"30"],[45,"45"],[60,"60"],[75,"75"],[90,"90"],[120,"120"]],0,"num"))+
       bvSec("¿Dónde entrenas?",bvOpts("lugar",[["gym","Gym","🏋️"],["casa","Casa con mancuernas","🏠"]],0,"tiles")+
@@ -166,7 +174,7 @@ function bvHTML(){
       bvSec("",more("bvmas5","Más opciones (opcional)"+bvCuenta(bvR.zonas.length+(bvR.enfasis?1:0)+bvR.no.length),
         '<h3 class="bvst">¿Te duele o molesta alguna parte?</h3>'+bvOpts("zonas",Object.keys(BVZN).map(function(k){return [k,BVZN[k]];}),1)+
         '<h3 class="bvst">¿Quieres crecer más alguna parte?</h3>'+bvOpts("enfasis",[["","No"]].concat(["Pecho","Espalda","Hombro lateral","Bíceps","Tríceps","Cuádriceps","Glúteos","Pantorrilla"].map(function(g){return [g,g];})))+
-        more("bvno","Ejercicios que no quieres hacer ("+bvR.no.length+")",bvOpts("no",ex.map(function(x){return [x.id,x.n];}),1))));}
+        more("bvno","Ejercicios que no quieres hacer ("+bvR.no.length+")",bvOpts("no",ex.map(function(x){return [x.id,x.n];}),1)))))+bvDepSecs();}
   if(bvP===6){var A=Object.keys(ALG).map(function(k){return [k,ALG[k].replace(/ \(.*\)/,""),GUS_ALI[k]||""];});
     h=bvHd(6)+bvSaludHTML()+bvSec("¿Te pasa alguna de estas con la comida?",bvLista("scoff","No me pasa ninguna"),"Nos ayuda a cuidarte: si hace falta, tu plan va sin calorías.");
     if(bvR.salud!==1)h+=bvSec("¿Eres alérgico a algo?",bvOpts("alergias",A,1,"alg"),"Si no, déjalo así. Ante la duda, márcala.")+
@@ -182,6 +190,38 @@ function bvHTML(){
     '<p class="eyebrow">'+(bvR.act?'Actualizar tu plan · ':'')+'<b>'+st+' de '+nst+'</b> · '+esc(BVN[bvP])+'</p></div>';
   return '<div class="bvbox">'+bar+h+f+'</div>';}
 
+/* ===== pantalla 5: qué deporte ===== */
+function bvDepHTML(){var L=[["gym","Gym","🏋️"]].concat(DEPL()),n=Object.keys(bvR.deps).length;
+  return bvSec("¿Qué deporte haces?",'<div class="bvopts alg">'+L.map(function(x){var on=x[0]==="gym"?bvR.gym===true:!!bvR.deps[x[0]];
+      return '<button type="button" class="chip" data-bvdep="'+x[0]+'" aria-pressed="'+on+'"><span class="bvck">'+bvIc("ok")+'</span><span class="bvoi" aria-hidden="true">'+x[2]+'</span><span class="bvot">'+esc(x[1])+'</span></button>';}).join("")+
+    '<button type="button" class="chip" data-bvdep="ning" aria-pressed="'+bvR.ning+'"><span class="bvck">'+bvIc("ok")+'</span><span class="bvot">Ninguno por ahora</span></button></div>',
+    n>=8?"Puedes tener hasta 8, además del gym.":"Puedes marcar varios.");}
+function bvDepSecs(){return DEPL().filter(function(x){return bvR.deps[x[0]];}).map(function(x){var k=x[0],p=bvR.deps[k];
+  return '<h3 class="bvdph">'+x[2]+' '+esc(x[1])+'</h3>'+(k==="yog"?bvSec("¿Ya has hecho yoga?",'<div class="bvopts tiles t3">'+["Nunca","Algunas veces","Seguido"].map(function(t,i){return '<button type="button" class="chip" data-bvyn2="'+i+'" aria-pressed="'+(p.nv===i)+'"><span class="bvot">'+t+'</span></button>';}).join("")+'</div>'):'')+
+    bvSec("¿Qué días?",'<div class="bvopts num bvd7">'+DEP_DIAS.map(function(q){return '<button type="button" class="chip" data-bvdd="'+k+'|'+q+'" aria-pressed="'+(p.d.indexOf(q)>=0)+'">'+DEP_COR[q]+'</button>';}).join("")+'</div>'+
+      '<label class="bvf"><span>Cuánto tiempo cada día</span><select data-bvdm="'+k+'">'+DEP_MIN.concat(DEP_MIN.indexOf(p.min)<0?[p.min]:[]).sort(function(a,b){return a-b;}).map(function(m){return '<option value="'+m+'"'+(m===p.min?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select></label>');}).join("");}
+function bvDepFalta(){var K=Object.keys(bvR.deps);if(bvR.gym!==true&&!K.length&&!bvR.ning)return "Elige al menos un deporte, o «Ninguno por ahora».";
+  if(bvR.gym===true&&bvR.nivel==null)return "Elige cuánto has entrenado con pesas.";
+  if(bvR.deps.yog&&bvR.deps.yog.nv==null)return "Elige si ya has hecho yoga.";
+  var s=K.filter(function(k){return !bvR.deps[k].d.length;})[0];return s?"Elige qué días haces "+depNom(s).toLowerCase()+".":null;}
+function bvDepClic(t){var b=t.closest("[data-bvdep]"),k,D=bvR.deps;
+  if(b){k=b.dataset.bvdep;
+    if(k==="ning"){bvR.ning=!bvR.ning;if(bvR.ning){bvR.gym=false;bvR.deps={};}}
+    else if(k==="gym"){bvR.gym=bvR.gym!==true;bvR.ning=false;}
+    else if(D[k])delete D[k];else if(Object.keys(D).length<8){D[k]={d:[],min:k==="yog"?30:60,h:""};bvR.ning=false;}
+    bvKeep();return true;}
+  if((b=t.closest("[data-bvdd]"))){var q=b.dataset.bvdd.split("|"),p=D[q[0]];if(p){var i=p.d.indexOf(q[1]);if(i>=0)p.d.splice(i,1);else p.d.push(q[1]);p.d=DEP_DIAS.filter(function(x){return p.d.indexOf(x)>=0;});}bvKeep();return true;}
+  if((b=t.closest("[data-bvyn2]"))){if(D.yog)D.yog.nv=+b.dataset.bvyn2;bvKeep();return true;}
+  return false;}
+/* en "Tu plan": cada deporte con sus días. Con PAR-Q+ en "sí" no se enseña hasta el visto bueno */
+function bvDepPlan(){var K=Object.keys(bvR.deps);if(!K.length||((bvSi(bvR.parq)>0||bvR.parqG)&&!bvR.vb))return "";
+  return bvSec('<span class="bvsi">'+bvIc("star")+'</span>'+(K.length>1?'Tus deportes':'Tu deporte'),'<ul class="bvdays">'+K.map(function(k){var p=bvR.deps[k],x=depDe(k);
+    return '<li><span class="bvdd">'+x[2]+'</span><span class="bvdx"><b>'+esc(x[1])+'</b><small>'+p.d.map(function(q){return DEP_COR[q];}).join(", ")+' · '+depMinTx(p.min)+(k==="yog"&&!bvR.emb?' · con rutina guiada':'')+'</small></span></li>';}).join("")+'</ul>');}
+/* las respuestas de deportes viven en cfg.dep, lo mismo que se edita en Más → Tus deportes */
+function bvDepCarga(){bvR.deps=JSON.parse(JSON.stringify(depPlan()));if(bvR.gym==null&&PF.RUT)bvR.gym=true;bvR.ning=false;}
+function bvDepGuarda(){var C=JSON.parse(JSON.stringify(sget("cfg")||{})),D=JSON.parse(JSON.stringify(bvR.deps));
+  if(D.yog){if(bvR.sexo==="m"&&bvR.emb)D.yog.emb=1;else delete D.yog.emb;}
+  D=depSanPlan(D)||{};if(Object.keys(D).length)C.dep=D;else delete C.dep;sput("cfg",C);}
 function bvObjHTML(){var im=bvImc(),L=[["ganar","Ganar músculo","💪","Comes un poco más de lo que gastas"],["bajar","Bajar grasa","🔥","Comes un poco menos, cuidando el músculo"],
       ["recomp","Las dos cosas","⚖️","Bajar grasa y ganar músculo poco a poco"],["mantener","Quedarme igual","🎯","Mismo peso, mejores hábitos"]];
   if(im!=null&&im<18.5)L=L.filter(function(o){return o[0]!=="bajar";});
@@ -271,7 +311,8 @@ function bvSaludHTML(){var v=bvR.salud;
 function bvPlanHTML(P){
   var r=P.rut,d=P.die,sn=d.sinNumeros,DN={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"},rt="",cm="";
   var h=bvHd(8);
-  if(P.parq&&!bvR.vb)rt='<p class="alert">Tu rutina sale cuando tengas el visto bueno de tu médico.</p><label class="bvc"><input type="checkbox" data-bvck="vb"> <span>Ya lo tengo.</span></label>';
+  if(P.parq&&!bvR.vb)rt='<p class="alert">Tu entrenamiento sale cuando tengas el visto bueno de tu médico.</p><label class="bvc"><input type="checkbox" data-bvck="vb"> <span>Ya lo tengo.</span></label>';
+  else if(!r)rt="";
   else{var K=Object.keys(r.dias);
     rt='<ul class="bvdays">'+K.map(function(k){var x=r.dias[k];return '<li><span class="bvdd">'+DN[k]+'</span><span class="bvdx"><b>'+esc(x.t)+'</b><small>'+x.ex.length+' ejercicios · '+x.min+' min</small></span></li>';}).join("")+'</ul>';
     if(r.faltan.length)rt+='<p class="small">Sin ejercicio seguro para '+esc(r.faltan.map(function(x){return x.g.toLowerCase();}).join(", "))+'. Pregúntale a un fisioterapeuta o entrenador.</p>';
@@ -286,8 +327,8 @@ function bvPlanHTML(P){
       cm+=d.menus.map(function(m,i){return '<div class="bvmenu"><p class="bvmt">Menú '+"AB".charAt(i)+'</p><ul>'+ML.filter(function(x){return m[x[0]];}).map(function(x){
         return '<li><span>'+x[1]+'</span>'+esc(m[x[0]].n)+'</li>';}).join("")+'</ul></div>';}).join("");}}
   d.notas.forEach(function(x){cm+='<p class="'+(/^Escribiste alergias/.test(x)?'alert':'small muted')+'">'+esc(x)+'</p>';});
-  h+=bvSec('<span class="bvsi">'+bvIc("gym")+'</span>Rutina',rt)+bvSec('<span class="bvsi">'+bvIc("food")+'</span>Comida',cm);
-  h+='<div class="bvalt"><p>¿No te convence? Te armo otra con ejercicios y platillos distintos, con las mismas reglas.</p><button type="button" class="btn ghost sm" data-bvsem="1">'+bvIc("re")+'Ver otras opciones</button>'+
+  h+=(rt?bvSec('<span class="bvsi">'+bvIc("gym")+'</span>'+(r?'Rutina de gym':'Tu entrenamiento'),rt):'')+bvDepPlan()+bvSec('<span class="bvsi">'+bvIc("food")+'</span>Comida',cm);
+  h+='<div class="bvalt"><p>¿No te convence? Te armo otra con '+(r?'ejercicios y ':'')+'platillos distintos, con las mismas reglas.</p><button type="button" class="btn ghost sm" data-bvsem="1">'+bvIc("re")+'Ver otras opciones</button>'+
     (bvR.act&&typeof bvR.sem0==="number"&&bvR.sem!==bvR.sem0?'<button type="button" class="btn ghost sm" data-bvsem0="1">Mismos ejercicios y platillos de antes</button>':'')+'</div>';
   return h+bvFt('<button type="button" class="btn pri" data-bvfin="1">'+(bvR.act?'Guardar mi plan nuevo':'Empezar')+'</button>');}
 
@@ -295,8 +336,8 @@ function bvMin(){return bvR.sigue?3:bvR.act?1:0;}
 /* "Configurar después": guarda lo que haya con valores seguros y abre la app (ver la nota de arriba) */
 function bvLater(){
   var k=Math.max(3,Math.min(7,bvP===4?3:bvP===7?6:bvP)),sexo=bvR.sexo==="m"?"m":"h",parq=bvSi(bvR.parq)>0||!!bvR.parqG,die;
-  var rut=genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel==null?0:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
-  if(k>=6&&bvR.salud!=null){die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel,dias:bvR.dias,objetivo:bvR.objetivo,comidas:bvR.comidas,
+  var rut=bvR.gym!==true?null:genRutina({dias:bvR.dias,min:bvR.min,nivel:bvR.nivel==null?0:bvR.nivel,lugar:bvR.lugar,extra:bvR.extra,zonas:bvR.zonas,no:bvR.no,enfasis:bvR.enfasis||null,desde:iso(mondayOf(TODAY)),semilla:bvR.sem});
+  if(k>=6&&bvR.salud!=null){die=genDieta({sexo:sexo,edad:bvEdad(),peso:bvR.peso,estatura:bvR.estatura,nivel:bvR.nivel||0,dias:bvR.gym===true?bvR.dias:0,deps:bvR.deps,sinGym:bvR.gym!==true,objetivo:bvR.objetivo,comidas:bvR.comidas,
       salud:bvR.salud===1,polvo:bvR.polvo,alergias:bvR.alergias,fuera:bvR.fuera,embarazo:sexo==="m"&&!!bvR.emb,scoff:2,           // SCOFF sin contestar: sin números ni déficit
       gusta:bvGusta(),gustaA:bvR.gustaA,siPlat:bvR.siPlat,noPlat:bvR.noPlat,semilla:bvR.sem});
     bvAlerTxt(die);
@@ -304,7 +345,7 @@ function bvLater(){
   else die={bmr:0,get:0,kcal:0,p:0,l:0,h:0,ritmo:0,sinNumeros:true,pend:true,objetivo:bvR.objetivo||"mantener",notas:[],menus:[],faltan:[]};
   var r={};BVRK.forEach(function(x){r[x]=bvR[x];});r.edad=bvEdad();if(bvR.emb)r.emb=1;
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
-  p.RUT=parq&&!bvR.vb?null:rut;p.DIETA=die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:parq&&!bvR.vb?1:0,sn:1,salud:die.porSalud?1:0,pend:k};
+  p.RUT=parq&&!bvR.vb?null:rut;p.DIETA=die;p.BV={v:1,ng:bvR.gym===true?0:1,fecha:iso(TODAY),r:r,parq:parq&&!bvR.vb?1:0,sn:1,salud:die.porSalud?1:0,pend:k};
   bvGuarda(p);}
 /* "Terminar de configurar" (Hoy y Ajustes): retoma en la pantalla donde se quedó, con sus respuestas */
 function bvPendOn(){return !!(typeof PF!=="undefined"&&PF.BV&&PF.BV.pend);}
@@ -316,6 +357,7 @@ function bvSigue(){var B=PF.BV;if(!B||!B.pend)return;var o=B.r&&typeof B.r==="ob
   if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
   bvP=Math.max(3,Math.min(7,+B.pend||3));if(bvP===4)bvP=3;if(bvP===7)bvP=6;
   bvR.edad0=typeof o.edad==="number"?o.edad:null;bvR.parqG=B.parq===1;bvR.emb=!!o.emb;bvR.salud=B.salud?1:PF.DIETA&&PF.DIETA.menus&&PF.DIETA.menus.length?0:null;
+  bvDepCarga();
   bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=bvR.lgP=true;bvR.sigue=true;bvOpen();}
 document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-bvsig]"))bvSigue();});
 function bvKeep(){var b=$("bv"),y=b.scrollTop;bvRender();b.scrollTop=y;}
@@ -330,7 +372,7 @@ function bvSave(){
   r.edad=bvEdad();
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
   if(bvR.act)bvHist(p,P);
-  p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0,salud:P.die.porSalud?1:0};
+  p.RUT=P.parq&&!bvR.vb?null:P.rut;p.DIETA=P.die;p.BV={v:1,ng:bvR.gym===true?0:1,fecha:iso(TODAY),r:r,parq:P.parq&&!bvR.vb?1:0,sn:P.die.sinNumeros?1:0,salud:P.die.porSalud?1:0};
   bvGuarda(p);}
 /* Actualizar el plan (18 dic 2026, pedido por Marcos): el plan anterior se guarda en RUTH/DIETAH (máx. 8) y el nuevo empieza hoy
    (mañana si hoy ya registraste series, para no mezclar ejercicios en el mismo día). La app usa en cada fecha el plan vigente. */
@@ -340,16 +382,18 @@ function bvHist(p,P){var d=iso(typeof rawDone==="function"&&rawDone(TODAY)>0?add
   push("RUTH",p.RUT,ini);push("DIETAH",p.DIETA,PF.BV&&PF.BV.fecha?iso(mondayOf(fromIso(PF.BV.fecha))):ini);
   if(P.rut&&p.RUT)P.rut.desde=d;P.die.desde=d;}
 function bvGuarda(p){
+  bvDepGuarda();
   sput("perfil",{p:p});
   lgSave();                                                                       // constancia del consentimiento (versión y fecha)
   try{localStorage.setItem(BVK,"ok");}catch(e){}
   location.reload();}
 
 /* "Rehacer mi plan" (Ajustes, solo perfiles de la bienvenida): vuelve a abrirla con las respuestas de antes, menos fecha y cuestionarios */
-var BVRK=["sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extra","zonas","no","enfasis","comidas","polvo","alergias","fuera","gusta","noPlat","gustaA","alerA","siPlat","alerTxt","sem"];
+var BVRK=["gym","sexo","peso","estatura","nivel","objetivo","dias","min","lugar","extra","zonas","no","enfasis","comidas","polvo","alergias","fuera","gusta","noPlat","gustaA","alerA","siPlat","alerTxt","sem"];
 function bvRehacer(){var o=PF.BV&&PF.BV.r;if(o&&typeof o==="object")BVRK.forEach(function(k){var v=o[k];if(v==null)return;
     if(Array.isArray(bvR[k])){if(Array.isArray(v))bvR[k]=v.filter(function(x){return typeof x==="string";});}else bvR[k]=v;});
   if(typeof bvR.sem!=="number"||!isFinite(bvR.sem))bvR.sem=Math.floor(Math.random()*1e6);
+  bvDepCarga();
   bvR.parq=[];bvR.scoff=[];bvR.vb=false;bvR.lgT=false;bvR.lgP=false;bvR.sigue=false;bvR.edad0=null;bvR.parqG=false;bvP=1;
   bvR.act=!!(PF.RUT||PF.DIETA);bvR.sem0=bvR.sem;if(bvR.act)bvR.sem=(bvR.sem+1+Math.floor(Math.random()*999))%1e6;   // otras opciones con las mismas reglas (variación sistemática, Kassiano 2022)
   if(bvR.act&&typeof lastWeight==="function"){var w=lastWeight();if(typeof w==="number"&&w>=35&&w<=250)bvR.peso=Math.round(w*10)/10;}   // el peso más reciente que registró
@@ -384,6 +428,7 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
     if(t.closest("[data-bvsem]")){bvR.sem=(bvR.sem+1)%1e6;bvRender();return;}
     if(t.closest("[data-bvsem0]")){bvR.sem=bvR.sem0;bvRender();return;}
     if(t.closest("[data-bvcan]")){bvR.act=false;bvClose();return;}
+    if(bvDepClic(t))return;
     var o=t.closest("[data-bvk]");if(o){var k=o.dataset.bvk,v=o.dataset.bvv;
       if(typeof bvR[k]==="number"||k==="nivel"||k==="dias"||k==="min"||k==="comidas")v=+v;if(k==="polvo")v=v==="true";
       if(o.dataset.bvm){var L=bvR[k],i=L.indexOf(v);if(i>=0)L.splice(i,1);else L.push(v);}else bvR[k]=v;
@@ -405,6 +450,7 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
   b.addEventListener("change",function(e){var t=e.target;
     if(t.dataset.bvlg){bvR[t.dataset.bvlg==="t"?"lgT":"lgP"]=t.checked;return;}
     if(t.dataset.gg){var g=t.dataset.gg;if(t.checked)bvAdd(bvR.fuera,g);else bvDel(bvR.fuera,g);bvKeep();return;}
+    if(t.dataset.bvdm){var dq=bvR.deps[t.dataset.bvdm];if(dq)dq.min=+t.value;return;}
     if(t.dataset.bvck){bvR[t.dataset.bvck]=t.checked;var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
     if(t.dataset.bvn){var k=t.dataset.bvn;bvR[k]=k==="nac"?t.value:(t.value===""?null:+t.value);if(k==="nac"){bvRender();}}});
   b.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.gq){e.preventDefault();bvR.gq=e.target.value;bvGBusca();bvKeep();}});
@@ -413,7 +459,7 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
 /* Rutina en pausa por el PAR-Q+ (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
    respuestas guardadas (BV.r), desde el lunes de esta semana, y BV.parq pasa a 0. La dieta y lo demás no cambian. */
 function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function(v){return Array.isArray(v)?v.filter(function(x){return typeof x==="string";}):[];};
-  var rut=genRutina({dias:o.dias||3,min:o.min||60,nivel:o.nivel==null?0:o.nivel,lugar:o.lugar||"gym",extra:A(o.extra),zonas:A(o.zonas),no:A(o.no),enfasis:o.enfasis||null,
+  var rut=B&&B.ng===1?null:genRutina({dias:o.dias||3,min:o.min||60,nivel:o.nivel==null?0:o.nivel,lugar:o.lugar||"gym",extra:A(o.extra),zonas:A(o.zonas),no:A(o.no),enfasis:o.enfasis||null,
     desde:iso(mondayOf(TODAY)),semilla:typeof o.sem==="number"&&isFinite(o.sem)?o.sem:Math.floor(Math.random()*1e6)});
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.BV)return;
   p.RUT=rut;p.BV.parq=0;sput("perfil",{p:p});location.reload();}

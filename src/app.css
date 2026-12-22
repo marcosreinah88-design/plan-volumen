@@ -1580,7 +1580,7 @@ html.gpson{overflow:hidden}
 .deph h3{font-size:1.05rem;margin:0}
 .deph .depcfg{margin-left:auto}
 .depcfg{appearance:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);cursor:pointer;padding:0}
-.depcfg svg{width:18px;height:18px}
+.depcfg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .deptl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
 .deptl::-webkit-scrollbar{display:none}
 .dtl{appearance:none;flex:0 0 76px;scroll-snap-align:start;display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:600 .78rem var(--body);cursor:pointer;transition:transform .12s,border-color .12s}
@@ -2469,3 +2469,40 @@ html.hvsto,html.hvsto body{overflow:hidden}
 .set input.hvwarn{animation:hvshake .45s ease-in-out}
 @keyframes hvshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion: reduce){.set input.hvwarn{animation:none}.hvwb:active{transform:none}}
+/* yoga (src/yoga.js, 22 dic 2026): en Entreno, "Gym | Yoga"; con yoga se esconde lo de pesas. Dibujos de posturas en SVG */
+#v-entreno.yo>*:not(#entsw):not(#yogav):not(#depent){display:none!important}
+#yogav[hidden],#depent[hidden],#entsw[hidden]{display:none}
+.yosvg{display:block;width:100%;height:auto}
+.yosvg polyline{fill:none;stroke:var(--fg);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.yosvg .yb{stroke-width:9}
+.yosvg polyline.ya{stroke:var(--ok);stroke-width:5}
+.yosvg .yh{fill:var(--fg)}
+.yosvg .yg,.yosvg .ym,.yosvg polyline.ym{fill:none;stroke:var(--line2);stroke-width:2}
+.yoex{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px}
+.yoim{background:var(--surface2);border-radius:12px;padding:4px}
+.yotx{display:grid;gap:3px;justify-items:start;min-width:0}
+.yotx h4,.yotx p{margin:0}
+.yotx h4{font-size:1rem}
+.yotx .hl{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;min-height:32px}
+.yotx .hl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yobl{margin:8px 0 -4px;font-size:.95rem;color:var(--muted)}
+.yogo{width:100%;min-height:52px;justify-content:center;font-size:1.05rem}
+.yoguia{display:grid;gap:8px;justify-items:center;text-align:center}
+.yoguia h2,.yoguia p{margin:0}
+.yoguia .prog{width:100%}
+.yogim{width:min(260px,80%)}
+.yorel{font-family:var(--display);font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.yobt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.yobt .btn{justify-content:center;min-height:48px}
+.yofin{display:grid;gap:10px;justify-items:start}
+.yofin>b{display:flex;gap:8px;align-items:center}
+.yofin>b svg{width:20px;height:20px;fill:none;stroke:var(--ok);stroke-width:2.6}
+.yofin .depx{display:flex;flex-wrap:wrap;gap:10px}
+.yoaj{display:grid;gap:8px}
+.yoaj .chips{flex-wrap:wrap}
+.depr .depyo{grid-column:1/-1;justify-content:center}
+/* bienvenida: encabezado de cada deporte */
+.bvopts.bvd7{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.bvopts.bvd7 .chip{font-size:.86rem;min-width:0}
+.bvdph{margin:10px 0 0;font-size:1.05rem}
+.bvf select{font:inherit;font-size:17px;font-weight:600;color:var(--fg);padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);width:100%;min-width:0}

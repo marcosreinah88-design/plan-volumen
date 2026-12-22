@@ -25,6 +25,7 @@
      meta de proteína. Gramos redondeados a 5. Los 2 menús no repiten comida ni cena.
    Entrada (o): {sexo:"h"|"m", edad, peso (kg), estatura (cm), nivel:0|1|2, dias:0–6, objetivo:"ganar"|"bajar"|"recomp"|"mantener",
      comidas:3|4, polvo:true|false, alergias:[claves de ALG], fuera:[ids de ALIM o grupos g], embarazo:bool, scoff:0–5,
+     deps:{deporte:{d:[días],min}} lo que hace además o en vez del gym, sinGym:true si no hace pesas,
      semilla: número (opcional; cambia qué platillos salen), gusta:[grupos que prefiere], noPlat:[ids de platillos que no quiere],
      gustaA:[ids de ALIM que le gustan], siPlat:[ids de platillos que le gustan]}
    Salida: {bmr, get, kcal, p, l, h, ritmo (% por semana), sinNumeros, notas:[texto], menus:[{des,pre,com,cen,tot}],
@@ -37,6 +38,13 @@ var GDI_ESC=[0.4,1.6],GDI_FP=[1,2.5],GDI_TOL=0.05,GDI_K=[5,4,12],GDI_FIB=25,GDI_
    general puede dañar: en enfermedad renal crónica se limita la proteína (~0.8 g/kg, KDIGO 2024) y aquí damos 1.6–2.2 g/kg;
    en diabetes con insulina o sulfonilureas cambiar calorías y carbohidratos puede bajar el azúcar (ADA, Standards of Care 2025,
    terapia nutricional individual con nutriólogo); en presión alta la dieta va con su tratamiento (sodio, DASH; AHA/ACC 2017). */
+/* Deportes (22 dic 2026): la app ya no es solo de gym. Lo que gasta cada deporte se suma al gasto del día:
+   (MET − 1) × kg × horas a la semana ÷ 7. MET del 2024 Adult Compendium of Physical Activities (Herrmann 2024), el valor general o
+   recreativo de cada uno: nadar 18240, fútbol 15610, básquet 15050, tenis 15675, pádel ≈ paddleball 15500, voleibol 15710, trotar
+   12020, bici 01014, caminar 17200, yoga 02175, costal de box 15110, baile 03025, escalar 15537. Se resta 1 porque ese gasto ya está
+   en el reposo. "Otro deporte" no se suma: no sabemos cuál es. */
+var GDI_MET={nat:5.8,fut:7,bas:6,ten:6.8,pad:6,vol:4,cor:7.5,bic:7,cam:4.8,yog:2.3,box:5.8,bai:4.5,esc:5.8};
+function gdDep(D,peso){return Math.round(Object.keys(D||{}).reduce(function(a,k){var x=D[k];if(!Object.prototype.hasOwnProperty.call(GDI_MET,k)||!x)return a;return a+(GDI_MET[k]-1)*peso*(x.min||0)/60*((x.d||[]).length)/7;},0));}
 var GDI_SALUD="Con una enfermedad así, tu plan de comida lo debe hacer tu médico o un nutriólogo con cédula: un plan general podría hacerte daño.";
 function genDieta(o,BP){
   if(o&&o.salud)return {bmr:0,get:0,kcal:0,p:0,l:0,h:0,ritmo:0,sinNumeros:true,porSalud:true,objetivo:"mantener",notas:[],menus:[],faltan:[]};
@@ -45,7 +53,7 @@ function genDieta(o,BP){
   var peso=+o.peso,cm=+o.estatura,edad=+o.edad,h=o.sexo==="m";
   var bmr=Math.round(10*peso+6.25*cm-5*edad+(h?-161:5));
   var dias=Math.max(0,Math.min(6,Math.round(o.dias||0)));
-  var get=Math.round(bmr*GDI_ACT[dias]);
+  var get=Math.round(bmr*GDI_ACT[dias])+gdDep(o.deps,peso);
   var imc=peso/Math.pow(cm/100,2);
   var obj=["ganar","bajar","recomp","mantener"].indexOf(o.objetivo)>=0?o.objetivo:"mantener";
   var sinNumeros=(o.scoff||0)>=2;
@@ -57,6 +65,8 @@ function genDieta(o,BP){
   if(o.embarazo)notas.push("Embarazo o lactancia: revisa este plan con tu médico o nutriólogo antes de empezar.");
   var ritmo=obj==="ganar"?((o.nivel||0)>=2?0.25:0.5):obj==="bajar"?-0.5:0;
   ritmo=Math.max(-1,ritmo);
+  /* sin pesas, el superávit sube sobre todo grasa: el músculo necesita entrenar fuerza (Helms 2023 lo midió incluso entrenando) */
+  if(ritmo>0&&o.sinGym){ritmo=0;notas.push("Para ganar músculo hace falta entrenar fuerza. Sin gym, comer de más sube sobre todo grasa, así que tu plan queda en mantenimiento. Si agregas gym, se ajusta.");}
   var kcal=Math.round(get+ritmo/100*peso*1100);
   if(kcal<bmr){kcal=bmr;notas.push("Las calorías no bajan de tu gasto basal.");}
   kcal=Math.round(kcal/10)*10;
