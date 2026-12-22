@@ -16,7 +16,7 @@ async function snap(port){const br=await chromium.launch();const out={};const er
     await pg.addInitScript(([docs,extra])=>{if(localStorage.getItem('__init'))return;localStorage.setItem('__init','1');for(const k in docs)localStorage.setItem('pvm:'+k,JSON.stringify(docs[k]));for(const k in extra)localStorage.setItem(k,typeof extra[k]==='string'?extra[k]:JSON.stringify(extra[k]));localStorage.setItem('pvmui:tour','1');localStorage.setItem('pvmui:intro','1');},[docs,extra]);
     await pg.goto(`http://localhost:${port}/index.html`);await pg.clock.runFor(1500);
     const out1={};
-    const clickV=async v=>{await pg.click(`.nav button[data-v="${v}"]`);await pg.clock.runFor(800);};
+    const clickV=async v=>{await pg.click(v==='mas'?'#maspill':`.nav button[data-v="${v}"]`);await pg.clock.runFor(800);};
     const grab=async id=>pg.evaluate(id=>{const e=document.getElementById(id);return e?e.innerHTML:'(sin vista)';},id);
     for(const v of ['hoy','entreno','comida','progreso','mas']){await clickV(v);out[t+'|'+v]=await grab('v-'+v);}
     for(const m of ['guia','pg:cu','pg:fot','pg:med','blk','aj:General','aj:Avisos','aj:Tus datos']){await clickV('mas');const b=await pg.$(`[data-mas="${m}"]`);if(!b){out[t+'|mas-'+m]='(no hay)';continue;}await b.click();await pg.clock.runFor(800);out[t+'|mas-'+m]=await pg.evaluate(()=>[...document.querySelectorAll('.view')].filter(v=>!v.hidden&&v.offsetParent!==null).map(v=>v.id+':'+v.innerHTML).join('\n'));}
