@@ -304,6 +304,7 @@ var PERFIL0={
  "DIETA": null,
  "BV": null,
  "HORU": null,
+ "HORS": [],
  "RUTH": [],
  "DIETAH": []
 };

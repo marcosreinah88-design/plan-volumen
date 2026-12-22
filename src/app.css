@@ -2868,3 +2868,6 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .zuch{flex-wrap:wrap}
 .zul label{flex:1 1 100%;display:grid;gap:3px;min-width:0;font-size:.78rem;color:var(--muted)}
 .zul select{min-width:0;width:100%;background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:9px 11px;min-height:44px}
+/* otros horarios (horario.js, 22 dic 2026) */
+.hoest{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:.72rem;font-weight:500}
+.hoest.on{color:var(--ok)}

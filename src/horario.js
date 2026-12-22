@@ -10,7 +10,11 @@
    - Se edita en Más → Tu horario (también Ajustes → General → Tu plan, y la tarjeta de Hoy en perfiles de la bienvenida).
    - Editor simple (18 dic 2026, para alguien que no sabe nada): primero una sola hora de levantarse y dormir para toda la semana
      (HZ.same; "cambia según el día" la abre por día), luego cuándo prefieres entrenar, lo ocupado por día, cómo queda
-     y las fechas plegadas como opcionales. ===== */
+     y las fechas plegadas como opcionales.
+   - Otros horarios (aprobado por Marcos el 22 dic 2026): PF.HORS = hasta 6 iguales a HORU más n (nombre), con fecha de inicio y fin
+     opcional: vacaciones, otro semestre, otro turno. En sus fechas mandan sobre HORU; si dos se enciman gana el que empieza después
+     (horElige). Al terminar regresa el normal solo. Con HORU puesto, Más › Tu horario abre la lista; sin él, el editor de siempre.
+     Sustituye al cuadro Vacaciones de Ajustes en perfiles de la bienvenida (no les cambiaba ninguna hora). ===== */
 var HOR_DIAS=["lun","mar","mie","jue","vie","sab","dom"];
 var HOR_NOM={lun:"Lunes",mar:"Martes",mie:"Miércoles",jue:"Jueves",vie:"Viernes",sab:"Sábado",dom:"Domingo"};
 var HOR_COR={lun:"Lun",mar:"Mar",mie:"Mié",jue:"Jue",vie:"Vie",sab:"Sáb",dom:"Dom"};
@@ -86,20 +90,30 @@ function horVal(H){
     o.d[k]={w:horT(w),s:horT(s),b:b};
     var m=H.m&&H.m[k]&&typeof H.m[k]==="object"?H.m[k]:{},mm={};
     Object.keys(m).forEach(function(q){if(/^(des|col|com|pre|cen|gym)$/.test(q)&&horM(m[q])!=null)mm[q]=horT(horM(m[q]));});o.m[k]=mm;});
+  if(typeof H.n==="string"){var n=H.n.replace(/[<>"'`\\]/g,"").replace(/\s+/g," ").trim().slice(0,30);if(n)o.n=n;}
   return o;}
-if(typeof module!=="undefined")module.exports={horSug:horSug,horVal:horVal,horM:horM,horT:horT};
+/* lista de otros horarios: válidos, con nombre, por fecha de inicio */
+function horValL(L){return (Array.isArray(L)?L:[]).map(function(x){var o=horVal(x);if(o&&!o.n)o.n="Otro horario";return o;}).filter(Boolean).slice(0,6)
+  .sort(function(a,b){return a.desde<b.desde?-1:a.desde>b.desde?1:0;});}
+/* el que manda en la fecha x: de los otros, el que empezó más tarde; si ninguno, el normal */
+function horElige(H,L,x){function en(h){return h&&x>=h.desde&&(!h.hasta||x<=h.hasta);}
+  for(var i=L.length-1;i>=0;i--)if(en(L[i]))return L[i];return en(H)?H:null;}
+if(typeof module!=="undefined")module.exports={horSug:horSug,horVal:horVal,horValL:horValL,horElige:horElige,horM:horM,horT:horT};
 
 /* ===== lo que usa la app (no corre en las pruebas) ===== */
-var HORC=null,HORX={},HZ=null;
+var HORC=null,HORL=null,HORX={},HZ=null;
 function horGet(){if(HORC===null){HORC=typeof PF!=="undefined"&&horVal(PF.HORU)||false;}return HORC||null;}
-function horOn(d){var H=horGet();if(!H)return false;var x=iso(d);return x>=H.desde&&(!H.hasta||x<=H.hasta);}
+function horOtros(){if(HORL===null)HORL=typeof PF!=="undefined"?horValL(PF.HORS):[];return HORL;}
+function horDe(d){return horElige(horGet(),horOtros(),iso(d));}
+function horOn(d){return !!horDe(d);}
+function horMasVal(){var H=horGet(),a=horDe(TODAY);return a?(a.n?esc(a.n):"Activo"):H?"Desde el "+fmtD(H.desde):"Sin poner";}
 function horGymMin(d){var k=KEYS[d.getDay()],G=GDat(d);return G&&G[k]?(GMat(d)[k]||60):0;}
 function horCalc(H,d){var k=KEYS[d.getDay()],D=H.d[k],m=H.m[k]||{},V=DV(d),ord=V.ORDER||[];
   /* lo que cambiaste a mano se queda fijo y las demás comidas se acomodan alrededor */
   var r=horSug({w:D.w,s:D.s,b:D.b,ord:ord,gym:horGymMin(d),gfix:m.gym||null,pref:H.pref,fix:m}),hr={};
   ord.forEach(function(q){hr[q]=r.hr[q];});
   return {w:D.w,s:D.s,b:D.b,g:m.gym||r.g,gNo:!m.gym&&r.gNo,hr:hr,sug:r,man:m};}
-function horDay(d){var x=iso(d);if(!HORX[x])HORX[x]=horCalc(horGet(),d);return HORX[x];}
+function horDay(d){var x=iso(d);if(!HORX[x])HORX[x]=horCalc(horDe(d),d);return HORX[x];}
 /* el día de la semana k en la semana de d (para gymT(d,k) con otro día) */
 function horDayK(d,k){var n=(KEYS.indexOf(k)-d.getDay()+7)%7;return horDay(addD(d,n));}
 /* el próximo día k desde la fecha en que empieza a aplicar (para el editor) */
@@ -116,14 +130,26 @@ function horIntroHTML(){if(!PF.BV||horGet()||(typeof bvPendOn==="function"&&bvPe
     '<p class="small muted">Dime a qué hora te levantas y te duermes, y te lo acomodo. Toma un minuto.</p>'+
     '<div class="gbtns"><button type="button" class="btn pri sm" data-hor="abrir">Poner mi horario</button><button type="button" class="btn ghost sm" data-hor="no">Ahora no</button></div></div>';}
 function horAjHTML(){var H=horGet();
-  return '<div class="hoaj"><span><b>Tu horario</b><small>'+(H?(horOn(TODAY)?'Activo':'Empieza el '+fmtD(H.desde))+': las horas de comida y gym salen de él':'Pon tu horario y te sugiero a qué hora comer y entrenar')+'</small></span>'+
+  return '<div class="hoaj"><span><b>Tu horario</b><small>'+(H?(horOn(TODAY)?(horDe(TODAY).n?'Hoy: '+esc(horDe(TODAY).n):'Activo'):'Empieza el '+fmtD(H.desde))+'. Las horas de comida y gym salen de él':'Pon tu horario y te sugiero a qué hora comer y entrenar')+'</small></span>'+
     '<button type="button" class="btn '+(H?'ghost':'pri')+' sm" data-hor="abrir">'+(H?'Cambiar':'Poner')+'</button></div>';}
 /* ¿todos los días se levanta y se duerme a la misma hora? */
 function horSame(H){var a=H.d.lun;return HOR_DIAS.every(function(k){return H.d[k].w===a.w&&H.d[k].s===a.s;});}
-function horAbrir(){var H=horIni();HZ={H:H,day:KEYS[TODAY.getDay()],cp:false,del:false,same:horSame(H)};lbFrom=document.activeElement;horPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+/* con horario puesto: lista del normal y los otros */
+function horLista(){HZ=null;var B=horGet(),L=horOtros(),a=horDe(TODAY),h=iso(TODAY);
+  var fila=function(o,i){var st=o===a?'Es el de hoy':o.hasta&&o.hasta<h?'Terminó':o.desde>h?'Programado':'';
+    return '<li><div><b>'+esc(i<0?"Normal":o.n)+(st?' <span class="hoest'+(o===a?' on':'')+'">'+st+'</span>':'')+'</b><small>'+(i<0?(o.desde>h?'Desde el '+fmtD(o.desde):o.hasta?'Hasta el '+fmtD(o.hasta):'Cuando no toca otro'):fmtD(o.desde)+(o.hasta?' al '+fmtD(o.hasta):' en adelante'))+' · '+o.d.lun.w+' a '+o.d.lun.s+' los lunes</small></div><div class="tmb"><button type="button" class="btn ghost sm" data-hor="ed" data-i="'+i+'">Cambiar</button></div></li>';};
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Tu horario</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<ul class="tml">'+fila(B,-1)+L.map(fila).join("")+'</ul>'+
+    '<p class="small muted">¿Vacaciones, otro semestre u otro turno? Agrégalo con sus fechas. Al terminar vuelve el normal.</p>'+
+    (L.length<6?'<button type="button" class="btn pri" data-hor="nuevo">Agregar otro horario</button>':'<p class="small muted">Puedes tener hasta 6. Quita uno que ya terminó para agregar otro.</p>');}
+/* i: -1 = el normal, 0… = uno de los otros, null = nuevo (copia del normal, sin las horas que cambió a mano) */
+function horEdita(i){var H=i===-1?horIni():i==null?cp(horGet()):cp(horOtros()[i]);if(!H)return;
+  if(i==null){H.n="";H.desde="";H.hasta="";HOR_DIAS.forEach(function(k){H.m[k]={};});}
+  HZ={H:H,i:i,otro:i!==-1,day:KEYS[TODAY.getDay()],cp:false,del:false,same:horSame(H)};horPinta();$("lbbox").scrollTop=0;}
+function horAbrir(){lbFrom=document.activeElement;if(horGet())horLista();else horEdita(-1);$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
 function horPinta(keep){var H=HZ.H,k=HZ.day,D=H.d[k],dr=horRef(k,H),c=horCalc(H,dr),V=DV(dr),G=GDat(dr)[k],box=$("lbbox"),sc=box.scrollTop;
-  var h='<div class="h"><h3 id="lbt">Tu horario</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    '<p class="small muted">Dime a qué hora te levantas y te duermes. Yo te digo a qué hora comer y entrenar.</p>';
+  var h='<div class="h"><h3 id="lbt">'+(!HZ.otro?'Tu horario':HZ.i==null?'Otro horario':esc(horOtros()[HZ.i].n))+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    (HZ.otro?horOtroHTML(H):'<p class="small muted">Dime a qué hora te levantas y te duermes. Yo te digo a qué hora comer y entrenar.</p>');
   var ws='<div class="vacf"><label><span>Me levanto</span><input type="time" data-hz="w" value="'+horPad(D.w)+'"></label><label><span>Me duermo</span><input type="time" data-hz="s" value="'+horPad(D.s)+'"></label></div>'+
     '<p class="small muted">La hora de dormir va antes de las 12 de la noche.</p>';
   h+='<section class="hosec"><h4>'+(HZ.same?'1. ¿A qué hora te levantas y te duermes?':'1. Tus horas cambian según el día')+'</h4>'+(HZ.same?ws:'<p class="small muted">Las pones abajo, en cada día.</p>')+
@@ -148,20 +174,33 @@ function horPinta(keep){var H=HZ.H,k=HZ.day,D=H.d[k],dr=horRef(k,H),c=horCalc(H,
   if(G&&c.g)it.push({s:horM(c.g),h:fila("gym","Entreno",G.t+" · "+horGymMin(dr)+" min",c.g,c.sug.g,c.gNo?'No vi un hueco libre para entrenar este día. Ponlo a mano.':'')});
   it.sort(function(a,b){return a.s-b.s;});
   h+='<section class="hosec"><h4>Así queda tu '+HOR_NOM[k].toLowerCase()+'</h4>'+(G?'':'<p class="small muted">Este día no entrenas.</p>')+'<ul class="holist">'+it.map(function(x){return x.h;}).join("")+'</ul></section>';
-  h+=more("horfch","¿Desde cuándo? (opcional: si no, empieza hoy)",'<div class="vacf"><label><span>Empieza</span><input type="date" data-hz="desde" value="'+H.desde+'"></label><label><span>Termina (opcional)</span><input type="date" data-hz="hasta" value="'+H.hasta+'"></label></div>'+
+  if(!HZ.otro)h+=more("horfch","¿Desde cuándo? (opcional: si no, empieza hoy)",'<div class="vacf"><label><span>Empieza</span><input type="date" data-hz="desde" value="'+H.desde+'"></label><label><span>Termina (opcional)</span><input type="date" data-hz="hasta" value="'+H.hasta+'"></label></div>'+
     '<p class="small muted">En esas fechas tu horario manda sobre todo lo demás, también sobre las vacaciones.</p>');
-  h+='<div class="gbtns"><button type="button" class="btn pri" data-hz="save">Guardar horario</button><button type="button" class="btn ghost" data-close>Cancelar</button>'+(horGet()?'<button type="button" class="btn ghost" data-hz="del">'+(HZ.del?'Toca otra vez para quitarlo':'Quitar mi horario')+'</button>':'')+'</div>';
+  h+='<div class="gbtns"><button type="button" class="btn pri" data-hz="save">Guardar horario</button><button type="button" class="btn ghost" data-close>Cancelar</button>'+((HZ.otro?HZ.i!=null:horGet())?'<button type="button" class="btn ghost" data-hz="del">'+(HZ.del?(!HZ.otro&&horOtros().length?'Toca otra vez: también quita los otros':'Toca otra vez para quitarlo'):HZ.otro?'Quitar este horario':'Quitar mi horario')+'</button>':'')+'</div>';
   box.innerHTML=h;if(keep)box.scrollTop=sc;}
+/* nombre y fechas de otro horario, arriba porque son obligatorios */
+function horOtroHTML(H){return '<section class="tmf"><h4>¿Cómo se llama?</h4><input type="text" id="hzn" maxlength="30" autocomplete="off" placeholder="Vacaciones, semestre nuevo…" aria-label="Nombre" value="'+esc(H.n||"")+'">'+
+    '<h4>¿Qué días?</h4><div class="vacf"><label><span>Empieza</span><input type="date" data-hz="desde" value="'+esc(H.desde)+'"></label><label><span>Último día (opcional)</span><input type="date" data-hz="hasta" value="'+esc(H.hasta)+'"></label></div>'+
+    (HZ.i==null?'<p class="small muted">Empieza como copia del normal. Cambia lo que sea distinto.</p>':'')+
+    (HOR_DIAS.some(function(k){return H.d[k].b.length;})?'<button type="button" class="lnk" data-hz="libre">Quitar todo lo ocupado</button>':'')+'</section>';}
+/* lo que falta para guardar otro horario, o "" */
+function horFalta(H,L){if(!String(H.n||"").trim())return "Ponle un nombre";if(!/^\d{4}-\d\d-\d\d$/.test(H.desde||""))return "Pon qué día empieza";
+  if(L.some(function(x){return x.desde===H.desde;}))return "Ya tienes otro que empieza ese día";return "";}
 function horGuarda(quitar){var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):{};
-  if(quitar)delete p.HORU;
-  else{var H=horVal(HZ.H);if(!H){toast("Revisa tu horario");return;}
+  var L=horOtros().filter(function(x,i){return !HZ.otro||i!==HZ.i;});
+  if(quitar&&HZ.otro)p.HORS=L;
+  else if(quitar){delete p.HORU;delete p.HORS;}
+  else{var fl=HZ.otro?horFalta(HZ.H,L):"";if(fl){toast(fl);$("lbbox").scrollTop=0;return;}
+    var H=horVal(HZ.H);if(!H){toast("Revisa tu horario");return;}
     for(var i=0;i<HOR_DIAS.length;i++){var D=HZ.H.d[HOR_DIAS[i]];if(!(horM(D.s)>horM(D.w))){HZ.day=HOR_DIAS[i];horPinta(true);toast(HOR_NOM[HOR_DIAS[i]]+": la hora de dormir va después de la de levantarte (antes de medianoche)");return;}}
     if(HZ.H.hasta&&HZ.H.hasta<HZ.H.desde){toast("La fecha de fin va después de la de inicio");return;}
-    p.HORU=H;}
-  sput("perfil",{p:p});closeLB();toast(quitar?"Listo: volviste a las horas de tu plan":"Horario guardado");setTimeout(function(){location.reload();},600);}
+    if(HZ.otro)p.HORS=horValL(L.concat([H]));else p.HORU=H;}
+  sput("perfil",{p:p});closeLB();toast(quitar?(HZ.otro?"Horario quitado":"Listo: volviste a las horas de tu plan"):"Horario guardado");setTimeout(function(){location.reload();},600);}
 (function(){if(typeof document==="undefined")return;
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hor]");if(!b)return;
     if(b.dataset.hor==="abrir")horAbrir();
+    else if(b.dataset.hor==="ed")horEdita(+b.dataset.i);
+    else if(b.dataset.hor==="nuevo"){horEdita(null);var nn=$("hzn");if(nn)nn.focus({preventScroll:true});}
     else if(b.dataset.hor==="no"){var C=JSON.parse(JSON.stringify(sget("cfg")||{}));C.horNo=1;sput("cfg",C);if(typeof renderIntro==="function")renderIntro();toast("Lo encuentras en Más › Tu horario");}});
   var lb=$("lb");if(!lb)return;
   lb.addEventListener("click",function(e){if(!HZ||$("lb").hidden||!$("lbbox").querySelector(".hosec"))return;var t=e.target,b,H=HZ.H,D=H.d[HZ.day];
@@ -173,15 +212,17 @@ function horGuarda(quitar){var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.s
     if((b=t.closest("[data-hzcp]"))){var q=b.dataset.hzcp;H.d[q]=JSON.parse(JSON.stringify(D));H.m[q]=JSON.parse(JSON.stringify(H.m[HZ.day]||{}));toast("Copiado al "+HOR_NOM[q].toLowerCase());return;}
     if((b=t.closest("[data-hz]"))){var a=b.dataset.hz;
       if(a==="add"){var u=D.b.length?horM(D.b[D.b.length-1][1]):Math.max(horM(D.w)+90,480);u=Math.min(u,1320);D.b.push([horT(u),horT(Math.min(u+120,1439)),"Clases",0]);horPinta(true);}
+      else if(a==="libre"){HOR_DIAS.forEach(function(q){H.d[q].b=[];});horPinta(true);}
       else if(a==="cp"){HZ.cp=true;horPinta(true);}
       else if(a==="same"){HZ.same=!HZ.same;if(HZ.same)HOR_DIAS.forEach(function(q){H.d[q].w=D.w;H.d[q].s=D.s;});horPinta(true);}
       else if(a==="save")horGuarda(false);
       else if(a==="del"){if(HZ.del)horGuarda(true);else{HZ.del=true;horPinta(true);}}}});
   lb.addEventListener("change",function(e){if(!HZ||!$("lbbox").querySelector(".hosec"))return;var t=e.target,H=HZ.H,D=H.d[HZ.day],v=t.value||"",d=t.dataset;
     if(d.hz==="w"||d.hz==="s"){if(horM(v)!=null){var nv=horT(horM(v));if(HZ.same)HOR_DIAS.forEach(function(q){H.d[q][d.hz]=nv;});else D[d.hz]=nv;}horPinta(true);}
-    else if(d.hz==="desde"){if(/^\d{4}-\d\d-\d\d$/.test(v))H.desde=v;horPinta(true);}
-    else if(d.hz==="hasta"){H.hasta=/^\d{4}-\d\d-\d\d$/.test(v)?v:"";horPinta(true);}
+    else if(d.hz==="desde"){if(HZ.otro){H.desde=v;return;}if(/^\d{4}-\d\d-\d\d$/.test(v))H.desde=v;horPinta(true);}
+    else if(d.hz==="hasta"){H.hasta=/^\d{4}-\d\d-\d\d$/.test(v)?v:"";if(!HZ.otro)horPinta(true);}
     else if(d.hzb!=null&&d.f!=="2"){var x=D.b[+d.hzb];if(x&&horM(v)!=null){x[+d.f]=horT(horM(v));if(horM(x[1])<=horM(x[0]))x[1]=horT(Math.min(horM(x[0])+30,1439));}horPinta(true);}
     else if(d.hzm){var m=H.m[HZ.day]=H.m[HZ.day]||{};if(horM(v)!=null)m[d.hzm]=horT(horM(v));else delete m[d.hzm];horPinta(true);}});
-  lb.addEventListener("input",function(e){if(!HZ)return;var t=e.target;if(t.dataset.hzb!=null&&t.dataset.f==="2"){var x=HZ.H.d[HZ.day].b[+t.dataset.hzb];if(x)x[2]=t.value.replace(/[<>"'`\\]/g,"").slice(0,40);}});
+  lb.addEventListener("input",function(e){if(!HZ)return;var t=e.target;if(t.id==="hzn"){HZ.H.n=t.value;return;}
+    if(t.dataset.hzb!=null&&t.dataset.f==="2"){var x=HZ.H.d[HZ.day].b[+t.dataset.hzb];if(x)x[2]=t.value.replace(/[<>"'`\\]/g,"").slice(0,40);}});
 })();

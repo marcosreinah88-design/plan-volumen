@@ -32,7 +32,9 @@ function busL(){
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
     {t:"Sonidos",s:"No, bajos o normales",w:G,k:"sonido volumen ruido silencio silenciar callar efectos apagar audio",ic:"gear",aj:"General",sel:"[data-ajsnd]"},
-    {t:"Vacaciones",s:"Fechas en que cambia tu horario",w:G,k:"fechas viaje universidad escuela regresar clases descanso",ic:"gear",aj:"General",sel:"#vacI"},
+    {t:"Otro horario por fechas",s:"Vacaciones, otro semestre u otro turno",w:"Más › Tu horario",k:"vacaciones semestre turno temporada fechas viaje universidad escuela regresar clases descanso cambio de horario",ic:"clock",go:"hor",bv:1},
+    {t:"Día de cocinar",s:"Qué días y a qué hora cocinas",w:"Comida › Cocinar",k:"cocinar cocina dia hora domingo sabado miercoles martes preparar comida batch meal prep",ic:"meal",go:"coc",gen:1},
+    {t:"Vacaciones",nb:1,s:"Fechas en que cambia tu horario",w:G,k:"fechas viaje universidad escuela regresar clases descanso",ic:"gear",aj:"General",sel:"#vacI"},
     {t:"Tu plan",s:"Calorías, proteína y bloque actual",w:G,k:"calorias kcal proteina meta dieta bloque semana",ic:"gear",aj:"General",card:"Tu plan"},
     {t:"Horario del gym",s:"Qué entrenas cada día",w:G,k:"gym entrenar entreno dias rutina hora",ic:"gear",aj:"General",sel:'[data-mk="ajgym"]'}];
   if(pend)L.push({t:"Terminar de configurar",s:"Las preguntas que te faltan para tu plan",w:G,k:"preguntas bienvenida configurar plan pendiente",ic:"gear",aj:"General",sel:"[data-bvsig]"});
@@ -54,7 +56,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return (!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
+  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -84,6 +86,7 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
   if(o.go==="tom"){renderMas();tmAbrir();return;}
+  if(o.go==="coc"){cmSeg="batch";show("comida");cocAbrir();return;}
   if(o.go==="pau"){renderMas();pzAbrir();return;}
   if(o.go==="zon"){renderMas();zuAbrir();return;}
   if(o.go==="agu"){agOpen=true;selDay=TODAY;show("hoy");setTimeout(function(){var a=$("agd");if(a){a.scrollIntoView({block:"center"});fx(a,"bushl",2000);}},60);return;}
