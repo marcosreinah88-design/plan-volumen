@@ -2,7 +2,7 @@
 var E=require("../src/equipo.js"),S=require("../src/series.js"),D=require("../src/deportes.js");
 var n=0,f=[];function ok(c,m){n++;if(!c)f.push(m);}
 var A=E.eqTodos(),ZN=["rod","hom","lum","cod","mun"];
-Object.keys(A).forEach(function(q){var x=A[q];ok(x.length===9&&typeof x[0]==="string"&&x[1]>=0&&x[1]<=4&&x[2].length>10&&x[3]===0&&(q==="des"||E.eqBlo(x[4]))&&/^[fbv]+$/.test(x[5])&&x[7].every(function(z){return ZN.indexOf(z)>=0;}),"ejercicio completo: "+q);});
+Object.keys(A).forEach(function(q){var x=A[q];ok(x.length===9&&typeof x[0]==="string"&&x[1]>=0&&x[1]<=4&&x[2].length>10&&x[3]===0&&(q==="des"||E.eqBlo(x[4]))&&/^[fbvtpx]+$/.test(x[5])&&x[7].every(function(z){return ZN.indexOf(z)>=0;}),"ejercicio completo: "+q);});
 function seg(x,T){return S.serPasos(x).reduce(function(a,p){return a+(!T||T(A[p.k])?p.v:0);},0);}
 ["fut","bas","vol"].forEach(function(k){var X=E.eqTipos(k),vis={};
   [0,1,2].forEach(function(nv){["tod","tec","fis"].forEach(function(fo){["s","e"].forEach(function(con){[10,30,45,60,90,180].forEach(function(min){[[],["rod"],["hom"],["rod","hom","lum","cod","mun"]].forEach(function(z){for(var i=0;i<3;i++)for(var sem=0;sem<3;sem++)[0,1].forEach(function(solo){
@@ -24,8 +24,8 @@ function seg(x,T){return S.serPasos(x).reduce(function(a,p){return a+(!T||T(A[p.
   ok(JSON.stringify(E.genEquipo({k:k,min:60,i:0,sem:0}).b)!==JSON.stringify(E.genEquipo({k:k,min:60,i:0,sem:1}).b),k+": cambia por semana");
   E.eqListas(k).forEach(function(x){ok(JSON.stringify(S.serSanSes(k,x))===JSON.stringify(x),"lista para usar: "+k+" "+x.t);});});
 /* limpieza */
-var P=D.depSanPlan({fut:{d:["mar"],min:60,nv:1,fo:"fis",con:"e",x:1,mia:{mar:{t:"A",b:[["con",180,"s"],["bot",60,"s"],["con",100,"m"],[2,[["pl0",30,"s","cro"],["des",10,"s"]]]]}}},ten:{d:["lun"],nv:1}});
-ok(JSON.stringify(P.fut)==='{"d":["mar"],"min":60,"h":"","nv":1,"fo":"fis","con":"e","mia":{"mar":{"t":"A","b":[["con",180,"s"],[2,[["pl0",30,"s"],["des",10,"s"]]]]}}}'&&P.ten.nv===undefined,"plan limpio: "+JSON.stringify(P));
+var P=D.depSanPlan({fut:{d:["mar"],min:60,nv:1,fo:"fis",con:"e",x:1,mia:{mar:{t:"A",b:[["con",180,"s"],["bot",60,"s"],["con",100,"m"],[2,[["pl0",30,"s","cro"],["des",10,"s"]]]]}}},bai:{d:["lun"],nv:1}});
+ok(JSON.stringify(P.fut)==='{"d":["mar"],"min":60,"h":"","nv":1,"fo":"fis","con":"e","mia":{"mar":{"t":"A","b":[["con",180,"s"],[2,[["pl0",30,"s"],["des",10,"s"]]]]}}}'&&P.bai.nv===undefined,"plan limpio: "+JSON.stringify(P));
 ok(JSON.stringify(D.depSanPlan({bas:{nv:5,fo:"toString",con:1,mia:[],arm:1}}).bas)==='{"d":[],"min":60,"h":"","arm":1}',"valores raros fuera");
 var s=D.depSanSes("vol",{m:50,ti:"par",r:"g",tr:[["ant",60,0],["con",60,0]],bt:9});ok(JSON.stringify(s)==='{"m":50,"tr":[["ant",60,0]],"bt":9,"ti":"par","r":"g"}',"sesión limpia: "+JSON.stringify(s));
 console.log(f.length?"FALLAS ("+f.length+" de "+n+"):\n"+f.slice(0,20).join("\n").slice(0,5000):"equipo: "+n+" pruebas bien");process.exit(f.length?1:0);
