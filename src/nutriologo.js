@@ -44,7 +44,7 @@ function niaPayload(D,r,BP){
     menus:D.menus.slice(0,2).map(function(m){var o={};NIA_C.forEach(function(c){if(c==="pre"&&!cuatro)return;o[c]=com(m[c]);});return o;})};}
 function niaHuella(s){var h=5381;for(var i=0;i<s.length;i++)h=((h*33)^s.charCodeAt(i))>>>0;return h.toString(36)+"-"+s.length;}
 
-function niaOn(){return !!(PWA&&NUBE.url&&NUBE.pub&&PF.BV&&PF.DIETA&&Array.isArray(PF.DIETA.menus)&&PF.DIETA.menus.length&&!SN);}
+function niaOn(){return !!(PWA&&NUBE.url&&NUBE.pub&&PF.BV&&PF.DIETA&&!PF.DIETA.mia&&Array.isArray(PF.DIETA.menus)&&PF.DIETA.menus.length&&!SN);}
 var NIA={busy:false,err:""};
 function niaEnvio(){return niaPayload(PF.DIETA,PF.BV&&PF.BV.r,{ALIM:ALIM});}
 function niaUlt(){try{var u=JSON.parse(localStorage.getItem("pvmia:ult")||"null");

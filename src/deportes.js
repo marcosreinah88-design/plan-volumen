@@ -20,18 +20,22 @@ var DEP_ESF=["","Muy fácil","Fácil","Moderado","Algo duro","Duro","Duro","Muy 
 function depDe(k){var L=DEPL();for(var i=0;i<L.length;i++)if(L[i][0]===k)return L[i];return null;}
 function depTipo(k){var x=depDe(k);return x?x[3]:"libre";}
 function depPts(k){return k==="fut"?"goles":"puntos";}
+/* yoga.js: nivel, enfoque y posturas. Son funciones (no var) porque sanDoc corre antes de que este archivo se ejecute; si no,
+   el primer cfg que se lee perdería esos datos. En las pruebas de Node se cargan con require */
+function depYo(){return typeof yoSanPlan==="function"?{plan:yoSanPlan,ses:yoSanSes,tx:yoResumen}:(function(y){return {plan:y.yoSanPlan,ses:y.yoSanSes,tx:y.yoResumen};})(require("./yoga.js"));}
 function depMinOk(v,a,b){return typeof v==="number"&&v===Math.floor(v)&&v>=a&&v<=b;}
 /* plan limpio: solo deportes de la lista, días válidos sin repetir y en orden, 10–300 min, hora HH:MM o vacía */
 function depSanPlan(p){if(p==null||typeof p!=="object"||Array.isArray(p))return null;var o={},n=0;
   Object.keys(p).forEach(function(k){var x=p[k];if(n>=8||!depDe(k)||x==null||typeof x!=="object"||Array.isArray(x))return;
     var d=Array.isArray(x.d)?["lun","mar","mie","jue","vie","sab","dom"].filter(function(q){return x.d.indexOf(q)>=0;}):[];
     var h=typeof x.h==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.h)?x.h:"";
-    o[k]={d:d,min:depMinOk(x.min,10,300)?x.min:60,h:h};n++;});
+    o[k]={d:d,min:depMinOk(x.min,10,300)?x.min:60,h:h};if(k==="yog")depYo().plan(x,o[k]);n++;});
   return o;}
 /* una sesión limpia: {m minutos 0–600 (0 = quitado), e esfuerzo 1–10, mt metros, km, ti "par"|"ent", r "g"|"p"|"e", g goles/puntos, sg/sp sets}.
    Un número solo (formato del primer día) vale como minutos. Lo que no es de ese deporte se quita. */
 function depSanSes(k,v){if(typeof v==="number")v={m:v};if(v==null||typeof v!=="object"||Array.isArray(v)||!depMinOk(v.m,0,600))return null;
   var t=depTipo(k),o={m:v.m};if(depMinOk(v.e,1,10))o.e=v.e;
+  if(k==="yog")depYo().ses(v,o);   /* posturas hechas (yoga.js) */
   if(t==="agua"&&depMinOk(v.mt,25,20000))o.mt=v.mt;
   if(t==="dist"&&typeof v.km==="number"&&isFinite(v.km)&&v.km>=0.1&&v.km<=300)o.km=Math.round(v.km*100)/100;
   if(t==="dist"&&v.rt&&typeof gpsSanRt==="function"){var rt=gpsSanRt(v.rt);if(rt)o.rt=rt;}   /* recorrido del GPS (gps.js) */
@@ -55,6 +59,7 @@ function depResumen(k,v){var t=depTipo(k),p=[];if(!v||!v.m)return "";
   if(t==="dist"&&v.km)p.push(v.km+" km",depRitmo(k,v));
   if(v.ti==="ent")p.push(t==="raqueta"?"práctica":"entreno");
   if(v.ti==="par"){var q="partido";if(v.r)q+=", "+({g:"ganaste",p:"perdiste",e:"empate"})[v.r];if(v.sg!=null||v.sp!=null)q+=", sets "+(v.sg||0)+"-"+(v.sp||0);p.push(q);if(v.g)p.push(v.g+" "+(v.g===1?(k==="fut"?"gol":"punto"):depPts(k)));}
+  if(k==="yog"&&v.ys)p.push(depYo().tx(v));
   if(v.e)p.push("esfuerzo "+v.e);return p.join(" · ");}
 function depPlan(){var C=typeof sget==="function"?sget("cfg"):null;return (C&&depSanPlan(C.dep))||{};}
 /* lo planeado para la fecha d (clave del día de la semana) */
@@ -116,7 +121,9 @@ function depDetHTML(k,v,ro){var t=depTipo(k),dis=ro?' disabled':'',h='<div class
 var DEP_ORD=["cor","nat","fut","bic","ten","cam","bas","pad","vol","yog","box","bai","esc","otr"],DEP_CORTO={box:"Box",otr:"Otro"};
 function depCorto(k){return DEP_CORTO[k]||depNom(k);}
 function depGpsSi(k){return depTipo(k)==="dist"&&sameDay(selDay,TODAY)&&typeof gpsLee==="function"&&typeof navigator!=="undefined"&&!!navigator.geolocation;}
-function renderDep(){var el=$("depc");if(!el)return;var d=selDay,dd=dayDoc(d),fut=ddiff(d,TODAY)>0,ro=locked(d)||fut,dp=dd.dp||{};
+/* la misma tarjeta sale en Hoy (#depc) y, sin gym, en Entreno (#depent) */
+function renderDep(){renderDepEn($("depc"));var x=$("depent");if(x&&!x.hidden)renderDepEn(x);}
+function renderDepEn(el){if(!el)return;var d=selDay,dd=dayDoc(d),fut=ddiff(d,TODAY)>0,ro=locked(d)||fut,dp=dd.dp||{};
   var plan=depHoyPlan(d),rows=[],vistos={};
   /* si tiene hora y cae encima del entreno de ese día, se avisa (no se mueve nada) */
   var gy=dayItems(d).filter(function(x){return x.type==="gym"&&!x.cl;})[0];
@@ -131,7 +138,7 @@ function renderDep(){var el=$("depc");if(!el)return;var d=selDay,dd=dayDoc(d),fu
     h+='<div class="depr'+(ok?' done':'')+'"><span class="depe" aria-hidden="true">'+x[2]+'</span><div class="dept"><b>'+esc(x[1])+'</b><span class="small muted">'+(rs?esc(rs):r.plan?(r.h?'A las '+r.h+(r.cho?', a la misma hora que tu entreno':''):'Te toca hoy'):'Anotado')+'</span></div>'+
       '<select data-depm="'+r.k+'" aria-label="Minutos de '+esc(x[1])+'"'+(ro?' disabled':'')+'>'+DEP_MIN.concat(DEP_MIN.indexOf(r.min)<0?[r.min]:[]).sort(function(a,b){return a-b;}).map(function(m){return '<option value="'+m+'"'+(m===r.min?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select>'+
       '<input type="checkbox" class="chk" data-depk="'+r.k+'"'+(ok?' checked':'')+(fut?' disabled title="Aún no llega este día"':locked(d)?' disabled title="Semana pasada: solo para ver"':'')+' aria-label="Marcar '+esc(x[1])+' como hecho">'+
-      (ok?depDetHTML(r.k,v,ro):'')+'</div>';});
+      (ok?depDetHTML(r.k,v,ro):r.k==='yog'&&!ro&&yoOn()?'<button type="button" class="btn pri sm depyo" data-yog="1">'+ic("play")+(v.ys?'Seguir mi yoga':'Hacer mi rutina de yoga')+'</button>':'')+'</div>';});
   if(!ro){
     if(DEPT.gps){var q=depDe(DEPT.gps);
       h+='<div class="depq" role="group" aria-label="'+esc(q[1])+'"><span class="depqe" aria-hidden="true">'+q[2]+'</span><b>'+esc(q[1])+'</b>'+
@@ -145,7 +152,7 @@ function renderDep(){var el=$("depc");if(!el)return;var d=selDay,dd=dayDoc(d),fu
 function depMarca(k,on,min){var dd=dayDoc(selDay);if(!dd.dp)dd.dp={};/* quitar la palomita borra la sesión con todos sus datos (también el recorrido del GPS), como dice el aviso de privacidad */
   var v=on?(depSanSes(k,dd.dp[k])||{m:0}):{m:0};v.m=on?Math.max(5,Math.min(600,min||60)):0;dd.dp[k]=v;saveDay(selDay);
   if(on){if(typeof sfx==="function")sfx("ejercicio");toast(depNom(k)+": "+depMinTx(v.m)+" anotado. Abajo puedes poner qué tan duro fue.");}
-  renderDep();if(typeof renderTimeline==="function")renderTimeline();if(typeof renderNext==="function")renderNext();}
+  renderDep();if(typeof renderTimeline==="function")renderTimeline();if(typeof renderNext==="function")renderNext();if(NOGYM&&typeof renderHero==="function"){renderHero();renderWeek();}}
 /* un dato de la sesión (esfuerzo, metros, km, partido…) */
 function depDato(k,f,raw){var dd=dayDoc(selDay);if(!dd.dp||!(depM(dd.dp[k])>0))return;var v=depSanSes(k,dd.dp[k]),n=raw===""?null:f==="ti"||f==="r"?raw:f==="km"?parseFloat(String(raw).replace(",",".")):parseInt(raw,10);
   if(n==null||(typeof n==="number"&&!isFinite(n)))delete v[f];else v[f]=n;dd.dp[k]=depSanSes(k,v);saveDay(selDay);renderDep();}
@@ -154,7 +161,7 @@ var DZ=null;
 function depAbrir(){DZ={P:JSON.parse(JSON.stringify(depPlan()))};lbFrom=document.activeElement;depPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
 function depPinta(){var P=DZ.P,box=$("lbbox"),sc=box.scrollTop,L=DEPL();
   var h='<div class="h"><h3 id="lbt">Tus deportes</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    '<p class="small muted">Elige los que haces además del gym. Si tienen días fijos, te los recuerdo en Hoy y los puedes palomear.</p>'+
+    '<p class="small muted">'+(NOGYM?'Elige los que haces.':'Elige los que haces además del gym.')+' Si tienen días fijos, te los recuerdo en Hoy y los puedes palomear.</p>'+
     '<div class="depgrid" role="group" aria-label="Deportes">'+L.map(function(x){return '<button type="button" class="dept1" data-dps="'+x[0]+'" aria-pressed="'+(!!P[x[0]])+'"><span aria-hidden="true">'+x[2]+'</span>'+esc(x[1])+'</button>';}).join("")+'</div>';
   var ks=L.map(function(x){return x[0];}).filter(function(k){return P[k];});
   if(ks.length>=8)h+='<p class="small muted">Puedes tener hasta 8.</p>';
@@ -168,19 +175,19 @@ function depPinta(){var P=DZ.P,box=$("lbbox"),sc=box.scrollTop,L=DEPL();
   box.innerHTML=h;box.scrollTop=sc;}
 function depGuarda(){var C=JSON.parse(JSON.stringify(sget("cfg")||{})),P=depSanPlan(DZ.P)||{};if(Object.keys(P).length)C.dep=P;else delete C.dep;sput("cfg",C);
   closeLB();DZ=null;toast(Object.keys(P).length?"Deportes guardados":"Sin deportes");
-  if(typeof renderHoy==="function")renderHoy();if(typeof view!=="undefined"&&view==="mas"&&typeof renderMas==="function")renderMas();}
+  if(typeof renderHoy==="function")renderHoy();if(typeof view!=="undefined"&&view==="entreno")renderEntreno();if(typeof view!=="undefined"&&view==="mas"&&typeof renderMas==="function")renderMas();}
 (function(){if(typeof document==="undefined")return;
   if(typeof ICON!=="undefined"){ICON.ball='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.8 5.8c3.2 3.4 3.2 9 0 12.4M18.2 5.8c-3.2 3.4-3.2 9 0 12.4"/>';if(!ICON.plus)ICON.plus='<path d="M12 5v14M5 12h14"/>';}
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dep]");if(!b)return;var a=b.dataset.dep;
     if(a==="abrir")depAbrir();else if(a==="cerrar"){DEPT.gps=null;renderDep();}});
-  var c=$("depc");if(c){c.addEventListener("click",function(e){var b=e.target.closest("[data-dept],[data-depn],[data-gpsd]");if(!b)return;
+  [$("depc"),$("depent")].forEach(function(c){if(!c)return;c.addEventListener("click",function(e){var b=e.target.closest("[data-dept],[data-depn],[data-gpsd]");if(!b)return;
       if(b.dataset.gpsd){DEPT.gps=null;return;}   /* el GPS lo abre gps.js (data-gps="abrir"); al cerrarlo vuelve a pintar la tarjeta */
       var k=b.dataset.dept||b.dataset.depn;if(b.dataset.dept&&depGpsSi(k)){DEPT.gps=k;renderDep();return;}
       DEPT.gps=null;depMarca(k,true,(depPlan()[k]||{}).min||60);});
     c.addEventListener("change",function(e){var t=e.target;
       if(t.dataset.depk){var sel=c.querySelector('[data-depm="'+t.dataset.depk+'"]');depMarca(t.dataset.depk,t.checked,sel?+sel.value:60);return;}
       if(t.dataset.dpf){var q=t.dataset.dpf.split("|");depDato(q[0],q[1],t.value);return;}
-      if(t.dataset.depm){var k=t.dataset.depm,m=+t.value,dd=dayDoc(selDay);if(dd.dp&&depM(dd.dp[k])>0){var v=depSanSes(k,dd.dp[k]);v.m=m;dd.dp[k]=v;saveDay(selDay);renderDep();}else{DEPT.min[k]=m;}}});}
+      if(t.dataset.depm){var k=t.dataset.depm,m=+t.value,dd=dayDoc(selDay);if(dd.dp&&depM(dd.dp[k])>0){var v=depSanSes(k,dd.dp[k]);v.m=m;dd.dp[k]=v;saveDay(selDay);renderDep();}else{DEPT.min[k]=m;}}});});
   var lb=$("lb");if(!lb)return;
   lb.addEventListener("click",function(e){if(!DZ||lb.hidden||!$("lbbox").querySelector(".depgrid"))return;var b,t=e.target,P=DZ.P;
     if((b=t.closest("[data-dps]"))){var k=b.dataset.dps;if(P[k])delete P[k];else if(Object.keys(P).length<8)P[k]={d:[],min:60,h:""};else toast("Puedes tener hasta 8");depPinta();return;}

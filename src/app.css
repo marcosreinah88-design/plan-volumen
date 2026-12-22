@@ -1238,7 +1238,7 @@ html.bvon{overflow:hidden}
 .bvtop{position:sticky;top:0;z-index:2;margin:0 -16px;padding:max(14px,env(safe-area-inset-top,0px)) 16px 10px;
   background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);display:grid;gap:8px}
 .bvtop .eyebrow b{color:var(--fg);font-weight:700}
-.bvprog{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}
+.bvprog{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
 .bvprog i{height:4px;border-radius:2px;background:var(--line)}
 .bvprog i.on{background:var(--pri)}
 .bvsub{color:var(--muted);font-size:.92rem;line-height:1.45}
@@ -1580,7 +1580,7 @@ html.gpson{overflow:hidden}
 .deph h3{font-size:1.05rem;margin:0}
 .deph .depcfg{margin-left:auto}
 .depcfg{appearance:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line2);background:var(--surface2);color:var(--muted);cursor:pointer;padding:0}
-.depcfg svg{width:18px;height:18px}
+.depcfg svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .deptl{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;margin:0 -16px;padding:2px 16px 4px;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 28px),transparent)}
 .deptl::-webkit-scrollbar{display:none}
 .dtl{appearance:none;flex:0 0 76px;scroll-snap-align:start;display:grid;justify-items:center;align-content:center;gap:6px;min-height:84px;padding:10px 4px;border-radius:18px;border:1px solid var(--line);background:var(--surface2);color:var(--fg);font:600 .78rem var(--body);cursor:pointer;transition:transform .12s,border-color .12s}
@@ -2469,6 +2469,115 @@ html.hvsto,html.hvsto body{overflow:hidden}
 .set input.hvwarn{animation:hvshake .45s ease-in-out}
 @keyframes hvshake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 @media (prefers-reduced-motion: reduce){.set input.hvwarn{animation:none}.hvwb:active{transform:none}}
+/* yoga (src/yoga.js, 22 dic 2026): en Entreno, "Gym | Yoga"; con yoga se esconde lo de pesas. Dibujos de posturas en SVG */
+#v-entreno.yo>*:not(#entsw):not(#yogav):not(#depent){display:none!important}
+#yogav[hidden],#depent[hidden],#entsw[hidden]{display:none}
+.yosvg{display:block;width:100%;height:auto}
+.yosvg polyline{fill:none;stroke:var(--fg);stroke-width:6.5;stroke-linecap:round;stroke-linejoin:round}
+.yosvg .yb{stroke-width:9}
+.yosvg polyline.ya{stroke:var(--ok);stroke-width:5}
+.yosvg .yh{fill:var(--fg)}
+.yosvg .yg,.yosvg .ym,.yosvg polyline.ym{fill:none;stroke:var(--line2);stroke-width:2}
+.yoex{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px}
+.yoim{background:var(--surface2);border-radius:12px;padding:4px}
+.yotx{display:grid;gap:3px;justify-items:start;min-width:0}
+.yotx h4,.yotx p{margin:0}
+.yotx h4{font-size:1rem}
+.yotx .hl{display:inline-flex;align-items:center;gap:5px;font-size:.84rem;min-height:32px}
+.yotx .hl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.yobl{margin:8px 0 -4px;font-size:.95rem;color:var(--muted)}
+.yogo{width:100%;min-height:52px;justify-content:center;font-size:1.05rem}
+.yoguia{display:grid;gap:8px;justify-items:center;text-align:center}
+.yoguia h2,.yoguia p{margin:0}
+.yoguia .prog{width:100%}
+.yogim{width:min(260px,80%)}
+.yorel{font-family:var(--display);font-size:3.4rem;line-height:1;font-variant-numeric:tabular-nums}
+.yobt{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+.yobt .btn{justify-content:center;min-height:48px}
+.yofin{display:grid;gap:10px;justify-items:start}
+.yofin>b{display:flex;gap:8px;align-items:center}
+.yofin>b svg{width:20px;height:20px;fill:none;stroke:var(--ok);stroke-width:2.6}
+.yofin .depx{display:flex;flex-wrap:wrap;gap:10px}
+.yoaj{display:grid;gap:8px}
+.yoaj .chips{flex-wrap:wrap}
+.depr .depyo{grid-column:1/-1;justify-content:center}
+/* bienvenida: encabezado de cada deporte */
+.bvopts.bvd7{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.bvopts.bvd7 .chip{font-size:.86rem;min-width:0}
+.bvdph{margin:10px 0 0;font-size:1.05rem}
+.bvf select{font:inherit;font-size:17px;font-weight:600;color:var(--fg);padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);width:100%;min-width:0}
+/* armar la rutina a mano (armar.js, 22 dic 2026) */
+.arm{z-index:61}
+.arm .bvbox{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
+.armtop{grid-template-columns:auto 1fr auto;align-items:center}
+.armtop>b{text-align:center}
+.armtop>.lnk{min-height:44px}
+.armtop.bib>.swq,.armtop.bib>.chips,.armtop.bib>.armeq{grid-column:1/-1;margin:0}
+.armtop .chips{min-width:0}
+.armeq{font:inherit;font-size:16px;color:var(--fg);background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:9px 12px;width:100%}
+.bvopts.num.armd{grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+.bvopts.num.armd.d7{grid-template-columns:repeat(7,minmax(0,1fr))}
+.armd .chip{display:grid;gap:0;font-size:.86rem;min-width:0}
+.armd .chip small{font-size:.74rem;opacity:.8}
+.armh{display:grid;gap:8px}
+.armc{padding:12px}
+.armcab{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center}
+.armcab h3{font-size:.96rem;line-height:1.2}
+.armim{width:52px;height:52px;border-radius:10px;overflow:hidden;background:#fff;display:grid;place-items:center;color:#334}
+.armim img{width:100%;height:100%;object-fit:cover}
+.armim.yo{background:var(--surface2)}
+.armb{display:flex;gap:2px}
+.armb button,.armst button{appearance:none;border:0;background:var(--surface2);color:var(--fg);font:inherit;font-size:1.1rem;font-weight:600;width:36px;height:40px;border-radius:10px;cursor:pointer}
+.armb button:disabled{opacity:.3}
+.armr{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.95fr);gap:8px;align-items:end}
+.armr.dos{grid-template-columns:minmax(0,1fr) auto}
+.armf{display:grid;gap:4px;font-size:.76rem;font-weight:600;color:var(--muted);min-width:0}
+.armst{display:grid;grid-template-columns:36px 24px 36px;align-items:center;text-align:center;color:var(--fg)}
+.armst b{font-size:1rem}
+.armab{display:grid;grid-template-columns:1fr auto 1fr;gap:4px;align-items:center}
+.armab i{font-style:normal}
+.armab input,.armf select,.armno{font:inherit;font-size:16px;color:var(--fg);background:var(--surface2);border:1px solid var(--line2);border-radius:10px;height:40px;padding:0 6px;width:100%;min-width:0}
+.armab input{text-align:center;padding:0 2px}
+.armno{padding:0 10px}
+.arm .bvf input[type=text]{font:inherit;font-size:17px;color:var(--fg);background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;width:100%}
+.armadd{min-height:48px;justify-content:center}
+.armvac{justify-self:center;min-height:40px}
+.armvol{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:.84rem}
+.armvol li{display:grid;grid-template-columns:112px 1fr 34px;gap:8px;align-items:center}
+.armvol i{height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.armvol i b{display:block;height:100%;border-radius:4px;background:var(--warn,#e8a23a)}
+.armvol i b.ok{background:var(--ok)}
+.armvol em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.arml{display:grid;gap:8px}
+.armo{appearance:none;font:inherit;color:var(--fg);text-align:left;display:grid;grid-template-columns:52px minmax(0,1fr) 26px;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:8px 10px;cursor:pointer}
+.armo b{display:block;font-size:.94rem;line-height:1.25}
+.armo small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.armo small.armz{color:var(--warn,#e8a23a);font-weight:600}
+.armo:disabled{opacity:.55}
+.armo[aria-pressed="true"]{border-color:var(--pri);box-shadow:inset 0 0 0 1px var(--pri)}
+.armck{width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;font-style:normal;font-size:.8rem;font-weight:700}
+.armo[aria-pressed="true"] .armck{background:var(--pri);border-color:var(--pri);color:#fff}
+.armed{width:100%;justify-content:center;min-height:46px}
+.thumbs .noim{width:112px;height:68px;display:grid;place-items:center;color:#556;font-size:.8rem;font-weight:600}
+/* armar la dieta a mano (armar-dieta.js, 22 dic 2026) */
+.ardt{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ardt div{background:var(--surface);border:1px solid var(--line);padding:8px 6px;text-align:center}
+.ardt b{font-size:1.25rem}
+.ardt span{font-size:.7rem}
+.ardc{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ardn{font-weight:600}
+.ardi{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ardi li{display:grid;grid-template-columns:minmax(0,1fr) 68px 12px 36px;gap:6px;align-items:center;font-size:.9rem;line-height:1.25}
+.ardi input{font:inherit;font-size:16px;color:var(--fg);text-align:right;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;height:40px;padding:0 8px;width:100%;min-width:0}
+.ardi i{font-style:normal;color:var(--muted)}
+.ardi button,.ardpo button{appearance:none;border:0;background:var(--surface2);color:var(--fg);font:inherit;font-size:1.05rem;font-weight:600;width:36px;height:40px;border-radius:10px;cursor:pointer}
+.ardb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ardpo{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);font-weight:600}
+.armo.ardo{grid-template-columns:52px minmax(0,1fr)}
+.armo.ardo.dos{grid-template-columns:minmax(0,1fr) 26px}
+.armim.em{background:var(--surface2);font-size:1.6rem}
+.ardq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:350px){.ardt{grid-template-columns:repeat(2,1fr)}}
 
 /* ===== Entreno visual (22 dic 2026, src/entreno.js, pedido por Marcos: "así como mejoraste la tarjeta de comida y progreso
    mejora la de entreno"). Mismo lenguaje que Comida/Fuerza/Cuerpo: tarjetas redondas, iconos a color, números grandes, poco texto. ===== */
