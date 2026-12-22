@@ -2559,3 +2559,22 @@ html.hvsto,html.hvsto body{overflow:hidden}
 .armo[aria-pressed="true"] .armck{background:var(--pri);border-color:var(--pri);color:#fff}
 .armed{width:100%;justify-content:center;min-height:46px}
 .thumbs .noim{width:112px;height:68px;display:grid;place-items:center;color:#556;font-size:.8rem;font-weight:600}
+/* armar la dieta a mano (armar-dieta.js, 22 dic 2026) */
+.ardt{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.ardt div{background:var(--surface);border:1px solid var(--line);padding:8px 6px;text-align:center}
+.ardt b{font-size:1.25rem}
+.ardt span{font-size:.7rem}
+.ardc{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ardn{font-weight:600}
+.ardi{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ardi li{display:grid;grid-template-columns:minmax(0,1fr) 68px 12px 36px;gap:6px;align-items:center;font-size:.9rem;line-height:1.25}
+.ardi input{font:inherit;font-size:16px;color:var(--fg);text-align:right;background:var(--surface2);border:1px solid var(--line2);border-radius:10px;height:40px;padding:0 8px;width:100%;min-width:0}
+.ardi i{font-style:normal;color:var(--muted)}
+.ardi button,.ardpo button{appearance:none;border:0;background:var(--surface2);color:var(--fg);font:inherit;font-size:1.05rem;font-weight:600;width:36px;height:40px;border-radius:10px;cursor:pointer}
+.ardb{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ardpo{display:inline-flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted);font-weight:600}
+.armo.ardo{grid-template-columns:52px minmax(0,1fr)}
+.armo.ardo.dos{grid-template-columns:minmax(0,1fr) 26px}
+.armim.em{background:var(--surface2);font-size:1.6rem}
+.ardq{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:350px){.ardt{grid-template-columns:repeat(2,1fr)}}

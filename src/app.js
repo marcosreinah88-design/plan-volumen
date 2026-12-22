@@ -1857,7 +1857,8 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   if(axt.length&&!V.vacio)h='<p class="alert">Escribiste alergias que la app no reconoce: '+esc(axt.join(", "))+'. Revisa los ingredientes de cada platillo o pide un plan a un nutriólogo.</p>'+h;
   /* dieta generada sin menús (alergias sin platillos todavía) */
   if(V.vacio)h=V.pend?'<div class="card" style="display:grid;gap:10px"><p>Tu plan de comida sale cuando termines de configurar.</p><button type="button" class="btn pri sm" data-bvsig="1" style="justify-self:start">Terminar de configurar</button></div>':
-    '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.')+'</p></div>';
+    '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.')+'</p></div>'+ardBtnHTML();
+  else if(cmSeg==="semana")h+=ardBtnHTML();
   $("cmbody").innerHTML=h;
 }
 $("menus").addEventListener("click",function(e){var b=e.target.closest("[data-m]");if(!b)return;cmWk=+b.dataset.m;cmDay=null;cmCk=null;renderComida();});
