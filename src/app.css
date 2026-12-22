@@ -2839,3 +2839,8 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .serr:has(.eqs) select{font-size:16px;grid-column:2}
 .sergp .serr:has(.eqs){grid-template-columns:12px minmax(0,1fr) 84px 36px}
 .sergp .serr:has(.eqs) select{grid-column:auto}
+/* cambiar ejercicio: ver todos (22 dic 2026) */
+.swgt{margin:16px 0 8px;font-size:.95rem;scroll-margin-top:8px;outline:none}
+.swgs{margin:0 0 10px}
+.armo.swto{grid-template-columns:52px minmax(0,1fr);width:100%}
+.swop small.armz{color:var(--warn,#e8a23a);font-weight:600}
