@@ -18,12 +18,13 @@
    - 2026-12-22d (pedido de Marcos): bici (bici.js) también usa el GPS desde Entreno.
    - 2026-12-22e (aprobado por Marcos en tarjeta el 22 dic): la casilla de salud menciona la copia cifrada en GitHub si sincronizas; coma y sujeto que faltaban en Amigos; fecha de actualización al día.
    - 2026-12-22f (pedido de Marcos): mapa en el GPS (mapa.js): OpenStreetMap recibe la zona que se ve y la IP.
-   - 2026-12-22g (pedido de Marcos): Mis tomas (tomas.js): medicamentos y suplementos que anotas. Solo en el equipo; el aviso no dice el nombre. ===== */
-var LEGAL_V="2026-12-22g",LGK="pvmui:lg";
+   - 2026-12-22g (pedido de Marcos): Mis tomas (tomas.js): medicamentos y suplementos que anotas. Solo en el equipo; el aviso no dice el nombre.
+   - 2026-12-22h (pedido de Marcos): Pausar mi plan (pausa.js): fechas y motivo; enfermedad o lesión es dato de salud. ===== */
+var LEGAL_V="2026-12-22h",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
-  'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades, medicamentos si los anotas y cuestionarios de seguridad) '+
+  'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades, medicamentos si los anotas, el motivo si pausas tu plan y cuestionarios de seguridad) '+
   'solo para armar tu rutina y tu plan de comida, cuidarte y recordarte tus tomas. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Para dibujar el mapa se le piden a OpenStreetMap las imágenes de la zona que ves; puedes quitarlo con «Quitar calles». Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas, los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
   'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
@@ -37,6 +38,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno (correr o bici) y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; el recorrido no se manda a la nube del responsable ni a nadie más. Para mostrar el mapa, tu equipo le pide a OpenStreetMap las imágenes de la zona que se ve (punto 4).</li>'+
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Medicamentos y suplementos que agregas en Mis tomas (opcional): el nombre que escribes, la hora, los días y cuándo los marcaste. Son datos de salud, sensibles. En tu equipo. Si pides aviso, el texto solo dice que tienes una toma, sin el nombre. No se publican en Amigos ni se mandan a la IA.</li>'+
+  '<li>Pausas de tu plan (opcional): las fechas y el motivo que eliges. Si es enfermedad o lesión, es dato de salud, sensible. En tu equipo. No se publica en Amigos ni se manda a la IA.</li>'+
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+

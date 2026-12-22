@@ -2857,3 +2857,14 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .swgs{margin:0 0 10px}
 .armo.swto{grid-template-columns:52px minmax(0,1fr);width:100%}
 .swop small.armz{color:var(--warn,#e8a23a);font-weight:600}
+/* pausar mi plan y zonas que cuido (pausa.js, zonas.js, 22 dic 2026) */
+.pzc{display:grid;gap:12px}.pzc[hidden]{display:none}.pzc p{margin:0}
+.pzh{display:flex;align-items:center;gap:12px}.pzh>div{display:grid;gap:2px;min-width:0}
+.pzh b{font-size:1.1rem}.pzh div span{color:var(--muted);font-size:.85rem}
+.pzi{display:flex;gap:5px;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:var(--surface2);flex:none}
+.pzi i{width:5px;height:18px;border-radius:2px;background:var(--muted)}
+.pzops{grid-template-columns:1fr 1fr;margin:0}.pzops button{flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px}
+.pzops button small{margin:0;min-height:1.2em}.pzops button[aria-pressed="true"]{border-color:var(--gym);background:var(--surface)}
+.zuch{flex-wrap:wrap}
+.zul label{flex:1 1 100%;display:grid;gap:3px;min-width:0;font-size:.78rem;color:var(--muted)}
+.zul select{min-width:0;width:100%;background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:9px 11px;min-height:44px}

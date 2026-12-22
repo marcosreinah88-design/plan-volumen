@@ -33,7 +33,7 @@ function orHoy(){var nx=$("next"),fa=$("falta");if(!nx)return;
   /* la tarjeta del entreno en Tu día: sin el segundo botón Empezar; cerrado y de viaje como enlaces chicos */
   var tl=$("tl");if(!tl)return;tl.querySelectorAll(".gymcard").forEach(function(c){
     var st=c.querySelector("[data-start]");c.classList.toggle("orrep",!!(go&&st));
-    c.querySelectorAll('.gbtns [data-gc="1"],.gbtns [data-vj="abrir"]').forEach(function(b){b.classList.add("orlnk");});});}
+    c.querySelectorAll('.gbtns [data-gc="1"],.gbtns [data-vj="abrir"],.gbtns [data-pz="abrir"]').forEach(function(b){b.classList.add("orlnk");});});}
 /* la tarjeta Lo que sigue también recibe los toques de la sesión corta */
 $("next").addEventListener("click",function(e){var b=e.target.closest('[data-falta="sup"]');if(!b)return;
   setRK(TODAY,"sup");wsel="sup";wtoday=false;wfor=null;toast("Sesión corta lista: 30–40 min y cuenta como entreno");show("entreno");});

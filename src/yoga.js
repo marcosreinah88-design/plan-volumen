@@ -208,12 +208,12 @@ function yoTick(){var g=YG;if(!g)return;var p=g.P[g.i],ms=g.pau?g.left:g.end-Dat
   var r=$("yorel");if(!r)return;var s=Math.ceil(ms/1000),t=(g.prep?YOTR:p.s)*1000;
   r.textContent=Math.floor(s/60)+":"+pad(s%60);$("yofase").textContent=g.pau?"En pausa":g.prep?"Acomódate":"Mantén";$("yobar").style.width=Math.min(100,100-ms/t*100)+"%";}
 /* Hoy sin gym: qué toca, para la ficha de arriba y la fila de la semana */
-function ngDia(d){var P=depHoyPlan(d),dd=sget(dk(d)),H=dd&&dd.dp?Object.keys(dd.dp).filter(function(k){return depM(dd.dp[k])>0;}):[];
+function ngDia(d){var P=pzMia(d)?[]:depHoyPlan(d),dd=sget(dk(d)),H=dd&&dd.dp?Object.keys(dd.dp).filter(function(k){return depM(dd.dp[k])>0;}):[];
   var k=P.length?P[0].k:H[0];return {k:k||"",plan:P.length>0,n:Math.max(P.length,H.length),ok:P.length?P.every(function(x){return H.indexOf(x.k)>=0;}):H.length>0,h:P.length&&P[0].h?hm(mins(P[0].h)):""};}
 /* un día sin gym en números: hechas (h), las que tocaban o las hechas de más (p) y minutos (m) */
 function ngSes(d){var P=depHoyPlan(d).length,v=sget(dk(d)),h=0,m=0;if(v&&v.dp)Object.keys(v.dp).forEach(function(k){var x=depM(v.dp[k]);if(x>0){h++;m+=x;}});return {h:h,p:Math.max(P,h),m:m};}
 /* semana sin gym: sesiones hechas y las que planeaste */
-function ngSemana(mon){var g=0,P=depPlan(),s=0;Object.keys(P).forEach(function(k){s+=P[k].d.length;});for(var i=0;i<7;i++){var v=sget(dk(addD(mon,i)));if(v&&v.dp)Object.keys(v.dp).forEach(function(k){if(depM(v.dp[k])>0)g++;});}return {g:g,goal:s};}
+function ngSemana(mon){var g=0,P=depPlan(),s=0;for(var i=0;i<7;i++){var x=addD(mon,i),v=sget(dk(x));if(!pzMia(x))Object.keys(P).forEach(function(k){if(P[k].d.indexOf(KEYS[x.getDay()])>=0)s++;});if(v&&v.dp)Object.keys(v.dp).forEach(function(k){if(depM(v.dp[k])>0)g++;});}return {g:g,goal:s};}
 (function(){if(typeof document==="undefined")return;var v=$("v-entreno");if(!v)return;
   function re(){renderEntreno();}
   v.addEventListener("click",function(e){var b,t=e.target;
