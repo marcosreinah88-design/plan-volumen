@@ -14,10 +14,14 @@ RSI_DEF.forEach(function(x){CMI[x[0]]=x[1];});
 
 /* ---------- peso ---------- */
 /* en qué zona va tu ritmo: lo = por debajo de la meta, ok = en la meta, hi = más rápido, dn = estás bajando */
-function rsZona(t){if(!t)return null;if(t.kgw<0)return "dn";if(!WMETA)return null;return t.kgw<WMETA[0]?"lo":t.kgw>WMETA[1]?"hi":"ok";}
+function rsZona(t){if(!t)return null;if(!WMETA)return null;if(t.kgw<0&&WDIR==="ganar")return "dn";return t.kgw<WMETA[0]?"lo":t.kgw>WMETA[1]?"hi":"ok";}
 var RSZ={ok:["listo","Vas bien","en la meta"],lo:["igual","Vas lento","menos que la meta"],hi:["rapido","Vas rápido","más que la meta"],dn:["baja","Estás bajando","de peso"]};
+/* las mismas zonas cuando el plan es bajar o mantenerse: lo = pierdes de más, hi = pierdes de menos o subes */
+function rsZT(z,t){if(WDIR==="ganar")return RSZ[z];var b=WDIR==="bajar";
+  return z==="ok"?["listo",b?"Vas bien":"Te mantienes","en la meta"]:z==="lo"?[b?"rapido":"baja",b?"Vas rápido":"Estás bajando",b?"más que la meta":"de peso"]:z==="hi"?(b&&t.kgw<=0?["igual","Vas lento","menos que la meta"]:["rapido","Estás subiendo","de peso"]):null;}
 /* consejo corto (el largo sigue en "Ver gráfica y todos los datos") */
 function rsTip(z){if(z==="lo"||z==="dn")return 'Si sigue así 2 semanas más, come <b>½ taza más</b> de arroz o pasta en la comida.';
+  if(z==="hi"&&wPiso())return WPISOT;
   if(z==="hi")return 'Si sigue así 2 semanas más, come <b>½ taza menos</b> de arroz o pasta en la comida.';return 'Sigue igual. Lo estás haciendo bien.';}
 /* la barra de "qué tan rápido subes": tres zonas iguales (lento, meta, rápido) y una marca con tu ritmo */
 function rsGauge(t){var m0=WMETA[0],m1=WMETA[1],sp=Math.max(m1-m0,0.1),k=t.kgw,pc;
@@ -25,7 +29,7 @@ function rsGauge(t){var m0=WMETA[0],m1=WMETA[1],sp=Math.max(m1-m0,0.1),k=t.kgw,p
   pc=Math.max(4,Math.min(96,pc));var z=rsZona(t);
   return '<div class="rsg" role="img" aria-label="Tu ritmo: '+wSigned(k)+' '+bwU()+' por semana; la meta es de '+wMetaTxt()+'">'+
     '<div class="rsgt"><i class="lo"></i><i class="ok"></i><i class="hi"></i><b class="rsgm '+(z||"")+'" style="left:'+pc.toFixed(1)+'%"><span>'+wSigned(k)+' '+bwU()+'</span></b></div>'+
-    '<div class="rsgl"><span>Lento</span><span>Meta</span><span>Rápido</span></div></div>';}
+    '<div class="rsgl">'+(WDIR==="bajar"?'<span>Rápido</span><span>Meta</span><span>Lento</span>':WDIR==="mantener"?'<span>Bajas</span><span>Meta</span><span>Subes</span>':'<span>Lento</span><span>Meta</span><span>Rápido</span>')+'</div></div>';}
 /* promedio de cada semana (lunes a domingo), las últimas 8 que tienen pesadas */
 function rsSemanas(E){var by={};E.forEach(function(x){var k=iso(mondayOf(x.d));(by[k]=by[k]||[]).push(x);});
   return Object.keys(by).sort().slice(-8).map(function(k){var L=by[k];return {m:fromIso(k),L:L,a:avg(L.map(function(x){return x.kg;}))};});}
@@ -45,7 +49,7 @@ function rsMgHTML(t){var o=mgData(t);if(!o.v||/^(Vas rápido|Poco cambio)$/.test
 function rsPesoHTML(E,last,tr,tec,gr,kp){var z=rsZona(tr),S=rsSemanas(E),h='<div class="fzh">'+cmI("bascula")+'<h3>Tu peso</h3>'+(WMETA?'<span>meta '+wMetaTxt()+'</span>':'')+'</div>';
   var c1='<div class="fzbig rsnow">'+cmI("bascula")+'<span>'+(last&&sameDay(last.d,TODAY)?'Hoy pesas':'Tu peso')+'</span><b>'+(last?bw(last.kg)+'<small> '+bwU()+'</small>':'—')+'</b><em>'+(last?(sameDay(last.d,TODAY)?'pesado hoy':'pesado el '+last.d.getDate()+' '+MES3[last.d.getMonth()]):'todavía no te pesas')+'</em></div>';
   var c2;if(!tr)c2='<div class="fzbig">'+cmI("calendario")+'<span>Tu ritmo</span><b>—</b><em>pésate unas 4 veces y aquí sale</em></div>';
-  else{var q=RSZ[z]||["igual","Tu ritmo",""];c2='<div class="fzbig rsz '+(z||"")+'">'+cmI(q[0])+'<span>'+q[1]+'</span><b>'+wSigned(tr.kgw)+'<small> '+bwU()+'/sem</small></b><em>'+q[2]+'</em></div>';}
+  else{var q=(z&&rsZT(z,tr))||["igual","Tu ritmo",""];c2='<div class="fzbig rsz '+(z||"")+'">'+cmI(q[0])+'<span>'+q[1]+'</span><b>'+wSigned(tr.kgw)+'<small> '+bwU()+'/sem</small></b><em>'+q[2]+'</em></div>';}
   h+='<div class="fztop">'+c1+c2+'</div>';
   if(tr&&WMETA)h+=rsGauge(tr);
   if(tr&&z)h+='<p class="cmnote rstip '+z+'">'+cmI(z==="ok"?"listo":"foco")+'<span>'+rsTip(z)+'</span></p>';
@@ -65,7 +69,7 @@ function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu
   h+='<div class="rstres">'+
     '<div class="rst gym">'+cmI("pesa")+'<span>'+GYT+'</span><b>'+W.ts+'<small>/'+W.tp+'</small></b><em>'+(NOGYM?'sesiones':'series')+'</em>'+rsBar(W.ts,W.tp,"g")+'</div>'+
     '<div class="rst com">'+cmI("plato")+'<span>Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+
-    '<div class="rst agua">'+cmI("gota")+'<span>Agua</span><b>'+fmt1.format(Math.round(W.water/100)/10)+'<small> L</small></b><em>'+(W.upto?'≈ '+fmt1.format(Math.round(W.water/W.upto/100)/10)+' L al día':'')+'</em>'+rsBar(W.water,WGOAL*Math.max(1,W.upto),"a")+'</div></div>';
+    '<div class="rst agua">'+cmI("gota")+'<span>Agua</span><b>'+fmt1.format(Math.round(W.water/100)/10)+'<small> L</small></b><em>'+(W.upto?'≈ '+fmt1.format(Math.round(W.water/W.upto/100)/10)+' L al día':'')+'</em>'+rsBar(W.water,agE()*Math.max(1,W.upto),"a")+'</div></div>';
   var sel=null;W.D.forEach(function(x,i){if(sameDay(x.d,TODAY))sel=i;});if(sel==null)sel=W.D.length-1;
   h+='<div class="rsdays" role="group" aria-label="Cada día de la semana">'+W.D.map(function(x,i){var st=dayStat(x.d),ok=!st.fut&&!st.pre&&st.both&&!st.pz;
     return '<button type="button" class="rsd'+(sameDay(x.d,TODAY)?' hoy':'')+(st.fut?' fut':'')+'" data-rsd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DAYS[x.d.getDay()].n+': '+x.ds+' de '+x.tot+(NOGYM?' sesiones, ':' series, ')+x.m.n+' de '+x.m.of+' comidas">'+
