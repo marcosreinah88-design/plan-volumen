@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ZEA5kSxWyKtecJHkUIzo1I9isv4SieVuNZItZBsoS5w=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-O282wxRmd+YWbN2q+Fc57dyoe+xyF9wPdyCgP5910t0=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -7774,7 +7774,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.22-d9acca";
+var APPV="2026.12.22-673170";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
    la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8184,8 +8184,9 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-19b (pedido de Marcos): Entrenar juntos (juntos.js, supabase/sql/juntos.sql).
    - 2026-12-22a (pedido de Marcos): la app es de cualquier deporte; rutina de yoga (yoga.js): nivel, posturas y zonas que cuidas.
    - 2026-12-22b (pedido de Marcos): plan de correr (correr.js): nivel, lo que buscas y tramos de cada carrera.
-   - 2026-12-22c (pedido de Marcos): natación (natacion.js). El texto quedó general ("en los deportes con plan") para que sirva a los que siguen. ===== */
-var LEGAL_V="2026-12-22c",LGK="pvmui:lg";
+   - 2026-12-22c (pedido de Marcos): natación (natacion.js). El texto quedó general ("en los deportes con plan") para que sirva a los que siguen.
+   - 2026-12-22d (pedido de Marcos): bici (bici.js) también usa el GPS desde Entreno. ===== */
+var LEGAL_V="2026-12-22d",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -8200,7 +8201,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Experiencia entrenando, objetivo, días y minutos, lugar, ejercicios y platillos que no quieres, gustos. No sensibles. En tu equipo.</li>'+
   '<li>Registros diarios: peso, entrenos, comidas, agua, café, medidas, composición corporal y fotos. Peso, medidas y fotos son sensibles. En tu equipo.</li>'+
   '<li>Deportes que anotas: cuál, minutos, qué tan duro fue y, según el deporte, metros, kilómetros, si fue partido y su resultado; en yoga, tu nivel, lo que buscas y las posturas que haces; en los demás deportes con plan (como correr o nadar), tu nivel, lo que buscas, cómo entrenas y el tiempo y la distancia de cada tramo. No sensibles (las zonas del cuerpo que cuidas y el embarazo sí lo son y se usan para no darte posturas que las carguen). En tu equipo.</li>'+
-  '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno → Correr y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; no se manda a la nube del responsable ni a nadie más.</li>'+
+  '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno (correr o bici) y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; no se manda a la nube del responsable ni a nadie más.</li>'+
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
@@ -8625,7 +8626,7 @@ function bvDepHTML(){var L=[["gym","Gym","🏋️"]].concat(DEPL()),n=Object.key
     '<button type="button" class="chip" data-bvdep="ning" aria-pressed="'+bvR.ning+'"><span class="bvck">'+bvIc("ok")+'</span><span class="bvot">Ninguno por ahora</span></button></div>',
     n>=8?"Puedes tener hasta 8, además del gym.":"Puedes marcar varios.");}
 /* deportes que se entrenan por tramos (series.js): su pregunta de nivel, sus sesiones listas y cómo se guarda lo armado */
-function bvSer(k){return k==="cor"?{q:"¿Cuánto corres hoy?",f:"Elige cuánto corres hoy.",N:CONV,L:coListas,mia:coPonMia,de:"correr"}:k==="nat"?{q:"¿Cuánto nadas hoy?",f:"Elige cuánto nadas hoy.",N:NANV,L:naListas,mia:naPonMia,de:"natación"}:eqEs(k)?{q:"¿Cuánto juegas "+depNom(k).toLowerCase()+"?",f:"Elige cuánto juegas "+depNom(k).toLowerCase()+".",N:EQNV,L:function(){return eqListas(k);},mia:eqPonMia(k),de:depNom(k).toLowerCase()}:null;}
+function bvSer(k){return k==="cor"?{q:"¿Cuánto corres hoy?",f:"Elige cuánto corres hoy.",N:CONV,L:coListas,mia:coPonMia,de:"correr"}:k==="nat"?{q:"¿Cuánto nadas hoy?",f:"Elige cuánto nadas hoy.",N:NANV,L:naListas,mia:naPonMia,de:"natación"}:k==="bic"?{q:"¿Cuánto andas en bici hoy?",f:"Elige cuánto andas en bici hoy.",N:BINV,L:biListas,mia:biPonMia,de:"bici"}:eqEs(k)?{q:"¿Cuánto juegas "+depNom(k).toLowerCase()+"?",f:"Elige cuánto juegas "+depNom(k).toLowerCase()+".",N:EQNV,L:function(){return eqListas(k);},mia:eqPonMia(k),de:depNom(k).toLowerCase()}:null;}
 /* tarjeta para armar a mano la rutina de gym, yoga (armar.js) o un deporte por tramos (series.js) */
 function bvArmSec(t){var B=bvSer(t);if(B){var M=bvR.deps[t].mia||{},Q=DEP_DIAS.filter(function(q){return M[q];});
     return bvSec("Tus sesiones de "+B.de,(Q.length?'<ul class="bvdays">'+Q.map(function(k){return '<li><span class="bvdd">'+DEP_COR[k]+'</span><span class="bvdx"><b>'+esc(M[k].t||depNom(t))+'</b><small>'+serTam(t,M[k])+'</small></span></li>';}).join("")+'</ul>':'<p class="bvhint">Escoge tus días y arma cada sesión, o parte de una lista.</p>')+
@@ -8658,7 +8659,7 @@ function bvDepClic(t){var b=t.closest("[data-bvdep]"),k,D=bvR.deps;
   if(b){k=b.dataset.bvdep;
     if(k==="ning"){bvR.ning=!bvR.ning;if(bvR.ning){bvR.gym=false;bvR.deps={};}}
     else if(k==="gym"){bvR.gym=bvR.gym!==true;bvR.ning=false;}
-    else if(D[k])delete D[k];else if(Object.keys(D).length<8){D[k]={d:[],min:k==="yog"?30:k==="cor"||k==="nat"?45:60,h:""};bvR.ning=false;}
+    else if(D[k])delete D[k];else if(Object.keys(D).length<8){D[k]={d:[],min:k==="yog"?30:k==="cor"||k==="nat"||k==="bic"?45:60,h:""};bvR.ning=false;}
     bvKeep();return true;}
   if((b=t.closest("[data-bvdd]"))){var q=b.dataset.bvdd.split("|"),p=D[q[0]];if(p){var i=p.d.indexOf(q[1]);if(i>=0)p.d.splice(i,1);else p.d.push(q[1]);p.d=DEP_DIAS.filter(function(x){return p.d.indexOf(x)>=0;});}bvKeep();return true;}
   if((b=t.closest("[data-bvcov]"))){var nq=b.dataset.bvcov.split("|");if(D[nq[0]])coNivel(D[nq[0]],+nq[1]);bvKeep();return true;}
@@ -9306,7 +9307,7 @@ function depYo(){return typeof yoSanPlan==="function"?{plan:yoSanPlan,ses:yoSanS
 function depCo(){return typeof coSanPlan==="function"?{plan:coSanPlan,ses:coSanSes,tx:coResumen}:(function(c){return {plan:c.coSanPlan,ses:c.coSanSes,tx:c.coResumen};})(require("./correr.js"));}
 function depNa(){return typeof naSanPlan==="function"?naSanPlan:require("./natacion.js").naSanPlan;}
 /* deportes con rutina propia en Entreno (pestaña, guía y editor) */
-function depRuts(){return ["yog","cor","nat","fut","bas","vol"];}
+function depRuts(){return ["yog","cor","nat","bic","fut","bas","vol"];}
 function depRut(k){return depRuts().indexOf(k)>=0;}
 function depMinOk(v,a,b){return typeof v==="number"&&v===Math.floor(v)&&v>=a&&v<=b;}
 /* plan limpio: solo deportes de la lista, días válidos sin repetir y en orden, 10–300 min, hora HH:MM o vacía */
@@ -9314,14 +9315,14 @@ function depSanPlan(p){if(p==null||typeof p!=="object"||Array.isArray(p))return 
   Object.keys(p).forEach(function(k){var x=p[k];if(n>=8||!depDe(k)||x==null||typeof x!=="object"||Array.isArray(x))return;
     var d=Array.isArray(x.d)?["lun","mar","mie","jue","vie","sab","dom"].filter(function(q){return x.d.indexOf(q)>=0;}):[];
     var h=typeof x.h==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.h)?x.h:"";
-    o[k]={d:d,min:depMinOk(x.min,10,300)?x.min:60,h:h};if(k==="yog")depYo().plan(x,o[k]);if(k==="cor")depCo().plan(x,o[k]);if(k==="nat")depNa()(x,o[k]);if(depTipo(k)==="equipo")(typeof eqSanPlan==="function"?eqSanPlan:require("./equipo.js").eqSanPlan)(x,o[k],k);n++;});
+    o[k]={d:d,min:depMinOk(x.min,10,300)?x.min:60,h:h};if(k==="yog")depYo().plan(x,o[k]);if(k==="cor")depCo().plan(x,o[k]);if(k==="nat")depNa()(x,o[k]);if(k==="bic")(typeof biSanPlan==="function"?biSanPlan:require("./bici.js").biSanPlan)(x,o[k]);if(depTipo(k)==="equipo")(typeof eqSanPlan==="function"?eqSanPlan:require("./equipo.js").eqSanPlan)(x,o[k],k);n++;});
   return o;}
 /* una sesión limpia: {m minutos 0–600 (0 = quitado), e esfuerzo 1–10, mt metros, km, ti "par"|"ent", r "g"|"p"|"e", g goles/puntos, sg/sp sets}.
    Un número solo (formato del primer día) vale como minutos. Lo que no es de ese deporte se quita. */
 function depSanSes(k,v){if(typeof v==="number")v={m:v};if(v==null||typeof v!=="object"||Array.isArray(v)||!depMinOk(v.m,0,600))return null;
   var t=depTipo(k),o={m:v.m};if(depMinOk(v.e,1,10))o.e=v.e;
   if(k==="yog")depYo().ses(v,o);   /* posturas hechas (yoga.js) */
-  if(k==="cor"||k==="nat"||t==="equipo")depCo().ses(v,o,k);   /* tramos de la guía (correr.js) */
+  if(k==="cor"||k==="nat"||k==="bic"||t==="equipo")depCo().ses(v,o,k);   /* tramos de la guía (correr.js) */
   if(t==="agua"&&depMinOk(v.mt,25,20000))o.mt=v.mt;
   if(t==="dist"&&typeof v.km==="number"&&isFinite(v.km)&&v.km>=0.1&&v.km<=300)o.km=Math.round(v.km*100)/100;
   if(t==="dist"&&v.rt&&typeof gpsSanRt==="function"){var rt=gpsSanRt(v.rt);if(rt)o.rt=rt;}   /* recorrido del GPS (gps.js) */
@@ -9346,7 +9347,7 @@ function depResumen(k,v){var t=depTipo(k),p=[];if(!v||!v.m)return "";
   if(v.ti==="ent")p.push(t==="raqueta"?"práctica":"entreno");
   if(v.ti==="par"){var q="partido";if(v.r)q+=", "+({g:"ganaste",p:"perdiste",e:"empate"})[v.r];if(v.sg!=null||v.sp!=null)q+=", sets "+(v.sg||0)+"-"+(v.sp||0);p.push(q);if(v.g)p.push(v.g+" "+(v.g===1?(k==="fut"?"gol":"punto"):depPts(k)));}
   if(k==="yog"&&v.ys)p.push(depYo().tx(v));
-  if(k==="cor"&&v.tr)p.push(depCo().tx(v));
+  if((k==="cor"||k==="bic")&&v.tr)p.push(depCo().tx(v));
   if(v.e)p.push("esfuerzo "+v.e);return p.join(" · ");}
 function depPlan(){var C=typeof sget==="function"?sget("cfg"):null;return (C&&depSanPlan(C.dep))||{};}
 /* lo planeado para la fecha d (clave del día de la semana) */
@@ -9631,7 +9632,7 @@ function yoEntreno(){var v=$("v-entreno"),sw=$("entsw"),bx=$("yogav"),de=$("depe
     bx.innerHTML='<div class="sec-h"><h2>'+(n?"Tu deporte de hoy":"Tus deportes")+'</h2></div>'+(n?'':'<p class="small muted">Todavía no eliges deporte. Ponlo en el engrane de abajo, o toca el que hiciste para anotarlo.</p>')+
       (NOGYM&&!bvPendOn()?'<p class="small muted">¿También quieres rutina de gym? <button type="button" class="lnk" data-bvre="1">Actualizar mi plan</button></p>':'');
     renderDep();return true;}
-  if(t!=="yog"){bx.innerHTML=t==="cor"?coHTML():t==="nat"?naHTML():eqHTML(t);return true;}
+  if(t!=="yog"){bx.innerHTML=t==="cor"?coHTML():t==="nat"?naHTML():t==="bic"?biHTML():eqHTML(t);return true;}
   bx.innerHTML=yoHTML();yoTick();return true;}
 function yoHTML(){var c=yoCfg();
   if(c.emb)return '<div class="card norut"><h2>Yoga en embarazo</h2><p>Esta rutina no está hecha para el embarazo: tiene posturas boca arriba y boca abajo. Pregúntale a tu médico y busca una clase de yoga prenatal.</p><p class="small muted">Tu clase la puedes anotar en Hoy, en Deportes.</p><button type="button" class="btn ghost sm" data-yo="noemb">No estoy en embarazo</button></div>';
@@ -9736,7 +9737,7 @@ if(typeof module!=="undefined")module.exports={YOP:YOP,YOFO:YOFO,YOZN:YOZN,YOTR:
    - serSan* limpian lo guardado; son funciones sin var de este archivo porque sanDoc las llama al arrancar.
    - serPasos() la abre en tramos seguidos; serAvanza() es el reloj de la guía (gps.js lo llama cada segundo y con cada punto).
    - Editor a mano (SER): días, tramos, repeticiones, copiar día y sesiones listas. Mismo aspecto que armar.js.
-   Pruebas: node tests/correr.test.js y node tests/natacion.test.js ===== */
+   Pruebas: node tests/correr.test.js, node tests/bici.test.js y node tests/natacion.test.js ===== */
 /* tipos de tramo por deporte: nombre, qué tan duro (1–4, altura y color del dibujo), cómo se siente, metros por segundo para estimar */
 function serTipos(k){return k==="cor"?{
   cal:["Calentar",1,"Camina rápido o trota muy suave.",1.8],
@@ -9751,7 +9752,13 @@ function serTipos(k){return k==="cor"?{
   rit:["A ritmo",3,"Al llegar solo te salen frases cortas. Todos al mismo paso.",.66],
   fue:["Fuerte",4,"Lo más rápido que puedas sin perder la técnica.",.75],
   des:["Descanso",0,"En la orilla, respira tranquilo.",0],
-  enf:["Soltar",1,"Muy suave para terminar.",.5]}:serEq(k)?eqTi()(k):null;}
+  enf:["Soltar",1,"Muy suave para terminar.",.5]}:k==="bic"?{
+  cal:["Calentar",1,"Pedalea ligero y sube poco a poco.",4.5],
+  sua:["Suave",2,"Puedes platicar con frases completas.",5.5],
+  rit:["A ritmo",3,"Solo te salen frases cortas. Algo duro, pero lo aguantas.",6.7],
+  sub:["Subida",3,"En una cuesta o con más resistencia. Usa un cambio que no te trabe las piernas.",3.3],
+  fue:["Fuerte",4,"Solo te salen una o dos palabras.",7.8],
+  enf:["Enfriar",1,"Pedalea ligero hasta respirar tranquilo.",4.2]}:serEq(k)?eqTi()(k):null;}
 /* fútbol, básquet y voleibol: cada ejercicio es un tipo de tramo, siempre en segundos (equipo.js) */
 function serEq(k){return k==="fut"||k==="bas"||k==="vol";}
 function eqTi(){return typeof eqTipos==="function"?eqTipos:require("./equipo.js").eqTipos;}
@@ -9815,7 +9822,7 @@ function serLista(k,S){var T=serTipos(k),u="",ti=function(q){if(!serEq(k))return
   return '<ul class="serl">'+S.b.map(function(q){return ti(q)+(Array.isArray(q[1])?q[0]===1?ds(q).map(function(p){return serPasoHTML(k,p);}).join("")+(ds(q).length<q[1].length?'<li class="serd">Descansa '+serCant(q[1][1][1],"s")+' entre cada uno.</li>':''):'<li class="serg"><span class="serx">Repite '+q[0]+(q[0]===1?' vez':' veces')+(ds(q).length<q[1].length?' · descansa '+serCant(q[1][1][1],"s")+' entre '+(ds(q).length>1?'ejercicios':'cada una'):'')+'</span><ul class="serl">'+ds(q).map(function(p){return serPasoHTML(k,p);}).join("")+'</ul></li>':serPasoHTML(k,q));}).join("")+'</ul>';}
 
 /* ===== editor a mano ===== */
-var SER=null,SERQN={s:[5,10,15,20,30,40,45,60,75,90,120,150,180,240,300,600,900,1200,1800,2700,3600],m:[25,50,75,100,150,200,250,300,400,500,600,800,1000,1500,2000,3000]},SERQ={s:[15,30,45,60,90,120,150,180,240,300,360,480,600,720,900,1200,1500,1800,2100,2400,2700,3000,3600,4500,5400,7200],m:[50,100,200,300,400,500,600,800,1000,1200,1600,2000,3000,4000,5000,6000,8000,10000,12000,15000,21000]};
+var SER=null,SERQB={s:[15,30,45,60,90,120,180,240,300,360,480,600,720,900,1200,1500,1800,2400,2700,3000,3600,4800,5400,7200,9000,10800],m:[200,500,1000,2000,3000,4000,5000,8000,10000,15000,20000,25000,30000,40000,50000]},SERQN={s:[5,10,15,20,30,40,45,60,75,90,120,150,180,240,300,600,900,1200,1800,2700,3600],m:[25,50,75,100,150,200,250,300,400,500,600,800,1000,1500,2000,3000]},SERQ={s:[15,30,45,60,90,120,150,180,240,300,360,480,600,720,900,1200,1500,1800,2100,2400,2700,3000,3600,4500,5400,7200],m:[50,100,200,300,400,500,600,800,1000,1200,1600,2000,3000,4000,5000,6000,8000,10000,12000,15000,21000]};
 function serEl(){var d=$("sere");if(d)return d;d=document.createElement("div");d.id="sere";d.className="bv arm";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Armar mis sesiones");
   document.body.appendChild(d);d.addEventListener("click",serClic);d.addEventListener("change",serCambio);d.addEventListener("input",function(e){if(SER&&e.target.dataset.sert&&SER.D[SER.dia])SER.D[SER.dia].t=armTx(e.target.value,30);});return d;}
 /* o = {k deporte, tt título, D días, L sesiones listas [{t,b}], dia, fin:function(D)} */
@@ -9827,7 +9834,7 @@ function serPinta(arriba){var d=serEl(),y=arriba?0:d.scrollTop;d.innerHTML='<div
 function serDiaTx(){var A=SER,x=A.D[A.dia];return x&&x.b.length?serTam(A.k,x):"Día libre";}
 function serPasoEd(k,p,nom){var T=serTipos(k),E=p[0]==="des"?null:serEst(k);
   function opt(L){return L.map(function(q){return '<option value="'+q+'"'+(q===p[0]?' selected':'')+'>'+T[q][0].replace("Correr suave","Suave")+'</option>';}).join("");}
-  function op(u,t){var L=(k==="nat"||serEq(k)?SERQN:SERQ)[u].slice();if(p[2]===u&&L.indexOf(p[1])<0){L.push(p[1]);L.sort(function(a,b){return a-b;});}return '<optgroup label="'+t+'">'+L.map(function(v){return '<option value="'+v+u+'"'+(p[2]===u&&p[1]===v?' selected':'')+'>'+serCant(v,u,k)+'</option>';}).join("")+'</optgroup>';}
+  function op(u,t){var L=(k==="nat"||serEq(k)?SERQN:k==="bic"?SERQB:SERQ)[u].slice();if(p[2]===u&&L.indexOf(p[1])<0){L.push(p[1]);L.sort(function(a,b){return a-b;});}return '<optgroup label="'+t+'">'+L.map(function(v){return '<option value="'+v+u+'"'+(p[2]===u&&p[1]===v?' selected':'')+'>'+serCant(v,u,k)+'</option>';}).join("")+'</optgroup>';}
   return '<span class="serp sn'+T[p[0]][1]+'"></span><select'+(serEq(k)?' class="eqs"':'')+' data-serk="1" aria-label="Qué haces en '+nom+'">'+(serEq(k)?["cal","pre","rap","bal","fis","fin",""].map(function(b){var L=Object.keys(T).filter(function(q){return T[q][4]===b;});return b?'<optgroup label="'+eqBlo(b)+'">'+opt(L)+'</optgroup>':opt(L);}).join(""):opt(Object.keys(T)))+'</select>'+
     '<select data-serv="1" aria-label="Cuánto en '+nom+'">'+(k==="nat"?(p[0]==="des"?"":op("m","Distancia"))+op("s","Tiempo"):serEq(k)?op("s","Tiempo"):op("s","Tiempo")+op("m","Distancia"))+'</select>'+
     (E?'<select class="serest" data-sere="1" aria-label="Estilo en '+nom+'"><option value="">Sin estilo</option>'+Object.keys(E).map(function(q){return '<option value="'+q+'"'+(q===p[3]?' selected':'')+'>'+E[q]+'</option>';}).join("")+'</select>':'');}
@@ -10181,6 +10188,137 @@ function naEdita(){var c=naCfg(),D={};if(c.mia)D=c.mia;else if(c.nv&&!c.arm)c.d.
   document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-nat]")){YOT="nat";NAD=sameDay(mondayOf(selDay),mondayOf(TODAY))?selDay:TODAY;show("entreno");}});
 })();
 if(typeof module!=="undefined")module.exports={NANV:NANV,NAW:NAW,naRt:naRt,naSanPlan:naSanPlan,genNatacion:genNatacion,naListas:naListas};
+
+/* ===== bici (cuarto del orden aprobado por Marcos el 21 dic 2026: "usa casi lo mismo que correr").
+   Funciona igual que correr.js y usa sus piezas (coSemana, coSet, coReg…) y las de series.js (formato, dibujo, editor, reloj).
+   - Plan: cfg.dep.bic = {d,min,h, nv nivel 0–2, fo "cal" tranquilo | "mej" mejorar, lu "c" calle | "f" bici fija, ini lunes en que empezó,
+     s0 semana inicial, mia sesiones propias, arm, emb}.
+   - Registro: dp.bic = {m,e,km,rt recorrido, tr:[[tipo,segundos,metros],…], bt cuántos eran}.
+   - Guía: la pantalla del GPS (gps.js); en bici fija va sin GPS y los km se ponen al terminar.
+   Reglas de genBici (sin IA y sin azar):
+   - De cero: 8 semanas, de 20 a 45 min suaves. En 13 estudios de bici fija lo común fueron 2–3 días de 45–60 min y la capacidad aeróbica
+     subió en los 6 que la midieron, pero la evidencia es de muy baja calidad (Chavarrias 2019, Medicina 55(8):452). La tabla y
+     subir 15 % o menos por semana son elecciones prácticas: no encontramos un tope probado en bici, y el 10 % de correr no se copia aquí.
+   - Ya anda en bici: casi todo suave y, con 2 días o más y meta "mejorar", un día fuerte (dos con 5 días o más y nivel 2). Lo fuerte
+     queda en un cuarto del tiempo o menos. Entre repartos de intensidad no hubo diferencia en contrarreloj (Oliveira 2024, 17 estudios, 437 personas).
+   - Series de 4 × 8 min: en 35 ciclistas recreativos entrenados, 7 semanas, 4 × 8 min subió el VO2pico 11.4 %; 4 × 4 min 5.5 %, 4 × 16 min 5.6 %
+     y solo suave 4.2 % (Seiler 2013, Scand J Med Sci Sports). El descanso de 3 min y hacer menos series cuando no hay tiempo: prácticos.
+   - Series cortas de 30 s fuerte y 15 s suave, 13 seguidas y hasta 3 bloques con 3 min: +8.7 % de VO2máx contra +2.6 % con 4 × 5 min en
+     16 ciclistas que compiten (Rønnestad 2015). Solo nivel 2 y solo en bici fija: en la calle no se puede ver el reloj cada 15 s sin riesgo.
+   - Ciclo de 4 semanas (85, 92, 100 y 75 %): elección práctica, igual que en correr.
+   - Cadencia: la que te acomode; no hay evidencia fuerte a favor de pedalear lento a propósito (Hansen y Rønnestad 2017, 7 estudios).
+   - Rodilla: los estudios de posición y dolor son pocos, transversales y de certeza baja (Bini y Flores Bini 2018), por eso no se promete que
+     mover el asiento lo evite. Casco: 48 % menos lesiones de cabeza y 60 % menos graves (Høye 2018, 55 estudios).
+   - Primera clase de spinning: hay casos de daño muscular grave (rabdomiólisis) en quien va por primera vez (serie de 5 en Singapur, PMC8276198).
+   - Embarazo: no se da este plan; lo dice su médico.
+   Pruebas: node tests/bici.test.js ===== */
+var BINV=["Empiezo de cero o hace mucho que no ando","Aguanto 45 min seguidos","Ando en bici 3 o más veces por semana"],BIFO={cal:"Andar tranquilo",mej:"Mejorar mi condición"},BILU={c:"En la calle",f:"En bici fija"};
+/* minutos de cada semana del plan de cero */
+var BIW=[20,22,25,28,32,36,40,45];
+/* limpieza del plan; sin var de este archivo (sanDoc corre antes) */
+function biSanPlan(x,o){if([0,1,2].indexOf(x.nv)>=0)o.nv=x.nv;if(x.fo==="cal"||x.fo==="mej")o.fo=x.fo;if(x.lu==="c"||x.lu==="f")o.lu=x.lu;
+  if(typeof x.ini==="string"&&/^20\d\d-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(x.ini))o.ini=x.ini;
+  if(typeof x.s0==="number"&&x.s0===Math.floor(x.s0)&&x.s0>0&&x.s0<=7)o.s0=x.s0;
+  if(x.mia){var M=(typeof serSanMia==="function"?serSanMia:require("./series.js").serSanMia)("bic",x.mia);if(M)o.mia=M;}
+  if(x.arm===1&&!o.mia)o.arm=1;if(x.emb===1)o.emb=1;return o;}
+/* o = {nv,fo,lu,min, n días por semana, i cuál de la semana (0…), sem semana (0…)} → {t,b} */
+function genBici(o){var nv=[0,1,2].indexOf(o.nv)>=0?o.nv:0,n=Math.max(1,Math.min(7,o.n||1)),i=Math.max(0,Math.min(n-1,o.i||0)),sem=Math.max(0,o.sem||0),M=Math.max(20,Math.min(180,o.min||45));
+  function suave(m,t){return {t:t,b:[["cal",300,"s"],["sua",(m-10)*60,"s"],["enf",300,"s"]]};}
+  if(nv===0){
+    /* máximo 3 días de la tabla; los demás, 20 min */
+    if(n>3&&(n===4?[0,2,3]:n===7?[0,3,6]:[0,2,4]).indexOf(i)<0)return suave(20,"Paseo corto");
+    return suave(Math.min(M,BIW[Math.min(7,sem)]),"Paseo suave");}
+  var c=sem%4,S=Math.max(20,Math.round(M*[.85,.92,1,.75][c])),mej=o.fo!=="cal"&&c!==3,dos=nv===2&&n>=5;
+  var libre=(S-15)*60,tope=(S+S*.8*(n-1))*60*.25/(dos?2:1);   /* 10 min de calentar y 5 de enfriar; tope = segundos fuertes que caben en este día */
+  function con(t,g,usa){var so=Math.floor((libre-usa)/60)*60,b=[["cal",600,"s"]];if(so>=180)b.push(["sua",so,"s"]);return {t:t,b:b.concat(g,[["enf",so>=180?300+Math.round((libre-usa-so)/60)*60:300+Math.floor((libre-usa)/60)*60,"s"]])};}
+  function series(){var r;
+    if(nv===2&&o.lu==="f"&&c===1){r=Math.min(3,Math.floor((libre+180)/765),Math.floor(tope/390));if(r>=1){var g=[];for(var j=0;j<r;j++){if(j)g.push(["sua",180,"s"]);g.push([13,[["fue",30,"s"],["sua",15,"s"]]]);}return con("Series cortas",g,r*585+(r-1)*180);}}
+    var L=(nv===2?[[480,180,4,2]]:[]).concat([[240,180,4,2],[120,120,6,2]]);
+    for(var k=0;k<L.length;k++){var u=L[k];r=Math.min(u[2],Math.floor(libre/(u[0]+u[1])),Math.floor(tope/u[0]));if(r>=u[3])return con("Series de "+u[0]/60+" min",[[r,[["fue",u[0],"s"],["sua",u[1],"s"]]]],r*(u[0]+u[1]));}
+    return null;}
+  function ritmo(){var m=Math.min(nv===2?15:10,Math.floor((libre/60-4)/2),Math.floor(tope/120));if(m<4)return null;return con("A ritmo",[[2,[["rit",m*60,"s"],["sua",120,"s"]]]],(m*2+4)*60);}
+  var q=null,cor=nv===2&&o.lu==="f";   /* en bici fija la semana 2 lleva series cortas */
+  if(mej&&n>=2){if(i===(n===2?0:1))q=c===1&&!cor?ritmo():series();else if(i===3&&dos)q=c===1&&!cor?series():ritmo();}
+  if(q)return q;
+  return n>1&&i===n-1?suave(S,"Larga y suave"):suave(Math.max(20,Math.round(S*.8)),"Suave");}
+/* sesiones listas para el editor */
+function biListas(){var c=["cal",600,"s"],e=["enf",300,"s"],s=[13,[["fue",30,"s"],["sua",15,"s"]]],d=["sua",180,"s"];
+  return [{t:"Suave 30",b:[["cal",300,"s"],["sua",1200,"s"],["enf",300,"s"]]},{t:"Series 4 × 4",b:[c,[4,[["fue",240,"s"],["sua",180,"s"]]],e]},{t:"Series 4 × 8",b:[c,[4,[["fue",480,"s"],["sua",180,"s"]]],e]},
+  {t:"Cortas 30 y 15 s",b:[c,s,d,s,d,s,e]},{t:"A ritmo",b:[c,[2,[["rit",720,"s"],["sua",180,"s"]]],e]},{t:"Subidas",b:[c,[5,[["sub",180,"s"],["sua",180,"s"]]],e]},
+  {t:"20 km suaves",b:[["cal",300,"s"],["sua",20000,"m"],["enf",300,"s"]]},{t:"Larga 90",b:[["cal",300,"s"],["sua",4800,"s"],["enf",300,"s"]]}];}
+
+/* ===== pantalla ===== */
+var BID=null,BIAP=false;
+function biCfg(){var p=depPlan().bic||{d:[],min:45,h:""};return {d:p.d,min:p.min,h:p.h,nv:p.nv,fo:p.fo||"mej",lu:p.lu||"c",ini:p.ini||"",s0:p.s0||0,mia:p.mia||null,arm:p.arm,emb:p.emb};}
+function biSem(c){return c.ini?coSemana(c.s0,mondayOf(fromIso(c.ini)),mondayOf(TODAY),coHechas("bic"),c.d.length):c.s0;}
+function biDia(){var d=BID||TODAY;if(ddiff(mondayOf(d),mondayOf(TODAY))!==0)d=BID=TODAY;return d;}
+function biGen(c,n,i){return genBici({nv:c.nv,fo:c.fo,lu:c.lu,min:c.min,n:n,i:i,sem:biSem(c)});}
+/* sesión de una fecha: la de ese día o, si sales otro día, la primera de la semana que no has hecho */
+function biSes(d){var c=biCfg(),K=c.mia?DEP_DIAS.filter(function(q){return c.mia[q];}):c.d,i=K.indexOf(KEYS[d.getDay()]),mon=mondayOf(d);
+  if(i<0){i=0;for(var j=0;j<K.length;j++){if(!(coReg(addD(mon,DEP_DIAS.indexOf(K[j])),"bic").m>0)){i=j;break;}}}
+  return c.mia?c.mia[K[i]]:biGen(c,Math.max(1,K.length),i);}
+function biChip(a,v,t,on){return '<button type="button" class="chip" data-bia="'+a+'|'+v+'" aria-pressed="'+on+'">'+t+'</button>';}
+function biHTML(){var c=biCfg();
+  if(c.emb)return '<div class="card norut"><h2>Bici en embarazo</h2><p>Este plan no está hecho para el embarazo. Muchas veces se puede usar bici fija, y en la calle hay riesgo de caerte. Pregúntale primero a tu médico.</p><p class="small muted">Lo que hagas lo puedes anotar en Hoy, en Deportes.</p><button type="button" class="btn ghost sm" data-bi="noemb">Mi médico me dijo que sí, o no estoy en embarazo</button></div>';
+  if(c.arm)return '<div class="card norut"><h2>Arma tus sesiones de bici</h2><p>Elige tus días y arma cada sesión: calentar, suave, fuerte, subidas y repetir. También puedes partir de una lista.</p><button type="button" class="btn pri" data-bi="editar">Armar mis sesiones</button><button type="button" class="btn ghost" data-bi="app">Que la app las arme</button></div>';
+  if(c.nv==null&&!c.mia)return '<div class="card norut"><h2>¿Cuánto andas en bici hoy?</h2><p>Con esto la app te arma un plan. Lo puedes cambiar después.</p><div class="conv">'+BINV.map(function(t,i){return '<button type="button" class="btn ghost" data-bia="nv|'+i+'">'+t+'</button>';}).join("")+'</div><button type="button" class="lnk" data-bi="editar">Prefiero armar mis sesiones</button></div>';
+  if(!c.mia&&!c.d.length)return '<div class="card norut"><h2>¿Qué días vas a andar en bici?</h2><p>'+(c.nv===0?'Para empezar, 2 o 3 días está bien.':'Elige tus días y cuánto tiempo tienes.')+'</p><button type="button" class="btn pri" data-dep="abrir">Elegir días</button></div>';
+  var d=biDia(),S=biSes(d),r=coReg(d,"bic"),fut=ddiff(d,TODAY)>0,hoy=sameDay(d,TODAY),mon=mondayOf(TODAY),K=c.d,q=KEYS[d.getDay()],h="",L=coHechas("bic");
+  var D=[0,1,2,3,4,5,6].map(function(i){return addD(mon,i);}).filter(function(x){return K.indexOf(KEYS[x.getDay()])>=0||sameDay(x,TODAY)||coReg(x,"bic").m>0;});
+  h+='<div class="chips" aria-label="Día de bici">'+D.map(function(x){return '<button type="button" class="chip" data-bid="'+iso(x)+'" aria-pressed="'+sameDay(x,d)+'" style="--cc:var(--ok)"><i></i>'+DAYS[x.getDay()].s+' '+x.getDate()+(sameDay(x,TODAY)?' · hoy':'')+(coReg(x,"bic").m>0?' ✓':'')+'</button>';}).join("")+'</div>';
+  var sem=c.mia?0:biSem(c),ant=Object.keys(L).sort().reverse().filter(function(k){return k<iso(d);})[0];
+  h+='<div class="wo-head" style="--dc:var(--ok)"><div class="tt"><div style="display:grid;gap:6px"><span class="eyebrow">'+DAYS[d.getDay()].n+(c.h&&K.indexOf(q)>=0?' · '+hm(mins(c.h)):'')+(c.mia?'':c.nv===0?' · semana '+Math.min(8,sem+1)+' de 8':' · semana '+(sem%4+1)+' de 4')+'</span><h1>'+esc(S.t||"Bici")+'</h1></div></div>'+
+    '<p class="wostat"><span class="stat"><b>≈'+serMin("bic",S)+'</b> min</span><span>'+(c.mia?'tu rutina':BIFO[c.nv===0?"cal":c.fo].toLowerCase())+'</span></p>'+serBarras("bic",S)+
+    (K.length&&K.indexOf(q)<0&&!(r.m>0)?'<p class="note info">Hoy no te toca. Si sales, se guarda hoy.</p>':'')+
+    (ant?'<p class="small muted">La vez pasada ('+fmtD(ant)+'): '+[depMinTx(L[ant].m),depResumen("bic",L[ant])].filter(Boolean).join(" · ")+'</p>':'')+'</div>';
+  if(!c.mia&&c.nv===0&&sem>=8)h+='<div class="card norut"><h2>Terminaste las 8 semanas</h2><p>Ya puedes pasar al siguiente nivel.</p><button type="button" class="btn pri" data-bia="nv|1">Pasar a «'+BINV[1]+'»</button></div>';
+  if(r.m>0)h+=biFinHTML(r);
+  else if(hoy){var f=c.lu==="f";h+='<button type="button" class="btn pri yogo" data-bi="'+(f?'fija':'gps')+'">'+ic("play")+(f?'Empezar en bici fija':'Empezar con guía y GPS')+'</button><div class="yobt"><button type="button" class="btn ghost" data-bi="'+(f?'gps':'fija')+'">'+(f?'En la calle':'En bici fija')+'</button><button type="button" class="btn ghost" data-bi="ya">Ya la hice</button></div>';}
+  else if(!fut)h+='<button type="button" class="btn ghost" data-bi="ya">Ya la hice</button>';
+  if(fut)h+='<p class="note info">Vista previa: se anota cuando llegue el día.</p>';
+  h+='<div class="card">'+serLista("bic",S)+'</div>'+biAjHTML(c,sem);
+  var z=coZonas(["rod","lum","mun"]);
+  h+=more("biseg","Antes de empezar",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return {rod:"la rodilla",lum:"la espalda baja",mun:"la muñeca"}[x];}).join(" y ")+': pregúntale a tu médico o fisioterapeuta antes de seguir el plan. ':'')+'En la calle usa casco y luces, y haz lo fuerte en un lugar sin cruces. No mires la pantalla mientras avanzas: la voz te dice cada cambio. Pedalea a la velocidad que te acomode. Si es tu primera clase de spinning, baja la intensidad: hay casos de daño muscular serio en quien va por primera vez. Si después tienes mucho dolor o debilidad en las piernas, o la orina oscura, ve a urgencias. Con dolor en el pecho, mareo o falta de aire rara, para y busca ayuda médica.</p>')+
+    more("biev","De dónde sale este plan",'<p class="small muted">En 35 ciclistas recreativos entrenados, las series de 4 × 8 min mejoraron más la capacidad aeróbica que las de 4 × 4, las de 4 × 16 o andar solo suave (Seiler 2013). Las series cortas de 30 s fuerte y 15 s suave ganaron a las de 5 min en 16 ciclistas que compiten (Rønnestad 2015); son pocos, y tú puedes responder distinto. Ningún reparto entre suave y fuerte fue mejor en contrarreloj (Oliveira 2024). En bici fija, 2 o 3 días por semana mejoraron la condición, con evidencia de baja calidad (Chavarrias 2019). El casco se asocia con 60 % menos lesiones graves de cabeza (Høye 2018). Todavía no se sabe bien qué posición evita el dolor de rodilla (Bini 2018). La tabla de 8 semanas, subir 15 % o menos y el ciclo de 4 semanas son elecciones prácticas.</p>');
+  return h;}
+function biFinHTML(r){var M=DEP_MIN.concat(DEP_MIN.indexOf(r.m)<0?[r.m]:[]).sort(function(a,b){return a-b;}),T=serTipos("bic");
+  return '<div class="card yofin"><b>'+ic("check")+'Salida guardada'+(depRitmo("bic",r)?': '+r.km+' km a '+depRitmo("bic",r):'')+'</b><div class="depx"><label><span>Minutos</span><select data-bif="m">'+M.map(function(m){return '<option value="'+m+'"'+(m===r.m?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select></label>'+
+    '<label><span>Kilómetros</span><input type="number" inputmode="decimal" min="0.1" max="300" step="0.01" data-bif="km" value="'+(r.km||'')+'" placeholder="20"></label>'+
+    '<label><span>¿Qué tan duro?</span><select data-bif="e"><option value="">—</option>'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option value="'+n+'"'+(r.e===n?' selected':'')+'>'+n+' · '+DEP_ESF[n]+'</option>';}).join("")+'</select></label></div>'+
+    (r.rt?'<div class="deprt">'+gpsSVG(r.rt,300,150)+'</div>':'')+
+    (r.tr?more("bitr","Tus tramos ("+r.tr.length+(r.bt?" de "+r.bt:"")+")",'<ol class="cotr">'+r.tr.map(function(x){return '<li><span class="serp sn'+T[x[0]][1]+'"></span><b>'+T[x[0]][0]+'</b><span>'+depMS(x[1])+'</span><span>'+(x[2]>=50&&x[1]?serCant(x[2],"m")+' · '+Math.round(x[2]/x[1]*36)/10+' km/h':'')+'</span></li>';}).join("")+'</ol>'):'')+
+    '<button type="button" class="lnk small" data-bi="borrar">Borrar esta salida</button></div>';}
+function biAjHTML(c,sem){
+  if(c.mia)return '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-bi="editar">Editar mis sesiones</button><button type="button" class="btn ghost sm" data-bi="app">Que la app las arme</button></div>';
+  return more("biaj","Ajustar mi plan",'<div class="yoaj"><button type="button" class="btn ghost sm" data-bi="editar">Armarlo a mi gusto</button><span class="eyebrow">Nivel</span><div class="chips">'+BINV.map(function(t,i){return biChip("nv",i,t,c.nv===i);}).join("")+'</div>'+
+    '<span class="eyebrow">Dónde</span><div class="chips">'+Object.keys(BILU).map(function(k){return biChip("lu",k,BILU[k],c.lu===k);}).join("")+'</div>'+
+    (c.nv===0?'':'<span class="eyebrow">Qué buscas</span><div class="chips">'+Object.keys(BIFO).map(function(k){return biChip("fo",k,BIFO[k],c.fo===k);}).join("")+'</div>'+(c.fo==="mej"&&c.d.length<2?'<p class="small muted">Con un solo día todo va suave. Con 2 o más, uno es fuerte.</p>':''))+
+    '<span class="eyebrow">Minutos</span><div class="chips">'+[30,45,60,90,120].map(function(m){return biChip("min",m,m,c.min===m);}).join("")+'</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-dep="abrir">Cambiar días y hora</button>'+(sem>0?'<button type="button" class="btn ghost sm" data-bi="menos">Repetir la semana pasada</button>':'')+(c.nv!==0||sem<7?'<button type="button" class="btn ghost sm" data-bi="mas">Saltar a la siguiente</button>':'')+'</div></div>');}
+function biPonSem(p,s){p.ini=iso(mondayOf(TODAY));p.s0=p.nv===0?Math.max(0,Math.min(7,s)):((s%4)+4)%4;}
+function biPonMia(p,D){coPonMia(p,D,"bic");}
+function biEdita(){var c=biCfg(),D={};if(c.mia)D=c.mia;else if(c.nv!=null&&!c.arm)c.d.forEach(function(q,i){D[q]=biGen(c,c.d.length,i);});
+  serAbrir({k:"bic",tt:"Mis sesiones",D:D,L:biListas(),dia:KEYS[biDia().getDay()],fin:function(N){coSet(function(p){biPonMia(p,N);},"bic");toast("Sesiones guardadas");
+    if(c.arm&&PF.BV){var o=sget("perfil"),p=o&&o.p?JSON.parse(JSON.stringify(o.p)):null;if(p&&p.BV&&ardAjusta(p)){sput("perfil",{p:p});setTimeout(function(){location.reload();},500);return;}}
+    renderEntreno();}});}
+(function(){if(typeof document==="undefined")return;var v=$("v-entreno");if(!v)return;
+  v.addEventListener("click",function(e){var b,t=e.target,re=function(){renderEntreno();};
+    if((b=t.closest("[data-bid]"))){BID=fromIso(b.dataset.bid);re();return;}
+    if((b=t.closest("[data-bia]"))){var q=b.dataset.bia.split("|");coSet(function(p){if(q[0]==="fo"||q[0]==="lu")p[q[0]]=q[1];else if(q[0]==="nv")coNivel(p,+q[1]);else p.min=+q[1];},"bic");re();return;}
+    if(!(b=t.closest("[data-bi]")))return;var a=b.dataset.bi,d=biDia();
+    if(a==="gps"||a==="fija"){var S=biSes(TODAY);gpsAbrir("bic",{t:S.t,b:S.b,ng:a==="fija"?1:0});return;}
+    if(a==="editar"){biEdita();return;}
+    if(a==="ya"){var r=coReg(d,"bic");r.m=serMin("bic",biSes(d));coPon(d,r,"bic");if(typeof sfx==="function")sfx("ejercicio");toast("Salida guardada. Pon tus kilómetros y qué tan duro fue.");}
+    if(a==="borrar"){if(b.dataset.seg!=="1"){b.dataset.seg="1";b.textContent="Toca otra vez para borrarla";return;}coPon(d,{m:0},"bic");}
+    if(a==="noemb")coSet(function(p){delete p.emb;},"bic");
+    if(a==="menos"||a==="mas"){var s=biSem(biCfg())+(a==="mas"?1:-1);coSet(function(p){biPonSem(p,s);},"bic");}
+    if(a==="app"){if(!BIAP&&!biCfg().arm){BIAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}BIAP=false;coSet(function(p){delete p.mia;delete p.arm;},"bic");}
+    re();});
+  v.addEventListener("change",function(e){var f=e.target.dataset.bif;if(!f)return;var d=biDia(),r=coReg(d,"bic"),n=f==="km"?parseFloat(String(e.target.value).replace(",",".")):+e.target.value;
+    if(e.target.value===""||!isFinite(n))delete r[f];else r[f]=n;if(!r.m)r.m=coReg(d,"bic").m;coPon(d,r,"bic");renderEntreno();});
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-bic]")){YOT="bic";BID=sameDay(mondayOf(selDay),mondayOf(TODAY))?selDay:TODAY;show("entreno");}});
+})();
+if(typeof module!=="undefined")module.exports={BINV:BINV,BIW:BIW,genBici:genBici,biSanPlan:biSanPlan,biListas:biListas};
 
 /* ===== fútbol, básquet y voleibol (tercero del orden aprobado por Marcos el 21 dic 2026: "juntos: calentamiento para prevenir lesiones y ejercicios de práctica").
    La sesión usa el formato de series.js: cada ejercicio es un "tipo" de tramo (eqTipos) y todo va en segundos. Así el editor, el dibujo y la guía son los mismos.
@@ -10934,11 +11072,11 @@ function gpsGuiaHTML(st){var g=st.g,T=serTipos(st.k),p=g.P[g.i],ag=st.k==="nat";
   if(!p)return '<div class="sergu sn1"><b class="sergn">Sesión completa</b><p class="small">Toca «Terminar y guardar». Si sigues, el tiempo también cuenta.</p></div>';
   var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];if(nx&&nx.k==="des"&&serEq(st.k)&&g.P[g.i+2])nx=g.P[g.i+2];
   return '<div class="sergu sn'+t[1]+'"><span class="eyebrow">'+(serEq(st.k)?'Ejercicio ':'Tramo ')+(g.i+1)+' de '+g.P.length+(p.rt>1?' · vuelta '+p.r+' de '+p.rt:'')+'</span><b class="sergn">'+serNom(st.k,p.k,p.e)+'</b><b class="yorel" role="timer">'+(p.u==="m"&&st.ng?serCant(p.v,"m",st.k):f.tx)+'</b><div class="prog"><i style="width:'+Math.round(f.f*100)+'%"></i></div>'+
-    '<p class="small">'+(p.u==="m"&&st.ng&&!ag?'Toca «Siguiente tramo» cuando los completes en la caminadora.':t[2])+'</p><p class="small muted">'+(nx?'Después: '+serNom(st.k,nx.k,nx.e).toLowerCase()+', '+serCant(nx.v,nx.u,st.k):'Es el último')+'</p></div>';}
+    '<p class="small">'+(p.u==="m"&&st.ng&&!ag?'Toca «Siguiente tramo» cuando los completes en la '+(st.k==="bic"?'bici fija':'caminadora')+'.':t[2])+'</p><p class="small muted">'+(nx?'Después: '+serNom(st.k,nx.k,nx.e).toLowerCase()+', '+serCant(nx.v,nx.u,st.k):'Es el último')+'</p></div>';}
 function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;var st=GPS.st,k=st?st.k:GPS.k,ms=gpsMs(st),km=st?st.m/1000:0,x=depDe(k);
   var sen=GPS.err?'<p class="gpserr">'+esc(GPS.err)+'</p>':GPS.acc==null?'<p class="small muted">Buscando el GPS…</p>':'<p class="small '+(GPS.acc<=35?'ok':'muted')+'">GPS '+(GPS.acc<=15?'muy bien':GPS.acc<=35?'bien':'débil, espera un poco')+' (±'+Math.round(GPS.acc)+' m)</p>';
   var nums='<div class="gpsn"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+(Math.round(km*100)/100).toFixed(2)+'</b><span>km</span></div><div><b>'+(st?gpsRitmo(st):'—')+'</b><span>'+(k==="bic"?'velocidad':'ritmo promedio')+'</span></div></div>';
-  if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En caminadora: solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
+  if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En '+(k==="bic"?'bici fija':'caminadora')+': solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
     if(k==="nat"){sen='<p class="small muted">Deja el teléfono en la orilla, donde no se moje.</p>';if(st&&st.g)nums='<div class="gpsn dos"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+depNum(gpsMts(st.g))+'</b><span>metros</span></div></div>';}
     else if(gpsSolo(k))sen='<p class="small muted">Deja el teléfono donde lo oigas: suena y dice cada cambio.</p>';}
   if(soloNum){var n=v.querySelector(".gpsn"),gu=v.querySelector(".sergu");if(n){n.outerHTML=nums;if(gu&&st&&st.g)gu.outerHTML=gpsGuiaHTML(st);return;}}
@@ -12324,6 +12462,7 @@ function busL(){
     {t:"Rutina de yoga",s:"Tu yoga con dibujos y reloj",w:"Entreno",k:"yoga posturas estirar estiramiento flexibilidad equilibrio relajar respiracion nivel",ic:"ball",go:"yog",yo:1},
     {t:"Plan de correr",s:"Tus sesiones con guía, reloj y GPS",w:"Entreno",k:"correr running carrera trotar intervalos series ritmo kilometros caminar plan 5k 10k caminadora",ic:"ball",go:"cor",co:1},
     {t:"Plan de natación",s:"Tus series por metros, estilo y descanso",w:"Entreno",k:"natacion nadar alberca piscina crol dorso pecho mariposa series metros descanso plan estilo",ic:"ball",go:"nat",na:1},
+    {t:"Plan de bici",s:"Tus sesiones en la calle o en bici fija",w:"Entreno",k:"bici bicicleta ciclismo pedalear spinning bici fija estatica rodillo ruta intervalos series subidas kilometros plan",ic:"ball",go:"bic",bi:1},
     {t:"Práctica de tu deporte",s:"Calentamiento y ejercicios de fútbol, básquet o voleibol",w:"Entreno",k:"futbol soccer basquet basketball baloncesto voleibol calentamiento calentar prevenir lesiones tecnica balon practica partido fifa 11",ic:"ball",go:"eq",eq:1},
     {t:"Modo viaje",s:"Rutina de 20 min sin aparatos, sin perder tu racha",w:"Hoy",k:"viaje viajar vacaciones hotel playa sin gym fuera casa peso corporal sin aparatos maleta",ic:"sun",go:"vj"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
@@ -12351,7 +12490,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return (!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
+  return L.filter(function(x){return (!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -12377,7 +12516,7 @@ function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
 function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="hor"){renderMas();horAbrir();return;}
   if(o.go==="eq"){YOT=["fut","bas","vol"].filter(function(k){return !!depPlan()[k];})[0]||null;show("entreno");return;}
-  if(o.go==="cor"||o.go==="nat"){YOT=o.go;show("entreno");return;}
+  if(o.go==="cor"||o.go==="nat"||o.go==="bic"){YOT=o.go;show("entreno");return;}
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}

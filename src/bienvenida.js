@@ -222,7 +222,7 @@ function bvDepHTML(){var L=[["gym","Gym","🏋️"]].concat(DEPL()),n=Object.key
     '<button type="button" class="chip" data-bvdep="ning" aria-pressed="'+bvR.ning+'"><span class="bvck">'+bvIc("ok")+'</span><span class="bvot">Ninguno por ahora</span></button></div>',
     n>=8?"Puedes tener hasta 8, además del gym.":"Puedes marcar varios.");}
 /* deportes que se entrenan por tramos (series.js): su pregunta de nivel, sus sesiones listas y cómo se guarda lo armado */
-function bvSer(k){return k==="cor"?{q:"¿Cuánto corres hoy?",f:"Elige cuánto corres hoy.",N:CONV,L:coListas,mia:coPonMia,de:"correr"}:k==="nat"?{q:"¿Cuánto nadas hoy?",f:"Elige cuánto nadas hoy.",N:NANV,L:naListas,mia:naPonMia,de:"natación"}:eqEs(k)?{q:"¿Cuánto juegas "+depNom(k).toLowerCase()+"?",f:"Elige cuánto juegas "+depNom(k).toLowerCase()+".",N:EQNV,L:function(){return eqListas(k);},mia:eqPonMia(k),de:depNom(k).toLowerCase()}:null;}
+function bvSer(k){return k==="cor"?{q:"¿Cuánto corres hoy?",f:"Elige cuánto corres hoy.",N:CONV,L:coListas,mia:coPonMia,de:"correr"}:k==="nat"?{q:"¿Cuánto nadas hoy?",f:"Elige cuánto nadas hoy.",N:NANV,L:naListas,mia:naPonMia,de:"natación"}:k==="bic"?{q:"¿Cuánto andas en bici hoy?",f:"Elige cuánto andas en bici hoy.",N:BINV,L:biListas,mia:biPonMia,de:"bici"}:eqEs(k)?{q:"¿Cuánto juegas "+depNom(k).toLowerCase()+"?",f:"Elige cuánto juegas "+depNom(k).toLowerCase()+".",N:EQNV,L:function(){return eqListas(k);},mia:eqPonMia(k),de:depNom(k).toLowerCase()}:null;}
 /* tarjeta para armar a mano la rutina de gym, yoga (armar.js) o un deporte por tramos (series.js) */
 function bvArmSec(t){var B=bvSer(t);if(B){var M=bvR.deps[t].mia||{},Q=DEP_DIAS.filter(function(q){return M[q];});
     return bvSec("Tus sesiones de "+B.de,(Q.length?'<ul class="bvdays">'+Q.map(function(k){return '<li><span class="bvdd">'+DEP_COR[k]+'</span><span class="bvdx"><b>'+esc(M[k].t||depNom(t))+'</b><small>'+serTam(t,M[k])+'</small></span></li>';}).join("")+'</ul>':'<p class="bvhint">Escoge tus días y arma cada sesión, o parte de una lista.</p>')+
@@ -255,7 +255,7 @@ function bvDepClic(t){var b=t.closest("[data-bvdep]"),k,D=bvR.deps;
   if(b){k=b.dataset.bvdep;
     if(k==="ning"){bvR.ning=!bvR.ning;if(bvR.ning){bvR.gym=false;bvR.deps={};}}
     else if(k==="gym"){bvR.gym=bvR.gym!==true;bvR.ning=false;}
-    else if(D[k])delete D[k];else if(Object.keys(D).length<8){D[k]={d:[],min:k==="yog"?30:k==="cor"||k==="nat"?45:60,h:""};bvR.ning=false;}
+    else if(D[k])delete D[k];else if(Object.keys(D).length<8){D[k]={d:[],min:k==="yog"?30:k==="cor"||k==="nat"||k==="bic"?45:60,h:""};bvR.ning=false;}
     bvKeep();return true;}
   if((b=t.closest("[data-bvdd]"))){var q=b.dataset.bvdd.split("|"),p=D[q[0]];if(p){var i=p.d.indexOf(q[1]);if(i>=0)p.d.splice(i,1);else p.d.push(q[1]);p.d=DEP_DIAS.filter(function(x){return p.d.indexOf(x)>=0;});}bvKeep();return true;}
   if((b=t.closest("[data-bvcov]"))){var nq=b.dataset.bvcov.split("|");if(D[nq[0]])coNivel(D[nq[0]],+nq[1]);bvKeep();return true;}
