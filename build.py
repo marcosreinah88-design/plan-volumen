@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -108,7 +108,7 @@ hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
     hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()+"'")
 csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-     "font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com"+(" "+NUBE_URL if NUBE_URL else "")+"; "
+     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com"+(" "+NUBE_URL if NUBE_URL else "")+"; "
      "manifest-src 'self'; worker-src 'self'; frame-src "+(TS_HOST.strip() or "'none'")+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)

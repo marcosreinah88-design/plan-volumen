@@ -21,6 +21,8 @@ if(m){const csp={};m[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{
   ['object-src','base-uri','form-action'].forEach(k=>ok(csp[k]&&csp[k].join(' ')==="'none'",k+" debe ser 'none'"));
   const CON=["'self'",'https://api.github.com','https://gist.githubusercontent.com','https://generativelanguage.googleapis.com'];
   (csp['connect-src']||[]).forEach(x=>ok(CON.indexOf(x)>=0||/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(x),'connect-src nuevo sin revisar: '+x));
+  // imágenes de fuera: solo los cuadros del mapa del GPS (src/mapa.js)
+  (csp['img-src']||[]).forEach(x=>ok(["'self'",'data:','blob:','https://tile.openstreetmap.org'].indexOf(x)>=0,'img-src nuevo sin revisar: '+x));
   const scripts=[...html.matchAll(/<script(?![^>]*type="application\/json")[^>]*>/g)];
   ok(scripts.every(s=>!/\ssrc=/.test(s[0])),'no se cargan scripts de fuera');}
 ok(/<meta name="referrer" content="no-referrer">/.test(html),'falta referrer no-referrer');
