@@ -34,7 +34,8 @@ dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 import datetime
 _h=hashlib.sha1('\0'.join([t,css,js,dj]).encode()).hexdigest()[:6]
 _old=re.search(r'var APPV="(\d{4}\.\d\d\.\d\d)-'+_h+'";',open(out+'index.html',encoding='utf-8').read()) if os.path.exists(out+'index.html') else None
-js=js.replace('var APPV="dev";','var APPV="'+(_old.group(1) if _old else datetime.date.today().strftime('%Y.%m.%d'))+'-'+_h+'";')
+APPV=(_old.group(1) if _old else datetime.date.today().strftime('%Y.%m.%d'))+'-'+_h
+js=js.replace('var APPV="dev";','var APPV="'+APPV+'";')
 body=t.replace('/*CSS*/',css).replace('/*APP*/',js).replace('/*DATA*/',dj)
 ver=hashlib.sha1(body.encode()).hexdigest()[:10]
 head='''<!doctype html>
@@ -118,7 +119,7 @@ open(out+'manifest.webmanifest','w',encoding='utf-8').write(json.dumps({
  "background_color":"#0E1113","theme_color":"#0E1113","lang":"es",
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))
 open(out+'sw.js','w',encoding='utf-8').write('''/* versión %s: cada build cambia este número y el teléfono baja la app nueva */
-var C="pv-%s",FILES=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+var C="pv-%s",FILES=["./","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES);}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=="pv-fonts";}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 /* Arranque sin internet o con señal mala: la app se pide a internet, pero si no contesta en 3 s
@@ -145,7 +146,8 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
     new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(function(){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
-  if(u.origin===location.origin){e.respondWith(app(e));return;}
+  /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;e.respondWith(app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
@@ -159,6 +161,8 @@ self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};
   e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
 '''%(ver,ver))
+# versión de esta build en un archivo chiquito: la app lo revisa con datos y, si cambió, baja la app nueva mientras está abierta
+open(out+'version.txt','w',encoding='utf-8').write(APPV+'\n')
 def icon(n):
     S=n*4;im=Image.new('RGB',(S,S),'#0E1113');d=ImageDraw.Draw(im)
     r=int(S*0.30);cx=cy=S//2
