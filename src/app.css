@@ -2251,3 +2251,31 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .cucomo .fi{width:24px;height:24px;flex:none}
 .cusel button{border-radius:999px}
 @media (prefers-reduced-motion: reduce){.cumb i{transition:none}}
+
+/* cambiar ejercicio para todos (22 dic 2026): botón, etiqueta en la tarjeta y hoja en #lb (src/cambiar.js) */
+.ex-lnks .swbtn{background:var(--gym-soft);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.8rem;min-height:32px}
+.swtag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-bottom:4px;background:var(--diet-soft);color:var(--diet)}
+.swtag.fijo{background:var(--ok-soft);color:var(--ok)}
+.swtag svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.swnew{color:var(--ok)}
+.swback{margin:6px 0 2px;font-size:.8rem}
+.swmus{margin:0 0 10px;font-size:.88rem;color:var(--muted)}.swmus b{color:var(--fg)}
+.swops{display:grid;gap:8px}
+.swop{appearance:none;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:16px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
+.swop img{width:92px;height:70px;object-fit:cover;border-radius:10px;background:#fff}
+.swop b{display:block;font-size:.95rem;line-height:1.2}
+.swop small{display:block;font-size:.76rem;color:var(--muted);margin-top:3px}
+.swpt{display:inline-block;font-style:normal;font-size:.7rem;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:4px;background:var(--ok-soft);color:var(--ok)}
+.swpt.o{background:var(--gym-soft);color:var(--gym)}
+.swmas{appearance:none;width:100%;border:1px dashed var(--line2);background:none;border-radius:14px;min-height:44px;margin-top:8px;color:var(--gym);font:inherit;font-weight:600;cursor:pointer}
+.swq{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);color:var(--fg);padding:0 12px;margin:10px 0 8px}
+.swbig{display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.swbig img{width:110px;height:82px;object-fit:cover;border-radius:12px;background:#fff;flex:none}
+.swbig b{font-size:1.05rem;line-height:1.2}
+.swdos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.swch{appearance:none;border:1px solid var(--line2);border-radius:16px;background:var(--surface2);color:var(--fg);font:inherit;min-height:110px;padding:12px;cursor:pointer;text-align:left;display:grid;gap:4px;align-content:center}
+.swch.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.swch svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swch b{font-size:1.05rem}.swch small{font-size:.75rem;opacity:.85;line-height:1.3}
+.swsafe{text-align:center;margin:12px 0 4px}
+.swatras{display:block;margin:4px auto 0;font-size:.85rem}
