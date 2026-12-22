@@ -22,7 +22,8 @@ function busL(){
     {t:"Rutina de yoga",s:"Tu yoga con dibujos y reloj",w:"Entreno",k:"yoga posturas estirar estiramiento flexibilidad equilibrio relajar respiracion nivel",ic:"ball",go:"yog",yo:1},
     {t:"Plan de correr",s:"Tus sesiones con guía, reloj y GPS",w:"Entreno",k:"correr running carrera trotar intervalos series ritmo kilometros caminar plan 5k 10k caminadora",ic:"ball",go:"cor",co:1},
     {t:"Plan de natación",s:"Tus series por metros, estilo y descanso",w:"Entreno",k:"natacion nadar alberca piscina crol dorso pecho mariposa series metros descanso plan estilo",ic:"ball",go:"nat",na:1},
-    {t:"Práctica de tu deporte",s:"Calentamiento y ejercicios de fútbol, básquet o voleibol",w:"Entreno",k:"futbol soccer basquet basketball baloncesto voleibol calentamiento calentar prevenir lesiones tecnica balon practica partido fifa 11",ic:"ball",go:"eq",eq:1},
+    {t:"Plan de bici",s:"Tus sesiones en la calle o en bici fija",w:"Entreno",k:"bici bicicleta ciclismo pedalear spinning bici fija estatica rodillo ruta intervalos series subidas kilometros plan",ic:"ball",go:"bic",bi:1},
+    {t:"Práctica de tu deporte",s:"Fútbol, básquet, voleibol, tenis, pádel o box",w:"Entreno",k:"futbol soccer basquet basketball baloncesto voleibol calentamiento calentar prevenir lesiones tecnica balon practica partido fifa 11 tenis padel raqueta saque box boxeo rounds costal sombra manoplas",ic:"ball",go:"eq",eq:1},
     {t:"Modo viaje",s:"Rutina de 20 min sin aparatos, sin perder tu racha",w:"Hoy",k:"viaje viajar vacaciones hotel playa sin gym fuera casa peso corporal sin aparatos maleta",ic:"sun",go:"vj"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
@@ -49,7 +50,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return (!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
+  return L.filter(function(x){return (!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -74,8 +75,8 @@ function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
   fx(hl,"bushl",2000);}
 function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="hor"){renderMas();horAbrir();return;}
-  if(o.go==="eq"){YOT=["fut","bas","vol"].filter(function(k){return !!depPlan()[k];})[0]||null;show("entreno");return;}
-  if(o.go==="cor"||o.go==="nat"){YOT=o.go;show("entreno");return;}
+  if(o.go==="eq"){YOT=["fut","bas","vol","ten","pad","box"].filter(function(k){return !!depPlan()[k];})[0]||null;show("entreno");return;}
+  if(o.go==="cor"||o.go==="nat"||o.go==="bic"){YOT=o.go;show("entreno");return;}
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}

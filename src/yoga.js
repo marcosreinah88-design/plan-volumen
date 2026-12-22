@@ -125,7 +125,7 @@ function yoTx(x){var u=x.s>=60&&x.s%60===0?(x.s/60)+" min":x.s+" s";return u+(x.
 /* minutos de lo que sí hiciste, con el tiempo de acomodarte */
 function yoMin(S,ys){var s=0;S.it.forEach(function(x){if(ys.indexOf(x.id)>=0)s+=yoCosto(x);});return Math.max(1,Math.round(s/60));}
 /* Entreno: ¿qué se ve? true = lo pinta yoga.js y la parte de gym se esconde */
-function yoTabs(){var T=[],P=depPlan(),K=Object.keys(P),R=depRuts().filter(function(k){return !!P[k];});if(!NOGYM)T.push(["gym","Gym"]);R.forEach(function(k){T.push([k,depNom(k)]);});
+function yoTabs(){var T=[],P=depPlan(),K=Object.keys(P),R=depRuts().filter(function(k){return !!P[k];});if(!NOGYM)T.push(["gym","Gym"]);R.forEach(function(k){T.push([k,depCorto(k)]);});
   if(NOGYM&&(!R.length||K.length>R.length))T.push(["dep",R.length?"Otros deportes":"Tus deportes"]);return T;}
 function yoTab(T){if(T.some(function(x){return x[0]===YOT;}))return YOT;
   var hoy=depHoyPlan(TODAY),r=hoy.filter(function(x){return depRut(x.k);})[0];   /* el de hoy que tiene rutina */
@@ -143,7 +143,7 @@ function yoEntreno(){var v=$("v-entreno"),sw=$("entsw"),bx=$("yogav"),de=$("depe
     bx.innerHTML='<div class="sec-h"><h2>'+(n?"Tu deporte de hoy":"Tus deportes")+'</h2></div>'+(n?'':'<p class="small muted">Todavía no eliges deporte. Ponlo en el engrane de abajo, o toca el que hiciste para anotarlo.</p>')+
       (NOGYM&&!bvPendOn()?'<p class="small muted">¿También quieres rutina de gym? <button type="button" class="lnk" data-bvre="1">Actualizar mi plan</button></p>':'');
     renderDep();return true;}
-  if(t!=="yog"){bx.innerHTML=t==="cor"?coHTML():t==="nat"?naHTML():eqHTML(t);return true;}
+  if(t!=="yog"){bx.innerHTML=t==="cor"?coHTML():t==="nat"?naHTML():t==="bic"?biHTML():eqHTML(t);return true;}
   bx.innerHTML=yoHTML();yoTick();return true;}
 function yoHTML(){var c=yoCfg();
   if(c.emb)return '<div class="card norut"><h2>Yoga en embarazo</h2><p>Esta rutina no está hecha para el embarazo: tiene posturas boca arriba y boca abajo. Pregúntale a tu médico y busca una clase de yoga prenatal.</p><p class="small muted">Tu clase la puedes anotar en Hoy, en Deportes.</p><button type="button" class="btn ghost sm" data-yo="noemb">No estoy en embarazo</button></div>';

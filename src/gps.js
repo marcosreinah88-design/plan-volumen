@@ -8,8 +8,8 @@
      menos de 3 m de movimiento no suma (ruido del GPS parado).
    - Al terminar: minutos en movimiento (sin pausas), km y recorrido van a Hoy → Deportes como cualquier sesión.
    Funciones puras gpsDist / gpsPaso / gpsSimpl / gpsSanRt (tests/gps.test.js). ===== */
-var GPS_MAXV={cor:9,cam:4,bic:25,nat:3,fut:9,bas:9,vol:9};   /* m/s máximos creíbles: correr ~32 km/h, caminar ~14, bici ~90; natación y los de equipo nunca usan GPS, solo la guía (gpsSolo) */
-function gpsSolo(k){return k==="nat"||k==="fut"||k==="bas"||k==="vol";}
+var GPS_MAXV={cor:9,cam:4,bic:25,nat:3,fut:9,bas:9,vol:9,ten:9,pad:9,box:9};   /* m/s máximos creíbles: correr ~32 km/h, caminar ~14, bici ~90; natación y los de equipo nunca usan GPS, solo la guía (gpsSolo) */
+function gpsSolo(k){return k==="nat"||serEq(k);}
 function gpsDist(a,b){var R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(x)));}
 /* un punto nuevo p=[lat,lon,t ms,precisión m]; st={k,pts:[[lat,lon,t]],m metros,hueco ms}. Devuelve qué pasó: "mal"|"quieto"|"salto"|"ok" */
 function gpsPaso(st,p){if(!p||!(p[3]<=35))return "mal";var L=st.pts[st.pts.length-1];
@@ -69,7 +69,7 @@ function gpsGuiaHTML(st){var g=st.g,T=serTipos(st.k),p=g.P[g.i],ag=st.k==="nat";
   if(!p)return '<div class="sergu sn1"><b class="sergn">Sesión completa</b><p class="small">Toca «Terminar y guardar». Si sigues, el tiempo también cuenta.</p></div>';
   var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];if(nx&&nx.k==="des"&&serEq(st.k)&&g.P[g.i+2])nx=g.P[g.i+2];
   return '<div class="sergu sn'+t[1]+'"><span class="eyebrow">'+(serEq(st.k)?'Ejercicio ':'Tramo ')+(g.i+1)+' de '+g.P.length+(p.rt>1?' · vuelta '+p.r+' de '+p.rt:'')+'</span><b class="sergn">'+serNom(st.k,p.k,p.e)+'</b><b class="yorel" role="timer">'+(p.u==="m"&&st.ng?serCant(p.v,"m",st.k):f.tx)+'</b><div class="prog"><i style="width:'+Math.round(f.f*100)+'%"></i></div>'+
-    '<p class="small">'+(p.u==="m"&&st.ng&&!ag?'Toca «Siguiente tramo» cuando los completes en la caminadora.':t[2])+'</p><p class="small muted">'+(nx?'Después: '+serNom(st.k,nx.k,nx.e).toLowerCase()+', '+serCant(nx.v,nx.u,st.k):'Es el último')+'</p></div>';}
+    '<p class="small">'+(p.u==="m"&&st.ng&&!ag?'Toca «Siguiente tramo» cuando los completes en la '+(st.k==="bic"?'bici fija':'caminadora')+'.':t[2])+'</p><p class="small muted">'+(nx?'Después: '+serNom(st.k,nx.k,nx.e).toLowerCase()+', '+serCant(nx.v,nx.u,st.k):'Es el último')+'</p></div>';}
 /* mapa vivo: es un solo elemento que se conserva entre repintadas (si no, parpadea y vuelve a pedir cuadros) */
 function gpsMapaFuera(){var i=GPS.map?MAPVIVOS.indexOf(GPS.map):-1;if(i>=0)MAPVIVOS.splice(i,1);GPS.map=null;}
 function gpsMapa(v,rt){var x=v.querySelector(".mapahueco");if(!x)return;
@@ -84,7 +84,7 @@ function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;if(GPS.res){v.
   var st=GPS.st,k=st?st.k:GPS.k,ms=gpsMs(st),km=st?st.m/1000:0,x=depDe(k);
   var sen=GPS.err?'<p class="gpserr">'+esc(GPS.err)+'</p>':GPS.acc==null?'<p class="small muted">Buscando el GPS…</p>':'<p class="small '+(GPS.acc<=35?'ok':'muted')+'">GPS '+(GPS.acc<=15?'muy bien':GPS.acc<=35?'bien':'débil, espera un poco')+' (±'+Math.round(GPS.acc)+' m)</p>';
   var nums='<div class="gpsn"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+(Math.round(km*100)/100).toFixed(2)+'</b><span>km</span></div><div><b>'+(st?gpsRitmo(st):'—')+'</b><span>'+(k==="bic"?'velocidad':'ritmo promedio')+'</span></div></div>';
-  if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En caminadora: solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
+  if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En '+(k==="bic"?'bici fija':'caminadora')+': solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
     if(k==="nat"){sen='<p class="small muted">Deja el teléfono en la orilla, donde no se moje.</p>';if(st&&st.g)nums='<div class="gpsn dos"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+depNum(gpsMts(st.g))+'</b><span>metros</span></div></div>';}
     else if(gpsSolo(k))sen='<p class="small muted">Deja el teléfono donde lo oigas: suena y dice cada cambio.</p>';}
   if(soloNum){var n=v.querySelector(".gpsn"),gu=v.querySelector(".sergu");if(n){n.outerHTML=nums;if(gu&&st&&st.g)gu.outerHTML=gpsGuiaHTML(st);return;}}

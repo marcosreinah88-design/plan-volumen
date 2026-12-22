@@ -26,7 +26,9 @@ function depYo(){return typeof yoSanPlan==="function"?{plan:yoSanPlan,ses:yoSanS
 function depCo(){return typeof coSanPlan==="function"?{plan:coSanPlan,ses:coSanSes,tx:coResumen}:(function(c){return {plan:c.coSanPlan,ses:c.coSanSes,tx:c.coResumen};})(require("./correr.js"));}
 function depNa(){return typeof naSanPlan==="function"?naSanPlan:require("./natacion.js").naSanPlan;}
 /* deportes con rutina propia en Entreno (pestaña, guía y editor) */
-function depRuts(){return ["yog","cor","nat","fut","bas","vol"];}
+function depRuts(){return ["yog","cor","nat","bic","fut","bas","vol","ten","pad","box"];}
+/* los que usan ejercicios con tiempo (equipo.js y rounds.js) */
+function depEq(k){var t=depTipo(k);return t==="equipo"||t==="raqueta"||k==="box";}
 function depRut(k){return depRuts().indexOf(k)>=0;}
 function depMinOk(v,a,b){return typeof v==="number"&&v===Math.floor(v)&&v>=a&&v<=b;}
 /* plan limpio: solo deportes de la lista, días válidos sin repetir y en orden, 10–300 min, hora HH:MM o vacía */
@@ -34,14 +36,14 @@ function depSanPlan(p){if(p==null||typeof p!=="object"||Array.isArray(p))return 
   Object.keys(p).forEach(function(k){var x=p[k];if(n>=8||!depDe(k)||x==null||typeof x!=="object"||Array.isArray(x))return;
     var d=Array.isArray(x.d)?["lun","mar","mie","jue","vie","sab","dom"].filter(function(q){return x.d.indexOf(q)>=0;}):[];
     var h=typeof x.h==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x.h)?x.h:"";
-    o[k]={d:d,min:depMinOk(x.min,10,300)?x.min:60,h:h};if(k==="yog")depYo().plan(x,o[k]);if(k==="cor")depCo().plan(x,o[k]);if(k==="nat")depNa()(x,o[k]);if(depTipo(k)==="equipo")(typeof eqSanPlan==="function"?eqSanPlan:require("./equipo.js").eqSanPlan)(x,o[k],k);n++;});
+    o[k]={d:d,min:depMinOk(x.min,10,300)?x.min:60,h:h};if(k==="yog")depYo().plan(x,o[k]);if(k==="cor")depCo().plan(x,o[k]);if(k==="nat")depNa()(x,o[k]);if(k==="bic")(typeof biSanPlan==="function"?biSanPlan:require("./bici.js").biSanPlan)(x,o[k]);if(depEq(k))(typeof eqSanPlan==="function"?eqSanPlan:require("./equipo.js").eqSanPlan)(x,o[k],k);n++;});
   return o;}
 /* una sesión limpia: {m minutos 0–600 (0 = quitado), e esfuerzo 1–10, mt metros, km, ti "par"|"ent", r "g"|"p"|"e", g goles/puntos, sg/sp sets}.
    Un número solo (formato del primer día) vale como minutos. Lo que no es de ese deporte se quita. */
 function depSanSes(k,v){if(typeof v==="number")v={m:v};if(v==null||typeof v!=="object"||Array.isArray(v)||!depMinOk(v.m,0,600))return null;
   var t=depTipo(k),o={m:v.m};if(depMinOk(v.e,1,10))o.e=v.e;
   if(k==="yog")depYo().ses(v,o);   /* posturas hechas (yoga.js) */
-  if(k==="cor"||k==="nat"||t==="equipo")depCo().ses(v,o,k);   /* tramos de la guía (correr.js) */
+  if(k==="cor"||k==="nat"||k==="bic"||depEq(k))depCo().ses(v,o,k);   /* tramos de la guía (correr.js) */
   if(t==="agua"&&depMinOk(v.mt,25,20000))o.mt=v.mt;
   if(t==="dist"&&typeof v.km==="number"&&isFinite(v.km)&&v.km>=0.1&&v.km<=300)o.km=Math.round(v.km*100)/100;
   if(t==="dist"&&v.rt&&typeof gpsSanRt==="function"){var rt=gpsSanRt(v.rt);if(rt)o.rt=rt;}   /* recorrido del GPS (gps.js) */
@@ -66,7 +68,7 @@ function depResumen(k,v){var t=depTipo(k),p=[];if(!v||!v.m)return "";
   if(v.ti==="ent")p.push(t==="raqueta"?"práctica":"entreno");
   if(v.ti==="par"){var q="partido";if(v.r)q+=", "+({g:"ganaste",p:"perdiste",e:"empate"})[v.r];if(v.sg!=null||v.sp!=null)q+=", sets "+(v.sg||0)+"-"+(v.sp||0);p.push(q);if(v.g)p.push(v.g+" "+(v.g===1?(k==="fut"?"gol":"punto"):depPts(k)));}
   if(k==="yog"&&v.ys)p.push(depYo().tx(v));
-  if(k==="cor"&&v.tr)p.push(depCo().tx(v));
+  if((k==="cor"||k==="bic")&&v.tr)p.push(depCo().tx(v));
   if(v.e)p.push("esfuerzo "+v.e);return p.join(" · ");}
 function depPlan(){var C=typeof sget==="function"?sget("cfg"):null;return (C&&depSanPlan(C.dep))||{};}
 /* lo planeado para la fecha d (clave del día de la semana) */
