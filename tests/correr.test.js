@@ -37,8 +37,8 @@ ok(S.serAvanza(g,195000,530,true)===1&&JSON.stringify(g.tr[2])==='["sua",15,30]'
 var h={P:S.serPasos({b:[["cal",60,"s"],["sua",60,"s"],["enf",60,"s"]]}),i:0,a:0,m0:0,tr:[]};ok(S.serAvanza(h,150000,300)===2&&h.i===2&&h.a===120000&&h.tr.reduce(function(a,x){return a+x[2];},0)===240,"si la pantalla se apagó, recupera varios tramos: "+JSON.stringify(h));
 ok(S.serAvanza(h,900000,999)===1&&S.serAvanza(h,950000,1200)===0&&S.serFalta(h,1,1)===null,"al terminar ya no avanza");
 /* limpieza */
-var P=D.depSanPlan({cor:{d:["mar"],min:45,nv:1,fo:"mej",ini:"2026-12-21",s0:3,x:1,mia:{mar:{t:"<b>Uno",b:[["sua",600,"s"],["toString",60,"s"],["sua",1,"s"],["sua",60,"x"],[3,[["fue",60,"s"],["zzz",1,"s"]]],[99,[["fue",60,"s"]]],"x"]},hoy:{b:[["sua",600,"s"]]},jue:{b:[]}}},nat:{d:["lun"],nv:1}});
-ok(JSON.stringify(P.cor)==='{"d":["mar"],"min":45,"h":"","nv":1,"fo":"mej","ini":"2026-12-21","s0":3,"mia":{"mar":{"t":"bUno","b":[["sua",600,"s"],[3,[["fue",60,"s"]]]]}}}'&&P.nat.nv===undefined,"plan limpio: "+JSON.stringify(P));
+var P=D.depSanPlan({cor:{d:["mar"],min:45,nv:1,fo:"mej",ini:"2026-12-21",s0:3,x:1,mia:{mar:{t:"<b>Uno",b:[["sua",600,"s"],["toString",60,"s"],["sua",1,"s"],["sua",60,"x"],[3,[["fue",60,"s"],["zzz",1,"s"]]],[99,[["fue",60,"s"]]],"x"]},hoy:{b:[["sua",600,"s"]]},jue:{b:[]}}},bic:{d:["lun"],nv:1}});
+ok(JSON.stringify(P.cor)==='{"d":["mar"],"min":45,"h":"","nv":1,"fo":"mej","ini":"2026-12-21","s0":3,"mia":{"mar":{"t":"bUno","b":[["sua",600,"s"],[3,[["fue",60,"s"]]]]}}}'&&P.bic.nv===undefined,"plan limpio: "+JSON.stringify(P));
 ok(JSON.stringify(D.depSanPlan({cor:{nv:9,fo:"constructor",ini:"2026-99-01",s0:40,mia:[1],arm:1}}).cor)==='{"d":[],"min":60,"h":"","arm":1}',"valores raros fuera");
 var M=S.serSanSes("cor",{b:[1,2,3,4,5,6,7,8,9].map(function(){return [30,[["fue",30,"s"],["sua",30,"s"]]];})});ok(S.serPasos(M).length<=200,"máximo 200 tramos");
 var s=D.depSanSes("cor",{m:30,km:5,tr:[["fue",60,200],["x",1,1],["sua",-1,2]],bt:8});ok(JSON.stringify(s)==='{"m":30,"tr":[["fue",60,200]],"bt":8,"km":5}',"sesión limpia: "+JSON.stringify(s));

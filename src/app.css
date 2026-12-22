@@ -2775,8 +2775,8 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 /* sesiones por tramos (series.js) y correr (correr.js) */
 .serbar{display:flex;align-items:flex-end;gap:2px;height:44px;width:100%}
 .serbar i{flex:1 1 0;min-width:2px;border-radius:3px 3px 0 0}
-.sn1{--sn:var(--muted)}.sn2{--sn:var(--ok)}.sn3{--sn:#d99a1c}.sn4{--sn:#d9483b}
-.serbar i{background:var(--sn);height:30%}.serbar .sn1{opacity:.55}.serbar .sn2{height:50%}.serbar .sn3{height:75%}.serbar .sn4{height:100%}
+.sn0{--sn:var(--line2)}.sn1{--sn:var(--muted)}.sn2{--sn:var(--ok)}.sn3{--sn:#d99a1c}.sn4{--sn:#d9483b}
+.serbar i{background:var(--sn);height:30%}.serbar .sn0{height:8%}.serbar .sn1{opacity:.55}.serbar .sn2{height:50%}.serbar .sn3{height:75%}.serbar .sn4{height:100%}
 .serl{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .serl>li:not(.serg){display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:2px 10px;align-items:center}
 .serl em{font-style:normal;font-weight:600;font-variant-numeric:tabular-nums}
@@ -2805,3 +2805,5 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .cotr{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:.88rem;font-variant-numeric:tabular-nums}
 .cotr li{display:grid;grid-template-columns:12px minmax(0,1fr) auto minmax(0,1.3fr);gap:8px;align-items:center}
 .cotr li span:last-child{text-align:right;color:var(--muted)}
+.serr .serest{grid-column:2/4}
+.gpsn.dos{grid-template-columns:1fr 1fr}
