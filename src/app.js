@@ -189,6 +189,8 @@ function sanDoc(k,v){
     if(o.zd!=null){if(!obj(o.zd))delete o.zd;else{Object.keys(o.zd).forEach(function(q){var v=o.zd[q];if(!/^(rod|hom|lum|cod|mun)$/.test(q)||!(typeof v==="number"&&v===Math.floor(v)&&v>=0&&v<=10))delete o.zd[q];});if(!Object.keys(o.zd).length)delete o.zd;}}
     if(o.og!=null&&o.og!==0&&o.og!==1)delete o.og;
     /* barra (17 dic 2026): sb[ejercicio] = lb de la barra si ese día se anotó sin barra, 0 si con barra */
+    /* cambiar ejercicio solo hoy (22 dic 2026): sw[ejercicio de la rutina] = id de la biblioteca; {} = volví al de siempre */
+    if(o.sw!=null){var swd=swSanDia(o.sw);if(swd)o.sw=swd;else delete o.sw;}
     if(o.sb!=null){if(!obj(o.sb))delete o.sb;else{Object.keys(o.sb).forEach(function(q){var v=o.sb[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.sb[q];});if(!Object.keys(o.sb).length)delete o.sb;}}
     if(o.cf!=null&&!(typeof o.cf==="number"&&o.cf===Math.floor(o.cf)&&o.cf>=0&&o.cf<=20))delete o.cf;
     /* comí otra cosa (13 dic 2026): oc[comida] = 0 nada, 1 chica, 2 normal, 3 grande */
@@ -203,6 +205,7 @@ function sanDoc(k,v){
   if(k==="weights"&&o.dl!=null){if(!obj(o.dl))delete o.dl;else Object.keys(o.dl).forEach(function(d){if(!/^\d{4}-\d\d-\d\d$/.test(d)||typeof o.dl[d]!=="number"||!o.dl[d])delete o.dl[d];});}
   if(k==="cfg"&&o.bw!=null&&o.bw!=="kg"&&o.bw!=="lb")delete o.bw;
   if(k==="cfg"&&o.bar!=null){if(!obj(o.bar))delete o.bar;else Object.keys(o.bar).forEach(function(q){var v=o.bar[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.bar[q];});}
+  if(k==="cfg"&&o.sw!=null){var swf=swSanFijo(o.sw);if(swf)o.sw=swf;else delete o.sw;}
   if(k==="cfg"&&o.vj!=null){var vjr=vjSanR(o.vj);if(vjr)o.vj=vjr;else delete o.vj;}
   if(k==="cfg"&&o.dep!=null){var dpp=depSanPlan(o.dep);if(dpp&&Object.keys(dpp).length)o.dep=dpp;else delete o.dep;}
   if(k==="cfg"&&o.exn!=null){var exn=hvSanExn(o.exn);if(exn)o.exn=exn;else delete o.exn;}   /* nota fija por ejercicio (hevy.js) */
@@ -288,6 +291,7 @@ function mergeDay(a,b){
   if(!out.med&&ol.med)out.med=ol.med;if(!out.gc&&ol.gc)out.gc=ol.gc;if(out.rod==null&&ol.rod!=null)out.rod=ol.rod;if(out.zd==null&&ol.zd!=null)out.zd=ol.zd;if(out.fin==null&&ol.fin!=null)out.fin=ol.fin;if(out.og==null&&ol.og!=null)out.og=ol.og;
   if(a.dp||b.dp)out.dp=depJunta(nw.dp,ol.dp);
   if(out.vj==null&&ol.vj!=null)out.vj=cp(ol.vj);   /* modo viaje: gana la copia nueva; si no trae, la otra */   /* deportes: se juntan por deporte, gana la copia más nueva */
+  if(out.sw==null&&ol.sw!=null)out.sw=cp(ol.sw);   /* cambiar ejercicio solo hoy: gana la copia nueva ({} incluido) */
   if(ol.sb){if(!out.sb)out.sb={};Object.keys(ol.sb).forEach(function(q){if(out.sb[q]===undefined)out.sb[q]=ol.sb[q];});}
   out._t=Math.max(a._t||0,b._t||0);
   return out;
@@ -481,7 +485,25 @@ function rutOn(d){return !!GDR&&(!!PF.BV||ddiff(d,CHGR)>=0);}
 function GDat(d){return rutOn(d)?rutAt(d).G:ddiff(d,CHG)<0?GD0:ddiff(d,CHG14)<0?GD9:GD14;}
 function GMat(d){return rutOn(d)?rutAt(d).M:ddiff(d,CHG)<0?GMIN0:ddiff(d,CHG14)<0?GMIN9:GMIN14;}
 /* variantes: un ejercicio puede traer otra opción (sin máquina asistida ni liga: jalón supino). La elección se guarda en cfg.alt */
-function applyAlt(){var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e;if(!b.alt)return;var w=A[exId(b)]?b.alt:b;if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
+/* cambiar ejercicio (22 dic 2026, ver src/cambio.js y src/cambiar.js): además de la opción alt, cada lugar de la rutina puede
+   tener otro ejercicio de la biblioteca "solo hoy" (dd.sw del día) o "siempre" desde una fecha (cfg.sw). applyAlt(d) pone en la
+   rutina lo que toca el día d (sin d, el último que se pintó; al abrir, hoy). El de la rutina queda en _base y el nuevo lleva _sw. */
+var SWX=null,SWMX=null,SWC={},SWD=null;
+function swEj(id){if(!SWX){SWX={};SWMX={};EJX.forEach(function(x){SWX[x.id]=x;(x.mx||[]).forEach(function(m){if(!SWMX[m])SWMX[m]=x;});});}return Object.prototype.hasOwnProperty.call(SWX,id)?SWX[id]:null;}
+function swOf(id){swEj("");return Object.prototype.hasOwnProperty.call(SWMX,id)?SWMX[id]:swEj(id);}
+function swHid(x){return x.mx&&x.mx.length?x.mx[0]:x.id;}
+function swRutEx(id){var r=null;[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).some(function(G){return GK.some(function(k){return (G[k]&&G[k].ex||[]).some(function(e){var b=e._base||e;return [b,b.alt].some(function(x){if(x&&!x._sw&&exId(x)===id){r=x;return true;}return false;});});});});return r;}
+function swMake(b,nid){var n=swEj(nid);if(!n)return null;var ck=exId(b)+">"+nid+">"+b.sr+">"+(b.ss||"");if(SWC[ck])return SWC[ck];
+  var hid=swHid(n),src=swRutEx(hid),sets=(String(b.sr||"").split("×")[0]||"3").trim(),reps=String((src||n).sr||"").split("×")[1];
+  var o={id:hid,n:src?src.n:n.n,note:src?src.note||"":"",rest:src?src.rest:(n.t==="b"?"2–3 min":"90 s"),img:((src||n).img||n.im||[]).slice(),fx:src?src.fx||n.fx||"":n.fx||"",
+    sr:sets+" × "+(reps?reps.trim():"8–12"),ss:b.ss||"",arm:b.arm||0,_base:b};
+  SWC[ck]=o;return o;}
+function swDia(d){var v=sget(dk(d));return v&&v.sw&&typeof v.sw==="object"?v.sw:{};}
+function swQue(b,d){var id=exId(b),T=swDia(d);if(Object.prototype.hasOwnProperty.call(T,id)&&swEj(T[id]))return {e:T[id],t:"hoy"};
+  var f=swFijoEn((sget("cfg")||{}).sw,id,iso(d));return f&&swEj(f)?{e:f,t:"fijo"}:null;}
+function applyAlt(d){if(d)SWD=d;d=SWD||TODAY;var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e,w=b.alt&&A[exId(b)]?b.alt:b,q=swQue(b,d);
+  if(q){var r=swMake(b,q.e);if(r){r._sw=q.t;w=r;}}
+  if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}
 setRoutine();
 /* ===== sin rutina (18 dic 2026, falla de seguridad): un perfil de la bienvenida sin rutina válida (PAR-Q+ con "sí" y sin visto
@@ -526,7 +548,7 @@ function entTotal(k,d){var cap=capFor(d),t=0;exList(k,d).forEach(function(e){t+=
    (antes contaba cualquier serie guardada en el día: otra rutina, el ejercicio alterno o series de más) */
 function rawDone(d){var dd=dayDoc(d),n=0;Object.keys(dd.s).forEach(function(x){(dd.s[x]||[]).forEach(function(r){if(r&&r[2])n++;});});return n;}
 function doneSets(d){var k=planKey(d);if(!k)return rawDone(d);var dd=dayDoc(d),cap=capFor(d),n=0;
-  exList(k,d).forEach(function(e){var b=e._base||e,ids=[exId(e)];if(b!==e)ids.push(exId(b));else if(b.alt)ids.push(exId(b.alt));
+  exList(k,d).forEach(function(e){var b=e._base||e,ids=[exId(e)];if(b!==e)ids.push(exId(b));if(b.alt)ids.push(exId(b.alt));var q=swQue(b,d);if(q)ids.push(swHid(swEj(q.e)));
     var lim=Math.min(nsets(e.sr),cap);for(var j=0;j<lim;j++){if(ids.some(function(id){return rowDone((dd.s[id]||[])[j]);}))n++;}});
   return n;}
 /* batido opcional: 1 scoop (≈30 g) en agua = 3 equivalentes de AOA muy bajo en grasa */
@@ -1260,7 +1282,7 @@ function norutHTML(){return '<div class="card norut"><span class="eyebrow">Rutin
 function renderEntreno(){
   if(NORUT){["ewnav","wdays","exlist","wofoot"].forEach(function(id){var x=$(id);if(x)x.innerHTML="";});var rc=$("woreco");if(rc){rc.hidden=true;rc.innerHTML="";}
     $("wohead").innerHTML=norutHTML();return;}
-  applyAlt();
+  applyAlt(woDate());
   /* el día elegido puede no existir en la rutina de esa fecha (p. ej. rutina de 3 días y venías de ver otra semana): se va al que toca */
   if(!WG()[wsel]){if(wfor)wsel=woKey(wfor);else{wtoday=false;wsel=defWsel(TODAY);}}
   var ro=roWo(),dis=ro?' disabled':'',k=wsel,g=WG()[k],bi=blockInfo(ro?wfor:TODAY),todayK=dayRK(TODAY)||KEYS[TODAY.getDay()];
@@ -1309,8 +1331,8 @@ function renderEntreno(){
     var lastS=last&&last.s?last.s.filter(function(s){return +s[1]>0;}):[];
     var lastH=lastS.length?'<p class="ex-last">La vez pasada ('+(uk?'kg':'lb')+(bo?', sin barra':'')+'): <b>'+lastS.map(function(s){return kgs(Math.max(0,uk?lb2kg(s[0],false)-barKgOf(bo):s[0]-bo))+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
     return '<article class="ex'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+(bo?' data-nb="'+bo+'"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'"><img src="'+exImg(e,0)+'" alt=""><img src="'+exImg(e,1)+'" alt=""><span class="num">'+(i+1)+'</span></button>'+
-      '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+srTxt(e.sr)+'</span><span>· descansa '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'</div>'+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+(sug.s||sug.t)+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk,bo))+(typeof hvExTop==="function"?hvExTop(e,id,i,g,ro,sug,last,uk,bo):'')+
-      noteH(e,id,barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro?'':altH(e))+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(ro?'':cjBtn(id))+(typeof hvExLnks==="function"?hvExLnks(e,id,ro):'')+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+barSw(e,id,bo,ro)+'<div class="sets">'+setsH+'</div></article>';
+      '<div class="ex-info">'+swTag(e)+'<h3>'+e.n+'</h3><div class="ex-meta"><span>'+srTxt(e.sr)+'</span><span>· descansa '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'</div>'+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+(sug.s||sug.t)+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk,bo))+(typeof hvExTop==="function"?hvExTop(e,id,i,g,ro,sug,last,uk,bo):'')+
+      noteH(e,id,barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro||e._sw?'':altH(e))+swNew(e,last,ro)+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(ro?'':swBtn(e,k))+(typeof hvExLnks==="function"?hvExLnks(e,id,ro):'')+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+barSw(e,id,bo,ro)+'<div class="sets">'+setsH+'</div></article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"")+zdCards();
   updWoStats();sessBox();if(typeof jtEntreno==="function")jtEntreno();
   var pc=$("wdays").querySelector('[aria-pressed="true"]');if(pc){var w=$("wdays");w.scrollLeft=pc.offsetLeft-(w.clientWidth-pc.offsetWidth)/2;}
@@ -2343,7 +2365,11 @@ function fixBest(dd){
     if(bad&&!top){delete B[id];chg=true;return;}
     if(top&&(bad||!b||top.e>b.e+0.01)){top.n=(b&&b.n)||nm[id]||id;B[id]=top;chg=true;}});
   if(chg)sput("best",B);}
-function allEx(G){var out=[],seen={};G=G||GD;applyAlt();GK.forEach(function(k){(G[k]?G[k].ex:[]).forEach(function(e){var b=e._base||e;[e,b,b.alt].forEach(function(x){if(!x)return;var id=exId(x);if(seen[id])return;seen[id]=1;out.push({id:id,n:x.n,k:k});});});});return out;}
+function allEx(G){var out=[],seen={};G=G||GD;applyAlt();
+  var P=(sget("cfg")||{}).sw,D=collectDays(),W=Object.keys(D).map(function(x){return D[x].sw;}).filter(Boolean);
+  GK.forEach(function(k){(G[k]?G[k].ex:[]).forEach(function(e){var b=e._base||e,L=[e,b,b.alt];
+    swTodos(P,W,exId(b)).forEach(function(nid){var n=swEj(nid);if(n){var r=swRutEx(swHid(n));L.push(r||{id:swHid(n),n:n.n});}});
+    L.forEach(function(x){if(!x)return;var id=exId(x);if(seen[id])return;seen[id]=1;out.push({id:id,n:x.n,k:k});});});});return out;}
 function metVal(h,m){return m==="top"?h.top[0]:m==="e1"?h.e1:m==="vol"?h.vol:h.reps;}
 function fmtD(dt){var d=fromIso(dt);return d.getDate()+" "+MES3[d.getMonth()];}
 function goStats(id){exStat=id;try{localStorage.setItem("pvm:exstat",id);}catch(e){}setPgSeg("ej");show("progreso");var c=$("pgex");if(c)c.scrollIntoView({block:"start"});}
@@ -3088,6 +3114,34 @@ function renderGuia(){
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
 var APPV="dev";
+/* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
+   la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
+   Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
+   nueva mientras está abierta (?pvfresh pasa directo, sin copia), la guarda en la caché de sw.js y avisa "Versión nueva lista".
+   Solo se acepta si trae la marca pv-app y su propio número de versión (nunca una página del wifi ni una copia vieja). ===== */
+var verBusy=false,verLast=0,verNew="";
+function verOk(v){return /^\d{4}\.\d{2}\.\d{2}-[0-9a-f]{6}$/.test(v);}
+function verBar(){if($("upbar"))return;var d=document.createElement("div");d.id="upbar";d.className="upbar";d.setAttribute("role","status");
+  d.innerHTML='<span><b>Versión nueva lista</b></span><button type="button" class="btn pri sm" data-upgo>Ver</button>';document.body.appendChild(d);
+  d.querySelector("[data-upgo]").addEventListener("click",function(){var a=document.activeElement;if(a&&a.blur)a.blur();location.reload();});}
+function verChk(manual){
+  if(!PWA||verBusy||!window.fetch)return;if(verNew){if(manual)location.reload();else verBar();return;}
+  if(!manual&&Date.now()-verLast<60000)return;verLast=Date.now();verBusy=true;
+  var fin=function(msg){verBusy=false;if(manual&&msg)toast(msg);};
+  fetch("manifest.webmanifest?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.json():{};}).then(function(m){
+    var v=String((m&&m.version)||"").trim();if(!verOk(v)){fin("No pude revisar. Intenta con señal.");return;}
+    if(v===APPV){fin("Ya tienes la última versión");return;}
+    return fetch("./?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok&&!r.redirected?r.text():"";}).then(function(h){
+      if(h.indexOf("<!--pv-app-->")<0||h.indexOf('var APPV="'+v+'"')<0){fin("No pude bajar la versión nueva. Intenta con señal.");return;}
+      var key=new URL("./",location.href).href,res=function(){return new Response(h,{headers:{"Content-Type":"text/html; charset=utf-8"}});};
+      var guardar=window.caches?caches.keys().then(function(ks){ks=ks.filter(function(k){return /^pv-/.test(k)&&k!=="pv-fonts";});
+        return Promise.all(ks.map(function(k){return caches.open(k).then(function(c){return c.put(key,res());});}));}):Promise.resolve();
+      return guardar.then(function(){verNew=v;verBusy=false;
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});
+        if(manual)location.reload();else verBar();});});
+  }).catch(function(){fin("No pude revisar. Intenta con señal.");});}
+if(PWA){setTimeout(function(){verChk(false);},4000);setInterval(function(){verChk(false);},30*60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)verChk(false);});}
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -3124,7 +3178,7 @@ function renderAjustes(){
     if(PWA&&tanIA())h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso → Cuerpo → <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
   h+=ajRow("Bibliografía","",'<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details><details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>');
   h+=ajRow("Versión","",'<ul class="ajp"><li><span>Versión</span><b class="mono">'+APPV+'</b></li><li><span>Dónde se guardan tus datos</span><b>'+(PWA?(ghOn()?'En este equipo y en tu GitHub':'Solo en este equipo'):'En tu cuenta de Claude')+'</b></li></ul>'+
-    (PWA?'<p class="small muted">La app se actualiza sola cada vez que la abres con internet. Si acabamos de cambiar algo y no lo ves, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));}
+    (PWA?'<p class="small muted">La app busca versión nueva cada vez que la abres con internet y te avisa cuando está lista. Si no te sale, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));}
   $("ajbody").innerHTML=h;
   if(PWA)renderBackupCard();
 }
@@ -3139,7 +3193,7 @@ document.addEventListener("click",function(e){
     else{if(!/^\d{4}-\d\d-\d\d$/.test(vi||"")||!/^\d{4}-\d\d-\d\d$/.test(vf||"")||vf<vi){toast("Revisa las fechas");return;}C3.vac={i:vi,f:vf};}
     if(C3.vac.f<C3.vac.i)C3.vac.i=C3.vac.f;
     sput("cfg",C3);renderAjustes();toast(b.dataset.vac==="end"?"Listo: desde hoy, horario de la universidad":"Fechas de vacaciones guardadas");return;}
-  b=t.closest("[data-aj]");if(b&&b.dataset.aj==="upd"){toast("Buscando…");var fin=function(){location.reload();};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).then(function(){setTimeout(fin,900);},fin);}else fin();}
+  b=t.closest("[data-aj]");if(b&&b.dataset.aj==="upd"){toast("Buscando…");verChk(true);}
 });
 
 /* ===== medallas: premios por constancia (se calculan de lo que ya anotas; no se guarda nada nuevo en la nube) ===== */
