@@ -125,7 +125,7 @@ function yoTx(x){var u=x.s>=60&&x.s%60===0?(x.s/60)+" min":x.s+" s";return u+(x.
 /* minutos de lo que sí hiciste, con el tiempo de acomodarte */
 function yoMin(S,ys){var s=0;S.it.forEach(function(x){if(ys.indexOf(x.id)>=0)s+=yoCosto(x);});return Math.max(1,Math.round(s/60));}
 /* Entreno: ¿qué se ve? true = lo pinta yoga.js y la parte de gym se esconde */
-function yoTabs(){var T=[],P=depPlan(),K=Object.keys(P),R=depRuts().filter(function(k){return !!P[k];});if(!NOGYM)T.push(["gym","Gym"]);R.forEach(function(k){T.push([k,depNom(k)]);});
+function yoTabs(){var T=[],P=depPlan(),K=Object.keys(P),R=depRuts().filter(function(k){return !!P[k];});if(!NOGYM)T.push(["gym","Gym"]);R.forEach(function(k){T.push([k,depCorto(k)]);});
   if(NOGYM&&(!R.length||K.length>R.length))T.push(["dep",R.length?"Otros deportes":"Tus deportes"]);return T;}
 function yoTab(T){if(T.some(function(x){return x[0]===YOT;}))return YOT;
   var hoy=depHoyPlan(TODAY),r=hoy.filter(function(x){return depRut(x.k);})[0];   /* el de hoy que tiene rutina */

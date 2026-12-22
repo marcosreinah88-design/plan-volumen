@@ -11,8 +11,8 @@
    - Tiempo: ≈3 min por serie con descanso + 5 de calentamiento; si no cabe, se recorta (lo último que se agrega es aislado).
    - Reps: las de la biblioteca (básicos 6–10, aislados 10–20). Descanso 2–3 min en básicos, 90 s en aislados (Schoenfeld 2016, descansos;
      Singer 2024, metaanálisis: más de 60 s ayuda un poco al músculo, sin ventaja clara pasando ~90 s).
-   - Esfuerzo: cada ejercicio lleva la nota GR_RIR, "termina cada serie a 1–2 reps del fallo" (Refalo 2024, J Sports Sci,
-     metaanálisis: llegar al fallo no da más músculo que quedarse cerca; cansa más). Aprobado por Marcos el 17 dic 2026.
+   - Esfuerzo: lo dice la app cada semana (RIRP). Hasta el 22 dic 2026 cada ejercicio traía además "1–2 reps del fallo" (Refalo 2024, J Sports Sci,
+     metaanálisis: llegar al fallo no da más músculo que quedarse cerca; cansa más); se quitó porque se contradecía con lo de la semana (decidido por Marcos).
    - Filtros duros: solo equipo que tiene, nivel (quien nunca ha entrenado o lleva menos de 1 año no recibe ejercicios de nivel 2),
      sin ejercicios que carguen una zona con molestia y sin los que no quiere. Si un músculo se queda sin opción, va en `faltan`
      y la app manda a un profesional (no lo inventa).
@@ -36,7 +36,9 @@ var GR_GRUPOS={
 var GR_MUS={"Pecho":["pecS","pec"],"Espalda":["lat","rom"],"Hombro frontal":["dA"],"Hombro lateral":["dL"],"Hombro posterior":["dP"],"Bíceps":["bic","brq"],"Tríceps":["tri"],"Cuádriceps":["cua"],"Isquiotibiales":["isq"],"Glúteos":["glu"],"Pantorrilla":["gem","sol"],"Abdomen":["abs","obl"]};
 var META=[8,10,12],META_CH=[4,6,8],CHICOS={"Pantorrilla":1,"Abdomen":1};
 var MIN_SERIE=3,MIN_CAL=5;
-var GR_RIR="Termina cada serie cuando todavía te queden 1 o 2 reps con buena técnica.",GR_RIR0="Termina cada serie a 1–2 reps del fallo: con buena técnica, te quedarían 1 o 2 más.";   /* RIR0: texto de antes del 22 dic 2026, sigue en rutinas guardadas */
+/* Decidido por Marcos el 22 dic 2026: las rutinas de la app ya no llevan nota fija de esfuerzo; vale lo de cada semana (RIRP en app.js), porque
+   las dos se contradecían. GR_NOTAS son las notas viejas que siguen en rutinas guardadas: no se muestran. */
+var GR_NOTAS=["Termina cada serie cuando todavía te queden 1 o 2 reps con buena técnica.","Termina cada serie a 1–2 reps del fallo: con buena técnica, te quedarían 1 o 2 más."];   /* RIR0: texto de antes del 22 dic 2026, sigue en rutinas guardadas */
 
 function genRutina(o,BIB){
   BIB=BIB||(typeof EJX!=="undefined"?{EJX:EJX,EJEQ:EJEQ,ejPuede:ejPuede}:null);
@@ -87,7 +89,7 @@ function genRutina(o,BIB){
     if(!algo)break;}
   /* básicos primero dentro de cada día, como en la rutina de Marcos */
   D.forEach(function(d){d.ex.sort(function(a,b){return (a.e.t==="b"?0:1)-(b.e.t==="b"?0:1);});});
-  function sal(x,s){var e=x.e;return {id:e.id,n:e.n,sr:s+" × "+e.sr.split("×")[1].trim(),rest:e.t==="b"?"2–3 min":"90 s",note:GR_RIR,img:(e.im||[]).slice(),fx:e.fx||""};}  /* fx: imagen de Free Exercise DB, la muestra la bienvenida (paso 6) */
+  function sal(x,s){var e=x.e;return {id:e.id,n:e.n,sr:s+" × "+e.sr.split("×")[1].trim(),rest:e.t==="b"?"2–3 min":"90 s",note:"",img:(e.im||[]).slice(),fx:e.fx||""};}  /* fx: imagen de Free Exercise DB, la muestra la bienvenida (paso 6) */
   var out={desde:o.desde||"",dias:{},ocu:keys.slice(0,Math.min(4,n)),sup:[],zonas:zonas,faltan:faltan,vol:{}};
   var cuenta={};
   D.forEach(function(d){cuenta[d.tipo]=(cuenta[d.tipo]||0)+1;});
@@ -101,4 +103,4 @@ function genRutina(o,BIB){
      la bienvenida sugiere más minutos o más días; no se inventan series. Hombro frontal no cuenta: lo cubren los empujes */
   out.cortos=Object.keys(vol).filter(function(g){return !sinOp[g]&&g!=="Hombro frontal"&&vol[g]<(CHICOS[g]?4:6);});
   return out;}
-if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS,GR_DIAS:GR_DIAS,META:META,META_CH:META_CH,MIN_SERIE:MIN_SERIE,MIN_CAL:MIN_CAL,GR_RIR:GR_RIR};
+if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS,GR_DIAS:GR_DIAS,META:META,META_CH:META_CH,MIN_SERIE:MIN_SERIE,MIN_CAL:MIN_CAL,GR_NOTAS:GR_NOTAS};

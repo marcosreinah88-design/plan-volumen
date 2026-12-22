@@ -452,7 +452,7 @@ Object.keys(GMIN9).forEach(function(k){GMIN14[k]=GMIN9[k];});GMIN14.vie=75;
    Sin PF.RUT (el perfil de Marcos) GDR es null y todo sigue igual que antes: GD0/GD9/GD14 por fecha. ===== */
 var GDR=null,GMINR=null,CHGR=null,NDR=6;
 function rutEx(e,n){if(!e||typeof e!=="object"||typeof e.n!=="string"||!e.n||!/^\d{1,2} × \d/.test(e.sr||""))return null;
-  var o={n:e.n.slice(0,90),note:typeof e.note==="string"?e.note.slice(0,400):"",sr:String(e.sr).slice(0,20),rest:typeof e.rest==="string"?e.rest.slice(0,20):"90 s",arm:0,ss:"",img:[]};
+  var o={n:e.n.slice(0,90),note:typeof e.note==="string"&&GR_NOTAS.indexOf(e.note)<0?e.note.slice(0,400):"",sr:String(e.sr).slice(0,20),rest:typeof e.rest==="string"?e.rest.slice(0,20):"90 s",arm:0,ss:"",img:[]};
   if(typeof e.id==="string"&&/^[a-z0-9-]{3,48}$/.test(e.id))o.id=e.id;
   if(typeof e.fx==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx))o.fx=e.fx;
   if(Array.isArray(e.img))o.img=e.img.filter(function(i){return typeof i==="number"&&i>=0&&i<IMG.length&&Math.floor(i)===i;}).slice(0,2);

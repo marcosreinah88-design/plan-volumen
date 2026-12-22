@@ -24,14 +24,14 @@ function armSeries(x){return x.ex.reduce(function(a,e){return a+e.s;},0);}
 function armDesc(d){var m=/^(\d+)(?:–(\d+))? (s|min)$/.exec(d||"");if(!m)return 90;var v=m[2]?(+m[1]+ +m[2])/2:+m[1];return m[3]==="min"?v*60:v;}
 function armMin(x){return Math.max(10,Math.min(240,5+Math.round(x.ex.reduce(function(a,e){return a+e.s*((e.u?e.b:40)+armDesc(e.d));},0)/60)));}
 function armRUT(D,o){o=o||{};D=armSan(D);var K=Object.keys(D);if(!K.length)return null;
-  function sal(e,s){var x=armX(e.id),r={id:e.id,n:e.n,sr:(s||e.s)+" × "+(e.a===e.b?e.a:e.a+"–"+e.b)+e.u,rest:e.d,note:e.no||(typeof GR_RIR!=="undefined"?GR_RIR:""),img:x&&x.im?x.im.slice():[],fx:x&&x.fx||""};if(!x&&e.m)r.m=e.m.slice();return r;}
+  function sal(e,s){var x=armX(e.id),r={id:e.id,n:e.n,sr:(s||e.s)+" × "+(e.a===e.b?e.a:e.a+"–"+e.b)+e.u,rest:e.d,note:e.no||"",img:x&&x.im?x.im.slice():[],fx:x&&x.fx||""};if(!x&&e.m)r.m=e.m.slice();return r;}
   var R={desde:o.desde||"",mia:1,dias:{},ocu:K.slice(0,4),sup:[],zonas:(o.zonas||[]).slice(),no:(o.no||[]).slice(),faltan:[],cortos:[]},pt={};
   K.forEach(function(k){var x=D[k];R.dias[k]={t:x.t||"Entreno",min:armMin(x),ex:x.ex.map(function(e){return sal(e);})};});
   /* semana de supervivencia: un básico de cada movimiento, 2 series (igual que el generador) */
   K.forEach(function(k){D[k].ex.forEach(function(e){var x=armX(e.id);if(x&&x.t==="b"&&!pt[x.pt]&&R.sup.length<6){pt[x.pt]=1;R.sup.push(sal(e,2));}});});
   return R;}
 function armDe(R){var D={};if(!R||!R.dias)return D;Object.keys(R.dias).forEach(function(k){var x=R.dias[k];if(!x||!Array.isArray(x.ex))return;
-    D[k]={t:x.t,ex:x.ex.filter(Boolean).map(function(e){var p=armSr(e.sr);return {id:e.id,n:e.n,s:p.s,a:p.a,b:p.b,u:p.u,d:e.rest,no:typeof GR_RIR!=="undefined"&&(e.note===GR_RIR||e.note===GR_RIR0)?"":e.note,m:e.m};})};});return armSan(D);}
+    D[k]={t:x.t,ex:x.ex.filter(Boolean).map(function(e){var p=armSr(e.sr);return {id:e.id,n:e.n,s:p.s,a:p.a,b:p.b,u:p.u,d:e.rest,no:typeof GR_NOTAS!=="undefined"&&GR_NOTAS.indexOf(e.note)>=0?"":e.note,m:e.m};})};});return armSan(D);}
 /* yoga: limpia lo guardado */
 function armSanYo(M){if(!M||typeof M!=="object"||Array.isArray(M))return null;var o={},n=0;
   ["lun","mar","mie","jue","vie","sab","dom"].forEach(function(k){if(!Array.isArray(M[k]))return;var ya={};
