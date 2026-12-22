@@ -8,8 +8,8 @@
      menos de 3 m de movimiento no suma (ruido del GPS parado).
    - Al terminar: minutos en movimiento (sin pausas), km y recorrido van a Hoy → Deportes como cualquier sesión.
    Funciones puras gpsDist / gpsPaso / gpsSimpl / gpsSanRt (tests/gps.test.js). ===== */
-var GPS_MAXV={cor:9,cam:4,bic:25,nat:3,fut:9,bas:9,vol:9};   /* m/s máximos creíbles: correr ~32 km/h, caminar ~14, bici ~90; natación y los de equipo nunca usan GPS, solo la guía (gpsSolo) */
-function gpsSolo(k){return k==="nat"||k==="fut"||k==="bas"||k==="vol";}
+var GPS_MAXV={cor:9,cam:4,bic:25,nat:3,fut:9,bas:9,vol:9,ten:9,pad:9,box:9};   /* m/s máximos creíbles: correr ~32 km/h, caminar ~14, bici ~90; natación y los de equipo nunca usan GPS, solo la guía (gpsSolo) */
+function gpsSolo(k){return k==="nat"||serEq(k);}
 function gpsDist(a,b){var R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(x)));}
 /* un punto nuevo p=[lat,lon,t ms,precisión m]; st={k,pts:[[lat,lon,t]],m metros,hueco ms}. Devuelve qué pasó: "mal"|"quieto"|"salto"|"ok" */
 function gpsPaso(st,p){if(!p||!(p[3]<=35))return "mal";var L=st.pts[st.pts.length-1];
