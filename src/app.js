@@ -637,7 +637,7 @@ function renderHero(){
   var md=modeOf(d),rk=dayRK(d),pk=rk||(md==="sup"?null:(md==="ocu"&&OCU.indexOf(k)<0?null:(GD[k]?k:null)));
   /* ficha de entreno: qué toca, en pocas palabras */
   var gt,gs="",gi=HZI.pesa,gc="var(--gym)",rest=false;
-  if(NOGYM&&PF.BV.parq!==1){var ng=ngDia(d);gt=ng.k?depNom(ng.k):"Descanso";gs=ng.k?(ng.n>1?"y "+(ng.n-1)+" más":ng.ok?"Hecho":ng.h||"Te toca"):"Día libre";if(ng.k)gc="var(--ok)";else{gi=HZI.luna;gc="var(--muted)";rest=true;}}
+  if(NOGYM&&PF.BV.parq!==1){var ng=ngDia(d);gt=ng.k?depNom(ng.k):"Descanso";gs=ng.k?(ng.n>1?"y "+(ng.n-1)+" más":ng.ok?"Hecho":ng.h||"Te toca"):"Día libre";if(!ng.k&&yoCfg().arm){gt="Sin rutina";gs="Ármala en Entreno";}if(ng.k)gc="var(--ok)";else{gi=HZI.luna;gc="var(--muted)";rest=true;}}
   else if(NORUT){var pq=PF.BV.parq===1;gt=pq?"En pausa":"Sin rutina";gs=pq?"Falta el visto bueno médico":"Ármala en Entreno";gi=HZI.luna;gc="var(--muted)";rest=true;}
   else if(gymClosed(d)){gt="Gym cerrado";gs="No cuenta en tu racha";gi=HZI.luna;gc="var(--muted)";rest=true;}
   else if(vjDia(d)){gt=vjRut(d).t;gs="De viaje · 20 min";gi=HZI.mal;gc="var(--vj)";}
@@ -653,7 +653,7 @@ function renderHero(){
   var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+esc(t)+'</b><span id="'+id+'">'+esc(sub)+'</span></span>'+HZI.flecha+'</button>';};
   var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+esc(gt)+'</b><span id="hzgs">'+esc(gs)+'</span></span></div>':
     tile(' data-rpick'+(rk?' data-chg':''),rpick,hzRing(0,gc,gi),gt,gs,"hzgs");
-  var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),'Menú '+V.lab(mi),'','hzfs');
+  var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),V.arm?'Sin dieta':'Menú '+V.lab(mi),'','hzfs');
   $("hero").style.setProperty("--dc",dcol(k));
   $("hero").innerHTML='<div class="hzh"><b>'+esc(DY.n+' '+d.getDate())+'</b><span>'+esc(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
     '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
@@ -672,8 +672,9 @@ function updRings(){
   else if(tot)set(T[0],ds/tot,ds?ds+' de '+tot+' series':null,"Entreno: "+gt+", "+ds+" de "+tot+" series");
   else set(T[0],0,null,"Entreno: "+gt);
   var mt=T[1].querySelector("b").textContent;
-  if(SN)set(T[1],m.of?m.n/m.of:0,m.n+' de '+m.of+' comidas',"Comida: "+mt+", "+m.n+" de "+m.of+" comidas");
-  else set(T[1],m.kc/gl.k,fmt.format(m.kc)+' de '+fmt.format(gl.k)+' kcal<small>Proteína '+m.p+' de '+gl.p+' g</small>',
+  if(DV(d).arm)set(T[1],0,'Ármala en Comida',"Comida: sin dieta, ármala en Comida");
+  else if(SN)set(T[1],m.of?m.n/m.of:0,m.n+' de '+m.of+' comidas',"Comida: "+mt+", "+m.n+" de "+m.of+" comidas");
+  else set(T[1],gl.k?m.kc/gl.k:0,fmt.format(m.kc)+' de '+fmt.format(gl.k)+' kcal<small>Proteína '+m.p+' de '+gl.p+' g</small>',
     "Comida: "+mt+", "+fmt.format(m.kc)+" de "+fmt.format(gl.k)+" calorías y "+m.p+" de "+gl.p+" gramos de proteína");
 }
 /* ===== semanas pasadas: se pueden ver, no editar ===== */
@@ -1866,6 +1867,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   if(axt.length&&!V.vacio)h='<p class="alert">Escribiste alergias que la app no reconoce: '+esc(axt.join(", "))+'. Revisa los ingredientes de cada platillo o pide un plan a un nutriólogo.</p>'+h;
   /* dieta generada sin menús (alergias sin platillos todavía) */
   if(V.vacio)h=V.pend?'<div class="card" style="display:grid;gap:10px"><p>Tu plan de comida sale cuando termines de configurar.</p><button type="button" class="btn pri sm" data-bvsig="1" style="justify-self:start">Terminar de configurar</button></div>':
+    V.arm?'<div class="card norut"><h2>Arma tu dieta</h2><p>Escoge platillos o créalos con tus alimentos y gramos.</p><button type="button" class="btn pri" data-armard="1">Armar mi dieta</button></div>':
     '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'Con lo que no puedes comer todavía no hay menús en la app. Pide un plan a un nutriólogo.')+'</p></div>'+ardBtnHTML();
   else if(cmSeg==="semana")h+=ardBtnHTML();
   $("cmbody").innerHTML=h;
@@ -2404,7 +2406,7 @@ var diasAll=false,diasSeg="sem";try{diasSeg=localStorage.getItem("pvm:diasseg")|
 var MESL=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
 function gymOk(d){var tot=planTotal(d);return tot>0&&doneSets(d)*2>=tot;}
 /* dieta cumplida: todas las comidas menos una (4 de 5 en el plan 1, 3 de 4 en el plan 2) */
-function dietOk(d){var m=mealsDone(d);return m.n>=m.of-1;}
+function dietOk(d){var m=mealsDone(d);return m.n>=m.of-1&&!DV(d).arm;}   /* sin dieta armada todavía no se cuenta como cumplida */
 function dayStat(d){var k=KEYS[d.getDay()],gd=ddiff(d,TODAY)>0?!!planKey(d)||modeOf(d)==="sup"&&false:planTotal(d)>0||(modeOf(d)!=="sup"&&!!planKey(d)),isT=sameDay(d,TODAY),fut=ddiff(d,TODAY)>0,pre=ddiff(d,START)<0;
   var go=!fut&&!pre&&gd&&gymOk(d),fo=!fut&&!pre&&dietOk(d),pz=!pre&&!fut?pzOf(d):null;
   /* modo viaje (viaje.js): con la mitad de la rutina de viaje el día es verde aunque no haya dieta; sin ella es pausa */

@@ -155,14 +155,17 @@ function armEditaGym(){var B=PF.BV;if(!B||B.parq===1)return;var r=armResp(),ob=B
     var hoy=iso(TODAY),R=armRUT(D,{desde:p.RUT?hoy:iso(mondayOf(TODAY)),zonas:p.RUT?p.RUT.zonas:ob.zonas,no:p.RUT?p.RUT.no:ob.no});if(!R)return;
     if(p.RUT&&p.RUT.desde&&p.RUT.desde<hoy)p.RUTH=(Array.isArray(p.RUTH)?p.RUTH:[]).filter(function(y){return y&&y.desde&&y.desde<p.RUT.desde;}).concat([p.RUT]).slice(-12);
     else if(p.RUT&&p.RUT.desde)R.desde=p.RUT.desde;
-    p.RUT=R;p.BV.ng=0;if(p.BV.r&&typeof p.BV.r==="object"){p.BV.r.modo="mia";p.BV.r.gym=true;delete p.BV.r.rutM;}
+    var pri=!p.RUT;p.RUT=R;p.BV.ng=0;if(p.BV.r&&typeof p.BV.r==="object"){p.BV.r.modo="mia";p.BV.r.gym=true;delete p.BV.r.rutM;}
+    if(pri)ardAjusta(p);   /* primera rutina: la dieta ya cuenta estos días */
     sput("perfil",{p:p});toast("Rutina guardada");setTimeout(function(){location.reload();},500);}});}
 function armEditaYoga(){var c=yoCfg();if(c.emb||(PF.BV&&PF.BV.parq===1))return;
   /* si venía de la app, se abre con lo que ya tenía para cambiarlo */
   var D=c.mia?armYoDe(c.mia):{};if(!c.mia)c.d.forEach(function(k,i){D[k]={ex:genYoga({min:c.min,nv:c.nv,fo:c.fo,z:c.z,no:c.no,dia:i}).it.map(function(x){return {id:x.id,s:x.s,r:x.r};})};});
-  armAbrir({tipo:"yog",D:D,zonas:c.z,sug:{nv:c.nv,d:c.d},dia:KEYS[yoDia().getDay()],fin:function(D){yoPara();yoSet(function(p){armPonYo(p,D);});renderEntreno();toast("Rutina guardada");}});}
+  armAbrir({tipo:"yog",D:D,zonas:c.z,sug:{nv:c.nv,d:c.d},dia:KEYS[yoDia().getDay()],fin:function(D){yoPara();yoSet(function(p){armPonYo(p,D);});toast("Rutina guardada");
+    if(c.arm){var o=sget("perfil"),p=o&&o.p?JSON.parse(JSON.stringify(o.p)):null;if(p&&p.BV&&ardAjusta(p)){sput("perfil",{p:p});setTimeout(function(){location.reload();},500);return;}}
+    renderEntreno();}});}
 /* deja en el plan de yoga la rutina propia, sus días y el tiempo del día más largo */
-function armPonYo(p,D){var M=armYoA(D);if(!M)return;p.mia=M;p.d=Object.keys(M);p.min=Math.max(10,Math.min(300,Math.round(Math.max.apply(null,p.d.map(function(k){return armYoSeg(D[k]);}))/60)));}
+function armPonYo(p,D){var M=armYoA(D);if(!M)return;p.mia=M;delete p.arm;p.d=Object.keys(M);p.min=Math.max(10,Math.min(300,Math.round(Math.max.apply(null,p.d.map(function(k){return armYoSeg(D[k]);}))/60)));}
 function armBtnHTML(){return armOn()?'<button type="button" class="btn ghost armed" data-armar="gym">Editar mi rutina</button>':'';}
 if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-armar]");if(!b)return;if(b.dataset.armar==="yog")armEditaYoga();else armEditaGym();});
 if(typeof module!=="undefined")module.exports={armSan:armSan,armSr:armSr,armMin:armMin,armRUT:armRUT,armDe:armDe,armSanYo:armSanYo,armNuevo:armNuevo};

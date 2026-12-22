@@ -96,6 +96,7 @@ function yoSanPlan(x,o){if([0,1,2].indexOf(x.nv)>=0)o.nv=x.nv;if(/^(eq|fle|fue|c
   if(Array.isArray(x.z))o.z=["rod","hom","lum","cod","mun"].filter(function(q){return x.z.indexOf(q)>=0;});
   if(Array.isArray(x.no)){var n=yoIds(x.no);if(n.length)o.no=n;}
   if(x.mia&&typeof armSanYo==="function"){var M=armSanYo(x.mia);if(M)o.mia=M;}   /* rutina armada a mano (armar.js) */
+  if(x.arm===1&&!o.mia)o.arm=1;   /* la quiso armar a mano y la dejó para después */
   if(x.emb===1)o.emb=1;return o;}
 function yoSanSes(v,o){if(Array.isArray(v.ys)){var y=yoIds(v.ys);
     if(y.length){o.ys=y;if(typeof v.yt==="number"&&v.yt===Math.floor(v.yt)&&v.yt>=y.length&&v.yt<=60)o.yt=v.yt;}}return o;}
@@ -111,7 +112,7 @@ var YOAP=false,YOT=null,YOD=null,YG=null,YOW=null;
 function yoOn(){return !!depPlan().yog;}
 function yoCfg(){var p=depPlan().yog||{d:[],min:30,h:""},z=p.z;
   if(!z)z=typeof cjZonas==="function"&&PF.RUT?cjZonas():PF.BV&&PF.BV.r&&Array.isArray(PF.BV.r.zonas)?PF.BV.r.zonas:[];
-  return {d:p.d,min:p.min,h:p.h,nv:p.nv||0,fo:p.fo||"eq",z:z,no:p.no||[],emb:p.emb,mia:p.mia||null};}
+  return {d:p.d,min:p.min,h:p.h,nv:p.nv||0,fo:p.fo||"eq",z:z,no:p.no||[],emb:p.emb,arm:p.arm,mia:p.mia||null};}
 function yoSes(d){var c=yoCfg(),i=c.d.indexOf(KEYS[d.getDay()]);
   /* la suya: la de ese día o, si practica otro día, la primera que tenga */
   if(c.mia){var D=armYoDe(c.mia),x=D[KEYS[d.getDay()]]||D[Object.keys(D)[0]];if(x){var it=x.ex.map(function(e){return {id:e.id,s:e.s,l:YOX[e.id].l,r:e.r};});return {it:it,mia:1,seg:it.reduce(function(a,y){return a+yoCosto(y);},0)};}}
@@ -145,6 +146,7 @@ function yoEntreno(){var v=$("v-entreno"),sw=$("entsw"),bx=$("yogav"),de=$("depe
   bx.innerHTML=yoHTML();yoTick();return true;}
 function yoHTML(){var c=yoCfg();
   if(c.emb)return '<div class="card norut"><h2>Yoga en embarazo</h2><p>Esta rutina no está hecha para el embarazo: tiene posturas boca arriba y boca abajo. Pregúntale a tu médico y busca una clase de yoga prenatal.</p><p class="small muted">Tu clase la puedes anotar en Hoy, en Deportes.</p><button type="button" class="btn ghost sm" data-yo="noemb">No estoy en embarazo</button></div>';
+  if(c.arm)return '<div class="card norut"><h2>Arma tu rutina de yoga</h2><p>Elige tus días, tus posturas y cuánto dura cada una. También puedes partir de una sugerida.</p><button type="button" class="btn pri" data-armar="yog">Armar mi rutina</button><button type="button" class="btn ghost" data-yo="app">Que la app la arme</button></div>';
   var d=yoDia(),S=yoSes(d),r=yoReg(d),ys=r.ys||[],fut=ddiff(d,TODAY)>0,mon=mondayOf(TODAY),h="";
   var D=[0,1,2,3,4,5,6].map(function(i){return addD(mon,i);}).filter(function(x){return c.d.indexOf(KEYS[x.getDay()])>=0||sameDay(x,TODAY)||yoReg(x).m>0;});
   h+='<div class="chips" aria-label="Día de yoga">'+D.map(function(x){return '<button type="button" class="chip" data-yod="'+iso(x)+'" aria-pressed="'+sameDay(x,d)+'" style="--cc:var(--ok)"><i></i>'+DAYS[x.getDay()].s+' '+x.getDate()+(sameDay(x,TODAY)?' · hoy':'')+(yoReg(x).m>0?' ✓':'')+'</button>';}).join("")+'</div>';
@@ -227,7 +229,7 @@ function ngSemana(mon){var g=0,P=depPlan(),s=0;Object.keys(P).forEach(function(k
     if(a==="fin")yoFin(d);
     if(a==="seguir"){var r=yoReg(d);r.m=0;yoPon(d,r);}
     if(a==="todas")yoSet(function(p){delete p.no;});
-    if(a==="app"){if(!YOAP){YOAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}YOAP=false;yoPara();yoSet(function(p){delete p.mia;});}
+    if(a==="app"){if(!YOAP&&!yoCfg().arm){YOAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}YOAP=false;yoPara();yoSet(function(p){delete p.mia;delete p.arm;});}
     if(a==="noemb")yoSet(function(p){delete p.emb;});
     re();});
   v.addEventListener("change",function(e){var t=e.target,d=yoDia(),r;
