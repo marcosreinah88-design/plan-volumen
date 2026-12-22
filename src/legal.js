@@ -13,8 +13,9 @@
    - 2026-12-19a (pedido de Marcos): Amigos como pestaña: historias de 24 h, me gusta, quién vio tu historia y copiar rutinas (amigos2.sql).
    - 2026-12-19b (pedido de Marcos): Entrenar juntos (juntos.js, supabase/sql/juntos.sql).
    - 2026-12-22a (pedido de Marcos): la app es de cualquier deporte; rutina de yoga (yoga.js): nivel, posturas y zonas que cuidas.
-   - 2026-12-22b (pedido de Marcos): plan de correr (correr.js): nivel, lo que buscas y tramos de cada carrera. ===== */
-var LEGAL_V="2026-12-22b",LGK="pvmui:lg";
+   - 2026-12-22b (pedido de Marcos): plan de correr (correr.js): nivel, lo que buscas y tramos de cada carrera.
+   - 2026-12-22c (pedido de Marcos): natación (natacion.js). El texto quedó general ("en los deportes con plan") para que sirva a los que siguen. ===== */
+var LEGAL_V="2026-12-22c",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -28,7 +29,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<ul><li><b>Edad</b> (de tu fecha de nacimiento; solo se guarda la edad), sexo, peso y estatura. Peso y estatura son datos de salud (sensibles). En tu equipo.</li>'+
   '<li>Experiencia entrenando, objetivo, días y minutos, lugar, ejercicios y platillos que no quieres, gustos. No sensibles. En tu equipo.</li>'+
   '<li>Registros diarios: peso, entrenos, comidas, agua, café, medidas, composición corporal y fotos. Peso, medidas y fotos son sensibles. En tu equipo.</li>'+
-  '<li>Deportes que anotas: cuál, minutos, qué tan duro fue y, según el deporte, metros, kilómetros, si fue partido y su resultado; en yoga, tu nivel, lo que buscas y las posturas que haces; al correr, tu nivel, lo que buscas y el tiempo y la distancia de cada tramo. No sensibles (las zonas del cuerpo que cuidas y el embarazo sí lo son y se usan para no darte posturas que las carguen). En tu equipo.</li>'+
+  '<li>Deportes que anotas: cuál, minutos, qué tan duro fue y, según el deporte, metros, kilómetros, si fue partido y su resultado; en yoga, tu nivel, lo que buscas y las posturas que haces; en los demás deportes con plan (como correr o nadar), tu nivel, lo que buscas, cómo entrenas y el tiempo y la distancia de cada tramo. No sensibles (las zonas del cuerpo que cuidas y el embarazo sí lo son y se usan para no darte posturas que las carguen). En tu equipo.</li>'+
   '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno → Correr y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; no se manda a la nube del responsable ni a nadie más.</li>'+
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
@@ -66,7 +67,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>11. Cambios a este aviso</h3><p>Cualquier cambio se avisa dentro de la app, con la fecha de actualización arriba, antes de que aplique.</p>'+
   '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025).</p>';};
 var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
-  '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma rutinas de gimnasio, de yoga y de correr y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
+  '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma rutinas de gimnasio, de yoga y de otros deportes y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
   '<h3>2. Quién puede usarla</h3><p>Solo personas de 18 años o más. Al usarla declaras que eres mayor de edad y que todo lo que contestas es verdad. Si das datos falsos, el plan puede no ser seguro para ti.</p>'+
   '<h3>3. No es atención médica</h3><ul><li>La app es <b>educativa</b>. No sustituye a un médico, a un nutriólogo con cédula profesional ni a un entrenador. No diagnostica ni trata enfermedades.</li>'+
   '<li>La revisión con IA solo comenta el plan que ya armó la app, citando una fuente. No cambia tus números ni tus elecciones y puede equivocarse.</li><li>Consulta a un profesional antes de empezar si tienes dudas sobre tu salud.</li></ul>'+

@@ -19,8 +19,8 @@ var A=Y.genYoga({min:30,nv:1,fo:"eq",dia:0});ok(JSON.stringify(A)===JSON.stringi
 ok(JSON.stringify(A)!==JSON.stringify(Y.genYoga({min:30,nv:1,fo:"eq",dia:1})),"otro día, otra rutina");
 var ps=Y.yoPasos(A,["respira"]);ok(ps.length&&ps.every(function(x){return x.id!=="respira";})&&A.it.slice(1).every(function(x){return ps.filter(function(q){return q.id===x.id;}).length===x.r*(x.l?2:1)&&ps.filter(function(q){return q.id===x.id&&q.ult;}).length===1;}),"la guía da cada lado y vuelta, y salta lo hecho");
 /* limpieza y registro */
-var q=D.depSanPlan({yog:{d:["lun"],min:30,nv:1,fo:"fle",z:["rod","x"],no:["perro","<b>"],emb:1,otro:2},nat:{d:["mar"],nv:2}});
-ok(JSON.stringify(q.yog)==='{"d":["lun"],"min":30,"h":"","nv":1,"fo":"fle","z":["rod"],"no":["perro"],"emb":1}'&&q.nat.nv===undefined,"plan de yoga limpio: "+JSON.stringify(q));
+var q=D.depSanPlan({yog:{d:["lun"],min:30,nv:1,fo:"fle",z:["rod","x"],no:["perro","<b>"],emb:1,otro:2},bic:{d:["mar"],nv:2}});
+ok(JSON.stringify(q.yog)==='{"d":["lun"],"min":30,"h":"","nv":1,"fo":"fle","z":["rod"],"no":["perro"],"emb":1}'&&q.bic.nv===undefined,"plan de yoga limpio: "+JSON.stringify(q));
 ok(JSON.stringify(D.depSanPlan({yog:{nv:7,fo:"toString",z:"rod"}}).yog)==='{"d":[],"min":60,"h":""}',"valores raros fuera");
 var s=D.depSanSes("yog",{m:20,e:3,ys:["perro","perro",5,"<i>"],yt:12});ok(JSON.stringify(s)==='{"m":20,"e":3,"ys":["perro"],"yt":12}',"sesión limpia: "+JSON.stringify(s));
 ok(D.depResumen("yog",s)==="1 de 12 posturas · esfuerzo 3","resumen: "+D.depResumen("yog",s));
