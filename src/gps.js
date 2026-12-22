@@ -8,7 +8,8 @@
      menos de 3 m de movimiento no suma (ruido del GPS parado).
    - Al terminar: minutos en movimiento (sin pausas), km y recorrido van a Hoy → Deportes como cualquier sesión.
    Funciones puras gpsDist / gpsPaso / gpsSimpl / gpsSanRt (tests/gps.test.js). ===== */
-var GPS_MAXV={cor:9,cam:4,bic:25,nat:3};   /* m/s máximos creíbles: correr ~32 km/h, caminar ~14, bici ~90; natación nunca usa GPS, solo la guía */
+var GPS_MAXV={cor:9,cam:4,bic:25,nat:3,fut:9,bas:9,vol:9};   /* m/s máximos creíbles: correr ~32 km/h, caminar ~14, bici ~90; natación y los de equipo nunca usan GPS, solo la guía (gpsSolo) */
+function gpsSolo(k){return k==="nat"||k==="fut"||k==="bas"||k==="vol";}
 function gpsDist(a,b){var R=6371000,r=Math.PI/180,dl=(b[0]-a[0])*r,dn=(b[1]-a[1])*r,x=Math.sin(dl/2)*Math.sin(dl/2)+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dn/2)*Math.sin(dn/2);return 2*R*Math.asin(Math.min(1,Math.sqrt(x)));}
 /* un punto nuevo p=[lat,lon,t ms,precisión m]; st={k,pts:[[lat,lon,t]],m metros,hueco ms}. Devuelve qué pasó: "mal"|"quieto"|"salto"|"ok" */
 function gpsPaso(st,p){if(!p||!(p[3]<=35))return "mal";var L=st.pts[st.pts.length-1];
@@ -61,8 +62,8 @@ function gpsNg(){return !!(GPS.st?GPS.st.ng:GPS.plan&&GPS.plan.ng);}
 /* guía por tramos: avanza, suena y dice lo que sigue. true = cambió de tramo */
 function gpsGuia(forzar){var st=GPS.st,g=st&&st.g;if(!g||g.i>=g.P.length||(st.pausa&&!forzar))return false;
   if(!serAvanza(g,gpsMs(st),st.m,forzar))return false;gpsGuardaCur();
-  var fin=g.i>=g.P.length;if(typeof sfx==="function")sfx(fin?"logro":"ejercicio");gpsVoz(fin?"Terminaste tu sesión. Bien hecho.":gpsDice(st.k,g.P[g.i]));return true;}
-function gpsDice(k,p){var T=serTipos(k)[p.k];return serNom(k,p.k,p.e).replace(" · ",", ")+", "+(p.u==="s"?(p.v>=60?Math.floor(p.v/60)+(p.v<120?" minuto":" minutos")+(p.v%60?" "+(p.v%60):""):p.v+" segundos"):p.v>=1000?String(p.v/1000).replace(".",",")+" kilómetros":p.v+" metros");}
+  var fin=g.i>=g.P.length;if(typeof sfx==="function")sfx(fin?"logro":"ejercicio");gpsVoz(fin?"Terminaste tu sesión. Bien hecho.":gpsDice(st.k,g.P[g.i],g.P[g.i+1]));return true;}
+function gpsDice(k,p,sg){var T=serTipos(k)[p.k];if(serEq(k)&&p.k==="des"&&sg)return "Cambio. Sigue "+serNom(k,sg.k).toLowerCase();return serNom(k,p.k,p.e).replace(" · ",", ")+", "+(p.u==="s"?(p.v>=60?Math.floor(p.v/60)+(p.v<120?" minuto":" minutos")+(p.v%60?" "+(p.v%60):""):p.v+" segundos"):p.v>=1000?String(p.v/1000).replace(".",",")+" kilómetros":p.v+" metros");}
 /* natación: metros hechos y botones (al llegar lo marcas; el descanso corre solo) */
 function gpsMts(g){return g.tr.reduce(function(a,x){return a+x[2];},0);}
 function gpsNatB(g){var p=g.P[g.i];return '<button type="button" class="btn pri gpsgo" data-gps="sig">'+(p.k==="des"?'Empezar ya':p.u==="m"?'Ya llegué':'Siguiente')+'</button>'+(p.rt>1&&p.r<p.rt?'<button type="button" class="btn ghost" data-gps="serie">Ya hice toda la serie</button>':'');}
@@ -71,14 +72,15 @@ function gpsVozOn(){try{return typeof speechSynthesis!=="undefined"&&localStorag
 function gpsVoz(t){if(!gpsVozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-MX";speechSynthesis.speak(u);}catch(e){}}
 function gpsGuiaHTML(st){var g=st.g,T=serTipos(st.k),p=g.P[g.i],ag=st.k==="nat";
   if(!p)return '<div class="sergu sn1"><b class="sergn">Sesión completa</b><p class="small">Toca «Terminar y guardar». Si sigues, el tiempo también cuenta.</p></div>';
-  var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];
-  return '<div class="sergu sn'+t[1]+'"><span class="eyebrow">Tramo '+(g.i+1)+' de '+g.P.length+(p.rt>1?' · vuelta '+p.r+' de '+p.rt:'')+'</span><b class="sergn">'+serNom(st.k,p.k,p.e)+'</b><b class="yorel" role="timer">'+(p.u==="m"&&st.ng?serCant(p.v,"m",st.k):f.tx)+'</b><div class="prog"><i style="width:'+Math.round(f.f*100)+'%"></i></div>'+
+  var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];if(nx&&nx.k==="des"&&serEq(st.k)&&g.P[g.i+2])nx=g.P[g.i+2];
+  return '<div class="sergu sn'+t[1]+'"><span class="eyebrow">'+(serEq(st.k)?'Ejercicio ':'Tramo ')+(g.i+1)+' de '+g.P.length+(p.rt>1?' · vuelta '+p.r+' de '+p.rt:'')+'</span><b class="sergn">'+serNom(st.k,p.k,p.e)+'</b><b class="yorel" role="timer">'+(p.u==="m"&&st.ng?serCant(p.v,"m",st.k):f.tx)+'</b><div class="prog"><i style="width:'+Math.round(f.f*100)+'%"></i></div>'+
     '<p class="small">'+(p.u==="m"&&st.ng&&!ag?'Toca «Siguiente tramo» cuando los completes en la caminadora.':t[2])+'</p><p class="small muted">'+(nx?'Después: '+serNom(st.k,nx.k,nx.e).toLowerCase()+', '+serCant(nx.v,nx.u,st.k):'Es el último')+'</p></div>';}
 function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;var st=GPS.st,k=st?st.k:GPS.k,ms=gpsMs(st),km=st?st.m/1000:0,x=depDe(k);
   var sen=GPS.err?'<p class="gpserr">'+esc(GPS.err)+'</p>':GPS.acc==null?'<p class="small muted">Buscando el GPS…</p>':'<p class="small '+(GPS.acc<=35?'ok':'muted')+'">GPS '+(GPS.acc<=15?'muy bien':GPS.acc<=35?'bien':'débil, espera un poco')+' (±'+Math.round(GPS.acc)+' m)</p>';
   var nums='<div class="gpsn"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+(Math.round(km*100)/100).toFixed(2)+'</b><span>km</span></div><div><b>'+(st?gpsRitmo(st):'—')+'</b><span>'+(k==="bic"?'velocidad':'ritmo promedio')+'</span></div></div>';
   if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En caminadora: solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
-    if(k==="nat"){sen='<p class="small muted">Deja el teléfono en la orilla, donde no se moje.</p>';if(st&&st.g)nums='<div class="gpsn dos"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+depNum(gpsMts(st.g))+'</b><span>metros</span></div></div>';}}
+    if(k==="nat"){sen='<p class="small muted">Deja el teléfono en la orilla, donde no se moje.</p>';if(st&&st.g)nums='<div class="gpsn dos"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+depNum(gpsMts(st.g))+'</b><span>metros</span></div></div>';}
+    else if(gpsSolo(k))sen='<p class="small muted">Deja el teléfono donde lo oigas: suena y dice cada cambio.</p>';}
   if(soloNum){var n=v.querySelector(".gpsn"),gu=v.querySelector(".sergu");if(n){n.outerHTML=nums;if(gu&&st&&st.g)gu.outerHTML=gpsGuiaHTML(st);return;}}
   var rt=st?gpsSimpl(st.pts,300):[];
   var h='<div class="gpsh"><b>'+(x?x[2]+' ':'')+(st||gpsNg()?esc(x[1]):'GPS')+'</b><button type="button" class="x" data-gps="cerrar" aria-label="Cerrar">'+ic("x")+'</button></div>';
@@ -88,22 +90,23 @@ function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;var st=GPS.st,
   h+=nums+sen+(st&&st.top&&km>st.top?'<p class="note info">Ya pasaste tu tope de hoy ('+st.top+' km).</p>':'')+(gpsNg()?'':rt.length>=2?gpsSVG(rt,320,180):'<div class="gpsmap vacio"><span class="small muted">'+(st?'Aquí sale tu recorrido cuando empieces a moverte.':'Tu recorrido sale aquí.')+'</span></div>');
   if(st&&st.hueco>60000)h+='<p class="small muted">Hubo '+Math.round(st.hueco/60000)+' min sin GPS (pantalla apagada o sin señal); ese tramo va en línea recta.</p>';
   if(!st)h+='<button type="button" class="btn pri gpsgo" data-gps="empezar"'+(gpsOn()||gpsNg()?'':' disabled')+'>Empezar</button><p class="small muted">'+(gpsNg()?'Deja la app abierta y la pantalla prendida para que suene cada cambio.':'Deja la app abierta y la pantalla prendida: en el iPhone el GPS se detiene si la bloqueas. La app trata de que no se apague sola.')+'</p>';
-  else h+=(st.g?'<div class="gpsb">'+(st.g.i<st.g.P.length?k==="nat"?gpsNatB(st.g):'<button type="button" class="btn ghost" data-gps="sig">Siguiente tramo</button>':'')+(typeof speechSynthesis!=="undefined"?'<button type="button" class="btn ghost" data-gps="voz" aria-pressed="'+gpsVozOn()+'">Voz: '+(gpsVozOn()?'sí':'no')+'</button>':'')+'</div>':'')+'<div class="gpsb"><button type="button" class="btn '+(st.pausa?'pri':'ghost')+'" data-gps="pausa">'+(st.pausa?'Seguir':'Pausar')+'</button><button type="button" class="btn pri" data-gps="fin">Terminar y guardar</button></div>'+
+  else h+=(st.g?'<div class="gpsb">'+(st.g.i<st.g.P.length?k==="nat"?gpsNatB(st.g):'<button type="button" class="btn ghost" data-gps="sig">'+(gpsSolo(k)?'Siguiente':'Siguiente tramo')+'</button>':'')+(typeof speechSynthesis!=="undefined"?'<button type="button" class="btn ghost" data-gps="voz" aria-pressed="'+gpsVozOn()+'">Voz: '+(gpsVozOn()?'sí':'no')+'</button>':'')+'</div>':'')+'<div class="gpsb"><button type="button" class="btn '+(st.pausa?'pri':'ghost')+'" data-gps="pausa">'+(st.pausa?'Seguir':'Pausar')+'</button><button type="button" class="btn pri" data-gps="fin">Terminar y guardar</button></div>'+
     '<div class="gpsb"><button type="button" class="btn ghost sm" data-gps="bloq">Bloquear toques</button><button type="button" class="lnk small" data-gps="tirar">'+(GPS.del?'Toca otra vez para borrar esta grabación':'Borrar sin guardar')+'</button></div>';
   if(GPS.bloq)h+='<div class="gpslk"><p>Toques bloqueados</p><button type="button" class="btn ghost" data-gps="desbloq">Mantén presionado para desbloquear</button></div>';
   v.innerHTML='<div class="gpsin">'+h+'</div>';}
 function gpsEmpieza(){var pl=GPS.plan;if(!gpsOn()&&!gpsNg())return;GPS.st={k:GPS.k,t0:Date.now(),pz:0,pts:[],m:0,dia:iso(TODAY)};
-  if(pl){GPS.st.g={P:serPasos(pl),i:0,a:0,m0:0,tr:[]};if(GPS.k==="nat")GPS.st.g.mt=1;if(pl.top)GPS.st.top=pl.top;if(pl.ng)GPS.st.ng=1;GPS.plan=null;if(typeof ensureAudio==="function")ensureAudio();gpsVoz(gpsDice(GPS.st.k,GPS.st.g.P[0]));}
+  if(pl){GPS.st.g={P:serPasos(pl),i:0,a:0,m0:0,tr:[]};if(GPS.k==="nat")GPS.st.g.mt=1;if(pl.top)GPS.st.top=pl.top;if(pl.ng)GPS.st.ng=1;if(pl.ti)GPS.st.ti=pl.ti;GPS.plan=null;if(typeof ensureAudio==="function")ensureAudio();gpsVoz(gpsDice(GPS.st.k,GPS.st.g.P[0]));}
   gpsGuardaCur();gpsWake();if(!GPS.st.ng)gpsMira();gpsPinta();if(typeof sfx==="function")sfx("serie");}
 function gpsPausa(){var st=GPS.st;if(!st)return;if(st.pausa){st.pz+=Date.now()-st.pausa;delete st.pausa;st.corte=true;gpsWake();}else{st.pausa=Date.now();gpsSuelta();}gpsGuardaCur();gpsPinta();}
 function gpsTermina(){var st=GPS.st;if(!st)return;st.fin=st.pausa||Date.now();var ms=gpsMs(st),k=st.k,km=Math.round(st.m/10)/100,mi=Math.max(1,Math.round(ms/60000)),d=fromIso(st.dia||iso(TODAY));
   if(ddiff(d,TODAY)!==0)d=TODAY;   /* si cruzó la medianoche, va hoy */
   var dd=dayDoc(d);if(!dd.dp)dd.dp={};var v=depSanSes(k,dd.dp[k])||{m:0},ya=v.m>0;
   v.m=Math.min(600,(ya?v.m:0)+mi);if(km>=0.1)v.km=Math.min(300,Math.round(((ya&&v.km?v.km:0)+km)*100)/100);var rt=gpsSimpl(st.pts,300);if(rt.length>=2)v.rt=rt;
+  if(st.ti==="par"||st.ti==="ent"&&v.ti!=="par")v.ti=st.ti;
   if(st.g){var g=st.g;serAvanza(g,ms,st.m);if(g.i<g.P.length&&ms-g.a>=5000&&!(g.mt&&g.P[g.i].u==="m"))serAvanza(g,ms,st.m,true);if(g.tr.length){v.tr=g.tr;v.bt=g.P.length;}
     if(g.mt){var mt=(ya&&v.mt?v.mt:0)+gpsMts(g);if(mt>=25)v.mt=Math.min(20000,mt);}}
   dd.dp[k]=depSanSes(k,v);saveDay(d);GPS.st=null;gpsGuardaCur();gpsDeja();gpsSuelta();
-  if(typeof sfx==="function")sfx("logro");toast(depNom(k)+": "+(k==="nat"&&v.mt?depNum(v.mt)+" m en "+depMinTx(v.m):(km>=0.1?km+" km en ":"")+depMinTx(mi))+". Abajo puedes poner "+(k==="nat"?"":st.ng?"tus kilómetros y ":"")+"qué tan duro fue.");
+  if(typeof sfx==="function")sfx("logro");toast(depNom(k)+": "+(k==="nat"&&v.mt?depNum(v.mt)+" m en "+depMinTx(v.m):(km>=0.1?km+" km en ":"")+depMinTx(mi))+(st.ti==="par"?". Al terminar el partido, cambia los minutos y pon el resultado.":". Abajo puedes poner "+(k==="nat"?"":st.ng&&!gpsSolo(k)?"tus kilómetros y ":"")+"qué tan duro fue."));
   if(typeof selDay!=="undefined"&&!sameDay(selDay,d))selDay=d;gpsCierra();if(typeof renderHoy==="function")renderHoy();}
 function gpsTira(){if(!GPS.del){GPS.del=true;gpsPinta();return;}GPS.st=null;gpsGuardaCur();gpsDeja();gpsSuelta();GPS.del=false;toast("Grabación borrada");gpsCierra();}
 (function(){if(typeof document==="undefined")return;
