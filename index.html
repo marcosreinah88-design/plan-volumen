@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-lle0kRyGh8P2PepwnK4+hyMUmrqUSpZ4nqDX6Vt98ao=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-DtEG4pQn3If1o16644VZzIigJ4r5+8Y0aVbzbt2Y2Yo=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -3923,6 +3923,72 @@ if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI
     {n:"Papas rellenas y enfrijoladas",otro:true,des:D2.des,days:{lun:{com:D2.papasPic,cen:D2.enfri},mar:{com:D2.papasPic,cen:D2.enfri},mie:{com:D2.papasPic,cen:D2.enfri},jue:{com:D2.papasPic,cen:D2.enfri},vie:{com:D2.papasPic,cen:D2.enfri},sab:{com:D2.papasPic,cen:D2.enfri}},dom:{cen:D2.enfri}},
     {n:"Bistec encebollado y croquetas",otro:true,des:D2.des,days:{lun:{com:D2.bistecEnc,cen:D2.croq},mar:{com:D2.bistecEnc,cen:D2.croq},mie:{com:D2.bistecEnc,cen:D2.croq},jue:{com:D2.bistecEnc,cen:D2.croq},vie:{com:D2.bistecEnc,cen:D2.croq},sab:{com:D2.bistecEnc,cen:D2.croq}},dom:{cen:D2.croq}}
     ]};
+  /* ===== vacaciones: solo cenas (elegido por Marcos el 21 dic 2026: "Sí, solo cenas"). En vacaciones la comida es la familiar, así que
+     Súper y Cocinar usan h1v (domingo a miércoles, 4 cenas) y h2v (jueves a sábado, 3 cenas): lo mismo de h1/h2 sin la parte de la
+     comida. Las porciones de cada cena no cambian. Si cambias h1/h2, cambia también esto (tests/vacaciones-cenas.test.js). ===== */
+  (function(){
+    var A=N2.MENUS[0],B=N2.MENUS[1],C=N2.MENUS[2];
+    A.h1v={min:25,steps:[
+      ["0:00","Relleno de las quesadillas (4 noches).","Rebana 280 g de champiñones y 1 pimiento y saltéalos 8 min en 4 cditas de aceite con sal. Divídelo en 4 y al refri."],
+      ["0:20","Cada noche.","6 tortillas de harina con 35 g de queso Oaxaca, 2 rebanadas de jamón y tu porción de relleno, 5 min en el comal. Hoy ya cenas así."],
+      ["0:25","Listo.",""]],
+      store:[["Relleno de quesadillas · 4","Domingo a miércoles","Refri"]],
+      shop:[
+       ["Proteína",[["Jamón de pavo",8,"rebanadas"],["Queso Oaxaca",140,"g"]]],
+       ["Cereales y tubérculos",[["Tortillas de harina chicas",24,"","congela en bolsas de 6"]]],
+       ["Fruta y verdura",[["Manzana",4,""],["Pimiento",1,""],["Champiñones",280,"g"]]]]};
+    A.h2v={min:25,steps:[
+      ["0:00","Relleno de las quesadillas (3 noches).","Saltea 210 g de champiñones y 1 pimiento rebanados en 3 cditas de aceite, 8 min. Divídelo en 3 y al refri."],
+      ["0:20","Cada noche.","6 tortillas con 35 g de Oaxaca, 2 rebanadas de jamón y el relleno, 5 min en el comal."],
+      ["0:25","Listo.",""]],
+      store:[["Relleno de quesadillas · 3","Jueves a sábado","Refri"]],
+      shop:[
+       ["Proteína",[["Jamón de pavo",6,"rebanadas"],["Queso Oaxaca",105,"g"]]],
+       ["Cereales y tubérculos",[["Tortillas de harina chicas",18,"","congela en bolsas de 6"]]],
+       ["Fruta y verdura",[["Manzana",3,""],["Pimiento",1,""],["Champiñones",210,"g"]]]]};
+    B.h1v={min:15,steps:[
+      B.h1.steps[2].slice(),
+      ["0:10","Cada noche.",B.h1.steps[4][2]],
+      ["0:15","Listo.",""]],
+      store:B.h1.store.slice(1),
+      shop:[
+       ["Proteína",[["Res molida 90/10",320,"g"],["Queso amarillo",4,"rebanadas delgadas"]]],
+       ["Cereales y tubérculos",[["Papa",2,"kg","≈ 8 grandes; 500 g por cena"],["Pan de hamburguesa",4,"","congela los que sobren"]]],
+       ["Fruta y verdura",[["Jitomate",2,""],["Cebolla",1,""]]],
+       ["Grasas y sazón",[["Ajo en polvo, pimienta"],["Papel encerado"]]]]};
+    B.h1v.steps[0][0]="0:00";
+    B.h2v={min:15,steps:[
+      B.h2.steps[2].slice(),
+      ["0:10","Cada noche.","La carne en air fryer a 200 °C 10 min, en pan con 1 rebanada delgada de queso, jitomate y cebolla. Al lado, 500 g de papa en gajos con 1 cdita de aceite, 20 min en la air fryer."],
+      ["0:15","Listo.",""]],
+      store:B.h2.store.slice(1),
+      shop:[
+       ["Proteína",[["Res molida 90/10",240,"g","congélala hasta el martes"],["Queso amarillo",3,"rebanadas delgadas"]]],
+       ["Cereales y tubérculos",[["Papa",1.5,"kg","≈ 6 grandes; 500 g por cena"],["Pan de hamburguesa",3,"","congela los que sobren"]]],
+       ["Fruta y verdura",[["Jitomate",2,""],["Cebolla",1,""]]],
+       ["Grasas y sazón",[["Ajo en polvo, pimienta"],["Papel encerado"]]]]};
+    B.h2v.steps[0][0]="0:00";
+    C.h1v={min:40,steps:[
+      ["0:00","Pasta.",C.h1.steps[1][2]],
+      ["0:05",C.h1.steps[3][1],C.h1.steps[3][2]],
+      ["0:30","Porciona y enfría.","Pasta con atún en 4 tuppers (hoy a miércoles), con 1 cda de parmesano rallado encima al servir. Todo al refri antes de 1 hora."],
+      ["0:40","Listo.",""]],
+      store:C.h1.store.slice(1),
+      shop:[
+       ["Proteína",[["Atún en agua",3,"latas"],["Queso parmesano",20,"g"]]],
+       ["Cereales y tubérculos",[["Pasta",600,"g"]]],
+       ["Fruta y verdura",[["Manzana",4,""],["Jitomate",8,""],["Pimiento",2,""],["Champiñones",200,"g"]]]]};
+    C.h2v={min:40,steps:[
+      ["0:00","Pasta.",C.h2.steps[1][2]],
+      ["0:05",C.h2.steps[3][1],C.h2.steps[3][2]],
+      ["0:30","Porciona y enfría.","3 tuppers para jueves a sábado, con 1 cda de parmesano rallado encima al servir."],
+      ["0:40","Listo.",""]],
+      store:C.h2.store.slice(1),
+      shop:[
+       ["Proteína",[["Atún en agua",3,"latas"],["Queso parmesano",15,"g"]]],
+       ["Cereales y tubérculos",[["Pasta",450,"g"]]],
+       ["Fruta y verdura",[["Manzana",3,""],["Jitomate",6,""],["Pimiento",2,""],["Champiñones",150,"g"]]]]};
+  })();
   /* ===== dieta generada (fase 2 de la app pública, paso 6b, 15 dic 2026)
      Si el perfil trae DIETA (la arma genDieta en la bienvenida), la app usa ese plan en lugar del plan 2 de Marcos, para todas
      las fechas: misma forma que N2 (2 menús, el primero de domingo a miércoles con batch del domingo y el segundo de jueves a
@@ -3945,6 +4011,9 @@ if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI
       if(!g[c]){g[c]={};o.push(c);}g[c][A.n]=(g[c][A.n]||0)+q;});});
       return o.map(function(c){return [c,Object.keys(g[c]).map(function(nm){var q=g[c][nm];return nm.indexOf("scoop")>=0?[nm,Math.round(q/31),"scoop"]:[nm,q>=1000?Math.round(q/100)/10:Math.round(q/10)*10,q>=1000?"kg":"g"];})];});}
     function mitad(com,cen,nc,ne,dias){
+      if(!nc)return {min:25,steps:[["0:00","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
+        ["0:20","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:25","Listo.",""]],
+        store:[[cen.t+" · "+ne,dias,"Refri"]],shop:shop([[cen,ne]])};
       return {min:45,steps:[["0:00","Comida ("+nc+" porciones).","Prepara "+nc+" porciones de "+com.t.toLowerCase()+": cada una "+com.d],
         ["0:20","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
         ["0:40","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:45","Listo.",""]],
@@ -3953,7 +4022,8 @@ if(typeof module!=="undefined")module.exports={genDieta:genDieta,GDI_K:GDI_K,GDI
     var KS=["lun","mar","mie","jue","vie","sab"];
     var MENUS=MS.map(function(m,i){var c=plato(m.com),e=plato(m.cen),dd={};KS.forEach(function(k){dd[k]={com:c,cen:e};});
       return {n:c.t+" y "+e.t.charAt(0).toLowerCase()+e.t.slice(1),short:c.t+" de comida, "+e.t.toLowerCase()+" de cena",des:plato(m.des),pre:plato(m.pre),days:dd,dom:{cen:e},
-        h1:mitad(c,e,3,4,"Domingo a miércoles"),h2:mitad(c,e,3,3,"Jueves a sábado")};});
+        h1:mitad(c,e,3,4,"Domingo a miércoles"),h2:mitad(c,e,3,3,"Jueves a sábado"),
+        h1v:mitad(c,e,0,4,"Domingo a miércoles"),h2v:mitad(c,e,0,3,"Jueves a sábado")};});
     var vacio=!MENUS.length;
     if(vacio){var dd0={};KS.forEach(function(k){dd0[k]={com:cero,cen:cero};});MENUS=[{n:"Sin plan",short:"",des:cero,pre:null,days:dd0,dom:{cen:cero},h1:{min:0,steps:[],store:[],shop:[]},h2:{min:0,steps:[],store:[],shop:[]}}];}
     if(MENUS.length===1)MENUS.push(MENUS[0]);
@@ -4663,8 +4733,10 @@ function dayItems(d){
 }
 /* qué se cocina el domingo (batch) y el miércoles (prep). Plan 2: el domingo, la mitad lunes–miércoles del primer menú
    del par; el miércoles, la mitad jueves–sábado del segundo. Plan 1: un solo menú por semana. */
+/* vacaciones: si los 3 días de esa mitad (ini = lunes o jueves) la comida es la familiar, solo se compran y cocinan las cenas (h1v/h2v) */
+function mitOf(V,M,n,ini){var v=!!V.FAM&&!!M["h"+n+"v"]&&[0,1,2].every(function(i){return vacOn(addD(ini,i));});return {H:M["h"+n+(v?"v":"")],v:v};}
 function cookOf(d,kind){var V=DV(d);
-  if(V.weekPair){var P=V.weekPair(d),mi=kind==="batch"?P[0]:P[1],M=V.MENUS[mi],H=kind==="batch"?M.h1:M.h2;return {mi:mi,M:M,H:H,min:H.min};}
+  if(V.weekPair){var P=V.weekPair(d),mi=kind==="batch"?P[0]:P[1],M=V.MENUS[mi],q=mitOf(V,M,kind==="batch"?1:2,addD(d,1));return {mi:mi,M:M,H:q.H,min:q.H.min,v:q.v};}
   var m=V.weekMenu(d),M1=V.MENUS[m];return {mi:m,M:M1,H:null,min:kind==="batch"?V.batchMin:V.wedMin};}
 function batchDur(m){return m<60?m+" min":m%60?Math.floor(m/60)+" h "+(m%60)+" min":m/60+" h";}
 function itemTitle(d,x){var V=DV(d);
@@ -4763,9 +4835,9 @@ function renderTimeline(){
     if(x.type==="wake"||x.type==="sleep"){var tt=itemTitle(d,x);h+='<div class="ti cls sue'+(gone?' past':'')+'"><div class="tm">'+x.a+'</div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="cls-b">'+ic(x.type==="wake"?"sun":"moon")+'<b>'+tt[0]+'</b></div></div></div>';return;}
     var V=DV(d),ck=cookOf(d,x.type==="prep"?"prep":"batch"),M=ck.M;
     if(x.type==="prep"&&!ck.H){h+='<div class="ti'+(gone?' past':'')+'" style="--ic:var(--muted)"><div class="tm">'+x.a+'</div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>'+V.wedT+' · '+ck.min+' min</b><p>'+V.WED_BASE+M.wed+'</p></div></div></div>';return;}
-    if(x.type==="prep"){h+='<div class="ti'+(gone?' past':'')+'" style="--ic:var(--muted)"><div class="tm">'+x.a+'<small>'+ck.min+' min</small></div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>'+V.wedT+': Menú '+V.lab(ck.mi)+' · '+M.n+'</b><button class="btn food sm" type="button" data-batch="'+iso(d)+'">Ver pasos</button></div></div></div>';return;}
+    if(x.type==="prep"){h+='<div class="ti'+(gone?' past':'')+'" style="--ic:var(--muted)"><div class="tm">'+x.a+'<small>'+ck.min+' min</small></div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>'+V.wedT+': Menú '+V.lab(ck.mi)+' · '+(ck.v?'solo cenas':M.n)+'</b><button class="btn food sm" type="button" data-batch="'+iso(d)+'">Ver pasos</button></div></div></div>';return;}
     var bTxt=ck.H?'La cena de hoy y lo de lunes a miércoles, todo al refri. De jueves a sábado toca el Menú '+V.lab(V.weekPair(d)[1])+' y se cocina el miércoles.':M.short+'. Lo de lunes a miércoles va al refri; lo de jueves a sábado, al congelador.';
-    h+='<div class="ti'+(gone?' past':'')+'" style="--ic:var(--food)"><div class="tm">'+x.a+'<small>'+batchDur(ck.min)+'</small></div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>Cocinar el Menú '+V.lab(ck.mi)+': '+M.n+'</b><button class="btn food sm" type="button" data-batch="'+iso(d)+'">Ver pasos</button></div></div></div>';
+    h+='<div class="ti'+(gone?' past':'')+'" style="--ic:var(--food)"><div class="tm">'+x.a+'<small>'+batchDur(ck.min)+'</small></div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>Cocinar el Menú '+V.lab(ck.mi)+': '+(ck.v?'solo cenas':M.n)+'</b><button class="btn food sm" type="button" data-batch="'+iso(d)+'">Ver pasos</button></div></div></div>';
   });
   if(isT&&!nowPut)h+='<div class="ti now"><div class="tm">'+pad(Math.floor(n/60))+":"+pad(n%60)+'</div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="ln"></div></div></div>';
   if(isT&&(hidN||tlPast))h='<button type="button" class="tlpast" data-tlpast>'+(tlPast?'Ocultar lo que ya pasó':'Ver lo que ya pasó ('+hidN+')')+'</button>'+h;
@@ -5667,11 +5739,13 @@ document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("lb").hi
 /* la pestaña Comida enseña el plan vigente (plan 2), también antes del 13 dic para poder comprar y cocinar el batch */
 /* plan 2: cada semana 2 menús (lunes–miércoles y jueves–sábado); los botones de arriba son esta semana y las 2 siguientes */
 function cmWeek(o){var V=N2,ref=+TODAY<+N2.cut?N2.cut:TODAY,w=V.weekIdx(ref)+o,P=V.PAIRS[((w%3)+3)%3];return {w:w,P:P,mon:addD(new Date(2026,11,14),7*w)};}
-function shopKey(){return "w"+cmWeek(cmWk).w;}
+/* la lista de solo cenas lleva otra clave: las palomitas van por posición y no deben caer en otro producto */
+function shopKey(){var W=cmWeek(cmWk),q=cmMits(W);return "w"+W.w+(q[0].v?"a":"")+(q[1].v?"b":"");}
+function cmMits(W){var V=N2;return [mitOf(V,V.MENUS[W.P[0]],1,W.mon),mitOf(V,V.MENUS[W.P[1]],2,addD(W.mon,3))];}
 function fq(q){var i=Math.floor(q),f=q-i,fr=f===0.5?"½":f===0.25?"¼":f===0.75?"¾":"";return (i||!fr?String(i):"")+fr;}
 /* lista de la semana: fijos + cena del domingo + mitad lunes–miércoles de un menú + mitad jueves–sábado del otro; suma lo repetido */
 function weekShop(W){var V=N2,out=[["Desayuno y pre-entreno",V.BASIC.map(function(t){return t;})]],idx={},grp={};
-  [V.MENUS[W.P[0]].h1.shop,V.MENUS[W.P[1]].h2.shop].forEach(function(L){L.forEach(function(g){
+  cmMits(W).map(function(q){return q.H.shop;}).forEach(function(L){L.forEach(function(g){
     if(grp[g[0]]==null){grp[g[0]]=out.length;out.push([g[0],[]]);}var arr=out[grp[g[0]]][1];
     g[1].forEach(function(it){var key=g[0]+"|"+it[0]+"|"+(it[2]||"")+"|"+(it[3]||"");
       if(idx[key]!=null){var r=arr[idx[key]];if(it[1]!=null)r[1]+=it[1];return;}idx[key]=arr.length;arr.push([it[0],it[1],it[2]||"",it[3]||""]);});});});
@@ -5729,15 +5803,16 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
       h+=more("cmotros",cmI("libro")+"Otros menús guardados ("+OT.length+")",ho);}
   }else if(cmSeg==="batch"){
     var dw=TODAY.getDay(),ck=cmCk!=null?cmCk:(cmWk===0&&dw>=1&&dw<=3?1:0);
-    var S=[{when:"Domingo",hr:"12:00",MM:V.MENUS[W.P[0]],mi:W.P[0],H:V.MENUS[W.P[0]].h1,c:3,e:4,
-        notas:[V.MENUS[W.P[0]].h1.store.some(function(r){return /congel/i.test(r[2]);})?"Lo del refri se come antes de que pasen 3 días.":"Todo va al refri y se come antes de que pasen 3 días.","Usa frijoles cocidos de bolsa para ahorrar tiempo."].concat(famEn(W.mon)?["En vacaciones la comida es la familiar: cocina solo lo que va en las cenas."]:[])},
-      {when:"Miércoles",hr:V.wedH,MM:V.MENUS[W.P[1]],mi:W.P[1],H:V.MENUS[W.P[1]].h2,c:3,e:3,
-        notas:["La carne cruda la compras el domingo: congélala ese mismo día y pásala al refri el martes en la noche."].concat(famEn(addD(W.mon,3))?["En vacaciones cocina solo lo que va en las cenas."]:[])}];
+    var MT=cmMits(W),cruda=function(q){return !q.v||V.gen||q.H.shop.some(function(g){return g[1].some(function(it){return /^(Res|Pechuga|Bistec)/.test(it[0]);});});};
+    var S=[{when:"Domingo",hr:"12:00",MM:V.MENUS[W.P[0]],mi:W.P[0],H:MT[0].H,v:MT[0].v,c:3,e:4,
+        notas:[MT[0].H.store.some(function(r){return /congel/i.test(r[2]);})?"Lo del refri se come antes de que pasen 3 días.":"Todo va al refri y se come antes de que pasen 3 días."].concat(MT[0].v?["En vacaciones la comida es la familiar: aquí solo salen las cenas."]:["Usa frijoles cocidos de bolsa para ahorrar tiempo."])},
+      {when:"Miércoles",hr:V.wedH,MM:V.MENUS[W.P[1]],mi:W.P[1],H:MT[1].H,v:MT[1].v,c:3,e:3,
+        notas:(cruda(MT[1])?["La carne cruda la compras el domingo: congélala ese mismo día y pásala al refri el martes en la noche."]:[]).concat(MT[1].v?["En vacaciones la comida es la familiar: aquí solo salen las cenas."]:[])}];
     h+='<div class="seg cmck" role="group" aria-label="Qué día cocinas">'+S.map(function(s,i){return '<button type="button" data-cmck="'+i+'" aria-pressed="'+(i===ck)+'">'+cmI("sarten")+s.when+'</button>';}).join("")+'</div>';
-    var s=S[ck],dk=W.w+"-"+ck,DN=cmDone[dk]||{},nd=0,ns=s.H.steps.filter(function(x){return x[2];}).length;Object.keys(DN).forEach(function(k){if(DN[k])nd++;});
+    var s=S[ck],dk=W.w+"-"+ck+(s.v?"v":""),DN=cmDone[dk]||{},nd=0,ns=s.H.steps.filter(function(x){return x[2];}).length;Object.keys(DN).forEach(function(k){if(DN[k])nd++;});
     var d1=s.MM.days[ck?"jue":"lun"]||{};
-    h+='<div class="cmcook"><div class="cmcih">'+(d1.com?cmI(cmPlatoIc(d1.com)):'')+(d1.cen?cmI(cmPlatoIc(d1.cen)):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+s.MM.n+'</h3>'+
-      '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span><span class="cmtag">'+cmI("plato")+s.c+' comidas</span><span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+(s.H.store.some(function(r){return /congel/i.test(r[2]);})?'refri y congelador':'al refri')+'</span></div>'+
+    h+='<div class="cmcook"><div class="cmcih">'+(d1.com&&!s.v?cmI(cmPlatoIc(d1.com)):'')+(d1.cen?cmI(cmPlatoIc(d1.cen)):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+(s.v?'solo cenas':s.MM.n)+'</h3>'+
+      '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span>'+(s.v?'':'<span class="cmtag">'+cmI("plato")+s.c+' comidas</span>')+'<span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+(s.H.store.some(function(r){return /congel/i.test(r[2]);})?'refri y congelador':'al refri')+'</span></div>'+
       s.notas.map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
     h+='<div class="sec-h"><h3>Pasos</h3><span class="r eyebrow">'+(ns?nd+' de '+ns+' listos':'')+'</span></div>';
     h+='<ol class="cmsteps">'+s.H.steps.map(function(st,i){var fin=!st[2],on=!!DN[i];
@@ -5749,7 +5824,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     var SL=weekShop(W),SH=getDoc("shop",{}),sh=SH[shopKey()]||{},tot=0,dn=0;
     SL.forEach(function(g,gi){g[1].forEach(function(it,ii){tot++;if(sh[gi+"-"+ii])dn++;});});
     var pc=tot?Math.round(dn/tot*100):0;
-    h+='<div class="cmsup'+(tot&&dn===tot?' full':'')+'"><span class="cmsupi">'+cmI(tot&&dn===tot?"listo":"carrito")+'</span><div class="cmsupt"><span class="eyebrow">Menús '+V.lab(W.P[0])+' y '+V.lab(W.P[1])+'</span><b>'+(tot&&dn===tot?'¡Ya tienes todo!':dn+' de '+tot+' en el carrito')+'</b><div class="prog"><i style="width:'+pc+'%"></i></div></div></div>';
+    h+='<div class="cmsup'+(tot&&dn===tot?' full':'')+'"><span class="cmsupi">'+cmI(tot&&dn===tot?"listo":"carrito")+'</span><div class="cmsupt"><span class="eyebrow">Menús '+V.lab(W.P[0])+' y '+V.lab(W.P[1])+(cmMits(W).every(function(q){return q.v;})?' · solo cenas':'')+'</span><b>'+(tot&&dn===tot?'¡Ya tienes todo!':dn+' de '+tot+' en el carrito')+'</b><div class="prog"><i style="width:'+pc+'%"></i></div></div></div>';
     h+='<p class="cmnote">'+cmI("toque")+'<span>Toca cada cosa cuando la eches al carrito.</span></p>';
     h+='<div class="cmshop">'+SL.map(function(g,gi){var gd=0;g[1].forEach(function(it,ii){if(sh[gi+"-"+ii])gd++;});
       return '<div class="cmsg'+(gd===g[1].length?' done':'')+'"><div class="cmsgh">'+cmI(cmGrupoIc(g[0]))+'<h4>'+g[0]+'</h4><span class="r mono small muted">'+gd+'/'+g[1].length+'</span></div><ul>'+g[1].map(function(it,ii){var id="s"+cmWk+"-"+gi+"-"+ii,I=cmShopIt(it),on=!!sh[gi+"-"+ii];
@@ -7047,7 +7122,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.22-ab291b";
+var APPV="2026.12.22-6290a4";
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
