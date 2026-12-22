@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-XEtf0l0161FJt/XmN540zrC44PJI95M28D5v0VX69+w=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-2k0fPKCMEViWUVprGWSvB6yB7FfyFSawIg1bEVPp1OM=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -2326,6 +2326,34 @@ details.fzmas>summary .fi{width:20px;height:20px}
 @keyframes upin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
 @media (prefers-reduced-motion: reduce){.upbar{animation:none}}
 
+/* cambiar ejercicio para todos (22 dic 2026): botón, etiqueta en la tarjeta y hoja en #lb (src/cambiar.js) */
+.ex-lnks .swbtn{background:var(--gym-soft);border-radius:999px;padding:6px 12px;font-weight:700;font-size:.8rem;min-height:32px}
+.swtag{display:inline-flex;align-items:center;gap:4px;font-size:.7rem;font-weight:700;border-radius:999px;padding:2px 8px;margin-bottom:4px;background:var(--diet-soft);color:var(--diet)}
+.swtag.fijo{background:var(--ok-soft);color:var(--ok)}
+.swtag svg{width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.swnew{color:var(--ok)}
+.swback{margin:6px 0 2px;font-size:.8rem}
+.swmus{margin:0 0 10px;font-size:.88rem;color:var(--muted)}.swmus b{color:var(--fg)}
+.swops{display:grid;gap:8px}
+.swop{appearance:none;display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;padding:8px;border:1px solid var(--line2);border-radius:16px;background:var(--surface2);color:var(--fg);font:inherit;cursor:pointer}
+.swop img{width:92px;height:70px;object-fit:cover;border-radius:10px;background:#fff}
+.swop b{display:block;font-size:.95rem;line-height:1.2}
+.swop small{display:block;font-size:.76rem;color:var(--muted);margin-top:3px}
+.swpt{display:inline-block;font-style:normal;font-size:.7rem;font-weight:700;border-radius:999px;padding:1px 7px;margin-top:4px;background:var(--ok-soft);color:var(--ok)}
+.swpt.o{background:var(--gym-soft);color:var(--gym)}
+.swmas{appearance:none;width:100%;border:1px dashed var(--line2);background:none;border-radius:14px;min-height:44px;margin-top:8px;color:var(--gym);font:inherit;font-weight:600;cursor:pointer}
+.swq{width:100%;font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);color:var(--fg);padding:0 12px;margin:10px 0 8px}
+.swbig{display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.swbig img{width:110px;height:82px;object-fit:cover;border-radius:12px;background:#fff;flex:none}
+.swbig b{font-size:1.05rem;line-height:1.2}
+.swdos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.swch{appearance:none;border:1px solid var(--line2);border-radius:16px;background:var(--surface2);color:var(--fg);font:inherit;min-height:110px;padding:12px;cursor:pointer;text-align:left;display:grid;gap:4px;align-content:center}
+.swch.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.swch svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.swch b{font-size:1.05rem}.swch small{font-size:.75rem;opacity:.85;line-height:1.3}
+.swsafe{text-align:center;margin:12px 0 4px}
+.swatras{display:block;margin:4px auto 0;font-size:.85rem}
+
 </style>
 
 <header class="top">
@@ -4237,6 +4265,8 @@ function sanDoc(k,v){
     if(o.zd!=null){if(!obj(o.zd))delete o.zd;else{Object.keys(o.zd).forEach(function(q){var v=o.zd[q];if(!/^(rod|hom|lum|cod|mun)$/.test(q)||!(typeof v==="number"&&v===Math.floor(v)&&v>=0&&v<=10))delete o.zd[q];});if(!Object.keys(o.zd).length)delete o.zd;}}
     if(o.og!=null&&o.og!==0&&o.og!==1)delete o.og;
     /* barra (17 dic 2026): sb[ejercicio] = lb de la barra si ese día se anotó sin barra, 0 si con barra */
+    /* cambiar ejercicio solo hoy (22 dic 2026): sw[ejercicio de la rutina] = id de la biblioteca; {} = volví al de siempre */
+    if(o.sw!=null){var swd=swSanDia(o.sw);if(swd)o.sw=swd;else delete o.sw;}
     if(o.sb!=null){if(!obj(o.sb))delete o.sb;else{Object.keys(o.sb).forEach(function(q){var v=o.sb[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.sb[q];});if(!Object.keys(o.sb).length)delete o.sb;}}
     if(o.cf!=null&&!(typeof o.cf==="number"&&o.cf===Math.floor(o.cf)&&o.cf>=0&&o.cf<=20))delete o.cf;
     /* comí otra cosa (13 dic 2026): oc[comida] = 0 nada, 1 chica, 2 normal, 3 grande */
@@ -4251,6 +4281,7 @@ function sanDoc(k,v){
   if(k==="weights"&&o.dl!=null){if(!obj(o.dl))delete o.dl;else Object.keys(o.dl).forEach(function(d){if(!/^\d{4}-\d\d-\d\d$/.test(d)||typeof o.dl[d]!=="number"||!o.dl[d])delete o.dl[d];});}
   if(k==="cfg"&&o.bw!=null&&o.bw!=="kg"&&o.bw!=="lb")delete o.bw;
   if(k==="cfg"&&o.bar!=null){if(!obj(o.bar))delete o.bar;else Object.keys(o.bar).forEach(function(q){var v=o.bar[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.bar[q];});}
+  if(k==="cfg"&&o.sw!=null){var swf=swSanFijo(o.sw);if(swf)o.sw=swf;else delete o.sw;}
   if(k==="cfg"&&o.vj!=null){var vjr=vjSanR(o.vj);if(vjr)o.vj=vjr;else delete o.vj;}
   if(k==="cfg"&&o.dep!=null){var dpp=depSanPlan(o.dep);if(dpp&&Object.keys(dpp).length)o.dep=dpp;else delete o.dep;}
   if(k==="cfg"&&o.og!=null&&!(typeof o.og==="string"&&/^\d{4}-\d\d-\d\d$/.test(o.og)))delete o.og;
@@ -4335,6 +4366,7 @@ function mergeDay(a,b){
   if(!out.med&&ol.med)out.med=ol.med;if(!out.gc&&ol.gc)out.gc=ol.gc;if(out.rod==null&&ol.rod!=null)out.rod=ol.rod;if(out.zd==null&&ol.zd!=null)out.zd=ol.zd;if(out.fin==null&&ol.fin!=null)out.fin=ol.fin;if(out.og==null&&ol.og!=null)out.og=ol.og;
   if(a.dp||b.dp)out.dp=depJunta(nw.dp,ol.dp);
   if(out.vj==null&&ol.vj!=null)out.vj=cp(ol.vj);   /* modo viaje: gana la copia nueva; si no trae, la otra */   /* deportes: se juntan por deporte, gana la copia más nueva */
+  if(out.sw==null&&ol.sw!=null)out.sw=cp(ol.sw);   /* cambiar ejercicio solo hoy: gana la copia nueva ({} incluido) */
   if(ol.sb){if(!out.sb)out.sb={};Object.keys(ol.sb).forEach(function(q){if(out.sb[q]===undefined)out.sb[q]=ol.sb[q];});}
   out._t=Math.max(a._t||0,b._t||0);
   return out;
@@ -4528,7 +4560,25 @@ function rutOn(d){return !!GDR&&(!!PF.BV||ddiff(d,CHGR)>=0);}
 function GDat(d){return rutOn(d)?rutAt(d).G:ddiff(d,CHG)<0?GD0:ddiff(d,CHG14)<0?GD9:GD14;}
 function GMat(d){return rutOn(d)?rutAt(d).M:ddiff(d,CHG)<0?GMIN0:ddiff(d,CHG14)<0?GMIN9:GMIN14;}
 /* variantes: un ejercicio puede traer otra opción (sin máquina asistida ni liga: jalón supino). La elección se guarda en cfg.alt */
-function applyAlt(){var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e;if(!b.alt)return;var w=A[exId(b)]?b.alt:b;if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
+/* cambiar ejercicio (22 dic 2026, ver src/cambio.js y src/cambiar.js): además de la opción alt, cada lugar de la rutina puede
+   tener otro ejercicio de la biblioteca "solo hoy" (dd.sw del día) o "siempre" desde una fecha (cfg.sw). applyAlt(d) pone en la
+   rutina lo que toca el día d (sin d, el último que se pintó; al abrir, hoy). El de la rutina queda en _base y el nuevo lleva _sw. */
+var SWX=null,SWMX=null,SWC={},SWD=null;
+function swEj(id){if(!SWX){SWX={};SWMX={};EJX.forEach(function(x){SWX[x.id]=x;(x.mx||[]).forEach(function(m){if(!SWMX[m])SWMX[m]=x;});});}return Object.prototype.hasOwnProperty.call(SWX,id)?SWX[id]:null;}
+function swOf(id){swEj("");return Object.prototype.hasOwnProperty.call(SWMX,id)?SWMX[id]:swEj(id);}
+function swHid(x){return x.mx&&x.mx.length?x.mx[0]:x.id;}
+function swRutEx(id){var r=null;[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).some(function(G){return GK.some(function(k){return (G[k]&&G[k].ex||[]).some(function(e){var b=e._base||e;return [b,b.alt].some(function(x){if(x&&!x._sw&&exId(x)===id){r=x;return true;}return false;});});});});return r;}
+function swMake(b,nid){var n=swEj(nid);if(!n)return null;var ck=exId(b)+">"+nid+">"+b.sr+">"+(b.ss||"");if(SWC[ck])return SWC[ck];
+  var hid=swHid(n),src=swRutEx(hid),sets=(String(b.sr||"").split("×")[0]||"3").trim(),reps=String((src||n).sr||"").split("×")[1];
+  var o={id:hid,n:src?src.n:n.n,note:src?src.note||"":"",rest:src?src.rest:(n.t==="b"?"2–3 min":"90 s"),img:((src||n).img||n.im||[]).slice(),fx:src?src.fx||n.fx||"":n.fx||"",
+    sr:sets+" × "+(reps?reps.trim():"8–12"),ss:b.ss||"",arm:b.arm||0,_base:b};
+  SWC[ck]=o;return o;}
+function swDia(d){var v=sget(dk(d));return v&&v.sw&&typeof v.sw==="object"?v.sw:{};}
+function swQue(b,d){var id=exId(b),T=swDia(d);if(Object.prototype.hasOwnProperty.call(T,id)&&swEj(T[id]))return {e:T[id],t:"hoy"};
+  var f=swFijoEn((sget("cfg")||{}).sw,id,iso(d));return f&&swEj(f)?{e:f,t:"fijo"}:null;}
+function applyAlt(d){if(d)SWD=d;d=SWD||TODAY;var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e,w=b.alt&&A[exId(b)]?b.alt:b,q=swQue(b,d);
+  if(q){var r=swMake(b,q.e);if(r){r._sw=q.t;w=r;}}
+  if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}
 setRoutine();
 /* ===== sin rutina (18 dic 2026, falla de seguridad): un perfil de la bienvenida sin rutina válida (PAR-Q+ con "sí" y sin visto
@@ -4573,7 +4623,7 @@ function entTotal(k,d){var cap=capFor(d),t=0;exList(k,d).forEach(function(e){t+=
    (antes contaba cualquier serie guardada en el día: otra rutina, el ejercicio alterno o series de más) */
 function rawDone(d){var dd=dayDoc(d),n=0;Object.keys(dd.s).forEach(function(x){(dd.s[x]||[]).forEach(function(r){if(r&&r[2])n++;});});return n;}
 function doneSets(d){var k=planKey(d);if(!k)return rawDone(d);var dd=dayDoc(d),cap=capFor(d),n=0;
-  exList(k,d).forEach(function(e){var b=e._base||e,ids=[exId(e)];if(b!==e)ids.push(exId(b));else if(b.alt)ids.push(exId(b.alt));
+  exList(k,d).forEach(function(e){var b=e._base||e,ids=[exId(e)];if(b!==e)ids.push(exId(b));if(b.alt)ids.push(exId(b.alt));var q=swQue(b,d);if(q)ids.push(swHid(swEj(q.e)));
     var lim=Math.min(nsets(e.sr),cap);for(var j=0;j<lim;j++){if(ids.some(function(id){return rowDone((dd.s[id]||[])[j]);}))n++;}});
   return n;}
 /* batido opcional: 1 scoop (≈30 g) en agua = 3 equivalentes de AOA muy bajo en grasa */
@@ -5307,7 +5357,7 @@ function norutHTML(){return '<div class="card norut"><span class="eyebrow">Rutin
 function renderEntreno(){
   if(NORUT){["ewnav","wdays","exlist","wofoot"].forEach(function(id){var x=$(id);if(x)x.innerHTML="";});var rc=$("woreco");if(rc){rc.hidden=true;rc.innerHTML="";}
     $("wohead").innerHTML=norutHTML();return;}
-  applyAlt();
+  applyAlt(woDate());
   /* el día elegido puede no existir en la rutina de esa fecha (p. ej. rutina de 3 días y venías de ver otra semana): se va al que toca */
   if(!WG()[wsel]){if(wfor)wsel=woKey(wfor);else{wtoday=false;wsel=defWsel(TODAY);}}
   var ro=roWo(),dis=ro?' disabled':'',k=wsel,g=WG()[k],bi=blockInfo(ro?wfor:TODAY),todayK=dayRK(TODAY)||KEYS[TODAY.getDay()];
@@ -5356,8 +5406,8 @@ function renderEntreno(){
     var lastS=last&&last.s?last.s.filter(function(s){return +s[1]>0;}):[];
     var lastH=lastS.length?'<p class="ex-last">La vez pasada ('+(uk?'kg':'lb')+(bo?', sin barra':'')+'): <b>'+lastS.map(function(s){return kgs(Math.max(0,uk?lb2kg(s[0],false)-barKgOf(bo):s[0]-bo))+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
     return '<article class="ex'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+(bo?' data-nb="'+bo+'"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'"><img src="'+exImg(e,0)+'" alt=""><img src="'+exImg(e,1)+'" alt=""><span class="num">'+(i+1)+'</span></button>'+
-      '<div class="ex-info"><h3>'+e.n+'</h3><div class="ex-meta"><span>'+srTxt(e.sr)+'</span><span>· descansa '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'</div>'+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+(sug.s||sug.t)+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk,bo))+
-      noteH(e,id,barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro?'':altH(e))+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(ro?'':cjBtn(id))+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+barSw(e,id,bo,ro)+'<div class="sets">'+setsH+'</div></article>';
+      '<div class="ex-info">'+swTag(e)+'<h3>'+e.n+'</h3><div class="ex-meta"><span>'+srTxt(e.sr)+'</span><span>· descansa '+e.rest+'</span>'+(e.ss?'<span class="ss">'+e.ss+'</span>':'')+(e.arm?'<span class="armt">brazo</span>':'')+'</div>'+(sug?'<p class="ex-sug'+(sug.k==="up"?' up':'')+'">'+(sug.s||sug.t)+'</p>':'')+(ro?'':stallH(e,id,DH,ogd,uk,bo))+
+      noteH(e,id,barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH,(ro||e._sw?'':altH(e))+swNew(e,last,ro)+'<div class="ex-lnks"><button type="button" class="lnk hl" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+ic("chart")+'Historial</button>'+(ro?'':swBtn(e,k))+(musOf(e)?'<button type="button" class="lnk hl mtog" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4.5" r="2.2"/><path d="M7 9.5h10M12 9.5v6M12 15.5l-3 6M12 15.5l3 6M7 9.5l-2 5M17 9.5l2 5"/></svg>Músculos<i class="chv" aria-hidden="true"></i></button>':'')+'</div>')+'</div></div>'+(musOf(e)?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(musOf(e),false)+musTxt(musOf(e))+'</button>':'')+barSw(e,id,bo,ro)+'<div class="sets">'+setsH+'</div></article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"")+zdCards();
   updWoStats();sessBox();if(typeof jtEntreno==="function")jtEntreno();
   var pc=$("wdays").querySelector('[aria-pressed="true"]');if(pc){var w=$("wdays");w.scrollLeft=pc.offsetLeft-(w.clientWidth-pc.offsetWidth)/2;}
@@ -6388,7 +6438,11 @@ function fixBest(dd){
     if(bad&&!top){delete B[id];chg=true;return;}
     if(top&&(bad||!b||top.e>b.e+0.01)){top.n=(b&&b.n)||nm[id]||id;B[id]=top;chg=true;}});
   if(chg)sput("best",B);}
-function allEx(G){var out=[],seen={};G=G||GD;applyAlt();GK.forEach(function(k){(G[k]?G[k].ex:[]).forEach(function(e){var b=e._base||e;[e,b,b.alt].forEach(function(x){if(!x)return;var id=exId(x);if(seen[id])return;seen[id]=1;out.push({id:id,n:x.n,k:k});});});});return out;}
+function allEx(G){var out=[],seen={};G=G||GD;applyAlt();
+  var P=(sget("cfg")||{}).sw,D=collectDays(),W=Object.keys(D).map(function(x){return D[x].sw;}).filter(Boolean);
+  GK.forEach(function(k){(G[k]?G[k].ex:[]).forEach(function(e){var b=e._base||e,L=[e,b,b.alt];
+    swTodos(P,W,exId(b)).forEach(function(nid){var n=swEj(nid);if(n){var r=swRutEx(swHid(n));L.push(r||{id:swHid(n),n:n.n});}});
+    L.forEach(function(x){if(!x)return;var id=exId(x);if(seen[id])return;seen[id]=1;out.push({id:id,n:x.n,k:k});});});});return out;}
 function metVal(h,m){return m==="top"?h.top[0]:m==="e1"?h.e1:m==="vol"?h.vol:h.reps;}
 function fmtD(dt){var d=fromIso(dt);return d.getDate()+" "+MES3[d.getMonth()];}
 function goStats(id){exStat=id;try{localStorage.setItem("pvm:exstat",id);}catch(e){}setPgSeg("ej");show("progreso");var c=$("pgex");if(c)c.scrollIntoView({block:"start"});}
@@ -7130,7 +7184,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.22-20570a";
+var APPV="2026.12.22-a9a312";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
    la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8176,6 +8230,41 @@ function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function
   v.addEventListener("change",function(e){if(e.target.id==="norutck"){var b=v.querySelector("[data-norut]");if(b)b.disabled=!e.target.checked;}});
   v.addEventListener("click",function(e){var b=e.target.closest("[data-norut]");if(!b||b.disabled)return;var c=$("norutck");if(c&&c.checked)norutVb();});})();
 
+/* ===== cambiar ejercicio: datos (22 dic 2026, pedido por Marcos: "como Hevy", para cuando la máquina está ocupada)
+   Funciones puras (sin DOM), las usan app.js (applyAlt, doneSets, allEx, sanDoc) y cambiar.js (la hoja).
+   - Solo hoy: en el documento del día, dd.sw = {idDelEjercicioDeLaRutina: idDeLaBiblioteca}. {} vacío = "volví al de siempre"
+     (se guarda vacío y no se borra, para que al juntar copias no regrese el cambio viejo).
+   - Siempre: cfg.sw = {idDelEjercicioDeLaRutina: [{e:idDeLaBiblioteca, d:"desde", h:"hasta, sin incluir"}]}. Con fechas para que
+     las semanas pasadas se sigan viendo con el ejercicio que de verdad hiciste. "Volver" cierra el periodo (pone h).
+   - Las llaves son ids de la rutina (exId) y los valores ids de la biblioteca (EJX); el historial del nuevo se guarda con su
+     propio id (o con el id de la rutina si es el mismo ejercicio, ver swHid en app.js). ===== */
+/* sin variables de arriba: sanDoc() las usa al abrir la app, antes de que esta parte del archivo corra */
+function swIdOk(x){return typeof x==="string"&&/^[a-z0-9-]{1,80}$/.test(x);}
+function swFeOk(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x);}
+function swEsObj(x){return x!=null&&typeof x==="object"&&!Array.isArray(x);}
+/* día: hasta 30 cambios; {} se queda (significa "sin cambios"); basura → null */
+function swSanDia(o){if(!swEsObj(o))return null;var out={},n=0;Object.keys(o).forEach(function(k){var v=o[k];if(n<30&&swIdOk(k)&&swIdOk(v)&&v!==k){out[k]=v;n++;}});return out;}
+/* siempre: hasta 40 ejercicios con hasta 20 periodos cada uno, en orden por fecha; sin nada válido → null */
+function swSanFijo(o){if(!swEsObj(o))return null;var out={},n=0;Object.keys(o).forEach(function(k){if(n>=40||!swIdOk(k)||!Array.isArray(o[k]))return;
+  var L=o[k].filter(function(p){return swEsObj(p)&&swIdOk(p.e)&&p.e!==k&&swFeOk(p.d)&&(p.h==null||(swFeOk(p.h)&&p.h>p.d));})
+    .map(function(p){var q={e:p.e,d:p.d};if(p.h)q.h=p.h;return q;}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0;}).slice(-20);
+  if(L.length){out[k]=L;n++;}});return n?out:null;}
+/* qué ejercicio va en lugar de `id` el día dIso ("siempre"); null si ninguno */
+function swFijoEn(P,id,dIso){var L=swEsObj(P)&&Array.isArray(P[id])?P[id]:null;if(!L)return null;
+  for(var i=L.length-1;i>=0;i--){var p=L[i];if(p&&p.d<=dIso&&(!p.h||dIso<p.h))return p.e;}return null;}
+/* cierra el periodo que va el día dIso (desde ese día ya no cuenta); si empezó ese mismo día, se borra */
+function swQuita(P,id,dIso){var o=JSON.parse(JSON.stringify(swEsObj(P)?P:{})),L=Array.isArray(o[id])?o[id]:[];
+  L=L.map(function(p){if(p.d<=dIso&&(!p.h||dIso<p.h)){p=JSON.parse(JSON.stringify(p));p.h=dIso;}return p;}).filter(function(p){return !p.h||p.h>p.d;});
+  if(L.length)o[id]=L;else delete o[id];return o;}
+/* cambia `id` por `nid` desde dIso para siempre (cierra el anterior y quita los que empezaban después) */
+function swPon(P,id,nid,dIso){var o=swQuita(P,id,dIso),L=(o[id]||[]).filter(function(p){return p.d<dIso;});
+  if(nid!==id)L.push({e:nid,d:dIso});if(L.length)o[id]=L;else delete o[id];return o;}
+/* todos los ids nuevos que alguna vez tomaron el lugar de `id` (para el historial y Progreso) */
+function swTodos(P,dias,id){var s={};((swEsObj(P)&&P[id])||[]).forEach(function(p){s[p.e]=1;});(dias||[]).forEach(function(w){if(swEsObj(w)&&typeof w[id]==="string")s[w[id]]=1;});return Object.keys(s);}
+/* para buscar sin acentos ni mayúsculas */
+function swNorm(s){return String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
+if(typeof module!=="undefined")module.exports={swSanDia:swSanDia,swSanFijo:swSanFijo,swFijoEn:swFijoEn,swQuita:swQuita,swPon:swPon,swTodos:swTodos,swNorm:swNorm};
+
 /* ===== cambiar ejercicio y zonas con molestia (fase 2 de la app pública, paso 7, 15 dic 2026)
    Solo para rutinas de la bienvenida (perfil con RUT y BV). Sin eso (la rutina de Marcos) no aparece nada.
    - "Cambiar" (no me gusta / no me sale): ofrece hasta 5 ejercicios de la biblioteca del mismo grupo muscular, con su equipo,
@@ -8209,7 +8298,7 @@ function cjAbrir(id){var e=CJX[id];if(!e)return;var L=cjOpciones(id);lbFrom=docu
       '<p class="small muted">El nuevo empieza con un peso cómodo. El historial del anterior se queda guardado.</p>'
     :'<p class="small muted">No hay otro con tu equipo y tus zonas con molestia. Prueba con menos peso o pide que te revisen la técnica.</p>');
   $("lb").hidden=false;$("lbbox").querySelector("[data-close]").focus();}
-function cjCambia(id,nid){var n=CJX[nid];if(!n||cjOpciones(id).indexOf(n)<0)return;
+function cjCambia(id,nid,libre){var n=CJX[nid];if(!n||(!libre&&cjOpciones(id).indexOf(n)<0)||nid===id)return;
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.RUT||!p.RUT.dias)return;
   function rep(e){if(!e||e.id!==id)return e;var s=(String(e.sr||"").split("×")[0]||"3").trim();
     return {id:n.id,n:n.n,sr:s+" × "+n.sr.split("×")[1].trim(),rest:n.t==="b"?"2–3 min":"90 s",note:GR_RIR,img:(n.im||[]).slice(),fx:n.fx||""};}
@@ -8233,6 +8322,77 @@ function zdCards(){if(!cjOn()||!rutOn(woDate())||gymClosed(woDate()))return "";r
       if(Object.keys(zd).length)dd.zd=zd;else delete dd.zd;saveDay(d);
       var card=z.closest("[data-zc]");if(card)card.outerHTML=zdOne(q);if(zd[q]!=null)toast(EJZN[q].charAt(0).toUpperCase()+EJZN[q].slice(1)+": "+val+" de 10");}});
   var lb=$("lb");if(lb)lb.addEventListener("click",function(e){var b=e.target.closest("[data-cjnew]");if(b)cjCambia(b.dataset.cjold,b.dataset.cjnew);});
+})();
+/* ===== cambiar ejercicio para todos (22 dic 2026, pedido por Marcos: "como Hevy", para cuando la máquina está ocupada)
+   Botón "Cambiar" en cada ejercicio de Entreno (lun–sáb, no en semanas pasadas). Hoja en #lb:
+   1) 3 opciones con foto que trabajan el mismo grupo (GR_MUS del músculo principal; primero el mismo movimiento y tipo),
+      "Ver más" con el resto del grupo y un buscador en toda la biblioteca;
+   2) ¿Por cuánto tiempo?: "Solo hoy" (dd.sw del día) o "Siempre" (cfg.sw con fecha; en rutinas de la bienvenida, cjCambia).
+   En la tarjeta: etiqueta "Solo hoy" / "En tu rutina", "Nuevo para ti" si nunca lo hiciste y "Volver a …".
+   El historial de cada ejercicio queda con su propio id; nada se borra. Datos y limpieza en src/cambio.js. ===== */
+var SWS=null;
+function swSrc(e){var b=e._base||e;return swOf(exId(b))||(b.alt?swOf(exId(b.alt)):null);}
+function swYa(k){var ya={};((WG()[k]&&WG()[k].ex)||[]).forEach(function(x){var b=x._base||x;[x,b,b.alt].forEach(function(y){if(!y)return;var z=swOf(exId(y));if(z)ya[z.id]=1;});});return ya;}
+function swEq(){return cjOn()?cjEq():EJEQ.gym.slice();}
+/* músculos del grupo; si el músculo principal no está en GR_MUS (p. ej. aductores), solo ese músculo */
+function swMus(src){var g=cjGrupo(src);return g?GR_MUS[g]:src.m.slice(0,1);}
+function swGn(src){var g=cjGrupo(src);if(g)return g.toLowerCase();var m=src.m[0];return typeof MUSN!=="undefined"&&MUSN[m]?String(MUSN[m]).toLowerCase():"";}
+function swCands(e,k){var src=swSrc(e);if(!src||!src.m||!src.m.length)return [];var M=swMus(src);
+  var ya=swYa(k),on=cjOn(),eq=swEq(),z=on?cjZonas():[],no=on?cjNo():[],nv=on?(PF.BV&&PF.BV.r?PF.BV.r.nivel:0):2;nv=[0,1,2].indexOf(nv)>=0?nv:0;ya[src.id]=1;
+  var c=EJX.filter(function(x){return !ya[x.id]&&no.indexOf(x.id)<0&&ejPuede(x,eq)&&(nv===2||x.nv===1)&&
+    !x.z.some(function(q){return z.indexOf(q)>=0;})&&x.m.some(function(m){return M.indexOf(m)>=0;});});
+  function pts(x){return (M.indexOf(x.m[0])>=0?0:4)+(x.pt===src.pt?0:2)+(x.t===src.t?0:1);}
+  c.sort(function(a,b){return pts(a)-pts(b)||EJX.indexOf(a)-EJX.indexOf(b);});return c;}
+function swBusca(e,k,q){var ya=swYa(k),eq=swEq(),w=swNorm(q).trim();if(!w)return [];var src=swSrc(e);if(src)ya[src.id]=1;
+  return EJX.filter(function(x){return !ya[x.id]&&ejPuede(x,eq)&&swNorm(x.n).indexOf(w)>=0;}).slice(0,12);}
+function swImgE(x){var r=swRutEx(swHid(x));return r||{img:x.im||[],fx:x.fx};}
+function swNom(n){n=String(n).split(" (")[0];return n.charAt(0).toLowerCase()+n.slice(1);}
+function swHoyTx(){var d=woDate();return sameDay(d,TODAY)?"Solo hoy":"Solo el "+DAYS[d.getDay()].n.toLowerCase();}
+function swBtn(e,k){if(GK.indexOf(k)<0||!swSrc(e)||!swCands(e,k).length)return '';var i=(WG()[k].ex||[]).indexOf(e);if(i<0)return '';
+  return '<button type="button" class="lnk hl swbtn" data-swi="'+i+'" aria-label="Cambiar '+esc(e.n)+' por otro">'+ic("swap")+(e._sw?'Otro':'Cambiar')+'</button>';}
+function swTag(e){if(!e._sw)return '';return '<span class="swtag'+(e._sw==="fijo"?' fijo':'')+'">'+ic("swap")+(e._sw==="fijo"?'En tu rutina':swHoyTx())+'</span>';}
+function swNew(e,last,ro){if(!e._sw)return '';var b=e._base,i=(WG()[wsel]&&WG()[wsel].ex||[]).indexOf(e);
+  return (!last&&!ro?'<p class="ex-sug swnew">Nuevo para ti: empieza con un peso cómodo.</p>':'')+
+    (ro||i<0?'':'<p class="swback"><button type="button" class="lnk" data-swb="'+i+'">↩ Volver a '+esc(swNom(b.n))+'</button></p>');}
+function swOpH(x,src,DH){var last=lastFor(swHid(x),DH),d=last&&last.d?fromIso(last.d):null;
+  return '<button type="button" class="swop" data-swn="'+x.id+'"><img src="'+exImg(swImgE(x),0)+'" alt=""><span><b>'+esc(x.n)+'</b>'+
+    (src?'<i class="swpt'+(x.pt===src.pt?'':' o')+'">'+(x.pt===src.pt?'Mismo movimiento':'Mismo músculo')+'</i>':'')+
+    '<small>'+(d?'Lo hiciste el '+d.getDate()+' '+MES3[d.getMonth()]:'Nuevo para ti')+'</small></span></button>';}
+function swPaso1(){var S=SWS,e=WG()[S.k].ex[S.i];if(!e){closeLB();return;}var src=swSrc(e),L=swCands(e,S.k),DH=collectDays(),gn=src?swGn(src):"";
+  var h='<div class="h"><h3 id="lbt">Cambiar '+esc(swNom(e.n))+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<p class="swmus">Trabajan lo mismo: <b>'+esc(gn)+'</b></p><div class="swops">'+L.slice(0,3).map(function(x){return swOpH(x,src,DH);}).join("")+'</div>';
+  if(!S.mas)h+='<button type="button" class="swmas" data-swmas>Ver más'+(gn?' de '+esc(gn):'')+'</button>';
+  else{var R=S.q?swBusca(e,S.k,S.q):L.slice(3,15);
+    h+='<input type="search" class="swq" id="swq" placeholder="Buscar en todos los ejercicios" aria-label="Buscar ejercicio" value="'+esc(S.q||"")+'">'+
+      '<div class="swops" id="swmo">'+(R.length?R.map(function(x){return swOpH(x,src,DH);}).join(""):'<p class="small muted">'+(S.q?'No encontré uno con ese nombre.':'No hay más de este grupo.')+'</p>')+'</div>';}
+  $("lbbox").innerHTML=h;}
+function swPaso2(){var S=SWS,e=WG()[S.k].ex[S.i],x=swEj(S.n);if(!e||!x){closeLB();return;}var b=e._base||e,dn=DAYS[woDate().getDay()].n.toLowerCase();
+  var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">¿Por cuánto tiempo?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<div class="swbig"><img src="'+exImg(swImgE(x),0)+'" alt=""><b>'+esc(x.n)+'</b></div>'+
+    '<div class="swdos"><button type="button" class="swch pri" data-swt="hoy">'+cal+'<b>'+swHoyTx()+'</b><small>El próximo '+esc(dn)+' vuelve '+esc(swNom(b.n))+'</small></button>'+
+    '<button type="button" class="swch" data-swt="fijo">'+ic("swap")+'<b>Siempre</b><small>Queda en tu rutina</small></button></div>'+
+    '<p class="small muted swsafe">Tu historial de '+esc(swNom(b.n))+' no se borra.</p><button type="button" class="lnk swatras" data-swatras>← Elegir otro</button>';
+  var f=$("lbbox").querySelector("[data-swt]");if(f)f.focus();}
+function swAbrir(i){var k=wsel,e=WG()[k]&&WG()[k].ex[i];if(!e)return;SWS={k:k,i:i,mas:false,q:"",n:null};lbFrom=document.activeElement;swPaso1();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+function swGuarda(t){var S=SWS,e=WG()[S.k].ex[S.i],x=swEj(S.n);if(!e||!x)return;var b=e._base||e,bid=exId(b),d=woDate(),dd=dayDoc(d);
+  if(t==="fijo"&&cjOn()&&CJX[bid]){if(dd.sw&&dd.sw[bid]){dd.sw=Object.assign({},dd.sw);delete dd.sw[bid];saveDay(d);}cjCambia(bid,x.id,true);return;}
+  if(t==="hoy"){dd.sw=Object.assign({},dd.sw||{});dd.sw[bid]=x.id;saveDay(d);}
+  else{var C=JSON.parse(JSON.stringify(sget("cfg")||{}));C.sw=swPon(C.sw,bid,x.id,iso(d));sput("cfg",C);if(dd.sw&&dd.sw[bid]){dd.sw=Object.assign({},dd.sw);delete dd.sw[bid];saveDay(d);}}
+  SWS=null;closeLB();renderEntreno();toast(t==="hoy"?"Listo: "+swNom(x.n)+", "+swHoyTx().toLowerCase():"Listo: "+swNom(x.n)+" queda en tu rutina");}
+function swVuelve(i){var e=WG()[wsel]&&WG()[wsel].ex[i];if(!e||!e._sw)return;var b=e._base,bid=exId(b),d=woDate(),dd=dayDoc(d);
+  if(dd.sw&&Object.prototype.hasOwnProperty.call(dd.sw,bid)){dd.sw=Object.assign({},dd.sw);delete dd.sw[bid];saveDay(d);}
+  var C=sget("cfg")||{};if(swFijoEn(C.sw,bid,iso(d))){C=JSON.parse(JSON.stringify(C));C.sw=swQuita(C.sw,bid,iso(d));if(!Object.keys(C.sw).length)delete C.sw;sput("cfg",C);}
+  renderEntreno();toast("Volviste a "+swNom(b.n));}
+(function(){var v=$("v-entreno");if(v)v.addEventListener("click",function(e){
+    var a=e.target.closest("[data-swi]");if(a){if(!roWo())swAbrir(+a.dataset.swi);return;}
+    var r=e.target.closest("[data-swb]");if(r){if(!roWo())swVuelve(+r.dataset.swb);}});
+  var lb=$("lb");if(lb){lb.addEventListener("click",function(e){if(!SWS)return;
+    var m=e.target.closest("[data-swmas]");if(m){SWS.mas=true;swPaso1();var q=$("swq");if(q)q.focus();return;}
+    var o=e.target.closest("[data-swn]");if(o){SWS.n=o.dataset.swn;swPaso2();return;}
+    var t=e.target.closest("[data-swt]");if(t){swGuarda(t.dataset.swt);return;}
+    if(e.target.closest("[data-swatras]")){SWS.n=null;swPaso1();}});
+  lb.addEventListener("input",function(e){if(!SWS||e.target.id!=="swq")return;SWS.q=e.target.value.slice(0,40);var p=e.target.selectionStart;swPaso1();var q=$("swq");if(q){q.focus();try{q.setSelectionRange(p,p);}catch(_){}}});}
 })();
 
 /* ===== tu horario (pedido por Marcos el 18 dic 2026): la app sabe el horario de cada quien y sugiere a qué hora comer y entrenar.
