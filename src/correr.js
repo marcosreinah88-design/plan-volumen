@@ -31,7 +31,8 @@ function coSanPlan(x,o){if([0,1,2].indexOf(x.nv)>=0)o.nv=x.nv;if(x.fo==="cal"||x
   if(typeof x.s0==="number"&&x.s0===Math.floor(x.s0)&&x.s0>0&&x.s0<=11)o.s0=x.s0;
   if(x.mia){var M=coSer().mia("cor",x.mia);if(M)o.mia=M;}
   if(x.arm===1&&!o.mia)o.arm=1;if(x.emb===1)o.emb=1;return o;}
-function coSanSes(v,o){var T=v.tr?coSer().tr("cor",v.tr):null;if(T){o.tr=T;if(typeof v.bt==="number"&&v.bt===Math.floor(v.bt)&&v.bt>=T.length&&v.bt<=200)o.bt=v.bt;}return o;}
+/* k = deporte: natación usa lo mismo (natacion.js) */
+function coSanSes(v,o,k){var T=v.tr?coSer().tr(k||"cor",v.tr):null;if(T){o.tr=T;if(typeof v.bt==="number"&&v.bt===Math.floor(v.bt)&&v.bt>=T.length&&v.bt<=200)o.bt=v.bt;}return o;}
 function coRep(p){return p[0]===1?["sua",p[1],"s"]:[p[0],[["sua",p[1],"s"],["cam",p[2],"s"]]];}
 /* o = {nv,fo,min, n días por semana, i cuál de la semana (0…), sem semana (0…)} → {t,b} */
 function genCorrer(o){var nv=[0,1,2].indexOf(o.nv)>=0?o.nv:0,n=Math.max(1,Math.min(7,o.n||1)),i=Math.max(0,Math.min(n-1,o.i||0)),sem=Math.max(0,o.sem||0),M=Math.max(20,Math.min(180,o.min||45));
@@ -71,17 +72,18 @@ function coListas(){return [{t:"Caminar y correr",b:[["cam",300,"s"],[10,[["sua"
 var COD=null,COAP=false;
 function coOn(){return !!depPlan().cor;}
 function coCfg(){var p=depPlan().cor||{d:[],min:45,h:""};return {d:p.d,min:p.min,h:p.h,nv:p.nv,fo:p.fo||"mej",ini:p.ini||"",s0:p.s0||0,mia:p.mia||null,arm:p.arm,emb:p.emb};}
-function coSet(f){var C=JSON.parse(JSON.stringify(sget("cfg")||{})),P=depSanPlan(C.dep)||{};if(!P.cor)return;f(P.cor);C.dep=depSanPlan(P);sput("cfg",C);}
-function coHechas(){var T=depTodos(),o={};Object.keys(T).forEach(function(k){if(T[k].cor)o[k]=T[k].cor;});return o;}
+/* lo común con natación: k = deporte, sin k es correr */
+function coSet(f,k){k=k||"cor";var C=JSON.parse(JSON.stringify(sget("cfg")||{})),P=depSanPlan(C.dep)||{};if(!P[k])return;f(P[k]);C.dep=depSanPlan(P);sput("cfg",C);}
+function coHechas(q){q=q||"cor";var T=depTodos(),o={};Object.keys(T).forEach(function(k){if(T[k][q])o[k]=T[k][q];});return o;}
 function coSem(c){return c.ini?coSemana(c.s0,mondayOf(fromIso(c.ini)),mondayOf(TODAY),coHechas(),c.d.length):c.s0;}
 function coDia(){var d=COD||TODAY;if(ddiff(mondayOf(d),mondayOf(TODAY))!==0)d=COD=TODAY;return d;}
-function coReg(d){var dd=dayDoc(d);return (dd.dp&&depSanSes("cor",dd.dp.cor))||{m:0};}
-function coPon(d,v){var dd=dayDoc(d);if(!dd.dp)dd.dp={};dd.dp.cor=depSanSes("cor",v)||{m:0};saveDay(d);}
+function coReg(d,k){k=k||"cor";var dd=dayDoc(d);return (dd.dp&&depSanSes(k,dd.dp[k]))||{m:0};}
+function coPon(d,v,k){k=k||"cor";var dd=dayDoc(d);if(!dd.dp)dd.dp={};dd.dp[k]=depSanSes(k,v)||{m:0};saveDay(d);}
 /* sesión de una fecha: la de ese día o, si corres otro día, la primera de la semana que no has hecho */
 function coSes(d){var c=coCfg(),K=c.mia?DEP_DIAS.filter(function(q){return c.mia[q];}):c.d,q=KEYS[d.getDay()],i=K.indexOf(q),mon=mondayOf(d);
   if(i<0){i=0;for(var j=0;j<K.length;j++){if(!(coReg(addD(mon,DEP_DIAS.indexOf(K[j]))).m>0)){i=j;break;}}}
   return c.mia?c.mia[K[i]]:genCorrer({nv:c.nv,fo:c.fo,min:c.min,n:Math.max(1,K.length),i:i,sem:coSem(c)});}
-function coZonas(){var z=typeof cjZonas==="function"&&PF.RUT?cjZonas():PF.BV&&PF.BV.r&&Array.isArray(PF.BV.r.zonas)?PF.BV.r.zonas:[];return z.filter(function(q){return q==="rod"||q==="lum";});}
+function coZonas(L){L=L||["rod","lum"];var z=typeof cjZonas==="function"&&PF.RUT?cjZonas():PF.BV&&PF.BV.r&&Array.isArray(PF.BV.r.zonas)?PF.BV.r.zonas:[];return z.filter(function(q){return L.indexOf(q)>=0;});}
 function coHTML(){var c=coCfg();
   if(c.emb)return '<div class="card norut"><h2>Correr en embarazo</h2><p>Este plan no está hecho para el embarazo. Si ya corrías antes y no hay complicaciones, muchas veces se puede seguir, pero pregúntale primero a tu médico.</p><p class="small muted">Lo que corras lo puedes anotar en Hoy, en Deportes.</p><button type="button" class="btn ghost sm" data-co="noemb">Mi médico me dijo que sí, o no estoy en embarazo</button></div>';
   if(c.arm)return '<div class="card norut"><h2>Arma tus sesiones de correr</h2><p>Elige tus días y arma cada sesión: calentar, correr, caminar y repetir. También puedes partir de una lista.</p><button type="button" class="btn pri" data-co="editar">Armar mis sesiones</button><button type="button" class="btn ghost" data-co="app">Que la app las arme</button></div>';
@@ -123,7 +125,7 @@ function coAjHTML(c,sem){var ch=function(a,v,t,on){return '<button type="button"
 /* deja la semana en s a partir de hoy */
 function coPonSem(p,s){p.ini=iso(mondayOf(TODAY));p.s0=p.nv===0?Math.max(0,Math.min(11,s)):((s%4)+4)%4;}
 function coNivel(p,nv){p.nv=nv;p.ini=iso(mondayOf(TODAY));delete p.s0;delete p.arm;}
-function coPonMia(p,D){var M=serSanMia("cor",D);if(!M)return;p.mia=M;delete p.arm;p.d=DEP_DIAS.filter(function(q){return M[q];});p.min=Math.max(10,Math.min(300,Math.max.apply(null,p.d.map(function(q){return serMin("cor",M[q]);}))));}
+function coPonMia(p,D,k){k=k||"cor";var M=serSanMia(k,D);if(!M)return;p.mia=M;delete p.arm;p.d=DEP_DIAS.filter(function(q){return M[q];});p.min=Math.max(10,Math.min(300,Math.max.apply(null,p.d.map(function(q){return serMin(k,M[q]);}))));}
 function coEdita(){var c=coCfg(),D={};if(c.mia)D=c.mia;else if(c.nv!=null&&!c.arm)c.d.forEach(function(q,i){D[q]=genCorrer({nv:c.nv,fo:c.fo,min:c.min,n:c.d.length,i:i,sem:coSem(c)});});
   serAbrir({k:"cor",tt:"Mis sesiones",D:D,L:coListas(),dia:KEYS[coDia().getDay()],fin:function(N){coSet(function(p){coPonMia(p,N);});toast("Sesiones guardadas");
     if(c.arm&&PF.BV){var o=sget("perfil"),p=o&&o.p?JSON.parse(JSON.stringify(o.p)):null;if(p&&p.BV&&ardAjusta(p)){sput("perfil",{p:p});setTimeout(function(){location.reload();},500);return;}}
