@@ -40,7 +40,7 @@ function busL(){
     if(typeof tanIA==="function"&&tanIA())L.push({t:"IA para la Tanita",s:"Tu clave para escanear la hoja",w:C,k:"inteligencia artificial gemini clave escanear tanita bascula hoja",ic:"info",aj:"Acerca",card:"IA para la Tanita"});}
   L.push({t:"Fuentes",s:"De dónde salen la rutina y la dieta",w:C,k:"bibliografia referencias estudios fuentes ciencia",ic:"info",aj:"Acerca",card:"Bibliografía"},
     {t:"Versión y actualizar",s:"Buscar la versión nueva",w:C,k:"version actualizar actualizacion update nueva",ic:"info",aj:"Acerca",card:"Versión"},
-    {t:"Cuerpo",s:"Peso, medidas y Tanita",w:"Más › Tu progreso",k:"peso medidas cintura brazo tanita grasa musculo",ic:"ruler",v:"progreso",sub:"cu"},
+    {t:"Cuerpo",s:"Peso, medidas y Tanita",w:"Progreso › Cuerpo",k:"peso medidas cintura brazo tanita grasa musculo",ic:"ruler",v:"progreso",sub:"cu"},
     {t:"Fotos",s:"Tus fotos del día",w:"Más › Tu progreso",k:"galeria foto fotos camara",ic:"camera",v:"progreso",sub:"fot"},
     {t:"Medallas",s:"Premios por constancia",w:"Más › Tu progreso",k:"premios logros medalla",ic:"medal",v:"progreso",sub:"med"},
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
