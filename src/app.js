@@ -207,7 +207,8 @@ function sanDoc(k,v){
   if(k==="cfg"&&o.bar!=null){if(!obj(o.bar))delete o.bar;else Object.keys(o.bar).forEach(function(q){var v=o.bar[q];if(!/^[a-z0-9-]{1,80}$/.test(q)||!(typeof v==="number"&&v>=0&&v<=100))delete o.bar[q];});}
   if(k==="cfg"&&o.sw!=null){var swf=swSanFijo(o.sw);if(swf)o.sw=swf;else delete o.sw;}
   if(k==="cfg"&&o.vj!=null){var vjr=vjSanR(o.vj);if(vjr)o.vj=vjr;else delete o.vj;}
-  if(k==="cfg"&&o.dep!=null){var dpp=depSanPlan(o.dep);if(dpp&&Object.keys(dpp).length)o.dep=dpp;else delete o.dep;}
+  /* del original (v): las sesiones de correr llevan repeticiones y pasan el límite de niveles de sanV; depSanPlan solo deja pasar lo que conoce */
+  if(k==="cfg"&&(o.dep!=null||v.dep!=null)){var dpp=depSanPlan(v.dep);if(dpp&&Object.keys(dpp).length)o.dep=dpp;else delete o.dep;}
   if(k==="cfg"&&o.exn!=null){var exn=hvSanExn(o.exn);if(exn)o.exn=exn;else delete o.exn;}   /* nota fija por ejercicio (hevy.js) */
   if(k==="cfg"&&o.og!=null&&!(typeof o.og==="string"&&/^\d{4}-\d\d-\d\d$/.test(o.og)))delete o.og;
   if(k==="cfg"&&o.vac!=null){var vv=o.vac,okd=function(x){return typeof x==="string"&&/^\d{4}-\d\d-\d\d$/.test(x);};
@@ -764,7 +765,7 @@ function renderNext(){
   else if(cur){x=cur;lab="Ahora";cd=dur(cur.e-n);cdl="Termina en";}
   else{dday=addD(d,1);var t=dayItems(dday);x=t[0];lab="Mañana · "+x.a;cd="";cdl="";}
   var tt=itemTitle(dday,x),col=x.type==="gym"?"var(--gym)":x.type==="dep"?"var(--ok)":x.type==="cls"||x.type==="wake"||x.type==="sleep"?"var(--muted)":x.type==="cre"?"var(--d-jue)":"var(--food)";
-  var go=x.type==="gym"&&!x.cl&&dday===d?'<button class="btn pri" type="button" data-start="'+x.k+'">'+ic("play")+(doneSets(d)?'Seguir entreno':'Empezar entreno')+'</button>':x.type==="dep"&&x.k==="yog"&&dday===d?'<button class="btn pri" type="button" data-yog="1">'+ic("play")+'Empezar yoga</button>':'';
+  var go=x.type==="gym"&&!x.cl&&dday===d?'<button class="btn pri" type="button" data-start="'+x.k+'">'+ic("play")+(doneSets(d)?'Seguir entreno':'Empezar entreno')+'</button>':x.type==="dep"&&x.k==="yog"&&dday===d?'<button class="btn pri" type="button" data-yog="1">'+ic("play")+'Empezar yoga</button>':x.type==="dep"&&x.k==="cor"&&dday===d?'<button class="btn pri" type="button" data-cor="1">'+ic("play")+'Ver mi sesión</button>':'';
   box.innerHTML='<div class="next'+(lab.indexOf("Ahora")===0?' now':'')+'" style="--nc:'+col+'"><div class="ico">'+ic(x.type==="wake"?"sun":x.type==="sleep"?"moon":x.type==="cls"?"cls":x.type==="gym"?"gym":x.type==="dep"?"ball":x.type==="prep"?"prep":x.type==="cre"?"cre":"meal")+'</div><div class="t"><span class="eyebrow">'+esc(lab)+'</span><b>'+esc(tt[0])+'</b>'+(x.type==="wake"||x.type==="sleep"||x.type==="cre"?'':'<span>'+esc(tt[1])+'</span>')+'</div>'+(cd?'<div class="cd">'+cd+'<small>'+cdl+'</small></div>':'')+go+'</div>';
 }
 function creStreak(){var n=0,d=TODAY,v=sget(dk(d));if(!(v&&v.m&&v.m.cre))d=addD(d,-1);while(n<500){v=sget(dk(d));if(!(v&&v.m&&v.m.cre))break;n++;d=addD(d,-1);}return n;}

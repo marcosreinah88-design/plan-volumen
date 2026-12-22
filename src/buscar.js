@@ -20,6 +20,7 @@ function busL(){
     {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Amigos",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
     {t:"Tus deportes",s:"Natación, fútbol, tenis… y qué días los haces",w:"Más › Tu día",k:"deporte deportes natacion nadar alberca tenis padel basquet basketball baloncesto futbol soccer voleibol correr running bici ciclismo caminar yoga box artes marciales baile escalar actividad otro entrenamiento gps strava recorrido ruta",ic:"ball",go:"dep"},
     {t:"Rutina de yoga",s:"Tu yoga con dibujos y reloj",w:"Entreno",k:"yoga posturas estirar estiramiento flexibilidad equilibrio relajar respiracion nivel",ic:"ball",go:"yog",yo:1},
+    {t:"Plan de correr",s:"Tus sesiones con guía, reloj y GPS",w:"Entreno",k:"correr running carrera trotar intervalos series ritmo kilometros caminar plan 5k 10k caminadora",ic:"ball",go:"cor",co:1},
     {t:"Modo viaje",s:"Rutina de 20 min sin aparatos, sin perder tu racha",w:"Hoy",k:"viaje viajar vacaciones hotel playa sin gym fuera casa peso corporal sin aparatos maleta",ic:"sun",go:"vj"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
@@ -46,7 +47,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return !x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn());});}
+  return L.filter(function(x){return (!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -71,6 +72,7 @@ function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
   fx(hl,"bushl",2000);}
 function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="hor"){renderMas();horAbrir();return;}
+  if(o.go==="cor"){YOT="cor";show("entreno");return;}
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}
