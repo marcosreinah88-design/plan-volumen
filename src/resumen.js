@@ -84,7 +84,7 @@ $("pgweek").addEventListener("click",function(e){var b=e.target.closest("[data-r
 
 /* ---------- días en verde: lo de arriba (racha grande) ---------- */
 function rsRachaHTML(S2,mc){
-  return '<div class="fzh">'+cmI("fuego")+'<h3>Días en verde</h3><span>desde el 2 nov</span></div>'+
+  return '<div class="fzh">'+cmI("fuego")+'<h3>Días en verde</h3><span>desde el '+fmtD(iso(START))+'</span></div>'+
     '<div class="rsfire">'+cmI("fuego")+'<b>'+S2.cur+'</b><span>'+(S2.cur===1?'día seguido':'días seguidos')+'<br>en verde</span></div>'+
     '<div class="fztop"><div class="fzbig gold">'+cmI("trofeo")+'<span>Tu mejor racha</span><b>'+S2.best+'<small> '+(S2.best===1?'día':'días')+'</small></b></div>'+
     '<div class="fzbig up">'+cmI("listo")+'<span>Verdes en '+MESL[TODAY.getMonth()].toLowerCase()+'</span><b>'+mc.b+'<small> '+(mc.b===1?'día':'días')+'</small></b></div></div>'+

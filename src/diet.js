@@ -338,7 +338,7 @@
       ["0:35","Porciona y enfría.","Boloñesa y pasta para lunes a miércoles, al refri."],
       ["0:40","Cada noche.","La carne en air fryer a 200 °C 10 min, en pan con 1 rebanada delgada de queso, jitomate y cebolla. Al lado, 500 g de papa (≈ 2 grandes) en gajos con 1 cdita de aceite, 20 min en la air fryer. Hoy ya cenas así."],
       ["0:50","Listo.",""]],
-      store:[["Boloñesa y pasta · 3 porciones","Lunes a miércoles","Refri"],["Carnes de hamburguesa · 4","Domingo y lunes","Martes y miércoles (pásalas al refri la noche anterior)"]],
+      store:[["Boloñesa y pasta · 3 porciones","Lunes a miércoles","Refri"],["Carnes de hamburguesa · 2","Domingo y lunes","Refri"],["Carnes de hamburguesa · 2","Martes y miércoles: pásalas al refri la noche anterior","Congelador"]],
       shop:[
        ["Proteína",[["Res molida 90/10",500,"g"],["Queso amarillo",4,"rebanadas delgadas"],["Queso parmesano",15,"g"]]],
        ["Cereales y tubérculos",[["Pasta",480,"g"],["Papa",2,"kg","≈ 8 grandes; 500 g por cena"],["Pan de hamburguesa",4,"","congela los que sobren"]]],
@@ -350,7 +350,7 @@
       ["0:25","Hamburguesas (3 carnes).","240 g de res molida con sal, pimienta y ajo en polvo en 3 carnes de 80 g. La del jueves al refri; las del viernes y el sábado al congelador (pasa cada una al refri la noche anterior)."],
       ["0:35","Porciona y enfría.","Boloñesa y pasta para jueves a sábado. Cada noche: la carne 10 min en la air fryer y 500 g de papa en gajos, 20 min."],
       ["0:50","Listo.",""]],
-      store:[["Boloñesa y pasta · 3 porciones","Jueves a sábado","Refri"],["Carnes de hamburguesa · 3","Jueves","Viernes y sábado (pásalas al refri la noche anterior)"]],
+      store:[["Boloñesa y pasta · 3 porciones","Jueves a sábado","Refri"],["Carnes de hamburguesa · 1","Jueves","Refri"],["Carnes de hamburguesa · 2","Viernes y sábado: pásalas al refri la noche anterior","Congelador"]],
       shop:[
        ["Proteína",[["Res molida 90/10",420,"g","congélala hasta el martes"],["Queso amarillo",3,"rebanadas delgadas"],["Queso parmesano",15,"g"]]],
        ["Cereales y tubérculos",[["Pasta",480,"g"],["Papa",1.5,"kg","≈ 6 grandes; 500 g por cena"],["Pan de hamburguesa",3,"","congela los que sobren"]]],
