@@ -23,4 +23,10 @@ var L=A.ardSanAlim({"mio-barra":{n:"<b>Barra",k:400,p:20,l:10,h:50},"mio-mal":{n
 ok(Object.keys(L).join()==="mio-barra"&&L["mio-barra"].n==="bBarra","alimentos propios limpios "+J(L));
 var S=A.ardSan({A:{com:{id:"X y",n:"<img>",ing:[["mio-barra",50],["nada",10],["constructor",10],["leche",-4],["leche",99999],null]}},alim:{"mio-barra":{n:"Barra",k:400,p:20,l:10,h:50}}});
 ok(J(S.A.com.ing)==='[["mio-barra",50],["leche",2000]]'&&!/[<>]/.test(S.A.com.n)&&A.ardMac(S,S.A.com).k===992,"limpia basura "+J(S.A.com));
+/* la arma después: sin menús, con la meta si dio medidas, y se puede abrir vacía */
+var G0=G.genDieta(O,BP),L0=A.ardLuego({meta:G0}),L1=A.ardLuego({sn:true});
+ok(L0.menus.length===0&&L0.porArmar===true&&L0.kcal===G0.kcal&&L0.meta===1&&L0.mia===1&&L1.kcal===0&&L1.meta===0&&L1.sinNumeros,"la arma después");
+ok(Object.keys(A.ardDe(L0).A).length===0&&A.ardDe(L0).n4,"se abre vacía");
+/* yoga por armar: la marca se guarda y se quita al tener rutina */
+var DP=require("../src/deportes.js");if(DP.depSanPlan){var y=DP.depSanPlan({yog:{d:[],min:30,h:"",nv:0,arm:1}});ok(y.yog.arm===1&&!y.yog.d.length,"yoga por armar");ok(!("arm" in DP.depSanPlan({yog:{d:["lun"],min:30,h:"",arm:"x"}}).yog),"arm limpio");}else ok(false,"depSanPlan");
 if(f.length){console.log("FALLAS",f.length,f.slice(0,10));process.exit(1);}console.log("armar-dieta: "+n+" pruebas bien");

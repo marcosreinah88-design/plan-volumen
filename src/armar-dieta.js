@@ -46,6 +46,9 @@ function ardDIETA(M,o){o=o||{};M=ardSan(M);if(ardFalta(M))return null;var G=o.me
   if(o.emb)notas.push("En embarazo: quesos y lácteos pasteurizados, nada de pescado ni carne crudos, y máximo 2 a 3 porciones de pescado por semana.");
   var us={};menus.forEach(function(m){ARDK.forEach(function(k){if(m[k])m[k].ing.forEach(function(y){if(M.alim[y[0]])us[y[0]]=M.alim[y[0]];});});});
   return {bmr:G?G.bmr:0,get:G?G.get:0,kcal:G?G.kcal:prom("k"),p:G?G.p:prom("p"),l:G?G.l:prom("l"),h:G?G.h:prom("h"),ritmo:G?G.ritmo:0,sinNumeros:sn,objetivo:G?G.objetivo:"mantener",notas:notas,menus:menus,faltan:[],mia:1,meta:G?1:0,alim:us};}
+/* la quiso armar a mano y la dejó para después: sin menús, con su meta si dio medidas (Comida enseña "Arma tu dieta") */
+function ardLuego(o){var G=o.meta||null;return {bmr:G?G.bmr:0,get:G?G.get:0,kcal:G?G.kcal:0,p:G?G.p:0,l:G?G.l:0,h:G?G.h:0,ritmo:G?G.ritmo:0,sinNumeros:!!(o.sn||G&&G.sinNumeros),objetivo:G?G.objetivo:"mantener",
+  notas:G?G.notas.filter(function(x){return !/^(Un menú|No hay licuado|En embarazo: quesos)/.test(x);}):[],menus:[],faltan:[],mia:1,porArmar:true,meta:G?1:0,alim:{}};}
 function ardDe(D){var M={n4:true,A:{},B:{},alim:D&&D.alim||{}};if(D&&Array.isArray(D.menus)&&D.menus.length){M.n4=!!(D.menus[0]&&D.menus[0].pre);D.menus.slice(0,2).forEach(function(m,i){if(m)ARDK.forEach(function(k){if(m[k])M["AB".charAt(i)][k]=m[k];});});}return ardSan(M);}
 
 /* ===== pantalla ===== */
@@ -128,15 +131,27 @@ function ardEscribe(ev){var t=ev.target,A=ARD;if(!A)return;if(t.id==="ardq"){A.q
   var sc=t.closest("[data-k]"),c=sc&&A.M[A.m][sc.dataset.k];if(!c)return;if(t.dataset.ardn){c.n=ardTx(t.value,60)||"Mi platillo";return;}
   if(t.dataset.ardg){var v=Math.round(+t.value);if(v>0&&v<=2000){c.ing[+t.dataset.ardg][1]=v;ardFin();}}}
 /* ===== desde Comida ===== */
+/* cambia la dieta del perfil p por N: los días pasados conservan la que tenían */
+function ardPon(p,N){var hoy=iso(TODAY),de=/^\d{4}-\d\d-\d\d$/.test(p.DIETA&&p.DIETA.desde||"")?p.DIETA.desde:iso(mondayOf(fromIso(p.BV.fecha||hoy)));
+  if(p.DIETA&&Array.isArray(p.DIETA.menus)&&p.DIETA.menus.length&&de<hoy){var v=JSON.parse(JSON.stringify(p.DIETA));v.desde=de;p.DIETAH=(Array.isArray(p.DIETAH)?p.DIETAH:[]).filter(function(y){return y&&y.desde&&y.desde<de;}).concat([v]).slice(-12);N.desde=hoy;}
+  else N.desde=de;
+  p.DIETA=N;}
+/* quien dejó su rutina para después: al armarla se recalculan las calorías con sus días de entreno. Misma
+   semilla (casi siempre los mismos platillos) si la hizo la app; si la armó a mano solo cambia la meta. Sin medidas no hay nada que recalcular. */
+function ardAjusta(p){var D=p.DIETA,r=p.BV&&p.BV.r;if(!D||!r||typeof r!=="object"||D.porSalud||D.pend||(D.mia&&!D.meta)||(!D.mia&&!(D.menus&&D.menus.length)))return false;
+  if(!r.sexo||!r.objetivo||!(r.peso>=35&&r.peso<=250)||!(r.estatura>=130&&r.estatura<=220)||typeof r.edad!=="number")return false;
+  function L(v){return Array.isArray(v)?v:[];}
+  var G0=L(r.gusta).slice();L(r.gustaA).forEach(function(x){var a=ALIM[x];if(a&&/^(res|cdo|ave|pes|hue|lac|leg)$/.test(a.g)&&G0.indexOf(a.g)<0&&L(r.fuera).indexOf(a.g)<0)G0.push(a.g);});
+  var sn=p.BV.sn===1,G=genDieta({sexo:r.sexo==="m"?"m":"h",edad:r.edad,peso:r.peso,estatura:r.estatura,nivel:r.nivel||0,dias:p.RUT&&p.RUT.dias?Object.keys(p.RUT.dias).length:0,deps:depPlan(),sinGym:p.BV.ng===1,objetivo:r.objetivo,comidas:r.comidas,
+    polvo:r.polvo,alergias:L(r.alergias),fuera:L(r.fuera),embarazo:r.sexo!=="h"&&!!r.emb,scoff:sn?2:0,gusta:G0,gustaA:L(r.gustaA),siPlat:L(r.siPlat),noPlat:L(r.noPlat),semilla:r.sem});
+  var o={meta:G,sn:sn,emb:!!r.emb},N=!D.mia?G:D.porArmar?ardLuego(o):ardDIETA(ardDe(D),o);if(!N||(!D.mia&&!N.menus.length))return false;
+  if(!D.mia)L(D.notas).forEach(function(x){if(/^Escribiste alergias/.test(x))N.notas.unshift(x);});
+  ardPon(p,N);return true;}
 function ardOn(){return !!(PF.BV&&!PF.BV.salud&&!PF.BV.pend&&PF.DIETA&&!PF.DIETA.porSalud);}
 function ardBtnHTML(){return ardOn()?'<button type="button" class="btn ghost armed" data-armard="1">'+(PF.DIETA.menus&&PF.DIETA.menus.length?'Editar mi dieta':'Armar mi dieta')+'</button>':'';}
 function ardEdita(){if(!ardOn())return;var D=PF.DIETA,r=PF.BV.r&&typeof PF.BV.r==="object"?PF.BV.r:{},L=function(v){return Array.isArray(v)?v:[];},G=D.mia&&!D.meta?null:{bmr:D.bmr,get:D.get,kcal:D.kcal,p:D.p,l:D.l,h:D.h,ritmo:D.ritmo,sinNumeros:!!D.sinNumeros,objetivo:D.objetivo,notas:L(D.notas)};
   ardAbrir({M:ardDe(D),al:L(r.alergias),fuera:L(r.fuera),emb:!!r.emb,sn:SN,meta:G,fin:function(M){
     var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.BV)return;var N=ardDIETA(M,{meta:G,sn:SN,emb:!!r.emb});if(!N)return;
-    /* los días pasados conservan la dieta que tenían */
-    var hoy=iso(TODAY),de=/^\d{4}-\d\d-\d\d$/.test(p.DIETA&&p.DIETA.desde||"")?p.DIETA.desde:iso(mondayOf(fromIso(p.BV.fecha||hoy)));
-    if(p.DIETA&&Array.isArray(p.DIETA.menus)&&p.DIETA.menus.length&&de<hoy){var v=JSON.parse(JSON.stringify(p.DIETA));v.desde=de;p.DIETAH=(Array.isArray(p.DIETAH)?p.DIETAH:[]).filter(function(y){return y&&y.desde&&y.desde<de;}).concat([v]).slice(-12);N.desde=hoy;}
-    else N.desde=de;
-    p.DIETA=N;if(p.BV.r&&typeof p.BV.r==="object")p.BV.r.come="mia";sput("perfil",{p:p});toast("Dieta guardada");setTimeout(function(){location.reload();},500);}});}
+    ardPon(p,N);if(p.BV.r&&typeof p.BV.r==="object")p.BV.r.come="mia";sput("perfil",{p:p});toast("Dieta guardada");setTimeout(function(){location.reload();},500);}});}
 if(typeof document!=="undefined")document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-armard]"))ardEdita();});
-if(typeof module!=="undefined")module.exports={ardSan:ardSan,ardSanAlim:ardSanAlim,ardMac:ardMac,ardTot:ardTot,ardFalta:ardFalta,ardChoca:ardChoca,ardDIETA:ardDIETA,ardDe:ardDe};
+if(typeof module!=="undefined")module.exports={ardSan:ardSan,ardSanAlim:ardSanAlim,ardMac:ardMac,ardTot:ardTot,ardFalta:ardFalta,ardChoca:ardChoca,ardDIETA:ardDIETA,ardDe:ardDe,ardLuego:ardLuego};
