@@ -14,8 +14,8 @@ var rt=[[1905530,-9828270],[1906030,-9828270],[1906030,-9827270]],m=M.mapCabe(rt
 rt.forEach(function(p){var c=M.mapXY(m.c[0],m.c[1],m.z),x=M.mapXY(p[0]/1e5,p[1]/1e5,m.z);ok(Math.abs(x[0]-c[0])<=160&&Math.abs(x[1]-c[1])<=95,"el recorrido cabe");});
 ok(M.mapCabe([rt[0],rt[0]],320,190).z===17,"dos puntos iguales: zoom máximo 17");
 ok(M.mapCabe([[8000000,-17000000],[-8000000,17000000]],320,190).z===3,"recorrido enorme: zoom mínimo");
-var h=M.mapFijo(rt,true);ok(!/NaN|undefined/.test(h),"sin NaN");ok(/openstreetmap\.org\/copyright/.test(h),"con crédito");
+var h=M.mapFijo(rt,true);ok(!/NaN|undefined/.test(h),"sin NaN");ok(h.indexOf('href="https://www.openstreetmap.org/copyright"')>0,"con crédito");
 ok((h.match(/<img /g)||[]).length===(h.match(/referrerpolicy="origin"/g)||[]).length,"cada cuadro manda el dominio (regla del servidor)");
-var s=M.mapFijo(rt,false);ok(s.indexOf("tile.openstreetmap")<0&&s.indexOf("polyline")>0,"sin calles: nada a OpenStreetMap y queda la traza");
+var s=M.mapFijo(rt,false);ok(s.indexOf("<img")<0&&s.indexOf("polyline")>0,"sin calles: nada a OpenStreetMap y queda la traza");
 ok(M.mapFijo([[1,2]],true)===""&&M.mapFijo(null,true)==="","sin recorrido, nada");
 console.log(f.length?"FALLAS ("+f.length+" de "+n+"):\n"+f.join("\n"):"mapa: "+n+" pruebas bien");process.exit(f.length?1:0);
