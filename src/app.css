@@ -2852,3 +2852,8 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .tmf input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:9px 11px;min-height:44px;width:100%;min-width:0}
 .tmh{display:grid;gap:3px;font-size:.78rem;color:var(--muted);max-width:180px}
 .tmcd{display:flex;flex-wrap:wrap;gap:12px}
+/* cambiar ejercicio: ver todos (22 dic 2026) */
+.swgt{margin:16px 0 8px;font-size:.95rem;scroll-margin-top:8px;outline:none}
+.swgs{margin:0 0 10px}
+.armo.swto{grid-template-columns:52px minmax(0,1fr);width:100%}
+.swop small.armz{color:var(--warn,#e8a23a);font-weight:600}

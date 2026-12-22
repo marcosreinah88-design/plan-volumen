@@ -468,22 +468,30 @@ function rutEx(e,n){if(!e||typeof e!=="object"||typeof e.n!=="string"||!e.n||!/^
 /* Actualizar el plan (18 dic 2026, pedido por Marcos): al actualizar, la rutina anterior pasa a PF.RUTH (cada una con su "desde")
    y la nueva empieza ese día. Cada fecha usa la versión que estaba vigente, así los días pasados conservan sus ejercicios.
    START (bloques, rachas, semanas) sigue contando desde la primera versión. */
+/* rutina editada sin bienvenida (22 dic 2026, la de Marcos): PF.RUT lleva base:1 y parte de la rutina del código (GD14). Cada ejercicio
+   conserva lo que el editor no enseña (superserie, imagen, opción alt, nota y descanso si no se cambiaron), el día sus notas, y START
+   (bloques, rachas) no se mueve. Los días anteriores a "desde" siguen con GD0/GD9/GD14. */
+function rutBase(k,id){var r=null;[k].concat(GK).some(function(q){return (GD14[q]&&GD14[q].ex||[]).some(function(e){var b=e._base||e;return [b,b.alt].some(function(x){if(x&&exId(x)===id){r=x;return true;}return false;});});});return r;}
+function rutHereda(e,k){var o=rutEx(e),b=o&&o.id?rutBase(k,o.id):null;if(!b)return o;b=JSON.parse(JSON.stringify(b));b.id=o.id;b.n=o.n;b.sr=o.sr;
+  if(typeof e.note==="string")b.note=o.note;if(typeof e.rest==="string")b.rest=o.rest;return b;}
 function rutG(R){if(!R||typeof R!=="object"||!/^\d{4}-\d\d-\d\d$/.test(R.desde||"")||!R.dias||typeof R.dias!=="object")return null;
   var G={},M={},n=0;
-  GK.forEach(function(k){var x=R.dias[k];if(!x||!Array.isArray(x.ex))return;var ex=x.ex.slice(0,15).map(function(e){return rutEx(e);}).filter(Boolean);if(!ex.length)return;
+  GK.forEach(function(k){var x=R.dias[k];if(!x||!Array.isArray(x.ex))return;var ex=x.ex.slice(0,15).map(function(e){return R.base?rutHereda(e,k):rutEx(e);}).filter(Boolean);if(!ex.length)return;
+    if(R.base)ex.forEach(function(e){if(e.ss&&ex.filter(function(y){return y.ss===e.ss;}).length<2){e.ss="";e.rest=e.rest.replace(" entre ejercicios","");}});   // superserie sin pareja
     var tot=0;ex.forEach(function(e){tot+=nsets(e.sr);});var mi=typeof x.min==="number"&&x.min>=10&&x.min<=240?Math.round(x.min):60;
-    G[k]={id:k,eyebrow:DAYS[KEYS.indexOf(k)].n,t:typeof x.t==="string"&&x.t?x.t.slice(0,30):"Entreno",tm:"≈"+mi+" min · "+tot+" series",notes:[],ex:ex};M[k]=mi;n++;});
+    G[k]={id:k,eyebrow:DAYS[KEYS.indexOf(k)].n,t:typeof x.t==="string"&&x.t?x.t.slice(0,30):"Entreno",tm:"≈"+mi+" min · "+tot+" series",notes:R.base&&GD14[k]?(GD14[k].notes||[]).slice():[],ex:ex};M[k]=mi;n++;});
   if(!n)return null;
   var L=(Array.isArray(R.sup)?R.sup:[]).slice(0,8).map(function(e){return rutEx(e,2);}).filter(Boolean);
   if(!L.length)Object.keys(G).forEach(function(k){var e=G[k].ex[0];if(e&&L.length<6)L.push(rutEx(e,2));});
   G.sup={id:"sup",eyebrow:"Supervivencia",t:"Cuerpo completo",tm:"30–40 min · "+L.length*2+" series",notes:["Semana de supervivencia: haz esta sesión 2 o 3 veces, cuando puedas. Con 2 ya ganas la semana."],ex:L};M.sup=40;
+  if(R.base)G.sup=GD14.sup;
   return {G:G,M:M,n:n,d:fromIso(R.desde),R:R};}
 var RVS=[];
 (function(){var cur=rutG(PF.RUT);if(!cur)return;
   (Array.isArray(PF.RUTH)?PF.RUTH:[]).slice(-12).forEach(function(R){var v=rutG(R);if(v&&ddiff(v.d,cur.d)<0)RVS.push(v);});
   RVS.sort(function(a,b){return a.d-b.d;});RVS.push(cur);
   var G=cur.G,R=cur.R,n=cur.n;
-  GDR=G;GMINR=cur.M;CHGR=RVS[0].d;NDR=n;START=mondayOf(CHGR);
+  GDR=G;GMINR=cur.M;CHGR=RVS[0].d;NDR=n;if(!R.base)START=mondayOf(CHGR);
   var oc=(Array.isArray(R.ocu)?R.ocu:[]).filter(function(k){return G[k]&&k!=="sup";});if(!oc.length)oc=GK.filter(function(k){return G[k];}).slice(0,Math.min(4,n));
   OCU=oc;MODES.ocu.d=oc.length+" días con 2 series por ejercicio. Los demás son descanso.";MODES.full.d="Los "+n+" días de tu rutina.";
   GK.forEach(function(k){var D=DAYS[KEYS.indexOf(k)];if(G[k]){SHORT[k]=G[k].t;WSHORT[k]=G[k].t;D.gym="Gym: "+G[k].t;}else{SHORT[k]=WSHORT[k]="Descanso";D.gym="Descanso";}});
@@ -511,6 +519,8 @@ function swDia(d){var v=sget(dk(d));return v&&v.sw&&typeof v.sw==="object"?v.sw:
 function swQue(b,d){var id=exId(b),T=swDia(d);if(Object.prototype.hasOwnProperty.call(T,id)&&swEj(T[id]))return {e:T[id],t:"hoy"};
   var f=swFijoEn((sget("cfg")||{}).sw,id,iso(d));return f&&swEj(f)?{e:f,t:"fijo"}:null;}
 function applyAlt(d){if(d)SWD=d;d=SWD||TODAY;var A=(sget("cfg")||{}).alt||{};[GD0,GD9,GD14].concat(RVS.map(function(v){return v.G;})).forEach(function(G){GK.forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e,i){var b=e._base||e,w=b.alt&&A[exId(b)]?b.alt:b,q=swQue(b,d);
+  /* "siempre" vale para todos los días: si en este ya está ese ejercicio, aquí no se cambia (saldría dos veces) */
+  if(q&&q.t==="fijo"){var qh=swHid(swEj(q.e));if(G[k].ex.some(function(y,j){return j!==i&&exId(y._base||y)===qh;}))q=null;}
   if(q){var r=swMake(b,q.e);if(r){r._sw=q.t;w=r;}}
   if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}

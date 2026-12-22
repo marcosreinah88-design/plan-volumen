@@ -18,4 +18,7 @@ ok(X.lun.ex.length===1&&X.lun.ex[0].s===10&&X.lun.ex[0].b>=X.lun.ex[0].a&&X.lun.
 /* yoga */
 var M=A.armSanYo({mar:[["gato-vaca",45,1],["gato-vaca",45,1],["X",1,1],["savasana",9999,9]],zzz:[["perro",30,1]]});
 ok(J(M)==='{"mar":[["gato-vaca",45,1],["savasana",900,5]]}',"yoga limpia: "+J(M));ok(A.armSanYo({})===null&&A.armSanYo([1])===null&&A.armSanYo("x")===null,"yoga vacía");
+/* ids de la rutina del código (mx) = el mismo ejercicio de la biblioteca: conserva su id y entra en supervivencia */
+var mx=A.armRUT({lun:{t:"Empuje",ex:[{id:"press-inclinado-con-mancuernas-30",n:"Press inclinado con mancuernas (30°)",s:3,a:6,b:10,d:"2–3 min"}]}},{});
+ok(mx.dias.lun.ex[0].id==="press-inclinado-con-mancuernas-30"&&mx.dias.lun.ex[0].img.length===2&&mx.sup.length===1,"id de la rutina del código");
 if(f.length){console.log("FALLAS",f.length,f.slice(0,10));process.exit(1);}console.log("armar: "+n+" pruebas bien");
