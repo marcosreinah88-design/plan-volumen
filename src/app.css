@@ -2730,3 +2730,9 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .cotr li span:last-child{text-align:right;color:var(--muted)}
 .serr .serest{grid-column:2/4}
 .gpsn.dos{grid-template-columns:1fr 1fr}
+.serl>.serh{display:block!important;font-weight:700;font-size:.95rem;padding-top:6px}
+.eqm{display:grid;gap:3px;font-size:.72rem;color:var(--muted)}
+.eqm select{justify-self:start;background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:6px 8px;min-height:40px}
+.cotr.eqtr li{grid-template-columns:12px minmax(0,1fr) auto}
+.serbar.mu{gap:0}.serbar.mu i{min-width:0;border-radius:0}
+.serl>.serd{display:block!important;color:var(--muted);font-size:.8rem}

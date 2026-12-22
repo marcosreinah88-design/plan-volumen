@@ -18,18 +18,23 @@ function serTipos(k){return k==="cor"?{
   sua:["Suave",2,"Al llegar puedes platicar sin jadear.",.606],
   rit:["A ritmo",3,"Al llegar solo te salen frases cortas. Todos al mismo paso.",.66],
   fue:["Fuerte",4,"Lo más rápido que puedas sin perder la técnica.",.75],
-  des:["Descanso",0,"En la orilla, respira tranquilo.",1],
-  enf:["Soltar",1,"Muy suave para terminar.",.5]}:null;}
+  des:["Descanso",0,"En la orilla, respira tranquilo.",0],
+  enf:["Soltar",1,"Muy suave para terminar.",.5]}:serEq(k)?eqTi()(k):null;}
+/* fútbol, básquet y voleibol: cada ejercicio es un tipo de tramo, siempre en segundos (equipo.js) */
+function serEq(k){return k==="fut"||k==="bas"||k==="vol";}
+function eqTi(){return typeof eqTipos==="function"?eqTipos:require("./equipo.js").eqTipos;}
+/* cuántos tramos distintos caben dentro de una repetición */
+function serMaxT(k){return serEq(k)?12:6;}
 /* estilos de natación; null en los demás deportes */
 function serEst(k){return k==="nat"?{cro:"Crol",dor:"Dorso",pec:"Pecho",mar:"Mariposa",lib:"A tu gusto",com:"Combinado",pat:"Patada con tabla",bra:"Brazos con pull buoy"}:null;}
 /* cuánto más lento o rápido vas que los m/s de serTipos (1 = igual) */
 function serFac(k){return k==="nat"&&typeof naFac==="function"?naFac():1;}
-function serPasoOk(k,p){var T=serTipos(k);return !!T&&Array.isArray(p)&&typeof p[0]==="string"&&Object.prototype.hasOwnProperty.call(T,p[0])&&typeof p[1]==="number"&&p[1]===Math.floor(p[1])&&(p[2]==="s"?p[1]>=5&&p[1]<=10800:p[2]==="m"&&p[0]!=="des"&&p[1]>=25&&p[1]<=50000);}
+function serPasoOk(k,p){var T=serTipos(k);return !!T&&Array.isArray(p)&&typeof p[0]==="string"&&Object.prototype.hasOwnProperty.call(T,p[0])&&typeof p[1]==="number"&&p[1]===Math.floor(p[1])&&(p[2]==="s"?p[1]>=5&&p[1]<=10800:p[2]==="m"&&T[p[0]][3]>0&&p[1]>=25&&p[1]<=50000);}
 /* copia limpia de un tramo; el estilo solo pasa si el deporte lo usa y está en la lista */
 function serPasoLim(k,p){var E=serEst(k),o=[p[0],p[1],p[2]];if(E&&p[0]!=="des"&&typeof p[3]==="string"&&Object.prototype.hasOwnProperty.call(E,p[3]))o.push(p[3]);return o;}
 function serSanSes(k,x){if(!x||typeof x!=="object"||!Array.isArray(x.b))return null;var n=0,b=[];
   x.b.slice(0,20).forEach(function(q){if(!Array.isArray(q))return;
-    if(Array.isArray(q[1])){var r=q[0],P=q[1].slice(0,6).filter(function(p){return serPasoOk(k,p);}).map(function(p){return serPasoLim(k,p);});
+    if(Array.isArray(q[1])){var r=q[0],P=q[1].slice(0,serMaxT(k)).filter(function(p){return serPasoOk(k,p);}).map(function(p){return serPasoLim(k,p);});
       if(typeof r!=="number"||r!==Math.floor(r)||r<1||r>30||!P.length||n+r*P.length>200)return;n+=r*P.length;b.push([r,P]);}
     else if(serPasoOk(k,q)&&n<200){n++;b.push(serPasoLim(k,q));}});
   return b.length?{t:typeof x.t==="string"?x.t.replace(/[<>"'`\\\u0000-\u001f\u007f\u2028\u2029]/g,"").slice(0,30).trim():"",b:b}:null;}
@@ -69,10 +74,13 @@ function serFalta(g,ms,m){var p=g.P[g.i];if(!p)return null;
   var q=Math.max(0,p.v-(m-g.m0));return {f:Math.min(1,1-q/p.v),tx:q>=1000?(Math.round(q/10)/100).toFixed(2)+" km":Math.ceil(q/10)*10+" m"};}
 
 /* ===== dibujo de una sesión: barras (ancho = tiempo, alto = qué tan duro) y su lista ===== */
-function serBarras(k,S){var T=serTipos(k),F=serFac(k);return '<div class="serbar" aria-hidden="true">'+serPasos(S).map(function(p){var n=T[p.k][1];return '<i class="sn'+n+'" style="flex-grow:'+Math.max(1,Math.round(serSeg(k,p,F)))+'"></i>';}).join("")+'</div>';}
+function serBarras(k,S){var T=serTipos(k),F=serFac(k);var P=serPasos(S);return '<div class="serbar'+(P.length>50?' mu':'')+'" aria-hidden="true">'+P.map(function(p){var n=T[p.k][1];return '<i class="sn'+n+'" style="flex-grow:'+Math.max(1,Math.round(serSeg(k,p,F)))+'"></i>';}).join("")+'</div>';}
 function serNom(k,t,e){var E=serEst(k);return serTipos(k)[t][0]+(E&&e&&E[e]?" · "+E[e].toLowerCase():"");}
 function serPasoHTML(k,p){var T=serTipos(k)[p[0]];return '<li><span class="serp sn'+T[1]+'"></span><b>'+serNom(k,p[0],p[3])+'</b><em>'+serCant(p[1],p[2],k)+'</em><small>'+T[2]+'</small></li>';}
-function serLista(k,S){return '<ul class="serl">'+S.b.map(function(q){return Array.isArray(q[1])?'<li class="serg"><span class="serx">Repite '+q[0]+(q[0]===1?' vez':' veces')+'</span><ul class="serl">'+q[1].map(function(p){return serPasoHTML(k,p);}).join("")+'</ul></li>':serPasoHTML(k,q);}).join("")+'</ul>';}
+function serLista(k,S){var T=serTipos(k),u="",ti=function(q){if(!serEq(k))return "";var x=T[Array.isArray(q[1])?q[1][0][0]:q[0]][4],n=x&&x!==u?x:"";if(x)u=x;return n?'<li class="serh">'+eqBlo(n)+'</li>':"";};
+  /* en los de equipo, si después de cada ejercicio va el mismo descanso, se dice una vez y no ejercicio por ejercicio */
+  function ds(q){var L=q[1],r=L[1]&&L[1][0]==="des"?L[1][1]:0;return serEq(k)&&r&&L.length%2===0&&L.every(function(p,i){return i%2?p[0]==="des"&&p[1]===r:p[0]!=="des";})?L.filter(function(p){return p[0]!=="des";}):L;}
+  return '<ul class="serl">'+S.b.map(function(q){return ti(q)+(Array.isArray(q[1])?q[0]===1?ds(q).map(function(p){return serPasoHTML(k,p);}).join("")+(ds(q).length<q[1].length?'<li class="serd">Descansa '+serCant(q[1][1][1],"s")+' entre cada uno.</li>':''):'<li class="serg"><span class="serx">Repite '+q[0]+(q[0]===1?' vez':' veces')+(ds(q).length<q[1].length?' · descansa '+serCant(q[1][1][1],"s")+' entre '+(ds(q).length>1?'ejercicios':'cada una'):'')+'</span><ul class="serl">'+ds(q).map(function(p){return serPasoHTML(k,p);}).join("")+'</ul></li>':serPasoHTML(k,q));}).join("")+'</ul>';}
 
 /* ===== editor a mano ===== */
 var SER=null,SERQN={s:[5,10,15,20,30,40,45,60,75,90,120,150,180,240,300,600,900,1200,1800,2700,3600],m:[25,50,75,100,150,200,250,300,400,500,600,800,1000,1500,2000,3000]},SERQ={s:[15,30,45,60,90,120,150,180,240,300,360,480,600,720,900,1200,1500,1800,2100,2400,2700,3000,3600,4500,5400,7200],m:[50,100,200,300,400,500,600,800,1000,1200,1600,2000,3000,4000,5000,6000,8000,10000,12000,15000,21000]};
@@ -86,9 +94,10 @@ function serCierra(){var A=SER,d=serEl();SER=null;d.hidden=true;d.innerHTML="";i
 function serPinta(arriba){var d=serEl(),y=arriba?0:d.scrollTop;d.innerHTML='<div class="bvbox">'+serHTML()+'</div>';d.scrollTop=y;}
 function serDiaTx(){var A=SER,x=A.D[A.dia];return x&&x.b.length?serTam(A.k,x):"Día libre";}
 function serPasoEd(k,p,nom){var T=serTipos(k),E=p[0]==="des"?null:serEst(k);
-  function op(u,t){var L=(k==="nat"?SERQN:SERQ)[u].slice();if(p[2]===u&&L.indexOf(p[1])<0){L.push(p[1]);L.sort(function(a,b){return a-b;});}return '<optgroup label="'+t+'">'+L.map(function(v){return '<option value="'+v+u+'"'+(p[2]===u&&p[1]===v?' selected':'')+'>'+serCant(v,u,k)+'</option>';}).join("")+'</optgroup>';}
-  return '<span class="serp sn'+T[p[0]][1]+'"></span><select data-serk="1" aria-label="Qué haces en '+nom+'">'+Object.keys(T).map(function(q){return '<option value="'+q+'"'+(q===p[0]?' selected':'')+'>'+T[q][0].replace("Correr suave","Suave")+'</option>';}).join("")+'</select>'+
-    '<select data-serv="1" aria-label="Cuánto en '+nom+'">'+(k==="nat"?(p[0]==="des"?"":op("m","Distancia"))+op("s","Tiempo"):op("s","Tiempo")+op("m","Distancia"))+'</select>'+
+  function opt(L){return L.map(function(q){return '<option value="'+q+'"'+(q===p[0]?' selected':'')+'>'+T[q][0].replace("Correr suave","Suave")+'</option>';}).join("");}
+  function op(u,t){var L=(k==="nat"||serEq(k)?SERQN:SERQ)[u].slice();if(p[2]===u&&L.indexOf(p[1])<0){L.push(p[1]);L.sort(function(a,b){return a-b;});}return '<optgroup label="'+t+'">'+L.map(function(v){return '<option value="'+v+u+'"'+(p[2]===u&&p[1]===v?' selected':'')+'>'+serCant(v,u,k)+'</option>';}).join("")+'</optgroup>';}
+  return '<span class="serp sn'+T[p[0]][1]+'"></span><select data-serk="1" aria-label="Qué haces en '+nom+'">'+(serEq(k)?["cal","pre","rap","bal","fis","fin",""].map(function(b){var L=Object.keys(T).filter(function(q){return T[q][4]===b;});return b?'<optgroup label="'+eqBlo(b)+'">'+opt(L)+'</optgroup>':opt(L);}).join(""):opt(Object.keys(T)))+'</select>'+
+    '<select data-serv="1" aria-label="Cuánto en '+nom+'">'+(k==="nat"?(p[0]==="des"?"":op("m","Distancia"))+op("s","Tiempo"):serEq(k)?op("s","Tiempo"):op("s","Tiempo")+op("m","Distancia"))+'</select>'+
     (E?'<select class="serest" data-sere="1" aria-label="Estilo en '+nom+'"><option value="">Sin estilo</option>'+Object.keys(E).map(function(q){return '<option value="'+q+'"'+(q===p[3]?' selected':'')+'>'+E[q]+'</option>';}).join("")+'</select>':'');}
 function serHTML(){var A=SER,k=A.dia,x=A.D[k],L=x?x.b:[],con=DEP_DIAS.filter(function(q){return A.D[q]&&A.D[q].b.length;});
   var h='<div class="bvtop armtop"><button type="button" class="lnk" data-ser="cancelar">'+(A.sale?'Salir sin guardar':'Cancelar')+'</button><b>'+A.tt+'</b><button type="button" class="btn pri sm" data-ser="guardar">Guardar</button></div>'+
@@ -101,8 +110,8 @@ function serHTML(){var A=SER,k=A.dia,x=A.D[k],L=x?x.b:[],con=DEP_DIAS.filter(fun
     if(!g)return '<article class="bvsec armc serc" data-i="'+i+'"><div class="serr">'+serPasoEd(A.k,q,nom)+'</div>'+mv+'</article>';
     return '<article class="bvsec armc serc sergc" data-i="'+i+'"><div class="serrep"><span>Repetir</span><div class="armst"><button type="button" data-serm="-1" aria-label="Una vez menos">−</button><b>'+q[0]+'</b><button type="button" data-serm="1" aria-label="Una vez más">+</button></div><span>'+(q[0]===1?'vez':'veces')+'</span></div>'+mv+
       '<div class="sergp">'+q[1].map(function(p,j){return '<div class="serr" data-j="'+j+'">'+serPasoEd(A.k,p,nom+", tramo "+(j+1))+(q[1].length>1?'<button type="button" class="serq" data-serxp="1" aria-label="Quitar tramo '+(j+1)+'">×</button>':'')+'</div>';}).join("")+
-      (q[1].length<6?'<button type="button" class="lnk" data-sermas="1">+ Otro tramo que se repite</button>':'')+'</div></article>';}).join("");
-  h+='<div class="seradd"><button type="button" class="btn ghost" data-ser="tramo">+ Tramo</button><button type="button" class="btn ghost" data-ser="rep">+ Repeticiones</button></div>';
+      (q[1].length<serMaxT(A.k)?'<button type="button" class="lnk" data-sermas="1">+ Otro '+(serEq(A.k)?'ejercicio':'tramo')+' que se repite</button>':'')+'</div></article>';}).join("");
+  h+='<div class="seradd"><button type="button" class="btn ghost" data-ser="tramo">+ '+(serEq(A.k)?'Ejercicio':'Tramo')+'</button><button type="button" class="btn ghost" data-ser="rep">+ Repeticiones</button></div>';
   var otros=con.filter(function(q){return q!==k;});
   if(otros.length)h+=bvSec(L.length?"Copiar otro día aquí":"O copia otro día",(L.length?'<p class="bvhint">Reemplaza lo que tiene '+ARMDN[k].toLowerCase()+'.</p>':'')+'<div class="bvopts">'+otros.map(function(q){return '<button type="button" class="chip" data-sercop="'+q+'">'+DEP_COR[q]+(A.D[q].t?' · '+esc(A.D[q].t):'')+'</button>';}).join("")+'</div>');
   if(L.length)h+='<button type="button" class="lnk armvac" data-ser="vaciar">Dejar '+ARMDN[k].toLowerCase()+' libre</button>';
@@ -116,7 +125,7 @@ function serClic(ev){var t=ev.target,A=SER,b;if(!A)return;var c=t.closest("[data
     if((b=t.closest("[data-sermv]"))){var j=i+ +b.dataset.sermv;if(j<0||j>=x.b.length)return;x.b[i]=x.b[j];x.b[j]=q;serPinta();return;}
     if(t.closest("[data-serx]")){x.b.splice(i,1);if(!x.b.length)delete A.D[A.dia];serPinta();return;}
     if(t.closest("[data-serxp]")&&r){q[1].splice(+r.dataset.j,1);serPinta();return;}
-    if(t.closest("[data-sermas]")){q[1].push(A.k==="nat"?["des",20,"s"]:["sua",60,"s"]);serPinta();return;}}
+    if(t.closest("[data-sermas]")){q[1].push(serEq(A.k)&&q[1].length&&q[1][q[1].length-1][0]==="des"?["pl0",30,"s"]:A.k==="nat"?["des",20,"s"]:serEq(A.k)?["des",10,"s"]:["sua",60,"s"]);serPinta();return;}}
   if(!(b=t.closest("[data-ser]")))return;var a=b.dataset.ser;
   if(a==="cancelar"){if(A.sale||JSON.stringify(A.D)===A.ini){serCierra();return;}A.sale=true;serPinta(true);return;}
   if(a==="guardar"){var D=serSanMia(A.k,A.D);if(!D){$("sererr").textContent="Agrega al menos un tramo.";return;}
@@ -124,7 +133,7 @@ function serClic(ev){var t=ev.target,A=SER,b;if(!A)return;var c=t.closest("[data
     var fin=A.fin;serCierra();fin(D);return;}
   if(a==="vaciar"){delete A.D[A.dia];serPinta(true);return;}
   if(a==="tramo"||a==="rep"){if(!x)x=A.D[A.dia]={t:"",b:[]};if(x.b.length>=20){toast("Una sesión lleva máximo 20 bloques.");return;}
-    x.b.push(A.k==="nat"?(a==="tramo"?["sua",200,"m","cro"]:[4,[["sua",50,"m","cro"],["des",20,"s"]]]):a==="tramo"?["sua",600,"s"]:[4,[["fue",60,"s"],["sua",120,"s"]]]);serPinta();}}
+    x.b.push(A.k==="nat"?(a==="tramo"?["sua",200,"m","cro"]:[4,[["sua",50,"m","cro"],["des",20,"s"]]]):serEq(A.k)?(a==="tramo"?[A.k==="fut"?"con":A.k==="bas"?"bot":"ant",180,"s"]:[2,[["pl0",30,"s"],["des",10,"s"]]]):a==="tramo"?["sua",600,"s"]:[4,[["fue",60,"s"],["sua",120,"s"]]]);serPinta();}}
 function serCambio(ev){var t=ev.target,A=SER;if(!A)return;var c=t.closest("[data-i]"),x=A.D[A.dia];if(!c||!x)return;var q=x.b[+c.dataset.i],r=t.closest("[data-j]"),p=r?q[1][+r.dataset.j]:q;if(!p)return;
-  if(t.dataset.serk){var ds=p[0]==="des";p[0]=t.value;if(p[0]==="des"){p.length=3;if(!ds){p[1]=20;p[2]="s";}}else if(ds){p[1]=50;p[2]="m";p[3]="cro";}}else if(t.dataset.sere){p.length=3;if(t.value)p.push(t.value);}else if(t.dataset.serv){p[1]=parseInt(t.value,10);p[2]=t.value.slice(-1);}else return;serPinta();}
+  if(t.dataset.serk){var ds=p[0]==="des";p[0]=t.value;if(serEq(A.k)){}else if(p[0]==="des"){p.length=3;if(!ds){p[1]=20;p[2]="s";}}else if(ds){p[1]=50;p[2]="m";p[3]="cro";}}else if(t.dataset.sere){p.length=3;if(t.value)p.push(t.value);}else if(t.dataset.serv){p[1]=parseInt(t.value,10);p[2]=t.value.slice(-1);}else return;serPinta();}
 if(typeof module!=="undefined")module.exports={serTipos:serTipos,serSanSes:serSanSes,serSanMia:serSanMia,serSanTr:serSanTr,serPasos:serPasos,serSeg:serSeg,serMin:serMin,serCant:serCant,serAvanza:serAvanza,serBloque:serBloque,serMts:serMts,serTam:serTam,serFalta:serFalta};
