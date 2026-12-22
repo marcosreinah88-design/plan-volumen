@@ -3085,7 +3085,7 @@ function renderGuia(){
 var APPV="dev";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
    la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
-   Ahora la página misma revisa version.txt (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
+   Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
    nueva mientras está abierta (?pvfresh pasa directo, sin copia), la guarda en la caché de sw.js y avisa "Versión nueva lista".
    Solo se acepta si trae la marca pv-app y su propio número de versión (nunca una página del wifi ni una copia vieja). ===== */
 var verBusy=false,verLast=0,verNew="";
@@ -3097,8 +3097,8 @@ function verChk(manual){
   if(!PWA||verBusy||!window.fetch)return;if(verNew){if(manual)location.reload();else verBar();return;}
   if(!manual&&Date.now()-verLast<60000)return;verLast=Date.now();verBusy=true;
   var fin=function(msg){verBusy=false;if(manual&&msg)toast(msg);};
-  fetch("version.txt?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.text():"";}).then(function(v){
-    v=String(v||"").trim();if(!verOk(v)){fin("No pude revisar. Intenta con señal.");return;}
+  fetch("manifest.webmanifest?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.json():{};}).then(function(m){
+    var v=String((m&&m.version)||"").trim();if(!verOk(v)){fin("No pude revisar. Intenta con señal.");return;}
     if(v===APPV){fin("Ya tienes la última versión");return;}
     return fetch("./?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok&&!r.redirected?r.text():"";}).then(function(h){
       if(h.indexOf("<!--pv-app-->")<0||h.indexOf('var APPV="'+v+'"')<0){fin("No pude bajar la versión nueva. Intenta con señal.");return;}
