@@ -22,7 +22,7 @@ var AMG={xo:{},yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",
 var AMG_COL=["#6B93FF","#F5A524","#3DDC97","#B597E0","#EE85AD","#F07468","#62C276","#7DA9EC"];
 var AMG_R=["Me gusta","¡Bien!","¡Vamos!","Fuerte"];
 var AMG_E={sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez.",
-  ocupado:"Ese usuario ya lo tiene alguien más. Prueba otro.",alias:"El usuario lleva de 3 a 20 letras sin acentos, números, punto o guion bajo.",
+  ocupado:"Ese usuario ya lo tiene alguien más. Prueba otro.",alias:"El usuario lleva de 3 a 20 caracteres: letras sin acentos, números, punto o guion bajo.",
   nombre:"Escribe un nombre de hasta 30 letras, sin comillas ni < >.",perfil:"Primero entra a Amigos.",dia:"Solo puedes publicar entrenos de la última semana.",
   datos:"El entreno es muy largo para publicarlo.",foto:"La foto no se pudo subir. Prueba con otra.",post:"Eso ya no está.",texto:"El texto va sin < > y hasta 80 letras.",
   limite:"Ya subiste 10 historias hoy. Espera a que se borren las de ayer.",red:"Sin conexión con el servidor. Intenta más tarde."};
@@ -228,14 +228,14 @@ function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nom
     '<div class="amgpfn"><span><b>'+F.posts+'</b> publicaciones</span><span><b>'+F.amigos+'</b> amigos</span></div></div></div>';
   if(F.yo)h+='<div class="gbtns"><button type="button" class="btn ghost sm" data-amg="editar" aria-pressed="'+AMG.edit+'">'+(AMG.edit?'Listo':'Editar perfil')+'</button><button type="button" class="btn ghost sm" data-amg="compartir">Compartir mi usuario</button><button type="button" class="btn ghost sm" data-amg="hnueva">Subir historia</button></div>';
   if(F.yo&&AMG.edit)h+=amgAjHTML();
-  if(!AMG.pp.length)h+='<div class="card amgvac"><b>'+(F.yo?'Todavía no publicas nada':'Todavía no publica nada')+'</b><p class="small muted">'+(F.yo?'Al terminar un entreno toca "Publicar" y sale aquí.':'Cuando publique un entreno, sale aquí.')+'</p></div>';
+  if(!AMG.pp.length)h+='<div class="card amgvac"><b>'+(F.yo?'Todavía no publicas nada':'Todavía no publica nada')+'</b><p class="small muted">'+(F.yo?'Al terminar un entreno toca «Publicar» y sale aquí.':'Cuando publique un entreno, sale aquí.')+'</p></div>';
   else h+='<div class="amggrid">'+AMG.pp.map(function(p){var u=AMG.foto[p.id];return '<button type="button" class="amgti" data-amgpost="'+p.id+'" aria-label="'+esc(p.d.t)+', '+esc(amgCuando(p.t,p.dia))+'">'+
       (p.foto?'<span class="amgth">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="">':'<span class="small">…</span>')+'</span>':'<span class="amgth amgth0"><b>'+esc(p.d.t)+'</b><small>'+p.d.ns+' series</small></span>')+
       (p.reac[0]?'<i class="amgtl">'+ic("heart")+p.reac[0]+'</i>':'')+'</button>';}).join("")+'</div>';
   if(!AMG.pfin)h+='<button type="button" class="btn ghost amgmas" data-amg="pmas">Ver más</button>';
   if(F.yo){var R=amgRutVis();h+='<h4 class="amgh">Rutinas que copiaste ('+R.length+')</h4>'+(R.length?'<ul class="card amgl">'+R.map(function(r){
       return '<li class="amgfi"><span><b>'+esc(r.t)+'</b><small>De '+esc(r.de)+' · '+r.ex.length+' ejercicios</small></span><span class="amgfb"><button type="button" class="btn pri sm" data-amgent="'+r.k+'">Entrenar hoy</button><button type="button" class="btn ghost sm" data-amgrq="'+r.k+'">Quitar</button></span></li>';}).join("")+'</ul>':
-      '<p class="small muted">Cuando veas una rutina que te guste en el muro, toca "Copiar rutina" y sale aquí.</p>');}
+      '<p class="small muted">Cuando veas una rutina que te guste en el muro, toca «Copiar rutina» y sale aquí.</p>');}
   return h;}
 function amgPinta(){var el=$("v-amigos");if(!el)return;
   var h='<div class="sec-h"><h2>Amigos</h2></div><div class="amg">';
@@ -278,7 +278,7 @@ function amgAlta(){var nm=($("amgnm")||{}).value||"",al=String(($("amgal")||{}).
 function amgSolicitar(){var q=String(($("amgq")||{}).value||"").trim().replace(/^@/,"").toLowerCase();if(!q)return;
   if(!/^[a-z0-9_.]{3,20}$/.test(q)){AMG.msg="Ese usuario no existe. Revisa cómo se escribe.";amgPinta();return;}
   AMG.busy="sol";AMG.msg="";amgPinta();
-  amgRpc("amg_solicitar",{p_alias:q}).then(function(r){AMG.msg={enviada:"Listo: le mandaste solicitud a @"+q+".",ok:"Ahora tú y @"+q+" son amigos.",ya:"Ya son amigos.",tu:"Ese eres tú.","no-existe":"Nadie usa @"+q+". Revisa cómo se escribe.",limite:"Tienes muchas solicitudes sin contestar. Espera a que te acepten."}[r]||AMG_E.red;
+  amgRpc("amg_solicitar",{p_alias:q}).then(function(r){AMG.msg={enviada:"Listo: le mandaste solicitud a @"+q+".",ok:"Ahora tú y @"+q+" son amigos.",ya:"Ya son amigos.",tu:"Ese eres tú.","no-existe":"Nadie usa @"+q+". Revisa cómo se escribe.",limite:"Mandaste muchas solicitudes que aún no te contestan. Espera a que te acepten."}[r]||AMG_E.red;
     return r==="ok"||r==="enviada"?amgCarga():null;},function(e){AMG.msg=amgErr(e);}).then(function(){AMG.busy="";if(amgEnVista())amgPinta();});}
 function amgCompartir(){var t="Agrégame en Plan de Volumen, en la pestaña Amigos: @"+(AMG.yo?AMG.yo.alias:"");
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copiado");},function(){toast(t);});else toast(t);}
@@ -294,7 +294,7 @@ function amgLbPost(id){var p=amgFindP(id);if(!p)return;AMG.lbp=id;var was=$("lb"
 function amgCopiar(id){var p=amgFindP(id);if(!p)return;var r=amgCopia(p);if(r==="lleno"){toast("Ya tienes 9 rutinas copiadas. Quita una en tu perfil.");return;}if(!r){toast("Esa rutina no trae series para copiar");return;}
   if(typeof sfx==="function")sfx("logro");var was=$("lb").hidden;if(was)lbFrom=document.activeElement;AMG.lbp=null;
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Rutina copiada</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg">'+
-    '<p>Copiaste <b>'+esc(r.t)+'</b> de '+esc(r.de)+': '+r.ex.length+' ejercicios con sus series. Queda en Amigos → Perfil → Rutinas que copiaste.</p>'+
+    '<p>Copiaste <b>'+esc(r.t)+'</b> de '+esc(r.de)+': '+r.ex.length+' ejercicios con sus series. Queda en Amigos › Perfil › Rutinas que copiaste.</p>'+
     '<p class="small muted">Los pesos los pones tú: la rutina trae los ejercicios y las series, sin los pesos de tu amigo.</p>'+
     '<div class="gbtns"><button type="button" class="btn pri" data-amgent="'+r.k+'">Entrenarla hoy</button><button type="button" class="btn ghost" data-close>Después</button></div></div>';
   $("lb").hidden=false;var x=$("lbbox").querySelector("[data-amgent]");if(x)x.focus();}

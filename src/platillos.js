@@ -76,7 +76,7 @@ var ALIM={
  "garbanzo":{n:"Garbanzo cocido",g:"leg",k:164.0,p:8.9,l:2.6,h:27.4,fi:7.6,al:[],f:"USDA SR 16057 garbanzo cocido; ½ taza 82 g"},
  "camote":{n:"Camote (crudo)",g:"cer",k:86.0,p:1.6,l:0.1,h:20.1,fi:3.0,al:[],f:"USDA SR 11507 camote crudo"},
  "arroz-integral":{n:"Arroz integral (peso crudo)",g:"cer",k:370.0,p:7.9,l:2.9,h:77.2,fi:3.5,al:[],f:"USDA SR 20036 arroz integral crudo"},
- "quinoa":{n:"Quinoa (peso cruda)",g:"cer",k:368.0,p:14.1,l:6.1,h:64.2,fi:7.0,al:[],f:"USDA SR 20035 quinoa cruda"},
+ "quinoa":{n:"Quinoa (peso crudo)",g:"cer",k:368.0,p:14.1,l:6.1,h:64.2,fi:7.0,al:[],f:"USDA SR 20035 quinoa cruda"},
  "elote":{n:"Elote (granos)",g:"cer",k:86.0,p:3.3,l:1.4,h:16.7,fi:2.0,al:[],f:"USDA SR 11167 elote amarillo crudo, carbohidratos sin fibra (2 g); 1 taza 145 g"},
  "muslo":{n:"Muslo de pollo sin piel (crudo)",g:"ave",k:121.0,p:19.7,l:4.1,h:0.0,fi:0,al:[],f:"USDA SR 05096 muslo de pollo solo carne crudo"},
  "cerdo":{n:"Lomo de cerdo, filete (crudo)",g:"cdo",k:120.0,p:21.0,l:3.4,h:0.0,fi:0,al:[],f:"USDA SR 10060 filete de lomo de cerdo crudo"},

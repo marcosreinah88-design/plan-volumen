@@ -65,7 +65,6 @@ var HV={dc:null,cw:{},yr:null,ix:0,tm:null,rk:{t:0,p:[],busy:false,err:false},cm
 function hvBar(e,id){return isBar(e)?barLb(e,id):0;}
 
 /* ===== 1. mapa del cuerpo ===== */
-var HV_GN=["Pecho","Espalda","Hombro de enfrente","Hombro de lado","Hombro de atrás","Bíceps","Tríceps","Frente del muslo","Atrás del muslo","Glúteos","Pantorrilla","Abdomen"];
 function hvLvl(n){return n<=0?0:n<4?1:n<10?2:3;}
 function hvBody(G,back){var D=back?MUSB:MUSF,o="";
   function lv(k){var kk=k==="trpF"?"trp":k==="gemF"?"gem":k,c=-1;MUSG.forEach(function(g,gi){if(g[1].indexOf(kk)>=0)c=gi;});return c<0?"m0":"h"+hvLvl(G[c]);}
@@ -107,7 +106,7 @@ function hvDcHTML(){var c=HV.dc,u=c.u,bar=u==="kg"?barKgOf(c.bar):c.bar,R=hvDisc
   return '<div class="h"><h3 id="lbt">Discos · '+esc(fzCorto(c.n))+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
     '<div class="hvdc"><div class="hvw"><button type="button" class="hvwb" data-hvdw="-1" aria-label="Menos peso">−</button><div><b>'+kgs(c.w)+'</b><span>'+u+' en total</span></div><button type="button" class="hvwb" data-hvdw="1" aria-label="Más peso">+</button></div>'+
     hvBarSVG(R.s,u)+'<div class="hvside"><span class="hvsk">'+cmI("disco")+'De cada lado</span><div class="hvpps">'+pills+'</div><em>+ barra de '+kgs(bar)+' '+u+'</em></div>'+
-    (R.r>0?'<p class="cmnote">'+cmI("toca")+'<span>Sobran <b>'+kgs(R.r)+' '+u+'</b>: no salen con discos. Usa el peso de al lado.</span></p>':'')+'</div>';}
+    (R.r>0?'<p class="cmnote">'+cmI("toca")+'<span>Sobran <b>'+kgs(R.r)+' '+u+'</b>: no salen con discos. Usa el peso más cercano que sí se pueda armar.</span></p>':'')+'</div>';}
 function hvDcOpen(e,id){var a=document.querySelector('#exlist .ex[data-x="'+id+'"]'),uk=!!(a&&a.dataset.kg),bar=hvBar(e,id),w=0;
   if(a){a.querySelectorAll('.set input[data-f="0"]').forEach(function(x){var v=parseFloat(String(x.value||x.placeholder).replace(",","."));if(v>w)w=v;});}
   var bo=a&&a.dataset.nb?+a.dataset.nb:0;if(bo&&w)w+=uk?barKgOf(bo):bo;

@@ -21,7 +21,7 @@ DIAS.forEach(function(d){MIN.forEach(function(mi){NIV.forEach(function(nv){LUG.f
   /* forma de PF.RUT */
   ok(r.desde==="2027-01-04",tag+": desde");
   ok(JSON.stringify(Object.keys(r.dias))===JSON.stringify(G.GR_DIAS[d]),tag+": días de la semana");
-  ok(Object.keys(r.dias).every(function(k){return r.dias[k].ex.every(function(e){return e.note===G.GR_RIR;});}),tag+": nota 1–2 reps del fallo");
+  ok(Object.keys(r.dias).every(function(k){return r.dias[k].ex.every(function(e){return e.note==="";});}),tag+": sin nota fija de esfuerzo");
   ok(r.ocu.length===Math.min(4,d)&&r.ocu.every(function(k){return r.dias[k];}),tag+": días del modo ocupado");
   ok(r.sup.length>=1&&r.sup.length<=6&&r.sup.every(function(x){return /^2 × /.test(x.sr)&&EJ[x.id];}),tag+": modo supervivencia");
   var usoDias={};

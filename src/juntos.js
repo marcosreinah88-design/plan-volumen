@@ -117,7 +117,7 @@ function jtAv(n,c,cls){return amgAv(n,c,cls);}
 function jtInvHTML(S){return '<div class="card jtin"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<h3>'+esc(S.nombre)+' te invita a entrenar juntos</h3></div>'+
   '<div class="jtchips"><span>'+esc(S.rut.t)+'</span><span>'+S.rut.ex.length+' ejercicios</span><span>'+jtTot()+' series</span></div>'+
   '<div class="gbtns"><button class="btn pri" type="button" data-jt="si"'+(JT.busy?' disabled':'')+'>'+(JT.busy==="resp"?'Uniéndote…':'Unirme')+'</button><button class="btn ghost" type="button" data-jt="no"'+(JT.busy?' disabled':'')+'>Ahora no</button></div>'+
-  '<p class="small muted">Su rutina queda como tu rutina de hoy. Tus pesos son tuyos.</p></div>';}
+  '<p class="small muted">Su rutina queda como tu rutina de hoy. Cada quien anota sus pesos.</p></div>';}
 function jtHoy(){var el=$("jtin");if(!el)return;var S=jtActiva(),h="";
   if(S&&!S.mia&&S.estado==="inv")h=jtInvHTML(S);
   else if(S&&S.estado==="on")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">'+esc(S.rut.t)+' · tú '+jtCnt(S.yo)+', '+esc(S.nombre)+' '+jtCnt(S.su)+' de '+jtTot()+'</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';

@@ -133,7 +133,7 @@ function horPinta(keep){var H=HZ.H,k=HZ.day,D=H.d[k],dr=horRef(k,H),c=horCalc(H,
     (HZ.same?'':ws)+
     '<div class="hoblq"><b class="small">Ocupado el '+HOR_NOM[k].toLowerCase()+'</b>'+(D.b.length?D.b.map(function(b,i){return '<div class="hob"><input type="time" data-hzb="'+i+'" data-f="0" value="'+horPad(b[0])+'" aria-label="Empieza"><span class="muted">a</span><input type="time" data-hzb="'+i+'" data-f="1" value="'+horPad(b[1])+'" aria-label="Termina">'+
       '<input type="text" data-hzb="'+i+'" data-f="2" value="'+esc(b[2])+'" maxlength="40" placeholder="Clases, trabajo…" aria-label="Qué es">'+
-      '<button type="button" class="hoeat" data-hzeat="'+i+'" aria-pressed="'+!!b[3]+'" title="Puedo comer aquí">'+ic("meal")+'<span>'+(b[3]?'Sí como':'No como')+'</span></button>'+
+      '<button type="button" class="hoeat" data-hzeat="'+i+'" aria-pressed="'+!!b[3]+'" title="Puedo comer aquí">'+ic("meal")+'<span>'+(b[3]?'Puedo comer':'No puedo comer')+'</span></button>'+
       '<button type="button" class="x" data-hzx="'+i+'" aria-label="Quitar bloque">'+ic("x")+'</button></div>';}).join(""):'<p class="small muted">Nada ocupado este día.</p>')+
     (D.b.length<8?'<button type="button" class="lnk" data-hz="add">+ Agregar clase, trabajo u otro</button>':'')+'</div>'+
     '<div class="hocp">'+(HZ.cp?'<span class="small muted">Copiar el '+HOR_NOM[k].toLowerCase()+' a:</span><div class="chips">'+HOR_DIAS.filter(function(q){return q!==k;}).map(function(q){return '<button type="button" class="chip" data-hzcp="'+q+'">'+HOR_COR[q]+'</button>';}).join("")+'</div>':'<button type="button" class="lnk" data-hz="cp">Copiar este día a otros</button>')+'</div></section>';
@@ -162,7 +162,7 @@ function horGuarda(quitar){var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.s
 (function(){if(typeof document==="undefined")return;
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-hor]");if(!b)return;
     if(b.dataset.hor==="abrir")horAbrir();
-    else if(b.dataset.hor==="no"){var C=JSON.parse(JSON.stringify(sget("cfg")||{}));C.horNo=1;sput("cfg",C);if(typeof renderIntro==="function")renderIntro();toast("Lo encuentras en Más → Tu horario");}});
+    else if(b.dataset.hor==="no"){var C=JSON.parse(JSON.stringify(sget("cfg")||{}));C.horNo=1;sput("cfg",C);if(typeof renderIntro==="function")renderIntro();toast("Lo encuentras en Más › Tu horario");}});
   var lb=$("lb");if(!lb)return;
   lb.addEventListener("click",function(e){if(!HZ||$("lb").hidden||!$("lbbox").querySelector(".hosec"))return;var t=e.target,b,H=HZ.H,D=H.d[HZ.day];
     if((b=t.closest("[data-hzd]"))){HZ.day=b.dataset.hzd;HZ.cp=false;horPinta(true);return;}

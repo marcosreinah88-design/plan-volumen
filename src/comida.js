@@ -98,9 +98,12 @@ function cmCorta(s,re){var out=[],d=0,cur="";for(var i=0;i<s.length;i++){var c=s
 var CM_Q="(?:≈\\s*)?(?:\\d+(?:[.,]\\d+)?[½¼¾⅓⅔]?(?:[–-]\\d+)?|[½¼¾⅓⅔]|una?\\b|medi[oa]\\b|m[aá]ximo\\s+[½¼¾⅓⅔\\d]+)";
 var CM_QRE=new RegExp("^("+CM_Q+"(?:\\s+(?:de\\s+)?(?:tazas?|taza|cditas?|cdas?|cucharaditas?|cucharadas?|g|kg|ml|l|L|piezas?|rebanadas?|latas?|scoops?|porciones?|vasos?|cajitas?|palmas?(?:\\s+grandes?)?|plato\\s+hondo|grandes?|chicas?)\\b)?)\\s*(?:de\\s+)?","i");
 /* un platillo en renglones: {it:[{e,q,n,x}], no:[{e,t}]}. Cada pedazo del texto sale una vez: no se pierde nada */
+var CM_PASO=/^(?:abre|arma|báñalas|calienta|dora|envuelve|en la air fryer|haz|licúa|llévalo|mezcla|rellena)(?=[\s,:]|$)/i;
 function cmPartes(d){var it=[],no=[];if(!d)return {it:it,no:no};
   cmCorta(String(d),/\.\s+(?=[A-ZÁÉÍÓÚÑ¿¡\d])|\.$/).forEach(function(se){var se2=se.replace(/\.$/,""),pre="";
     var c=/^([^:()]{3,40}):\s+/.exec(se2);if(c){pre=c[1];se2=se2.slice(c[0].length);}
+    /* una frase de preparación ("Abre las papas y…") es una nota completa, no ingredientes */
+    if(CM_PASO.test(se2)){no.push({e:"sarten",t:(pre?pre+": ":"")+se2});return;}
     if(/^si\s/i.test(se2)){no.push({e:"foco",t:(pre?pre+": ":"")+se2});return;}
     var tieneQ=new RegExp(CM_Q).test(cmSinPar(se2));
     if(!tieneQ&&!cmEmo(se2)){no.push({e:/^sin\b|^pide sin/i.test(se2)?"sin":"foco",t:(pre?pre+": ":"")+se2});return;}

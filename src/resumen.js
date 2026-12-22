@@ -61,7 +61,7 @@ $("pgw").addEventListener("click",function(e){var b=e.target.closest("[data-rsw]
 /* ---------- la semana ---------- */
 function rsBar(a,b,cls){return '<i class="rsbr '+cls+'"><b style="width:'+(b?Math.min(100,Math.round(a/b*100)):0)+'%"></b></i>';}
 /* W = {ts,tp,tm,tmo,water,gmin,upto,D:[{d,ds,tot,m,ml}]} (lo arma renderProgreso con los mismos cálculos de antes) */
-function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu semana</h3><span>'+mon.getDate()+'–'+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div>';
+function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu semana</h3><span>'+mon.getDate()+(mon.getMonth()!==addD(mon,6).getMonth()?' '+MES3[mon.getMonth()]:'')+' – '+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div>';
   h+='<div class="rstres">'+
     '<div class="rst gym">'+cmI("pesa")+'<span>'+GYT+'</span><b>'+W.ts+'<small>/'+W.tp+'</small></b><em>'+(NOGYM?'sesiones':'series')+'</em>'+rsBar(W.ts,W.tp,"g")+'</div>'+
     '<div class="rst com">'+cmI("plato")+'<span>Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+

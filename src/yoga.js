@@ -219,7 +219,7 @@ function ngSemana(mon){var g=0,P=depPlan(),s=0;Object.keys(P).forEach(function(k
   v.addEventListener("click",function(e){var b,t=e.target;
     if((b=t.closest("[data-yot]"))){YOT=b.dataset.yot;re();return;}
     if((b=t.closest("[data-yod]"))){if(YG)yoPara();YOD=fromIso(b.dataset.yod);re();return;}
-    if((b=t.closest("[data-yono]"))){yoSet(function(p){p.no=(p.no||[]).concat([b.dataset.yono]);});re();toast("Cambiada. La puedes regresar en Ajustar mi yoga.");return;}
+    if((b=t.closest("[data-yono]"))){yoSet(function(p){p.no=(p.no||[]).concat([b.dataset.yono]);});re();toast("Cambiada. La puedes regresar en «Ajustar mi yoga».");return;}
     if((b=t.closest("[data-yoa]"))){var q=b.dataset.yoa.split("|"),z=yoCfg().z.slice();yoPara();yoSet(function(p){
         if(q[0]==="fo")p.fo=q[1];else if(q[0]==="z"){var i=z.indexOf(q[1]);if(i>=0)z.splice(i,1);else z.push(q[1]);p.z=z;}else p[q[0]]=+q[1];});re();return;}
     if(!(b=t.closest("[data-yo]")))return;var a=b.dataset.yo,d=yoDia();
@@ -230,7 +230,7 @@ function ngSemana(mon){var g=0,P=depPlan(),s=0;Object.keys(P).forEach(function(k
     if(a==="fin")yoFin(d);
     if(a==="seguir"){var r=yoReg(d);r.m=0;yoPon(d,r);}
     if(a==="todas")yoSet(function(p){delete p.no;});
-    if(a==="app"){if(!YOAP&&!yoCfg().arm){YOAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}YOAP=false;yoPara();yoSet(function(p){delete p.mia;delete p.arm;});}
+    if(a==="app"){if(!YOAP&&!yoCfg().arm){YOAP=true;b.textContent="¿Seguro? Se borra la rutina que armaste. Toca otra vez";return;}YOAP=false;yoPara();yoSet(function(p){delete p.mia;delete p.arm;});}
     if(a==="noemb")yoSet(function(p){delete p.emb;});
     re();});
   v.addEventListener("change",function(e){var t=e.target,d=yoDia(),r;

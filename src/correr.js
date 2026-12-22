@@ -121,7 +121,7 @@ function coAjHTML(c,sem){var ch=function(a,v,t,on){return '<button type="button"
   return more("coaj","Ajustar mi plan",'<div class="yoaj"><button type="button" class="btn ghost sm" data-co="editar">Armarlo a mi gusto</button><span class="eyebrow">Nivel</span><div class="chips">'+CONV.map(function(t,i){return ch("nv",i,t,c.nv===i);}).join("")+'</div>'+
     (c.nv===0?'':'<span class="eyebrow">Qué buscas</span><div class="chips">'+Object.keys(COFO).map(function(k){return ch("fo",k,COFO[k],c.fo===k);}).join("")+'</div>'+(c.fo==="mej"&&c.d.length<3?'<p class="small muted">Con menos de 3 días todo va suave. Con 3 o más, uno es fuerte.</p>':''))+
     '<span class="eyebrow">Minutos</span><div class="chips">'+[30,45,60,75,90].map(function(m){return ch("min",m,m,c.min===m);}).join("")+'</div>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-dep="abrir">Cambiar días y hora</button>'+(sem>0?'<button type="button" class="btn ghost sm" data-co="menos">Repetir la semana pasada</button>':'')+(c.nv!==0||sem<11?'<button type="button" class="btn ghost sm" data-co="mas">Saltar a la siguiente</button>':'')+'</div></div>');}
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-dep="abrir">Cambiar días y hora</button>'+(sem>0?'<button type="button" class="btn ghost sm" data-co="menos">Repetir la semana pasada</button>':'')+(c.nv!==0||sem<11?'<button type="button" class="btn ghost sm" data-co="mas">Pasar a la siguiente semana</button>':'')+'</div></div>');}
 /* deja la semana en s a partir de hoy */
 function coPonSem(p,s){p.ini=iso(mondayOf(TODAY));p.s0=p.nv===0?Math.max(0,Math.min(11,s)):((s%4)+4)%4;}
 function coNivel(p,nv){p.nv=nv;p.ini=iso(mondayOf(TODAY));delete p.s0;delete p.arm;}
@@ -143,7 +143,7 @@ function coGuia(ng){var S=coSes(TODAY),L=coHechas(),tp=coTope(L,iso(TODAY),iso(a
     if(a==="borrar"){if(b.dataset.seg!=="1"){b.dataset.seg="1";b.textContent="Toca otra vez para borrarla";return;}coPon(d,{m:0});}
     if(a==="noemb")coSet(function(p){delete p.emb;});
     if(a==="menos"||a==="mas"){var s=coSem(coCfg())+(a==="mas"?1:-1);coSet(function(p){coPonSem(p,s);});}
-    if(a==="app"){if(!COAP&&!coCfg().arm){COAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}COAP=false;coSet(function(p){delete p.mia;delete p.arm;});}
+    if(a==="app"){if(!COAP&&!coCfg().arm){COAP=true;b.textContent="¿Seguro? Se borran las sesiones que armaste. Toca otra vez";return;}COAP=false;coSet(function(p){delete p.mia;delete p.arm;});}
     re();});
   v.addEventListener("change",function(e){var f=e.target.dataset.cof;if(!f)return;var d=coDia(),r=coReg(d),n=f==="km"?parseFloat(String(e.target.value).replace(",",".")):+e.target.value;
     if(e.target.value===""||!isFinite(n))delete r[f];else r[f]=n;if(!r.m)r.m=coReg(d).m;coPon(d,r);renderEntreno();});

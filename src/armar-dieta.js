@@ -42,7 +42,7 @@ function ardDIETA(M,o){o=o||{};M=ardSan(M);if(ardFalta(M))return null;var G=o.me
   menus.forEach(function(m,i){var q="AB".charAt(i);
     if(G&&!sn&&m.tot.k<G.bmr)notas.push("El menú "+q+" queda abajo de lo que tu cuerpo gasta en reposo. Agrega comida.");
     if(m.tot.fi<25)notas.push("El menú "+q+" trae menos de 25 g de fibra: suma fruta, verdura, frijol o avena.");
-    if(m.tot.fv<400)notas.push("El menú "+q+" trae menos de 400 g de fruta y verdura.");});
+    if(m.tot.fv<400)notas.push("El menú "+q+" trae menos de 400 g de fruta y verdura: agrega una fruta o más verdura.");});
   if(o.emb)notas.push("En embarazo: quesos y lácteos pasteurizados, nada de pescado ni carne crudos, y máximo 2 a 3 porciones de pescado por semana.");
   var us={};menus.forEach(function(m){ARDK.forEach(function(k){if(m[k])m[k].ing.forEach(function(y){if(M.alim[y[0]])us[y[0]]=M.alim[y[0]];});});});
   return {bmr:G?G.bmr:0,get:G?G.get:0,kcal:G?G.kcal:prom("k"),p:G?G.p:prom("p"),l:G?G.l:prom("l"),h:G?G.h:prom("h"),ritmo:G?G.ritmo:0,sinNumeros:sn,objetivo:G?G.objetivo:"mantener",notas:notas,menus:menus,faltan:[],mia:1,meta:G?1:0,alim:us};}
@@ -70,7 +70,7 @@ function ardMenuHTML(){var A=ARD,M=A.M,q=A.m,K=ardKs(M),vac=!Object.keys(M.A).le
     (A.sale?'<p class="alert">Tienes cambios sin guardar. Toca «Salir sin guardar» para perderlos o «Guardar».</p>':'')+'<p class="small bverr" id="arderr" role="alert"></p>'+
     '<div class="seg" role="group" aria-label="Menú"><button type="button" data-ardm="A" aria-pressed="'+(q==="A")+'">Menú A</button><button type="button" data-ardm="B" aria-pressed="'+(q==="B")+'">Menú B</button></div>'+
     '<div class="armh"><h2>'+(q==="A"?'Lunes a miércoles':'Jueves a sábado')+'</h2><div id="ardtot">'+ardTotHTML()+'</div></div>'+
-    (vac&&A.sug?bvSec("Empieza con una sugerida",'<p class="bvhint">La app arma los dos menús con tus datos y tú les cambias lo que quieras.</p><button type="button" class="btn ghost" data-ard="sug">Ponerme una sugerida</button>'):'')+
+    (vac&&A.sug?bvSec("Empieza con una sugerida",'<p class="bvhint">La app arma los dos menús con tus datos y tú les cambias lo que quieras.</p><button type="button" class="btn ghost" data-ard="sug">Usar una sugerida</button>'):'')+
     (q==="B"&&!Object.keys(M.B).length?'<p class="small muted">Si lo dejas vacío, comes el menú A toda la semana.</p>':'')+
     (Object.keys(M[o]).length&&!Object.keys(M[q]).length?'<button type="button" class="btn ghost" data-ard="copiar">Copiar el menú '+o+' aquí</button>':'')+
     K.map(ardComHTML).join("")+
@@ -91,7 +91,7 @@ function ardTop(t,ch){return '<div class="bvtop armtop bib"><button type="button
 function ardPlatHTML(){var A=ARD;return ardTop(ARDN[A.k],[["","Para "+ARDN[A.k].toLowerCase()],["*","Todos"]].map(function(x){return '<button type="button" class="chip" data-ardgr="'+x[0]+'" aria-pressed="'+(A.g===x[0])+'">'+x[1]+'</button>';}).join(""))+'<div class="arml" id="ardl">'+ardPlatLHTML()+'</div>';}
 function ardPlatLHTML(){var A=ARD;return ardPlatL().map(function(p){var al=platAl(p).filter(function(a){return A.al.indexOf(a)>=0;}),cr=A.emb&&p.crudo,no=!al.length&&!platOk(p,[],A.fuera),m=platMac(p);
     return '<button type="button" class="armo ardo" data-ardsel="'+p.id+'"'+(al.length||cr?' disabled':'')+'><span class="armim em">'+gusPlatIc(p,ALIM)+'</span><span><b>'+esc(p.n)+'</b><small>'+(A.sn?'':m.k+' kcal · '+m.p+' g de proteína')+'</small><small>'+p.ing.slice(0,5).map(function(y){return esc(ALIM[y[0]].n.replace(/ \(.*\)/,"").toLowerCase());}).join(", ")+(p.ing.length>5?"…":"")+'</small>'+
-      (al.length?'<small class="armz">Lleva '+al.map(function(a){return ALG[a].replace(/ \(.*\)/,"");}).join(" y ")+': tienes alergia</small>':cr?'<small class="armz">Va crudo: no en embarazo</small>':no?'<small class="armz">Lleva algo que marcaste que no comes</small>':'')+'</span></button>';}).join("")||'<p class="small muted">No encontré un platillo con eso. Puedes crearlo con alimentos.</p>';}
+      (al.length?'<small class="armz">Lleva '+al.map(function(a){return ALG[a].replace(/ \(.*\)/,"");}).join(" y ")+': tienes alergia</small>':cr?'<small class="armz">Va crudo: no lo comas en el embarazo</small>':no?'<small class="armz">Lleva algo que marcaste que no comes</small>':'')+'</span></button>';}).join("")||'<p class="small muted">No encontré un platillo con eso. Puedes crearlo con alimentos.</p>';}
 /* alimentos sueltos */
 function ardAliHTML(){var A=ARD,n=A.sel.length;return ardTop("Alimentos",'<button type="button" class="chip" data-ardgr="" aria-pressed="'+!A.g+'">Todos</button>'+Object.keys(ARDG).filter(function(g){return g!=="mio"||Object.keys(A.M.alim).length;}).map(function(g){return '<button type="button" class="chip" data-ardgr="'+g+'" aria-pressed="'+(A.g===g)+'">'+ARDG[g]+'</button>';}).join(""))+
     '<div class="arml" id="ardl">'+ardAliLHTML()+'</div><div class="bvft armft"><div class="bvb"><button type="button" class="btn pri" data-ard="agregar"'+(n?'':' disabled')+'>'+(n?'Agregar '+n:'Toca los que quieras')+'</button></div></div>';}
@@ -118,7 +118,7 @@ function ardClic(ev){var t=ev.target,b,A=ARD;if(!A)return;var M=A.M,q=A.m,sc=t.c
   if(a==="cancelar"){if(A.sale||JSON.stringify(M)===A.ini){ardCierra();return;}A.sale=true;ardPinta(true);return;}
   if(a==="volver"){A.v="menu";ardPinta(true);return;}
   if(a==="copiar"){M[q]=JSON.parse(JSON.stringify(M[q==="A"?"B":"A"]));ardPinta(true);return;}
-  if(a==="sug"){var D=A.sug();if(D&&D.menus.length){A.M=ardDe(D);ardPinta(true);}else $("arderr").textContent="Con lo que no puedes comer no alcanzan los platillos de la app. Créalos con alimentos.";return;}
+  if(a==="sug"){var D=A.sug();if(D&&D.menus.length){A.M=ardDe(D);ardPinta(true);}else $("arderr").textContent="Sin lo que no puedes comer, no alcanzan los platillos de la app. Créalos con alimentos.";return;}
   if(a==="agregar"){var x=M[q][A.k]||(M[q][A.k]={id:"mio",n:"Mi "+ARDN[A.k].toLowerCase(),ing:[]});A.sel.forEach(function(k){x.ing.push([k,ARDP[ardA(M,k).g]||100]);});A.sel=[];A.v="menu";ardPinta(true);return;}
   if(a==="propio"){A.prop={n:A.q.trim()};$("ardl").innerHTML=ardAliLHTML();$("ardpn").focus();return;}
   if(a==="crear"){var n=ardTx($("ardpn").value,50),v={n:n,g:"mio"},err=n.length<2?"Escribe el nombre.":"";["k","p","h","l","fi"].forEach(function(z){var s=$("ardp-"+z).value;if(!err&&s===""&&z!=="fi")err="Llena calorías, proteína, carbohidratos y grasa.";v[z]=+s||0;});

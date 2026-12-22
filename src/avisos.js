@@ -78,7 +78,7 @@ function avnPub(){return fetch(NUBE.url+"/functions/v1/avisos",{headers:{"apikey
 function avnActivar(){if(AVN.busy)return;AVN.busy=true;renderBackup();
   /* el permiso se pide primero, todavía dentro del toque (Safari lo exige) */
   Notification.requestPermission().then(function(p){
-    if(p!=="granted"){toast("Sin permiso no te puedo mandar avisos. Actívalo en Ajustes → Notificaciones → Volumen");throw 0;}
+    if(p!=="granted"){toast("Sin permiso no te puedo mandar avisos. Actívalo en los Ajustes de tu celular › Notificaciones › Volumen");throw 0;}
     return Promise.all([avnPub(),navigator.serviceWorker.ready]);
   }).then(function(r){var pub=r[0],reg=r[1];
     return reg.pushManager.getSubscription().then(function(old){
@@ -98,14 +98,14 @@ function avnApagar(){var tok=niaSes();
     .then(function(){avnLs("on","");avnLs("test","");AVN.items=null;return avnBorraTextos();});}
 function avnCard(){
   var h='<div class="ghs gfirst">';
-  if(!avCan()||!avStandalone())return h+'<p class="small muted">Solo en el celular con la app instalada (iPhone: Safari → Compartir → Agregar a pantalla de inicio).</p></div>';
+  if(!avCan()||!avStandalone())return h+'<p class="small muted">Solo en el celular con la app instalada (iPhone: Safari › Compartir › Agregar a pantalla de inicio).</p></div>';
   if(!avnOn()){var leg=ghGet("av")==="1";
     return h+(leg?'<p class="small">Los avisos por GitHub ya no funcionan. Toca <b>Activar avisos</b> para volver a recibirlos: ahora llegan más puntuales y también avisan cuando se acaba el descanso.</p>':
-      '<p class="small muted">Comidas, creatina, gym, '+(PF.MED?'medicamento, ':'')+'pesadas y fin del descanso. Si ya lo marcaste, no te llega.</p>')+
+      '<p class="small muted">Comidas, creatina, gym, '+(PF.MED?'medicamento, ':'')+'pesarte y fin del descanso. Lo que ya marcaste no te avisa.</p>')+
       '<p class="small muted">Para mandarlos, la nube de la app guarda tu suscripción y la hora de cada aviso, nada más: el texto se queda en este celular.</p>'+
       '<div class="gbtns"><button class="btn pri" type="button" data-avn="on"'+(AVN.busy?' disabled':'')+'>'+(AVN.busy?'Activando…':'Activar avisos')+'</button></div></div>';}
-  return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero el permiso está apagado en Ajustes)':'')+'</p>'+
-    more("avnfix","¿No te llegan?",'<p class="small muted">Manda uno de prueba y cierra la app: llega en 1 o 2 minutos. Si no llega, revisa que el permiso de notificaciones de Volumen esté encendido. Si sigue sin llegar, toca "Apagar avisos aquí", cierra la app por completo, ábrela otra vez y toca "Activar avisos".</p>')+
+  return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero falta el permiso en los Ajustes de tu celular)':'')+'</p>'+
+    more("avnfix","¿No te llegan?",'<p class="small muted">Manda uno de prueba y cierra la app: llega en 1 o 2 minutos. Si no llega, revisa que el permiso de notificaciones de Volumen esté encendido. Si sigue sin llegar, toca «Apagar avisos aquí», cierra la app por completo, ábrela otra vez y toca «Activar avisos».</p>')+
     '<div class="gbtns"><button class="btn pri" type="button" data-avn="test">Mandar aviso de prueba</button><button class="btn ghost" type="button" data-avn="off">Apagar avisos aquí</button></div></div>';
 }
 if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest("[data-avn]");if(!b||b.disabled)return;var a=b.dataset.avn;
