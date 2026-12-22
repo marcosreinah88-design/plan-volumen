@@ -95,6 +95,7 @@ function yoIds(a){return a.slice(0,60).filter(function(q,i){return typeof q==="s
 function yoSanPlan(x,o){if([0,1,2].indexOf(x.nv)>=0)o.nv=x.nv;if(/^(eq|fle|fue|cal)$/.test(x.fo)&&typeof x.fo==="string")o.fo=x.fo;
   if(Array.isArray(x.z))o.z=["rod","hom","lum","cod","mun"].filter(function(q){return x.z.indexOf(q)>=0;});
   if(Array.isArray(x.no)){var n=yoIds(x.no);if(n.length)o.no=n;}
+  if(x.mia&&typeof armSanYo==="function"){var M=armSanYo(x.mia);if(M)o.mia=M;}   /* rutina armada a mano (armar.js) */
   if(x.emb===1)o.emb=1;return o;}
 function yoSanSes(v,o){if(Array.isArray(v.ys)){var y=yoIds(v.ys);
     if(y.length){o.ys=y;if(typeof v.yt==="number"&&v.yt===Math.floor(v.yt)&&v.yt>=y.length&&v.yt<=60)o.yt=v.yt;}}return o;}
@@ -106,12 +107,15 @@ function yoSVG(p){var h="",mat=false;
   return '<svg class="yosvg" viewBox="0 0 120 90" aria-hidden="true">'+(mat?'':'<path class="yg" d="M8 84.5h104"/>')+h+'</svg>';}
 
 /* ===== pantalla ===== */
-var YOT=null,YOD=null,YG=null,YOW=null;
+var YOAP=false,YOT=null,YOD=null,YG=null,YOW=null;
 function yoOn(){return !!depPlan().yog;}
 function yoCfg(){var p=depPlan().yog||{d:[],min:30,h:""},z=p.z;
   if(!z)z=typeof cjZonas==="function"&&PF.RUT?cjZonas():PF.BV&&PF.BV.r&&Array.isArray(PF.BV.r.zonas)?PF.BV.r.zonas:[];
-  return {d:p.d,min:p.min,h:p.h,nv:p.nv||0,fo:p.fo||"eq",z:z,no:p.no||[],emb:p.emb};}
-function yoSes(d){var c=yoCfg(),i=c.d.indexOf(KEYS[d.getDay()]);return genYoga({min:c.min,nv:c.nv,fo:c.fo,z:c.z,no:c.no,dia:Math.max(0,i)});}
+  return {d:p.d,min:p.min,h:p.h,nv:p.nv||0,fo:p.fo||"eq",z:z,no:p.no||[],emb:p.emb,mia:p.mia||null};}
+function yoSes(d){var c=yoCfg(),i=c.d.indexOf(KEYS[d.getDay()]);
+  /* la suya: la de ese día o, si practica otro día, la primera que tenga */
+  if(c.mia){var D=armYoDe(c.mia),x=D[KEYS[d.getDay()]]||D[Object.keys(D)[0]];if(x){var it=x.ex.map(function(e){return {id:e.id,s:e.s,l:YOX[e.id].l,r:e.r};});return {it:it,mia:1,seg:it.reduce(function(a,y){return a+yoCosto(y);},0)};}}
+  return genYoga({min:c.min,nv:c.nv,fo:c.fo,z:c.z,no:c.no,dia:Math.max(0,i)});}
 function yoReg(d){var dd=dayDoc(d);return (dd.dp&&depSanSes("yog",dd.dp.yog))||{m:0};}
 function yoPon(d,v){var dd=dayDoc(d);if(!dd.dp)dd.dp={};dd.dp.yog=depSanSes("yog",v)||{m:0};saveDay(d);}
 function yoSet(f){var C=JSON.parse(JSON.stringify(sget("cfg")||{})),P=depSanPlan(C.dep)||{};if(!P.yog)return;f(P.yog);C.dep=depSanPlan(P);sput("cfg",C);}
@@ -147,7 +151,7 @@ function yoHTML(){var c=yoCfg();
   var n=S.it.filter(function(x){return ys.indexOf(x.id)>=0;}).length,tot=S.it.length;
   var ant=Object.keys(S0()).sort().reverse().filter(function(k){return k<iso(d);})[0],av=ant?S0()[ant]:null;
   h+='<div class="wo-head" style="--dc:var(--ok)"><div class="tt"><div style="display:grid;gap:6px"><span class="eyebrow">'+DAYS[d.getDay()].n+(c.h&&c.d.indexOf(KEYS[d.getDay()])>=0?' · '+hm(mins(c.h)):'')+'</span><h1>Yoga</h1></div></div>'+
-    '<p class="wostat"><span class="stat"><b>'+n+' de '+tot+'</b> posturas</span><span>'+Math.round(S.seg/60)+' min · '+YOFO[c.fo].toLowerCase()+'</span></p>'+
+    '<p class="wostat"><span class="stat"><b>'+n+' de '+tot+'</b> posturas</span><span>'+Math.round(S.seg/60)+' min · '+(S.mia?'tu rutina':YOFO[c.fo].toLowerCase())+'</span></p>'+
     (c.d.length&&c.d.indexOf(KEYS[d.getDay()])<0?'<p class="note info">Hoy no te toca, pero puedes hacerla. Se guarda hoy.</p>':'')+
     (av?'<p class="small muted">La vez pasada ('+fmtD(ant)+'): '+[depMinTx(av.m),depResumen("yog",av)].filter(Boolean).join(" · ")+'</p>':'')+'</div>';
   h+='<div id="yogp">'+yoGuiaHTML()+'</div>';
@@ -156,9 +160,9 @@ function yoHTML(){var c=yoCfg();
   if(fut)h+='<p class="note info">Vista previa: se anota cuando llegue el día.</p>';
   h+=yoAjHTML(c);
   var bl="";
-  S.it.forEach(function(x){var p=YOX[x.id],ok=ys.indexOf(x.id)>=0;if(p.b!==bl){bl=p.b;h+='<h3 class="yobl">'+YOBN[bl]+'</h3>';}
+  S.it.forEach(function(x){var p=YOX[x.id],ok=ys.indexOf(x.id)>=0;if(!S.mia&&p.b!==bl){bl=p.b;h+='<h3 class="yobl">'+YOBN[bl]+'</h3>';}
     h+='<article class="ex yoex'+(ok?' complete':'')+'" data-y="'+x.id+'"><div class="yoim">'+yoSVG(p)+'</div><div class="yotx"><h4>'+esc(p.n)+'</h4><span class="small">'+yoTx(x)+'</span><p class="small muted">'+esc(p.c)+'</p>'+
-      (p.b==="fin"||ok||fut?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div>'+
+      (p.b==="fin"||ok||fut||S.mia?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div>'+
       '<input type="checkbox" class="chk" data-yoc="'+x.id+'"'+(ok?' checked':'')+(fut?' disabled':'')+' aria-label="Marcar '+esc(p.n)+' como hecha"></article>';});
   if(!(r.m>0)&&n>0)h+='<button type="button" class="btn ghost wo-fin" data-yo="fin">Terminar aquí ('+n+' de '+tot+' posturas)</button>';
   h+=more("yoseg","Antes de empezar",'<p class="small muted">Estira hasta sentir tensión, nunca dolor. Si algo duele, sal de la postura. Si tienes glaucoma, no hagas las posturas con la cabeza abajo (perro boca abajo y flexión de pie): cámbialas.</p>')+
@@ -171,7 +175,8 @@ function yoFinHTML(r){var M=DEP_MIN.concat(DEP_MIN.indexOf(r.m)<0?[r.m]:[]).sort
     '<label><span>¿Qué tan duro?</span><select data-yoe="1"><option value="">—</option>'+[1,2,3,4,5,6,7,8,9,10].map(function(n){return '<option value="'+n+'"'+(r.e===n?' selected':'')+'>'+n+' · '+DEP_ESF[n]+'</option>';}).join("")+'</select></label></div>'+
     '<button type="button" class="btn ghost sm" data-yo="seguir">Seguir practicando</button></div>';}
 function yoAjHTML(c){var ch=function(a,v,t,on){return '<button type="button" class="chip" data-yoa="'+a+'|'+v+'" aria-pressed="'+on+'">'+t+'</button>';};
-  return more("yoaj","Ajustar mi yoga",'<div class="yoaj"><span class="eyebrow">Nivel</span><div class="chips">'+YONV.map(function(t,i){return ch("nv",i,t,c.nv===i);}).join("")+'</div>'+
+  if(c.mia)return '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-armar="yog">Editar mi rutina</button><button type="button" class="btn ghost sm" data-yo="app">Que la app la arme</button></div>';
+  return more("yoaj","Ajustar mi yoga",'<div class="yoaj"><button type="button" class="btn ghost sm" data-armar="yog">Armarla a mi gusto</button><span class="eyebrow">Nivel</span><div class="chips">'+YONV.map(function(t,i){return ch("nv",i,t,c.nv===i);}).join("")+'</div>'+
     '<span class="eyebrow">Qué buscas</span><div class="chips">'+Object.keys(YOFO).map(function(k){return ch("fo",k,YOFO[k],c.fo===k);}).join("")+'</div>'+
     '<span class="eyebrow">Minutos</span><div class="chips">'+[15,20,30,45,60,75].map(function(m){return ch("min",m,m,c.min===m);}).join("")+'</div>'+
     '<span class="eyebrow">Zonas que cuidas</span><div class="chips">'+Object.keys(YOZN).map(function(k){return ch("z",k,YOZN[k],c.z.indexOf(k)>=0);}).join("")+'</div>'+
@@ -222,6 +227,7 @@ function ngSemana(mon){var g=0,P=depPlan(),s=0;Object.keys(P).forEach(function(k
     if(a==="fin")yoFin(d);
     if(a==="seguir"){var r=yoReg(d);r.m=0;yoPon(d,r);}
     if(a==="todas")yoSet(function(p){delete p.no;});
+    if(a==="app"){if(!YOAP){YOAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}YOAP=false;yoPara();yoSet(function(p){delete p.mia;});}
     if(a==="noemb")yoSet(function(p){delete p.emb;});
     re();});
   v.addEventListener("change",function(e){var t=e.target,d=yoDia(),r;
