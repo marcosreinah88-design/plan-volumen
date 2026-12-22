@@ -80,8 +80,8 @@ function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu
   return h;}
 function rsDiaHTML(x){if(!x)return "";var st=dayStat(x.d);
   return '<div class="fzses rsdia"><span class="fzsd">'+DAYS[x.d.getDay()].n+' '+x.d.getDate()+' '+MES3[x.d.getMonth()]+(st.fut?' · todavía no llega':'')+'</span><div class="fzsp">'+
-    (x.tot?'<span>'+cmI("pesa")+'<b>'+x.ds+'/'+x.tot+'</b> '+(NOGYM?(x.tot===1?'sesión':'sesiones'):'series')+'</span>':'<span>'+cmI("luna")+'descanso</span>')+
-    '<span>'+cmI("plato")+'<b>'+x.m.n+'/'+x.m.of+'</b> comidas</span><span>'+cmI("gota")+'<b>'+fmt1.format(Math.round(x.ml/100)/10)+'</b> L</span></div></div>';}
+    (x.tot?'<span>'+cmI("pesa")+'<b>'+x.ds+'/'+x.tot+'</b> '+(NOGYM?(x.tot===1?'sesión':'sesiones'):'series')+'</span>':'<span>'+cmI("luna")+(pzMia(x.d)?'en pausa':'descanso')+'</span>')+
+    '<span>'+cmI("plato")+'<b>'+x.m.n+(pzMia(x.d)?'':'/'+x.m.of)+'</b> comidas</span><span>'+cmI("gota")+'<b>'+fmt1.format(Math.round(x.ml/100)/10)+'</b> L</span></div></div>';}
 var RSWK=null;
 $("pgweek").addEventListener("click",function(e){var b=e.target.closest("[data-rsd]");if(!b||!RSWK)return;
   $("pgweek").querySelectorAll("[data-rsd]").forEach(function(x){x.setAttribute("aria-pressed",x===b);});var o=$("pgweek").querySelector(".rsdia");if(o)o.outerHTML=rsDiaHTML(RSWK.D[+b.dataset.rsd]);});

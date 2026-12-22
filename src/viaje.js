@@ -55,7 +55,8 @@ function vjCierra(L,hoy,ayer,hizoHoy){var out=(L||[]).map(function(r){if(hoy>=r.
 
 /* ===== en la app ===== */
 function vjRangos(){var C=typeof sget==="function"&&sget("cfg")||{};return Array.isArray(C.vj)?C.vj:null;}
-function vjRango(d){var r=vjEnR(vjRangos(),iso(d));return r?{i:r.i,f:r.f,t:"Viaje",vj:1}:null;}
+function vjRango(d){if(typeof pzMia==="function"&&pzMia(d))return null;   /* la pausa manda */
+  var r=vjEnR(vjRangos(),iso(d));return r?{i:r.i,f:r.f,t:"Viaje",vj:1}:null;}
 function vjRut(d){var rk=typeof dayRK==="function"&&dayRK(d);return vjRutK(rk&&VJR[rk]?rk:KEYS[d.getDay()]);}
 /* día del viaje en que toca entrenar (había gym en el plan) */
 function vjDia(d){if(!vjRango(d))return false;try{return typeof planKey0==="function"&&!!planKey0(d);}catch(e){return false;}}

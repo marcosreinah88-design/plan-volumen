@@ -15,8 +15,8 @@ function cjNo(){var R=PF.RUT;return R&&Array.isArray(R.no)?R.no:[];}
 function cjGrupo(e){var g=null;Object.keys(GR_MUS).some(function(k){if(GR_MUS[k].indexOf(e.m[0])>=0){g=k;return true;}return false;});return g;}
 function cjPuede(id){return cjOn()&&CJX.hasOwnProperty(id);}
 /* opciones para cambiar `id`: ni las que ya están en un día donde sale `id` (no se repite en el mismo día) */
-function cjOpciones(id){var e=CJX[id];if(!e)return [];var g=cjGrupo(e);if(!g)return [];
-  var eq=cjEq(),z=cjZonas(),no=cjNo(),nv=PF.BV&&PF.BV.r?PF.BV.r.nivel:0;nv=[0,1,2].indexOf(nv)>=0?nv:0;
+function cjOpciones(id,zs){var e=CJX[id];if(!e)return [];var g=cjGrupo(e);if(!g)return [];
+  var eq=cjEq(),z=zs||cjZonas(),no=cjNo(),nv=PF.BV&&PF.BV.r?PF.BV.r.nivel:0;nv=[0,1,2].indexOf(nv)>=0?nv:0;
   var ya={};Object.keys(PF.RUT.dias||{}).forEach(function(k){var L=(PF.RUT.dias[k]&&PF.RUT.dias[k].ex||[]).map(function(x){return x&&x.id;});if(L.indexOf(id)>=0)L.forEach(function(i){ya[i]=1;});});
   var c=EJX.filter(function(x){return x.id!==id&&!ya[x.id]&&no.indexOf(x.id)<0&&ejPuede(x,eq)&&(nv===2||x.nv===1)&&
     !x.z.some(function(q){return z.indexOf(q)>=0;})&&x.m.some(function(m){return GR_MUS[g].indexOf(m)>=0;});});
@@ -31,12 +31,15 @@ function cjAbrir(id){var e=CJX[id];if(!e)return;var L=cjOpciones(id);lbFrom=docu
       '<p class="small muted">El nuevo empieza con un peso cómodo. El historial del anterior se queda guardado.</p>'
     :'<p class="small muted">No encontré otro con tu equipo que cuide las zonas que te molestan. Prueba con menos peso o pide que te revisen la técnica.</p>');
   $("lb").hidden=false;$("lbbox").querySelector("[data-close]").focus();}
-function cjCambia(id,nid,libre){var n=CJX[nid];if(!n||(!libre&&cjOpciones(id).indexOf(n)<0)||nid===id)return;
-  var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.RUT||!p.RUT.dias)return;
+/* cambia un ejercicio por n en el perfil p, en todos los días; si ese día ya lo tiene, se queda como está */
+function cjPon(p,id,n){
   function rep(e){if(!e||e.id!==id)return e;var s=(String(e.sr||"").split("×")[0]||"3").trim();
     return {id:n.id,n:n.n,sr:s+" × "+n.sr.split("×")[1].trim(),rest:n.t==="b"?"2–3 min":"90 s",note:"",img:(n.im||[]).slice(),fx:n.fx||""};}
-  Object.keys(p.RUT.dias).forEach(function(k){var d=p.RUT.dias[k];if(d&&Array.isArray(d.ex)&&!d.ex.some(function(e){return e&&e.id===n.id;}))d.ex=d.ex.map(rep);});   // si ese día ya lo tiene, se queda como está
-  if(Array.isArray(p.RUT.sup))p.RUT.sup=p.RUT.sup.map(rep);
+  Object.keys(p.RUT.dias||{}).forEach(function(k){var d=p.RUT.dias[k];if(d&&Array.isArray(d.ex)&&!d.ex.some(function(e){return e&&e.id===n.id;}))d.ex=d.ex.map(rep);});
+  if(Array.isArray(p.RUT.sup))p.RUT.sup=p.RUT.sup.map(rep);}
+function cjCambia(id,nid,libre){var n=CJX[nid];if(!n||(!libre&&cjOpciones(id).indexOf(n)<0)||nid===id)return;
+  var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.RUT||!p.RUT.dias)return;
+  cjPon(p,id,n);
   var no=Array.isArray(p.RUT.no)?p.RUT.no.slice():[];if(no.indexOf(id)<0)no.push(id);p.RUT.no=no;
   if(p.BV&&p.BV.r){var L=Array.isArray(p.BV.r.no)?p.BV.r.no.slice():[];if(L.indexOf(id)<0)L.push(id);p.BV.r.no=L;}
   sput("perfil",{p:p});closeLB();toast("Listo: "+n.n);setTimeout(function(){location.reload();},600);}

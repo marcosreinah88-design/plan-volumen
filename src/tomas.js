@@ -54,7 +54,7 @@ function tmMin(d,t){var hr=hrOf(d),k=KEYS[d.getDay()],s;
   if(t.c==="des")return mins(sueOf(d)[0]);
   if(t.c==="com")return mins(hr.com||"14:00");
   if(t.c==="dor"){s=mins(sueOf(d)[1]);return s<300?s+1440:s;}
-  if(t.c==="ent"){if(GD[k]&&!gymClosed(d)&&GMat(d)[k]){var g=mins(gymT(d,k));if(g>0)return g+GMat(d)[k];}
+  if(t.c==="ent"){if(pzMia(d))return mins(hr.des);if(GD[k]&&!gymClosed(d)&&GMat(d)[k]){var g=mins(gymT(d,k));if(g>0)return g+GMat(d)[k];}
     s=0;depItems(d).forEach(function(q){s=Math.max(s,q.e);});if(s)return s;}
   return mins(hr.des);}
 function tmCuando(t){return t.c==="hora"?"A las "+t.h:TMC.filter(function(x){return x[0]===t.c;})[0][1];}
