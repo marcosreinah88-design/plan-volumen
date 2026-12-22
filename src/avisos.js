@@ -101,7 +101,7 @@ function avnCard(){
   if(!avCan()||!avStandalone())return h+'<p class="small muted">Solo en el celular con la app instalada (iPhone: Safari › Compartir › Agregar a pantalla de inicio).</p></div>';
   if(!avnOn()){var leg=ghGet("av")==="1";
     return h+(leg?'<p class="small">Los avisos por GitHub ya no funcionan. Toca <b>Activar avisos</b> para volver a recibirlos: ahora llegan más puntuales y también avisan cuando se acaba el descanso.</p>':
-      '<p class="small muted">Comidas, creatina, gym, '+(PF.MED?'medicamento, ':'')+'pesarte y fin del descanso. Lo que ya marcaste no te avisa.</p>')+
+      '<p class="small muted">Comidas, '+(avCats().some(function(c){return c[0]==="cre";})?'creatina, ':'')+'gym, '+(avCats().some(function(c){return c[0]==="med";})?(PF.MED?'medicamento, ':'tus tomas, '):'')+'pesarte y fin del descanso. Lo que ya marcaste no te avisa.</p>')+
       '<p class="small muted">Para mandarlos, la nube de la app guarda tu suscripción y la hora de cada aviso, nada más: el texto se queda en este celular.</p>'+
       '<div class="gbtns"><button class="btn pri" type="button" data-avn="on"'+(AVN.busy?' disabled':'')+'>'+(AVN.busy?'Activando…':'Activar avisos')+'</button></div></div>';}
   return h+'<p class="small" style="color:var(--ok)">Activados en este celular'+(Notification.permission!=="granted"?' (pero falta el permiso en los Ajustes de tu celular)':'')+'</p>'+

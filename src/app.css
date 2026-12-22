@@ -2839,6 +2839,19 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .serr:has(.eqs) select{font-size:16px;grid-column:2}
 .sergp .serr:has(.eqs){grid-template-columns:12px minmax(0,1fr) 84px 36px}
 .sergp .serr:has(.eqs) select{grid-column:auto}
+/* mis tomas (tomas.js, 22 dic 2026) */
+.tms{display:grid;gap:8px;margin:2px 0 4px}.tms[hidden]{display:none}.tms .med{margin:0}
+#lbbox .tml,.tml{list-style:none;margin:0;padding:0;display:grid}
+.tml li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tml li>div:first-child{display:grid;gap:2px;min-width:0;flex:1 1 150px;overflow-wrap:anywhere}
+.tml small{color:var(--muted);font-size:.8rem}
+.tmb{display:flex;flex-wrap:wrap;gap:6px}
+.tmf{display:grid;gap:10px}
+.tmf h4{margin:0;font-size:.95rem}
+.tmf .chips{flex-wrap:wrap}
+.tmf input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:9px 11px;min-height:44px;width:100%;min-width:0}
+.tmh{display:grid;gap:3px;font-size:.78rem;color:var(--muted);max-width:180px}
+.tmcd{display:flex;flex-wrap:wrap;gap:12px}
 /* cambiar ejercicio: ver todos (22 dic 2026) */
 .swgt{margin:16px 0 8px;font-size:.95rem;scroll-margin-top:8px;outline:none}
 .swgs{margin:0 0 10px}

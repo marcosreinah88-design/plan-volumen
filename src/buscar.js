@@ -19,6 +19,8 @@ function busL(){
   var L=[
     {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Amigos",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
     {t:"Tus deportes",s:"Natación, fútbol, tenis… y qué días los haces",w:"Más › Tu día",k:"deporte deportes natacion nadar alberca tenis padel basquet basketball baloncesto futbol soccer voleibol correr running bici ciclismo caminar yoga box artes marciales baile escalar actividad otro entrenamiento gps strava recorrido ruta",ic:"ball",go:"dep"},
+    {t:"Mis tomas",s:"Medicamentos y suplementos, con aviso",w:"Más › Tu día",k:"medicamento medicamentos medicina pastilla pastillas tratamiento vitamina vitaminas suplemento suplementos creatina omega hierro receta toma recordatorio salud",ic:"cre",go:"tom"},
+    {t:"Meta de agua",s:"Cuánta agua al día",w:"Hoy › Agua",k:"agua litros ml mililitros hidratacion jarra vasos meta",ic:"gear",go:"agu"},
     {t:"Rutina de yoga",s:"Tu yoga con dibujos y reloj",w:"Entreno",k:"yoga posturas estirar estiramiento flexibilidad equilibrio relajar respiracion nivel",ic:"ball",go:"yog",yo:1},
     {t:"Plan de correr",s:"Tus sesiones con guía, reloj y GPS",w:"Entreno",k:"correr running carrera trotar intervalos series ritmo kilometros caminar plan 5k 10k caminadora",ic:"ball",go:"cor",co:1},
     {t:"Plan de natación",s:"Tus series por metros, estilo y descanso",w:"Entreno",k:"natacion nadar alberca piscina crol dorso pecho mariposa series metros descanso plan estilo",ic:"ball",go:"nat",na:1},
@@ -35,7 +37,7 @@ function busL(){
   else if(bv)L.push({t:"Actualizar mi plan",s:"Rehacer tu rutina y tu dieta",w:G,k:"rehacer cambiar rutina dieta plan nuevo preguntas otra vez",ic:"gear",aj:"General",sel:"[data-bvre]"});
   if(pwa){
     L.push({t:"Avisos",s:"Activar, apagar o mandar uno de prueba",w:A,k:"notificaciones notificacion recordatorios alarmas activar apagar prueba no me llegan",ic:"bell",aj:"Avisos",card:"Avisos"});
-    (typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
+    (typeof avCats==="function"?avCats():typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
     L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"},
       {t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
     if(typeof amgOn==="function"&&amgOn())L.push({t:"Amigos",s:"Tu muro, tus amigos y qué publicas",w:"Pestaña Amigos",k:"amigos red social muro publicar compartir publicacion solicitud agregar quitar eliminar seguir foto reacciones historias historia me gusta like perfil copiar rutina instagram",ic:"users",go:"amg"});
@@ -79,6 +81,8 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="cor"||o.go==="nat"||o.go==="bic"){YOT=o.go;show("entreno");return;}
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
+  if(o.go==="tom"){renderMas();tmAbrir();return;}
+  if(o.go==="agu"){agOpen=true;selDay=TODAY;show("hoy");setTimeout(function(){var a=$("agd");if(a){a.scrollIntoView({block:"center"});fx(a,"bushl",2000);}},60);return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}
   if(o.go==="amg"){amgAbrir();return;}
   if(o.go==="blk"){goBlk();return;}
