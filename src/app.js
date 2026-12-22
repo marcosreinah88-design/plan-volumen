@@ -3055,6 +3055,34 @@ function renderGuia(){
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
 var APPV="dev";
+/* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
+   la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
+   Ahora la página misma revisa version.txt (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
+   nueva mientras está abierta (?pvfresh pasa directo, sin copia), la guarda en la caché de sw.js y avisa "Versión nueva lista".
+   Solo se acepta si trae la marca pv-app y su propio número de versión (nunca una página del wifi ni una copia vieja). ===== */
+var verBusy=false,verLast=0,verNew="";
+function verOk(v){return /^\d{4}\.\d{2}\.\d{2}-[0-9a-f]{6}$/.test(v);}
+function verBar(){if($("upbar"))return;var d=document.createElement("div");d.id="upbar";d.className="upbar";d.setAttribute("role","status");
+  d.innerHTML='<span><b>Versión nueva lista</b></span><button type="button" class="btn pri sm" data-upgo>Ver</button>';document.body.appendChild(d);
+  d.querySelector("[data-upgo]").addEventListener("click",function(){var a=document.activeElement;if(a&&a.blur)a.blur();location.reload();});}
+function verChk(manual){
+  if(!PWA||verBusy||!window.fetch)return;if(verNew){if(manual)location.reload();else verBar();return;}
+  if(!manual&&Date.now()-verLast<60000)return;verLast=Date.now();verBusy=true;
+  var fin=function(msg){verBusy=false;if(manual&&msg)toast(msg);};
+  fetch("version.txt?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.text():"";}).then(function(v){
+    v=String(v||"").trim();if(!verOk(v)){fin("No pude revisar. Intenta con señal.");return;}
+    if(v===APPV){fin("Ya tienes la última versión");return;}
+    return fetch("./?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok&&!r.redirected?r.text():"";}).then(function(h){
+      if(h.indexOf("<!--pv-app-->")<0||h.indexOf('var APPV="'+v+'"')<0){fin("No pude bajar la versión nueva. Intenta con señal.");return;}
+      var key=new URL("./",location.href).href,res=function(){return new Response(h,{headers:{"Content-Type":"text/html; charset=utf-8"}});};
+      var guardar=window.caches?caches.keys().then(function(ks){ks=ks.filter(function(k){return /^pv-/.test(k)&&k!=="pv-fonts";});
+        return Promise.all(ks.map(function(k){return caches.open(k).then(function(c){return c.put(key,res());});}));}):Promise.resolve();
+      return guardar.then(function(){verNew=v;verBusy=false;
+        if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});
+        if(manual)location.reload();else verBar();});});
+  }).catch(function(){fin("No pude revisar. Intenta con señal.");});}
+if(PWA){setTimeout(function(){verChk(false);},4000);setInterval(function(){verChk(false);},30*60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)verChk(false);});}
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],].concat(PF.MED?[["med","Medicamento","15 minutos antes del desayuno"]]:[],[["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si no has escrito tus planes si-entonces"]]);
 function avCatOn(c){var C=sget("cfg")||{};return !(C.avo&&C.avo[c]===false);}
 function ajRow(h,t,body){return '<div class="card ajc" style="display:grid;grid-template-columns:minmax(0,1fr);gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">'+h+'</h3>'+(t?'<span class="r eyebrow">'+t+'</span>':'')+'</div>'+body+'</div>';}
@@ -3091,7 +3119,7 @@ function renderAjustes(){
     if(PWA&&tanIA())h+=ajRow("IA para la Tanita",gemKey()?"Lista":"",gemKey()&&GEM.chg?gemKeyCard(false,true):gemKey()?'<p class="small muted">Clave guardada. Úsala en Progreso → Cuerpo → <b>Escanear hoja con IA</b>.</p><div class="gbtns"><button class="btn ghost" type="button" data-gem="chg">Cambiar clave</button><button class="btn ghost" type="button" data-gem="off">Borrar clave</button></div>':gemKeyCard(false));
   h+=ajRow("Bibliografía","",'<details class="src-d"><summary>Fuentes de la rutina</summary>'+FR.gymsrc+'</details><details class="src-d"><summary>Fuentes de la dieta</summary>'+FR.dietsrc+'</details>');
   h+=ajRow("Versión","",'<ul class="ajp"><li><span>Versión</span><b class="mono">'+APPV+'</b></li><li><span>Dónde se guardan tus datos</span><b>'+(PWA?(ghOn()?'En este equipo y en tu GitHub':'Solo en este equipo'):'En tu cuenta de Claude')+'</b></li></ul>'+
-    (PWA?'<p class="small muted">La app se actualiza sola cada vez que la abres con internet. Si acabamos de cambiar algo y no lo ves, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));}
+    (PWA?'<p class="small muted">La app busca versión nueva cada vez que la abres con internet y te avisa cuando está lista. Si no te sale, toca el botón.</p><div class="gbtns"><button class="btn ghost" type="button" data-aj="upd">Buscar actualización</button></div>':''));}
   $("ajbody").innerHTML=h;
   if(PWA)renderBackupCard();
 }
@@ -3106,7 +3134,7 @@ document.addEventListener("click",function(e){
     else{if(!/^\d{4}-\d\d-\d\d$/.test(vi||"")||!/^\d{4}-\d\d-\d\d$/.test(vf||"")||vf<vi){toast("Revisa las fechas");return;}C3.vac={i:vi,f:vf};}
     if(C3.vac.f<C3.vac.i)C3.vac.i=C3.vac.f;
     sput("cfg",C3);renderAjustes();toast(b.dataset.vac==="end"?"Listo: desde hoy, horario de la universidad":"Fechas de vacaciones guardadas");return;}
-  b=t.closest("[data-aj]");if(b&&b.dataset.aj==="upd"){toast("Buscando…");var fin=function(){location.reload();};if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration){navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update();}).then(function(){setTimeout(fin,900);},fin);}else fin();}
+  b=t.closest("[data-aj]");if(b&&b.dataset.aj==="upd"){toast("Buscando…");verChk(true);}
 });
 
 /* ===== medallas: premios por constancia (se calculan de lo que ya anotas; no se guarda nada nuevo en la nube) ===== */

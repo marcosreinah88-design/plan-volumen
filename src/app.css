@@ -3293,3 +3293,11 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .cucomo .fi{width:24px;height:24px;flex:none}
 .cusel button{border-radius:999px}
 @media (prefers-reduced-motion: reduce){.cumb i{transition:none}}
+
+/* aviso "Versión nueva lista" (22 dic 2026): franja fija arriba, debajo de la barra de Volumen */
+.upbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px);z-index:40;display:flex;align-items:center;gap:12px;
+  width:min(520px,calc(100% - 24px));padding:10px 10px 10px 16px;border-radius:16px;background:var(--surface2);border:1px solid color-mix(in srgb,var(--gym) 55%,var(--line));box-shadow:var(--shadow);animation:upin .35s cubic-bezier(.2,.8,.2,1)}
+.upbar span{flex:1;font-size:.92rem}
+.upbar .btn{min-height:40px;padding-inline:18px}
+@keyframes upin{from{opacity:0;transform:translate(-50%,-8px)}to{opacity:1;transform:translateX(-50%)}}
+@media (prefers-reduced-motion: reduce){.upbar{animation:none}}
