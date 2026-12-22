@@ -19,8 +19,9 @@
    - 2026-12-22e (aprobado por Marcos en tarjeta el 22 dic): la casilla de salud menciona la copia cifrada en GitHub si sincronizas; coma y sujeto que faltaban en Amigos; fecha de actualización al día.
    - 2026-12-22f (pedido de Marcos): mapa en el GPS (mapa.js): OpenStreetMap recibe la zona que se ve y la IP.
    - 2026-12-22g (pedido de Marcos): Mis tomas (tomas.js): medicamentos y suplementos que anotas. Solo en el equipo; el aviso no dice el nombre.
-   - 2026-12-22h (pedido de Marcos): Pausar mi plan (pausa.js): fechas y motivo; enfermedad o lesión es dato de salud. ===== */
-var LEGAL_V="2026-12-22h",LGK="pvmui:lg";
+   - 2026-12-22h (pedido de Marcos): Pausar mi plan (pausa.js): fechas y motivo; enfermedad o lesión es dato de salud.
+   - 2026-12-22i (pedido de Marcos): metas de músculo y grasa (metas.js). ===== */
+var LEGAL_V="2026-12-22i",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -33,7 +34,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>2. Qué datos usa la app y dónde se guardan</h3><p>La app funciona en tu equipo. Lo que capturas se guarda <b>solo en tu equipo</b> (almacenamiento del navegador) y el responsable no tiene acceso a ello.</p>'+
   '<ul><li><b>Edad</b> (de tu fecha de nacimiento; solo se guarda la edad), sexo, peso y estatura. Peso y estatura son datos de salud (sensibles). En tu equipo.</li>'+
   '<li>Experiencia entrenando, objetivo, días y minutos, lugar, ejercicios y platillos que no quieres, gustos. No sensibles. En tu equipo.</li>'+
-  '<li>Registros diarios: peso, entrenos, comidas, agua, café, medidas, composición corporal y fotos. Peso, medidas y fotos son sensibles. En tu equipo.</li>'+
+  '<li>Registros diarios: peso, entrenos, comidas, agua, café, medidas, composición corporal, tus metas de músculo y grasa, y fotos. Peso, medidas, composición corporal, metas y fotos son sensibles. En tu equipo.</li>'+
   '<li>Deportes que anotas: cuál, minutos, qué tan duro fue y, según el deporte, metros, kilómetros, si fue partido y su resultado; en yoga, tu nivel, lo que buscas y las posturas que haces; en los demás deportes con plan (como correr o nadar), tu nivel, lo que buscas, cómo entrenas y el tiempo y la distancia de cada tramo. No sensibles (las zonas del cuerpo que cuidas y el embarazo sí lo son y se usan para no darte posturas que las carguen). En tu equipo.</li>'+
   '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno (correr o bici) y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; el recorrido no se manda a la nube del responsable ni a nadie más. Para mostrar el mapa, tu equipo le pide a OpenStreetMap las imágenes de la zona que se ve (punto 4).</li>'+
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+

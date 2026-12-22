@@ -35,7 +35,7 @@ function cuMetaRow(ic,lbl,from,cur,g,kgUnit,unit){var pc=cuMetaPct(from,cur,g),i
 function cuTanTop(c,p,b){var h='',ref=p||null,rd=ref?' desde el '+fmtD(ref.d):'';
   if(c.mm!=null){var mmLow=c.mm<56.7;
     h+='<div class="cuhero">'+cmI("musculo")+'<div><span>Tu músculo</span><b>'+bw(c.mm)+'<small> '+bwU()+'</small></b>'+
-      (ref&&ref.mm!=null?cuChip(toU(c.mm-ref.mm),1,bwU())+'<em>'+rd+'</em>':'<em>'+(mmLow?'Todavía abajo de lo normal: hay que subirlo':'En rango normal')+'</em>')+'</div></div>';}
+      (ref&&ref.mm!=null?cuChip(toU(c.mm-ref.mm),1,bwU())+'<em>'+rd+'</em>':'<em>'+(PF.BV?'Tu primera medición':mmLow?'Todavía abajo de lo normal: hay que subirlo':'En rango normal')+'</em>')+'</div></div>';}
   var t=[];
   if(c.gp!=null)t.push('<div class="cubox">'+cmI("grasa")+'<span>Grasa</span><b>'+fmt1.format(c.gp)+'<small> %</small></b>'+(ref&&ref.gp!=null?cuChip(c.gp-ref.gp,-1,'pts'):'')+'</div>');
   if(c.kg!=null)t.push('<div class="cubox">'+cmI("bascula")+'<span>Peso</span><b>'+bw(c.kg)+'<small> '+bwU()+'</small></b>'+(ref&&ref.kg!=null?cuChip(toU(c.kg-ref.kg),1,bwU()):'')+'</div>');
