@@ -1,5 +1,5 @@
-/* versión d573137325: cada build cambia este número y el teléfono baja la app nueva */
-var C="pv-d573137325",FILES=["./","index.html","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión f000b9a37a: cada build cambia este número y el teléfono baja la app nueva */
+var C="pv-f000b9a37a",FILES=["./","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES);}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=="pv-fonts";}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 /* Arranque sin internet o con señal mala: la app se pide a internet, pero si no contesta en 3 s
@@ -26,7 +26,8 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
     new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(function(){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
-  if(u.origin===location.origin){e.respondWith(app(e));return;}
+  /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;e.respondWith(app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
