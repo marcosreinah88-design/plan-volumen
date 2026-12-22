@@ -393,6 +393,72 @@
     {n:"Papas rellenas y enfrijoladas",otro:true,des:D2.des,days:{lun:{com:D2.papasPic,cen:D2.enfri},mar:{com:D2.papasPic,cen:D2.enfri},mie:{com:D2.papasPic,cen:D2.enfri},jue:{com:D2.papasPic,cen:D2.enfri},vie:{com:D2.papasPic,cen:D2.enfri},sab:{com:D2.papasPic,cen:D2.enfri}},dom:{cen:D2.enfri}},
     {n:"Bistec encebollado y croquetas",otro:true,des:D2.des,days:{lun:{com:D2.bistecEnc,cen:D2.croq},mar:{com:D2.bistecEnc,cen:D2.croq},mie:{com:D2.bistecEnc,cen:D2.croq},jue:{com:D2.bistecEnc,cen:D2.croq},vie:{com:D2.bistecEnc,cen:D2.croq},sab:{com:D2.bistecEnc,cen:D2.croq}},dom:{cen:D2.croq}}
     ]};
+  /* ===== vacaciones: solo cenas (elegido por Marcos el 21 dic 2026: "Sí, solo cenas"). En vacaciones la comida es la familiar, así que
+     Súper y Cocinar usan h1v (domingo a miércoles, 4 cenas) y h2v (jueves a sábado, 3 cenas): lo mismo de h1/h2 sin la parte de la
+     comida. Las porciones de cada cena no cambian. Si cambias h1/h2, cambia también esto (tests/vacaciones-cenas.test.js). ===== */
+  (function(){
+    var A=N2.MENUS[0],B=N2.MENUS[1],C=N2.MENUS[2];
+    A.h1v={min:25,steps:[
+      ["0:00","Relleno de las quesadillas (4 noches).","Rebana 280 g de champiñones y 1 pimiento y saltéalos 8 min en 4 cditas de aceite con sal. Divídelo en 4 y al refri."],
+      ["0:20","Cada noche.","6 tortillas de harina con 35 g de queso Oaxaca, 2 rebanadas de jamón y tu porción de relleno, 5 min en el comal. Hoy ya cenas así."],
+      ["0:25","Listo.",""]],
+      store:[["Relleno de quesadillas · 4","Domingo a miércoles","Refri"]],
+      shop:[
+       ["Proteína",[["Jamón de pavo",8,"rebanadas"],["Queso Oaxaca",140,"g"]]],
+       ["Cereales y tubérculos",[["Tortillas de harina chicas",24,"","congela en bolsas de 6"]]],
+       ["Fruta y verdura",[["Manzana",4,""],["Pimiento",1,""],["Champiñones",280,"g"]]]]};
+    A.h2v={min:25,steps:[
+      ["0:00","Relleno de las quesadillas (3 noches).","Saltea 210 g de champiñones y 1 pimiento rebanados en 3 cditas de aceite, 8 min. Divídelo en 3 y al refri."],
+      ["0:20","Cada noche.","6 tortillas con 35 g de Oaxaca, 2 rebanadas de jamón y el relleno, 5 min en el comal."],
+      ["0:25","Listo.",""]],
+      store:[["Relleno de quesadillas · 3","Jueves a sábado","Refri"]],
+      shop:[
+       ["Proteína",[["Jamón de pavo",6,"rebanadas"],["Queso Oaxaca",105,"g"]]],
+       ["Cereales y tubérculos",[["Tortillas de harina chicas",18,"","congela en bolsas de 6"]]],
+       ["Fruta y verdura",[["Manzana",3,""],["Pimiento",1,""],["Champiñones",210,"g"]]]]};
+    B.h1v={min:15,steps:[
+      B.h1.steps[2].slice(),
+      ["0:10","Cada noche.",B.h1.steps[4][2]],
+      ["0:15","Listo.",""]],
+      store:B.h1.store.slice(1),
+      shop:[
+       ["Proteína",[["Res molida 90/10",320,"g"],["Queso amarillo",4,"rebanadas delgadas"]]],
+       ["Cereales y tubérculos",[["Papa",2,"kg","≈ 8 grandes; 500 g por cena"],["Pan de hamburguesa",4,"","congela los que sobren"]]],
+       ["Fruta y verdura",[["Jitomate",2,""],["Cebolla",1,""]]],
+       ["Grasas y sazón",[["Ajo en polvo, pimienta"],["Papel encerado"]]]]};
+    B.h1v.steps[0][0]="0:00";
+    B.h2v={min:15,steps:[
+      B.h2.steps[2].slice(),
+      ["0:10","Cada noche.","La carne en air fryer a 200 °C 10 min, en pan con 1 rebanada delgada de queso, jitomate y cebolla. Al lado, 500 g de papa en gajos con 1 cdita de aceite, 20 min en la air fryer."],
+      ["0:15","Listo.",""]],
+      store:B.h2.store.slice(1),
+      shop:[
+       ["Proteína",[["Res molida 90/10",240,"g","congélala hasta el martes"],["Queso amarillo",3,"rebanadas delgadas"]]],
+       ["Cereales y tubérculos",[["Papa",1.5,"kg","≈ 6 grandes; 500 g por cena"],["Pan de hamburguesa",3,"","congela los que sobren"]]],
+       ["Fruta y verdura",[["Jitomate",2,""],["Cebolla",1,""]]],
+       ["Grasas y sazón",[["Ajo en polvo, pimienta"],["Papel encerado"]]]]};
+    B.h2v.steps[0][0]="0:00";
+    C.h1v={min:40,steps:[
+      ["0:00","Pasta.",C.h1.steps[1][2]],
+      ["0:05",C.h1.steps[3][1],C.h1.steps[3][2]],
+      ["0:30","Porciona y enfría.","Pasta con atún en 4 tuppers (hoy a miércoles), con 1 cda de parmesano rallado encima al servir. Todo al refri antes de 1 hora."],
+      ["0:40","Listo.",""]],
+      store:C.h1.store.slice(1),
+      shop:[
+       ["Proteína",[["Atún en agua",3,"latas"],["Queso parmesano",20,"g"]]],
+       ["Cereales y tubérculos",[["Pasta",600,"g"]]],
+       ["Fruta y verdura",[["Manzana",4,""],["Jitomate",8,""],["Pimiento",2,""],["Champiñones",200,"g"]]]]};
+    C.h2v={min:40,steps:[
+      ["0:00","Pasta.",C.h2.steps[1][2]],
+      ["0:05",C.h2.steps[3][1],C.h2.steps[3][2]],
+      ["0:30","Porciona y enfría.","3 tuppers para jueves a sábado, con 1 cda de parmesano rallado encima al servir."],
+      ["0:40","Listo.",""]],
+      store:C.h2.store.slice(1),
+      shop:[
+       ["Proteína",[["Atún en agua",3,"latas"],["Queso parmesano",15,"g"]]],
+       ["Cereales y tubérculos",[["Pasta",450,"g"]]],
+       ["Fruta y verdura",[["Manzana",3,""],["Jitomate",6,""],["Pimiento",2,""],["Champiñones",150,"g"]]]]};
+  })();
   /* ===== dieta generada (fase 2 de la app pública, paso 6b, 15 dic 2026)
      Si el perfil trae DIETA (la arma genDieta en la bienvenida), la app usa ese plan en lugar del plan 2 de Marcos, para todas
      las fechas: misma forma que N2 (2 menús, el primero de domingo a miércoles con batch del domingo y el segundo de jueves a
@@ -415,6 +481,9 @@
       if(!g[c]){g[c]={};o.push(c);}g[c][A.n]=(g[c][A.n]||0)+q;});});
       return o.map(function(c){return [c,Object.keys(g[c]).map(function(nm){var q=g[c][nm];return nm.indexOf("scoop")>=0?[nm,Math.round(q/31),"scoop"]:[nm,q>=1000?Math.round(q/100)/10:Math.round(q/10)*10,q>=1000?"kg":"g"];})];});}
     function mitad(com,cen,nc,ne,dias){
+      if(!nc)return {min:25,steps:[["0:00","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
+        ["0:20","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:25","Listo.",""]],
+        store:[[cen.t+" · "+ne,dias,"Refri"]],shop:shop([[cen,ne]])};
       return {min:45,steps:[["0:00","Comida ("+nc+" porciones).","Prepara "+nc+" porciones de "+com.t.toLowerCase()+": cada una "+com.d],
         ["0:20","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
         ["0:40","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:45","Listo.",""]],
@@ -423,7 +492,8 @@
     var KS=["lun","mar","mie","jue","vie","sab"];
     var MENUS=MS.map(function(m,i){var c=plato(m.com),e=plato(m.cen),dd={};KS.forEach(function(k){dd[k]={com:c,cen:e};});
       return {n:c.t+" y "+e.t.charAt(0).toLowerCase()+e.t.slice(1),short:c.t+" de comida, "+e.t.toLowerCase()+" de cena",des:plato(m.des),pre:plato(m.pre),days:dd,dom:{cen:e},
-        h1:mitad(c,e,3,4,"Domingo a miércoles"),h2:mitad(c,e,3,3,"Jueves a sábado")};});
+        h1:mitad(c,e,3,4,"Domingo a miércoles"),h2:mitad(c,e,3,3,"Jueves a sábado"),
+        h1v:mitad(c,e,0,4,"Domingo a miércoles"),h2v:mitad(c,e,0,3,"Jueves a sábado")};});
     var vacio=!MENUS.length;
     if(vacio){var dd0={};KS.forEach(function(k){dd0[k]={com:cero,cen:cero};});MENUS=[{n:"Sin plan",short:"",des:cero,pre:null,days:dd0,dom:{cen:cero},h1:{min:0,steps:[],store:[],shop:[]},h2:{min:0,steps:[],store:[],shop:[]}}];}
     if(MENUS.length===1)MENUS.push(MENUS[0]);
