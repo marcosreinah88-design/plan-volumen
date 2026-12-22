@@ -114,9 +114,16 @@ function bvFt(sig){return '<div class="bvft"><p class="small bverr" id="bverr" r
   (bvR.act?'<p class="small bvlat"><button type="button" class="lnk" data-bvcan="1">Cancelar</button> <span class="muted">· tu plan sigue igual</span></p>':
    bvP>=3&&bvP<8?'<p class="small bvlat"><button type="button" class="lnk" data-bvlat="1">Configurar después</button> <span class="muted">· lo terminas luego desde Hoy</span></p>':'')+'</div>';}
 
+/* Fecha de nacimiento: mientras se elige NO se repinta (en iPhone cada giro de la rueda manda "change" y repintar cierra la rueda);
+   al salir del campo solo se muestra u oculta lo que toca */
+var BVMENOR="La app es solo para mayores de 18 años.";
+function bvEsMenor(){var e=bvEdad();return e!=null&&e>=0&&e<18;}
+function bvNacVe(){var m=bvEsMenor(),a=$("bvmenor"),d=$("bvdatos"),s=document.querySelector('#bv .bvft [data-bvgo="1"]');if(!a||!d)return;
+  a.hidden=!m;d.hidden=m;if(s)s.hidden=m;$("bverr").textContent="";}
+
 /* ¿puede pasar a la siguiente pantalla? devuelve el texto de lo que falta */
 function bvFalta(){
-  if(bvP===1){var e=bvEdad();if(e==null)return "Pon tu fecha de nacimiento.";if(e<18)return "";if(!bvR.lgT||!bvR.lgP)return "Marca las dos casillas para seguir.";}
+  if(bvP===1){var e=bvEdad();if(e==null)return "Pon tu fecha de nacimiento.";if(e<0||e>110)return "Revisa el año de tu fecha de nacimiento.";if(e<18)return BVMENOR;if(!bvR.lgT||!bvR.lgP)return "Marca las dos casillas para seguir.";}
   if(bvP===2&&!bvListo("parq"))return "Toca «Ninguna me aplica» o marca las que sí.";
   if(bvP===9&&!bvR.modo)return "Elige cómo quieres tu rutina.";
   if(bvP===9&&!bvR.come)return "Elige cómo quieres tu comida.";
@@ -168,9 +175,9 @@ function bvHTML(){
     '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo. No hay publicidad.</span></p>'+
     '<div class="bvb col"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
     '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div></div>';
-  if(bvP===1){e=bvEdad();h=bvHd(1)+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
-    (e!=null&&e<18?'<p class="alert">La app es solo para mayores de 18 años.</p>':
-    bvSec("Tus datos",'<div class="bvlg">'+lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg")+'</div>'));}
+  if(bvP===1){e=bvEsMenor();h=bvHd(1)+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
+    '<p class="alert" id="bvmenor" role="alert"'+(e?'':' hidden')+'>'+BVMENOR+'</p><div id="bvdatos"'+(e?' hidden':'')+'>'+
+    bvSec("Tus datos",'<div class="bvlg">'+lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg")+'</div>')+'</div>';}
   if(bvP===2){h=bvHd(2)+bvSec("",bvLista("parq","Ninguna me aplica"))+
     (bvSi(bvR.parq)?'<p class="alert">Contestaste sí a alguna: tu rutina sale cuando marques que ya tienes el visto bueno de tu médico. Tu plan de comida sí sale.</p>'+
       '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>':'');}
@@ -202,7 +209,7 @@ function bvHTML(){
         bvGusHTML()+'<h3 class="bvst">Comidas al día</h3>'+bvOpts("comidas",[[3,"3"],[4,"4 (una antes del gym)"]],0,"tiles"))));}
   if(bvP===7)h=bvHd(7)+bvSec("",bvLista("scoff","No me pasa ninguna"));
   if(bvP===8)h=bvPlanHTML(bvPlan());
-  var f=bvP>0&&bvP!==8?bvFt(bvP===1&&bvEdad()!=null&&bvEdad()<18?'':'<button type="button" class="btn pri" data-bvgo="1">Siguiente</button>'):'';
+  var f=bvP>0&&bvP!==8?bvFt('<button type="button" class="btn pri" data-bvgo="1"'+(bvP===1&&bvEsMenor()?' hidden':'')+'>Siguiente</button>'):'';
   var st=bvStep(bvP),nst=BVSEQ.length-1;
   var bar='<div class="bvtop"><div class="bvprog" aria-hidden="true">'+BVSEQ.slice(1).map(function(x,i){return '<i'+(i<st?' class="on"':'')+'></i>';}).join("")+'</div>'+
     '<p class="eyebrow">'+(bvR.act?'Actualizar tu plan · ':'')+'<b>'+st+' de '+nst+'</b> · '+esc(BVN[bvP])+'</p></div>';
@@ -492,9 +499,10 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
     if(t.dataset.gg){var g=t.dataset.gg;if(t.checked)bvAdd(bvR.fuera,g);else bvDel(bvR.fuera,g);bvKeep();return;}
     if(t.dataset.bvdm){var dq=bvR.deps[t.dataset.bvdm];if(dq)dq.min=+t.value;return;}
     if(t.dataset.bvck){bvR[t.dataset.bvck]=t.checked;var y=b.scrollTop;bvRender();b.scrollTop=y;return;}
-    if(t.dataset.bvn){var k=t.dataset.bvn;bvR[k]=k==="nac"?t.value:(t.value===""?null:+t.value);if(k==="nac"){bvRender();}}});
+    if(t.dataset.bvn){var k=t.dataset.bvn;bvR[k]=k==="nac"?t.value:(t.value===""?null:+t.value);}});
+  b.addEventListener("focusout",function(e){if(e.target.dataset&&e.target.dataset.bvn==="nac"){bvR.nac=e.target.value;bvNacVe();}});
   b.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.gq){e.preventDefault();bvR.gq=e.target.value;bvGBusca();bvKeep();}});
-  b.addEventListener("input",function(e){var t=e.target;if(t.dataset.gq){bvR.gq=t.value;return;}if(t.dataset.bvn&&t.dataset.bvn!=="nac")bvR[t.dataset.bvn]=t.value===""?null:+t.value;});
+  b.addEventListener("input",function(e){var t=e.target;if(t.dataset.gq){bvR.gq=t.value;return;}if(t.dataset.bvn)bvR[t.dataset.bvn]=t.dataset.bvn==="nac"?t.value:(t.value===""?null:+t.value);});
 })();
 /* Rutina en pausa por el PAR-Q+ (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
    respuestas guardadas (BV.r), desde el lunes de esta semana, y BV.parq pasa a 0. La dieta y lo demás no cambian. */

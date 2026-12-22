@@ -1261,6 +1261,7 @@ html.bvon{overflow:hidden}
 /* campos */
 .bvf{display:grid;gap:6px;font-size:.85rem;color:var(--muted);font-weight:600;min-width:0}
 .bvf input{font:inherit;font-size:17px;font-weight:600;color:var(--fg);padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);width:100%;min-width:0}
+#bvmenor[hidden],#bvdatos[hidden],.bvft .btn[hidden]{display:none}
 .bvf input:focus{outline:2px solid var(--pri);outline-offset:0;border-color:transparent}
 .bvin{position:relative;display:block}
 .bvin i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;color:var(--muted);font-weight:600;pointer-events:none}
