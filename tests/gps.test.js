@@ -20,7 +20,5 @@ var rt=G.gpsSimpl(st.pts,20);ok(rt.length<=20&&rt.length>=2&&rt.every(function(p
 var L=st.pts[st.pts.length-1];ok(rt[rt.length-1][0]===Math.round(L[0]*1e5),"el recorrido termina en el último punto");
 ok(G.gpsSanRt([[1900000,-9820000],[1900010,-9820000],"x",[1.5,2],[99999999,0]]).length===2,"limpieza: solo pares de enteros en rango");
 ok(G.gpsSanRt([[1,2]])===null&&G.gpsSanRt("no")===null,"menos de 2 puntos o raro → nada");
-var svg=G.gpsSVG(rt,300,150);ok(/^<svg/.test(svg)&&svg.indexOf("polyline")>0&&!/NaN/.test(svg),"dibujo sin NaN");
-ok(!/NaN/.test(G.gpsSVG([[1900000,-9820000],[1900000,-9820000]],300,150)),"dos puntos iguales no rompen el dibujo");
 ok(G.gpsHMS(3725000)==="1:02:05"&&G.gpsHMS(65000)==="1:05","tiempo h:mm:ss");
 console.log(f.length?"FALLAS ("+f.length+" de "+n+"):\n"+f.join("\n"):"gps: "+n+" pruebas bien");process.exit(f.length?1:0);

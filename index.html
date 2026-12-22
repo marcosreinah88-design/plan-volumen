@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ZEA5kSxWyKtecJHkUIzo1I9isv4SieVuNZItZBsoS5w=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-/W0GsV59HHQa4kKuBBOMNPhgrvcIge2oBN5fPN7FN+M=' 'sha256-Au2+QCUjMUFVjvH8fJWPPK5fkaad/Foo6ronkH+ucWc=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <!--pv-app-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
@@ -1632,8 +1632,6 @@ html.gpson{overflow:hidden}
 .gpsn div{display:grid;gap:2px;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .gpsn b{font-family:var(--display);font-size:clamp(1.6rem,8vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .gpsn span{font-size:.72rem;color:var(--muted)}
-.gpsmap{width:100%;height:auto;display:block;border-radius:14px;background:color-mix(in srgb,var(--ok) 6%,var(--surface));border:1px solid var(--line)}
-.gpsmap.vacio{display:grid;place-items:center;aspect-ratio:16/9;padding:12px;text-align:center}
 .gpsgo{min-height:56px;font-size:1.1rem}
 .gpsb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .gpsb .btn{flex:1 1 140px;min-height:48px}
@@ -1641,7 +1639,30 @@ html.gpson{overflow:hidden}
 .gpsv .ok{color:var(--ok)}
 .gpslk{position:fixed;inset:0;z-index:61;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-content:center;gap:12px;text-align:center;font-weight:600}
 .deprt{flex:1 1 100%}
-.deprt .gpsmap{max-width:320px}
+.deprt .mapa{max-width:420px}
+/* mapa del GPS (src/mapa.js). En oscuro los cuadros se invierten para no deslumbrar */
+:root{--mapf:invert(1) hue-rotate(180deg) brightness(1.3) contrast(.85)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--mapf:none}}
+:root[data-theme="light"]{--mapf:none}
+.mapa{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ok) 6%,var(--surface));isolation:isolate}
+.mapa.fijo{aspect-ratio:320/190}
+.mapa.vivo{height:clamp(230px,40vh,420px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mapw,.mapt,.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapt{filter:var(--mapf)}
+.mapt img{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;pointer-events:none}
+.mapa svg{pointer-events:none}
+.mapver{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;border-radius:inherit}
+.mapver:focus-visible{outline:3px solid var(--pri);outline-offset:-3px}
+.mapcr{position:absolute;right:0;bottom:0;padding:3px 7px;font-size:.7rem;line-height:1.3;color:#1B2329;background:rgba(255,255,255,.86);border-top-left-radius:8px;text-decoration:none}
+.mapb{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.mapb button,.mapc{appearance:none;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--fg);min-width:44px;min-height:44px;font:600 1.3rem/1 var(--body);box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.mapc{position:absolute;left:8px;bottom:8px;padding:0 14px;font-size:.9rem}
+.mapmsg{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted)}
+.mapmsg.abajo{inset:8px 60px auto 8px;padding:8px 10px;border-radius:10px;background:var(--surface);color:var(--fg);text-align:left}
+.mapb[hidden],.mapc[hidden],.mapmsg[hidden],.mapcr[hidden]{display:none}
+.mapsn{justify-self:start}
+.mapg{position:fixed;inset:0;z-index:62;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+.mapg .mapa.vivo{height:100%}
 /* tarjeta Deportes en Hoy, rediseño 21 dic 2026: encabezado con engrane, mosaicos que se deslizan (un toque = anotado) y, para correr/caminar/bici, "Con GPS" o "Ya lo hice" */
 .deph{display:flex;align-items:center;gap:10px;min-height:36px}
 .deph h3{font-size:1.05rem;margin:0}
@@ -7774,7 +7795,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.22-d9acca";
+var APPV="2026.12.22-4e07a0";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
    la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8184,23 +8205,24 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-19b (pedido de Marcos): Entrenar juntos (juntos.js, supabase/sql/juntos.sql).
    - 2026-12-22a (pedido de Marcos): la app es de cualquier deporte; rutina de yoga (yoga.js): nivel, posturas y zonas que cuidas.
    - 2026-12-22b (pedido de Marcos): plan de correr (correr.js): nivel, lo que buscas y tramos de cada carrera.
-   - 2026-12-22c (pedido de Marcos): natación (natacion.js). El texto quedó general ("en los deportes con plan") para que sirva a los que siguen. ===== */
-var LEGAL_V="2026-12-22c",LGK="pvmui:lg";
+   - 2026-12-22c (pedido de Marcos): natación (natacion.js). El texto quedó general ("en los deportes con plan") para que sirva a los que siguen.
+   - 2026-12-22e (pedido de Marcos): mapa en el GPS (mapa.js): OpenStreetMap recibe la zona que se ve y la IP. ===== */
+var LEGAL_V="2026-12-22e",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
   'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades y cuestionarios de seguridad) '+
-  'solo para armar tu rutina y tu plan de comida y cuidarte. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
+  'solo para armar tu rutina y tu plan de comida y cuidarte. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Para dibujar el mapa se le piden a OpenStreetMap las imágenes de la zona que ves; puedes quitarlo con «Quitar calles». Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
   'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
-var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
+var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: 22 de diciembre de 2026</p>'+
   '<h3>1. Quién es responsable de tus datos</h3><p>'+LEGAL_RESP+', persona física, con domicilio para recibir notificaciones en '+LEGAL_DOM+', es responsable del tratamiento de tus datos personales en la app Plan de Volumen. Contacto para todo lo de privacidad: '+lgMail()+'.</p>'+
   '<h3>2. Qué datos usa la app y dónde se guardan</h3><p>La app funciona en tu equipo. Lo que capturas se guarda <b>solo en tu equipo</b> (almacenamiento del navegador) y el responsable no tiene acceso a ello.</p>'+
   '<ul><li><b>Edad</b> (de tu fecha de nacimiento; solo se guarda la edad), sexo, peso y estatura. Peso y estatura son datos de salud (sensibles). En tu equipo.</li>'+
   '<li>Experiencia entrenando, objetivo, días y minutos, lugar, ejercicios y platillos que no quieres, gustos. No sensibles. En tu equipo.</li>'+
   '<li>Registros diarios: peso, entrenos, comidas, agua, café, medidas, composición corporal y fotos. Peso, medidas y fotos son sensibles. En tu equipo.</li>'+
   '<li>Deportes que anotas: cuál, minutos, qué tan duro fue y, según el deporte, metros, kilómetros, si fue partido y su resultado; en yoga, tu nivel, lo que buscas y las posturas que haces; en los demás deportes con plan (como correr o nadar), tu nivel, lo que buscas, cómo entrenas y el tiempo y la distancia de cada tramo. No sensibles (las zonas del cuerpo que cuidas y el embarazo sí lo son y se usan para no darte posturas que las carguen). En tu equipo.</li>'+
-  '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno → Correr y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; no se manda a la nube del responsable ni a nadie más.</li>'+
+  '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno → Correr y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; el recorrido no se manda a la nube del responsable ni a nadie más. Para mostrar el mapa, tu equipo le pide a OpenStreetMap las imágenes de la zona que se ve (punto 4).</li>'+
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
@@ -8210,16 +8232,17 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
-  '<li>Mostrarte tu avance dentro de la app.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, y decirte quién vio tus historias.</li></ol>'+
+  '<li>Mostrarte tu avance dentro de la app.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido en un mapa.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, y decirte quién vio tus historias.</li></ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
   '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona. No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
   '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio, tus me gusta y reacciones y las sesiones en que entrenas junto con un amigo.</li>'+
   '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo la primera vez que usas la revisión con IA o los avisos (al crear tu identificador anónimo). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
+  '<li><b>OpenStreetMap Foundation</b>: solo si ves el mapa del GPS o de un recorrido guardado. Recibe qué imágenes del mapa pide tu equipo, que muestran la zona aproximada donde estás o anduviste, tu IP, datos técnicos del navegador y la dirección de la página de la app. <b>No recibe</b> tu punto exacto, tu recorrido ni nada de tu plan o tu salud. Usa una red de servidores en varios países y aplica <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">su propia política de privacidad</a>.</li>'+
   '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
   '<p>Si tú activas la sincronización con GitHub, tus registros viajan cifrados (AES-256) a un gist secreto <b>de tu propia cuenta</b>, con tu clave. El responsable no tiene acceso. Tus deportes y los recorridos del GPS son parte de esos registros y viajan igual de cifrados.</p>'+
   '<p>Lo que recibe Google no va asociado a ti: no lleva identificador, ni tu IP (lo envía el servidor), ni datos personales. Por eso no es una transferencia de tus datos personales (arts. 35 y 36).</p>'+
-  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li><li>No entrar a Amigos, o publicar sin pesos y sin foto (lo eliges en Amigos → Perfil → Editar perfil y al publicar).</li><li>No usar el GPS (puedes anotar los kilómetros a mano) o quitarle a la app el permiso de ubicación en los ajustes de tu celular.</li>'+
+  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li><li>No entrar a Amigos, o publicar sin pesos y sin foto (lo eliges en Amigos → Perfil → Editar perfil y al publicar).</li><li>No usar el GPS (puedes anotar los kilómetros a mano) o quitarle a la app el permiso de ubicación en los ajustes de tu celular.</li><li>Tocar «Quitar calles» debajo del mapa del GPS: se ve tu recorrido sin mapa y no se le pide nada a OpenStreetMap.</li>'+
   '<li>Dejar en blanco lo opcional (gustos, platillos y ejercicios que no quieres, zonas que te molestan).</li><li>Borrar tus datos cuando quieras (punto 8).</li></ul>'+
   '<p>La app no manda publicidad ni comparte tus datos con nadie más, así que no hay listas de exclusión que llenar.</p>'+
   '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo cuando quieras borrando tus datos (punto 8).</p>'+
@@ -8236,7 +8259,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>10. Menores de edad</h3><p>La app es solo para mayores de 18 años. Si la bienvenida detecta una edad menor, no deja continuar.</p>'+
   '<h3>11. Cambios a este aviso</h3><p>Cualquier cambio se avisa dentro de la app, con la fecha de actualización arriba, antes de que aplique.</p>'+
   '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025).</p>';};
-var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: 18 de diciembre de 2026</p>'+
+var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: 22 de diciembre de 2026</p>'+
   '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma rutinas de gimnasio, de yoga y de otros deportes y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
   '<h3>2. Quién puede usarla</h3><p>Solo personas de 18 años o más. Al usarla declaras que eres mayor de edad y que todo lo que contestas es verdad. Si das datos falsos, el plan puede no ser seguro para ti.</p>'+
   '<h3>3. No es atención médica</h3><ul><li>La app es <b>educativa</b>. No sustituye a un médico, a un nutriólogo con cédula profesional ni a un entrenador. No diagnostica ni trata enfermedades.</li>'+
@@ -10858,10 +10881,114 @@ if(typeof document!=="undefined")(function(){
 })();
 if(typeof module!=="undefined")module.exports={VJE:VJE,VJR:VJR,vjSanR:vjSanR,vjSanDia:vjSanDia,vjJunta:vjJunta,vjEnR:vjEnR,vjCuenta:vjCuenta,vjSab:vjSab,vjAgrega:vjAgrega,vjCierra:vjCierra,vjRutK:vjRutK};
 
+/* ===== Mapa del GPS (pedido por Marcos el 22 dic 2026: "agrégale un mapa al GPS porque así no sirve de nada").
+   Mapa propio y chico (sin librerías): cuadros de OpenStreetMap + el recorrido encima en SVG.
+   Reglas del servidor de cuadros (https://operations.osmfoundation.org/policies/tiles/), no romperlas:
+   - Dirección exacta https://tile.openstreetmap.org/{z}/{x}/{y}.png (está en la CSP de build.py, img-src).
+   - Crédito "© OpenStreetMap" siempre visible sobre el mapa, con liga a su licencia.
+   - Debe llegar el Referer: la página usa no-referrer, así que cada imagen lleva referrerpolicy="origin" (solo el dominio).
+   - Prohibido bajar zonas por adelantado o para usar sin internet: solo se piden los cuadros que se ven. El service worker
+     no los toca; los guarda el navegador con su caché normal.
+   - Es gratis y sin garantía: si un día lo cortan, se cambia MAPU (y la CSP y el aviso de privacidad) por otro proveedor.
+   Privacidad: el recorrido y el punto donde estás se dibujan aquí. A OpenStreetMap le llega qué cuadros se piden (la zona
+   aproximada) y la IP. Con "Quitar calles" (pvmui:mapa = "0") no se le pide nada. Está en el aviso (legal.js).
+   Sin internet, o si un cuadro falla, queda la traza sobre fondo liso y todo lo demás sigue igual.
+   Funciones puras mapXY / mapLL / mapCabe / mapCuadros / mapFijo (tests/mapa.test.js). ===== */
+var MAPU="https://tile.openstreetmap.org/",MAPT=256,MAPZ=[3,19];
+/* lat/lon ↔ píxeles del mundo en el zoom z (Web Mercator) */
+function mapXY(la,lo,z){var n=MAPT*Math.pow(2,z),s=Math.sin(Math.max(-85.05,Math.min(85.05,la))*Math.PI/180);return [(lo+180)/360*n,(0.5-Math.log((1+s)/(1-s))/(4*Math.PI))*n];}
+function mapLL(x,y,z){var n=MAPT*Math.pow(2,z);return [Math.atan(Math.sinh(Math.PI*(1-2*y/n)))*180/Math.PI,x/n*360-180];}
+/* metros por píxel */
+function mapMpp(la,z){return 40075016.7*Math.cos(la*Math.PI/180)/(MAPT*Math.pow(2,z));}
+/* centro y zoom para que quepa el recorrido rt (enteros ×1e5) en w×h */
+function mapCabe(rt,w,h,pad){pad=pad||24;var z,b;for(z=17;z>=MAPZ[0];z--){b=[1/0,1/0,-1/0,-1/0];
+    rt.forEach(function(p){var q=mapXY(p[0]/1e5,p[1]/1e5,z);b[0]=Math.min(b[0],q[0]);b[1]=Math.min(b[1],q[1]);b[2]=Math.max(b[2],q[0]);b[3]=Math.max(b[3],q[1]);});
+    if(b[2]-b[0]<=w-2*pad&&b[3]-b[1]<=h-2*pad)break;}
+  z=Math.max(z,MAPZ[0]);return {c:mapLL((b[0]+b[2])/2,(b[1]+b[3])/2,z),z:z};}
+/* cuadros que se ven, y solo esos: [x, y, izquierda, arriba] */
+function mapCuadros(c,z,w,h){var q=mapXY(c[0],c[1],z),x0=q[0]-w/2,y0=q[1]-h/2,n=Math.pow(2,z),o=[];
+  for(var y=Math.floor(y0/MAPT);y*MAPT<y0+h;y++)for(var x=Math.floor(x0/MAPT);x*MAPT<x0+w;x++)if(y>=0&&y<n)o.push([((x%n)+n)%n,y,x*MAPT-x0,y*MAPT-y0]);return o;}
+function mapUrl(x,y,z){return MAPU+z+"/"+x+"/"+y+".png";}
+/* recorrido en SVG; pos=[lat,lon,precisión m] pinta dónde estás; fin=1 marca la llegada; k = grosor (el mapa quieto se dibuja más grande y se encoge) */
+function mapSVG(rt,pos,c,z,w,h,fin,k){k=k||1;var q=mapXY(c[0],c[1],z),x0=q[0]-w/2,y0=q[1]-h/2,r1=function(v){return Math.round(v*10)/10;},
+    P=(rt||[]).map(function(p){var a=mapXY(p[0]/1e5,p[1]/1e5,z);return [r1(a[0]-x0),r1(a[1]-y0)];}),s="",ln;
+  if(P.length>1){ln='<polyline points="'+P.map(function(p){return p.join(",");}).join(" ")+'" fill="none" stroke-linejoin="round" stroke-linecap="round" ';
+    s=ln+'stroke="#fff" stroke-width="'+8*k+'"/>'+ln+'stroke="#E8500A" stroke-width="'+4.5*k+'"/>';}
+  if(P.length)s+='<circle cx="'+P[0][0]+'" cy="'+P[0][1]+'" r="'+6*k+'" fill="#0B9A5B" stroke="#fff" stroke-width="'+2.5*k+'"/>';
+  if(fin&&P.length>1){ln=P[P.length-1];s+='<circle cx="'+ln[0]+'" cy="'+ln[1]+'" r="'+6*k+'" fill="#fff" stroke="#111" stroke-width="'+3*k+'"/>';}
+  if(pos){var a=mapXY(pos[0],pos[1],z),x=r1(a[0]-x0),y=r1(a[1]-y0),r=r1((pos[2]||0)/mapMpp(pos[0],z));
+    s+=(r>10?'<circle cx="'+x+'" cy="'+y+'" r="'+Math.min(r,2000)+'" fill="#2C5BE0" fill-opacity=".14"/>':'')+'<circle cx="'+x+'" cy="'+y+'" r="8" fill="#2C5BE0" stroke="#fff" stroke-width="3"/>';}
+  return s;}
+var MAPCR='<a class="mapcr" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>';
+/* calles prendidas: solo en la app publicada (el artefacto de Claude no puede pedir imágenes de fuera) y si no las quitaste */
+function mapCalles(){try{return typeof PWA!=="undefined"&&PWA&&localStorage.getItem("pvmui:mapa")!=="0";}catch(e){return false;}}
+/* mapa quieto de un recorrido guardado (Hoy, Correr y resumen final): puro HTML, al tocarlo se abre grande */
+function mapFijo(rt,calles){if(!rt||rt.length<2)return "";var k=1.25,w,h,m=null,m2;
+  /* el zoom va de 2 en 2: se prueba el siguiente con un lienzo hasta 2 veces mayor para que el recorrido llene el cuadro */
+  for(;k<=2;k+=.25){m2=mapCabe(rt,320*k,190*k,24*k);if(!m)m=m2;if(m2.z>m.z){m=m2;break;}}
+  if(k>2){k=1;m=mapCabe(rt,320,190);}w=320*k;h=190*k;
+  var pc=function(v,t){return Math.round(v/t*1e4)/100+"%";};
+  return '<div class="mapa fijo">'+(calles?'<div class="mapt">'+mapCuadros(m.c,m.z,w,h).map(function(t){return '<img alt="" loading="lazy" decoding="async" referrerpolicy="origin" src="'+mapUrl(t[0],t[1],m.z)+'" style="left:'+pc(t[2],w)+';top:'+pc(t[3],h)+';width:'+pc(MAPT+.5,w)+';height:'+pc(MAPT+.5,h)+'">';}).join("")+'</div>':'')+
+    '<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+mapSVG(rt,null,m.c,m.z,w,h,1,k)+'</svg>'+
+    '<button type="button" class="mapver" data-mapver="'+JSON.stringify(rt)+'" aria-label="Ver el recorrido en grande"></button>'+(calles?MAPCR:'')+'</div>';}
+/* ===== mapa vivo: se mueve con el dedo, zoom con dos dedos o botones, y sigue tu posición hasta que lo mueves ===== */
+var MAPVIVOS=[];
+function mapNuevo(z){var e=document.createElement("div"),M={el:e,z:z||16,c:null,rt:[],pos:null,sigue:true,fin:0,t:{},mal:{},toca:0,msg:""};e.className="mapa vivo";
+  e.innerHTML='<div class="mapw"><div class="mapt"></div><svg aria-hidden="true"></svg></div><p class="mapmsg small" role="status" hidden></p><div class="mapb"><button type="button" data-mapz="1" aria-label="Acercar">+</button><button type="button" data-mapz="-1" aria-label="Alejar">−</button></div><button type="button" class="mapc" data-mapz="0" hidden>Centrar</button>'+MAPCR;
+  e.setAttribute("role","group");e.setAttribute("aria-label","Mapa");
+  var ps={},ini=null,w=e.querySelector(".mapw");
+  function ids(){return Object.keys(ps);}
+  function dist(){var k=ids(),a=ps[k[0]],b=ps[k[1]];return Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1]));}
+  function suelta(ev){if(!ps[ev.pointerId])return;if(ini&&ids().length===2){var f=dist()/ini;w.style.transform="";ini=null;mapZoom(M,Math.round(Math.log(f)/Math.LN2));}
+    delete ps[ev.pointerId];M.toca=ids().length;if(!M.toca&&M.alSoltar)M.alSoltar();}
+  e.addEventListener("pointerdown",function(ev){if(ev.target.closest("button,a")||!M.c||ids().length>1)return;ps[ev.pointerId]=[ev.clientX,ev.clientY];M.toca=ids().length;
+    try{e.setPointerCapture(ev.pointerId);}catch(x){}if(M.toca===2)ini=dist();});
+  e.addEventListener("pointermove",function(ev){var p=ps[ev.pointerId];if(!p)return;
+    if(M.toca===2){ps[ev.pointerId]=[ev.clientX,ev.clientY];w.style.transform="scale("+Math.max(.25,Math.min(4,dist()/ini))+")";return;}
+    var dx=ev.clientX-p[0],dy=ev.clientY-p[1];if(M.sigue&&Math.hypot(dx,dy)<6)return;   /* un toque no es arrastrar */
+    ps[ev.pointerId]=[ev.clientX,ev.clientY];var q=mapXY(M.c[0],M.c[1],M.z);M.c=mapLL(q[0]-dx,q[1]-dy,M.z);M.sigue=false;mapPinta(M);});
+  ["pointerup","pointercancel"].forEach(function(t){e.addEventListener(t,suelta);});
+  e.addEventListener("click",function(ev){var b=ev.target.closest("[data-mapz]");if(!b)return;var d=+b.dataset.mapz;if(d)mapZoom(M,d);else{M.sigue=true;mapPon(M,{});}});
+  MAPVIVOS.push(M);return M;}
+function mapZoom(M,d){var z=Math.max(MAPZ[0],Math.min(MAPZ[1],M.z+d));if(z!==M.z){M.z=z;if(!M.pos)M.sigue=false;}mapPinta(M);}
+/* datos nuevos: o={rt,pos,fin,msg}; centra en ti (o en todo el recorrido si no hay posición) mientras "sigue" */
+function mapPon(M,o){["rt","pos","fin","msg"].forEach(function(k){if(k in o)M[k]=o[k];});
+  if(M.sigue||!M.c){if(M.pos)M.c=[M.pos[0],M.pos[1]];else if(M.rt.length>1&&M.el.clientWidth){var m=mapCabe(M.rt,M.el.clientWidth,M.el.clientHeight,34);M.c=m.c;M.z=m.z;}else if(M.rt.length)M.c=[M.rt[0][0]/1e5,M.rt[0][1]/1e5];}
+  mapPinta(M);}
+function mapPinta(M){var e=M.el,w=e.clientWidth,h=e.clientHeight,ca=mapCalles(),g=e.querySelector(".mapt"),s=e.querySelector("svg"),ms=e.querySelector(".mapmsg"),ve={},hoy=Date.now(),bien=0,falla=0;
+  if(M.c&&w&&h){
+    if(ca)mapCuadros(M.c,M.z,w,h).forEach(function(t){var k=M.z+"/"+t[0]+"/"+t[1]+"/"+Math.round((t[2]-t[0]*MAPT)/MAPT),i=M.t[k];ve[k]=1;
+      if(!i){if(M.mal[k]&&hoy-M.mal[k]<30000){falla++;return;}   /* si falló, no insiste antes de 30 s */
+        i=M.t[k]=document.createElement("img");i.alt="";i.draggable=false;i.referrerPolicy="origin";
+        i.onload=function(){i.className="ok";delete M.mal[k];if(ms.dataset.red)mapPinta(M);};
+        i.onerror=function(){M.mal[k]=Date.now();if(M.t[k]===i)delete M.t[k];i.remove();mapPinta(M);};
+        i.src=mapUrl(t[0],t[1],M.z);g.appendChild(i);}
+      if(i.className)bien++;i.style.transform="translate("+Math.round(t[2])+"px,"+Math.round(t[3])+"px)";});
+    s.setAttribute("viewBox","0 0 "+w+" "+h);s.innerHTML=mapSVG(M.rt,M.pos,M.c,M.z,w,h,M.fin);}
+  Object.keys(M.t).forEach(function(k){if(!ve[k]){var i=M.t[k];i.onload=i.onerror=null;i.remove();delete M.t[k];}});
+  var red=!!M.c&&ca&&falla>0&&!bien,tx=!M.c?M.msg:red?"Sin internet no salen las calles. Tu recorrido se sigue guardando.":"";
+  ms.dataset.red=red?"1":"";if(ms.textContent!==tx)ms.textContent=tx;ms.hidden=!tx;ms.classList.toggle("abajo",red);
+  e.querySelector(".mapb").hidden=!M.c;e.querySelector(".mapc").hidden=M.sigue||!M.c;e.querySelector(".mapcr").hidden=!ca||!M.c;}
+/* recorrido guardado, en grande */
+function mapGrande(rt){rt=typeof gpsSanRt==="function"?gpsSanRt(rt):null;if(!rt)return;var v=document.createElement("div"),ant=document.activeElement,M=mapNuevo();v.className="mapg";
+  v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label","Recorrido");
+  v.innerHTML='<div class="gpsh"><b>Tu recorrido</b><button type="button" class="x" aria-label="Cerrar">'+ic("x")+'</button></div>';v.appendChild(M.el);document.body.appendChild(v);
+  var era=document.documentElement.classList.contains("gpson");document.documentElement.classList.add("gpson");
+  function fuera(){MAPVIVOS.splice(MAPVIVOS.indexOf(M),1);v.remove();if(!era)document.documentElement.classList.remove("gpson");document.removeEventListener("keydown",esc1,true);if(ant&&ant.focus)ant.focus();}
+  function esc1(e){if(e.key==="Escape"){e.stopPropagation();fuera();}}
+  document.addEventListener("keydown",esc1,true);v.querySelector(".x").addEventListener("click",fuera);v.querySelector(".x").focus();mapPon(M,{rt:rt,fin:1});}
+if(typeof document!=="undefined"){
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mapver]");if(!b)return;try{mapGrande(JSON.parse(b.dataset.mapver));}catch(x){}});
+  /* un cuadro que falla en un mapa quieto se quita y queda la traza */
+  document.addEventListener("error",function(e){var i=e.target;if(i&&i.tagName==="IMG"&&i.closest(".mapa.fijo"))i.remove();},true);
+  window.addEventListener("online",function(){MAPVIVOS.forEach(function(M){M.mal={};mapPinta(M);});});
+  window.addEventListener("resize",function(){MAPVIVOS.forEach(function(M){mapPon(M,{});});});}
+if(typeof module!=="undefined")module.exports={mapXY:mapXY,mapLL:mapLL,mapCabe:mapCabe,mapCuadros:mapCuadros,mapUrl:mapUrl,mapSVG:mapSVG,mapFijo:mapFijo,mapMpp:mapMpp};
+
 /* ===== GPS para correr, caminar y bici (pedido por Marcos el 18 dic 2026: "tipo Strava").
    Límite de iPhone: una app web no recibe la ubicación con la pantalla bloqueada o en segundo plano. Por eso, mientras grabas,
    la app pide que la pantalla no se apague (Wake Lock) y lo dice claro; si se apagó un rato, al volver se une con una línea recta
-   y se avisa. Nada sale del equipo: los puntos se guardan aquí y el recorrido (simplificado, máx. 300 puntos) va en la sesión
+   y se avisa. El mapa es de mapa.js (cuadros de OpenStreetMap; ahí dice qué se comparte). El recorrido no sale del equipo: los puntos se guardan aquí y el recorrido (simplificado, máx. 300 puntos) va en la sesión
    del día (dp[deporte].rt = [[lat×1e5, lon×1e5],…]), que se respalda y sincroniza cifrada como todo lo demás.
    - Grabación en curso en localStorage "pvmgps:cur" (solo este equipo): si la app se cierra, al abrir sigue ahí.
    - Filtros: puntos con precisión peor de 35 m no cuentan; saltos más rápidos que lo posible para el deporte se tiran;
@@ -10887,13 +11014,8 @@ function gpsSimpl(pts,n){n=n||300;if(!pts.length)return [];var o=[],st=Math.max(
   for(var i=0;i<pts.length;i+=st)o.push([Math.round(pts[i][0]*1e5),Math.round(pts[i][1]*1e5)]);
   var z=pts[pts.length-1],q=[Math.round(z[0]*1e5),Math.round(z[1]*1e5)],u=o[o.length-1];if(u[0]!==q[0]||u[1]!==q[1]){if(o.length>=n)o[o.length-1]=q;else o.push(q);}return o;}
 function gpsSanRt(rt){if(!Array.isArray(rt))return null;var o=rt.slice(0,300).filter(function(p){return Array.isArray(p)&&p.length===2&&p.every(function(v){return typeof v==="number"&&v===Math.floor(v);})&&Math.abs(p[0])<=9000000&&Math.abs(p[1])<=18000000;}).map(function(p){return [p[0],p[1]];});return o.length>=2?o:null;}
-/* dibujo del recorrido (SVG), proyección plana con el coseno de la latitud; inicio verde, fin con aro */
-function gpsSVG(rt,w,h){if(!rt||rt.length<2)return "";w=w||300;h=h||170;var P=rt.map(function(p){return [p[1]/1e5,p[0]/1e5];}),la=P.reduce(function(a,p){return a+p[1];},0)/P.length,c=Math.cos(la*Math.PI/180);
-  var xs=P.map(function(p){return p[0]*c;}),ys=P.map(function(p){return -p[1];}),x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
-  var pad=10,s=Math.min((w-2*pad)/Math.max(x1-x0,1e-9),(h-2*pad)/Math.max(y1-y0,1e-9)),ox=(w-(x1-x0)*s)/2,oy=(h-(y1-y0)*s)/2;
-  var pt=xs.map(function(x,i){return (Math.round(((x-x0)*s+ox)*10)/10)+","+(Math.round(((ys[i]-y0)*s+oy)*10)/10);});
-  return '<svg class="gpsmap" viewBox="0 0 '+w+' '+h+'" role="img" aria-label="Recorrido"><polyline points="'+pt.join(" ")+'" fill="none" stroke="var(--ok)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>'+
-    '<circle cx="'+pt[0].split(",")[0]+'" cy="'+pt[0].split(",")[1]+'" r="5" fill="var(--ok)"/><circle cx="'+pt[pt.length-1].split(",")[0]+'" cy="'+pt[pt.length-1].split(",")[1]+'" r="5" fill="var(--surface)" stroke="var(--fg)" stroke-width="2"/></svg>';}
+/* recorrido guardado: mapa quieto (mapa.js); lo usan Hoy y las pantallas de cada deporte */
+function gpsSVG(rt){return mapFijo(rt,mapCalles());}
 function gpsHMS(ms){var s=Math.max(0,Math.floor(ms/1000)),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+":"+(m<10?"0":""):"")+m+":"+(x<10?"0":"")+x;}
 /* ===== grabación (solo en la app) ===== */
 var GPS={st:null,w:null,lock:null,acc:null,err:"",tick:null,bloq:false,del:false};
@@ -10906,18 +11028,18 @@ function gpsRitmo(st){var ms=gpsMs(st),km=st.m/1000;if(km<0.05)return "—";retu
 function gpsWake(){try{if(navigator.wakeLock&&!GPS.lock&&document.visibilityState==="visible")navigator.wakeLock.request("screen").then(function(l){GPS.lock=l;l.addEventListener("release",function(){GPS.lock=null;});},function(){});}catch(e){}}
 function gpsSuelta(){try{if(GPS.lock)GPS.lock.release();}catch(e){}GPS.lock=null;}
 function gpsMira(){if(GPS.w!=null||!gpsOn())return;
-  GPS.w=navigator.geolocation.watchPosition(function(p){var c=p.coords;GPS.acc=c.accuracy;GPS.err="";
+  GPS.w=navigator.geolocation.watchPosition(function(p){var c=p.coords;GPS.acc=c.accuracy;GPS.pos=[c.latitude,c.longitude,c.accuracy];GPS.err="";
       var st=GPS.st;if(st&&!st.pausa&&!st.fin){var r=gpsPaso(st,[c.latitude,c.longitude,p.timestamp||Date.now(),c.accuracy]);if(r==="ok"||r==="nuevo")gpsGuardaCur();}
       gpsPinta();},
     function(e){GPS.err=e&&e.code===1?"No tengo permiso para tu ubicación. En el iPhone: Ajustes → Privacidad → Localización → Safari (o la app), y elige Mientras se usa.":"No encuentro la señal del GPS. Sal a un lugar abierto.";gpsPinta();},
     {enableHighAccuracy:true,maximumAge:0,timeout:20000});}
-function gpsDeja(){if(GPS.w!=null&&gpsOn())navigator.geolocation.clearWatch(GPS.w);GPS.w=null;}
+function gpsDeja(){if(GPS.w!=null&&gpsOn())navigator.geolocation.clearWatch(GPS.w);GPS.w=null;GPS.pos=null;}
 /* plan = sesión de correr.js {t,b,top km de hoy,ng 1 = sin GPS: caminadora o alberca}; una grabación en curso gana */
-function gpsAbrir(k,plan){var cur=gpsLee();GPS.st=cur;GPS.plan=cur?null:plan||null;if(cur&&plan)toast("Ya tenías una sesión en curso. Termínala o bórrala para empezar otra.");GPS.k=cur?cur.k:(GPS_MAXV[k]?k:"cor");GPS.del=false;GPS.bloq=false;
+function gpsAbrir(k,plan){var cur=gpsLee();GPS.st=cur;GPS.plan=cur?null:plan||null;if(cur&&plan)toast("Ya tenías una sesión en curso. Termínala o bórrala para empezar otra.");GPS.k=cur?cur.k:(GPS_MAXV[k]?k:"cor");GPS.del=false;GPS.bloq=false;GPS.res=null;gpsMapaFuera();
   var v=$("gpsv");if(!v){v=document.createElement("div");v.id="gpsv";v.className="gpsv";v.setAttribute("role","dialog");v.setAttribute("aria-modal","true");v.setAttribute("aria-label","GPS");document.body.appendChild(v);}
   v.hidden=false;document.documentElement.classList.add("gpson");if(!gpsNg())gpsMira();if(GPS.st&&!GPS.st.pausa)gpsWake();
   clearInterval(GPS.tick);GPS.tick=setInterval(function(){if(GPS.st&&!GPS.st.pausa){if(gpsGuia())gpsPinta();else gpsPinta(true);}},1000);gpsPinta();}
-function gpsCierra(){var v=$("gpsv");if(v)v.hidden=true;document.documentElement.classList.remove("gpson");clearInterval(GPS.tick);if(!GPS.st){gpsDeja();gpsSuelta();}if(typeof renderDep==="function")renderDep();if(typeof view!=="undefined"&&view==="entreno")renderEntreno();}
+function gpsCierra(){var v=$("gpsv"),av=GPS.res&&GPS.res.av;if(v)v.hidden=true;GPS.res=null;gpsMapaFuera();if(av)toast(av);document.documentElement.classList.remove("gpson");clearInterval(GPS.tick);if(!GPS.st){gpsDeja();gpsSuelta();}if(typeof renderDep==="function")renderDep();if(typeof view!=="undefined"&&view==="entreno")renderEntreno();}
 function gpsNg(){return !!(GPS.st?GPS.st.ng:GPS.plan&&GPS.plan.ng);}
 /* guía por tramos: avanza, suena y dice lo que sigue. true = cambió de tramo */
 function gpsGuia(forzar){var st=GPS.st,g=st&&st.g;if(!g||g.i>=g.P.length||(st.pausa&&!forzar))return false;
@@ -10935,7 +11057,18 @@ function gpsGuiaHTML(st){var g=st.g,T=serTipos(st.k),p=g.P[g.i],ag=st.k==="nat";
   var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];if(nx&&nx.k==="des"&&serEq(st.k)&&g.P[g.i+2])nx=g.P[g.i+2];
   return '<div class="sergu sn'+t[1]+'"><span class="eyebrow">'+(serEq(st.k)?'Ejercicio ':'Tramo ')+(g.i+1)+' de '+g.P.length+(p.rt>1?' · vuelta '+p.r+' de '+p.rt:'')+'</span><b class="sergn">'+serNom(st.k,p.k,p.e)+'</b><b class="yorel" role="timer">'+(p.u==="m"&&st.ng?serCant(p.v,"m",st.k):f.tx)+'</b><div class="prog"><i style="width:'+Math.round(f.f*100)+'%"></i></div>'+
     '<p class="small">'+(p.u==="m"&&st.ng&&!ag?'Toca «Siguiente tramo» cuando los completes en la caminadora.':t[2])+'</p><p class="small muted">'+(nx?'Después: '+serNom(st.k,nx.k,nx.e).toLowerCase()+', '+serCant(nx.v,nx.u,st.k):'Es el último')+'</p></div>';}
-function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;var st=GPS.st,k=st?st.k:GPS.k,ms=gpsMs(st),km=st?st.m/1000:0,x=depDe(k);
+/* mapa vivo: es un solo elemento que se conserva entre repintadas (si no, parpadea y vuelve a pedir cuadros) */
+function gpsMapaFuera(){var i=GPS.map?MAPVIVOS.indexOf(GPS.map):-1;if(i>=0)MAPVIVOS.splice(i,1);GPS.map=null;}
+function gpsMapa(v,rt){var x=v.querySelector(".mapahueco");if(!x)return;
+  if(!GPS.map){GPS.map=mapNuevo(GPS.k==="bic"?15:16);GPS.map.alSoltar=function(){gpsPinta();};}
+  x.replaceWith(GPS.map.el);mapPon(GPS.map,{rt:rt,pos:GPS.pos||null,msg:GPS.err?"Sin tu ubicación no puedo mostrarte el mapa.":"Buscando dónde estás…"});}
+/* al terminar: el recorrido completo en el mapa con sus números */
+function gpsResHTML(r){var x=depDe(r.k),n=function(b,t){return '<div><b>'+b+'</b><span>'+t+'</span></div>';};
+  return '<div class="gpsh"><b>'+(x?x[2]+' ':'')+esc(depNom(r.k))+': guardado</b><button type="button" class="x" data-gps="cerrar" aria-label="Cerrar">'+ic("x")+'</button></div>'+gpsSVG(r.rt)+
+    '<div class="gpsn">'+n(gpsHMS(r.ms),'tiempo')+n(r.km.toFixed(2),'km')+n(r.ri,r.k==="bic"?'velocidad':'ritmo promedio')+'</div><p class="small muted">Toca el mapa para verlo en grande. Queda guardado en la sesión de hoy.</p><button type="button" class="btn pri gpsgo" data-gps="cerrar">Listo</button>';}
+function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;if(GPS.res){v.innerHTML='<div class="gpsin">'+gpsResHTML(GPS.res)+'</div>';return;}
+  if(GPS.map&&GPS.map.toca)soloNum=true;   /* mientras mueves el mapa no se rearma la pantalla */
+  var st=GPS.st,k=st?st.k:GPS.k,ms=gpsMs(st),km=st?st.m/1000:0,x=depDe(k);
   var sen=GPS.err?'<p class="gpserr">'+esc(GPS.err)+'</p>':GPS.acc==null?'<p class="small muted">Buscando el GPS…</p>':'<p class="small '+(GPS.acc<=35?'ok':'muted')+'">GPS '+(GPS.acc<=15?'muy bien':GPS.acc<=35?'bien':'débil, espera un poco')+' (±'+Math.round(GPS.acc)+' m)</p>';
   var nums='<div class="gpsn"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+(Math.round(km*100)/100).toFixed(2)+'</b><span>km</span></div><div><b>'+(st?gpsRitmo(st):'—')+'</b><span>'+(k==="bic"?'velocidad':'ritmo promedio')+'</span></div></div>';
   if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En caminadora: solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
@@ -10947,13 +11080,13 @@ function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;var st=GPS.st,
   if(st&&st.g)h+=gpsGuiaHTML(st);
   if(!st&&GPS.plan)h+='<div class="card"><b>'+esc(GPS.plan.t||"Tu sesión")+' · ≈'+serMin(k,GPS.plan)+' min</b>'+serBarras(k,GPS.plan)+serLista(k,GPS.plan)+'</div>';
   else if(!st)h+='<div class="seg" role="group" aria-label="Deporte">'+[["cor","Correr"],["cam","Caminar"],["bic","Bici"]].map(function(o){return '<button type="button" data-gpsk="'+o[0]+'" aria-pressed="'+(GPS.k===o[0])+'">'+o[1]+'</button>';}).join("")+'</div>';
-  h+=nums+sen+(st&&st.top&&km>st.top?'<p class="note info">Ya pasaste tu tope de hoy ('+st.top+' km).</p>':'')+(gpsNg()?'':rt.length>=2?gpsSVG(rt,320,180):'<div class="gpsmap vacio"><span class="small muted">'+(st?'Aquí sale tu recorrido cuando empieces a moverte.':'Tu recorrido sale aquí.')+'</span></div>');
+  h+=nums+sen+(st&&st.top&&km>st.top?'<p class="note info">Ya pasaste tu tope de hoy ('+st.top+' km).</p>':'')+(gpsNg()?'':'<div class="mapahueco"></div>'+(typeof PWA!=="undefined"&&PWA?'<button type="button" class="lnk small mapsn" data-gps="calles">'+(mapCalles()?'Quitar calles (gasta menos datos)':'Ver calles')+'</button>':''));
   if(st&&st.hueco>60000)h+='<p class="small muted">Hubo '+Math.round(st.hueco/60000)+' min sin GPS (pantalla apagada o sin señal); ese tramo va en línea recta.</p>';
   if(!st)h+='<button type="button" class="btn pri gpsgo" data-gps="empezar"'+(gpsOn()||gpsNg()?'':' disabled')+'>Empezar</button><p class="small muted">'+(gpsNg()?'Deja la app abierta y la pantalla prendida para que suene cada cambio.':'Deja la app abierta y la pantalla prendida: en el iPhone el GPS se detiene si la bloqueas. La app trata de que no se apague sola.')+'</p>';
   else h+=(st.g?'<div class="gpsb">'+(st.g.i<st.g.P.length?k==="nat"?gpsNatB(st.g):'<button type="button" class="btn ghost" data-gps="sig">'+(gpsSolo(k)?'Siguiente':'Siguiente tramo')+'</button>':'')+(typeof speechSynthesis!=="undefined"?'<button type="button" class="btn ghost" data-gps="voz" aria-pressed="'+gpsVozOn()+'">Voz: '+(gpsVozOn()?'sí':'no')+'</button>':'')+'</div>':'')+'<div class="gpsb"><button type="button" class="btn '+(st.pausa?'pri':'ghost')+'" data-gps="pausa">'+(st.pausa?'Seguir':'Pausar')+'</button><button type="button" class="btn pri" data-gps="fin">Terminar y guardar</button></div>'+
     '<div class="gpsb"><button type="button" class="btn ghost sm" data-gps="bloq">Bloquear toques</button><button type="button" class="lnk small" data-gps="tirar">'+(GPS.del?'Toca otra vez para borrar esta grabación':'Borrar sin guardar')+'</button></div>';
   if(GPS.bloq)h+='<div class="gpslk"><p>Toques bloqueados</p><button type="button" class="btn ghost" data-gps="desbloq">Mantén presionado para desbloquear</button></div>';
-  v.innerHTML='<div class="gpsin">'+h+'</div>';}
+  v.innerHTML='<div class="gpsin">'+h+'</div>';gpsMapa(v,rt);}
 function gpsEmpieza(){var pl=GPS.plan;if(!gpsOn()&&!gpsNg())return;GPS.st={k:GPS.k,t0:Date.now(),pz:0,pts:[],m:0,dia:iso(TODAY)};
   if(pl){GPS.st.g={P:serPasos(pl),i:0,a:0,m0:0,tr:[]};if(GPS.k==="nat")GPS.st.g.mt=1;if(pl.top)GPS.st.top=pl.top;if(pl.ng)GPS.st.ng=1;if(pl.ti)GPS.st.ti=pl.ti;GPS.plan=null;if(typeof ensureAudio==="function")ensureAudio();gpsVoz(gpsDice(GPS.st.k,GPS.st.g.P[0]));}
   gpsGuardaCur();gpsWake();if(!GPS.st.ng)gpsMira();gpsPinta();if(typeof sfx==="function")sfx("serie");}
@@ -10965,23 +11098,25 @@ function gpsTermina(){var st=GPS.st;if(!st)return;st.fin=st.pausa||Date.now();va
   if(st.ti==="par"||st.ti==="ent"&&v.ti!=="par")v.ti=st.ti;
   if(st.g){var g=st.g;serAvanza(g,ms,st.m);if(g.i<g.P.length&&ms-g.a>=5000&&!(g.mt&&g.P[g.i].u==="m"))serAvanza(g,ms,st.m,true);if(g.tr.length){v.tr=g.tr;v.bt=g.P.length;}
     if(g.mt){var mt=(ya&&v.mt?v.mt:0)+gpsMts(g);if(mt>=25)v.mt=Math.min(20000,mt);}}
-  dd.dp[k]=depSanSes(k,v);saveDay(d);GPS.st=null;gpsGuardaCur();gpsDeja();gpsSuelta();
-  if(typeof sfx==="function")sfx("logro");toast(depNom(k)+": "+(k==="nat"&&v.mt?depNum(v.mt)+" m en "+depMinTx(v.m):(km>=0.1?km+" km en ":"")+depMinTx(mi))+(st.ti==="par"?". Al terminar el partido, cambia los minutos y pon el resultado.":". Abajo puedes poner "+(k==="nat"?"":st.ng&&!gpsSolo(k)?"tus kilómetros y ":"")+"qué tan duro fue."));
-  if(typeof selDay!=="undefined"&&!sameDay(selDay,d))selDay=d;gpsCierra();if(typeof renderHoy==="function")renderHoy();}
+  dd.dp[k]=depSanSes(k,v);saveDay(d);var ri=gpsRitmo(st);GPS.st=null;gpsGuardaCur();gpsDeja();gpsSuelta();
+  if(typeof sfx==="function")sfx("logro");var av=(depNom(k)+": "+(k==="nat"&&v.mt?depNum(v.mt)+" m en "+depMinTx(v.m):(km>=0.1?km+" km en ":"")+depMinTx(mi))+(st.ti==="par"?". Al terminar el partido, cambia los minutos y pon el resultado.":". Abajo puedes poner "+(k==="nat"?"":st.ng&&!gpsSolo(k)?"tus kilómetros y ":"")+"qué tan duro fue."));
+  if(typeof selDay!=="undefined"&&!sameDay(selDay,d))selDay=d;
+  if(rt.length>=2){GPS.res={k:k,rt:rt,ms:ms,km:km,ri:ri,av:av};clearInterval(GPS.tick);gpsMapaFuera();gpsPinta();var vv=$("gpsv");if(vv)vv.scrollTop=0;}else{gpsCierra();toast(av);}
+  if(typeof renderHoy==="function")renderHoy();}
 function gpsTira(){if(!GPS.del){GPS.del=true;gpsPinta();return;}GPS.st=null;gpsGuardaCur();gpsDeja();gpsSuelta();GPS.del=false;toast("Grabación borrada");gpsCierra();}
 (function(){if(typeof document==="undefined")return;
   document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-gps],[data-gpsk]");if(!b)return;
     if(b.dataset.gpsk){GPS.k=b.dataset.gpsk;gpsPinta();return;}var a=b.dataset.gps;
     if(GPS.bloq&&a!=="desbloq")return;
     if(a==="abrir")gpsAbrir(b.dataset.gpsd);else if(a==="cerrar")gpsCierra();else if(a==="empezar")gpsEmpieza();else if(a==="pausa")gpsPausa();
-    else if(a==="fin")gpsTermina();else if(a==="tirar")gpsTira();else if(a==="sig"){gpsGuia(true);gpsPinta();}else if(a==="serie"){var sg=GPS.st&&GPS.st.g;if(sg&&!GPS.st.pausa){serBloque(sg,gpsMs(GPS.st));gpsGuardaCur();gpsVoz(sg.i<sg.P.length?gpsDice(GPS.st.k,sg.P[sg.i]):"Terminaste tu sesión. Bien hecho.");gpsPinta();}}else if(a==="voz"){var on=gpsVozOn();try{localStorage.setItem("pvmui:voz",on?"0":"1");}catch(x){}if(on)speechSynthesis.cancel();else{if(typeof sndLvl==="function"&&!sndLvl())toast("Prende los sonidos en Ajustes para oír la voz");gpsVoz("Voz activada");}gpsPinta();}else if(a==="bloq"){GPS.bloq=true;gpsPinta();}});
+    else if(a==="fin")gpsTermina();else if(a==="tirar")gpsTira();else if(a==="sig"){gpsGuia(true);gpsPinta();}else if(a==="serie"){var sg=GPS.st&&GPS.st.g;if(sg&&!GPS.st.pausa){serBloque(sg,gpsMs(GPS.st));gpsGuardaCur();gpsVoz(sg.i<sg.P.length?gpsDice(GPS.st.k,sg.P[sg.i]):"Terminaste tu sesión. Bien hecho.");gpsPinta();}}else if(a==="voz"){var on=gpsVozOn();try{localStorage.setItem("pvmui:voz",on?"0":"1");}catch(x){}if(on)speechSynthesis.cancel();else{if(typeof sndLvl==="function"&&!sndLvl())toast("Prende los sonidos en Ajustes para oír la voz");gpsVoz("Voz activada");}gpsPinta();}else if(a==="calles"){try{localStorage.setItem("pvmui:mapa",mapCalles()?"0":"1");}catch(x){}gpsPinta();}else if(a==="bloq"){GPS.bloq=true;gpsPinta();}});
   /* desbloquear: mantener presionado 1 s (para que no se quite solo en la bolsa) */
   var hold=null;document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest('[data-gps="desbloq"]');if(!b)return;hold=setTimeout(function(){GPS.bloq=false;gpsPinta();},1000);});
   ["pointerup","pointercancel","pointerleave"].forEach(function(t){document.addEventListener(t,function(){clearTimeout(hold);});});
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&GPS.st&&!GPS.st.pausa){gpsWake();gpsGuia();gpsPinta();}});
   if(gpsLee())setTimeout(function(){if(typeof toast==="function")toast("Tienes una grabación de GPS en curso: ábrela en Hoy → Deportes");},1500);
 })();
-if(typeof module!=="undefined")module.exports={gpsDist:gpsDist,gpsPaso:gpsPaso,gpsSimpl:gpsSimpl,gpsSanRt:gpsSanRt,gpsSVG:gpsSVG,gpsHMS:gpsHMS,GPS_MAXV:GPS_MAXV};
+if(typeof module!=="undefined")module.exports={gpsDist:gpsDist,gpsPaso:gpsPaso,gpsSimpl:gpsSimpl,gpsSanRt:gpsSanRt,gpsHMS:gpsHMS,GPS_MAXV:GPS_MAXV};
 
 /* ===== nube (fase 2 de la app pública, paso 8, 17 dic 2026)
    Proyecto de Supabase de la app. url = Project URL; pub = Publishable key (sb_publishable_…).

@@ -1566,8 +1566,6 @@ html.gpson{overflow:hidden}
 .gpsn div{display:grid;gap:2px;text-align:center;padding:10px 4px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .gpsn b{font-family:var(--display);font-size:clamp(1.6rem,8vw,2.4rem);line-height:1;font-variant-numeric:tabular-nums}
 .gpsn span{font-size:.72rem;color:var(--muted)}
-.gpsmap{width:100%;height:auto;display:block;border-radius:14px;background:color-mix(in srgb,var(--ok) 6%,var(--surface));border:1px solid var(--line)}
-.gpsmap.vacio{display:grid;place-items:center;aspect-ratio:16/9;padding:12px;text-align:center}
 .gpsgo{min-height:56px;font-size:1.1rem}
 .gpsb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .gpsb .btn{flex:1 1 140px;min-height:48px}
@@ -1575,7 +1573,30 @@ html.gpson{overflow:hidden}
 .gpsv .ok{color:var(--ok)}
 .gpslk{position:fixed;inset:0;z-index:61;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;place-content:center;gap:12px;text-align:center;font-weight:600}
 .deprt{flex:1 1 100%}
-.deprt .gpsmap{max-width:320px}
+.deprt .mapa{max-width:420px}
+/* mapa del GPS (src/mapa.js). En oscuro los cuadros se invierten para no deslumbrar */
+:root{--mapf:invert(1) hue-rotate(180deg) brightness(1.3) contrast(.85)}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--mapf:none}}
+:root[data-theme="light"]{--mapf:none}
+.mapa{position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--line);background:color-mix(in srgb,var(--ok) 6%,var(--surface));isolation:isolate}
+.mapa.fijo{aspect-ratio:320/190}
+.mapa.vivo{height:clamp(230px,40vh,420px);touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.mapw,.mapt,.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapt{filter:var(--mapf)}
+.mapt img{position:absolute;left:0;top:0;width:256px;height:256px;max-width:none;pointer-events:none}
+.mapa svg{pointer-events:none}
+.mapver{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;border-radius:inherit}
+.mapver:focus-visible{outline:3px solid var(--pri);outline-offset:-3px}
+.mapcr{position:absolute;right:0;bottom:0;padding:3px 7px;font-size:.7rem;line-height:1.3;color:#1B2329;background:rgba(255,255,255,.86);border-top-left-radius:8px;text-decoration:none}
+.mapb{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.mapb button,.mapc{appearance:none;border:1px solid var(--line2);border-radius:12px;background:var(--surface);color:var(--fg);min-width:44px;min-height:44px;font:600 1.3rem/1 var(--body);box-shadow:0 2px 8px rgba(0,0,0,.2);cursor:pointer}
+.mapc{position:absolute;left:8px;bottom:8px;padding:0 14px;font-size:.9rem}
+.mapmsg{position:absolute;inset:0;margin:0;display:grid;place-items:center;text-align:center;padding:16px;color:var(--muted)}
+.mapmsg.abajo{inset:8px 60px auto 8px;padding:8px 10px;border-radius:10px;background:var(--surface);color:var(--fg);text-align:left}
+.mapb[hidden],.mapc[hidden],.mapmsg[hidden],.mapcr[hidden]{display:none}
+.mapsn{justify-self:start}
+.mapg{position:fixed;inset:0;z-index:62;background:var(--bg);display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:max(10px,env(safe-area-inset-top,0px)) 14px max(14px,env(safe-area-inset-bottom,0px))}
+.mapg .mapa.vivo{height:100%}
 /* tarjeta Deportes en Hoy, rediseño 21 dic 2026: encabezado con engrane, mosaicos que se deslizan (un toque = anotado) y, para correr/caminar/bici, "Con GPS" o "Ya lo hice" */
 .deph{display:flex;align-items:center;gap:10px;min-height:36px}
 .deph h3{font-size:1.05rem;margin:0}
