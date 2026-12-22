@@ -27,11 +27,20 @@ assert NUBE_TS=='' or (NUBE_URL and re.fullmatch(r'[0-9]x[0-9A-Za-z_-]{20,}',NUB
 TS_HOST=' https://challenges.cloudflare.com' if NUBE_TS else ''
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
+<<<<<<< HEAD
 import datetime
 APPV=datetime.date.today().strftime('%Y.%m.%d')+'-'+hashlib.sha1(js.encode()).hexdigest()[:6]
 js=js.replace('var APPV="dev";','var APPV="'+APPV+'";')
+=======
+>>>>>>> origin/main
 data=json.load(open(base+'src/data.json',encoding='utf-8'))
 dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
+# versión = fecha + huella de todo el código. Si el código no cambió se conserva la fecha que ya tenía index.html:
+# así armar la app otro día (p. ej. la revisión automática) da exactamente el mismo archivo
+import datetime
+_h=hashlib.sha1('\0'.join([t,css,js,dj]).encode()).hexdigest()[:6]
+_old=re.search(r'var APPV="(\d{4}\.\d\d\.\d\d)-'+_h+'";',open(out+'index.html',encoding='utf-8').read()) if os.path.exists(out+'index.html') else None
+js=js.replace('var APPV="dev";','var APPV="'+(_old.group(1) if _old else datetime.date.today().strftime('%Y.%m.%d'))+'-'+_h+'";')
 body=t.replace('/*CSS*/',css).replace('/*APP*/',js).replace('/*DATA*/',dj)
 ver=hashlib.sha1(body.encode()).hexdigest()[:10]
 head='''<!doctype html>
