@@ -34,27 +34,27 @@ function eqTodos(){return {
   ll0:["Plancha de lado",2,"Rodilla de abajo doblada en el piso. Mitad del tiempo de cada lado.",0,"pre","fbvtpx",0,["hom","cod"],0],
   ll1:["Plancha de lado con cadera",3,"Piernas estiradas. Baja y sube la cadera. Mitad de cada lado.",0,"pre","fbvtpx",1,["hom","cod"],0],
   ll2:["Plancha de lado, pierna arriba",3,"Sube y baja la pierna de arriba. Mitad de cada lado.",0,"pre","fbvtpx",2,["hom","cod"],0],
-  nor:["Nórdico de isquios",3,"De rodillas y con los pies detenidos, déjate caer al frente lo más lento que puedas. Empieza con 3 a 5 y sube hasta 12.",0,"pre","fbv",0,["rod"],0],
+  nor:["Nórdico de isquios",3,"De rodillas y con los pies sujetos, déjate caer al frente lo más lento que puedas. Empieza con 3 a 5 y sube hasta 12.",0,"pre","fbv",0,["rod"],0],
   pue:["Puente a una pierna",2,"Boca arriba, sube la cadera con un pie en el piso. Mitad de cada lado.",0,"pre","fbvtpx",0,[],0],
-  cop:["Aductor de Copenhague",3,"De lado, con la pierna de arriba en una banca o detenida por alguien. Sube la cadera. Mitad de cada lado.",0,"pre","f",1,["rod","hom","cod"],0],
+  cop:["Aductor de Copenhague",3,"De lado, con la pierna de arriba en una banca o sostenida por alguien. Sube la cadera. Mitad de cada lado.",0,"pre","f",1,["rod","hom","cod"],0],
   esc:["Plancha juntando omóplatos",2,"En plancha con manos, junta y separa los omóplatos sin doblar los codos.",0,"pre","vtp",0,["hom","mun"],0],
   eq0:["Equilibrio en un pie",1,"Rodilla un poco doblada, balón en las manos. Mitad con cada pie.",0,"pre","fbv",0,[],0],
   eq1:["Equilibrio lanzando el balón",2,"En un pie, lanza el balón a la pared o a alguien. Mitad con cada pie.",0,"pre","fbv",1,[],0],
   eq2:["Equilibrio y balón al piso",2,"En un pie, lleva el balón al piso y arriba de la cabeza. Mitad con cada pie.",0,"pre","fbv",2,["lum"],0],
   se0:["Sentadilla y puntas",2,"Baja como en una silla y al subir párate de puntas. Rodillas en línea con los pies.",0,"pre","fbvtpx",0,["rod"],0],
   se1:["Desplantes caminando",3,"Pasos largos y lentos. La rodilla no se va hacia adentro.",0,"pre","fbvtpx",1,["rod"],0],
-  se2:["Sentadilla a una pierna",3,"Baja poco y con control. Detente de algo si hace falta. Mitad de cada lado.",0,"pre","fbvtpx",2,["rod"],0],
+  se2:["Sentadilla a una pierna",3,"Baja poco y con control. Sujétate de algo si hace falta. Mitad de cada lado.",0,"pre","fbvtpx",2,["rod"],0],
   sa0:["Saltos arriba",3,"Salta y cae suave, en los dos pies y con las rodillas dobladas.",0,"pre","fbvtp",0,["rod"],0],
-  sa1:["Saltos de lado",3,"De un pie al otro. Cae suave y detente un segundo.",0,"pre","fbvtp",1,["rod"],0],
+  sa1:["Saltos de lado",3,"De un pie al otro. Cae suave y aguanta un segundo.",0,"pre","fbvtp",1,["rod"],0],
   sa2:["Saltos en cruz",4,"Adelante, atrás y a los lados, rápido y con caída suave.",0,"pre","fbvtp",2,["rod"],0],
-  cai:["Saltar y caer en un pie",3,"Salta, cae en un pie y quédate quieto 2 segundos. Cambia de pie.",0,"pre","bv",1,["rod"],0],
+  cai:["Saltar y caer en un pie",3,"Salta, cae en un pie y aguanta 2 segundos. Cambia de pie.",0,"pre","bv",1,["rod"],0],
   tcu:["Carrera a tres cuartos",3,"Rápido, sin llegar a tu máximo. Regresa caminando.",0,"rap","fbvtp",0,[],0],
   zan:["Zancadas saltadas",4,"Pasos largos con salto, sube la rodilla. Regresa trotando.",0,"rap","fbv",0,["rod"],0],
   cor:["Correr y cambiar de dirección",4,"Corre unos pasos, planta el pie y cambia. La rodilla va sobre el pie.",0,"rap","fbvtp",0,["rod"],0],
   des:["Descanso",0,"Respira y prepárate para lo que sigue.",0,"","fbvtpx",0,[],0],
   piv:["Cambios de pie sobre el balón",2,"Toca el balón con la suela, un pie y luego el otro, cada vez más rápido.",0,"bal","f",0,[],0],
   con:["Conducir en zigzag",2,"Lleva el balón entre conos o botellas, con los dos pies y por dentro y fuera.",0,"bal","f",0,[],0],
-  dom:["Dominadas",2,"Que no caiga. Si te cuesta, deja un bote entre toques.",0,"bal","f",0,[],0],
+  dom:["Dominar el balón",2,"Que no caiga. Si te cuesta, deja un bote entre toques.",0,"bal","f",0,[],0],
   par:["Pases contra la pared",2,"Pasa, controla y vuelve a pasar. Cambia de pie cada 10.",0,"bal","f",0,[],0],
   giro:["Control y giro",2,"Recibe de la pared, gira con el primer toque y sal conduciendo.",0,"bal","f",1,[],0],
   tir:["Tiros a portería",3,"Coloca antes que fuerte. Usa los dos pies.",0,"bal","f",0,[],0],
@@ -74,7 +74,7 @@ function eqTodos(){return {
   rem:["Pasos y brazo de remate",3,"Los tres pasos, salto y brazo, con o sin balón.",0,"bal","v",1,["hom","rod"],0],
   blo:["Pasos y salto de bloqueo",3,"De lado junto a la red, salta con las manos arriba. Cae en los dos pies.",0,"bal","v",1,["rod","hom"],0],
   dev:["Defensa baja",3,"Muévete a los lados y toca el piso con las dos manos.",0,"bal","v",0,["rod","lum"],0],
-  aut:["Pase para ti",2,"Antebrazos hacia arriba, luego dedos, sin que caiga.",0,"bal","v",0,[],0],
+  aut:["Autopase",2,"Antebrazos hacia arriba, luego dedos, sin que caiga.",0,"bal","v",0,[],0],
   pel:["Peloteo en pareja",2,"Antebrazos, dedos y ataque suave, en orden.",0,"bal","v",0,[],1],
   rec:["Recibir saque",3,"Uno saca y el otro recibe hacia un punto fijo.",0,"bal","v",0,[],1],
   /* tenis (t) y pádel (p) */
@@ -170,7 +170,7 @@ function eqNv(k){return k==="box"?["Nunca he entrenado o casi nada","Entreno alg
 function eqFo(k){return {tod:"De todo",tec:k==="box"?"Técnica":eqRq(k)?"Golpes":"Técnica con balón",fis:k==="box"?"Rounds fuertes":"Condición física"};}
 function eqCo(k){return k==="box"?{s:"Sin equipo",c:"Con costal",e:"Con costal y alguien más"}:{s:"Por mi cuenta",e:"Con más gente"};}
 function eqEvi(k){return {fut:'El calentamiento sigue la estructura del FIFA 11+, que bajó 39 % las lesiones en fútbol (Thorborg 2017).',bas:'El calentamiento sigue la estructura del FIFA 11+. En básquet, uno parecido se asoció con 36 % menos lesiones de tobillo y rodilla en jóvenes (Emery 2022).',vol:'El calentamiento sigue la estructura del FIFA 11+. En voleibol recreativo, uno parecido mostró una tendencia a menos lesiones agudas, pero no bajó las de sobreuso (Gouttebarge 2020).'}[k]||
-  (k==="box"?'Los rounds de 2 min con 1 de pausa siguen un estudio de 12 semanas donde el grupo de box mejoró su capacidad aeróbica y su presión, pero eran solo 12 personas y contra caminar no hubo diferencia clara (Cheema 2015). No pongo sparring: una hora después de tres rounds, peleadores amateurs tuvieron más errores de memoria (Di Virgilio 2019). Cuántos rounds haces, los ejercicios y su orden son elecciones prácticas.':
+  (k==="box"?'Los rounds de 2 min con 1 de pausa siguen un estudio de 12 semanas donde el grupo de box mejoró su capacidad aeróbica y su presión, pero eran solo 12 personas y contra caminar no hubo diferencia clara (Cheema 2015). No incluye sparring: una hora después de tres rounds, peleadores amateurs tuvieron más errores de memoria (Di Virgilio 2019). Cuántos rounds haces, los ejercicios y su orden son elecciones prácticas.':
   'No hay prueba de que un calentamiento evite lesiones en '+(k==="ten"?'tenis: un programa hecho por cuenta propia no las bajó en 579 adultos (TennisReady).':'pádel. Lo que más se lesiona es el codo (Dahmen 2023).')+' La liga para el hombro viene de un programa que bajó 28 % los problemas de hombro en balonmano (Andersson 2017). Los intervalos de 30 s mejoraron la condición en deportes de raqueta, con pocos estudios y casi todos en jóvenes. Los golpes, su orden y sus minutos son elecciones prácticas.');}
 var EQD={},EQAP=false;
 function eqOn(){var P=depPlan();return ["fut","bas","vol","ten","pad","box"].some(function(k){return !!P[k];});}
@@ -201,7 +201,7 @@ function eqHTML(k){var c=eqCfg(k),nom=depNom(k).toLowerCase(),A=function(a){retu
   h+='<div class="card">'+serLista(k,S)+'</div>'+eqAjHTML(c);
   var z=coZonas(["rod","hom","lum","cod","mun"]),N={rod:"la rodilla",hom:"el hombro",lum:"la espalda baja",cod:"el codo",mun:"la muñeca"};
   h+=more("eqseg","Antes de empezar",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return N[x];}).join(" y ")+'. '+(c.mia?'':'Quité los ejercicios que más la cargan, pero ')+(c.mia?'P':'p')+'regúntale a tu médico o fisioterapeuta antes de volver a '+(k==="box"?"entrenar":"jugar")+'. ':'')+'Los ejercicios de fuerza se hacen bien antes que rápido: sube de nivel cuando te salgan sin perder la postura. Si algo duele, déjalo. '+(k==="box"?"Para el costal y las manoplas usa vendas y guantes, y empieza sin buscar fuerza. ":"")+'Si te golpeas la cabeza y te sientes raro, no sigas y busca ayuda médica.</p>')+
-    more("eqev","De dónde sale esta práctica",'<p class="small muted">'+eqEvi(k)+(eqRq(k)||k==="box"?'':' Los programas con nórdico de isquios bajan a la mitad las lesiones de ese músculo (van Dyk 2019). El juego reducido y las carreras cortas mejoran parecido, con pocos estudios (Clemente 2021). El calentamiento original dura unos 20 min; aquí lo acorté. Los ejercicios con balón, su orden y sus minutos son elecciones prácticas.')+'</p>');
+    more("eqev","De dónde sale esta práctica",'<p class="small muted">'+eqEvi(k)+(eqRq(k)||k==="box"?'':' Los programas con nórdico de isquios bajan a la mitad las lesiones de ese músculo (van Dyk 2019). El juego reducido y las carreras cortas mejoran parecido, con pocos estudios (Clemente 2021). El calentamiento original dura unos 20 min; aquí va más corto. Los ejercicios con balón, su orden y sus minutos son elecciones prácticas.')+'</p>');
   return h;}
 function eqFinHTML(k,r){var T=serTipos(k),N=[],V={};
   (r.tr||[]).forEach(function(x){if(x[0]==="des")return;if(!V[x[0]])N.push(V[x[0]]=[x[0],0,0]);V[x[0]][1]+=x[1];V[x[0]][2]++;});
@@ -228,7 +228,7 @@ function eqEdita(k){var c=eqCfg(k),D={};if(c.mia)D=c.mia;else if(c.nv!=null&&!c.
     if(a==="ya"){var r=coReg(d,k);r.m=serMin(k,eqSes(k,d));r.ti="ent";coPon(d,r,k);if(typeof sfx==="function")sfx("ejercicio");toast(k==="box"?"Entreno guardado.":"Práctica guardada.");}
     if(a==="borrar"){if(b.dataset.seg!=="1"){b.dataset.seg="1";b.textContent="Toca otra vez para borrarla";return;}coPon(d,{m:0},k);}
     if(a==="noemb")coSet(function(p){delete p.emb;},k);
-    if(a==="app"){if(!EQAP&&!eqCfg(k).arm){EQAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}EQAP=false;coSet(function(p){delete p.mia;delete p.arm;},k);}
+    if(a==="app"){if(!EQAP&&!eqCfg(k).arm){EQAP=true;b.textContent="¿Seguro? Se borran las sesiones que armaste. Toca otra vez";return;}EQAP=false;coSet(function(p){delete p.mia;delete p.arm;},k);}
     re();});
   v.addEventListener("change",function(e){var t=e.target,k=t.dataset.eqm,x=t.closest("[data-eqx]"),r;
     if(k){r=coReg(eqDia(k),k);r.m=+t.value;coPon(eqDia(k),r,k);renderEntreno();return;}

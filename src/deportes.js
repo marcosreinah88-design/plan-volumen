@@ -77,7 +77,7 @@ function depHoyPlan(d){var P=depPlan(),k=KEYS[d.getDay()];return Object.keys(P).
 function depItems(d){return depHoyPlan(d).filter(function(x){return x.h;}).map(function(x){var s=mins(x.h);return {type:"dep",k:x.k,s:s,e:s+x.min,a:hm(s),min:x.min};});}
 function depHecho(d,k){var dd=sget(dk(d));return !!(dd&&dd.dp&&depM(dd.dp[k])>0);}
 function depTlHTML(d,x,gone){var ok=depHecho(d,x.k),e=depDe(x.k);
-  return '<div class="ti'+(ok?' done':'')+(gone?' past':'')+'" style="--ic:var(--ok)"><div class="tm">'+x.a+'<small>'+depMinTx(x.min)+'</small></div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>'+(e?e[2]+' ':'')+esc(depNom(x.k))+'</b><p>'+(ok?'Hecho':'Cuando termines, palomea en Deportes, abajo.')+'</p></div></div></div>';}
+  return '<div class="ti'+(ok?' done':'')+(gone?' past':'')+'" style="--ic:var(--ok)"><div class="tm">'+x.a+'<small>'+depMinTx(x.min)+'</small></div><div class="rail"><span class="dot"></span></div><div class="bd"><div class="mini"><b>'+(e?e[2]+' ':'')+esc(depNom(x.k))+'</b><p>'+(ok?'Hecho':'Cuando termines, márcalo en Deportes, abajo.')+'</p></div></div></div>';}
 function depNom(k){var x=depDe(k);return x?x[1]:"Deporte";}
 /* todos los días con deportes: {iso: {deporte: sesión}} */
 function depTodos(){if(typeof collectDays==="function")collectDays();var o={};
@@ -170,7 +170,7 @@ var DZ=null;
 function depAbrir(){DZ={P:JSON.parse(JSON.stringify(depPlan()))};lbFrom=document.activeElement;depPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
 function depPinta(){var P=DZ.P,box=$("lbbox"),sc=box.scrollTop,L=DEPL();
   var h='<div class="h"><h3 id="lbt">Tus deportes</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    '<p class="small muted">'+(NOGYM?'Elige los que haces.':'Elige los que haces además del gym.')+' Si tienen días fijos, te los recuerdo en Hoy y los puedes palomear.</p>'+
+    '<p class="small muted">'+(NOGYM?'Elige los que haces.':'Elige los que haces además del gym.')+' Si tienen días fijos, te los recuerdo en Hoy y ahí los marcas.</p>'+
     '<div class="depgrid" role="group" aria-label="Deportes">'+L.map(function(x){return '<button type="button" class="dept1" data-dps="'+x[0]+'" aria-pressed="'+(!!P[x[0]])+'"><span aria-hidden="true">'+x[2]+'</span>'+esc(x[1])+'</button>';}).join("")+'</div>';
   var ks=L.map(function(x){return x[0];}).filter(function(k){return P[k];});
   if(ks.length>=8)h+='<p class="small muted">Puedes tener hasta 8.</p>';
@@ -179,7 +179,7 @@ function depPinta(){var P=DZ.P,box=$("lbbox"),sc=box.scrollTop,L=DEPL();
       '<div class="chips" role="group" aria-label="Días de '+esc(x[1])+'">'+DEP_DIAS.map(function(q){return '<button type="button" class="chip" data-dpd="'+k+'|'+q+'" aria-pressed="'+(p.d.indexOf(q)>=0)+'">'+DEP_COR[q]+'</button>';}).join("")+'</div>'+
       '<div class="vacf"><label><span>Cuánto dura</span><select data-dpmin="'+k+'">'+DEP_MIN.concat(DEP_MIN.indexOf(p.min)<0?[p.min]:[]).sort(function(a,b){return a-b;}).map(function(m){return '<option value="'+m+'"'+(m===p.min?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select></label>'+
       '<label><span>Hora (opcional)</span><input type="time" data-dph="'+k+'" value="'+esc(p.h)+'"></label></div>'+
-      (p.h&&!p.d.length?'<p class="small muted">Para que salga en Tu día, elige al menos un día.</p>':'')+'</section>';});
+      (p.h&&!p.d.length?'<p class="small muted">Para que salga en «Tu día», elige al menos un día.</p>':'')+'</section>';});
   h+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn pri" data-dpg="save">Guardar</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>';
   box.innerHTML=h;box.scrollTop=sc;}
 function depGuarda(){var C=JSON.parse(JSON.stringify(sget("cfg")||{})),P=depSanPlan(DZ.P)||{};if(Object.keys(P).length)C.dep=P;else delete C.dep;sput("cfg",C);

@@ -29,12 +29,12 @@ function cjAbrir(id){var e=CJX[id];if(!e)return;var L=cjOpciones(id);lbFrom=docu
     '<p class="small">¿No te gusta o no te sale <b>'+esc(e.n)+'</b>? Elige otro que trabaja lo mismo con tu equipo.</p>'+
     (L.length?'<div class="cjops">'+L.map(function(x){var im={img:x.im||[],fx:x.fx};return '<button type="button" class="cjop" data-cjold="'+id+'" data-cjnew="'+x.id+'"><img src="'+exImg(im,0)+'" alt=""><span><b>'+esc(x.n)+'</b><small>'+(x.pt===e.pt?'Mismo movimiento':'Otro movimiento, mismo músculo')+'</small></span></button>';}).join("")+'</div>'+
       '<p class="small muted">El nuevo empieza con un peso cómodo. El historial del anterior se queda guardado.</p>'
-    :'<p class="small muted">No hay otro con tu equipo y tus zonas con molestia. Prueba con menos peso o pide que te revisen la técnica.</p>');
+    :'<p class="small muted">No encontré otro con tu equipo que cuide las zonas que te molestan. Prueba con menos peso o pide que te revisen la técnica.</p>');
   $("lb").hidden=false;$("lbbox").querySelector("[data-close]").focus();}
 function cjCambia(id,nid,libre){var n=CJX[nid];if(!n||(!libre&&cjOpciones(id).indexOf(n)<0)||nid===id)return;
   var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.RUT||!p.RUT.dias)return;
   function rep(e){if(!e||e.id!==id)return e;var s=(String(e.sr||"").split("×")[0]||"3").trim();
-    return {id:n.id,n:n.n,sr:s+" × "+n.sr.split("×")[1].trim(),rest:n.t==="b"?"2–3 min":"90 s",note:GR_RIR,img:(n.im||[]).slice(),fx:n.fx||""};}
+    return {id:n.id,n:n.n,sr:s+" × "+n.sr.split("×")[1].trim(),rest:n.t==="b"?"2–3 min":"90 s",note:"",img:(n.im||[]).slice(),fx:n.fx||""};}
   Object.keys(p.RUT.dias).forEach(function(k){var d=p.RUT.dias[k];if(d&&Array.isArray(d.ex))d.ex=d.ex.map(rep);});
   if(Array.isArray(p.RUT.sup))p.RUT.sup=p.RUT.sup.map(rep);
   var no=Array.isArray(p.RUT.no)?p.RUT.no.slice():[];if(no.indexOf(id)<0)no.push(id);p.RUT.no=no;
@@ -69,7 +69,7 @@ function swYa(k){var ya={};((WG()[k]&&WG()[k].ex)||[]).forEach(function(x){var b
 function swEq(){return cjOn()?cjEq():EJEQ.gym.slice();}
 /* músculos del grupo; si el músculo principal no está en GR_MUS (p. ej. aductores), solo ese músculo */
 function swMus(src){var g=cjGrupo(src);return g?GR_MUS[g]:src.m.slice(0,1);}
-function swGn(src){var g=cjGrupo(src);if(g)return g.toLowerCase();var m=src.m[0];return typeof MUSN!=="undefined"&&MUSN[m]?String(MUSN[m]).toLowerCase():"";}
+function swGn(src){var g=cjGrupo(src);if(g)return (typeof musGrTx==="function"?musGrTx(g):g).toLowerCase();var m=src.m[0];return typeof FZMN!=="undefined"&&FZMN[m]?FZMN[m]:"";}
 function swCands(e,k){var src=swSrc(e);if(!src||!src.m||!src.m.length)return [];var M=swMus(src);
   var ya=swYa(k),on=cjOn(),eq=swEq(),z=on?cjZonas():[],no=on?cjNo():[],nv=on?(PF.BV&&PF.BV.r?PF.BV.r.nivel:0):2;nv=[0,1,2].indexOf(nv)>=0?nv:0;ya[src.id]=1;
   var c=EJX.filter(function(x){return !ya[x.id]&&no.indexOf(x.id)<0&&ejPuede(x,eq)&&(nv===2||x.nv===1)&&

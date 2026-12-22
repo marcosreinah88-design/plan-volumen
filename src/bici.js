@@ -103,7 +103,7 @@ function biAjHTML(c,sem){
     '<span class="eyebrow">Dónde</span><div class="chips">'+Object.keys(BILU).map(function(k){return biChip("lu",k,BILU[k],c.lu===k);}).join("")+'</div>'+
     (c.nv===0?'':'<span class="eyebrow">Qué buscas</span><div class="chips">'+Object.keys(BIFO).map(function(k){return biChip("fo",k,BIFO[k],c.fo===k);}).join("")+'</div>'+(c.fo==="mej"&&c.d.length<2?'<p class="small muted">Con un solo día todo va suave. Con 2 o más, uno es fuerte.</p>':''))+
     '<span class="eyebrow">Minutos</span><div class="chips">'+[30,45,60,90,120].map(function(m){return biChip("min",m,m,c.min===m);}).join("")+'</div>'+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-dep="abrir">Cambiar días y hora</button>'+(sem>0?'<button type="button" class="btn ghost sm" data-bi="menos">Repetir la semana pasada</button>':'')+(c.nv!==0||sem<7?'<button type="button" class="btn ghost sm" data-bi="mas">Saltar a la siguiente</button>':'')+'</div></div>');}
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost sm" data-dep="abrir">Cambiar días y hora</button>'+(sem>0?'<button type="button" class="btn ghost sm" data-bi="menos">Repetir la semana pasada</button>':'')+(c.nv!==0||sem<7?'<button type="button" class="btn ghost sm" data-bi="mas">Pasar a la siguiente semana</button>':'')+'</div></div>');}
 function biPonSem(p,s){p.ini=iso(mondayOf(TODAY));p.s0=p.nv===0?Math.max(0,Math.min(7,s)):((s%4)+4)%4;}
 function biPonMia(p,D){coPonMia(p,D,"bic");}
 function biEdita(){var c=biCfg(),D={};if(c.mia)D=c.mia;else if(c.nv!=null&&!c.arm)c.d.forEach(function(q,i){D[q]=biGen(c,c.d.length,i);});
@@ -121,7 +121,7 @@ function biEdita(){var c=biCfg(),D={};if(c.mia)D=c.mia;else if(c.nv!=null&&!c.ar
     if(a==="borrar"){if(b.dataset.seg!=="1"){b.dataset.seg="1";b.textContent="Toca otra vez para borrarla";return;}coPon(d,{m:0},"bic");}
     if(a==="noemb")coSet(function(p){delete p.emb;},"bic");
     if(a==="menos"||a==="mas"){var s=biSem(biCfg())+(a==="mas"?1:-1);coSet(function(p){biPonSem(p,s);},"bic");}
-    if(a==="app"){if(!BIAP&&!biCfg().arm){BIAP=true;b.textContent="¿Seguro? Se borra la tuya. Toca otra vez";return;}BIAP=false;coSet(function(p){delete p.mia;delete p.arm;},"bic");}
+    if(a==="app"){if(!BIAP&&!biCfg().arm){BIAP=true;b.textContent="¿Seguro? Se borran las sesiones que armaste. Toca otra vez";return;}BIAP=false;coSet(function(p){delete p.mia;delete p.arm;},"bic");}
     re();});
   v.addEventListener("change",function(e){var f=e.target.dataset.bif;if(!f)return;var d=biDia(),r=coReg(d,"bic"),n=f==="km"?parseFloat(String(e.target.value).replace(",",".")):+e.target.value;
     if(e.target.value===""||!isFinite(n))delete r[f];else r[f]=n;if(!r.m)r.m=coReg(d,"bic").m;coPon(d,r,"bic");renderEntreno();});

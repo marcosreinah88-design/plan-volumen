@@ -49,7 +49,7 @@ function gpsMira(){if(GPS.w!=null||!gpsOn())return;
   GPS.w=navigator.geolocation.watchPosition(function(p){var c=p.coords;GPS.acc=c.accuracy;GPS.err="";
       var st=GPS.st;if(st&&!st.pausa&&!st.fin){var r=gpsPaso(st,[c.latitude,c.longitude,p.timestamp||Date.now(),c.accuracy]);if(r==="ok"||r==="nuevo")gpsGuardaCur();}
       gpsPinta();},
-    function(e){GPS.err=e&&e.code===1?"No tengo permiso para tu ubicación. En el iPhone: Ajustes → Privacidad → Localización → Safari (o la app), y elige Mientras se usa.":"No encuentro la señal del GPS. Sal a un lugar abierto.";gpsPinta();},
+    function(e){GPS.err=e&&e.code===1?"No tengo permiso para tu ubicación. En los Ajustes del iPhone: Privacidad y seguridad › Localización › Safari (o la app), y elige «Mientras se usa».":"No encuentro la señal del GPS. Sal a un lugar abierto.";gpsPinta();},
     {enableHighAccuracy:true,maximumAge:0,timeout:20000});}
 function gpsDeja(){if(GPS.w!=null&&gpsOn())navigator.geolocation.clearWatch(GPS.w);GPS.w=null;}
 /* plan = sesión de correr.js {t,b,top km de hoy,ng 1 = sin GPS: caminadora o alberca}; una grabación en curso gana */
@@ -79,8 +79,8 @@ function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;var st=GPS.st,
   var sen=GPS.err?'<p class="gpserr">'+esc(GPS.err)+'</p>':GPS.acc==null?'<p class="small muted">Buscando el GPS…</p>':'<p class="small '+(GPS.acc<=35?'ok':'muted')+'">GPS '+(GPS.acc<=15?'muy bien':GPS.acc<=35?'bien':'débil, espera un poco')+' (±'+Math.round(GPS.acc)+' m)</p>';
   var nums='<div class="gpsn"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+(Math.round(km*100)/100).toFixed(2)+'</b><span>km</span></div><div><b>'+(st?gpsRitmo(st):'—')+'</b><span>'+(k==="bic"?'velocidad':'ritmo promedio')+'</span></div></div>';
   if(st&&st.ng||!st&&gpsNg()){sen='<p class="small muted">En '+(k==="bic"?'bici fija':'caminadora')+': solo reloj. Los kilómetros los pones al terminar.</p>';nums='<div class="gpsn uno"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div></div>';
-    if(k==="nat"){sen='<p class="small muted">Deja el teléfono en la orilla, donde no se moje.</p>';if(st&&st.g)nums='<div class="gpsn dos"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+depNum(gpsMts(st.g))+'</b><span>metros</span></div></div>';}
-    else if(gpsSolo(k))sen='<p class="small muted">Deja el teléfono donde lo oigas: suena y dice cada cambio.</p>';}
+    if(k==="nat"){sen='<p class="small muted">Deja el celular en la orilla, donde no se moje.</p>';if(st&&st.g)nums='<div class="gpsn dos"><div><b>'+gpsHMS(ms)+'</b><span>tiempo</span></div><div><b>'+depNum(gpsMts(st.g))+'</b><span>metros</span></div></div>';}
+    else if(gpsSolo(k))sen='<p class="small muted">Deja el celular donde lo oigas: suena y dice cada cambio.</p>';}
   if(soloNum){var n=v.querySelector(".gpsn"),gu=v.querySelector(".sergu");if(n){n.outerHTML=nums;if(gu&&st&&st.g)gu.outerHTML=gpsGuiaHTML(st);return;}}
   var rt=st?gpsSimpl(st.pts,300):[];
   var h='<div class="gpsh"><b>'+(x?x[2]+' ':'')+(st||gpsNg()?esc(x[1]):'GPS')+'</b><button type="button" class="x" data-gps="cerrar" aria-label="Cerrar">'+ic("x")+'</button></div>';
@@ -119,6 +119,6 @@ function gpsTira(){if(!GPS.del){GPS.del=true;gpsPinta();return;}GPS.st=null;gpsG
   var hold=null;document.addEventListener("pointerdown",function(e){var b=e.target.closest&&e.target.closest('[data-gps="desbloq"]');if(!b)return;hold=setTimeout(function(){GPS.bloq=false;gpsPinta();},1000);});
   ["pointerup","pointercancel","pointerleave"].forEach(function(t){document.addEventListener(t,function(){clearTimeout(hold);});});
   document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible"&&GPS.st&&!GPS.st.pausa){gpsWake();gpsGuia();gpsPinta();}});
-  if(gpsLee())setTimeout(function(){if(typeof toast==="function")toast("Tienes una grabación de GPS en curso: ábrela en Hoy → Deportes");},1500);
+  if(gpsLee())setTimeout(function(){if(typeof toast==="function")toast("Tienes una grabación de GPS en curso: ábrela en Hoy › Deportes");},1500);
 })();
 if(typeof module!=="undefined")module.exports={gpsDist:gpsDist,gpsPaso:gpsPaso,gpsSimpl:gpsSimpl,gpsSanRt:gpsSanRt,gpsSVG:gpsSVG,gpsHMS:gpsHMS,GPS_MAXV:GPS_MAXV};

@@ -51,7 +51,7 @@ function revisa(o){
       if(o.embarazo){var np=comidas.filter(function(x){return x.pes;}).length;
         ok(i===0?np===0:np<=1&&!(m.des&&m.des.pes)&&!(m.pre&&m.pre.pes),tag+": embarazo con pescado de más");
         ok(comidas.every(function(x){return !PL[x.id].crudo;}),tag+": embarazo con algo crudo");}
-      if(Math.abs(m.tot.k-r.kcal)/r.kcal>D.GDI_TOL){fueraTol++;ok(r.notas.some(function(x){return /±5 %/.test(x);}),tag+": fuera de ±5 % sin aviso");}
+      if(Math.abs(m.tot.k-r.kcal)/r.kcal>D.GDI_TOL){fueraTol++;ok(r.notas.some(function(x){return /más de 5 % de tu meta de calorías/.test(x);}),tag+": fuera de ±5 % sin aviso");}
       if(m.tot.p<r.p*0.9)ok(r.notas.some(function(x){return /proteína/.test(x);}),tag+": proteína baja sin aviso");
       ok(PL[m.com.id].c!=="cen"&&PL[m.cen.id].c!=="com",tag+": comida y cena cruzadas");
       ok(!usados[m.com.id]&&!usados[m.cen.id]&&m.com.id!==m.cen.id,tag+": se repite comida o cena entre menús");

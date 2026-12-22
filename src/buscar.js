@@ -31,7 +31,7 @@ function busL(){
     {t:"Vacaciones",s:"Fechas en que cambia tu horario",w:G,k:"fechas viaje universidad escuela regresar clases descanso",ic:"gear",aj:"General",sel:"#vacI"},
     {t:"Tu plan",s:"Calorías, proteína y bloque actual",w:G,k:"calorias kcal proteina meta dieta bloque semana",ic:"gear",aj:"General",card:"Tu plan"},
     {t:"Horario del gym",s:"Qué entrenas cada día",w:G,k:"gym entrenar entreno dias rutina hora",ic:"gear",aj:"General",sel:'[data-mk="ajgym"]'}];
-  if(pend)L.push({t:"Terminar de configurar",s:"Las preguntas que te faltan",w:G,k:"preguntas bienvenida configurar plan pendiente",ic:"gear",aj:"General",sel:"[data-bvsig]"});
+  if(pend)L.push({t:"Terminar de configurar",s:"Las preguntas que te faltan para tu plan",w:G,k:"preguntas bienvenida configurar plan pendiente",ic:"gear",aj:"General",sel:"[data-bvsig]"});
   else if(bv)L.push({t:"Actualizar mi plan",s:"Rehacer tu rutina y tu dieta",w:G,k:"rehacer cambiar rutina dieta plan nuevo preguntas otra vez",ic:"gear",aj:"General",sel:"[data-bvre]"});
   if(pwa){
     L.push({t:"Avisos",s:"Activar, apagar o mandar uno de prueba",w:A,k:"notificaciones notificacion recordatorios alarmas activar apagar prueba no me llegan",ic:"bell",aj:"Avisos",card:"Avisos"});
@@ -62,7 +62,7 @@ function busPinta(){var r=$("busr"),g=$("masgr"),x=document.querySelector(".busx
   BUSR=busFind(busL(),BUS.q);
   r.innerHTML=BUSR.length?'<div class="card masl busl">'+BUSR.map(function(o,i){
       return '<button type="button" class="masi" data-bus="'+i+'"><span class="mic">'+ic(o.ic)+'</span><span class="mtx"><b>'+esc(o.t)+'</b><small>'+esc(o.w)+'</small></span><span class="chv" aria-hidden="true">›</span></button>';}).join("")+'</div>':
-    '<p class="small muted busno">No encontré «'+esc(BUS.q.trim())+'». Prueba con otra palabra, como “sonidos”, “tema” o “avisos”.</p>';}
+    '<p class="small muted busno">No encontré «'+esc(BUS.q.trim())+'». Prueba con otra palabra, como «sonidos», «tema» o «avisos».</p>';}
 /* llegar al ajuste: abre los plegables que lo tapan, baja hasta él y lo resalta */
 function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
   if(o.sel)el=V.querySelector(o.sel);

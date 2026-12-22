@@ -22,15 +22,15 @@
   };
   var ORDER=["des","col","com","pre","cen"];
   ORDER.forEach(function(k){var t=T[k];t.l=0;t.h=0;t.eq.forEach(function(e){t.l+=G[e[0]].l*e[1];t.h+=G[e[0]].h*e[1];});});
-  function mac(t){return t.kcal+' kcal · '+t.p+' g P · '+t.h+' g HCO · '+t.l+' g LIP';}
+  function mac(t){return t.kcal+' kcal · '+t.p+' g P · '+t.h+' g HC · '+t.l+' g L';}
 
   /* opciones que no cambian entre menús */
   var DES_B={t:"Sin licuadora",d:"2 rebanadas de pan integral con 4 cditas de crema de cacahuate, 1 plátano en rodajas y 2 cditas de miel, más 2 tazas de leche (o 2 cajitas de 250 ml)."};
   var COL_B={t:"Tacos de atún para llevar",d:"2 tortillas de harina chicas con ½ lata de atún en agua (≈ 60 g), ½ taza de frijoles untados y salsa, más ½ plátano."};
   var PRE=[{t:"Sándwich de plátano y cacahuate",d:"2 rebanadas de pan integral, 2 cditas de crema de cacahuate, 1 plátano en rodajas y 2 cditas de miel."},
            {t:"Versión para llevar",d:"1 plátano, 14 cacahuates y 1 bolillo sin migajón con 2 cditas de mermelada."}];
-  var DOM={gym:"Descanso · día de batch",
-    com:{t:"Comida familiar",d:"Una palma grande de carne o pollo, 1½ tazas de arroz o 2 papas con 2 tortillas, frijoles y verduras cocidas. Pide sin aguacate."},
+  var DOM={gym:"Descanso · día de cocinar",
+    com:{t:"Comida familiar",d:"Una palma grande de carne o pollo, 1½ tazas de arroz (o 2 papas), 2 tortillas, frijoles y verduras cocidas. Pide sin aguacate."},
     cen:{t:"Porción de reserva o lo que sobre",d:"Una porción de reserva del congelador, o 75 g de pollo con 1 taza de arroz, 1 tortilla y verduras."}};
   var WED_BASE="Pasa al refri lo que se come el jueves. Cocina 1½ tazas de arroz crudo para jueves a sábado (o usa el congelado) y ";
 
@@ -38,18 +38,18 @@
   var MENUS=[
   {n:"Chili y caldo",short:"Chili con carne, caldo de pollo, pollo deshebrado",
    des:{t:"Licuado de plátano y cacahuate",d:"2 tazas de leche descremada o deslactosada light, 1 plátano, 40 g de avena (4 cdas copeteadas), 4 cditas de crema de cacahuate (20 g) y 2 cditas de miel. Licúa y llévatelo en termo si vas tarde."},
-   col:{t:"Enfrijoladas con queso panela",d:"2 tortillas de maíz pasadas por el comal con 2 cditas de aceite, bañadas en ½ taza de frijoles licuados con un poco de su caldo, rellenas o cubiertas con 80 g de queso panela en tiras, más ½ plátano o 1 manzana. Arma el tupper en la mañana con los frijoles del batch; 1–2 min en microondas.",tip:"Mismas porciones que el burrito: las 2 tortillas de maíz con aceite equivalen a la tortilla de harina grande, y el panela sustituye al pollo como origen animal (80 g = 2 AOA de bajo aporte de grasa, unos 4 g más de grasa en total). Sin refri, cómelas antes de 4 horas."},
+   col:{t:"Enfrijoladas con queso panela",d:"2 tortillas de maíz pasadas por el comal con 2 cditas de aceite, ½ taza de frijoles licuados con un poco de su caldo, 80 g de queso panela en tiras y ½ plátano o 1 manzana. Rellena las tortillas de queso y báñalas con el frijol. Calienta de 1 a 2 min en el microondas.",tip:"Mismas porciones que el burrito: las 2 tortillas de maíz con aceite equivalen a la tortilla de harina grande, y el panela sustituye al pollo como origen animal (80 g = 2 AOA de bajo aporte de grasa, unos 4 g más de grasa en total). Sin refri, cómelas antes de 4 horas."},
    days:{
     lun:{com:{t:"Caldo de pollo con frijoles de la olla",d:"1 plato hondo: 1 pierna con muslo sin piel (≈ 90 g de carne), 1 papa y 1 taza de zanahoria, calabacita y chayote. Aparte ½ taza de frijoles de la olla, ½ taza de arroz y 2 tortillas."},
          cen:{t:"Tacos de pollo deshebrado",d:"75 g de pollo en 5 tortillas de maíz, 1 taza de calabacita y cebolla salteadas en 2 cditas de aceite, salsa roja."}},
     mar:{com:{t:"Chili con carne con arroz",d:"1½ tazas de chili (≈ 90 g de res, ½ taza de frijol, jitomate, pimiento y cebolla), 1 taza de arroz y 2 tortillas. Aguanta bien en el tupper."},
-         cen:{t:"Pollo con papas de air fryer",d:"75 g de pollo deshebrado, 2 papas en gajos del batch, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
+         cen:{t:"Pollo con papas de air fryer",d:"75 g de pollo deshebrado, 2 papas en gajos ya cocinadas, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
     mie:{com:{t:"Caldo de pollo con frijoles de la olla",d:"La segunda porción del domingo: caldo con pierna, papa y verduras. Aparte ½ taza de frijoles, ½ taza de arroz y 2 tortillas."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
-    jue:{com:{t:"Papas rellenas de chili",d:"2 papas cocidas abiertas y cubiertas con 1½ tazas de chili, más 2 tortillas. Llévalo en termo de comida si puedes."},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+    jue:{com:{t:"Papas rellenas de chili",d:"2 papas cocidas, 1½ tazas de chili y 2 tortillas. Abre las papas y ponles el chili encima. Llévalo en termo de comida si puedes."},
          cen:{t:"Bowl de pollo y arroz",d:"1 taza de arroz, 75 g de pollo deshebrado, 1 taza de verduras congeladas salteadas en 2 cditas de aceite, salsa y 1 tortilla."}},
     vie:{com:{t:"Arroz con pollo a la sartén",d:"90 g de pechuga cruda en cubos, 1½ tazas de arroz ya cocido, 1 taza de verduras congeladas, 2 cditas de aceite y salsa de soya. Al lado ½ taza de frijoles. 15 minutos."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
     sab:{com:{t:"Chili con carne con arroz",d:"La porción congelada del domingo: 1½ tazas de chili, 1 taza de arroz y 2 tortillas."},
          cen:{t:"Lomo de cerdo a la plancha",d:"90 g de lomo crudo (o pechuga) a la plancha, 2 papas, 1 tortilla y 1 taza de verduras salteadas en 2 cditas de aceite."}}},
    steps:[
@@ -79,18 +79,18 @@
 
   {n:"Tinga y picadillo",short:"Tinga de pollo, picadillo de res con papa, arroz rojo, frijoles de la olla",
    des:{t:"Licuado de plátano, cocoa y canela",d:"2 tazas de leche descremada, 1 plátano, 40 g de avena, 4 cditas de crema de cacahuate, 2 cditas de miel, 1 cda de cocoa sin azúcar y canela al gusto."},
-   col:{t:"Burrito de tinga y frijol",d:"1 burrito del batch (tortilla de harina grande, 50 g de tinga escurrida, ½ taza de frijoles machacados) y ½ plátano o 1 manzana.",tip:"Escurre bien la tinga al armarlo para que la tortilla no se moje."},
+   col:{t:"Burrito de tinga y frijol",d:"1 burrito ya hecho (tortilla de harina grande, 50 g de tinga escurrida, ½ taza de frijoles machacados) y ½ plátano o 1 manzana.",tip:"Escurre bien la tinga al armarlo para que la tortilla no se moje."},
    days:{
     lun:{com:{t:"Picadillo de res con papa",d:"1½ tazas de picadillo (≈ 90 g de res, 1 papa, zanahoria y calabacita), ½ taza de arroz rojo, ½ taza de frijoles de la olla y 2 tortillas."},
          cen:{t:"Tacos de tinga",d:"75 g de tinga de pollo en 5 tortillas de maíz. La cebolla y el jitomate de la tinga cuentan como verdura; 2 cditas de aceite para calentar las tortillas."}},
     mar:{com:{t:"Arroz rojo con tinga y frijoles",d:"1 taza de arroz rojo, 90 g de tinga, ½ taza de frijoles y 2 tortillas. Seco y fácil de llevar."},
-         cen:{t:"Papas con tinga",d:"2 papas en gajos del batch, 75 g de tinga, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
+         cen:{t:"Papas con tinga",d:"2 papas en gajos ya cocinadas, 75 g de tinga, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
     mie:{com:{t:"Picadillo de res con papa",d:"La segunda porción: picadillo, ½ taza de arroz rojo, ½ taza de frijoles y 2 tortillas."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
     jue:{com:{t:"Bowl de tinga",d:"1 taza de arroz rojo, 90 g de tinga, ½ taza de frijoles, 2 tortillas y salsa."},
          cen:{t:"Sopa de fideo con pollo",d:"1 taza de fideo cocido en caldo de jitomate (15 min), 75 g de tinga o pollo, 1 taza de calabacita y zanahoria, 2 cditas de aceite y 3 tortillas."}},
     vie:{com:{t:"Bistec a la mexicana",d:"90 g de bistec de res guisado con jitomate, cebolla y chile en 2 cditas de aceite, 1 taza de arroz, ½ taza de frijoles y 2 tortillas. 15 minutos."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
     sab:{com:{t:"Picadillo de res con papa",d:"La porción congelada: picadillo, ½ taza de arroz, ½ taza de frijoles y 2 tortillas."},
          cen:{t:"Pollo a la plancha con papas",d:"90 g de pechuga cruda a la plancha, 2 papas, 1 tortilla y 1 taza de verduras salteadas en 2 cditas de aceite."}}},
    steps:[
@@ -119,16 +119,16 @@
 
   {n:"Albóndigas y salsa verde",short:"Albóndigas en chipotle, pollo en salsa verde, lentejas, arroz blanco",
    des:{t:"Licuado de mango y plátano",d:"2 tazas de leche descremada, ½ plátano, ½ mango, 40 g de avena, 4 cditas de crema de cacahuate y 2 cditas de miel. Si no hay mango, 1 plátano entero."},
-   col:{t:"Burrito de pollo en salsa verde",d:"1 burrito del batch (tortilla de harina grande, 50 g de pollo en salsa verde bien escurrido, ½ taza de frijoles refritos) y ½ plátano o 1 manzana.",tip:"Salsa verde de tomate verde, sin aguacate."},
+   col:{t:"Burrito de pollo en salsa verde",d:"1 burrito ya hecho (tortilla de harina grande, 50 g de pollo en salsa verde bien escurrido, ½ taza de frijoles refritos) y ½ plátano o 1 manzana.",tip:"Salsa verde de tomate verde, sin aguacate."},
    days:{
     lun:{com:{t:"Albóndigas en chipotle",d:"4 albóndigas (≈ 90 g de res) en su salsa con zanahoria y calabacita, 1 taza de arroz, ½ taza de lentejas y 2 tortillas."},
          cen:{t:"Pollo en salsa verde con papas",d:"75 g de pollo en salsa verde, 2 papas en gajos con 2 cditas de aceite y 1 tortilla. La salsa de tomate verde cuenta como verdura."}},
     mar:{com:{t:"Pollo en salsa verde con arroz",d:"90 g de pollo en salsa verde, 1 taza de arroz, ½ taza de lentejas y 2 tortillas."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
     mie:{com:{t:"Albóndigas en chipotle",d:"La segunda porción: 4 albóndigas en salsa, 1 taza de arroz, ½ taza de lentejas y 2 tortillas."},
          cen:{t:"Tacos de pollo en salsa verde",d:"75 g de pollo escurrido en 5 tortillas con cebolla y cilantro, y 2 cditas de aceite."}},
     jue:{com:{t:"Pollo en salsa verde con papas",d:"90 g de pollo en salsa verde, 2 papas, 2 tortillas y ½ taza de lentejas."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
     vie:{com:{t:"Fajitas de pollo",d:"90 g de pechuga en tiras con pimiento y cebolla salteados en 2 cditas de aceite, 1 taza de arroz, ½ taza de lentejas o frijoles y 2 tortillas. 15 minutos."},
          cen:{t:"Albóndigas en chipotle",d:"La porción congelada: 4 albóndigas en salsa con 1 taza de arroz y 1 tortilla."}},
     sab:{com:{t:"Bistec asado con nopales",d:"90 g de bistec de res asado con cebollitas y nopales asados, 1 taza de arroz, ½ taza de lentejas o frijoles y 2 tortillas. Con salsa roja."},
@@ -159,17 +159,17 @@
 
   {n:"Caldo de res y pollo al horno",short:"Caldo de res, pollo al horno, arroz verde, frijoles charros",
    des:{t:"Frappé de café con plátano",d:"2 tazas de leche descremada fría, 1 shot de café o 1 cdita de café soluble, 1 plátano congelado, 40 g de avena, 4 cditas de crema de cacahuate y 2 cditas de miel. Desayuno y café en uno."},
-   col:{t:"Burrito de pollo al horno y charros",d:"1 burrito del batch (tortilla de harina grande, 50 g de pollo al horno picado, ½ taza de frijoles charros escurridos y machacados) y ½ plátano o 1 manzana."},
+   col:{t:"Burrito de pollo al horno y charros",d:"1 burrito ya hecho (tortilla de harina grande, 50 g de pollo al horno picado, ½ taza de frijoles charros escurridos y machacados) y ½ plátano o 1 manzana."},
    days:{
     lun:{com:{t:"Caldo de res",d:"1 plato hondo: ≈ 90 g de res magra, 1 papa, zanahoria, calabacita, chayote y ejote. Aparte ½ taza de arroz verde, ½ taza de frijoles charros y 2 tortillas."},
          cen:{t:"Pollo al horno con papas",d:"75 g de pollo al horno, 2 papas en gajos, 1 tortilla y 1 taza de verduras congeladas con 2 cditas de aceite."}},
     mar:{com:{t:"Arroz verde con pollo al horno",d:"1 taza de arroz verde, 90 g de pollo al horno, ½ taza de frijoles charros, 1 taza de calabacitas y 2 tortillas."},
          cen:{t:"Tacos de pollo al horno",d:"75 g de pollo picado en 5 tortillas con cebolla, cilantro y salsa roja, más 1 taza de verduras salteadas en 2 cditas de aceite."}},
     mie:{com:{t:"Caldo de res",d:"La segunda porción: caldo con res, papa y verduras, ½ taza de arroz verde, ½ taza de charros y 2 tortillas."},
-         cen:{t:"Croquetas de atún con papa y mozzarella",d:"Machaca 2 papas cocidas con ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta. Forma 4–5 croquetas y dóralas en sartén con 1 cdita de aceite o en air fryer a 200 °C por 12 min. Con 1 tortilla y 1 taza de verduras cocidas.",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
+         cen:{t:"Croquetas de atún con papa y mozzarella",d:"2 papas cocidas y machacadas, ⅔ de lata de atún escurrido (≈ 90 g), 30 g de queso mozzarella rallado, cebolla picada, sal y pimienta, 1 cdita de aceite, 1 tortilla y 1 taza de verduras cocidas. Mezcla, forma 4–5 croquetas y dóralas en el sartén o en la air fryer (200 °C, 12 min).",tip:"Mismos equivalentes que antes: el mozzarella cuenta como 1 AOA y trae su propia grasa, por eso solo va 1 cdita de aceite. La papa amarra la croqueta sin necesidad de huevo."}},
     jue:{com:{t:"Pollo al horno con papas y charros",d:"90 g de pollo al horno, 2 papas, 2 tortillas, ½ taza de frijoles charros y 1 taza de verduras."},
          cen:{t:"Bowl de arroz verde y pollo",d:"1 taza de arroz verde, 75 g de pollo, 1 taza de verduras salteadas en 2 cditas de aceite y 1 tortilla."}},
-    vie:{com:{t:"Pescado empapelado",d:"120 g de filete de tilapia crudo en papel aluminio con jitomate, cebolla, chile, limón y 2 cditas de aceite; 15 min en horno o sartén tapado. Con 1 taza de arroz, ½ taza de charros y 2 tortillas."},
+    vie:{com:{t:"Pescado empapelado",d:"120 g de filete de tilapia crudo, jitomate, cebolla y chile, 2 cditas de aceite, 1 taza de arroz, ½ taza de charros y 2 tortillas. Envuelve el pescado con la verdura y limón en papel aluminio y cocínalo 15 min en el horno o en un sartén tapado."},
          cen:{t:"Caldo de res",d:"La porción congelada: caldo con res, papa y verduras, y 3 tortillas."}},
     sab:{com:{t:"Bistec en salsa roja",d:"90 g de bistec guisado en salsa de jitomate y chile, 1 taza de arroz, ½ taza de frijoles charros y 2 tortillas."},
          cen:{t:"Tacos de pollo al horno",d:"La porción congelada: 75 g de pollo en 5 tortillas con verduras salteadas en 2 cditas de aceite."}}},
@@ -202,7 +202,7 @@
   var HNOTE=PF.H1.HNOTE;
   var HNAME=PF.H1.HNAME;
   var DAYS=[
-    {k:"dom",s:"Dom",n:"Domingo",gym:"Descanso · día de batch",h:"D",cl:PF.DCL[0]},
+    {k:"dom",s:"Dom",n:"Domingo",gym:"Descanso · día de cocinar",h:"D",cl:PF.DCL[0]},
     {k:"lun",s:"Lun",n:"Lunes",gym:"Gym: Empuje",h:"LM",cl:PF.DCL[1]},
     {k:"mar",s:"Mar",n:"Martes",gym:"Gym: Pull day",h:"MJ",cl:PF.DCL[2]},
     {k:"mie",s:"Mié",n:"Miércoles",gym:"Gym: Pierna A",h:"LM",cl:PF.DCL[1]},
@@ -229,7 +229,7 @@
 
   /* plan 1 (SMAE, 5 comidas, 4 menús): se queda para los días antes del 13 dic 2026 */
   var N1={id:1,T:T,ORDER:ORDER,MENUS:MENUS,DES_B:DES_B,COL_B:COL_B,PRE:PRE,DOM:DOM,HRS:HRS,HNOTE:HNOTE,HNAME:HNAME,WED_BASE:WED_BASE,
-    weekMenu:weekMenu,bat:true,lab:function(i){return String(i+1);},batchMin:90,wedT:"Prep para el jueves",wedMin:20,wedH:"21:30"};
+    weekMenu:weekMenu,bat:true,lab:function(i){return String(i+1);},batchMin:90,wedT:"Cocinar para el jueves",wedMin:20,wedH:"21:30"};
 
   /* ---------- plan 2 (aprobado por Marcos el 10 dic 2026): 4 comidas, 2 menús, sin colación ----------
      Hecho con lo que sí le gusta. Sin huevo, aguacate, camote, garbanzo, lechuga ni pollo solo (siempre guisado).
@@ -249,7 +249,7 @@
          {t:"Versión para llevar",d:"3 piezas de pan tostado con 2 cditas de miel, 1 plátano, 14 cacahuates y 1 yogur griego natural chico (o 1 cajita de leche de 250 ml).",k:430,p:23}],
     fam:{t:"Comida familiar",d:"Sirve tu plato así: una palma de carne o pollo guisado (≈ 55 g ya cocido), 2 tazas de arroz o pasta o 2½ papas grandes, 1 tortilla de maíz, verdura cocida y máximo ½ taza de frijoles. Sin aguacate.",tip:"Si tu cena de hoy ya trae frijol (chili, molletes o enfrijoladas), sírvete la comida sin frijol. Si el guiso trae mucha grasa (chicharrón, chorizo, crema), toma la mitad de esa parte y sirve más arroz.",k:755,p:37},
     chili:{t:"Chili con arroz",d:"1½ tazas de chili (70 g de res molida 90/10 cruda, ½ taza de frijol, jitomate, pimiento y cebolla), 2 tazas de arroz (≈ 125 g crudo) y 1 tortilla de harina chica.",k:905,p:36},
-    papasChili:{t:"Papas con chili",d:"500 g de papa (≈ 2 grandes, peso crudo) cocida, abierta y cubierta con 1½ tazas de chili, con 1 tortilla de harina chica. 3 min en el micro.",k:825,p:37},
+    papasChili:{t:"Papas con chili",d:"500 g de papa cocida (≈ 2 grandes, peso crudo), 1½ tazas de chili y 1 tortilla de harina chica. Abre las papas, ponles el chili encima y caliéntalas 3 min en el microondas.",k:825,p:37},
     bowlTinga:{t:"Bowl de tinga",d:"70 g de pechuga (cruda) hecha tinga, 2¼ tazas de arroz, 1 taza de calabacita y pimiento salteados, 20 g de panela en cubos y 1 tortilla de harina chica. Sin frijol.",k:775,p:34},
     tostTinga:{t:"Tostadas de tinga",d:"5 tostadas horneadas con 60 g de pechuga (cruda) hecha tinga, 20 g de panela desmoronado y salsa. Al lado, 1¼ tazas de arroz. De postre, 1 manzana.",k:750,p:29},
     croq:{t:"Croquetas de atún con papa",d:"60 g de atún escurrido (≈ ⅔ de lata grande) con 500 g de papa (≈ 2 grandes, peso crudo) cocida y machacada, cebolla y pimiento picados, sal y pimienta. 5–6 croquetas en air fryer a 200 °C 12 min con 2 cditas de aceite. Con 1 taza de brócoli y 2 tortillas de harina chicas.",tip:"Sin huevo: la papa las amarra.",k:740,p:33},
@@ -257,10 +257,10 @@
     bistec:{t:"Bistec a la mexicana",d:"75 g de bistec (crudo) guisado con jitomate, cebolla y chile en 2 cditas de aceite, 2½ tazas de arroz, 20 g de panela y 1 tortilla de harina chica. 15 minutos.",k:895,p:36},
     moll:{t:"Molletes",d:"2 bolillos (4 mitades) con ½ taza de frijoles refritos, 30 g de mozzarella y 1 rebanada de jamón, gratinados 8 min en air fryer, con pico de gallo. De postre, 1 manzana.",k:670,p:29},
     bolo:{t:"Pasta boloñesa",d:"3 tazas de pasta cocida (≈ 160 g seca) con su salsa: 60 g de res molida 90/10 (cruda), jitomate, champiñones, calabacita y 1 cdita de aceite. Encima, 1 cda de queso parmesano rallado (5 g).",k:905,p:43},
-    hamb:{t:"Hamburguesa con papas",d:"Carne de 80 g de res molida (cruda) en air fryer a 200 °C 10 min, en pan de hamburguesa con 1 rebanada delgada de queso (15 g), jitomate y cebolla (sin lechuga). Al lado, 500 g de papa cruda (≈ 2 grandes) en gajos en air fryer con 1 cdita de aceite, 20 min.",k:775,p:35},
+    hamb:{t:"Hamburguesa con papas",d:"80 g de res molida (cruda), 1 pan de hamburguesa, 1 rebanada delgada de queso (15 g), jitomate y cebolla (sin lechuga). Al lado, 500 g de papa cruda en gajos (≈ 2 grandes) con 1 cdita de aceite. En la air fryer, la carne va 10 min a 200 °C y las papas, 20 min.",k:775,p:35},
     polloMex:{t:"Pollo a la mexicana con arroz",d:"75 g de pechuga (cruda) en cubos guisada con jitomate, cebolla, pimiento y chile en 2 cditas de aceite, 2¼ tazas de arroz, 20 g de panela y 1 tortilla de harina chica.",k:850,p:34},
-    enfri:{t:"Enfrijoladas con pollo y panela",d:"6 tortillas de maíz pasadas por el comal con 2 cditas de aceite, bañadas en ½ taza de frijoles licuados, rellenas de 45 g de pechuga (cruda) deshebrada y cubiertas con 20 g de panela. De postre, 1 manzana.",tip:"Como cena, con tiempo: ya no son colación.",k:795,p:32},
-    tort:{t:"Tortitas de atún en caldillo",d:"La mezcla de las croquetas (60 g de atún, 500 g de papa, cebolla y pimiento) en 4 tortitas planas doradas en air fryer con 1 cdita de aceite, servidas en caldillo de jitomate. Con 1 taza de brócoli y 2 tortillas de harina chicas.",k:745,p:35},
+    enfri:{t:"Enfrijoladas con pollo y panela",d:"6 tortillas de maíz pasadas por el comal con 2 cditas de aceite, ½ taza de frijoles licuados, 45 g de pechuga (peso crudo) cocida y deshebrada y 20 g de panela. De postre, 1 manzana. Rellena las tortillas de pollo, báñalas con el frijol y pon la panela encima.",tip:"Van de cena: ya no son colación.",k:795,p:32},
+    tort:{t:"Tortitas de atún en caldillo",d:"60 g de atún escurrido, 500 g de papa cocida (≈ 2 grandes, peso crudo), cebolla y pimiento, 1 cdita de aceite, caldillo de jitomate, 1 taza de brócoli y 2 tortillas de harina chicas. Haz 4 tortitas planas con la mezcla de las croquetas, dóralas en la air fryer y sírvelas en el caldillo.",k:745,p:35},
     salmon:{t:"Salmón al ajo con arroz",d:"90 g de filete de salmón (crudo) con ajo y limón, en air fryer a 200 °C 10–12 min, sin aceite porque el salmón trae su propia grasa. Con 1¾ tazas de arroz, 1 taza de brócoli y 2 tortillas de harina chicas.",tip:"El salmón congelado en filetes suele salir más barato que el fresco.",k:770,p:33}
   };
   /* menú C (pedido por Marcos el 12 dic 2026): sin huevo ni salmón (el salmón ya va en el B y es máx 1 vez por semana) */
@@ -269,9 +269,9 @@
   D2.patun={t:"Pasta con atún en salsa de jitomate",d:"3 tazas de pasta cocida (≈ 150 g seca) con 70 g de atún escurrido, ¾ de taza de salsa de jitomate natural, champiñones y pimiento salteados en 1 cdita de aceite y 1 cda de parmesano rallado (5 g). De postre, 1 manzana.",k:870,p:44};
   /* platillos de los menús anteriores, guardados en "otros menús" (pedido por Marcos el 12 dic 2026) */
   D2.pic={t:"Picadillo con arroz",d:"1¼ tazas de picadillo (105 g de res molida 90/10 cruda con 125 g de papa y calabacita en cubitos, jitomate y cebolla, en 1 cdita de aceite), 1¾ tazas de arroz y 1 tortilla de harina chica.",k:830,p:35};
-  D2.papasPic={t:"Papas rellenas de picadillo",d:"500 g de papa (≈ 2 grandes, peso crudo) cocida, abierta y rellena con 1 taza de picadillo (90 g de res molida 90/10 cruda con calabacita y jitomate, en 1 cdita de aceite) y 20 g de panela desmoronado. 3 min en el micro.",k:665,p:34};
-  D2.pizza={t:"Pizzas de tortilla con jamón",d:"5 tortillas de harina chicas (≈ 25 g c/u) con salsa de jitomate casera, 40 g de mozzarella, 3 rebanadas de jamón de pavo y champiñones y pimiento. 6–8 min en la air fryer a 180 °C. De postre, 1 manzana.",k:675,p:29};
-  D2.arrozPollo={t:"Arroz con pollo y verduras",d:"95 g de pechuga (cruda) en cubos dorada en 1½ cditas de aceite, revuelta con 2½ tazas de arroz, 1 jitomate licuado, calabacita y pimiento. Con 1 tortilla de harina chica.",k:860,p:37};
+  D2.papasPic={t:"Papas rellenas de picadillo",d:"500 g de papa cocida (≈ 2 grandes, peso crudo), 1 taza de picadillo (90 g de res molida 90/10 cruda con calabacita y jitomate, en 1 cdita de aceite) y 20 g de panela desmoronado. Abre las papas, rellénalas y caliéntalas 3 min en el microondas.",k:665,p:34};
+  D2.pizza={t:"Pizzas de tortilla con jamón",d:"5 tortillas de harina chicas (≈ 25 g c/u) con salsa de jitomate casera, 40 g de mozzarella, 3 rebanadas de jamón de pavo, champiñones y pimiento. 6–8 min en la air fryer a 180 °C. De postre, 1 manzana.",k:675,p:29};
+  D2.arrozPollo={t:"Arroz con pollo y verduras",d:"95 g de pechuga (cruda) en cubos, 1½ cditas de aceite, 2½ tazas de arroz, 1 jitomate licuado, calabacita y pimiento, 1 tortilla de harina chica. Dora el pollo en el aceite y revuélvelo con todo lo demás.",k:860,p:37};
   D2.tostPic={t:"Tostadas de picadillo",d:"5 tostadas horneadas con 80 g de res molida (cruda) hecha picadillo con calabacita y jitomate, 25 g de panela y salsa. Al lado, 1 taza de arroz. De postre, 1 manzana.",k:770,p:32};
   D2.bistecEnc={t:"Bistec encebollado con arroz",d:"85 g de bistec (crudo) con 1 cebolla en rodajas en 2 cditas de aceite, 2¼ tazas de arroz, ½ taza de calabacita y 1 tortilla de harina chica. 15 minutos.",k:815,p:34};
   var BASIC2=["Leche descremada o deslactosada light, 3.5 L","Plátanos, 14","Avena en hojuela, 500 g","Crema de cacahuate natural, 1 frasco","Miel","Pan integral o pan tostado, 1 paquete","Proteína Isopure (7 scoops a la semana)","Yogur griego natural sin azúcar, 1 kg (150 g diarios para el licuado)"];
@@ -361,7 +361,7 @@
      h1:{min:60,steps:[
       ["0:00","Arroz.","2½ tazas de arroz crudo con 5 tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 7½ tazas."],
       ["0:05","Pasta.","Cuece 600 g de pasta en agua con sal 9–10 min, escúrrela y revuélvela con 1 cdita de aceite."],
-      ["0:10","Pollo teriyaki (3 porciones).","Dora 240 g de pechuga en cubos en 2 cdas de aceite 6 min. Agrega 3 cdas de salsa de soya, 2 cdas de miel, ajo y 3 cditas de maicena disueltas en ¾ de taza de agua; 3 min hasta que espese. Cuece 3 tazas de brócoli en el micro 4 min."],
+      ["0:10","Pollo teriyaki (3 porciones).","Dora 240 g de pechuga en cubos en 2 cdas de aceite 6 min. Agrega 3 cdas de salsa de soya, 2 cdas de miel, ajo y 3 cditas de maicena disueltas en ¾ de taza de agua; 3 min hasta que espese. Cuece 3 tazas de brócoli en el microondas 4 min."],
       ["0:25","Pasta con atún (4 porciones).","Licúa 8 jitomates con ajo; hiérvelo 10 min con 4 cditas de aceite, 200 g de champiñones y 2 pimientos picados. Mezcla con 280 g de atún escurrido y la pasta."],
       ["0:45","Porciona y enfría.","Teriyaki con brócoli y 2½ tazas de arroz en 3 tuppers (lunes a miércoles); pasta con atún en 4 (hoy a miércoles), con 1 cda de parmesano rallado encima al servir. Todo al refri antes de 1 hora."],
       ["1:00","Listo.",""]],
@@ -374,7 +374,7 @@
      h2:{min:55,steps:[
       ["0:00","Arroz.","2½ tazas de arroz crudo con 5 tazas de agua, 1 cdita de aceite y sal. Salen ≈ 7½ tazas."],
       ["0:05","Pasta.","Cuece 450 g de pasta 9–10 min y revuélvela con 1 cdita de aceite."],
-      ["0:10","Pollo teriyaki (3 porciones).","240 g de pechuga en cubos en 2 cdas de aceite 6 min, con 3 cdas de soya, 2 cdas de miel, ajo y 3 cditas de maicena en ¾ de taza de agua. 3 tazas de brócoli en el micro 4 min."],
+      ["0:10","Pollo teriyaki (3 porciones).","240 g de pechuga en cubos en 2 cdas de aceite 6 min, con 3 cdas de soya, 2 cdas de miel, ajo y 3 cditas de maicena en ¾ de taza de agua. 3 tazas de brócoli en el microondas 4 min."],
       ["0:25","Pasta con atún (3 porciones).","Licúa 6 jitomates con ajo; hiérvelo 10 min con 3 cditas de aceite, 150 g de champiñones y 2 pimientos. Mezcla con 210 g de atún y la pasta."],
       ["0:45","Porciona y enfría.","3 tuppers de cada uno para jueves a sábado."],
       ["0:55","Listo.",""]],
@@ -472,7 +472,7 @@
     function okC(x){return x&&typeof x==="object"&&typeof x.n==="string"&&Array.isArray(x.ing)&&x.ing.every(function(y){return Array.isArray(y)&&ALIM[y[0]]&&typeof y[1]==="number"&&y[1]>0&&y[1]<3000;});}
     var MS=D.menus.filter(function(m){return m&&okC(m.des)&&okC(m.com)&&okC(m.cen)&&(m.pre==null||okC(m.pre));}).slice(0,2);
     var cero={t:"Sin plan",d:"",k:0,p:0,h:0,l:0};
-    function cant(y){return y[0]==="proteina-polvo"?(Math.round(y[1]/31*2)/2)+" scoop":Math.round(y[1])+" g de "+ALIM[y[0]].n.charAt(0).toLowerCase()+ALIM[y[0]].n.slice(1);}
+    function cant(y){return y[0]==="proteina-polvo"?(Math.round(y[1]/31*2)/2)+" scoop de proteína en polvo":Math.round(y[1])+" g de "+ALIM[y[0]].n.charAt(0).toLowerCase()+ALIM[y[0]].n.slice(1);}
     /* 19 dic 2026: nombre y fruta de postre (pos) salen del banco actual por id (si lleva los mismos alimentos), para que los planes ya guardados
        también se arreglen (antes: "Esquite con manzana" con la manzana revuelta). La fruta de postre va al final, aparte. */
     function plato(x){if(!x)return null;var B=typeof PLAT!=="undefined"&&typeof x.id==="string"?PLAT.filter(function(q){return q.id===x.id&&q.ing.length===x.ing.length&&q.ing.every(function(y){return x.ing.some(function(z){return z[0]===y[0];});});})[0]:null,
@@ -482,11 +482,11 @@
       if(!g[c]){g[c]={};o.push(c);}g[c][A.n]=(g[c][A.n]||0)+q;});});
       return o.map(function(c){return [c,Object.keys(g[c]).map(function(nm){var q=g[c][nm];return nm.indexOf("scoop")>=0?[nm,Math.round(q/31),"scoop"]:[nm,q>=1000?Math.round(q/100)/10:Math.round(q/10)*10,q>=1000?"kg":"g"];})];});}
     function mitad(com,cen,nc,ne,dias){
-      if(!nc)return {min:25,steps:[["0:00","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
+      if(!nc)return {min:25,steps:[["0:00","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+". Cada una lleva: "+cen.d],
         ["0:20","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:25","Listo.",""]],
         store:[[cen.t+" · "+ne,dias,"Refri"]],shop:shop([[cen,ne]])};
-      return {min:45,steps:[["0:00","Comida ("+nc+" porciones).","Prepara "+nc+" porciones de "+com.t.toLowerCase()+": cada una "+com.d],
-        ["0:20","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+": cada una "+cen.d],
+      return {min:45,steps:[["0:00","Comida ("+nc+" porciones).","Prepara "+nc+" porciones de "+com.t.toLowerCase()+". Cada una lleva: "+com.d],
+        ["0:20","Cena ("+ne+" porciones).","Prepara "+ne+" porciones de "+cen.t.toLowerCase()+". Cada una lleva: "+cen.d],
         ["0:40","Porciona y enfría.","En tuppers, al refri antes de 1 hora. Se come antes de que pasen 3 días."],["0:45","Listo.",""]],
         store:[[com.t+" · "+nc,dias,"Refri"],[cen.t+" · "+ne,dias,"Refri"]],
         shop:shop([[com,nc],[cen,ne]])};}

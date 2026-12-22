@@ -1,6 +1,6 @@
 /* Pruebas de armar la rutina a mano (src/armar.js). Correr: node tests/armar.test.js */
 var B=require("../src/biblioteca.js"),Y=require("../src/yoga.js");global.EJX=B.EJX;
-var G=require("../src/gen-rutina.js");global.GR_RIR=G.GR_RIR;
+var G=require("../src/gen-rutina.js");global.GR_NOTAS=G.GR_NOTAS;
 var A=require("../src/armar.js"),n=0,f=[];function ok(c,m){n++;if(!c)f.push(m);}
 var J=JSON.stringify;
 /* toda la biblioteca entra y sale igual */
