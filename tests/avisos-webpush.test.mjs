@@ -32,7 +32,10 @@ await assert.rejects(cifrar('abc', sub.auth, new Uint8Array(1)));
 
 // 2) VAPID: llave como la crea la acción (d + punto público), firma válida ES256
 const v = crypto.createECDH('prime256v1'); v.generateKeys();
-const pub = b64u(v.getPublicKey()), priv = b64u(v.getPrivateKey());
+// getPrivateKey() quita los ceros del principio: 1 de cada 256 llaves salía de 31 bytes y la prueba fallaba al azar.
+// La "d" de una llave P-256 siempre mide 32 bytes, así que se rellena con ceros a la izquierda.
+const dRaw = v.getPrivateKey(), d32 = Buffer.concat([Buffer.alloc(32 - dRaw.length), dRaw]);
+const pub = b64u(v.getPublicKey()), priv = b64u(d32);
 const llave = await llaveVapid(priv, pub);
 const t0 = Date.UTC(2026, 11, 18, 12);
 const jwt = await jwtVapid(llave, sub.endpoint, 'https://marcosreinah88-design.github.io/plan-volumen/', t0);
