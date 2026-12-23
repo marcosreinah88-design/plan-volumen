@@ -75,15 +75,11 @@ var CAM_NO={"curl-muneca":CHICO,"curl-muneca-barra":CHICO,"curl-muneca-inverso-b
    El que no está aquí solo se revisó con las dos fotos del ejercicio: falta probarlo */
 var CAM_PR={curl:[59,92,95],triceps:[186,55,92],press:[60,93,100],banca:[53,60,79],lagartija:[174,74,90],dominada:[90,68,94],remo:[64,94,98],sube:[56,98,100],frontal:[119,76,92],sentadilla:[119,84,95],zancada:[170,82,91],situp:[153,56,89],bisagra:[18,72,94]};
 /* movimiento de un ejercicio de la biblioteca, listo para camSerie; null si no se puede medir */
-/* Qué se revisa además de contar (camTec y camRep en contador.js): tr = grados que se puede mover el torso en una rep antes de avisar, br = lo mismo
-   para el brazo que se queda quieto, cad = cadera en línea, inc = sentadilla más inclinada que las demás. Los límites salen de medir series bien
-   hechas y con error (CONTEXTO.md). En el remo con barra los discos tapan el cuerpo y se equivoca: ahí no se revisa nada; en el curl con barra, solo el torso */
-var CAM_Q={curl:{tr:10},triceps:{tr:10},press:{tr:10},sube:{tr:10},frontal:{tr:10},recto:{tr:15},remo:{tr:20},jalon:{tr:25},dominada:{tr:25},lagartija:{cad:1},sentadilla:{inc:1}},
+/* Qué se revisa además de contar (camTec y camRep en contador.js): tr = grados que se puede mover el torso en una rep antes de avisar, inc = sentadilla
+   más inclinada que las demás. Solo entra lo que un estudio respalda (regla de Marcos, 23 dic 2026; cuál respalda cada uno, en CONTEXTO.md). */
+var CAM_Q={curl:{tr:10},triceps:{tr:10},dominada:{tr:25},sentadilla:{inc:1}},
   CAM_QX={};
-"curl-mancuernas curl-martillo martillo-cuerda curl-polea-baja jalon-triceps-cuerda jalon-triceps-barra jalon-triceps-v jalon-triceps-supino jalon-triceps-una-mano".split(" ").forEach(function(i){CAM_QX[i]={tr:10,br:45};});
-"remo-barra remo-barra-supino remo-t-libre remo-smith remo-landmine".split(" ").forEach(function(i){CAM_QX[i]=null;});
 /* la barra en la espalda tapa los hombros y en la hack el torso va recargado */
 "sentadilla-barra sentadilla-frontal sentadilla-smith sentadilla-cajon sentadilla-hack".split(" ").forEach(function(i){CAM_QX[i]=null;});
-"remo-menton-barra remo-menton-mancuernas".split(" ").forEach(function(i){CAM_QX[i]={tr:10};});
 function camMov(id){for(var g in CAM_G)if((" "+CAM_G[g]+" ").indexOf(" "+id+" ")>=0){var m={g:g},k,x=CAM_X[id]||{};for(k in CAM_M[g])m[k]=CAM_M[g][k];for(k in x)m[k]=x[k];if(CAM_UNI.indexOf(id)>=0){m.uni=1;delete m.uno;}m.q=CAM_QX[id]===undefined?CAM_Q[g]||null:CAM_QX[id];return m;}return null;}
 if(typeof module!=="undefined")module.exports={CAM_M:CAM_M,CAM_G:CAM_G,CAM_NO:CAM_NO,CAM_UNI:CAM_UNI,CAM_PR:CAM_PR,CAM_Q:CAM_Q,CAM_QX:CAM_QX,camMov:camMov};

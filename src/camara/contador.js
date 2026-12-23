@@ -126,39 +126,32 @@ function camConf(L){var n=L.length,ex=0,peor=0;L.forEach(function(x){var d=Math.
   return {n:n,ex:ex,peor:peor,pasa:n<CAM_META?null:ex/n>=0.8&&peor<=1};}
 function camSan(L){return (Array.isArray(L)?L:[]).filter(function(x){return x&&[x.t,x.c,x.r].every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0;})&&x.c<200&&x.r<200&&(x.e==null||/^[a-z0-9-]{1,60}$/.test(x.e))&&(x.a==null||/^[a-z-]{2,30}$/.test(x.a))&&(x.b==null||x.b===0||x.b===1);}).slice(-300);}
 /* ===== cámara de técnica: avisos de cómo te mueves (23 dic 2026, pedido de Marcos). Cuentas puras, sin cámara ni pantalla.
-   Solo se avisa lo que se midió que sí se distingue (CONTEXTO.md › Cámara de técnica): cuánto se mueve el torso en cada rep, el brazo que
-   debía quedarse quieto, la cadera en lagartijas y la sentadilla más inclinada que las demás. La espalda redonda NO: los 33 puntos del
+   Solo se avisa lo que se midió que sí se distingue (CONTEXTO.md › Cámara de técnica): cuánto se mueve el torso en cada rep
+   y la sentadilla más inclinada que las demás. Y solo si un estudio lo respalda. La espalda redonda NO: los 33 puntos del
    cuerpo no traen ninguno en la columna. Qué se revisa en cada ejercicio está en CAM_Q (ejercicios.js). ===== */
 var CAM_FRE=0.62,   /* ancho de hombros entre torso: arriba de esto estás de frente y el balanceo no se ve */
   CAM_CHI=0.12,     /* torso mínimo en la imagen; más lejos, el temblor de los puntos parece movimiento */
-  CAM_CAE=8,CAM_ALZ=-10,   /* cadera fuera de la línea hombro-tobillo, en % de esa línea: caída o levantada */
   CAM_INC=8;        /* grados de más que tus otras sentadillas */
-/* medidas de un cuadro: tr inclinación del torso (0 = derecho), br brazo contra el torso, cad cadera contra la línea del cuerpo, an qué tan de frente estás */
+/* medidas de un cuadro: tr inclinación del torso (0 = derecho), an qué tan de frente estás */
 function camTec(P,asp,t){function v(i){return camV(P[i]);}
   if(!P||P.length<33||[11,12,23,24].some(function(i){return v(i)<0.6||P[i].x<0||P[i].x>1||P[i].y<0||P[i].y>0.98;}))return null; /* fuera de la imagen los puntos se inventan */
   function g(ax,ay){return Math.atan2(ax,ay)*180/Math.PI;}
-  var sx=(P[11].x+P[12].x)/2*asp,sy=(P[11].y+P[12].y)/2,cx=(P[23].x+P[24].x)/2*asp,cy=(P[23].y+P[24].y)/2,L=Math.hypot(sx-cx,sy-cy),d=v(13)>=v(14)?0:1,o={t:t,tr:null,br:null,cad:null,an:null};
+  var sx=(P[11].x+P[12].x)/2*asp,sy=(P[11].y+P[12].y)/2,cx=(P[23].x+P[24].x)/2*asp,cy=(P[23].y+P[24].y)/2,L=Math.hypot(sx-cx,sy-cy),o={t:t,tr:null,an:null};
   if(L<CAM_CHI)return null;
   o.tr=g(sx-cx,cy-sy);o.an=Math.abs(P[11].x-P[12].x)*asp/L;
-  if(v(13+d)>=CAM_VIS){var b=g((P[13+d].x-P[11+d].x)*asp,P[13+d].y-P[11+d].y)+o.tr;o.br=b>180?b-360:b<-180?b+360:b;}
-  d=v(27)>=v(28)?0:1;if(v(27+d)>=CAM_VIS){var A=P[11+d],T=P[27+d],H=P[23+d],ux=(T.x-A.x)*asp,uy=T.y-A.y,q=ux*ux+uy*uy;
-    if(q>2.2*L*L&&Math.abs(ux)>Math.abs(uy))o.cad=100*(ux*(H.y-A.y)-uy*(H.x-A.x)*asp)/q*(ux>0?1:-1);}
   return o;}
 function camRan(l,p){if(l.length<4)return null;var s=l.slice().sort(function(a,b){return a-b;}),k=Math.floor(p*s.length);return s[s.length-1-k]-s[k];}
 /* medidas de una rep: r = la rep del contador, H = cuadros guardados, d = desde cuándo buscar */
 function camRep(H,r,d,m){var Q=m.q,o={},x=H.filter(function(h){return h.t>=Math.max(d,r.tp-3500)&&h.t<=r.t;});if(!Q||x.length<4)return o;
   function l(k){var v=x.map(function(h){return h[k];}).filter(function(z){return z!=null;});return v.map(function(_,i){return camMed(v.slice(Math.max(0,i-1),i+2));});}
   var an=camMed(l("an")),k=Math.max(0.6,Math.sqrt(Math.max(0,1-Math.pow(an/0.8,2))));   /* en diagonal el balanceo se ve más chico: se compensa */
-  if(an>CAM_FRE&&(Q.tr||Q.br||Q.inc))o.fre=true;
+  if(an>CAM_FRE)o.fre=true;
   else{if(Q.tr){o.tr=camRan(l("tr"),0.04);if(o.tr!=null){o.tr/=k;if(o.tr>70)o.tr=null;}}   /* más de 70° es que se perdieron los puntos */
-    if(Q.br){o.br=camRan(l("br"),0.04);if(o.br!=null&&(o.br/=k)>110)o.br=null;}
     if(Q.inc){var y=l("tr").map(Math.abs).sort(function(a,b){return a-b;});if(y.length>3)o.inc=y[Math.floor(y.length*0.95)]/k;}}
-  if(Q.cad){var c=l("cad");if(c.length>3)o.cad=camMed(c);}
   return o;}
-/* qué se le avisa a esa rep: "tr" torso, "br" brazo, "cae" o "alz" cadera, "inc" inclinado. ant = reps de antes o de toda la serie, para comparar */
+/* qué se le avisa a esa rep: "tr" torso, "inc" inclinado. ant = reps de antes o de toda la serie, para comparar */
 function camFallo(r,ant,m){var Q=m.q,q=r.q,o=[];if(!Q||!q)return o;
-  if(q.tr!=null&&q.tr>=Q.tr)o.push("tr");else if(q.br!=null&&q.br>=Q.br)o.push("br");
-  if(q.cad!=null){if(q.cad>=CAM_CAE)o.push("cae");else if(q.cad<=CAM_ALZ)o.push("alz");}
+  if(q.tr!=null&&q.tr>=Q.tr)o.push("tr");
   if(q.inc!=null){var b=ant.filter(function(z){return z!==r&&z.q&&z.q.inc!=null;}).map(function(z){return z.q.inc;});if(b.length>=3&&q.inc-camMed(b)>=CAM_INC)o.push("inc");}
   return o;}
 /* aviso al momento: desde la cuarta rep, a la segunda seguida con lo mismo (la sentadilla, a la primera), y no se repite hasta 4 reps después */
@@ -169,7 +162,7 @@ function camVivo(S){var T=camC(S).reps,m=S.m,R=camSolo(T,m),n=R.length;if(!m.q||
 /* resumen: en qué reps pasó cada cosa. Una sola rep no se dice (puede ser un error de la cámara), salvo la sentadilla inclinada */
 function camAvisos(S){var m=S.m,R=camSolo(camC(S).reps,m),o={L:[],fre:false,n:R.length};if(!m.q||R.length<3)return o;
   var F=R.map(function(r){return camFallo(r,R,m);});
-  ["tr","br","cae","alz","inc"].forEach(function(k){var i=[];F.forEach(function(f,j){if(f.indexOf(k)>=0)i.push(j+1);});if(i.length>=(k==="inc"?1:2))o.L.push({k:k,i:i});});
+  ["tr","inc"].forEach(function(k){var i=[];F.forEach(function(f,j){if(f.indexOf(k)>=0)i.push(j+1);});if(i.length>=(k==="inc"?1:2))o.L.push({k:k,i:i});});
   o.fre=R.filter(function(r){return r.q&&r.q.fre;}).length>R.length/2;
-  o.ok=!o.fre&&R.filter(function(r){return r.q&&[r.q.tr,r.q.br,r.q.cad,r.q.inc].some(function(x){return x!=null;});}).length>R.length/2;return o;}
+  o.ok=!o.fre&&R.filter(function(r){return r.q&&[r.q.tr,r.q.inc].some(function(x){return x!=null;});}).length>R.length/2;return o;}
 if(typeof module!=="undefined")module.exports={camAng:camAng,camAng3:camAng3,camLee:camLee,camFalta:camFalta,camCont:camCont,camPaso:camPaso,camResumen:camResumen,camSerie:camSerie,camCuadro:camCuadro,camSolo:camSolo,camC:camC,camN:camN,camConf:camConf,camSan:camSan,camTec:camTec,camRep:camRep,camFallo:camFallo,camVivo:camVivo,camAvisos:camAvisos};

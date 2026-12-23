@@ -16,18 +16,19 @@ function ve(k){["ini","cam","res"].forEach(function(x){$(x).hidden=x!==k;});wind
 function vozTx(){$("voz").textContent=vozOn()?"Voz: sí":"Voz: no";$("voz").hidden=typeof speechSynthesis==="undefined";}
 /* ----- ejercicio ----- */
 /* avisos de técnica: v = lo que dice al momento, r = resumen, x = qué hacer */
-var TQ={tr:{v:"Torso quieto",r:"Tu torso se balanceó",x:"Si la querías estricta, prueba con un poco menos de peso."},
-  br:{v:"Codos quietos",r:"Tus codos se movieron de lugar",x:"Déjalos junto al cuerpo; que solo se doble el codo."},
-  cae:{v:"Sube la cadera",r:"Tu cadera se cayó",x:"Aprieta abdomen y glúteos. Si cuesta, apoya las manos en un banco."},
-  alz:{v:"Baja la cadera",r:"Tu cadera quedó muy arriba",x:"Haz una línea recta de los hombros a los tobillos."},
-  inc:{v:"Pecho arriba",r:"Te inclinaste más que en tus otras reps",x:"Puede ser cansancio. Si se repite, termina ahí la serie o baja el peso."}};
-function revisa(){var q=MV.q,o=[];if(!q)return "";if(q.tr)o.push(MV.g==="dominada"?"que no te columpies":"que no balancees el torso");if(q.br)o.push("que los codos no se muevan de lugar");if(q.cad)o.push("que la cadera no se caiga ni quede muy arriba");if(q.inc)o.push("que no te inclines más que en tus otras reps");return o.join(" y ");}
+var TQ={tr:{v:"Torso quieto",r:"Tu torso se balanceó"},inc:{v:"Más derecho",r:"Te inclinaste más que en tus otras reps"}};
+function liga(u,t){return '<a href="'+u+'" target="_blank" rel="noopener">'+t+'</a>';}
+/* por qué se avisa: solo lo que dice el estudio */
+function porQue(k){
+  if(k==="inc")return 'Entre más se inclina el torso, más trabajan la espalda baja y la cadera ('+liga("https://pmc.ncbi.nlm.nih.gov/articles/PMC10987311/","Straub y Powers 2024")+'). Con el cansancio es común inclinarse más: pasó en 25 personas que hicieron 55 sentadillas con barra ('+liga("https://scholarworks.merrimack.edu/health_facpubs/41","Hooper 2014")+').';
+  if(MV.g==="dominada")return 'Al columpiarse, la espalda trabajó cerca de 6 % menos y el bíceps cerca de 14 % menos que en la dominada estricta ('+liga("https://digitalcommons.wku.edu/ijesab/vol8/iss5/61","Dinunzio 2017")+', resumen de congreso).';
+  return 'Balancearte no arruina la serie: en 8 semanas, el brazo que hizo curl y tríceps con impulso creció parecido al estricto. Pero movió cerca del doble de carga total para lograrlo ('+liga("https://pmc.ncbi.nlm.nih.gov/articles/PMC11970409/","Augustin 2025")+'). Por eso, compara tu peso solo con días en que lo hiciste igual.';}
+function revisa(){var q=MV.q;return !q?"":q.inc?"que no te inclines más que en tus otras reps":MV.g==="dominada"?"que no te columpies":"que no balancees el torso";}
 function lista(l){return l.length>1?l.slice(0,-1).join(", ")+" y "+l[l.length-1]:String(l[0]);}
 function avisosHTML(A){if(!MV.q||A.n<3)return "";var h='<section class="caja"><h2>Tu técnica</h2>';
   if(A.fre)return h+'<p>No la pude revisar: estabas de frente. Pon el celular '+MV.d+'.</p></section>';
   if(!A.L.length)return h+'<p>'+(A.ok?'No vi errores en lo que reviso aquí: '+revisa()+'.':'No la pude revisar: no te vi completo.')+'</p></section>';
-  A.L.forEach(function(a){var t=TQ[a.k];h+='<p><b>'+t.r+' en '+(a.i.length===1?'la rep ':a.i.length+' de '+A.n+' reps: ')+lista(a.i)+'.</b> '+(a.k==="tr"&&MV.g==="dominada"?"Frena abajo antes de la siguiente.":t.x)+'</p>';});
-  if(A.L.some(function(a){return a.k==="tr";}))h+='<p class="nota">Balancearte no arruina la serie: en un estudio de 8 semanas con principiantes, el brazo que hizo curl y tríceps con impulso creció parecido al que los hizo estrictos (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11970409/" target="_blank" rel="noopener">Augustin 2025</a>). Pero si un día te balanceas y otro no, no sabes si de verdad subiste de peso.</p>';
+  A.L.forEach(function(a){h+='<p><b>'+TQ[a.k].r+' en '+(a.i.length===1?'la rep ':a.i.length+' de '+A.n+' reps: ')+lista(a.i)+'.</b></p><p class="nota">'+porQue(a.k)+'</p>';});
   return h+'</section>';}
 function elige(id){if(!NOM[id]||!camMov(id))id="curl-barra";EJ=id;MV=camMov(id);$("ej").value=id;$("tit").textContent=NOM[id];
   $("p1").textContent="Ponlo "+MV.d+(MV.uni?" del lado que trabaja":"")+", parado y a unos 2 metros. Que no se mueva.";$("p2").textContent="Tiene que ver "+MV.ve+". Que nadie más salga en la imagen.";
