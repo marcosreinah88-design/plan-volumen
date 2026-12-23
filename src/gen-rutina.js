@@ -93,7 +93,7 @@ function genRutina(o,BIB){
     if(!algo)break;}
   /* básicos primero dentro de cada día, como en la rutina de Marcos */
   D.forEach(function(d){d.ex.sort(function(a,b){return (a.e.t==="b"?0:1)-(b.e.t==="b"?0:1);});});
-  function sal(x,s){var e=x.e;return {id:e.id,n:e.n,sr:s+" × "+e.sr.split("×")[1].trim(),rest:e.t==="b"?"2–3 min":"90 s",note:"",img:(e.im||[]).slice(),fx:e.fx||""};}  /* fx: imagen de Free Exercise DB, la muestra la bienvenida (paso 6) */
+  function sal(x,s){var e=x.e;return {id:e.id,n:e.n,sr:s+" × "+e.sr.split("×")[1].trim(),rest:e.t==="b"?"2–3 min":"90 s",note:"",img:(e.im||[]).slice(),fx:e.fx||""};}  /* fx: id de antes; la foto sale del id. La muestra la bienvenida (paso 6) */
   var out={desde:o.desde||"",dias:{},ocu:keys.slice(0,Math.min(4,n)),sup:[],zonas:zonas,faltan:faltan,vol:{}};
   var cuenta={};
   D.forEach(function(d){cuenta[d.tipo]=(cuenta[d.tipo]||0)+1;});

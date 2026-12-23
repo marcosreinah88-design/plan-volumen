@@ -90,7 +90,7 @@ function gpsPinta(soloNum){var v=$("gpsv");if(!v||v.hidden)return;if(GPS.res){v.
   if(soloNum){var n=v.querySelector(".gpsn"),gu=v.querySelector(".sergu");if(n){n.outerHTML=nums;if(gu&&st&&st.g)gu.outerHTML=gpsGuiaHTML(st);return;}}
   var rt=st?gpsSimpl(st.pts,300):[];
   var h='<div class="gpsh"><b>'+(x?x[2]+' ':'')+(st||gpsNg()?esc(x[1]):'GPS')+'</b><button type="button" class="x" data-gps="cerrar" aria-label="Cerrar">'+ic("x")+'</button></div>';
-  if(st&&st.g){var pa=st.g.P[st.g.i];if(pa&&pa.k==="des"&&serEq(k))pa=st.g.P[st.g.i+1];h+=gpsGuiaHTML(st)+(pa&&serEq(k)?'<div class="cmofi">'+mdBtnX("dp-"+pa.k,"Cómo hacer: "+esc(serNom(k,pa.k)),"cmoch")+'</div>':'');}
+  if(st&&st.g){var pa=st.g.P[st.g.i];if(pa&&pa.k==="des"&&serEq(k))pa=st.g.P[st.g.i+1];h+=gpsGuiaHTML(st)+(pa&&serEq(k)?'<div class="cmofi">'+mdBtnF("dp-"+pa.k,"Cómo hacer: "+esc(serNom(k,pa.k)))+'</div>':'');}
   if(!st&&GPS.plan)h+='<div class="card"><b>'+esc(GPS.plan.t||"Tu sesión")+' · ≈'+serMin(k,GPS.plan)+' min</b>'+serBarras(k,GPS.plan)+serLista(k,GPS.plan)+'</div>';
   else if(!st)h+='<div class="seg" role="group" aria-label="Deporte">'+[["cor","Correr"],["cam","Caminar"],["bic","Bici"]].map(function(o){return '<button type="button" data-gpsk="'+o[0]+'" aria-pressed="'+(GPS.k===o[0])+'">'+o[1]+'</button>';}).join("")+'</div>';
   if(!st&&!GPS.plan&&!gpsNg())h+=mdFila([{cor:"co-correr",cam:"co-caminar",bic:"bi-bici"}[k]]);

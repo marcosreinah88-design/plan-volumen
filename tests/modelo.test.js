@@ -36,6 +36,11 @@ Object.keys(D.m).filter(i=>!D.m[i].de).forEach(i=>{const d=L.abre(D.m[i]);ok(d,'
     if(k===en.length)ini=X;fin=X;}
   if(!d.fijo)ok(Object.keys(ini.b).every(h=>L_(ini.b[h].p,fin.b[h].p)<.02),'vuelve al inicio sin brinco: '+i);});
 function L_(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);}
+/* fotos de inicio y final: cada movimiento tiene las dos, hechas con el movimiento de ahora, y no sobra ninguna */
+const FO=require('../src/modelo/fotos.js')(),FH=JSON.parse(lee('src/modelo/fotos.json')),base=Object.keys(D.m).filter(i=>!D.m[i].de);
+base.forEach(i=>{[0,1].forEach(j=>ok(fs.existsSync(R+'/ex/m-'+i+'-'+j+'.webp'),'foto '+j+' de '+i));ok(FO[i]&&FH[i]===FO[i].h,'foto al día: '+i+' (node src/modelo/fotos.js y python3 build.py)');});
+ok(Object.keys(FH).length===base.length&&fs.readdirSync(R+'/ex').filter(f=>/^m-/.test(f)).length===base.length*2,'no sobran fotos');
+const al=JSON.parse(lee('index.html').match(/IM_A=(\{[^}]*\})/)[1]);Object.keys(D.m).forEach(i=>ok((al[i]||i)===(D.m[i].de||i),'usa las fotos de su movimiento: '+i));
 /* no hace más lenta la apertura: no van dentro de index.html ni se bajan al instalar */
 const html=lee('index.html'),sw=lee('sw.js');
 ok(!html.includes('"huesos":[')&&!html.includes(D.m.plancha.t.p[0]),'el cuerpo y los pasos no van en index.html');

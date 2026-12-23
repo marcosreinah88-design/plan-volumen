@@ -4,10 +4,11 @@ var $=function(id){return document.getElementById(id);};
 var PD=JSON.parse(document.getElementById("pvdata").textContent);
 /*PERFIL*/
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
-/* imagen j (0 inicio, 1 final) de un ejercicio: las de la rutina de Marcos vienen en data.json (img; build.py las saca a ex/r-<huella>.jpg); las de la rutina generada
-   (fase 2) son de Free Exercise DB (dominio público) y viven en ex/<fx>-0.jpg y -1.jpg del mismo sitio */
-function exImg(e,j){var im=e&&e.img||[];if(im.length)return IMG[im[j]!=null?im[j]:im[0]]||"";
-  return e&&typeof e.fx==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx)?"ex/"+e.fx+"-"+j+".jpg":"";}
+/* foto j (0 inicio, 1 final) de un ejercicio, sacada de nuestro modelo (src/modelo/fotos.js): ex/m-<id>-0.webp y -1.webp. build.py pone IM_V (la
+   huella de todas las fotos) e IM_A (los que usan las fotos de otro). Sin build.py (el artefacto de Claude) salen las de data.json (img) */
+var IM_V="",IM_A={};
+function mdFoto(id,j){return IM_V&&id?"ex/m-"+(IM_A[id]||id)+"-"+j+".webp?v="+IM_V:"";}
+function exImg(e,j){if(IM_V)return mdFoto(mdDe(e),j);var im=e&&e.img||[];return im.length?IMG[im[j]!=null?im[j]:im[0]]||"":"";}
 
 /*DATOS2*/
 /*DIET*/
@@ -1397,7 +1398,7 @@ function renderEntreno(){
     var lastS=last&&last.s?last.s.filter(function(s){return +s[1]>0;}):[];
     var lastH=lastS.length?'<p class="ex-last">La vez pasada ('+(uk?'kg':'lb')+(bo?', sin barra':'')+'): <b>'+lastS.map(function(s){return kgs(Math.max(0,uk?lb2kg(s[0],false)-barKgOf(bo):s[0]-bo))+'×'+s[1];}).join(" · ")+'</b> · '+fromIso(last.d).getDate()+' '+MES3[fromIso(last.d).getMonth()]+'</p>':'';
     var dcB='',detB=barWH(e,id,ro)+lastH+(sug&&sug.s&&(sug.k==="eqv"||/pausa/.test(sug.s))?'<p class="ex-last">'+sug.t+'</p>':'')+ogH+(e.note?'<p class="ex-note">'+esc(noteTx(e.note))+'</p>':'')+bwH(e)+(ro||e._sw?'':altH(e)),non=!!noteOpen[id],mus=musOf(e);
-    return '<article class="ex en'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+(bo?' data-nb="'+bo+'"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'">'+(exImg(e,0)?'<img src="'+esc(exImg(e,0))+'" alt=""><img src="'+esc(exImg(e,1))+'" alt="">':'<span class="noim">Tuyo</span>')+'<span class="num">'+(i+1)+'</span></button>'+
+    return '<article class="ex en'+(e.arm?' arm':'')+(done>=n?' complete':'')+'" data-i="'+i+'" data-x="'+id+'"'+(uk?' data-kg="1"':'')+(bo?' data-nb="'+bo+'"':'')+'><div class="ex-top"><button type="button" class="thumbs" data-lb="'+i+'" aria-label="Ver cómo se hace '+esc(e.n)+'">'+(exImg(e,0)?'<img src="'+esc(exImg(e,0))+'" alt=""><img src="'+esc(exImg(e,1))+'" alt="">'+ic("play"):'<span class="noim">Tuyo</span>')+'<span class="num">'+(i+1)+'</span></button>'+
       '<div class="ex-info">'+swTag(e)+'<h3>'+esc(e.n)+'</h3>'+enMetaHTML(e,n,reps)+enPuntos(n)+'</div>'+
       (mus?'<button type="button" class="enmus" data-mus="'+id+'" aria-expanded="'+!!musOpen[id]+'" aria-controls="mus-'+id+'" aria-label="Ver qué músculos trabaja '+esc(e.n)+'">'+fzMini(e)+'</button>':'')+'</div>'+
       (mus?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(mus,false)+musTxt(mus)+'</button>':'')+
@@ -1791,10 +1792,11 @@ function renderMus(){
 $("pgmus").addEventListener("click",function(e){var b=e.target.closest("[data-muswk]");if(!b)return;musWk=+b.dataset.muswk;renderMus();});
 /* ===== fin F3 ===== */
 
-var LBF='<p class="small muted">Imágenes: Free Exercise DB (dominio público). Úsalas como referencia de posición.</p>';
+/* las dos fotos con su letrero, para la hoja */
+function fotosHTML(a,b,n){return a?'<div class="imgs"><figure><img src="'+esc(a)+'" alt="Posición inicial de '+esc(n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+esc(b)+'" alt="Posición final de '+esc(n)+'"><figcaption>Final</figcaption></figure></div>':'';}
 function openLB(e){
-  lbFrom=document.activeElement;var mid=typeof mdDe==="function"?mdDe(e):null,mz=musOf(e),fotos=exImg(e,0)?'<div class="imgs"><figure><img src="'+esc(exImg(e,0))+'" alt="Posición inicial de '+esc(e.n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+esc(exImg(e,1))+'" alt="Posición final de '+esc(e.n)+'"><figcaption>Final</figcaption></figure></div>':'';
-  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(mid?mdHTML(e.n):fotos)+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span>'+(e.rest?'<span>· descanso '+esc(e.rest)+'</span>':'')+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+(mid&&fotos?more("mdfo","Fotos",fotos+LBF):fotos?LBF:'');
+  lbFrom=document.activeElement;var mid=typeof mdDe==="function"?mdDe(e):null,mz=musOf(e),fotos=fotosHTML(exImg(e,0),exImg(e,1),e.n);
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(mid?mdHTML(e.n):fotos)+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span>'+(e.rest?'<span>· descanso '+esc(e.rest)+'</span>':'')+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+(mid&&fotos?more("mdfo","Inicio y final",fotos):'');
   $("lb").hidden=false;if(mid)mdCorre(mid,mz?mz.p:[],mz?mz.s:[]);$("lbbox").querySelector("[data-close]").focus();
 }
 function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();}

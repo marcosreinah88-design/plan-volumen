@@ -6,9 +6,9 @@ const html=fs.readFileSync(R+'/index.html','utf8'),sw=fs.readFileSync(R+'/sw.js'
 ok(!/data:image\/[a-z]+;base64,[A-Za-z0-9+\/]{500}/.test(html),'index.html no lleva fotos pegadas');
 ok(html.length<2.2e6,'index.html pesa menos de 2.2 MB: '+html.length);
 const usa=JSON.parse(html.match(/<script id="pvdata"[^>]*>([\s\S]*?)<\/script>/)[1]).img;
-ok(usa.length>0&&usa.every(f=>/^ex\/r-[0-9a-f]{10}\.jpg$/.test(f)&&fs.existsSync(R+'/'+f)),'cada imagen de la rutina existe en ex/');
-const hay=fs.readdirSync(R+'/ex').filter(f=>/^r-/.test(f)).map(f=>'ex/'+f).sort();
-ok(JSON.stringify(hay)===JSON.stringify([...new Set(usa)].sort()),'en ex/ no sobran imágenes r-');
+ok(usa.length>0&&usa.every(f=>f===''),'las fotos de data.json no van en la página');
+const imv=html.match(/var IM_V="([0-9a-f]{10})"/)[1];ok(sw.includes('IMGV="'+imv+'"'),'misma huella de fotos en index.html y sw.js');
+const fotos=['plancha','sentadilla-barra','yo-perro'].flatMap(i=>[0,1].map(j=>'ex/m-'+i+'-'+j+'.webp?v='+imv));
 const ver=sw.match(/var V="(\w+)"/)[1];
 ok(html.indexOf('<!--pv-app--><!--pv-v:'+ver+'-->')>0&&html.indexOf('<!--pv-v:')<html.indexOf('<style>'),'misma huella en index.html y sw.js');
 /* sw.js con cachés e internet de mentira */
@@ -28,11 +28,15 @@ const nav={request:{method:'GET',mode:'navigate',url:B+'?a=1'}};
 (async()=>{
   let s=arma(html);await s.manda('install');await s.manda('activate');s.limpia();
   let r=await s.manda('fetch',nav);ok((await r.text())===html&&s.red().length===0,'abre de la copia sin pedir nada a internet');
-  await s.manda('message',{data:{pvimg:1}});ok(s.red().length===new Set(usa).size+2,'baja las imágenes de la rutina y el modelo una vez');
+  s.cach.pvimg={[B+'ex/r-0123456789.jpg']:{},[B+'ex/m-plancha-0.webp?v=0000000000']:{}};
+  await s.manda('message',{data:{pvimg:1,fotos:fotos.concat('https://otro.test/x.webp','index.html',7,'ex/m-plancha-0.webp?v=1')}});ok(s.red().length===fotos.length+2,'baja las fotos de la rutina y el modelo una vez, y nada más');
+  ok(Object.keys(s.cach.pvimg).sort().join()===fotos.map(f=>B+f).sort().join(),'quita las fotos de antes');
   const mu=s.red().filter(u=>/json/.test(u));ok(mu.length===2&&mu.every(u=>/\?v=[0-9a-f]{10}$/.test(u)),'el modelo se pide con su huella');
   s.limpia();r=await s.manda('fetch',{request:{method:'GET',mode:'cors',url:mu[0]}});ok(r&&s.red().length===0,'modelo desde la copia');
-  s.limpia();await s.manda('message',{data:{pvimg:1}});ok(s.red().length===0,'y no las vuelve a bajar');
-  r=await s.manda('fetch',{request:{method:'GET',mode:'no-cors',url:B+usa[0]}});ok(r&&s.red().length===0,'imagen desde la copia');
+  s.limpia();await s.manda('message',{data:{pvimg:1,fotos}});ok(s.red().length===0,'y no las vuelve a bajar');
+  r=await s.manda('fetch',{request:{method:'GET',mode:'no-cors',url:B+fotos[0]}});ok(r&&s.red().length===0,'imagen desde la copia');
+  s=arma(html,true);s.cach.pvimg={[B+'ex/m-plancha-0.webp?v=0000000000']:{v:1}};await s.manda('message',{data:{pvimg:1,fotos}});ok(Object.keys(s.cach.pvimg).length===1,'sin internet no borra las que hay');
+  s=arma(html);await s.manda('install');await s.manda('message',{data:{pvimg:1,fotos}});
   s.cach['pv-vieja']={};await s.manda('activate');ok(!s.cach['pv-vieja']&&s.cach.pvimg&&s.cach.pvmod,'al cambiar de versión se quedan las imágenes');
   s=arma(html.replace('pv-v:'+ver,'pv-v:0000000000'));let fallo=false;await s.manda('install').catch(()=>{fallo=true;});ok(fallo,'no instala una página de otra versión');
   s=arma('<html>wifi del gym</html>');r=await s.manda('fetch',nav);ok(r&&!Object.keys(s.cach['pv-'+ver]).length,'no guarda la página del wifi');

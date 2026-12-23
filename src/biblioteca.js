@@ -14,7 +14,8 @@
    - z: zonas que carga de forma importante (rod rodilla, hom hombro, lum espalda baja, cod codo, mun muñeca). Regla
      conservadora: si la persona marca molestia en una zona, el generador no usa ejercicios que la carguen y activa
      el seguimiento de dolor 0–10. No es diagnóstico.
-   - im: imágenes de data.json (índices en PD.img); fx: id de Free Exercise DB (dominio público) para las que faltan.
+   - im: fotos de data.json, solo para el artefacto de Claude; fx: id que tenía en Free Exercise DB, para reconocer rutinas compartidas de antes.
+     Las fotos de la app salen de nuestro modelo (exImg, src/modelo/fotos.js).
    - mx: ids de los ejercicios de la rutina de Marcos que son este mismo ejercicio (para que su historial coincida).
    ===== */
 var EJX=[

@@ -164,7 +164,7 @@ function yoHTML(){var c=yoCfg();
   h+=yoAjHTML(c);
   var bl="";
   S.it.forEach(function(x){var p=YOX[x.id],ok=ys.indexOf(x.id)>=0;if(!S.mia&&p.b!==bl){bl=p.b;h+='<h3 class="yobl">'+YOBN[bl]+'</h3>';}
-    h+='<article class="ex yoex'+(ok?' complete':'')+'" data-y="'+x.id+'"><div class="yoim">'+yoSVG(p)+'</div><div class="yotx"><h4>'+esc(p.n)+'</h4><span class="small">'+yoTx(x)+'</span><p class="small muted">'+esc(p.c)+'</p><div class="yobs">'+mdBtnX("yo-"+x.id,"Cómo hacerlo")+
+    h+='<article class="ex yoex'+(ok?' complete':'')+'" data-y="'+x.id+'">'+(IM_V?mdPar("yo-"+x.id):'<div class="yoim">'+yoSVG(p)+'</div>')+'<div class="yotx"><h4>'+esc(p.n)+'</h4><span class="small">'+yoTx(x)+'</span><p class="small muted">'+esc(p.c)+'</p><div class="yobs">'+mdBtnX("yo-"+x.id,"Cómo hacerlo")+
       (p.b==="fin"||ok||fut||S.mia?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div></div>'+
       '<input type="checkbox" class="chk" data-yoc="'+x.id+'"'+(ok?' checked':'')+(fut?' disabled':'')+' aria-label="Marcar '+esc(p.n)+' como hecha"></article>';});
   if(!(r.m>0)&&n>0)h+='<button type="button" class="btn ghost wo-fin" data-yo="fin">Terminar aquí ('+n+' de '+tot+' posturas)</button>';
@@ -200,7 +200,7 @@ function yoSig(){var g=YG,p=g.P[g.i];g.i++;g.prep=true;g.pau=false;g.end=Date.no
   if(fin)yoPara();if(p.ult)yoMarca(d,p.id,true);else if(typeof sfx==="function")sfx("serie");
   if(fin&&!(yoReg(d).m>0))yoFin(d);if(view==="entreno")renderEntreno();}
 function yoGuiaHTML(){if(!YG)return "";var g=YG,p=g.P[g.i],q=YOX[p.id],nx=g.P[g.i+1];
-  return '<div class="card yoguia"><span class="eyebrow" id="yofase"></span><div class="yogim">'+yoSVG(q)+'</div><h2>'+esc(q.n)+'</h2><p class="small">'+[p.lado?"Lado "+p.lado:"",p.v?"vuelta "+p.v+" de "+p.vt:""].filter(Boolean).join(" · ")+'</p>'+
+  return '<div class="card yoguia"><span class="eyebrow" id="yofase"></span>'+(IM_V?mdPar("yo-"+p.id,1,"yogf"):'<div class="yogim">'+yoSVG(q)+'</div>')+'<h2>'+esc(q.n)+'</h2><p class="small">'+[p.lado?"Lado "+p.lado:"",p.v?"vuelta "+p.v+" de "+p.vt:""].filter(Boolean).join(" · ")+'</p>'+
     '<b class="yorel" id="yorel" role="timer"></b><div class="prog"><i id="yobar"></i></div><p class="small muted">'+esc(q.c)+'</p>'+mdBtnX("yo-"+p.id,"Cómo hacerlo")+
     '<div class="yobt"><button type="button" class="btn ghost" data-yo="pau">'+(g.pau?'Seguir':'Pausa')+'</button><button type="button" class="btn pri" data-yo="sig">Siguiente</button></div>'+
     '<p class="small muted">'+(nx?'Después: '+esc(YOX[nx.id].n)+(nx.lado?' ('+nx.lado+')':''):'Es la última')+' · <button type="button" class="lnk" data-yo="salir">Salir de la guía</button></p></div>';}

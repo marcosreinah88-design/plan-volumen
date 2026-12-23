@@ -8,7 +8,7 @@
    - Cuenta: con la mitad de las series el día queda en verde y suma a la racha, aunque no hayas cumplido la dieta (la comida de
      viaje no cuenta en contra). Sin rutina hecha el día es pausa (pzOf() da {t:"Viaje",vj:1}): no suma ni rompe la racha ni las
      semanas. No toca pesos, récords, "última vez" ni medallas del gym.
-   - Imágenes de Free Exercise DB (dominio público) en ex/<fx>-0.jpg y -1.jpg. ===== */
+   - Fotos: las de nuestro modelo (mdFoto("vj-"+k,0 o 1)). El segundo dato de cada uno era su foto de antes; se queda para no mover los demás. ===== */
 var VJE={
  lag:["Lagartijas","Pushups","8–20","Si cuesta, apoya las rodillas"],
  lagp:["Lagartijas con pies arriba","Decline_Push-Up","6–15","Pies en la cama o en una silla"],
@@ -73,9 +73,7 @@ var VJI={
  cuerpo:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="4.5" r="2.5"/><path d="M5 9h14v2.5h-4.5V22h-2.6v-5h-.8v5H8.5V11.5H5z"/></svg>',
  fuego:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="currentColor"/></svg>',
  foco:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z"/></svg>',
- flecha:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
  palo:'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>'};
-function vjImg(k,j){return exImg({fx:VJE[k][1]},j);}
 /* tarjeta de Hoy: aviso del viaje y la rutina del día */
 function renderVj(){var c=$("vjc");if(!c)return;var d=selDay,r=vjRango(d);if(!r){c.hidden=true;c.innerHTML="";return;}
   var hoyR=vjRango(TODAY),h='<div class="vjban">'+VJI.playa+'<div><b>Modo viaje</b><span>hasta el '+vjFecha(r.f)+'</span></div>'+
@@ -85,7 +83,7 @@ function renderVj(){var c=$("vjc");if(!c)return;var d=selDay,r=vjRango(d);if(!r)
   h+='<div class="vjrut"><div class="vjh"><span class="eyebrow">Rutina de viaje</span><span class="mono small muted">'+hn+'/'+t+' series</span></div>'+
     '<b class="vjt">'+esc(R.t)+'</b>'+
     '<div class="vjchips"><span>'+VJI.reloj+'20 min</span><span>'+VJI.cuerpo+esc(R.m)+'</span><span>Sin aparatos</span></div>'+
-    '<div class="vjfotos">'+R.ex.map(function(k){return '<img src="'+vjImg(k,0)+'" alt="'+esc(VJE[k][0])+'" loading="lazy">';}).join("")+'</div>'+
+    '<div class="vjfotos">'+R.ex.map(function(k){return '<button type="button" data-mdx="vj-'+k+'" aria-label="Ver cómo se hace '+esc(VJE[k][0])+'"><img src="'+mdFoto("vj-"+k,0)+'" alt="" loading="lazy">'+ic("play")+'</button>';}).join("")+'</div>'+
     '<div class="prog vjprog"><i style="width:'+Math.min(100,hn/t*100)+'%"></i></div>'+
     '<button class="btn vjbtn" type="button" data-vj="go">'+ic("play")+(fut?'Ver rutina':hn>=t?'Ver rutina':hn?'Seguir':'Empezar')+'</button>'+
     (fut?'':'<p class="vjracha'+(ok?' ok':'')+'">'+VJI.fuego+(ok?'Hoy ya cuenta en tu racha':'Cuenta en tu racha con '+Math.ceil(t/2)+' series')+'</p>')+'</div>';
@@ -126,7 +124,7 @@ function vjPintaE(){var d=VJT.d,R=vjRut(d),s=vjSer(d),hn=vjCuenta(s),t=vjTotal(d
   if(VJT.rest>0)h+='<div class="vjrest">'+VJI.reloj+'Descansa <b id="vjrt">'+VJT.rest+'</b> s<button type="button" data-vj="skip">Saltar</button></div>';
   h+=R.ex.map(function(k,i){var e=VJE[k],r=s[i]||[],n=vjCuenta([r]);
     return '<section class="vjex'+(n>=VJ_SETS?' done':'')+'"><div class="vjexn"><b>'+esc(e[0])+'</b><span>'+VJ_SETS+' × '+esc(e[2])+'</span></div>'+
-      '<div class="vjpics"><figure><img src="'+vjImg(k,0)+'" alt="Inicio de '+esc(e[0])+'" loading="lazy"><figcaption>Inicio</figcaption></figure>'+VJI.flecha+'<figure><img src="'+vjImg(k,1)+'" alt="Final de '+esc(e[0])+'" loading="lazy"><figcaption>Final</figcaption></figure></div>'+
+      mdPar("vj-"+k,1)+
       '<p class="vjtip">'+VJI.foco+esc(e[3])+'</p>'+mdBtnX("vj-"+k,"Cómo hacerlo")+
       '<div class="vjsets" role="group" aria-label="Series de '+esc(e[0])+'">'+[0,1,2].map(function(j){return '<button type="button" data-vjs="'+i+'-'+j+'" aria-pressed="'+!!r[j]+'" aria-label="Serie '+(j+1)+'"'+(ro?' disabled':'')+'>'+(r[j]?VJI.palo:(j+1))+'</button>';}).join("")+'</div></section>';}).join("");
   h+='<button type="button" class="btn vjbtn" data-vj="fin">'+VJI.palo+(ro?'Cerrar':'Terminar')+'</button>';

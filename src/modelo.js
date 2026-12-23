@@ -205,7 +205,8 @@ return {huesos:mdHuesos,pose:mdPose,piezas:mdPiezas,cuadro:mdCuadro,abre:mdAbre,
 var MD_V="",MDX={d:null,no:0};
 /* qué modelo le toca a un ejercicio: el de la biblioteca que es ese mismo ejercicio. El cuádriceps "solo de 90° a 45°" tiene el suyo,
    porque ahí el recorrido corto es a propósito. Uno creado a mano no tiene. */
-function mdDe(e){if(!MD_V||!e)return null;var id=exId(e);if(id==="extension-de-cuadriceps-solo-de-90-a-45")return "ext-cuadriceps-45";var x=swOf(id);return x?x.id:null;}
+function mdDe(e){if(!MD_V||!e)return null;var id=exId(e);if(id==="extension-de-cuadriceps-solo-de-90-a-45")return "ext-cuadriceps-45";var x=swOf(id);
+  if(!x&&e.fx)x=EJX.filter(function(q){return q.fx===e.fx;})[0];return x?x.id:null;}  /* fx: rutinas compartidas de antes, sin id */
 function mdBtn(e,i){return mdDe(e)?'<button type="button" class="lnk hl enb cmob" data-lb="'+i+'" aria-label="Cómo hacer '+esc(e.n)+'">'+ic("play")+'Cómo hacerlo</button>':'';}
 function mdBaja(){if(!MDX.d)MDX.d=Promise.all(["cuerpo","modelos"].map(function(f){return fetch("ex/"+f+".json?v="+MD_V,{credentials:"same-origin"}).then(function(r){if(!r.ok)throw new Error(f);return r.json();});}))
     .then(function(r){return {C:r[0],S:MDL.huesos(r[0]),M:r[1].m,E:r[1].ev};}).catch(function(x){MDX.d=null;throw x;});return MDX.d;}
@@ -247,8 +248,21 @@ function mdFo(t){return $("lbbox").querySelector('[data-mk="mdfo"]')?t:"";}
 function mdNom(id){var k=id.slice(3),p=id.slice(0,2),q=p==="yo"?YOX[k]&&YOX[k].n:p==="dp"?(eqTodos()[k]||[])[0]:p==="na"?serEst("nat")[k]:p==="vj"?(VJE[k]||[])[0]:{correr:"Correr",caminar:"Caminar",bici:"Bici"}[k];return q||"";}
 /* botón que abre la hoja; tx = lo que dice (vacío: solo el dibujo de reproducir) */
 function mdBtnX(id,tx,cl){return MD_V?'<button type="button" class="'+(cl||"lnk hl cmob")+'" data-mdx="'+id+'" aria-label="Cómo hacer '+esc(mdNom(id))+'">'+ic("play")+(tx?'<span>'+tx+'</span>':'')+'</button>':'';}
+/* las fotos de tu rutina, para que sw.js las guarde y salgan sin internet: gym, el yoga de la semana y el viaje de hoy */
+if(typeof window!=="undefined")window.pvFotos=function(){var o={},pon=function(id){if(id)[0,1].forEach(function(j){var u=mdFoto(id,j);if(u)o[u]=1;});};
+  try{var G=WG();GK.concat("sup").forEach(function(k){(G[k]&&G[k].ex||[]).forEach(function(e){pon(mdDe(e));});});}catch(e){}
+  try{if(depPlan().yog)for(var i=0;i<7;i++)yoSes(addD(TODAY,i)).it.forEach(function(x){pon("yo-"+x.id);});}catch(e){}
+  try{if(vjRango(TODAY))vjRut(TODAY).ex.forEach(function(k){pon("vj-"+k);});}catch(e){}
+  return Object.keys(o);};
+/* las dos fotos (inicio y final) en un botón que abre la animación; gr = grandes, con su letrero */
+function mdPar(id,gr,cl){var n=esc(mdNom(id)),f=function(j,t){var i='<img src="'+mdFoto(id,j)+'" alt="" loading="lazy">';return gr?'<span>'+i+'<small>'+t+'</small></span>':i;};
+  return '<button type="button" class="fopar'+(gr?' gr':'')+(cl?' '+cl:'')+'" data-mdx="'+id+'" aria-label="Ver cómo se hace '+n+'">'+f(0,"Inicio")+f(1,"Final")+ic("play")+'</button>';}
+/* renglón de una lista para elegir (b): encima de su foto va otro botón que abre la animación; el resto del renglón elige */
+function mdSobre(b,id,n,yo){return '<div class="fob">'+b+(MD_V&&(yo||mdDe({id:id,n:n}))?'<button type="button" class="fov" data-'+(yo?'mdx="yo-':'mdv="')+id+'" aria-label="Ver cómo se hace '+esc(n)+'">'+ic("play")+'</button>':'')+'</div>';}
 /* los de una sesión de correr, natación o bici: un renglón, sin repetir */
-function mdFila(L){var v={},h=MD_V?L.filter(function(i){return i&&!v[i]&&(v[i]=1);}).map(function(i){return mdBtnX(i,esc(mdNom(i)),"cmoch");}).join(""):"";return h?'<div class="cmofi"><span>Cómo hacerlo</span>'+h+'</div>':'';}
+function mdFila(L){var v={},h=MD_V?L.filter(function(i){return i&&!v[i]&&(v[i]=1);}).map(function(i){return mdBtnF(i,esc(mdNom(i)));}).join(""):"";return h?'<div class="cmofi"><span>Cómo hacerlo</span>'+h+'</div>':'';}
+/* botón con las dos fotos chicas y su nombre */
+function mdBtnF(id,tx){return MD_V?'<button type="button" class="cmoch" data-mdx="'+id+'" aria-label="Cómo hacer '+esc(mdNom(id))+'"><img src="'+mdFoto(id,0)+'" alt="" loading="lazy"><img src="'+mdFoto(id,1)+'" alt="" loading="lazy">'+ic("play")+'<span>'+tx+'</span></button>':'';}
 function mdSerie(k,S){var L=[];(S&&S.b||[]).forEach(function(q){(Array.isArray(q[1])?q[1]:[q]).forEach(function(p){L.push(k==="nat"?p[0]==="des"?"":"na-"+(serEst("nat")[p[3]]?p[3]:"lib"):k==="bic"?"bi-bici":/^(cam|cal|enf)$/.test(p[0])?"co-caminar":"co-correr");});});
   if(L.indexOf("co-correr")>0)L.unshift("co-correr");return mdFila(L);}
 /* qué trabaja: lo del modelo o, si usa el movimiento de uno de gym, lo de la biblioteca */
@@ -259,18 +273,23 @@ function mdMusHTML(z){if(!z.p.length)return "";function n(L){return '<b>'+L.map(
 /* abre la hoja. Con una guía corriendo (yoga o deporte) el reloj se pausa y sigue al cerrar; desde el modo viaje hay regreso */
 function mdHoja(id){var n=mdNom(id);if(!n)return;var v=typeof VJT!=="undefined"&&VJT.d&&!$("lb").hidden,g=$("gpsv"),sc=v?$("lbbox").scrollTop:0;
   if(!v){lbFrom=document.activeElement;mdPausa(id);}MDX.at=null;MDX.pad=typeof GPS!=="undefined"&&g&&!g.hidden?(GPS.st?GPS.st.k:GPS.k)==="pad":!!document.querySelector('#v-entreno [data-mdk="pad"]');
-  $("lb").classList.toggle("enc",!!(g&&!g.hidden));
-  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(v?'<button type="button" class="lnk cmoat" data-mdat="1">← Regresar</button>':'')+mdHTML(n)+'<div id="cmom"></div>';
+  $("lb").classList.toggle("enc",!!(g&&!g.hidden)||mdArm());
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(v?'<button type="button" class="lnk cmoat" data-mdat="1">← Regresar</button>':'')+mdHTML(n)+'<div id="cmom"></div>'+more("mdfo","Inicio y final",fotosHTML(mdFoto(id,0),mdFoto(id,1),n));
   $("lbbox").scrollTop=0;$("lb").hidden=false;if(v)MDX.at=function(){vjPintaE();$("lbbox").scrollTop=sc;var b=$("lbbox").querySelector('[data-mdx="'+id+'"]');if(b)b.focus({preventScroll:true});};
   mdCorre(id);$("lbbox").querySelector("[data-close]").focus();}
-function mdPausa(id){MDX.sig=function(){var b=document.querySelector('#gpsv:not([hidden]) [data-mdx="'+id+'"],#v-entreno [data-mdx="'+id+'"]');if(b)b.focus({preventScroll:true});};
+function mdPausa(id){MDX.sig=function(){var b=document.querySelector('#gpsv:not([hidden]) [data-mdx="'+id+'"],#arm:not([hidden]) [data-mdx="'+id+'"],#v-entreno [data-mdx="'+id+'"]');if(b)b.focus({preventScroll:true});};
   var f=MDX.sig,g=$("gpsv");if(typeof YG!=="undefined"&&YG&&!YG.pau){var y=YG;yoPausa();MDX.sig=function(){if(YG===y&&y.pau)yoPausa();f();};}
   else if(typeof GPS!=="undefined"&&GPS.st&&!GPS.st.pausa&&g&&!g.hidden){var s=GPS.st;gpsPausa();MDX.sig=function(){if(GPS.st===s&&s.pausa)gpsPausa();f();};}}
 /* la llama closeLB() */
 function mdCierra(){var f=MDX.sig;MDX.sig=null;MDX.at=null;$("lb").classList.remove("enc");if(f)f();}
-if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mdx]");if(b)mdHoja(b.dataset.mdx);});
-/* ver uno de la biblioteca desde «Cambiar», con regreso a esa hoja */
-function mdVer(x,atras){var e={id:x.id,n:x.n,sr:x.sr,rest:"",img:x.im||[],fx:x.fx||""},f=lbFrom;openLB(e);lbFrom=f;var h=$("lbbox").querySelector(".h");
-  if(h)h.insertAdjacentHTML("afterend",'<button type="button" class="lnk cmoat" data-mdat="1">← Regresar</button>');MDX.at=atras;}
+if(typeof document!=="undefined")document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-mdx],[data-mdv]");if(!b)return;if(b.dataset.mdx)mdHoja(b.dataset.mdx);else mdVer(b);});
+function mdArm(){var a=$("arm");return !!(a&&!a.hidden);}
+/* ver uno de la biblioteca (data-mdv) desde una lista. Si la lista está en la misma hoja («Cambiar»), se guarda tal cual y «← Regresar» la pone
+   de vuelta; desde el editor de rutina la hoja se abre encima y al cerrar sigue ahí */
+function mdVer(b){var id=b.dataset.mdv,x=swOf(id);if(!x)return;var box=$("lbbox"),e={id:id,n:x.n,sr:x.sr,rest:""};
+  if(!box.contains(b)){openLB(e);$("lb").classList.toggle("enc",mdArm());return;}
+  var F=document.createDocumentFragment(),y=box.scrollTop,f=lbFrom;while(box.firstChild)F.appendChild(box.firstChild);
+  openLB(e);lbFrom=f;box.scrollTop=0;box.querySelector(".h").insertAdjacentHTML("afterend",'<button type="button" class="lnk cmoat" data-mdat="1">← Regresar</button>');
+  MDX.at=function(){box.textContent="";box.appendChild(F);box.scrollTop=y;b.focus({preventScroll:true});};}
 (function(){var l=typeof $==="function"&&$("lb");if(l)l.addEventListener("click",function(e){if(e.target.closest("[data-mdat]")&&MDX.at){var f=MDX.at;MDX.at=null;f();}});})();
 if(typeof module!=="undefined")module.exports=MDL;
