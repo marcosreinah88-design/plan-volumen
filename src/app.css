@@ -2915,3 +2915,31 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .yoex{grid-template-columns:104px minmax(0,1fr) auto}
 .yoex .fopar{flex-direction:column;align-items:center}.yoex .fopar img{width:84px;height:84px}
 @media (max-width:350px){.ex.en .thumbs img{width:46px;height:46px}.yoex{grid-template-columns:84px minmax(0,1fr) auto}}
+/* ===== entrenador semanal (entrenador.js, 23 dic 2026) ===== */
+.cch{display:grid;gap:12px}
+.cch[hidden]{display:none}
+.cchh{display:flex;align-items:center;gap:8px}
+.cchh>.fi{width:24px;height:24px;flex:none}
+.cchh h3{margin:0;font-size:1.05rem}
+.cchh span{margin-left:auto;font-size:.78rem;color:var(--muted)}
+.cchp,.cchi{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:12px}
+.cchp>.fi,.cchi>.fi{width:28px;height:28px}
+.cchp>div,.cchi>div{display:grid;gap:8px;min-width:0}
+.cchp h4{margin:0;font-size:1rem;line-height:1.25}
+.cchp p,.cchi p{margin:0;font-size:.86rem;line-height:1.4}
+.cchi{background:transparent}
+.cchi>div{gap:4px}
+.cchi b{font-size:.92rem}
+.cchi p{color:var(--muted)}
+.cchi.al{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
+.cchb{display:flex;gap:8px;flex-wrap:wrap}
+.cchb .btn{min-height:44px}
+.cchv,.cchl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cchv li{display:flex;gap:10px;align-items:center}
+.cchv .fi{width:24px;height:24px;flex:none}
+.cchv span,.cchl span{display:grid;min-width:0}
+.cchv small,.cchl small{font-size:.8rem;color:var(--muted)}
+.cchl li{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.cchl b{font-size:.9rem}
+.cchl .lnk{flex:none;min-height:44px}
+.cch>.lnk{justify-self:start;min-height:32px}
