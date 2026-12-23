@@ -1,52 +1,126 @@
-/* ===== cámara de técnica, etapa 1 (23 dic 2026, pedido de Marcos): cuentas puras, sin cámara ni pantalla. Prueba: tests/camara.test.js
-   Entran los 33 puntos del cuerpo que da MediaPipe Pose (BlazePose) y sale el ángulo del codo, las reps y el recorrido.
-   Ángulo del codo: 180 = brazo estirado; baja al doblarlo. Se mide en el plano de la imagen, por eso hay que grabar de lado.
-   Qué tan exacto es (y por qué no se enseña como dato exacto):
-   - Codo con BlazePose contra laboratorio: error medio 10.5° en la mejor vista (el movimiento de lado a la cámara) y peor en otras;
-     se queda corto cuando el codo se dobla mucho (ETH Zürich, research-collection 62b944dd-2f46-401c-acdc-b9d98ee4d441).
-   - Contar reps depende mucho de dónde va el celular: sentadilla de 0 a 95.5 % de aciertos según ángulo y distancia (JMIR mHealth 2026, e82412).
-   Los umbrales de abajo son decisión de diseño, no salen de un estudio: AMP y CORTA son más grandes que ese error de 10°. ===== */
-var CAM_AMP=40,    /* grados que se tiene que mover el codo, de ida y de vuelta, para que sea una rep */
-  CAM_CORTA=25,    /* grados menos que tus mejores reps de la serie para llamarla "más corta" */
-  CAM_ESTIRA=140,  /* abajo, por debajo de esto el brazo no quedó estirado (40° de margen, por el error de la medición) */
-  CAM_VIS=0.5,     /* confianza mínima de hombro, codo y muñeca */
-  CAM_MINT=500;    /* ms: una rep más rápida que esto es un brinco de la medición */
+"use strict"; /* igual que en la página: así las pruebas truenan si falta declarar algo */
+/* ===== cámara de técnica: cuentas puras, sin cámara ni pantalla. Prueba: tests/camara.test.js. Medición con videos: CONTEXTO.md
+   Etapa 1 (23 dic 2026): curl. Etapa 2 (mismo día, pedido de Marcos): todos los ejercicios de gym que se pueden medir.
+   Entran los 33 puntos del cuerpo de MediaPipe Pose (BlazePose): P en la imagen y W en metros con profundidad estimada.
+   Sale una sola señal por ejercicio (ángulo de una o dos articulaciones, o qué tan separadas están manos o rodillas), y de
+   ella las reps y el recorrido. Los ángulos promedian el de la imagen y el de W: con el celular chueco se compensan.
+   Qué tan exacto es (y por qué no se enseñan grados):
+   - Codo con BlazePose contra laboratorio: error medio 10.5° en la mejor vista y peor en otras
+     (ETH Zürich, research-collection 62b944dd-2f46-401c-acdc-b9d98ee4d441).
+   - Contar depende mucho de dónde va el celular: sentadilla de 0 a 95.5 % según ángulo y distancia (JMIR mHealth 2026, e82412).
+   Los umbrales son decisión de diseño, ajustados con la mitad de los videos y medidos con la otra mitad. ===== */
+var CAM_OLVIDA=4000, /* ms sin subir ni bajar para olvidar el recorrido de antes */
+  CAM_CORTA=25,  /* grados menos que tus mejores reps de la serie para llamarla "más corta" (o 30 % del recorrido, lo mayor) */
+  CAM_ESTIRA=140,  /* por debajo de esto el brazo no quedó estirado (40° de margen, por el error de la medición) */
+  CAM_VIS=0.5,     /* confianza mínima de cada punto que se usa */
+  CAM_MINT=300,    /* ms: una rep más rápida que esto es un brinco de la medición */
+  CAM_FR=0.4;      /* parte del recorrido de tus últimas reps que hay que moverse para que cuente la siguiente */
+/* puntos: hombro 11, codo 13, muñeca 15, cadera 23, rodilla 25, tobillo 27 (izquierda; +1 = derecha) */
+var CAM_ART={codo:[11,13,15],hombro:[23,11,13],cadera:[11,23,25],rodilla:[23,25,27]};
 function camAng(a,b,c,asp){ /* ángulo en b; x va de 0 a 1 igual que y, por eso se corrige con ancho/alto del video */
   var ax=(a.x-b.x)*asp,ay=a.y-b.y,cx=(c.x-b.x)*asp,cy=c.y-b.y,m=Math.hypot(ax,ay)*Math.hypot(cx,cy);
   if(!m)return null;return Math.acos(Math.max(-1,Math.min(1,(ax*cx+ay*cy)/m)))*180/Math.PI;}
+function camAng3(a,b,c){var u=[a.x-b.x,a.y-b.y,a.z-b.z],v=[c.x-b.x,c.y-b.y,c.z-b.z],m=Math.hypot(u[0],u[1],u[2])*Math.hypot(v[0],v[1],v[2]);
+  if(!m)return null;return Math.acos(Math.max(-1,Math.min(1,(u[0]*v[0]+u[1]*v[1]+u[2]*v[2])/m)))*180/Math.PI;}
 function camMed(l){if(!l.length)return null;var s=l.slice().sort(function(a,b){return a-b;}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
-/* un cuadro → {lado,ang,vis,x,y,torso,ancho} o null si no se ve el brazo. lado fijo = "i"/"d"; sin él, el brazo que mejor se ve */
-function camLee(P,asp,lado){if(!P||P.length<25)return null;
-  function v(p){return p&&isFinite(p.x)&&isFinite(p.y)?(p.visibility==null?1:p.visibility):0;}
-  var L={i:[11,13,15,23],d:[12,14,16,24]};
-  function vis(k){return Math.min(v(P[L[k][0]]),v(P[L[k][1]]),v(P[L[k][2]]));}
-  var k=lado||(vis("i")>=vis("d")?"i":"d"),vk=vis(k);if(vk<CAM_VIS)return null;
-  var h=P[L[k][0]],c=P[L[k][1]],m=P[L[k][2]],q=P[L[k][3]],ang=camAng(h,c,m,asp);if(ang==null)return null;
-  var torso=v(q)>=CAM_VIS?Math.hypot((h.x-q.x)*asp,h.y-q.y):null;
-  return {lado:k,ang:ang,vis:vk,x:h.x*asp,y:h.y,torso:torso,ancho:torso?Math.abs(P[11].x-P[12].x)*asp/torso:null};}
-/* qué le falta para empezar; "" = listo. De frente los hombros se ven casi tan anchos como largo es el torso */
-function camFalta(r){if(!r)return "No veo tu brazo completo";if(!r.torso)return "Aléjate: tengo que verte de la cabeza a la cadera";
-  if(r.torso<0.15)return "Acércate un poco";if(r.ancho>0.55)return "Ponte de lado a la cámara";if(r.ang<130)return "Estira el brazo para empezar";return "";}
-/* contador: busca subidas y bajadas del ángulo de más de CAM_AMP grados; lo que tiembla menos que eso no cuenta */
-function camCont(){return {f:"abajo",max:null,min:null,t0:0,ult:[],reps:[]};}
-function camPaso(C,t,ang){ /* regresa true si acaba de completarse una rep */
-  C.ult.push(ang);if(C.ult.length>3)C.ult.shift();var a=camMed(C.ult),u=C.reps[C.reps.length-1];
-  if(C.max==null){C.max=a;C.t0=t;return false;}
-  if(C.f==="abajo"){if(a>=C.max){C.max=a;C.t0=t;}if(u&&u.fin==null)u.baja=C.max;
-    if(a<C.max-CAM_AMP){if(u)u.fin=1;C.f="arriba";C.min=a;C.de=C.max;}return false;}
-  if(a<C.min){C.min=a;}
-  if(a>C.min+CAM_AMP){C.f="abajo";C.max=a;var ok=t-C.t0>=CAM_MINT;if(ok)C.reps.push({t:t,de:C.de,sube:C.min,baja:a,fin:null});C.t0=t;return ok;}
-  return false;}
-/* resumen de la serie. Una rep se compara con tus mejores de esa misma serie, no contra un ángulo ideal */
-function camResumen(C){var R=C.reps.map(function(r){return {sube:Math.round(r.sube),baja:Math.round(r.baja)};}),n=R.length;
+function camV(p){return p&&isFinite(p.x)&&isFinite(p.y)?(p.visibility==null?1:p.visibility):0;}
+/* medida para comparar distancias: el torso; si se ve corto (acostado hacia la cámara), el ancho de hombros */
+function camTam(P,asp){function d(a,b){return camV(P[a])>=CAM_VIS&&camV(P[b])>=CAM_VIS?Math.hypot((P[a].x-P[b].x)*asp,P[a].y-P[b].y):0;}
+  return Math.max(d(11,23),d(12,24),d(11,12)*1.2);}
+/* postura del cuadro: ángulos de las 4 articulaciones, inclinación del torso, y dónde está el punto fijo (en % del torso).
+   Las reps de una serie se parecen entre sí; agarrar o dejar el peso, no */
+function camPose(P,asp,tam,x,y){var o=["codo","hombro","cadera","rodilla"].map(function(j){var s=[];[0,1].forEach(function(d){var I=CAM_ART[j].map(function(i){return i+d;});
+      if(I.every(function(i){return camV(P[i])>=CAM_VIS;})){var a=camAng(P[I[0]],P[I[1]],P[I[2]],asp);if(a!=null)s.push(a);}});return s.length?s.reduce(function(a,b){return a+b;},0)/s.length:null;});
+  var c=[11,12,23,24].every(function(i){return camV(P[i])>=CAM_VIS;});
+  o.push(c?Math.atan2((P[11].x+P[12].x-P[23].x-P[24].x)*asp,P[23].y+P[24].y-P[11].y-P[12].y)*180/Math.PI:null);
+  o.push(x==null||!tam?null:100*x/tam,y==null||!tam?null:100*y/tam);return o;}
+/* señal de un cuadro → {v,l,vis,tam,x,y} o null si no se ven los puntos que hacen falta. l = lados usados: "i", "d" o "id" */
+function camLee(P,W,asp,m,lados){if(!P||P.length<33)return null;var tam=camTam(P,asp),v=null,l="",vis=1;
+  if(m.dist){var a=m.dist==="manos"?15:25;vis=Math.min(camV(P[a]),camV(P[a+1]));if(vis<CAM_VIS||!tam)return null;
+    v=100*Math.hypot((P[a].x-P[a+1].x)*asp,P[a].y-P[a+1].y)/tam;l="id";}
+  else if(m.tilt){vis=Math.min(camV(P[11]),camV(P[12]),camV(P[23]),camV(P[24]));if(vis<CAM_VIS||!tam)return null;
+    v=Math.atan2((P[11].x+P[12].x-P[23].x-P[24].x)*asp,P[23].y+P[24].y-P[11].y-P[12].y)*180/Math.PI;l="id";}
+  else{var s=[];vis=0;["i","d"].forEach(function(k,d){if(lados&&lados.indexOf(k)<0)return;
+      var x=[],q=1;m.j.forEach(function(j){var I=CAM_ART[j].map(function(i){return i+d;});q=Math.min(q,Math.min.apply(null,I.map(function(i){return camV(P[i]);})));
+        var a2=camAng(P[I[0]],P[I[1]],P[I[2]],asp),a3=W&&W[I[0]]&&W[I[2]]?camAng3(W[I[0]],W[I[1]],W[I[2]]):null;
+        if(a2!=null)x.push(a3==null?a2:(a2+a3)/2);});
+      if(q<CAM_VIS||x.length<m.j.length)return;l+=k;vis=Math.max(vis,q);s.push(x.reduce(function(a,b){return a+b;},0)/x.length);});
+    if(!s.length)return null;v=m.uno?Math.min.apply(null,s):s.reduce(function(a,b){return a+b;},0)/s.length;
+    if(m.baja){var h=[0,1].filter(function(d){return camV(P[23+d])>=CAM_VIS&&camV(P[27+d])>=CAM_VIS;}).map(function(d){return 100*(P[27+d].y-P[23+d].y)/tam;}); /* qué tan alta está la cadera: de frente los ángulos casi no cambian */
+      if(!h.length||!tam)return null;v=(v+h.reduce(function(a,b){return a+b;},0)/h.length)/2;}
+    if(m.torso){var d=l==="d"?1:0;v=(v+Math.abs(Math.atan2((P[11+d].x-P[23+d].x)*asp,P[23+d].y-P[11+d].y))*180/Math.PI)/2;}}
+  var A=m.a||23,k=camV(P[A])>=camV(P[A+1])?A:A+1,z=camV(P[k])>=CAM_VIS;
+  var x=z?P[k].x*asp:null,y=z?P[k].y:null;return {v:v,l:l,vis:vis,tam:tam,x:x,y:y,k:k,p:camPose(P,asp,tam,x,y)};}
+/* contador: sube y baja de la señal. La rep se completa al volver a la posición "fin" (1 = señal alta, -1 = señal baja).
+   Lo que se mueve menos que m.min, o menos de CAM_FR de tus últimas reps, no cuenta. En cada rep se guarda la postura a la mitad (p) */
+function camCont(m){return {m:m,f:0,hi:null,lo:null,t0:-1e9,ult:[],rec:[],reps:[],p:null,tp:0,tr:0,ol:false};}
+function camPaso(C,t,v,p){ /* regresa true si acaba de completarse una rep */
+  C.ult.push(v);if(C.ult.length>3)C.ult.shift();var a=camMed(C.ult),u=C.reps[C.reps.length-1],fin=C.m.fin;
+  if(C.hi==null){C.hi=C.lo=a;C.p=p;C.tp=t;return false;}
+  if(t-C.tr>CAM_OLVIDA){C.rec=[];C.ol=true;} /* agacharte por el peso es un movimiento grande: que no deje el listón alto para tus reps */
+  var th=Math.max(C.m.min,C.rec.length?CAM_FR*camMed(C.rec.slice(-6)):0),d=0;
+  if(C.f>=0&&a>C.hi){C.hi=a;if(fin<0){C.p=p;C.tp=t;}}if(C.f<=0&&a<C.lo){C.lo=a;if(fin>0){C.p=p;C.tp=t;}}
+  if(u&&u.ab){u.alto=Math.max(u.alto,a);u.bajo=Math.min(u.bajo,a);} /* el final de la rep sigue hasta que empieza la otra */
+  if(C.f>=0&&C.hi-a>th)d=-1;else if(C.f<=0&&a-C.lo>th)d=1;
+  if(!d)return false;
+  C.tr=t;if(C.f&&!C.ol)C.rec.push(C.hi-C.lo);C.ol=false;var hi=C.hi,lo=C.lo,q=C.p,tp=C.tp;C.f=d;if(d<0)C.lo=a;else C.hi=a;
+  if(d!==fin){if(u)u.ab=false;C.p=p;C.tp=t;return false;}
+  if(t-C.t0<CAM_MINT)return false;C.t0=t;C.reps.push({t:t,tp:tp,p:q,alto:fin>0?a:hi,bajo:fin>0?lo:a,ab:true});return true;}
+/* las reps de la serie, sin lo de antes ni lo de después (agarrar el peso, dejarlo, acomodarte). Una es ajena si a la mitad del
+   movimiento tu postura no se parece a la de las demás; después de una pausa larga se exige que se parezca más. Las de en medio nunca se quitan.
+   En ejercicios de pierna y abdomen (m.pz) no se miran los brazos */
+var CAM_AJ=[15,3,0.2,40,0.4,1.3,1.4],  /* distancia mínima para ser ajena, cuántas veces la normal de la serie, peso de "cambió de lugar", distancia que siempre es ajena, cuánto más estricto tras una pausa,
+     y si llega al mismo ritmo que las demás (hasta 1.3 veces), cuánto más tolerante */
+  CAM_PAUSA=1.8;
+function camSolo(R,m0){var n=R.length;if(n<4)return R;
+  function mc(f){return camMed(R.map(f).filter(function(x){return x!=null;}));}
+  var md=(R[0].p||[]).map(function(_,k){return mc(function(r){return r.p?r.p[k]:null;});}),ma=mc(function(r){return r.alto;}),mb=mc(function(r){return r.bajo;}),dt=[];
+  function dif(i){return Math.min(R[i].tp-R[i-1].tp,R[i].t-R[i-1].t);} /* la primera puede traer mucha espera antes */
+  for(var i=1;i<n;i++)dt.push(R[i].tp-R[i-1].tp);var rt=camMed(dt);
+  function dis(r){var pz=m0&&m0.pz,d=[Math.abs(r.bajo-mb),Math.abs(r.alto-ma)*0.5];(r.p||[]).forEach(function(x,k){if(x==null||md[k]==null||(pz&&k<2))return;
+      var z=Math.abs(x-md[k]);if(k===4&&z>180)z=360-z;d.push(k>4?z*CAM_AJ[2]:z);});
+    d.sort(function(a,b){return b-a;});return (d[0]+d[1]+(d[2]||0))/3;}
+  var D=R.map(dis),lim=Math.max(CAM_AJ[0],Math.min(CAM_AJ[3],CAM_AJ[1]*camMed(D))),a=0,z=n-1,k=0,g=[0];
+  for(i=1;i<n;i++)g.push(dif(i)>CAM_PAUSA*rt?++k:k); /* tramos separados por una pausa larga; el de más reps es tu serie */
+  var c=g.map(function(x){return g.filter(function(y){return y===x;}).length;}),pr=g[c.indexOf(Math.max.apply(null,c))];
+  function aj(i,v){return D[i]>(g[i]!==pr?lim*CAM_AJ[4]:dif(Math.max(i,v))<=CAM_AJ[5]*rt?lim*CAM_AJ[6]:lim);}
+  while(a<z&&aj(a,a+1))a++;while(z>a&&aj(z,z-1))z--;
+  return z-a>=2?R.slice(a,z+1):R;}
+/* resumen. Una rep se compara con tus mejores de esa misma serie, no contra un ángulo ideal. q: hasta dónde no llegó */
+function camResumen(S){var C=camC(S);var m=C.m,R=camSolo(C.reps,m).map(function(r){return {alto:Math.round(r.alto),bajo:Math.round(r.bajo)};}),n=R.length;
   if(!n)return {n:0,cortas:[],estira:true,reps:R};
   function top(l){return camMed(l.slice(0,Math.min(3,l.length)));}
-  var ms=top(R.map(function(r){return r.sube;}).sort(function(a,b){return a-b;})),mb=top(R.map(function(r){return r.baja;}).sort(function(a,b){return b-a;}));
-  var cortas=[];R.forEach(function(r,i){var ar=r.sube-ms>=CAM_CORTA,ab=mb-r.baja>=CAM_CORTA;if(ar||ab)cortas.push({i:i+1,q:ar&&ab?"los dos":ar?"arriba":"abajo"});});
-  return {n:n,cortas:cortas,estira:camMed(R.map(function(r){return r.baja;}))>=CAM_ESTIRA,reps:R};}
-/* qué tan confiable va: L = [{c: contó la cámara, r: hiciste}] */
+  var mb=top(R.map(function(r){return r.bajo;}).sort(function(a,b){return a-b;})),ma=top(R.map(function(r){return r.alto;}).sort(function(a,b){return b-a;})),
+    lim=Math.max(m.dist||m.tilt?0:CAM_CORTA,0.3*(ma-mb)),cortas=[];
+  R.forEach(function(r,i){var b=r.bajo-mb>=lim,a=ma-r.alto>=lim;if(a||b)cortas.push({i:i+1,q:a&&b?"los dos":a?"alto":"bajo"});});
+  return {n:n,cortas:cortas,estira:!m.est||camMed(R.map(function(r){return r.alto;}))>=CAM_ESTIRA,reps:R};}
+/* ----- la serie completa: esperar a que te veas completo, contar, y cerrar sola -----
+   camCuadro regresa: falta (qué arreglar antes de empezar), espera, listo, rep, cuenta, perdido, fin. camN = reps que se enseñan */
+function camSerie(m){return {m:m,C:camCont(m),C2:m.uni?camCont(m):null,on:false,q:0,ult:0,fuera:0,lejos:0,lado:null,msj:""};}
+/* de un lado a la vez: el contador del lado que más se ha movido */
+function camC(S){function mv(C){return C.reps.reduce(function(a,r){return a+r.alto-r.bajo;},0);}return S.C2&&mv(S.C2)>mv(S.C)?S.C2:S.C||S;}
+function camN(S){return camSolo(camC(S).reps,S.m).length;}
+function camFalta(m,P,r){if(!P||P.length<33)return "No te veo. Ponte frente al celular";if(!r)return "Tengo que ver "+m.ve;
+  if(!r.tam)return "Aléjate: tengo que verte de la cabeza a la cadera";if(r.tam<0.1)return "Acércate un poco";return "";}
+function camCuadro(S,P,W,asp,t){var m=S.m,r=camLee(P,W,asp,m,S.lado),C;
+  if(m.uni){var a=camLee(P,W,asp,m,"i"),b=camLee(P,W,asp,m,"d");r=a||b;}
+  S.r=r;
+  if(!S.on){var f=camFalta(m,P,r);if(f){S.q=0;S.lado=null;S.msj=f;return "falta";}
+    if(!S.q){S.q=t;S.lado=m.j&&!m.uni?r.l:null;}if(t-S.q<800)return "espera";S.on=true;S.ult=t;return "listo";}
+  C=camC(S);var R=C.reps,n=R.length>2?camN(S):0;
+  if(!r){if(!S.fuera)S.fuera=t;
+    if(t-S.fuera>5000){if(n>2)return "fin";var z=camSerie(m);for(var k in z)S[k]=z[k];S.msj=camFalta(m,P,r);return "falta";}
+    return t-S.fuera>1500?"perdido":"cuenta";}
+  S.fuera=0;var h=false;
+  if(m.uni){if(a)h=camPaso(S.C,t,a.v,a.p)&&S.C;if(b)h=camPaso(S.C2,t,b.v,b.p)&&S.C2||h;C=camC(S);if(h!==C)h=false;R=C.reps;}
+  else h=camPaso(C,t,r.v,r.p);
+  if(h){if(R.length>1&&n<3&&t-S.ult>8000)R.splice(0,R.length-1);S.ult=t;return "rep";}
+  if(n>2&&t-S.ult>Math.max(6000,Math.min(15000,3*camRitmo(camSolo(R,m)))))return "fin";
+  return "cuenta";}
+function camRitmo(R){var d=[];for(var i=1;i<R.length;i++)d.push(R[i].tp-R[i-1].tp);return d.length?camMed(d):5000;}
+/* qué tan confiable va: L = [{t, c: contó la cámara, r: hiciste, e: ejercicio}] */
 var CAM_META=10;   /* series para decidir; pasa con 8 de 10 exactas y ninguna fallada por más de 1 */
 function camConf(L){var n=L.length,ex=0,peor=0;L.forEach(function(x){var d=Math.abs(x.c-x.r);if(!d)ex++;if(d>peor)peor=d;});
   return {n:n,ex:ex,peor:peor,pasa:n<CAM_META?null:ex/n>=0.8&&peor<=1};}
-function camSan(L){return (Array.isArray(L)?L:[]).filter(function(x){return x&&[x.t,x.c,x.r].every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0;})&&x.c<200&&x.r<200;}).slice(-100);}
-if(typeof module!=="undefined")module.exports={camAng:camAng,camLee:camLee,camFalta:camFalta,camCont:camCont,camPaso:camPaso,camResumen:camResumen,camConf:camConf,camSan:camSan};
+function camSan(L){return (Array.isArray(L)?L:[]).filter(function(x){return x&&[x.t,x.c,x.r].every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0;})&&x.c<200&&x.r<200&&(x.e==null||/^[a-z0-9-]{1,60}$/.test(x.e));}).slice(-300);}
+if(typeof module!=="undefined")module.exports={camAng:camAng,camAng3:camAng3,camLee:camLee,camFalta:camFalta,camCont:camCont,camPaso:camPaso,camResumen:camResumen,camSerie:camSerie,camCuadro:camCuadro,camSolo:camSolo,camC:camC,camN:camN,camConf:camConf,camSan:camSan};

@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js','tecnica.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -130,7 +130,11 @@ assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
 ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier cambio ahí también actualiza la app
 # cámara de técnica (23 dic 2026): página aparte en camara/, con su propia CSP (deja correr WebAssembly y la cámara, y solo habla con
 # este mismo sitio). La CSP de la app no cambia. camara/ia/ trae MediaPipe Pose tal cual (no lo arma este script).
-cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['contador.js','camara.js'])
+cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['ejercicios.js','contador.js','camara.js'])
+# nombres de los ejercicios que la cámara puede medir (los de CAM_G), para el selector
+cg=re.search(r'(?s)var CAM_G=\{(.*?)\n\};',cj).group(1);cid=' '.join(re.findall(r'"([^"]*)"',cg)).split()
+cn=dict(re.findall(r'\{id:"([^"]+)",n:"([^"]+)"',open(base+'src/biblioteca.js',encoding='utf-8').read()))
+cj='var NOM='+json.dumps({i:cn[i] for i in cid},ensure_ascii=False,separators=(',',':'))+';\n'+cj
 assert '</script' not in cj
 ch=open(base+'src/camara/camara.html',encoding='utf-8').read().replace('/*CSS*/',open(base+'src/camara/camara.css',encoding='utf-8').read()).replace('/*JS*/',cj)
 ccsp=("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-"+base64.b64encode(hashlib.sha256(cj.encode('utf-8')).digest()).decode()+"'; "
