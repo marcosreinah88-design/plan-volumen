@@ -127,13 +127,13 @@ function vjPintaE(){var d=VJT.d,R=vjRut(d),s=vjSer(d),hn=vjCuenta(s),t=vjTotal(d
   h+=R.ex.map(function(k,i){var e=VJE[k],r=s[i]||[],n=vjCuenta([r]);
     return '<section class="vjex'+(n>=VJ_SETS?' done':'')+'"><div class="vjexn"><b>'+esc(e[0])+'</b><span>'+VJ_SETS+' × '+esc(e[2])+'</span></div>'+
       '<div class="vjpics"><figure><img src="'+vjImg(k,0)+'" alt="Inicio de '+esc(e[0])+'" loading="lazy"><figcaption>Inicio</figcaption></figure>'+VJI.flecha+'<figure><img src="'+vjImg(k,1)+'" alt="Final de '+esc(e[0])+'" loading="lazy"><figcaption>Final</figcaption></figure></div>'+
-      '<p class="vjtip">'+VJI.foco+esc(e[3])+'</p>'+
+      '<p class="vjtip">'+VJI.foco+esc(e[3])+'</p>'+mdBtnX("vj-"+k,"Cómo hacerlo")+
       '<div class="vjsets" role="group" aria-label="Series de '+esc(e[0])+'">'+[0,1,2].map(function(j){return '<button type="button" data-vjs="'+i+'-'+j+'" aria-pressed="'+!!r[j]+'" aria-label="Serie '+(j+1)+'"'+(ro?' disabled':'')+'>'+(r[j]?VJI.palo:(j+1))+'</button>';}).join("")+'</div></section>';}).join("");
   h+='<button type="button" class="btn vjbtn" data-vj="fin">'+VJI.palo+(ro?'Cerrar':'Terminar')+'</button>';
   box.innerHTML=h;box.scrollTop=sc;vjReloj();}
 function vjReloj(){clearInterval(VJT.tm);if(VJT.rest<=0)return;VJT.tm=setInterval(function(){
-  if($("lb").hidden||!$("vjrt")){clearInterval(VJT.tm);VJT.rest=0;return;}
-  VJT.rest--;if(VJT.rest<=0){clearInterval(VJT.tm);if(typeof sfx==="function")sfx("serie");vjPintaE();return;}$("vjrt").textContent=VJT.rest;},1000);}
+  if($("lb").hidden||!VJT.d){clearInterval(VJT.tm);VJT.rest=0;return;}
+  VJT.rest--;if(VJT.rest<=0){clearInterval(VJT.tm);if(typeof sfx==="function")sfx("serie");if($("vjrt"))vjPintaE();return;}if($("vjrt"))$("vjrt").textContent=VJT.rest;},1000);}
 function vjMarca(i,j){var d=VJT.d;if(!d||locked(d)||ddiff(d,TODAY)>0)return;var R=vjRut(d),dd=dayDoc(d),s=Array.isArray(dd.vj)?dd.vj:[];
   for(var q=0;q<R.ex.length;q++)if(!Array.isArray(s[q]))s[q]=[0,0,0];
   var antes=vjCuenta(s)*2>=vjTotal(d);s[i][j]=s[i][j]?0:1;dd.vj=vjSanDia(s)||[];saveDay(d);

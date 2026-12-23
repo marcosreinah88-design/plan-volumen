@@ -2887,4 +2887,15 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .cmoj{padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:.94rem;line-height:1.4}
 .cmop a{color:var(--gym);text-decoration:underline}
 .cmocam,.cmoat{justify-self:start;display:inline-flex;align-items:center;gap:5px;min-height:44px}.cmocam svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+/* yoga, deportes y viaje */
+.lb.enc{z-index:70}
+.yobs{display:flex;flex-wrap:wrap;gap:2px 16px}
+.cmob[data-mdx]{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;min-height:36px;justify-self:start;font-size:.84rem}
+.serl .cmob[data-mdx]{grid-column:2/-1}
+.yoguia .cmob[data-mdx]{justify-self:center;min-height:44px;font-size:.95rem}
+.vjex .cmob[data-mdx]{min-height:44px;font-size:.95rem}
+.cmob[data-mdx] svg,.cmoch svg{width:20px!important;height:20px!important;padding:4px;box-sizing:border-box;border-radius:50%;background:var(--pri);fill:#fff!important;stroke:#fff!important;stroke-width:1!important;flex:none}
+.cmofi{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:.88rem}.cmofi>span{color:var(--muted)}
+.cmoch{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--fg);font:600 .9rem var(--body);cursor:pointer;text-align:left}
+#cmom:empty{display:none}
 .enact .cmob svg{width:20px;height:20px;padding:4px;box-sizing:border-box;border-radius:50%;background:var(--pri);fill:#fff;stroke:#fff;stroke-width:1}
