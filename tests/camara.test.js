@@ -1,32 +1,52 @@
 /* Pruebas del contador de la cámara de técnica (src/camara/contador.js). Correr: node tests/camara.test.js */
 var C=require("../src/camara/contador.js"),n=0,f=[];function ok(c,m){n++;if(!c)f.push(m);}
-/* serie simulada a 15 cuadros por segundo: cada rep [ángulo arriba, ángulo abajo], 1 s de subida y 1.5 de bajada, con ruido */
+var E=require("../src/camara/ejercicios.js"),EJX=require("../src/biblioteca.js").EJX;
+/* serie simulada a 15 cuadros por segundo: cada rep [señal baja, señal alta], 1 s y 1.5 s, con ruido */
 var sem=7;function az(){sem=(sem*16807)%2147483647;return sem/2147483647-0.5;}
-function serie(R,ru,ini){var c=C.camCont(),t=0,a=ini||165;function va(b,s){var k=Math.round(s*15);for(var i=1;i<=k;i++){t+=1000/15;C.camPaso(c,t,a+(b-a)*i/k+az()*2*ru);}a=b;}
+function serie(R,ru,m){m=m||E.CAM_M.curl;var c=C.camCont(m),t=0,a=165;function va(b,s){var k=Math.round(s*15);for(var i=1;i<=k;i++){t+=1000/15;C.camPaso(c,t,a+(b-a)*i/k+az()*2*ru,null);}a=b;}
   va(a,1);R.forEach(function(r){va(r[0],1);va(r[1],1.5);});va(a,1);return C.camResumen(c);}
 function rep(k,r){var l=[];while(k--)l.push(r);return l;}
-var P=function(x,y){return {x:x,y:y,visibility:0.9};};
+var P=function(x,y,v){return {x:x,y:y,visibility:v==null?0.9:v};};
 ok(Math.abs(C.camAng(P(0,0),P(0,1),P(1,1),1)-90)<1e-6,"ángulo recto");
 ok(Math.abs(C.camAng(P(0,0),P(0.5,1),P(1,2),2)-180)<1e-4,"brazo recto");
 ok(Math.abs(C.camAng(P(0,0),P(0,1),P(0.5,0),2)-45)<1e-6,"corrige la forma del video");
-[1,8,12,20].forEach(function(k){[0,5,10].forEach(function(r){var s=serie(rep(k,[50,165]),r);ok(s.n===k,k+" reps con ruido "+r+" → "+s.n);});});
+ok(Math.abs(C.camAng3({x:0,y:0,z:1},{x:0,y:0,z:0},{x:1,y:0,z:0})-90)<1e-6,"ángulo con profundidad");
+[1,8,12,20].forEach(function(k){[0,5,8].forEach(function(r){var s=serie(rep(k,[50,165]),r);ok(s.n===k,k+" reps con ruido "+r+" → "+s.n);});});
 ok(serie([],10).n===0,"parado con ruido no cuenta");
-ok(serie(rep(5,[140,165]),4).n===0,"moverse 25° no es rep");
+ok(serie(rep(5,[145,165]),4).n===0,"moverse 20° no es rep de curl");
 var s=serie(rep(6,[50,165]).concat([[95,165],[50,110]]),3);ok(s.n===8,"las cortas también cuentan: "+s.n);
-ok(s.cortas.length===2&&s.cortas[0].i===7&&s.cortas[0].q==="arriba"&&s.cortas[1].i===8&&s.cortas[1].q==="abajo","dice cuál y dónde: "+JSON.stringify(s.cortas));
-ok(serie(rep(10,[50,165]),10).cortas.length===0,"con el error normal no inventa cortas");
-ok(serie(rep(6,[50,115]),3,165).estira===false,"avisa si no estiras");ok(serie(rep(6,[50,165]),3).estira===true,"sin aviso si estiras");
+ok(s.cortas.length===2&&s.cortas[0].i===7&&s.cortas[0].q==="bajo"&&s.cortas[1].i===8&&s.cortas[1].q==="alto","dice cuál y dónde: "+JSON.stringify(s.cortas));
+ok(serie(rep(10,[50,165]),8).cortas.length===0,"con el error normal no inventa cortas");
+ok(serie(rep(6,[50,115]),3).estira===false,"avisa si no estiras");ok(serie(rep(6,[50,165]),3).estira===true,"sin aviso si estiras");
 /* un brinco de un solo cuadro no cuenta */
-var c=C.camCont();for(var i=0;i<60;i++)C.camPaso(c,i*66,i===30?40:165);ok(c.reps.length===0,"brinco de un cuadro");
-/* leer el cuerpo: de lado, de frente, incompleto */
-function cuerpo(an){var L=[];for(var i=0;i<33;i++)L.push(P(0.5,0.5));L[11]=P(0.5,0.3);L[12]=P(0.5+an,0.3);L[13]=P(0.5,0.45);L[15]=P(0.5,0.6);L[23]=P(0.5,0.6);L[24]=P(0.5+an,0.6);L[14]=P(0.5+an,0.45);L[16]=P(0.5+an,0.6);return L;}
-ok(C.camFalta(C.camLee(cuerpo(0.02),1))==="","de lado y estirado: listo");
-ok(/de lado/.test(C.camFalta(C.camLee(cuerpo(0.25),1))),"de frente: pide ponerse de lado");
-var m=cuerpo(0.02);m[15].visibility=m[16].visibility=0.1;ok(C.camLee(m,1)===null&&/brazo/.test(C.camFalta(null)),"sin muñeca no lee");
-ok(C.camLee(null,1)===null&&C.camLee([],1)===null,"sin persona");
+var c=C.camCont(E.CAM_M.curl);for(var i=0;i<60;i++)C.camPaso(c,i*66,i===30?40:165,null);ok(c.reps.length===0,"brinco de un cuadro");
+/* agacharse por el peso (80°) no deja el listón alto para reps de poco recorrido (22°) */
+(function(){var c=C.camCont(E.CAM_M.sentadilla),t=0,a=170;function va(b,s){for(var i=1,k=Math.round(s*15);i<=k;i++){t+=1000/15;C.camPaso(c,t,a+(b-a)*i/k,null);}a=b;}
+  va(90,1);va(170,1);va(90,1);va(170,1);va(170,5);for(var i=0;i<8;i++){va(148,1);va(170,1);}ok(c.reps.length>=9,"cuenta reps de poco recorrido después de agacharte: "+c.reps.length);})();
+/* persona de palitos, de lado o de frente, con el codo a "ang" grados y el torso inclinado */
+function cuerpo(ang,o){o=o||{};var L=[];for(var i=0;i<33;i++)L.push(P(0.5,0.5));var dx=o.dx||0.01,vi=o.vi==null?0.9:o.vi;
+  [0,1].forEach(function(d){var x=0.5+(d?dx:-dx),r=(d&&o.solo?165:ang)*Math.PI/180;L[11+d]=P(x,0.3);L[23+d]=P(x,0.6);L[25+d]=P(x,0.75);L[27+d]=P(x,0.9);L[13+d]=P(x,0.42);
+    L[15+d]=P(x+0.12*Math.sin(r),0.42-0.12*Math.cos(r),vi);});
+  if(o.incl)[11,12].forEach(function(i){L[i]=P(0.5+0.3,0.55);});return L;}
+function usa(id,guion,o){var m=E.camMov(id),S=C.camSerie(m),t=0,a=165,ev=[];guion.forEach(function(g){var k=Math.round(g[1]*15);for(var i=1;i<=k;i++){t+=1000/15;
+    var P=g[2]===null?null:cuerpo(a+(g[0]-a)*i/k,Object.assign({},o,g[2]));ev.push(C.camCuadro(S,P,null,1,t));}a=g[0];});return {S:S,ev:ev,n:C.camN(S)};}
+var g=[[165,2]];for(i=0;i<8;i++)g.push([50,1],[165,1.2]);
+var u=usa("curl-barra",g);ok(u.ev.indexOf("listo")>=0&&u.ev.indexOf("listo")<20&&u.n===8,"serie completa: "+u.n);
+u=usa("curl-barra",g.concat([[165,8]]));ok(u.ev.indexOf("fin")>=0,"se cierra sola cuando paras");
+u=usa("curl-barra",g.concat([[165,6,null]]));ok(u.ev.indexOf("fin")>=0,"se cierra si te vas");
+u=usa("curl-barra",[[165,2],[60,1,{incl:1}],[165,1,{incl:1}],[165,1]].concat(g,[[165,1.5],[60,1,{incl:1}],[165,1,{incl:1}]]));ok(u.n===8,"no cuenta agacharte por el peso ni dejarlo: "+u.n);
+u=usa("curl-concentrado",g,{solo:1});ok(u.n===8,"un brazo a la vez, el otro quieto: "+u.n);
+u=usa("curl-barra",g,{vi:0.1});ok(u.n===0&&/codo y muñeca/.test(u.S.msj),"sin muñeca no cuenta y dice qué falta");
+ok(/No te veo/.test(C.camFalta(E.CAM_M.curl,null,null))&&C.camLee(null,null,1,E.CAM_M.curl)===null&&C.camLee([],null,1,E.CAM_M.curl)===null,"sin persona");
+/* cada ejercicio de la biblioteca: o se puede medir, o dice por qué no; nunca los dos */
+var ids={};EJX.forEach(function(e){ids[e.id]=1;var a=!!E.camMov(e.id),b=!!E.CAM_NO[e.id];ok(a!==b,"sin clasificar o repetido: "+e.id);});
+Object.keys(E.CAM_G).forEach(function(k){ok(!!E.CAM_M[k],"grupo sin movimiento: "+k);E.CAM_G[k].split(" ").forEach(function(i){ok(ids[i],"no existe en la biblioteca: "+i);});});
+E.CAM_UNI.forEach(function(i){ok(!!E.camMov(i)&&E.camMov(i).uni===1,"a un lado que no se mide: "+i);});
+Object.keys(E.CAM_M).forEach(function(k){var m=E.CAM_M[k];ok((m.j||m.dist||m.tilt)&&(m.fin===1||m.fin===-1)&&m.min>=15&&m.ve&&m.d,"movimiento incompleto: "+k);ok(!!E.CAM_G[k],"movimiento sin ejercicios: "+k);});
+Object.keys(E.CAM_PR).forEach(function(k){ok(!!E.CAM_M[k]&&E.CAM_PR[k].length===3,"prueba de un movimiento que no existe: "+k);});
 /* criterio para decidir */
 function L(k,e,d){return rep(k-e,{t:1,c:10,r:10}).concat(rep(e,{t:1,c:10,r:10+d}));}
 ok(C.camConf(L(9,0,0)).pasa===null,"menos de 10 no decide");ok(C.camConf(L(10,2,1)).pasa===true,"8 de 10 pasa");
 ok(C.camConf(L(10,3,1)).pasa===false,"7 de 10 no");ok(C.camConf(L(10,1,2)).pasa===false,"un error de 2 no");
-ok(C.camSan([{t:1,c:2,r:"3"},null,{t:1,c:2,r:3}]).length===1&&C.camSan("x").length===0,"limpia lo guardado");
+ok(C.camSan([{t:1,c:2,r:3,e:"curl-barra"},{t:1,c:2,r:3,e:"<b>"}]).length===1,"nombre raro fuera");ok(C.camSan([{t:1,c:2,r:"3"},null,{t:1,c:2,r:3}]).length===1&&C.camSan("x").length===0,"limpia lo guardado");
 console.log(f.length?"FALLAS ("+f.length+" de "+n+"):\n"+f.join("\n"):"camara: "+n+" pruebas bien");process.exit(f.length?1:0);

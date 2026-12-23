@@ -22,7 +22,7 @@ function busL(){
     {t:"Mis tomas",s:"Medicamentos y suplementos, con aviso",w:"Más › Tu día",k:"medicamento medicamentos medicina pastilla pastillas tratamiento vitamina vitaminas suplemento suplementos creatina omega hierro receta toma recordatorio salud",ic:"cre",go:"tom"},
     {t:"Pausar mi plan",s:"Exámenes, enfermedad o descanso, sin perder tu racha",w:"Más › Tu día",k:"pausa pausar examenes finales enfermo enferma enfermedad gripa lesion lesionado descanso descansar parar racha trabajo no puedo entrenar ya volvi",ic:"moon",go:"pau"},
     {t:"Zonas que cuido",s:"Lo que te duele o molesta al entrenar",w:"Más › Tu día",k:"dolor duele molestia rodilla hombro espalda baja codo muñeca lesion zona cuidar",ic:"heart",go:"zon",zu:1},
-    {t:"Cámara de técnica (prueba)",s:"Cuenta tus reps del curl con la cámara",w:"Más › Tu progreso",k:"camara tecnica video contar repeticiones reps recorrido curl biceps forma",ic:"camera",go:"tec",tc:1},
+    {t:"Cámara de técnica (prueba)",s:"Cuenta tus reps con la cámara",w:"Más › Tu progreso",k:"camara tecnica video contar repeticiones reps recorrido curl sentadilla press forma",ic:"camera",go:"tec",tc:1},
     {t:"Meta de agua",s:"Cuánta agua al día",w:"Hoy › Agua",k:"agua litros ml mililitros hidratacion jarra vasos meta",ic:"gear",go:"agu"},
     {t:"Rutina de yoga",s:"Tu yoga con dibujos y reloj",w:"Entreno",k:"yoga posturas estirar estiramiento flexibilidad equilibrio relajar respiracion nivel",ic:"ball",go:"yog",yo:1},
     {t:"Plan de correr",s:"Tus sesiones con guía, reloj y GPS",w:"Entreno",k:"correr running carrera trotar intervalos series ritmo kilometros caminar plan 5k 10k caminadora",ic:"ball",go:"cor",co:1},

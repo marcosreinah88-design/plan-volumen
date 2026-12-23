@@ -17,19 +17,23 @@
 <body>
 <main id="ini">
   <a class="back" href="../">‹ Regresar</a>
-  <h1>Cámara de técnica</h1>
-  <p class="sub">Prueba con un ejercicio: curl de pie, con barra o mancuernas. Cuenta tus reps y te dice cuáles quedaron más cortas.</p>
+  <h1 id="tit">Cámara de técnica</h1>
+  <p class="sub">Cuenta tus reps y te dice cuáles quedaron más cortas.</p>
+  <label class="campo" for="ej">Ejercicio<select id="ej"></select></label>
   <ol class="pasos">
-    <li><b>Apoya el celular</b> parado, a la altura de tu cintura o pecho y a unos 2 metros.</li>
-    <li><b>Ponte de lado</b>, con el brazo que se ve libre. Que salgas de la cabeza a la cadera.</li>
-    <li><b>Estira el brazo.</b> Cuando diga «Listo», empieza.</li>
+    <li><b>Apoya el celular.</b> <span id="p1"></span></li>
+    <li><b>Revisa que salgas completo.</b> <span id="p2"></span></li>
+    <li><b>Espera a que diga «Listo»</b> y empieza. Al terminar, espera unos segundos o toca «Terminar».</li>
   </ol>
   <button type="button" class="btn" id="abre">Abrir cámara</button>
   <p class="nota" id="aviso" role="status">La primera vez baja unos 20 MB. Después funciona sin internet.</p>
+  <p class="nota" id="prob"></p>
   <section class="caja" id="conf"></section>
   <details class="caja"><summary>Qué puede fallar</summary>
     <p>El video se analiza en tu celular. No se graba ni se sube a ningún lado.</p>
-    <p>Se equivoca si hay poca luz, si algo tapa tu brazo, si pasa gente detrás o si no estás de lado.</p>
+    <p>Se equivoca si hay poca luz, si algo te tapa (un rack, una máquina, los discos) o si sale otra persona: puede contar las reps de quien te ayuda.</p>
+    <p>Las reps cuentan aunque queden cortas, y si haces pausas muy largas puede cerrar la serie antes.</p>
+    <p>No sirve para muñeca, talones, encogimientos, giros ni planchas: se mueve muy poco o no lo distingue.</p>
     <p>El ángulo del codo trae un error de unos 10° aun con buena vista (<a href="https://www.research-collection.ethz.ch/items/62b944dd-2f46-401c-acdc-b9d98ee4d441" target="_blank" rel="noopener">estudio de la ETH de Zúrich</a>). Por eso solo marca diferencias grandes, no grados.</p>
     <p>Contar bien depende de dónde pongas el celular: en otro estudio, con sentadillas, fue de 0 a 95 % de aciertos según el lugar (<a href="https://mhealth.jmir.org/2026/1/e82412/PDF" target="_blank" rel="noopener">JMIR 2026</a>).</p>
     <p>No ve tu espalda, tus muñecas ni si te duele algo. No sustituye a un entrenador.</p>
