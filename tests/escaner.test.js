@@ -16,6 +16,14 @@ ok(E.prOFF(P({"energy_100g":418.4,"proteins_100g":0,"carbohydrates_100g":0,"fat_
 ok(E.prOFF(P({"energy-kcal_100g":42},{quantity:"355 ml"})).u==="ml"&&E.prOFF(P({},{quantity:"1 L"})).u==="ml"&&E.prOFF(P({},{quantity:"250 g",product_quantity_unit:"g"})).u==="g"&&E.prOFF(P({},{serving_quantity_unit:"g",quantity:"1 l"})).u==="g","líquidos");
 x=E.prOFF(P({"energy-kcal_100g":42,"proteins_100g":900}));ok(x.p===null&&x.h===null&&x.l===null,"lo que falta o es imposible queda vacío, no en 0");
 ok(E.prOFF({status:0})===null&&E.prOFF(null)===null&&E.prOFF({status:1,product:null})===null&&E.prOFF({product:{nutriments:"x"}}).k===null,"no encontrado");
+/* copia de México */
+const MX=fs.readFileSync(path.join(R,"escaner","mx.txt"),"utf8"),ML=MX.trim().split("\n");
+ok(/^# \d{4}-\d\d-\d\d \d+ .*Open Food Facts.*ODbL/.test(ML[0])&&+ML[0].split(" ")[2]===ML.length-1&&ML.length>10000,"mx.txt: primera línea con fecha, cuántos y licencia");
+ok(new Set(ML.slice(1).map(l=>l.split("\t")[0])).size===ML.length-1,"mx.txt: sin repetidos");
+{const mal=ML.slice(1).filter(l=>{const c=l.split("\t")[0];return E.prCod(c)!==c||E.prTienda(c)||/[<>"'`\\]/.test(l);});ok(!mal.length,"mx.txt: códigos y textos limpios: "+mal.slice(0,3).join(" / "));
+ const nul=ML.slice(1).filter((l,i)=>i%25===0&&!E.prMx(MX,l.split("\t")[0]));ok(!nul.length,"mx.txt: se lee cada producto: "+nul.slice(0,3).join(" / "));}
+{const t="# x\n7501055300075\tUno\tMarca\t42\t0\t10.6\t0\t\tm\t250\n96385074\tDos\t\t100\t1\t2\t3\n",a=E.prMx(t,"7501055300075"),b=E.prMx(t,"96385074");
+ ok(a.u==="ml"&&a.po===250&&a.f===null&&a.k===42&&b.n==="Dos"&&b.u==="g"&&!b.po&&E.prMx(t,"5300075")===null&&E.prMx("",  "96385074")===null,"renglón a producto: "+JSON.stringify([a,b]));}
 /* kcal contra gramos */
 ok(E.prCuadra({k:539,p:6.3,h:57.5,l:30.9,f:0})&&E.prCuadra({k:0,p:0,h:0,l:0})&&E.prCuadra({k:370,p:13,h:60,l:7,f:10})&&E.prCuadra({k:340,p:13,h:67,l:7,f:27}),"cuadra, con la fibra dentro o fuera");
 ok(!E.prCuadra({k:97,p:30,h:40,l:20})&&!E.prCuadra({k:2252,p:6,h:57,l:31})&&!E.prCuadra({k:20,p:50,h:50,l:50}),"no cuadra");
@@ -63,6 +71,6 @@ function img(c,o){const b=ean(c),W=800,H=400,d=new Uint8ClampedArray(W*H*4),px=o
   for(const o of [{px:4},{px:2.2,r:40},{px:3,r:30,g:8},{px:3,g:90},{px:3,g:180,r:30}]){const I=img("7501055300075",o),q=Object.assign(Object.create(c2.ImageData.prototype),I),L=await c2.ZX.readBarcodes(q,OP);
     ok(L[0]&&L[0].text==="7501055300075","lee "+JSON.stringify(o)+": "+(L[0]&&L[0].text));}
   const I=img("7501055300075",{px:0.01,r:60}),L=await c2.ZX.readBarcodes(Object.assign(Object.create(c2.ImageData.prototype),I),OP);ok(!L.length,"sin código no inventa uno");
-  const h=fs.readFileSync(path.join(R,"index.html"),"utf8");ok(/var PR_V="[0-9a-f]{10}"/.test(h),"index.html trae la huella del lector");
+  const h=fs.readFileSync(path.join(R,"index.html"),"utf8");ok(/var PR_V="[0-9a-f]{10}",PR_DV="[0-9a-f]{10}"/.test(h),"index.html trae la huella del lector");
   console.log(f.length?"FALLAS ("+f.length+" de "+n+"):\n"+f.join("\n"):"escáner: "+n+" pruebas bien");process.exit(f.length?1:0);
 })().catch(e=>{console.log("FALLA",e);process.exit(1);});

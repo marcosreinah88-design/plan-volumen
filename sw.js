@@ -1,5 +1,5 @@
-/* versión 43cf5ba9a1: cada build cambia este número y el teléfono baja la app nueva */
-var V="43cf5ba9a1",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión ce234ce91b: cada build cambia este número y el teléfono baja la app nueva */
+var V="ce234ce91b",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
 var IMGC="pvimg",IMGV="c65edb44d5";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
@@ -43,13 +43,16 @@ function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\.webp\\?v="+IMGV+
   return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod));});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}));});
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
 function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
     return c.delete(req,{ignoreSearch:true}).then(function(){return c.put(req,cp);}).catch(function(){}).then(function(){return r;});},
     function(){return c.match(req,{ignoreSearch:true}).then(function(v){return v||Response.error();});});});});}
 function bajaMod(){return MODS.reduce(function(p,f){return p.then(function(){return modelo(new Request(new URL(f,location.href).href));});},Promise.resolve()).catch(function(){});}
+/* escáner sin internet: la lista la manda la página (solo a quien ve el escáner); modelo() no vuelve a bajar lo que ya está */
+function bajaEsc(L){return (Array.isArray(L)?L:[]).filter(function(f){return typeof f==="string"&&/^escaner\/(\?v=[0-9a-f]{10}|mx\.txt\?v=[0-9a-f]{10}|zx-[0-9.]+\/zxing(\.js|_reader\.wasm))$/.test(f);}).slice(0,6).reduce(function(p,f){
+  return p.then(function(){return modelo(new Request(new URL(f,location.href).href)).catch(function(){});});},Promise.resolve());}
 /* letras de Google: se guardan la primera vez y después salen de la copia (sin internet no bloquean la pantalla) */
 function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return Promise.race([fetch(req).then(function(r){if(r&&(r.ok||r.type==="opaque"))c.put(req,r.clone()).catch(function(){});return r;}),

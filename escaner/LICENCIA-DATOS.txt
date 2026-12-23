@@ -1,0 +1,8 @@
+escaner/mx.txt es una base derivada de Open Food Facts (https://world.openfoodfacts.org).
+Contains information from Open Food Facts, which is made available here under the Open Database License (ODbL) 1.0:
+https://opendatacommons.org/licenses/odbl/1-0/
+El contenido individual está bajo la Database Contents License (DbCL) 1.0: https://opendatacommons.org/licenses/dbcl/1-0/
+
+Puedes copiar, compartir y modificar escaner/mx.txt con las mismas condiciones: citar a Open Food Facts y compartir igual.
+Cambios: solo productos vendidos en México o con código 750 que traen todos los datos, con menos campos y números redondeados.
+Se arma con src/escaner/productos.js. La licencia del resto del repositorio (LICENSE) no aplica a ese archivo.
