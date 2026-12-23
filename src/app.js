@@ -1401,7 +1401,7 @@ function renderEntreno(){
       (mus?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(mus,false)+musTxt(mus)+'</button>':'')+
       '<div class="enmid">'+enHoyHTML(sug)+swNew(e,last,ro)+(ro?'':stallH(e,id,DH,ogd,uk,bo))+(typeof hvExTop==="function"?hvExTop(e,id,i,g,ro,sug,last,uk,bo):'')+'</div>'+
       barSw(e,id,bo,ro)+'<div class="enseth" aria-hidden="true"><span>Serie</span><span>Peso</span><span>Reps</span><span>Listo</span></div><div class="sets">'+setsH+'</div>'+
-      '<div class="ex-lnks enact"><button type="button" class="lnk hl enb" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+cmI("barras")+'Historial</button>'+(ro?'':enBtns(swBtn(e,k)).replace(ic("swap"),cmI("intercambio")))+(typeof hvExLnks==="function"?enBtns(hvExLnks(e,id,ro)).replace(/<button[^>]*data-hvdc[\s\S]*?<\/button>/,function(m){dcB=m;return '';}):'')+
+      '<div class="ex-lnks enact"><button type="button" class="lnk hl enb" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+cmI("barras")+'Historial</button>'+(ro||typeof tecBtn!=="function"?'':tecBtn(e))+(ro?'':enBtns(swBtn(e,k)).replace(ic("swap"),cmI("intercambio")))+(typeof hvExLnks==="function"?enBtns(hvExLnks(e,id,ro)).replace(/<button[^>]*data-hvdc[\s\S]*?<\/button>/,function(m){dcB=m;return '';}):'')+
       (detB||dcB?'<button type="button" class="lnk ntog enb" data-note="'+id+'" aria-expanded="'+non+'" aria-controls="nt-'+id+'">'+cmI("ojo")+'Más<i class="chv" aria-hidden="true"></i></button>':'')+'</div>'+
       (detB||dcB?'<div class="ex-nt" id="nt-'+id+'"'+(non?'':' hidden')+'>'+(dcB?'<div class="ex-lnks enact ormas">'+dcB+'</div>':'')+detB+'</div>':'')+'</article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"")+zdCards()+(ro?"":armBtnHTML());
@@ -3484,14 +3484,14 @@ var R={hoy:renderHoy,entreno:renderEntreno,comida:renderComida,progreso:renderPr
    subpágina con "‹ regresar" fijo arriba (también regresa el botón atrás del navegador y deslizar desde la orilla izquierda). */
 var MASL=[
   ["Tu día",[["hor","Tu horario","clock"],["dep","Tus deportes","ball"],["tom","Mis tomas","cre"],["pau","Pausar mi plan","moon"],["zon","Zonas que cuido","heart"]]],
-  ["Tu progreso",[["pg:fot","Fotos","camera"],["pg:med","Medallas","medal"],["blk","Revisión del bloque","chart"]]],
+  ["Tu progreso",[["pg:fot","Fotos","camera"],["pg:med","Medallas","medal"],["blk","Revisión del bloque","chart"],["tec","Cámara de técnica (prueba)","camera"]]],
   ["Aprende",[["guia","Guía para empezar","book"]]],
   ["Ajustes",[["aj:General","General","gear"],["aj:Avisos","Avisos","bell"],["aj:Tus datos","Tus datos y respaldo","cloud"],["aj:Acerca","Acerca de la app","info"]]]];
 function masVal(k){if(k==="pau")return pzMasVal();if(k==="zon")return zuMasVal();if(k==="tom")return tmMasVal();if(k==="dep")return depMasVal();if(k==="hor")return horMasVal();if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
 function renderMas(){
   var md=mdNew();
   var bf=document.activeElement&&document.activeElement.id==="busq";
-  $("v-mas").innerHTML='<div class="sec-h"><h2>Más</h2></div>'+'<button type="button" class="card ornew" data-mas="guia"><span aria-hidden="true">'+ic("book")+'</span><span><b>¿Eres nuevo?</b><small>La guía te explica la app en 2 minutos.</small></span><span class="chv" aria-hidden="true">›</span></button>'+busHTML()+'<div id="masgr" class="masgr">'+MASL.map(function(G){var it=G[1].filter(function(x){return (PWA||!/^aj:(Avisos|Tus datos)/.test(x[0]))&&(x[0]!=="zon"||zuOn());});return '<div class="masg"><h3 class="ajg">'+G[0]+'</h3><div class="card masl">'+it.map(function(x){
+  $("v-mas").innerHTML='<div class="sec-h"><h2>Más</h2></div>'+'<button type="button" class="card ornew" data-mas="guia"><span aria-hidden="true">'+ic("book")+'</span><span><b>¿Eres nuevo?</b><small>La guía te explica la app en 2 minutos.</small></span><span class="chv" aria-hidden="true">›</span></button>'+busHTML()+'<div id="masgr" class="masgr">'+MASL.map(function(G){var it=G[1].filter(function(x){return (PWA||!/^aj:(Avisos|Tus datos)/.test(x[0]))&&(x[0]!=="zon"||zuOn())&&(x[0]!=="tec"||tecOn());});return '<div class="masg"><h3 class="ajg">'+G[0]+'</h3><div class="card masl">'+it.map(function(x){
     var v=PWA||/^(hor|dep|tom|pau|zon)$/.test(x[0])?masVal(x[0]):'';
     return '<button type="button" class="masi" data-mas="'+x[0]+'"><span class="mic">'+ic(x[2])+'</span><b class="mtx">'+x[1]+(x[0]==="pg:med"&&md?' <i class="mdot" aria-label="nueva"></i>':'')+'</b>'+(v?'<span class="mval">'+v+'</span>':'')+'<span class="chv" aria-hidden="true">›</span></button>';}).join("")+'</div></div>';}).join("")+
     '<p class="small muted" style="text-align:center">Versión '+APPV+'</p></div>';
@@ -3504,6 +3504,7 @@ $("v-mas").addEventListener("click",function(e){var b=e.target.closest("[data-ma
   if(a==="tom"){tmAbrir();return;}
   if(a==="pau"){pzAbrir();return;}
   if(a==="zon"){zuAbrir();return;}
+  if(a==="tec"){tecAbrir();return;}
   if(a==="guia"){show("guia");return;}
   if(a==="blk"){goBlk();return;}
   if(a.indexOf("pg:")===0){show("progreso",{sub:a.slice(3)});return;}
