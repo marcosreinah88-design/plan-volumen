@@ -1366,6 +1366,7 @@ function renderEntreno(){
     if(ddiff(cd,TODAY)<0)notes=(wtoday?'<p class="note info">Lo que anotes se guarda <b>hoy</b>. <a href="#" data-wtoday="0">Guardarlo el '+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+'</a></p>':'<p class="note info">Lo que anotes se guarda el <b>'+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+' '+MES3[cd.getMonth()]+'</b> y sale en ese día en Hoy. <a href="#" data-wtoday="1">¿Lo hiciste hoy?</a></p>')+notes;
     else notes='<p class="note info">'+(GD[todayK]?'Hoy toca <b>'+esc(GD[todayK].t)+'</b>.':'<b>Hoy descansas.</b>')+'</p>'+notes;}
   if(gymClosed(woDate()))notes='<p class="note info"><b>Marcaste el gym cerrado este día.</b> Si entrenas en otro lado, anota tus series y el día cuenta normal.</p>'+notes;
+  if(PF.BV&&PF.BV.r&&PF.BV.r.emb&&PF.BV.r.sexo!=="h")notes='<p class="note">'+GR_EMB+' Si ya no aplica, usa «Actualizar mi plan» en Más › General.</p>'+notes;
   if(LEGK[k]){var rr0=rodReady();if(rr0)notes+='<p class="note info"><b>Rodilla: '+rr0.w+' semanas sin molestias.</b> Pregúntale a tu fisio por la sentadilla en Smith o hack hasta 90°.</p>';}
   if(wm==="ocu")notes='<p class="note info"><b>Semana ocupada:</b> 2 series por ejercicio; jueves y sábado descansas sin culpa.</p>'+notes;
   if(ro&&fwk(wfor))notes='<p class="note info"><b>Vista previa del '+DAYS[wfor.getDay()].n.toLowerCase()+' '+wfor.getDate()+' '+MES3[wfor.getMonth()]+'.</b> Así viene tu rutina; se anota cuando llegue el día. <a href="#" data-wk="0">Volver a esta semana</a></p>';

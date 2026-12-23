@@ -10,7 +10,7 @@
      Helms 2023: subir más rápido sumó sobre todo grasa, no músculo ni fuerza);
      bajar grasa −0.5 % por semana (Helms 2014: 0.5–1 %); recomposición y mantener = gasto del día.
      1 kg por semana ≈ 7 700 kcal → kcal diarias = % × peso × 1 100.
-   - Proteína: 1.6 g/kg (Morton 2018; Nunes 2022, 62 estudios: el efecto aparece desde 1.6 g/kg en menores de 65); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
+   - Proteína: 1.6 g/kg (Morton 2018; Nunes 2022, 62 estudios: el efecto aparece desde 1.6 g/kg en menores de 65); 2.2 g/kg en déficit (Helms 2014; Refalo 2025: hasta ~1.9 g/kg se pierde menos masa magra y más no estorba). Con IMC de 30 o más se usa el peso que daría
      IMC 25, para no inflarla. La proteína en polvo cuenta dentro.
    - Grasa: 25 % de las kcal, nunca menos de 20 % (Thomas 2016, posición ACSM/AND/DC: 20–35 %). Carbohidratos: el resto.
    - Límites que no se rompen: nunca por debajo del gasto basal; sin déficit con IMC < 18.5, embarazo o lactancia,
@@ -62,7 +62,10 @@ function genDieta(o,BP){
     notas.push(sinNumeros?"Por tus respuestas sobre la comida, el plan no lleva déficit ni números. Si te preocupa cómo comes, habla con un profesional de la salud."
       :o.embarazo?"En embarazo o lactancia no se baja de peso: el plan queda en mantenimiento. Tu médico o nutriólogo ajusta las calorías."
       :"Con IMC menor a 18.5 no se baja de peso: el plan queda en mantenimiento.");}
-  if(o.embarazo)notas.push("Embarazo o lactancia: revisa este plan con tu médico o nutriólogo antes de empezar.");
+  /* CDC: +340 kcal al día en el 2.º trimestre, +450 en el 3.º y +330 a 400 en lactancia. No se suman solas porque la app no sabe el trimestre
+     ni si es embarazo o lactancia: se avisa (sin números si el plan va sin números). */
+  if(o.embarazo)notas.push("Embarazo o lactancia: revisa este plan con tu médico o nutriólogo antes de empezar. "+(sinNumeros?"El plan no incluye la comida extra que se necesita desde el cuarto mes y en lactancia.":
+    "Tus calorías no incluyen lo extra que se necesita: unas 340 más al día del cuarto al sexto mes, unas 450 en los últimos tres y de 330 a 400 en lactancia."));
   var ritmo=obj==="ganar"?((o.nivel||0)>=2?0.25:0.5):obj==="bajar"?-0.5:0;
   ritmo=Math.max(-1,ritmo);
   /* sin pesas, el superávit sube sobre todo grasa: el músculo necesita entrenar fuerza (Helms 2023 lo midió incluso entrenando) */

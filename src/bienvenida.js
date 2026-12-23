@@ -367,6 +367,7 @@ function bvPlanHTML(P){
   else{var K=Object.keys(r.dias);
     rt='<ul class="bvdays">'+K.map(function(k){var x=r.dias[k];return '<li><span class="bvdd">'+DN[k]+'</span><span class="bvdx"><b>'+esc(x.t)+'</b><small>'+x.ex.length+' ejercicios · '+x.min+' min</small></span></li>';}).join("")+'</ul>';
     if(r.faltan.length)rt+='<p class="small">No encontré ejercicio para '+esc(r.faltan.map(function(x){return musGrTx(x.g).toLowerCase();}).join(", "))+' con lo que marcaste (equipo, nivel, molestias y ejercicios que no quieres). Pregúntale a un fisioterapeuta o entrenador.</p>';
+    if(bvR.emb&&bvR.sexo!=="h")rt+='<p class="alert">'+GR_EMB+'</p>';
     rt+='<p class="bvnote">'+'Cada semana la app te dice cuántas reps dejar de sobra en cada serie.'+'</p>';
     if(r.cortos.length)rt+='<p class="small muted">Con '+bvR.min+' min no alcanzan las series mínimas para '+esc(r.cortos.map(function(x){return musGrTx(x).toLowerCase();}).join(", ").replace(/, ([^,]*)$/," y $1"))+'. Si puedes, sube los minutos o los días.</p>';
     rt='<p class="bvmeta">'+K.length+' días por semana</p>'+rt;}
