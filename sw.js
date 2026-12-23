@@ -1,7 +1,7 @@
-/* versión ed7107cc5f: cada build cambia este número y el teléfono baja la app nueva */
-var V="ed7107cc5f",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
-/* imágenes de ejercicios: en su propia caché, que no se borra al cambiar de versión (cada imagen nueva lleva otro nombre) */
-var IMGC="pvimg",IMGS="58209a8891 ef930b492a 6fc887db89 438f2624d0 cc27c5b5ff 259a20e892 d04e1d258a 52acd72e94 fc78147085 a182cc1fa3 8928e9fc71 17a7f3244d 40ec935301 9a0d2fe078 4733fd5af3 ae29d3662c 1facf8acd7 5ef836a13f 6562ac2dcf 8002823f96 f1ff0b4858 6e84bc9381 fcdbe16dff 71d5799c02 9feb1bab06 eddcbc5cac 61e003aa95 3f3a71a4bc 4656628957 0b67701bb8 c0103c3df3 d32f5ee800 c604d9775f 40d709dfa3 bfb759e4e8 130a9259c9 9ced978f01 df93339235 008536b857 355fc01397 d8ca41aba9 844ba47647 cf44867f4f 2c6f85ee50 bec78746d8 5b8207aec2 955db7d615 e86564d593 cffa756424 0e33760082 2854f5d04b 85263b7b1a ddba0fe76a 135dfc48ee 20b0534e84 82a1541e7d ab1aa3d854 e7635e7843 978bcdffc4 8371076683 bc352b568c eb78475759 1faa0dddeb d213fa2aef a195c6e888 d94bb63bca 48f6733ad5 09bb5f4557 148886adec ea3deeedc4 13440bee76 c74d1c28d6 de13f86cc4 9c3c3d8bc7 288c60f7df c4f007e808 d541855809 5ccf0d5cee c32ad3f8e0 9fa7bf1e8f f96fe9aaa9 d1793123a5 ac7eeb0738 657013f878 85856af33a 65eeabc6e1 e385abbdf5 907a0550a9".split(" ").map(function(h){return "ex/r-"+h+".jpg";});
+/* versión 231d90799a: cada build cambia este número y el teléfono baja la app nueva */
+var V="231d90799a",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
+var IMGC="pvimg",IMGV="c65edb44d5";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
 var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=0bc6d8be5b";});
 var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
@@ -33,15 +33,16 @@ function revisar(r,nav){if(!ok(r))return Promise.resolve(false);if(!nav)return P
 function app(e){var req=e.request,nav=req.mode==="navigate",key=nav?INICIO:req;
   return caches.open(C).then(function(c){return c.match(key,{ignoreSearch:true}).then(function(h){if(h)return h;
     return fetch(nav?INICIO:req).then(function(r){return revisar(r,nav).then(function(b){if(b)c.put(key,r.clone()).catch(function(){});return r;});});});});}
-function imagen(e){var req=e.request;return caches.open(IMGC).then(function(c){return c.match(req,{ignoreSearch:true}).then(function(h){if(h)return h;
-  return fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;});});});}
-/* con la app ya abierta: baja las imágenes de la rutina que falten, de 4 en 4, y quita las que ya no se usan */
-function bajaImgs(){return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},quiero={};
-  ks.forEach(function(k){ya[k.url]=1;});var urls=IMGS.map(function(f){return new URL(f,location.href).href;});urls.forEach(function(u){quiero[u]=1;});
-  var L=urls.filter(function(u){return !ya[u];});
-  function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(ok(r))return c.put(u,r);}).catch(function(){L=[];}).then(una);}
-  return Promise.all([una(),una(),una(),una()].concat(ks.filter(function(k){return /\/ex\/r-/.test(k.url)&&!quiero[k.url];}).map(function(k){return c.delete(k);})));});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs().catch(function(){}).then(bajaMod));});
+function imagen(e){var req=e.request;return caches.open(IMGC).then(function(c){return c.match(req).then(function(h){if(h)return h;
+  return fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;},
+    function(){return c.match(req,{ignoreSearch:true}).then(function(v){return v||Response.error();});});});});}
+/* con la app ya abierta: baja las fotos de tu rutina que falten (la página manda cuáles), de 4 en 4; si bajaron todas, quita las de antes */
+function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\.webp\\?v="+IMGV+"$");
+  L=(Array.isArray(L)?L:[]).filter(function(f){return typeof f==="string"&&re.test(f);}).slice(0,300).map(function(f){return new URL(f,location.href).href;});if(!L.length)return Promise.resolve();
+  return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
+  function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
+  return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod));});
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
 function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
@@ -58,7 +59,7 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     if(/\/ex\/(cuerpo|modelos)\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
-    e.respondWith(/\/ex\/[^\/]+\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
+    e.respondWith(/\/ex\/[^\/]+\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.

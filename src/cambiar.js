@@ -27,7 +27,7 @@ function cjBtn(id){return cjPuede(id)?'<button type="button" class="lnk hl" data
 function cjAbrir(id){var e=CJX[id];if(!e)return;var L=cjOpciones(id);lbFrom=document.activeElement;
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Cambiar ejercicio</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
     '<p class="small">¿No te gusta o no te sale <b>'+esc(e.n)+'</b>? Elige otro que trabaja lo mismo con tu equipo.</p>'+
-    (L.length?'<div class="cjops">'+L.map(function(x){var im={img:x.im||[],fx:x.fx};return '<button type="button" class="cjop" data-cjold="'+id+'" data-cjnew="'+x.id+'"><img src="'+exImg(im,0)+'" alt=""><span><b>'+esc(x.n)+'</b><small>'+(x.pt===e.pt?'Mismo movimiento':'Otro movimiento, mismo músculo')+'</small></span></button>';}).join("")+'</div>'+
+    (L.length?'<div class="cjops">'+L.map(function(x){return mdSobre('<button type="button" class="cjop" data-cjold="'+id+'" data-cjnew="'+x.id+'"><img src="'+exImg({id:x.id,img:x.im},0)+'" alt=""><span><b>'+esc(x.n)+'</b><small>'+(x.pt===e.pt?'Mismo movimiento':'Otro movimiento, mismo músculo')+'</small></span></button>',x.id,x.n);}).join("")+'</div>'+
       '<p class="small muted">El nuevo empieza con un peso cómodo. El historial del anterior se queda guardado.</p>'
     :'<p class="small muted">No encontré otro con tu equipo que cuide las zonas que te molestan. Prueba con menos peso o pide que te revisen la técnica.</p>');
   $("lb").hidden=false;$("lbbox").querySelector("[data-close]").focus();}
@@ -95,9 +95,9 @@ function swAvisos(x){var z=swZonas(),L=x.z.filter(function(q){return z.indexOf(q
   return (L.length?'<small class="armz">Carga tu '+L.map(function(q){return EJZN[q];}).join(" y ")+'</small>':'')+(f.length?'<small class="armz">Necesitas: '+f.map(function(q){return ARMQ[q].toLowerCase();}).join(", ")+'</small>':'');}
 function swTodosH(){var S=SWS,e=WG()[S.k].ex[S.i],ya=swYa(S.k),src=swSrc(e);if(src)ya[src.id]=1;
   return swTodosL(e,S.g,S.q,swCands(e,S.k).slice(0,3)).map(function(b){return b[1].length?(b[0]?'<h4 class="swgt">'+esc(b[0])+'</h4>':'')+'<div class="arml">'+b[1].map(function(x){
-    return '<button type="button" class="armo swto" data-swn="'+x.id+'"'+(ya[x.id]?' disabled':'')+'><span class="armim"><img src="'+exImg(swImgE(x),0)+'" alt="" loading="lazy"></span><span><b>'+esc(x.n)+'</b><small>'+esc(musNoms(x.m)+' · '+(x.eq.length?x.eq.map(function(q){return ARMQ[q].toLowerCase();}).join(", "):'sin equipo'))+'</small>'+
-      (ya[x.id]?'<small class="armya">Ya está en este día</small>':'')+swAvisos(x)+'</span></button>';}).join("")+'</div>':'';}).join("")||'<p class="small muted">No encontré uno con ese nombre.</p>';}
-function swImgE(x){var r=swRutEx(swHid(x));return r||{img:x.im||[],fx:x.fx};}
+    return mdSobre('<button type="button" class="armo swto" data-swn="'+x.id+'"'+(ya[x.id]?' disabled':'')+'><span class="armim"><img src="'+exImg(swImgE(x),0)+'" alt="" loading="lazy"></span><span><b>'+esc(x.n)+'</b><small>'+esc(musNoms(x.m)+' · '+(x.eq.length?x.eq.map(function(q){return ARMQ[q].toLowerCase();}).join(", "):'sin equipo'))+'</small>'+
+      (ya[x.id]?'<small class="armya">Ya está en este día</small>':'')+swAvisos(x)+'</span></button>',exId(swImgE(x)),x.n);}).join("")+'</div>':'';}).join("")||'<p class="small muted">No encontré uno con ese nombre.</p>';}
+function swImgE(x){var r=swRutEx(swHid(x));return r||{id:x.id,n:x.n,img:x.im||[]};}
 function swNom(n){n=String(n).split(" (")[0];return n.charAt(0).toLowerCase()+n.slice(1);}
 function swHoyTx(){var d=woDate();return sameDay(d,TODAY)?"Solo hoy":"Solo el "+DAYS[d.getDay()].n.toLowerCase();}
 function swBtn(e,k){if(GK.indexOf(k)<0)return '';var i=(WG()[k].ex||[]).indexOf(e);if(i<0)return '';
@@ -107,9 +107,9 @@ function swNew(e,last,ro){if(!e._sw)return '';var b=e._base,i=(WG()[wsel]&&WG()[
   return (!last&&!ro?'<p class="ex-sug swnew">Nuevo para ti: empieza con un peso cómodo.</p>':'')+
     (ro||i<0?'':'<p class="swback"><button type="button" class="lnk" data-swb="'+i+'">↩ Volver a '+esc(swNom(b.n))+'</button></p>');}
 function swOpH(x,src,DH){var last=lastFor(swHid(x),DH),d=last&&last.d?fromIso(last.d):null;
-  return '<button type="button" class="swop" data-swn="'+x.id+'"><img src="'+exImg(swImgE(x),0)+'" alt=""><span><b>'+esc(x.n)+'</b>'+
+  return mdSobre('<button type="button" class="swop" data-swn="'+x.id+'"><img src="'+exImg(swImgE(x),0)+'" alt=""><span><b>'+esc(x.n)+'</b>'+
     (src?'<i class="swpt'+(x.pt===src.pt?'':' o')+'">'+(x.pt===src.pt?'Mismo movimiento':'Mismo músculo')+'</i>':'')+
-    '<small>'+(d?'Lo hiciste el '+d.getDate()+' '+MES3[d.getMonth()]:'Nuevo para ti')+'</small>'+swAvisos(x)+'</span></button>';}
+    '<small>'+(d?'Lo hiciste el '+d.getDate()+' '+MES3[d.getMonth()]:'Nuevo para ti')+'</small>'+swAvisos(x)+'</span></button>',exId(swImgE(x)),x.n);}
 function swPaso1(){var S=SWS,e=WG()[S.k].ex[S.i];if(!e){closeLB();return;}var src=swSrc(e),L=swCands(e,S.k),DH=collectDays(),gn=src?swGn(src):"";
   var h='<div class="h"><h3 id="lbt">Cambiar '+esc(swNom(e.n))+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
     (L.length?'<p class="swmus">Los más parecidos'+(gn?': <b>'+esc(gn)+'</b>':'')+'</p><div class="swops">'+L.slice(0,3).map(function(x){return swOpH(x,src,DH);}).join("")+'</div>':'');
@@ -121,7 +121,7 @@ function swPaso1(){var S=SWS,e=WG()[S.k].ex[S.i];if(!e){closeLB();return;}var sr
 function swPaso2(){var S=SWS,e=WG()[S.k].ex[S.i],x=swEj(S.n);if(!e||!x){closeLB();return;}var b=e._base||e,dn=DAYS[woDate().getDay()].n.toLowerCase();
   var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">¿Por cuánto tiempo?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    '<div class="swbig"><img src="'+exImg(swImgE(x),0)+'" alt=""><b>'+esc(x.n)+'</b></div>'+(typeof mdDe==="function"&&mdDe({id:x.id,n:x.n})?'<button type="button" class="lnk cmocam" data-mdcam="1">'+ic("play")+'Ver cómo se hace</button>':'')+
+    '<div class="swbig">'+(MD_V?'<button type="button" class="fopar" data-mdv="'+exId(swImgE(x))+'" aria-label="Ver cómo se hace '+esc(x.n)+'"><img src="'+exImg(swImgE(x),0)+'" alt=""><img src="'+exImg(swImgE(x),1)+'" alt="">'+ic("play")+'</button>':'<img src="'+exImg(swImgE(x),0)+'" alt="">')+'<b>'+esc(x.n)+'</b></div>'+
     '<div class="swdos"><button type="button" class="swch pri" data-swt="hoy">'+cal+'<b>'+swHoyTx()+'</b><small>El próximo '+esc(dn)+' vuelve '+esc(swNom(b.n))+'</small></button>'+
     '<button type="button" class="swch" data-swt="fijo">'+ic("swap")+'<b>Siempre</b><small>Queda en tu rutina</small></button></div>'+
     '<p class="small muted swsafe">Tu historial de '+esc(swNom(b.n))+' no se borra.</p><button type="button" class="lnk swatras" data-swatras>← Elegir otro</button>';
@@ -145,7 +145,6 @@ function swVuelve(i){var e=WG()[wsel]&&WG()[wsel].ex[i];if(!e||!e._sw)return;var
     if(e.target.closest("[data-swed]")){SWS=null;closeLB();armEditaGym();return;}
     var o=e.target.closest("[data-swn]");if(o){SWS.n=o.dataset.swn;swPaso2();return;}
     var t=e.target.closest("[data-swt]");if(t){swGuarda(t.dataset.swt);return;}
-    if(e.target.closest("[data-mdcam]")){var xm=swEj(SWS.n);if(xm)mdVer(xm,swPaso2);return;}
     if(e.target.closest("[data-swatras]")){SWS.n=null;swPaso1();}});
   lb.addEventListener("input",function(e){if(!SWS||e.target.id!=="swq")return;SWS.q=e.target.value.slice(0,40);$("swmo").innerHTML=swTodosH();});}
 })();

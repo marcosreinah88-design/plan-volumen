@@ -28,18 +28,16 @@ TS_HOST=' https://challenges.cloudflare.com' if NUBE_TS else ''
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 data=json.load(open(base+'src/data.json',encoding='utf-8'))
-# Las imágenes de la rutina (base64 en data.json, así las usa el artefacto de Claude) salen a ex/r-<huella>.jpg: metidas en
-# index.html pesaban la mitad de la app y se leían en cada arranque. El nombre cambia si cambia la imagen; sw.js las guarda.
+# Fotos de los ejercicios: salen de nuestro modelo (src/modelo/fotos.js) y viven en ex/m-<id>-0.webp y -1.webp. Las de data.json (base64)
+# solo las usa el artefacto de Claude: aquí queda el hueco, porque sanDoc() revisa los índices.
 import base64,glob
-os.makedirs(out+'ex',exist_ok=True)
-IMGS=[]
-for i,v in enumerate(data['img']):
-    assert v.startswith('data:image/jpeg;base64,'),'data.json img %d: solo JPEG en base64'%i
-    b=base64.b64decode(v.split(',',1)[1]);f='ex/r-'+hashlib.sha1(b).hexdigest()[:10]+'.jpg'
-    if not os.path.exists(out+f):open(out+f,'wb').write(b)
-    data['img'][i]=f;IMGS.append(f)
-for f in glob.glob(out+'ex/r-*.jpg'):
-    if 'ex/'+os.path.basename(f) not in IMGS:os.remove(f)
+data['img']=['']*len(data['img'])
+FOTOS=sorted(glob.glob(out+'ex/m-*.webp'))
+assert FOTOS,'faltan las fotos: node src/modelo/fotos.js'
+IMV=hashlib.sha1(b'\0'.join(os.path.basename(f).encode()+hashlib.sha1(open(f,'rb').read()).digest() for f in FOTOS)).hexdigest()[:10]
+_de={k:v['de'] for k,v in json.load(open(out+'ex/modelos.json',encoding='utf-8'))['m'].items() if v.get('de')}
+assert js.count('var IM_V="",IM_A={};')==1
+js=js.replace('var IM_V="",IM_A={};','var IM_V="'+IMV+'",IM_A='+json.dumps(_de,separators=(',',':'))+';')
 # «Cómo hacerlo»: el cuerpo y los movimientos (los arma src/modelo/) se piden al abrir la hoja, con su huella para no usar una copia vieja
 MODV=hashlib.sha1(b'\0'.join(open(out+'ex/'+f+'.json','rb').read() for f in ('cuerpo','modelos'))).hexdigest()[:10]
 assert js.count('var MD_V="",')==1
@@ -105,7 +103,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
   navigator.serviceWorker.addEventListener("controllerchange",nueva);
   /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
-  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1});}).catch(function(){});},3000);}
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[]});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
@@ -155,8 +153,8 @@ open(out+'manifest.webmanifest','w',encoding='utf-8').write(json.dumps({
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))
 open(out+'sw.js','w',encoding='utf-8').write('''/* versión %s: cada build cambia este número y el teléfono baja la app nueva */
 var V="%s",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
-/* imágenes de ejercicios: en su propia caché, que no se borra al cambiar de versión (cada imagen nueva lleva otro nombre) */
-var IMGC="pvimg",IMGS="%s".split(" ").map(function(h){return "ex/r-"+h+".jpg";});
+/* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
+var IMGC="pvimg",IMGV="%s";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
 var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=%s";});
 var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
@@ -188,15 +186,16 @@ function revisar(r,nav){if(!ok(r))return Promise.resolve(false);if(!nav)return P
 function app(e){var req=e.request,nav=req.mode==="navigate",key=nav?INICIO:req;
   return caches.open(C).then(function(c){return c.match(key,{ignoreSearch:true}).then(function(h){if(h)return h;
     return fetch(nav?INICIO:req).then(function(r){return revisar(r,nav).then(function(b){if(b)c.put(key,r.clone()).catch(function(){});return r;});});});});}
-function imagen(e){var req=e.request;return caches.open(IMGC).then(function(c){return c.match(req,{ignoreSearch:true}).then(function(h){if(h)return h;
-  return fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;});});});}
-/* con la app ya abierta: baja las imágenes de la rutina que falten, de 4 en 4, y quita las que ya no se usan */
-function bajaImgs(){return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},quiero={};
-  ks.forEach(function(k){ya[k.url]=1;});var urls=IMGS.map(function(f){return new URL(f,location.href).href;});urls.forEach(function(u){quiero[u]=1;});
-  var L=urls.filter(function(u){return !ya[u];});
-  function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(ok(r))return c.put(u,r);}).catch(function(){L=[];}).then(una);}
-  return Promise.all([una(),una(),una(),una()].concat(ks.filter(function(k){return /\\/ex\\/r-/.test(k.url)&&!quiero[k.url];}).map(function(k){return c.delete(k);})));});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs().catch(function(){}).then(bajaMod));});
+function imagen(e){var req=e.request;return caches.open(IMGC).then(function(c){return c.match(req).then(function(h){if(h)return h;
+  return fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;},
+    function(){return c.match(req,{ignoreSearch:true}).then(function(v){return v||Response.error();});});});});}
+/* con la app ya abierta: baja las fotos de tu rutina que falten (la página manda cuáles), de 4 en 4; si bajaron todas, quita las de antes */
+function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\\\.webp\\\\?v="+IMGV+"$");
+  L=(Array.isArray(L)?L:[]).filter(function(f){return typeof f==="string"&&re.test(f);}).slice(0,300).map(function(f){return new URL(f,location.href).href;});if(!L.length)return Promise.resolve();
+  return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
+  function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
+  return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod));});
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
 function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
@@ -213,7 +212,7 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     if(/\\/ex\\/(cuerpo|modelos)\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
-    e.respondWith(/\\/ex\\/[^\\/]+\\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
+    e.respondWith(/\\/ex\\/[^\\/]+\\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
@@ -226,7 +225,7 @@ self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};
   var p=d&&typeof d.k==="string"?avTexto(d.k).then(function(x){return x&&x.t?{t:x.t,b:x.b,tag:x.g||d.k}:{t:"Plan de Volumen",b:"Tienes un pendiente. Toca para verlo.",tag:d.k};}):Promise.resolve(d);
   e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
-'''%(ver,ver,' '.join(f[5:-4] for f in IMGS),MODV))
+'''%(ver,ver,IMV,MODV))
 # la versión de esta build también va en el manifest ("version", el navegador lo ignora): la app lo revisa con datos y, si
 # cambió, baja la app nueva mientras está abierta. Va en el manifest y no en un archivo aparte porque la copia de Vercel solo
 # publica index.html, manifest.webmanifest, sw.js, icons y ex.

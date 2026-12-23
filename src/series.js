@@ -82,7 +82,7 @@ function serFalta(g,ms,m){var p=g.P[g.i];if(!p)return null;
 /* ===== dibujo de una sesión: barras (ancho = tiempo, alto = qué tan duro) y su lista ===== */
 function serBarras(k,S){var T=serTipos(k),F=serFac(k);var P=serPasos(S);return '<div class="serbar'+(P.length>50?' mu':'')+'" aria-hidden="true">'+P.map(function(p){var n=T[p.k][1];return '<i class="sn'+n+'" style="flex-grow:'+Math.max(1,Math.round(serSeg(k,p,F)))+'"></i>';}).join("")+'</div>';}
 function serNom(k,t,e){var E=serEst(k);return serTipos(k)[t][0]+(E&&e&&E[e]?" · "+E[e].toLowerCase():"");}
-function serPasoHTML(k,p){var T=serTipos(k)[p[0]];return '<li><span class="serp sn'+T[1]+'"></span><b>'+serNom(k,p[0],p[3])+'</b><em>'+serCant(p[1],p[2],k)+'</em><small>'+T[2]+'</small>'+(serEq(k)&&p[0]!=="des"&&typeof mdBtnX==="function"?mdBtnX("dp-"+p[0],"Cómo hacerlo"):"")+'</li>';}
+function serPasoHTML(k,p){var T=serTipos(k)[p[0]];return '<li><span class="serp sn'+T[1]+'"></span><b>'+serNom(k,p[0],p[3])+'</b><em>'+serCant(p[1],p[2],k)+'</em><small>'+T[2]+'</small>'+(serEq(k)&&p[0]!=="des"&&typeof mdBtnX==="function"?mdBtnF("dp-"+p[0],"Cómo hacerlo"):"")+'</li>';}
 function serLista(k,S){var T=serTipos(k),u="",ti=function(q){if(!serEq(k))return "";var x=T[Array.isArray(q[1])?q[1][0][0]:q[0]][4],n=x&&x!==u?x:"";if(x)u=x;return n?'<li class="serh">'+eqBlo(n)+'</li>':"";};
   /* en los de equipo, si después de cada ejercicio va el mismo descanso, se dice una vez y no ejercicio por ejercicio */
   function ds(q){var L=q[1],r=L[1]&&L[1][0]==="des"?L[1][1]:0;return serEq(k)&&r&&L.length%2===0&&L.every(function(p,i){return i%2?p[0]==="des"&&p[1]===r:p[0]!=="des";})?L.filter(function(p){return p[0]!=="des";}):L;}
