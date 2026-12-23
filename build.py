@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','entrenador.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js','modelo.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','entrenador.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js','modelo.js','escaner.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -42,6 +42,15 @@ js=js.replace('var IM_V="",IM_A={};','var IM_V="'+IMV+'",IM_A='+json.dumps(_de,s
 MODV=hashlib.sha1(b'\0'.join(open(out+'ex/'+f+'.json','rb').read() for f in ('cuerpo','modelos'))).hexdigest()[:10]
 assert js.count('var MD_V="",')==1
 js=js.replace('var MD_V="",','var MD_V="'+MODV+'",')
+# escáner de productos (escaner/): página aparte dentro de un marco, con su propia CSP (cámara y WebAssembly; solo habla con este mismo sitio).
+# escaner/zx-3.1.9/ trae zxing-wasm tal cual (no lo arma este script). Su huella va en el ?v= del marco.
+ej=open(base+'src/escaner/lector.js',encoding='utf-8').read();assert '</script' not in ej
+ecsp=("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-"+base64.b64encode(hashlib.sha256(ej.encode('utf-8')).digest()).decode()+"'; "
+      "style-src 'unsafe-inline'; img-src 'none'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+eh=open(base+'src/escaner/escaner.html',encoding='utf-8').read().replace('/*JS*/',ej).replace('%%CSP%%',ecsp)
+open(out+'escaner/index.html','w',encoding='utf-8').write(eh)
+assert js.count('var PR_MAX=300,')==1
+js=js.replace('var PR_MAX=300,','var PR_V="'+hashlib.sha1(eh.encode()).hexdigest()[:10]+'",PR_MAX=300,')
 dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 # versión = fecha + huella de todo el código. Si el código no cambió se conserva la fecha que ya tenía index.html:
 # así armar la app otro día (p. ej. la revisión automática) da exactamente el mismo archivo
@@ -125,8 +134,8 @@ hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
     hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()+"'")
 csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com"+(" "+NUBE_URL if NUBE_URL else "")+"; "
-     "manifest-src 'self'; worker-src 'self'; frame-src "+(TS_HOST.strip() or "'none'")+"; object-src 'none'; base-uri 'none'; form-action 'none'")
+     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org"+(" "+NUBE_URL if NUBE_URL else "")+"; "
+     "manifest-src 'self'; worker-src 'self'; frame-src 'self'"+TS_HOST+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
 ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier cambio ahí también actualiza la app
@@ -165,6 +174,7 @@ self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(cache
     if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
     c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==MODC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+var ESC=new URL("escaner/",INICIO).href;
 var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
 /* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
    no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
@@ -211,6 +221,8 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
+    if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
     if(/\\/ex\\/(cuerpo|modelos)\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
     e.respondWith(/\\/ex\\/[^\\/]+\\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});

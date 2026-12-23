@@ -1,5 +1,5 @@
-/* versión 59b12b7e2a: cada build cambia este número y el teléfono baja la app nueva */
-var V="59b12b7e2a",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión 43cf5ba9a1: cada build cambia este número y el teléfono baja la app nueva */
+var V="43cf5ba9a1",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
 var IMGC="pvimg",IMGV="c65edb44d5";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
@@ -12,6 +12,7 @@ self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(cache
     if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
     c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==MODC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+var ESC=new URL("escaner/",INICIO).href;
 var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
 /* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
    no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
@@ -58,6 +59,8 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
+    if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
     if(/\/ex\/(cuerpo|modelos)\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
     e.respondWith(/\/ex\/[^\/]+\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
