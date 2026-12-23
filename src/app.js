@@ -134,6 +134,7 @@ var ICON={book:'<path d="M4.5 19V5.5A2.5 2.5 0 0 1 7 3h12.5v14H7a2.5 2.5 0 0 0-2
   scale:'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 10a5 5 0 0 1 7 0M12 10l1.5-2"/>',
   x:'<path d="M6 6l12 12M18 6L6 18"/>',
   arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+  pausa:'<path d="M8 5.5v13M16 5.5v13"/>',
   play:'<path d="M8 5.5l11 6.5-11 6.5z"/>',
   chart:'<path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.5 3 3 5.5-6.5"/>'
 };
@@ -1366,6 +1367,7 @@ function renderEntreno(){
     if(ddiff(cd,TODAY)<0)notes=(wtoday?'<p class="note info">Lo que anotes se guarda <b>hoy</b>. <a href="#" data-wtoday="0">Guardarlo el '+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+'</a></p>':'<p class="note info">Lo que anotes se guarda el <b>'+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+' '+MES3[cd.getMonth()]+'</b> y sale en ese día en Hoy. <a href="#" data-wtoday="1">¿Lo hiciste hoy?</a></p>')+notes;
     else notes='<p class="note info">'+(GD[todayK]?'Hoy toca <b>'+esc(GD[todayK].t)+'</b>.':'<b>Hoy descansas.</b>')+'</p>'+notes;}
   if(gymClosed(woDate()))notes='<p class="note info"><b>Marcaste el gym cerrado este día.</b> Si entrenas en otro lado, anota tus series y el día cuenta normal.</p>'+notes;
+  if(PF.BV&&PF.BV.r&&PF.BV.r.emb&&PF.BV.r.sexo!=="h")notes='<p class="note">'+GR_EMB+' Si ya no aplica, usa «Actualizar mi plan» en Más › General.</p>'+notes;
   if(LEGK[k]){var rr0=rodReady();if(rr0)notes+='<p class="note info"><b>Rodilla: '+rr0.w+' semanas sin molestias.</b> Pregúntale a tu fisio por la sentadilla en Smith o hack hasta 90°.</p>';}
   if(wm==="ocu")notes='<p class="note info"><b>Semana ocupada:</b> 2 series por ejercicio; jueves y sábado descansas sin culpa.</p>'+notes;
   if(ro&&fwk(wfor))notes='<p class="note info"><b>Vista previa del '+DAYS[wfor.getDay()].n.toLowerCase()+' '+wfor.getDate()+' '+MES3[wfor.getMonth()]+'.</b> Así viene tu rutina; se anota cuando llegue el día. <a href="#" data-wk="0">Volver a esta semana</a></p>';
@@ -1401,7 +1403,7 @@ function renderEntreno(){
       (mus?'<button type="button" class="mrow" id="mus-'+id+'" data-lb="'+i+'" aria-label="Ver en grande los músculos que trabaja '+esc(e.n)+'"'+(musOpen[id]?'':' hidden')+'>'+musSVG(mus,false)+musTxt(mus)+'</button>':'')+
       '<div class="enmid">'+enHoyHTML(sug)+swNew(e,last,ro)+(ro?'':stallH(e,id,DH,ogd,uk,bo))+(typeof hvExTop==="function"?hvExTop(e,id,i,g,ro,sug,last,uk,bo):'')+'</div>'+
       barSw(e,id,bo,ro)+'<div class="enseth" aria-hidden="true"><span>Serie</span><span>Peso</span><span>Reps</span><span>Listo</span></div><div class="sets">'+setsH+'</div>'+
-      '<div class="ex-lnks enact"><button type="button" class="lnk hl enb" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+cmI("barras")+'Historial</button>'+(ro||typeof tecBtn!=="function"?'':tecBtn(e))+(ro?'':enBtns(swBtn(e,k)).replace(ic("swap"),cmI("intercambio")))+(typeof hvExLnks==="function"?enBtns(hvExLnks(e,id,ro)).replace(/<button[^>]*data-hvdc[\s\S]*?<\/button>/,function(m){dcB=m;return '';}):'')+
+      '<div class="ex-lnks enact">'+(typeof mdBtn==="function"?mdBtn(e,i):'')+'<button type="button" class="lnk hl enb" data-hist="'+id+'" aria-label="Ver historial de '+esc(e.n)+'">'+cmI("barras")+'Historial</button>'+(ro||typeof tecBtn!=="function"?'':tecBtn(e))+(ro?'':enBtns(swBtn(e,k)).replace(ic("swap"),cmI("intercambio")))+(typeof hvExLnks==="function"?enBtns(hvExLnks(e,id,ro)).replace(/<button[^>]*data-hvdc[\s\S]*?<\/button>/,function(m){dcB=m;return '';}):'')+
       (detB||dcB?'<button type="button" class="lnk ntog enb" data-note="'+id+'" aria-expanded="'+non+'" aria-controls="nt-'+id+'">'+cmI("ojo")+'Más<i class="chv" aria-hidden="true"></i></button>':'')+'</div>'+
       (detB||dcB?'<div class="ex-nt" id="nt-'+id+'"'+(non?'':' hidden')+'>'+(dcB?'<div class="ex-lnks enact ormas">'+dcB+'</div>':'')+detB+'</div>':'')+'</article>';
   }).join("")+(LEGK[k]&&!gymClosed(woDate())?rodCard():"")+zdCards()+(ro?"":armBtnHTML());
@@ -1789,10 +1791,11 @@ function renderMus(){
 $("pgmus").addEventListener("click",function(e){var b=e.target.closest("[data-muswk]");if(!b)return;musWk=+b.dataset.muswk;renderMus();});
 /* ===== fin F3 ===== */
 
+var LBF='<p class="small muted">Imágenes: Free Exercise DB (dominio público). Úsalas como referencia de posición.</p>';
 function openLB(e){
-  lbFrom=document.activeElement;
-  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(exImg(e,0)?'<div class="imgs"><figure><img src="'+esc(exImg(e,0))+'" alt="Posición inicial de '+esc(e.n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+esc(exImg(e,1))+'" alt="Posición final de '+esc(e.n)+'"><figcaption>Final</figcaption></figure></div>':'')+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span><span>· descanso '+esc(e.rest)+'</span>'+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+'<p class="small muted">Imágenes: Free Exercise DB (dominio público). Úsalas como referencia de posición.</p>';
-  $("lb").hidden=false;$("lbbox").querySelector("[data-close]").focus();
+  lbFrom=document.activeElement;var mid=typeof mdDe==="function"?mdDe(e):null,mz=musOf(e),fotos=exImg(e,0)?'<div class="imgs"><figure><img src="'+esc(exImg(e,0))+'" alt="Posición inicial de '+esc(e.n)+'"><figcaption>Inicio</figcaption></figure><figure><img src="'+esc(exImg(e,1))+'" alt="Posición final de '+esc(e.n)+'"><figcaption>Final</figcaption></figure></div>':'';
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(mid?mdHTML(e.n):fotos)+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span>'+(e.rest?'<span>· descanso '+esc(e.rest)+'</span>':'')+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+(mid&&fotos?more("mdfo","Fotos",fotos+LBF):fotos?LBF:'');
+  $("lb").hidden=false;if(mid)mdCorre(mid,mz?mz.p:[],mz?mz.s:[]);$("lbbox").querySelector("[data-close]").focus();
 }
 function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();}
 $("lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
@@ -1827,6 +1830,8 @@ var cmDay=null,cmCk=null,cmDone={};
 function cmRango(X){var a=addD(X.mon,-1),b=addD(X.mon,5);return a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate()+' '+MES3[b.getMonth()]:a.getDate()+' '+MES3[a.getMonth()]+' – '+b.getDate()+' '+MES3[b.getMonth()];}
 function cmDateOf(W,i){return addD(W.mon,i===0?-1:i-1);}
 function cmHr(dt){try{var h=hrOf(dt);return h&&typeof h==="object"?h:null;}catch(e){return null;}}
+/* FDA, Safe food handling; USDA FSIS, Leftovers: al refri antes de 2 h, sobras a 74 °C (165 °F) y carne molida a 71 °C (160 °F) */
+var CM_HIG="Enfría en recipientes bajos y al refri antes de 2 horas. Recalienta hasta que salga vapor en todo el platillo (74 °C). La carne molida, a 71 °C en el centro.";
 function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   var W=cmWeek(cmWk);
   $("cmsub").textContent="";
@@ -1879,7 +1884,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     var d1=s.MM.days[ck?"jue":"lun"]||{};
     h+='<div class="cmcook"><div class="cmcih">'+(d1.com&&!s.v?cmI(cmPlatoIc(d1.com)):'')+(d1.cen?cmI(cmPlatoIc(d1.cen)):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+(s.v?'solo cenas':s.MM.n)+'</h3>'+
       '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span>'+(s.v?'':'<span class="cmtag">'+cmI("plato")+s.c+' comidas</span>')+'<span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+(s.H.store.some(function(r){return /congel/i.test(cocLug(V,coc,ck,r[2]));})?'refri y congelador':'al refri')+'</span></div>'+
-      s.notas.map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
+      s.notas.concat([CM_HIG]).map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
     if(V.gen)h+='<button type="button" class="lnk" data-cocab="1">Cambiar día u hora</button>';
     h+='<div class="sec-h"><h3>Pasos</h3><span class="r eyebrow">'+(ns?nd+' de '+ns+' listos':'')+'</span></div>';
     h+='<ol class="cmsteps">'+s.H.steps.map(function(st,i){var fin=!st[2],on=!!DN[i];
@@ -1995,7 +2000,7 @@ function mgData(t){var c=mgCi();
   if(WDIR==="bajar"){
     if(k<WMETA[0])v=["mx","Vas rápido","A este ritmo parte puede ser músculo. Si sigue así 2 semanas más, suma 100–150 kcal al día."];
     else if(dn)v=["mu","Bajando grasa","La cintura baja"+(k<0?" junto con el peso.":" aunque el peso no se mueva.")];
-    else if(k<0)v=["mx","Baja el peso, no la cintura","Mídela igual que siempre (en ayunas) y espera a la próxima medida: la cinta falla por alrededor de 1 cm."];
+    else if(k<0)v=["mx","Baja el peso, no la cintura","Mídela igual que siempre (en ayunas) y espera a la próxima medida: la cinta puede fallar 1 cm o más."];
     else v=["lo","Poco cambio","Ni el peso ni la cintura bajan."];}
   else if(WDIR==="mantener")v=dn?["mu","Bajando grasa","La cintura baja y el peso cambia poco."]:up?["gr","La cintura está subiendo","Mídela igual que siempre (en ayunas). Si en la próxima medida sigue subiendo, revisa tus porciones."]:["lo","Poco cambio","Tu cintura se mantiene."];
   else if(k>WMETA[1]&&up)v=["gr","Probablemente grasa de más","El peso sube más rápido que la meta y la cintura también. Quita unas 100–150 kcal al día (½ taza de arroz o pasta cocida de la comida)."];
@@ -2009,7 +2014,7 @@ function mgHTML(t){var o=mgData(t),c=o.c;
   if(!o.v)return '';
   var h='<div class="mgb '+o.v[0]+'"><span class="eyebrow">¿Músculo o grasa?</span>';
   h+='<b>'+o.v[1]+'</b><p class="small">'+o.v[2]+'</p><p class="small muted">Peso '+wSigned(t.kgw)+' '+bwU()+'/sem · cintura '+(c.dc>0?'+':'')+fmt1.format(Math.round(c.dc*10)/10)+' cm ('+cmFmtD(c.a.d)+' → '+cmFmtD(c.b.d)+')</p>';
-  h+=more("mgq","¿Cómo se calcula?",'<p class="small muted">Cruza tu tendencia de peso de 3 semanas con lo que cambió tu cintura, llevado a 4 semanas. Si subes de peso y la cintura casi no se mueve, lo que subes es sobre todo músculo; si la cintura sube junto con el peso, es sobre todo grasa. La cinta tiene alrededor de 1 cm de error, por eso menos de 1 cm cuenta como "no se movió". Es una estimación: la Tanita y las fotos ayudan a confirmarla.</p>');
+  h+=more("mgq","¿Cómo se calcula?",'<p class="small muted">Cruza tu tendencia de peso de 3 semanas con lo que cambió tu cintura, llevado a 4 semanas. Si subes de peso y la cintura casi no se mueve, lo que subes es sobre todo músculo; si la cintura sube junto con el peso, es sobre todo grasa. La cinta puede fallar 1 cm o más, por eso menos de 1 cm cuenta como "no se movió". Mídete siempre en el mismo punto. Es una estimación: la Tanita y las fotos ayudan a confirmarla.</p>');
   return h+'</div>';}
 function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
 /* pgMain = la sección de la pestaña Progreso (Resumen, Fuerza o Cuerpo; se recuerda). pgSeg = lo que se ve ahora.

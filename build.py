@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js','modelo.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -40,6 +40,10 @@ for i,v in enumerate(data['img']):
     data['img'][i]=f;IMGS.append(f)
 for f in glob.glob(out+'ex/r-*.jpg'):
     if 'ex/'+os.path.basename(f) not in IMGS:os.remove(f)
+# «Cómo hacerlo»: el cuerpo y los movimientos (los arma src/modelo/) se piden al abrir la hoja, con su huella para no usar una copia vieja
+MODV=hashlib.sha1(b'\0'.join(open(out+'ex/'+f+'.json','rb').read() for f in ('cuerpo','modelos'))).hexdigest()[:10]
+assert js.count('var MD_V="",')==1
+js=js.replace('var MD_V="",','var MD_V="'+MODV+'",')
 dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 # versión = fecha + huella de todo el código. Si el código no cambió se conserva la fecha que ya tenía index.html:
 # así armar la app otro día (p. ej. la revisión automática) da exactamente el mismo archivo
@@ -153,6 +157,8 @@ open(out+'sw.js','w',encoding='utf-8').write('''/* versión %s: cada build cambi
 var V="%s",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* imágenes de ejercicios: en su propia caché, que no se borra al cambiar de versión (cada imagen nueva lleva otro nombre) */
 var IMGC="pvimg",IMGS="%s".split(" ").map(function(h){return "ex/r-"+h+".jpg";});
+/* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
+var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=%s";});
 var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
 /* la app nueva se baja sin pasar por la caché del navegador y solo se acepta si trae la huella de esta versión;
    si no (servidor a medias, wifi del gym), la instalación falla, sigue la versión de antes y se reintenta después */
@@ -160,7 +166,7 @@ self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(cache
   return Promise.all([fetch(INICIO,{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.clone().text().then(function(t){
     if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
     c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==MODC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
 /* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
    no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
@@ -190,7 +196,13 @@ function bajaImgs(){return caches.open(IMGC).then(function(c){return c.keys().th
   var L=urls.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(ok(r))return c.put(u,r);}).catch(function(){L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()].concat(ks.filter(function(k){return /\\/ex\\/r-/.test(k.url)&&!quiero[k.url];}).map(function(k){return c.delete(k);})));});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs());});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs().catch(function(){}).then(bajaMod));});
+/* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
+function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
+  return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
+    return c.delete(req,{ignoreSearch:true}).then(function(){return c.put(req,cp);}).catch(function(){}).then(function(){return r;});},
+    function(){return c.match(req,{ignoreSearch:true}).then(function(v){return v||Response.error();});});});});}
+function bajaMod(){return MODS.reduce(function(p,f){return p.then(function(){return modelo(new Request(new URL(f,location.href).href));});},Promise.resolve()).catch(function(){});}
 /* letras de Google: se guardan la primera vez y después salen de la copia (sin internet no bloquean la pantalla) */
 function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return Promise.race([fetch(req).then(function(r){if(r&&(r.ok||r.type==="opaque"))c.put(req,r.clone()).catch(function(){});return r;}),
@@ -200,6 +212,7 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    if(/\\/ex\\/(cuerpo|modelos)\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
     e.respondWith(/\\/ex\\/[^\\/]+\\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
@@ -213,7 +226,7 @@ self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};
   var p=d&&typeof d.k==="string"?avTexto(d.k).then(function(x){return x&&x.t?{t:x.t,b:x.b,tag:x.g||d.k}:{t:"Plan de Volumen",b:"Tienes un pendiente. Toca para verlo.",tag:d.k};}):Promise.resolve(d);
   e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
-'''%(ver,ver,' '.join(f[5:-4] for f in IMGS)))
+'''%(ver,ver,' '.join(f[5:-4] for f in IMGS),MODV))
 # la versión de esta build también va en el manifest ("version", el navegador lo ignora): la app lo revisa con datos y, si
 # cambió, baja la app nueva mientras está abierta. Va en el manifest y no en un archivo aparte porque la copia de Vercel solo
 # publica index.html, manifest.webmanifest, sw.js, icons y ex.

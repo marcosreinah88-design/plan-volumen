@@ -56,9 +56,11 @@ function cuMedSerie(L,key){var V=L.filter(function(x){return x[key]!=null;});if(
   return {V:V,a:a,b:b,df:V.length>1&&a.d!==b.d?Math.round((b[key]-a[key])*10)/10:null};}
 function cuMedBox(ic,lbl,s,key,good){if(!s)return '<div class="cubox vacio">'+cmI(ic)+'<span>'+lbl+'</span><b>—</b><em>sin medir</em></div>';
   return '<div class="cubox">'+cmI(ic)+'<span>'+lbl+'</span><b>'+fmt1.format(s.b[key])+'<small> cm</small></b>'+(s.df!=null?cuChip(s.df,good,'cm',key==="ci"?1:0.3)+'<em>desde el '+cmFmtD(s.a.d)+'</em>':'<em>'+cmFmtD(s.b.d)+'</em>')+'</div>';}
+/* menos de 0.5 cm de brazo cabe en el error de la cinta (criterio propio, 22 dic 2026) */
+var CU_BRMIN=0.5;
 /* el veredicto en palabras: misma regla que ya explicaba la app (brazo sube y cintura casi no = músculo) */
 function cuVeredicto(br,ci){if(!br||!ci||br.df==null||ci.df==null)return "";
-  if(br.df>0&&ci.df<1)return '<p class="cuver ok">'+cmI("listo")+'<span><b>Vas bien.</b> El brazo sube y la cintura casi no se mueve: estás subiendo músculo.</span></p>';
+  if(br.df>=CU_BRMIN&&ci.df<1)return '<p class="cuver ok">'+cmI("listo")+'<span><b>Vas bien.</b> El brazo sube y la cintura casi no se mueve: lo más probable es que subas músculo.</span></p>';
   if(ci.df>=1&&ci.df>br.df)return '<p class="cuver dn">'+cmI("baja")+'<span><b>Ojo con la cintura.</b> Sube más rápido que el brazo. Revisa tu ritmo de peso en Resumen.</span></p>';
   return '<p class="cuver eq">'+cmI("igual")+'<span><b>Sin cambio claro todavía.</b> Sigue midiendo cada 4 semanas.</span></p>';}
 /* barras del brazo de cada vez (las últimas 6) */

@@ -168,7 +168,7 @@ function yoHTML(){var c=yoCfg();
       (p.b==="fin"||ok||fut||S.mia?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div>'+
       '<input type="checkbox" class="chk" data-yoc="'+x.id+'"'+(ok?' checked':'')+(fut?' disabled':'')+' aria-label="Marcar '+esc(p.n)+' como hecha"></article>';});
   if(!(r.m>0)&&n>0)h+='<button type="button" class="btn ghost wo-fin" data-yo="fin">Terminar aquí ('+n+' de '+tot+' posturas)</button>';
-  h+=more("yoseg","Antes de empezar",'<p class="small muted">Estira hasta sentir tensión, nunca dolor. Si algo duele, sal de la postura. Si tienes glaucoma, no hagas las posturas con la cabeza abajo (perro boca abajo y flexión de pie): cámbialas.</p>')+
+  h+=more("yoseg","Antes de empezar",'<p class="small muted">Estira hasta sentir tensión, nunca dolor. Si algo duele o te mareas, sal de la postura. Si tienes glaucoma, no hagas las posturas con la cabeza abajo (perro boca abajo y flexión de pie): cámbialas.</p>')+
     more("yoev","De dónde sale esta rutina",'<p class="small muted">Estirar 30 s y hasta 60 s por músculo, 2 o 3 días por semana o más: Colegio Americano de Medicina del Deporte (Garber 2011). En mayores de 60, el yoga mejoró fuerza de piernas, equilibrio y flexibilidad (Sivaramakrishnan 2019). No lleva parado de cabeza, de hombros ni loto, que son las posturas con más lesiones reportadas (Cramer 2013). Los segundos de las posturas de fuerza son una elección práctica para subir poco a poco.</p>');
   return h;}
 /* sesiones de yoga ya hechas: {fecha: sesión} */

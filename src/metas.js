@@ -4,7 +4,8 @@
    - Solo se pide lo que trae su medición. El músculo va hacia arriba y la grasa hacia abajo.
    - La meta de grasa no baja del rango normal para su sexo y edad (MTG; Gallagher 2000, Am J Clin Nutr 72:694-701). Tampoco hay meta de
      grasa con embarazo o lactancia, peso bajo (IMC < 18.5), plan sin números ni enfermedad de la lista.
-   - Músculo: en estudios con hombres sanos se ganan en promedio 1.5 kg en 4 a 24 semanas de pesas (Benito 2020, PMC7068252). ===== */
+   - Músculo: en estudios con hombres sanos se ganan en promedio 1.5 kg en 4 a 24 semanas de pesas (Benito 2020, PMC7068252).
+     Mujeres: mismo cambio en proporción y un poco menos en absoluto (Refalo 2025, PeerJ 19042, 29 estudios). ===== */
 var MTG={h:[[8,20],[11,22],[13,25]],m:[[21,33],[23,34],[24,36]]};
 /* rango normal de grasa [desde, hasta) por sexo ("h" u otro = mujer) y edad */
 function mtRango(sexo,edad){var L=MTG[sexo==="h"?"h":"m"];return L[edad>=60?2:edad>=40?1:0];}
@@ -57,7 +58,7 @@ function mtPinta(foco){var P=MTZ.P,box=$("lbbox");
     '<div class="chips" role="group" aria-label="'+t+': cuánto quieres cambiar">'+mtOps(k).map(function(o){return '<button type="button" class="chip" data-mtv="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(MTZ[k]===o[0])+'">'+o[1]+'</button>';}).join("")+'</div>'+
     '<label class="tmh"><span>Llegar a ('+u+')</span><input type="text" inputmode="decimal" maxlength="6" data-mti="'+k+'" value="'+esc(MTZ[k])+'" placeholder="Sin meta"></label><p class="small muted">'+nota+'</p></section>';};
   box.innerHTML='<div class="h"><h3 id="lbt">Mis metas</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    (P.mm!=null?sec("mm","Músculo",bw(P.mm),bwU(),'Se gana despacio. En estudios con hombres, el promedio fue '+(bwU()==="lb"?'3.4 lb':'1.5 kg')+' en 1 a 6 meses de pesas.'):'')+
+    (P.mm!=null?sec("mm","Músculo",bw(P.mm),bwU(),(PF.BV&&PF.BV.r&&PF.BV.r.sexo==="m"?'Se gana despacio. En proporción, mujeres y hombres ganan casi lo mismo; en '+(bwU()==="lb"?'libras':'kilos')+', las mujeres un poco menos.':'Se gana despacio. En estudios con hombres, el promedio fue '+(bwU()==="lb"?'3.4 lb':'1.5 kg')+' en 1 a 6 meses de pesas.')):'')+
     (P.gp!=null?sec("gp","Grasa",fmt1.format(P.gp),"%",'Para tu edad y sexo, lo normal empieza en '+P.min+' %.'):'')+
     '<p class="small muted">Tu rutina y tu dieta no cambian con esto. Para comparar, mídete siempre igual: misma báscula, misma hora y en ayunas.</p>'+
     '<p class="small bverr" id="mterr" role="alert"></p><div class="gbtns"><button type="button" class="btn pri" data-mtok="1">Guardar</button>'+(MTZ.hay?'<button type="button" class="btn ghost" data-mtno="1">Quitar metas</button>':'')+'</div>';
