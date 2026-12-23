@@ -1827,6 +1827,8 @@ var cmDay=null,cmCk=null,cmDone={};
 function cmRango(X){var a=addD(X.mon,-1),b=addD(X.mon,5);return a.getMonth()===b.getMonth()?a.getDate()+'–'+b.getDate()+' '+MES3[b.getMonth()]:a.getDate()+' '+MES3[a.getMonth()]+' – '+b.getDate()+' '+MES3[b.getMonth()];}
 function cmDateOf(W,i){return addD(W.mon,i===0?-1:i-1);}
 function cmHr(dt){try{var h=hrOf(dt);return h&&typeof h==="object"?h:null;}catch(e){return null;}}
+/* FDA, Safe food handling; USDA FSIS, Leftovers: al refri antes de 2 h, sobras a 74 °C (165 °F) y carne molida a 71 °C (160 °F) */
+var CM_HIG="Enfría en recipientes bajos y al refri antes de 2 horas. Recalienta hasta que salga vapor en todo el platillo (74 °C). La carne molida, a 71 °C en el centro.";
 function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   var W=cmWeek(cmWk);
   $("cmsub").textContent="";
@@ -1879,7 +1881,7 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     var d1=s.MM.days[ck?"jue":"lun"]||{};
     h+='<div class="cmcook"><div class="cmcih">'+(d1.com&&!s.v?cmI(cmPlatoIc(d1.com)):'')+(d1.cen?cmI(cmPlatoIc(d1.cen)):'')+'</div><span class="eyebrow">'+s.when+' · '+s.hr+'</span><h3>Menú '+V.lab(s.mi)+': '+(s.v?'solo cenas':s.MM.n)+'</h3>'+
       '<div class="cmtags"><span class="cmtag">'+cmI("reloj")+batchDur(s.H.min)+'</span>'+(s.v?'':'<span class="cmtag">'+cmI("plato")+s.c+' comidas</span>')+'<span class="cmtag">'+cmI("luna")+s.e+' cenas</span><span class="cmtag">'+cmI("refri")+(s.H.store.some(function(r){return /congel/i.test(cocLug(V,coc,ck,r[2]));})?'refri y congelador':'al refri')+'</span></div>'+
-      s.notas.map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
+      s.notas.concat([CM_HIG]).map(function(n){return '<p class="cmnote">'+cmI("foco")+'<span>'+n+'</span></p>';}).join("")+'</div>';
     if(V.gen)h+='<button type="button" class="lnk" data-cocab="1">Cambiar día u hora</button>';
     h+='<div class="sec-h"><h3>Pasos</h3><span class="r eyebrow">'+(ns?nd+' de '+ns+' listos':'')+'</span></div>';
     h+='<ol class="cmsteps">'+s.H.steps.map(function(st,i){var fin=!st[2],on=!!DN[i];
@@ -1995,7 +1997,7 @@ function mgData(t){var c=mgCi();
   if(WDIR==="bajar"){
     if(k<WMETA[0])v=["mx","Vas rápido","A este ritmo parte puede ser músculo. Si sigue así 2 semanas más, suma 100–150 kcal al día."];
     else if(dn)v=["mu","Bajando grasa","La cintura baja"+(k<0?" junto con el peso.":" aunque el peso no se mueva.")];
-    else if(k<0)v=["mx","Baja el peso, no la cintura","Mídela igual que siempre (en ayunas) y espera a la próxima medida: la cinta falla por alrededor de 1 cm."];
+    else if(k<0)v=["mx","Baja el peso, no la cintura","Mídela igual que siempre (en ayunas) y espera a la próxima medida: la cinta puede fallar 1 cm o más."];
     else v=["lo","Poco cambio","Ni el peso ni la cintura bajan."];}
   else if(WDIR==="mantener")v=dn?["mu","Bajando grasa","La cintura baja y el peso cambia poco."]:up?["gr","La cintura está subiendo","Mídela igual que siempre (en ayunas). Si en la próxima medida sigue subiendo, revisa tus porciones."]:["lo","Poco cambio","Tu cintura se mantiene."];
   else if(k>WMETA[1]&&up)v=["gr","Probablemente grasa de más","El peso sube más rápido que la meta y la cintura también. Quita unas 100–150 kcal al día (½ taza de arroz o pasta cocida de la comida)."];
@@ -2009,7 +2011,7 @@ function mgHTML(t){var o=mgData(t),c=o.c;
   if(!o.v)return '';
   var h='<div class="mgb '+o.v[0]+'"><span class="eyebrow">¿Músculo o grasa?</span>';
   h+='<b>'+o.v[1]+'</b><p class="small">'+o.v[2]+'</p><p class="small muted">Peso '+wSigned(t.kgw)+' '+bwU()+'/sem · cintura '+(c.dc>0?'+':'')+fmt1.format(Math.round(c.dc*10)/10)+' cm ('+cmFmtD(c.a.d)+' → '+cmFmtD(c.b.d)+')</p>';
-  h+=more("mgq","¿Cómo se calcula?",'<p class="small muted">Cruza tu tendencia de peso de 3 semanas con lo que cambió tu cintura, llevado a 4 semanas. Si subes de peso y la cintura casi no se mueve, lo que subes es sobre todo músculo; si la cintura sube junto con el peso, es sobre todo grasa. La cinta tiene alrededor de 1 cm de error, por eso menos de 1 cm cuenta como "no se movió". Es una estimación: la Tanita y las fotos ayudan a confirmarla.</p>');
+  h+=more("mgq","¿Cómo se calcula?",'<p class="small muted">Cruza tu tendencia de peso de 3 semanas con lo que cambió tu cintura, llevado a 4 semanas. Si subes de peso y la cintura casi no se mueve, lo que subes es sobre todo músculo; si la cintura sube junto con el peso, es sobre todo grasa. La cinta puede fallar 1 cm o más, por eso menos de 1 cm cuenta como "no se movió". Mídete siempre en el mismo punto. Es una estimación: la Tanita y las fotos ayudan a confirmarla.</p>');
   return h+'</div>';}
 function avg(a){return a.length?a.reduce(function(s,x){return s+x;},0)/a.length:null;}
 /* pgMain = la sección de la pestaña Progreso (Resumen, Fuerza o Cuerpo; se recuerda). pgSeg = lo que se ve ahora.

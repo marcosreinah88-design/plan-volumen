@@ -253,7 +253,9 @@
     bowlTinga:{t:"Bowl de tinga",d:"70 g de pechuga (cruda) hecha tinga, 2¼ tazas de arroz, 1 taza de calabacita y pimiento salteados, 20 g de panela en cubos y 1 tortilla de harina chica. Sin frijol.",k:775,p:34},
     tostTinga:{t:"Tostadas de tinga",d:"5 tostadas horneadas con 60 g de pechuga (cruda) hecha tinga, 20 g de panela desmoronado y salsa. Al lado, 1¼ tazas de arroz. De postre, 1 manzana.",k:750,p:29},
     croq:{t:"Croquetas de atún con papa",d:"60 g de atún escurrido (≈ ⅔ de lata grande) con 500 g de papa (≈ 2 grandes, peso crudo) cocida y machacada, cebolla y pimiento picados, sal y pimienta. 5–6 croquetas en air fryer a 200 °C 12 min con 2 cditas de aceite. Con 1 taza de brócoli y 2 tortillas de harina chicas.",tip:"Sin huevo: la papa las amarra.",k:740,p:33},
-    ques:{t:"Quesadillas de jamón y champiñones",d:"6 tortillas de harina chicas (tortillinas, ≈ 25 g c/u) con 35 g de queso Oaxaca, 2 rebanadas de jamón de pavo y 1 taza de champiñones y pimiento salteados en 1 cdita de aceite. De postre, 1 manzana.",k:755,p:27},
+    /* 22 dic 2026 (auditoría científica, decidido por Claude con permiso de Marcos): 30 g de pechuga cruda en vez de 2 rebanadas de jamón.
+       El jamón es carne procesada (IARC 2015) y este menú se repite 3 o 4 noches. Para revertir: busca "deshebrada" en este archivo. */
+    ques:{t:"Quesadillas de pollo y champiñones",d:"6 tortillas de harina chicas (tortillinas, ≈ 25 g c/u) con 35 g de queso Oaxaca, 30 g de pechuga (cruda) cocida y deshebrada (o 2 rebanadas de jamón de pavo, si ya lo compraste) y 1 taza de champiñones y pimiento salteados en 1 cdita de aceite. De postre, 1 manzana.",k:755,p:27},
     bistec:{t:"Bistec a la mexicana",d:"75 g de bistec (crudo) guisado con jitomate, cebolla y chile en 2 cditas de aceite, 2½ tazas de arroz, 20 g de panela y 1 tortilla de harina chica. 15 minutos.",k:895,p:36},
     moll:{t:"Molletes",d:"2 bolillos (4 mitades) con ½ taza de frijoles refritos, 30 g de mozzarella y 1 rebanada de jamón, gratinados 8 min en air fryer, con pico de gallo. De postre, 1 manzana.",k:670,p:29},
     bolo:{t:"Pasta boloñesa",d:"3 tazas de pasta cocida (≈ 160 g seca) con su salsa: 60 g de res molida 90/10 (cruda), jitomate, champiñones, calabacita y 1 cdita de aceite. Encima, 1 cda de queso parmesano rallado (5 g).",k:905,p:43},
@@ -300,18 +302,18 @@
        3 comidas y 4 cenas) y el segundo de jueves a sábado (cocina del miércoles, h2: 3 comidas y 3 cenas). La comida del domingo es la familiar.
        shop: [nombre, cantidad, unidad, nota]; la lista de la semana suma las dos mitades. */
     MENUS:[
-    {n:"Chili y quesadillas",short:"Chili con carne y arroz de comida, quesadillas de jamón y champiñones de cena",des:D2.des,
+    {n:"Chili y quesadillas",short:"Chili con carne y arroz de comida, quesadillas de pollo y champiñones de cena",des:D2.des,
      days:{lun:{com:D2.chili,cen:D2.ques},mar:{com:D2.chili,cen:D2.ques},mie:{com:D2.chili,cen:D2.ques},jue:{com:D2.chili,cen:D2.ques},vie:{com:D2.chili,cen:D2.ques},sab:{com:D2.chili,cen:D2.ques}},dom:{cen:D2.ques},
      h1:{min:60,steps:[
       ["0:00","Arroz.","2 tazas de arroz crudo con 4 tazas de agua, 1 cdita de aceite y sal. 20 min tapado y 5 de reposo. Salen ≈ 6 tazas."],
       ["0:05","Chili con carne (3 porciones).","1 cda de aceite, 1 cebolla, 1 pimiento y 2 ajos picados. Dora 210 g de res molida 90/10 por 8 min. Agrega 1 lata de jitomate triturado (400 g), 1½ cdas de chile en polvo, 1 cdita de comino, orégano, sal y 1½ tazas de frijoles cocidos escurridos. 25 min a fuego bajo."],
-      ["0:15","Relleno de las quesadillas (4 noches).","Rebana 280 g de champiñones y 1 pimiento y saltéalos 8 min en 4 cditas de aceite con sal. Divídelo en 4."],
+      ["0:15","Relleno de las quesadillas (4 noches).","Cuece 120 g de pechuga 15 min en agua con sal, deshébrala y divídela en 4. Rebana 280 g de champiñones y 1 pimiento y saltéalos 8 min en 4 cditas de aceite con sal. Divídelo en 4."],
       ["0:35","Porciona y enfría.","Chili en 3 tuppers de 1½ tazas (lunes a miércoles), arroz en 3 de 2 tazas y el relleno en 4. Todo al refri: se come antes de que pasen 3 días."],
-      ["0:45","Cada noche.","6 tortillas de harina con 35 g de queso Oaxaca, 2 rebanadas de jamón y tu porción de relleno, 5 min en el comal. Hoy ya cenas así."],
+      ["0:45","Cada noche.","6 tortillas de harina con 35 g de queso Oaxaca, tu porción de pollo y de relleno, 5 min en el comal. Hoy ya cenas así."],
       ["1:00","Listo.",""]],
-      store:[["Chili · 3 porciones","Lunes a miércoles","Refri"],["Arroz · 3 porciones de 2 tazas","Lunes a miércoles","Refri"],["Relleno de quesadillas · 4","Domingo a miércoles","Refri"]],
+      store:[["Chili · 3 porciones","Lunes a miércoles","Refri"],["Arroz · 3 porciones de 2 tazas","Lunes a miércoles","Refri"],["Relleno y pollo de quesadillas · 4","Domingo a miércoles","Refri"]],
       shop:[
-       ["Proteína",[["Res molida 90/10",210,"g"],["Jamón de pavo",8,"rebanadas"],["Queso Oaxaca",140,"g"]]],
+       ["Proteína",[["Res molida 90/10",210,"g"],["Pechuga de pollo sin piel",120,"g"],["Queso Oaxaca",140,"g"]]],
        ["Cereales y tubérculos",[["Arroz",370,"g"],["Tortillas de harina chicas",27,"","congela en bolsas de 6"]]],
        ["Leguminosas",[["Frijoles enteros cocidos",1.5,"taza"]]],
        ["Fruta y verdura",[["Manzana",4,""],["Jitomate triturado, lata de 400 g",1,""],["Cebolla",1,""],["Pimiento",2,""],["Champiñones",280,"g"]]],
@@ -319,12 +321,12 @@
      h2:{min:50,steps:[
       ["0:00","Arroz.","2 tazas de arroz crudo con 4 tazas de agua, 1 cdita de aceite y sal. Salen ≈ 6 tazas."],
       ["0:05","Chili con carne (3 porciones).","1 cda de aceite, 1 cebolla, 1 pimiento y 2 ajos. Dora 210 g de res molida 8 min; agrega 1 lata de jitomate triturado (400 g), 1½ cdas de chile en polvo, 1 cdita de comino, orégano, sal y 1½ tazas de frijoles. 25 min."],
-      ["0:15","Relleno de las quesadillas (3 noches).","Saltea 210 g de champiñones y 1 pimiento rebanados en 3 cditas de aceite, 8 min. Divídelo en 3."],
-      ["0:35","Porciona y enfría.","Chili, arroz y relleno en 3 porciones cada uno, para jueves a sábado. Cada noche: 6 tortillas con 35 g de Oaxaca, 2 rebanadas de jamón y el relleno, 5 min en el comal."],
+      ["0:15","Relleno de las quesadillas (3 noches).","Cuece 90 g de pechuga 15 min en agua con sal, deshébrala y divídela en 3. Saltea 210 g de champiñones y 1 pimiento rebanados en 3 cditas de aceite, 8 min. Divídelo en 3."],
+      ["0:35","Porciona y enfría.","Chili, arroz y relleno en 3 porciones cada uno, para jueves a sábado. Cada noche: 6 tortillas con 35 g de Oaxaca, tu porción de pollo y de relleno, 5 min en el comal."],
       ["0:50","Listo.",""]],
-      store:[["Chili · 3 porciones","Jueves a sábado","Refri"],["Arroz · 3 porciones de 2 tazas","Jueves a sábado","Refri"],["Relleno de quesadillas · 3","Jueves a sábado","Refri"]],
+      store:[["Chili · 3 porciones","Jueves a sábado","Refri"],["Arroz · 3 porciones de 2 tazas","Jueves a sábado","Refri"],["Relleno y pollo de quesadillas · 3","Jueves a sábado","Refri"]],
       shop:[
-       ["Proteína",[["Res molida 90/10",210,"g","congélala hasta el martes"],["Jamón de pavo",6,"rebanadas"],["Queso Oaxaca",105,"g"]]],
+       ["Proteína",[["Res molida 90/10",210,"g","congélala hasta el martes"],["Pechuga de pollo sin piel",90,"g","congélala hasta el martes"],["Queso Oaxaca",105,"g"]]],
        ["Cereales y tubérculos",[["Arroz",370,"g"],["Tortillas de harina chicas",21,"","congela en bolsas de 6"]]],
        ["Leguminosas",[["Frijoles enteros cocidos",1.5,"taza"]]],
        ["Fruta y verdura",[["Manzana",3,""],["Jitomate triturado, lata de 400 g",1,""],["Cebolla",1,""],["Pimiento",2,""],["Champiñones",210,"g"]]],
@@ -399,21 +401,21 @@
   (function(){
     var A=N2.MENUS[0],B=N2.MENUS[1],C=N2.MENUS[2];
     A.h1v={min:25,steps:[
-      ["0:00","Relleno de las quesadillas (4 noches).","Rebana 280 g de champiñones y 1 pimiento y saltéalos 8 min en 4 cditas de aceite con sal. Divídelo en 4 y al refri."],
-      ["0:20","Cada noche.","6 tortillas de harina con 35 g de queso Oaxaca, 2 rebanadas de jamón y tu porción de relleno, 5 min en el comal. Hoy ya cenas así."],
+      ["0:00","Relleno de las quesadillas (4 noches).","Cuece 120 g de pechuga 15 min en agua con sal, deshébrala y divídela en 4. Rebana 280 g de champiñones y 1 pimiento y saltéalos 8 min en 4 cditas de aceite con sal. Divídelo en 4 y al refri."],
+      ["0:20","Cada noche.","6 tortillas de harina con 35 g de queso Oaxaca, tu porción de pollo y de relleno, 5 min en el comal. Hoy ya cenas así."],
       ["0:25","Listo.",""]],
-      store:[["Relleno de quesadillas · 4","Domingo a miércoles","Refri"]],
+      store:[["Relleno y pollo de quesadillas · 4","Domingo a miércoles","Refri"]],
       shop:[
-       ["Proteína",[["Jamón de pavo",8,"rebanadas"],["Queso Oaxaca",140,"g"]]],
+       ["Proteína",[["Pechuga de pollo sin piel",120,"g"],["Queso Oaxaca",140,"g"]]],
        ["Cereales y tubérculos",[["Tortillas de harina chicas",24,"","congela en bolsas de 6"]]],
        ["Fruta y verdura",[["Manzana",4,""],["Pimiento",1,""],["Champiñones",280,"g"]]]]};
     A.h2v={min:25,steps:[
-      ["0:00","Relleno de las quesadillas (3 noches).","Saltea 210 g de champiñones y 1 pimiento rebanados en 3 cditas de aceite, 8 min. Divídelo en 3 y al refri."],
-      ["0:20","Cada noche.","6 tortillas con 35 g de Oaxaca, 2 rebanadas de jamón y el relleno, 5 min en el comal."],
+      ["0:00","Relleno de las quesadillas (3 noches).","Cuece 90 g de pechuga 15 min en agua con sal, deshébrala y divídela en 3. Saltea 210 g de champiñones y 1 pimiento rebanados en 3 cditas de aceite, 8 min. Divídelo en 3 y al refri."],
+      ["0:20","Cada noche.","6 tortillas con 35 g de Oaxaca, tu porción de pollo y de relleno, 5 min en el comal."],
       ["0:25","Listo.",""]],
-      store:[["Relleno de quesadillas · 3","Jueves a sábado","Refri"]],
+      store:[["Relleno y pollo de quesadillas · 3","Jueves a sábado","Refri"]],
       shop:[
-       ["Proteína",[["Jamón de pavo",6,"rebanadas"],["Queso Oaxaca",105,"g"]]],
+       ["Proteína",[["Pechuga de pollo sin piel",90,"g","congélala hasta el martes"],["Queso Oaxaca",105,"g"]]],
        ["Cereales y tubérculos",[["Tortillas de harina chicas",18,"","congela en bolsas de 6"]]],
        ["Fruta y verdura",[["Manzana",3,""],["Pimiento",1,""],["Champiñones",210,"g"]]]]};
     B.h1v={min:15,steps:[
