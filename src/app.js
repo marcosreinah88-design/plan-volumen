@@ -1306,9 +1306,6 @@ function sugFor(e,last,n,kg,bo){
   if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
     return {k:"eq",w:wr,r:rr[0],s:'Hoy <b>'+wTx(wr,kg,true,bo)+'</b>, suave (vuelves de pausa)',t:'Hoy: <b>'+wTx(wr,kg,true,bo)+'</b> × '+rr[0]+'–'+rr[1]+', sin llegar al límite (vuelves de '+pb.n+' días de pausa). Si sale fácil, la próxima regresas a '+wTx(top,kg,false,bo)+'.'};}
   if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,s:'Semana ligera: <b>'+wTx(top,kg,false,bo)+'</b>',t:'Semana ligera: <b>'+wTx(top,kg,false,bo)+'</b>, sin llegar al límite.'};
-  /* bajada de 10 % que aprobaste en el entrenador semanal: una vez, y de ahí la progresión de siempre */
-  var cb=typeof cchBaja==="function"?cchBaja(exId(e),last,ogDay(woDate())):null;
-  if(cb&&cb.w<top)return {k:"eq",w:cb.w,r:rr[1],s:'Baja a <b>'+wTx(cb.w,kg,true,bo)+'</b> · busca '+rr[1]+' reps',t:'Hoy: <b>'+wTx(cb.w,kg,true,bo)+'</b> × '+rr[1]+' reps, como aprobaste en tu revisión de la semana. De ahí vuelves a subir.'};
   var mas=repMas(e,top);
   if(mas&&T.length>=Math.min(2,n)&&minR>=rr[1]&&minR<rr[1]+mas)return {k:"eq",w:top,s:'<b>'+wTx(top,kg,false,bo)+'</b> · llega a '+(rr[1]+mas)+' reps',t:'Hoy: <b>'+wTx(top,kg,false,bo)+'</b> otra vez. Es un peso ligero: cuando hagas '+(rr[1]+mas)+' reps en todas, subes '+stTx(kg)+'.'};
   if(T.length>=Math.min(2,n)&&minR>=rr[1]+mas)return {k:"up",w:top+STEP,r:rr[0],s:'<i aria-hidden="true">↑</i> Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
@@ -1333,9 +1330,9 @@ function stallOf(id,D,og){
   return {n:run,b:B};}
 function stallH(e,id,D,og,kg,bo){
   var bi=blockInfo(woDate());if(!bi.pre&&bi.wk===5)return '';
-  var x=stallOf(id,D,og);if(!x||cchEnCurso(id,x.b.d))return '';
+  var x=stallOf(id,D,og);if(!x)return '';
   return '<p class="ex-sug st"><b>Estancado:</b> '+x.n+' sesiones sin superar '+wTx(x.b.top[0],kg,false,bo)+' × '+x.b.top[1]+' ('+fmtD(x.b.d)+').</p>'+
-    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más y come lo del plan: dormir poco o comer menos puede bajar tu fuerza.</li><li>Si sigue igual 2 sesiones más: baja 10 % y vuelve a subir poco a poco, o cámbialo por una variante del mismo músculo, si tú quieres.</li></ol>');}
+    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más: dormir poco puede bajar tu fuerza.</li><li>Si sigue igual, puedes cambiarlo por otro del mismo músculo.</li></ol>');}
 /* ===== rodilla: dolor 0–10 al terminar pierna (dd.rod); avisa cuando llevas 2+ semanas sin molestias ===== */
 var LEGK=PF.LEGK;
 function rodList(){var D=collectDays(),out=[];Object.keys(D).sort().forEach(function(dt){var v=D[dt].rod;if(typeof v==="number")out.push([dt,v]);});return out;}
