@@ -11,6 +11,7 @@ la fecha y cuántas revisiones usó.
 | `sql/amigos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (Amigos: perfiles, amistades, publicaciones, fotos, reacciones) |
 | `sql/amigos2.sql` | SQL Editor → correr DESPUÉS de `amigos.sql` (19 dic: historias de 24 h, me gusta, perfiles de amigos). Se puede correr más de una vez |
 | `sql/juntos.sql` | SQL Editor → correr DESPUÉS de `amigos2.sql` (19 dic: Entrenar juntos, dos amigos con la misma rutina en vivo). Se puede correr más de una vez |
+| `sql/retos.sql` | SQL Editor → correr DESPUÉS de `juntos.sql` (23 dic: Retos con amigos). Se puede correr más de una vez. Sin este paso la pestaña Retos no sale |
 | `functions/avisos/` | Se despliega sola con la acción (avisos al celular: GET da la llave pública, POST lo llama el reloj) |
 | `functions/nutriologo/index.ts` | Edge Functions → Deploy a new function → Via Editor, nombre `nutriologo` → pegar → Deploy function |
 
