@@ -52,6 +52,7 @@ function busL(){
   L.push({t:"Fuentes",s:"De dónde salen la rutina y la dieta",w:C,k:"bibliografia referencias estudios fuentes ciencia",ic:"info",aj:"Acerca",card:"Bibliografía"},
     {t:"Versión y actualizar",s:"Buscar la versión nueva",w:C,k:"version actualizar actualizacion update nueva",ic:"info",aj:"Acerca",card:"Versión"},
     {t:"Cuerpo",s:PF.BV?"Peso, medidas, músculo, grasa y metas":"Peso, medidas y Tanita",w:"Progreso › Cuerpo",k:"peso medidas cintura brazo tanita grasa musculo meta metas composicion",ic:"ruler",v:"progreso",sub:"cu"},
+    {t:"Tu entrenador",s:"Qué ajustar esta semana y por qué",w:"Más › Tu progreso",k:"entrenador coach semana semanal ajustar ajuste recomendacion recomendaciones consejo estancado estancamiento subir bajar comida",ic:"chart",v:"progreso",sub:"en"},
     {t:"Fotos",s:"Tus fotos del día",w:"Más › Tu progreso",k:"galeria foto fotos camara",ic:"camera",v:"progreso",sub:"fot"},
     {t:"Medallas",s:"Premios por constancia",w:"Más › Tu progreso",k:"premios logros medalla",ic:"medal",v:"progreso",sub:"med"},
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
