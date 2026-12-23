@@ -4,7 +4,7 @@ var $=function(id){return document.getElementById(id);};
 var PD=JSON.parse(document.getElementById("pvdata").textContent);
 /*PERFIL*/
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
-/* imagen j (0 inicio, 1 final) de un ejercicio: las de la rutina de Marcos vienen en data.json (img); las de la rutina generada
+/* imagen j (0 inicio, 1 final) de un ejercicio: las de la rutina de Marcos vienen en data.json (img; build.py las saca a ex/r-<huella>.jpg); las de la rutina generada
    (fase 2) son de Free Exercise DB (dominio público) y viven en ex/<fx>-0.jpg y -1.jpg del mismo sitio */
 function exImg(e,j){var im=e&&e.img||[];if(im.length)return IMG[im[j]!=null?im[j]:im[0]]||"";
   return e&&typeof e.fx==="string"&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx)?"ex/"+e.fx+"-"+j+".jpg":"";}
@@ -92,7 +92,10 @@ function mins(s){var p=s.split(":");return (+p[0])*60+(+p[1]);}
 function nowMin(){var n=new Date();return n.getHours()*60+n.getMinutes();}
 function mondayOf(d){var x=day0(d);return addD(x,-((x.getDay()+6)%7));}
 function blockInfo(d){var w=Math.floor(ddiff(d,START)/7);if(w<0)return {pre:true,block:1,wk:0};return {block:Math.floor(w/6)+1,wk:w%6};}
-function slug(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48);}
+/* con memoria: se pide miles de veces por pantalla con los mismos nombres */
+var SLUGM=new Map();
+function slug(s){var v=SLUGM.get(s);if(v===undefined){v=slug0(s);SLUGM.set(s,v);}return v;}
+function slug0(s){return s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48);}
 function nsets(sr){return parseInt(sr,10)||3;}
 function restSec(r){var m=String(r).match(/(\d+)(?:\s*[–-]\s*(\d+))?\s*(min|s)/);if(!m)return 90;var a=+m[1],b=m[2]?+m[2]:a,v=(a+b)/2;return m[3]==="min"?Math.round(v*60):Math.round(v);}
 function esc(s){return String(s==null?"":s).replace(/[&<>"'`]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;","`":"&#96;"}[c];});}
@@ -3224,8 +3227,8 @@ function renderGuia(){
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
 var APPV="dev";
-/* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. La app pesa ~1.5 MB comprimida y sw.js abre
-   la copia guardada si internet no contesta en 3 s; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
+/* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
+   la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
    nueva mientras está abierta (?pvfresh pasa directo, sin copia), la guarda en la caché de sw.js y avisa "Versión nueva lista".
    Solo se acepta si trae la marca pv-app y su propio número de versión (nunca una página del wifi ni una copia vieja). ===== */
@@ -3235,7 +3238,8 @@ function verBar(){if($("upbar"))return;var d=document.createElement("div");d.id=
   d.innerHTML='<span><b>Versión nueva lista</b></span><button type="button" class="btn pri sm" data-upgo>Ver</button>';document.body.appendChild(d);
   d.querySelector("[data-upgo]").addEventListener("click",function(){var a=document.activeElement;if(a&&a.blur)a.blur();location.reload();});}
 function verChk(manual){
-  if(!PWA||verBusy||!window.fetch)return;if(verNew){if(manual)location.reload();else verBar();return;}
+  if(!PWA||!window.fetch||(verBusy&&Date.now()-verLast<120000))return;   /* si internet se quedó colgado, a los 2 min vuelve a intentar */
+  if(verNew){if(manual)location.reload();else verBar();return;}
   if(!manual&&Date.now()-verLast<60000)return;verLast=Date.now();verBusy=true;
   var fin=function(msg){verBusy=false;if(manual&&msg)toast(msg);};
   fetch("manifest.webmanifest?pvfresh="+Date.now(),{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.ok?r.json():{};}).then(function(m){
@@ -3250,6 +3254,8 @@ function verChk(manual){
         if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update();}).catch(function(){});
         if(manual)location.reload();else verBar();});});
   }).catch(function(){fin("No pude revisar. Intenta cuando tengas internet.");});}
+/* sw.js ya tiene la nueva y la app se está usando: avisa sin recargar (build.py manda pv-nueva) */
+window.addEventListener("pv-nueva",function(){verNew=verNew||"sw";verBar();});
 if(PWA){setTimeout(function(){verChk(false);},4000);setInterval(function(){verChk(false);},30*60000);
   document.addEventListener("visibilitychange",function(){if(!document.hidden)verChk(false);});}
 var AVCAT=[["meal","Comidas","A la hora de cada comida"],["cre","Creatina","Al terminar el entreno (domingo: con el desayuno)"],["gym","Gym","30 minutos antes de entrenar"],["med","Mis tomas","A la hora que pusiste en cada una"],["peso","Pésate","Lunes, miércoles y viernes, 25 min antes del desayuno"],["cocina","Cocinar","Domingo 12:00 y miércoles 21:30"],["sueno","Dormir","30 minutos antes de tu hora de dormir"],["descanso","Fin del descanso","Si sales de la app con el temporizador corriendo"],["falta","No faltar dos veces","En la noche, si no marcaste el entreno del día"],["medidas","Medidas","Domingo en la mañana, cuando tocan cintura y brazo (cada 4 semanas)"],["plan","Plan de la semana","Domingo en la tarde, si aún no escribes qué harás si algo se complica"]];
