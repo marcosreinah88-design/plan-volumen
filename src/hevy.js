@@ -130,7 +130,7 @@ function hvNtSave(t){var id=HV.nt&&HV.nt.id;if(!id)return;var C=JSON.parse(JSON.
 /* ===== 3. calentar (y piezas de la tarjeta del ejercicio) ===== */
 function hvExTop(e,id,i,g,ro,sug,last,uk,bo){var h="",n=hvNota(id);
   if(n)h+='<p class="hvpin">'+cmI("pin")+'<span>'+esc(n)+'</span></p>';
-  if(ro||e.bwx)return h;
+  if(ro||esAs(e))return h;
   var first=-1;g.ex.some(function(x,j){var L=lastFor(exId(x));if(L&&L.s&&L.s.some(function(s){return +s[0]>0;})){first=j;return true;}return false;});
   if(i!==first)return h;
   var top=sug&&sug.w?sug.w:(last&&last.s?Math.max.apply(null,last.s.map(function(s){return +s[0]||0;})):0),W=hvCalienta(top,hvBar(e,id));if(!W.length)return h;
@@ -174,7 +174,7 @@ function hvStats(P){var D=collectDays(),a=iso(P.a),b=iso(ddiff(P.b,TODAY)>0?TODA
   MUSG.forEach(function(){G.push(0);});
   Object.keys(D).sort().forEach(function(dt){if(dt<a||dt>b)return;var dd=D[dt],n=0,map=null,wd=fromIso(dt);
     Object.keys(dd.s||{}).forEach(function(id){var R=(dd.s[id]||[]).filter(rowDone);if(!R.length)return;n+=R.length;cnt[id]=(cnt[id]||0)+1;
-      R.forEach(function(r){o.vol+=(+r[0]||0)*(+r[1]||0);});
+      R.forEach(function(r){var x=asSet(id,r);o.vol+=asCarga(id,x)*x[1];});
       if(!map)map=musIdMap(GDat(wd),{});var ex=map[id],m=ex&&musOf(ex);if(m)MUSG.forEach(function(g,j){G[j]+=R.length*musW(m,g[1]);});});
     if(n){o.ent++;o.ser+=n;var mk=dt.slice(0,7);mesC[mk]=(mesC[mk]||0)+1;}
     if(dd.ss&&dd.se&&dd.se>dd.ss&&dd.se-dd.ss<6*3600000)o.min+=(dd.se-dd.ss)/60000;});
@@ -243,8 +243,8 @@ function hvSend(c,nm){if(!c){toast("Este navegador no puede armar la imagen");re
 function hvShareWo(){var wd=woDate(),k=wsel,g=GDat(wd)[k]||WG()[k],dd=dayDoc(wd);if(!g)return;
   var ns=0,vol=0,rows=[],B=getDoc("best",{}),pr=0,td=iso(wd);
   g.ex.forEach(function(e){var id=exId(e),R=(dd.s[id]||[]).filter(rowDone);if(!R.length)return;ns+=R.length;var top=null;
-    R.forEach(function(r){var w=+r[0]||0,rp=+r[1]||0;vol+=w*rp;if(rp>0&&(!top||w>top[0]||(w===top[0]&&rp>top[1])))top=[w,rp];});
-    if(B[id]&&B[id].d===td)pr++;if(top)rows.push([fzCorto(e.n),top[0]>0?kgs(top[0])+" lb × "+top[1]:top[1]+" reps"]);});
+    R=R.map(function(r){return asSet(id,r);});R.forEach(function(x){vol+=asCarga(id,x)*x[1];});asCon(R).forEach(function(x){var w=x[0],rp=x[1];if(rp>0&&(!top||w>top[0]||(w===top[0]&&rp>top[1])))top=[w,rp];});
+    if(B[id]&&B[id].d===td)pr++;if(top)rows.push([fzCorto(e.n),top[0]?kgs(top[0])+" lb × "+top[1]:top[1]+" reps"]);});
   var s=sess(wd),min=s.ms>0&&s.ms<6*3600000?Math.round(s.ms/60000):0;
   var big=[[ns,"series","#6B93FF"],[min?min+" min":"—","entrenando","#3DDC97"],[fmt.format(Math.round(vol)),"lb movidas","#F5A524"],[pr,pr===1?"récord":"récords","#E5B52C"]];
   hvSend(hvCanvas(g.t||"Entreno",DAYS[wd.getDay()].n+" "+wd.getDate()+" de "+MES[wd.getMonth()],big,rows),"entreno-"+td+".png");}
@@ -278,7 +278,7 @@ function hvRkLoad(){var R=HV.rk;if(R.busy||Date.now()-R.t<600000||typeof amgOn!=
   var all=[],pg=function(antes,n){return amgRpc("amg_muro",{p_antes:antes,p_n:20}).then(function(r){var L=(Array.isArray(r)?r:[]).map(amgSanP).filter(Boolean);all=all.concat(L);
     if(L.length===20&&n<3)return pg(L[L.length-1].t,n+1);});};
   pg(null,1).then(function(){R.p=all;R.t=Date.now();R.err=false;},function(){R.err=true;R.t=Date.now()-540000;}).then(function(){R.busy=false;if(pgSeg==="ej"&&!$("v-progreso").hidden)renderExStats();});}
-function hvRankHTML(id,H){if(typeof amgOn!=="function"||!amgOn()||!amgYoLocal())return "";hvRkLoad();
+function hvRankHTML(id,H){if(typeof amgOn!=="function"||!amgOn()||!amgYoLocal()||ASX[id]===1)return "";hvRkLoad();
   var by={},yo=amgYoLocal();(HV.rk.p.length?HV.rk.p:(typeof AMG!=="undefined"&&AMG.posts)||[]).forEach(function(p){if(p.mio)return;(p.d.ex||[]).forEach(function(e){if(e.id!==id)return;
     (e.s||[]).forEach(function(x){if(x[0]==null||!(x[0]>0)||!(x[1]>0))return;var v=e1rm(x[0],x[1]),q=by[p.alias];if(!q||v>q.v)by[p.alias]={v:v,s:x,n:p.nombre,c:p.color};});});});
   var me=null;H.forEach(function(h){h.sets.forEach(function(x){if(x[0]>0&&x[1]>0){var v=e1rm(x[0],x[1]);if(!me||v>me.v)me={v:v,s:x,n:"Tú",c:yo.color|0,yo:1};}});});
