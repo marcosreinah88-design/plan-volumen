@@ -7,6 +7,8 @@ ok(!/data:image\/[a-z]+;base64,[A-Za-z0-9+\/]{500}/.test(html),'index.html no ll
 ok(html.length<2.2e6,'index.html pesa menos de 2.2 MB: '+html.length);
 const usa=JSON.parse(html.match(/<script id="pvdata"[^>]*>([\s\S]*?)<\/script>/)[1]).img;
 ok(usa.length>0&&usa.every(f=>f===''),'las fotos de data.json no van en la página');
+const hay=fs.readdirSync(R+'/ex').filter(f=>!/\.json$/.test(f));
+ok(hay.length>600&&hay.every(f=>/^m-[a-z0-9-]+-[01]\.webp$/.test(f)),'en ex/ solo hay fotos de nuestro modelo');
 const imv=html.match(/var IM_V="([0-9a-f]{10})"/)[1];ok(sw.includes('IMGV="'+imv+'"'),'misma huella de fotos en index.html y sw.js');
 const fotos=['plancha','sentadilla-barra','yo-perro'].flatMap(i=>[0,1].map(j=>'ex/m-'+i+'-'+j+'.webp?v='+imv));
 const ver=sw.match(/var V="(\w+)"/)[1];
