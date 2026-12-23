@@ -121,7 +121,7 @@ function swPaso1(){var S=SWS,e=WG()[S.k].ex[S.i];if(!e){closeLB();return;}var sr
 function swPaso2(){var S=SWS,e=WG()[S.k].ex[S.i],x=swEj(S.n);if(!e||!x){closeLB();return;}var b=e._base||e,dn=DAYS[woDate().getDay()].n.toLowerCase();
   var cal='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>';
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">¿Por cuánto tiempo?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    '<div class="swbig"><img src="'+exImg(swImgE(x),0)+'" alt=""><b>'+esc(x.n)+'</b></div>'+
+    '<div class="swbig"><img src="'+exImg(swImgE(x),0)+'" alt=""><b>'+esc(x.n)+'</b></div>'+(typeof mdDe==="function"&&mdDe({id:x.id,n:x.n})?'<button type="button" class="lnk cmocam" data-mdcam="1">'+ic("play")+'Ver cómo se hace</button>':'')+
     '<div class="swdos"><button type="button" class="swch pri" data-swt="hoy">'+cal+'<b>'+swHoyTx()+'</b><small>El próximo '+esc(dn)+' vuelve '+esc(swNom(b.n))+'</small></button>'+
     '<button type="button" class="swch" data-swt="fijo">'+ic("swap")+'<b>Siempre</b><small>Queda en tu rutina</small></button></div>'+
     '<p class="small muted swsafe">Tu historial de '+esc(swNom(b.n))+' no se borra.</p><button type="button" class="lnk swatras" data-swatras>← Elegir otro</button>';
@@ -145,6 +145,7 @@ function swVuelve(i){var e=WG()[wsel]&&WG()[wsel].ex[i];if(!e||!e._sw)return;var
     if(e.target.closest("[data-swed]")){SWS=null;closeLB();armEditaGym();return;}
     var o=e.target.closest("[data-swn]");if(o){SWS.n=o.dataset.swn;swPaso2();return;}
     var t=e.target.closest("[data-swt]");if(t){swGuarda(t.dataset.swt);return;}
+    if(e.target.closest("[data-mdcam]")){var xm=swEj(SWS.n);if(xm)mdVer(xm,swPaso2);return;}
     if(e.target.closest("[data-swatras]")){SWS.n=null;swPaso1();}});
   lb.addEventListener("input",function(e){if(!SWS||e.target.id!=="swq")return;SWS.q=e.target.value.slice(0,40);$("swmo").innerHTML=swTodosH();});}
 })();

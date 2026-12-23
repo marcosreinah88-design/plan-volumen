@@ -2871,3 +2871,20 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 /* otros horarios (horario.js, 22 dic 2026) */
 .hoest{display:inline-block;margin-left:4px;padding:2px 8px;border-radius:999px;background:var(--surface2);color:var(--muted);font-size:.72rem;font-weight:500}
 .hoest.on{color:var(--ok)}
+/* «Cómo hacerlo»: modelo animado (modelo.js, 23 dic 2026) */
+.cmo{display:grid;gap:8px;min-width:0}.cmo>p{margin:0}
+.cmot{position:relative;height:min(46vh,340px);min-height:220px;border-radius:14px;background:var(--surface2);overflow:hidden}
+.cmot canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.cmow{position:absolute;inset:0;margin:0;display:none;place-items:center;color:var(--muted);font-size:.88rem}.cmot.cg .cmow{display:grid}
+.cmobs{display:flex;gap:6px}.cmobs[hidden]{display:none}
+.cmobs button{flex:1;min-width:0;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:600 .88rem var(--body);color:var(--fg);background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:0 8px;cursor:pointer}
+.cmobs button[aria-pressed="true"]{border-color:var(--gym);background:var(--gym-soft)}
+.cmobs svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cmop{display:grid;gap:10px;min-width:0}.cmop:empty{display:none}.cmop h4,.cmop p{margin:0}.cmop h4{font-size:1rem}
+.cmop ol{margin:0;padding:0;list-style:none;counter-reset:cmo;display:grid;gap:9px}
+.cmop li{counter-increment:cmo;display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;line-height:1.4}
+.cmop li::before{content:counter(cmo);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:.82rem;color:var(--gym);background:var(--gym-soft)}
+.cmoj{padding:10px 12px;border-radius:12px;background:var(--surface2);font-size:.94rem;line-height:1.4}
+.cmop a{color:var(--gym);text-decoration:underline}
+.cmocam,.cmoat{justify-self:start;display:inline-flex;align-items:center;gap:5px;min-height:44px}.cmocam svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.enact .cmob svg{width:20px;height:20px;padding:4px;box-sizing:border-box;border-radius:50%;background:var(--pri);fill:#fff;stroke:#fff;stroke-width:1}
