@@ -80,15 +80,15 @@ function amgDatos(d,o){
   var k=woKey(d),G=GDat(d)[k],dd=dayDoc(d),td=iso(d),x=null,B=getDoc("best",{}),M={};
   try{x=cmpData(k,d);}catch(e){x=null;}
   var ex=[],pr=[],vol=0,ns=0;
-  exList(k,d).forEach(function(e){var id=exId(e),rows=(dd.s[id]||[]).filter(rowDone),s=rows.map(function(r){return [+r[0]||0,+r[1]||0];}).filter(function(z){return z[1]>0;});
+  exList(k,d).forEach(function(e){var id=exId(e),rows=(dd.s[id]||[]).filter(rowDone),s=rows.map(function(r){return asSet(id,r);}).filter(function(z){return z[1]>0;}),as=ASX[id]===1;   /* asistidas: se publican solo las reps (la nube no acepta pesos negativos) */
     if(!s.length)return;var n=String(e.n).split(" (")[0].split(",")[0],c=x&&x.X.filter(function(q){return exId(q.e)===id;})[0];
-    s.forEach(function(z){vol+=z[0]*z[1];ns++;});
-    var it={n:n,s:o.p?s.map(function(z){return [Math.round(z[0]*10)/10,z[1]];}):s.map(function(z){return [null,z[1]];}),d:"",up:0};
+    s.forEach(function(z){vol+=asCarga(id,z)*z[1];ns++;});
+    var it={n:n,s:o.p&&!as?s.map(function(z){return [Math.round(z[0]*10)/10,z[1]];}):s.map(function(z){return [null,z[1]];}),d:"",up:0};
     if(/^\d{1,2} × \d{1,3}(–\d{1,3})?$/.test(e.sr||""))it.sr=e.sr;if(typeof e.rest==="string")it.rs=e.rest.slice(0,20);
     if(e.id&&/^[a-z0-9-]{3,48}$/.test(e.id))it.id=e.id;if(e.fx&&/^[A-Za-z0-9_-]{1,80}$/.test(e.fx))it.fx=e.fx;
     if(o.p&&c&&c.p&&c.tag&&c.st!=="new"){it.d=c.tag;it.up=c.st==="up"?1:0;}
     ex.push(it);
-    if(o.p&&o.r&&B[id]&&B[id].d===td&&c&&c.p)pr.push([n,B[id].kg,B[id].r]);
+    if(o.p&&o.r&&!as&&B[id]&&B[id].d===td&&c&&c.p)pr.push([n,B[id].kg,B[id].r]);
     var m=typeof musOf==="function"?musOf(e):null;if(m&&m.p)m.p.forEach(function(q){var nm=MUSN[q]||q;M[nm]=(M[nm]||0)+s.length;});});
   var S=sess(d),min=S.st==="off"?null:Math.round(S.ms/60000);
   return {v:1,t:(G&&G.t?String(G.t):"Entreno").slice(0,40),min:o.m&&min&&min<600?min:null,vol:o.p?Math.round(vol):null,ns:ns,

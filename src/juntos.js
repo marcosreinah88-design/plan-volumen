@@ -52,7 +52,7 @@ function jtNs(j){var r=JT.s.rut.ex[j];return Math.max(1,Math.min(10,nsets(r.sr))
 /* mi avance como lo ve mi amigo */
 function jtEst(){var S=JT.s;if(!S||!JT.k)return null;var dd=dayDoc(TODAY),p=amgCfg().p,s=[],r=0,B=getDoc("best",{}),td=iso(TODAY);
   S.rut.ex.forEach(function(x,j){var e=jtExDe(j),n=jtNs(j),rows=e?(dd.s[exId(e)]||[]):[],a=[];
-    for(var q=0;q<n;q++){var w=rows[q];a.push(w&&w[2]?[p?Math.round((+w[0]||0)*10)/10:null,+w[1]||0]:0);}
+    for(var q=0;q<n;q++){var w=rows[q];a.push(w&&w[2]?[p&&!esAs(e)?Math.round((+w[0]||0)*10)/10:null,+w[1]||0]:0);}
     s.push(a);if(e&&B[exId(e)]&&B[exId(e)].d===td)r++;});
   var d=0;if(typeof TM!=="undefined"&&TM.end&&TM.end>Date.now()&&$("timer")&&$("timer").classList.contains("on")&&!$("timer").classList.contains("end"))d=Math.round(TM.end/1000);
   var S1=sess(TODAY),m=S1.st==="off"?null:Math.round(S1.ms/60000);
