@@ -1285,8 +1285,12 @@ function noteH(e,id,pre,post){var t=(pre||'')+(e.note?'<p class="ex-note">'+esc(
 function noteTx(n){if(n.indexOf("{prueba}")<0)return n;var t=nextTest(),x=!t?"":sameDay(t,TODAY)?"hoy toca":blockInfo(TODAY).wk===4&&ddiff(t,TODAY)<7?"este viernes "+t.getDate()+" "+MES3[t.getMonth()]:"la próxima: viernes "+t.getDate()+" "+MES3[t.getMonth()];return n.replace("{prueba}",x);}
 function bwH(e){if(!e.bwx)return "";var w=lastWeight();return '<p class="ex-note">'+(w?'Tu último peso: <b>'+bw(w)+' '+bwU()+'</b>. Anota ese número menos la ayuda.':'Pésate en ayunas (lunes, miércoles y viernes) y aquí verás tu número para restarle la ayuda.')+'</p>';}
 function altH(e){var b=e._base||e;if(!b.alt)return "";var on=e!==b,o=on?b:b.alt;return '<p class="ex-alt">'+esc(on?b.alt.altl:b.altl)+' <button type="button" class="lnk" data-alt="'+exId(b)+'">Cambiar a '+esc(o.n.split(" (")[0].toLowerCase())+'</button></p>';}
-/* ===== peso sugerido: doble progresión. Si la vez pasada llegaste al tope de reps en todas las series con tu peso más alto, hoy +5 lb; si no, mismo peso y +1 rep ===== */
+/* ===== peso sugerido: doble progresión. Si la vez pasada llegaste al tope de reps en todas las series con tu peso más alto, hoy +5 lb; si no, mismo peso y +1 rep.
+   Pesos ligeros (aprobado por Marcos el 22 dic 2026, auditoría científica): si 5 lb son más del 10 % del peso (menos de 50 lb), primero
+   2 reps arriba del tope en todas y luego sube. ACSM 2009: subir 2–10 % al hacer 1–2 reps de más; Plotkin 2022: avanzar con reps
+   hace crecer parecido. Con ayuda (e.bwx) no aplica: ahí el peso es el del cuerpo menos la ayuda ===== */
 var STEP=5;
+function repMas(e,top){return !(e&&e.bwx)&&STEP>top*0.1?2:0;}
 function repRange(sr){var m=String(sr).match(/(\d+)\s*[–-]\s*(\d+)/);if(m)return [+m[1],+m[2]];m=/×\s*(\d+)\s*$/.exec(String(sr));return m?[+m[1],+m[1]]:null;}
 function sugFor(e,last,n,kg,bo){
   if(!last||!last.s)return null;var rr=repRange(e.sr);if(!rr)return null;
@@ -1298,7 +1302,9 @@ function sugFor(e,last,n,kg,bo){
   if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
     return {k:"eq",w:wr,r:rr[0],s:'Hoy <b>'+wTx(wr,kg,true,bo)+'</b>, suave (vuelves de pausa)',t:'Hoy: <b>'+wTx(wr,kg,true,bo)+'</b> × '+rr[0]+'–'+rr[1]+', sin llegar al límite (vuelves de '+pb.n+' días de pausa). Si sale fácil, la próxima regresas a '+wTx(top,kg,false,bo)+'.'};}
   if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,s:'Semana ligera: <b>'+wTx(top,kg,false,bo)+'</b>',t:'Semana ligera: <b>'+wTx(top,kg,false,bo)+'</b>, sin llegar al límite.'};
-  if(T.length>=Math.min(2,n)&&minR>=rr[1])return {k:"up",w:top+STEP,r:rr[0],s:'<i aria-hidden="true">↑</i> Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
+  var mas=repMas(e,top);
+  if(mas&&T.length>=Math.min(2,n)&&minR>=rr[1]&&minR<rr[1]+mas)return {k:"eq",w:top,s:'<b>'+wTx(top,kg,false,bo)+'</b> · llega a '+(rr[1]+mas)+' reps',t:'Hoy: <b>'+wTx(top,kg,false,bo)+'</b> otra vez. Es un peso ligero: cuando hagas '+(rr[1]+mas)+' reps en todas, subes '+stTx(kg)+'.'};
+  if(T.length>=Math.min(2,n)&&minR>=rr[1]+mas)return {k:"up",w:top+STEP,r:rr[0],s:'<i aria-hidden="true">↑</i> Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
   if(minR<rr[0])return {k:"eq",w:top,s:'Repite <b>'+wTx(top,kg,false,bo)+'</b>',t:'Hoy: <b>'+wTx(top,kg,false,bo)+'</b> otra vez, hasta sacar '+rr[0]+' reps en todas.'};
   return {k:"eq",w:top,s:'<b>'+wTx(top,kg,false,bo)+'</b> · 1 rep más',t:'Hoy: <b>'+wTx(top,kg,false,bo)+'</b> y busca 1 rep más que la vez pasada.'};
 }
@@ -1318,7 +1324,7 @@ function stallH(e,id,D,og,kg,bo){
   var bi=blockInfo(woDate());if(!bi.pre&&bi.wk===5)return '';
   var x=stallOf(id,D,og);if(!x)return '';
   return '<p class="ex-sug st"><b>Estancado:</b> '+x.n+' sesiones sin superar '+wTx(x.b.top[0],kg,false,bo)+' × '+x.b.top[1]+' ('+fmtD(x.b.d)+').</p>'+
-    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más y come lo del plan: dormir poco o comer menos frena la fuerza.</li><li>Si sigue igual 2 sesiones más: baja 10 % y vuelve a subir poco a poco, o cámbialo por una variante del mismo músculo, si tú quieres.</li></ol>');}
+    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más y come lo del plan: dormir poco o comer menos puede bajar tu fuerza.</li><li>Si sigue igual 2 sesiones más: baja 10 % y vuelve a subir poco a poco, o cámbialo por una variante del mismo músculo, si tú quieres.</li></ol>');}
 /* ===== rodilla: dolor 0–10 al terminar pierna (dd.rod); avisa cuando llevas 2+ semanas sin molestias ===== */
 var LEGK=PF.LEGK;
 function rodList(){var D=collectDays(),out=[];Object.keys(D).sort().forEach(function(dt){var v=D[dt].rod;if(typeof v==="number")out.push([dt,v]);});return out;}
@@ -1491,7 +1497,7 @@ function cmpData(k,d){
     if(dw>0){o.st="up";o.tag="+"+kgs(dw)+" lb";}
     else if(dw<0){o.st=c.vol>p.vol?"mix":"down";o.tag="−"+kgs(-dw)+" lb";}
     else{var dr=c.rt-p.rt;if(c.nt!==p.nt)dr=c.reps-p.reps;o.st=dr>0?"up":dr<0?"down":"eq";o.tag=dr>0?"+"+dr+" rep":dr<0?"−"+(-dr)+" rep":"igual";}
-    o.top=rr&&c.nt>=Math.min(2,n)&&c.minR>=rr[1];
+    o.top=rr&&c.nt>=Math.min(2,n)&&c.minR>=rr[1]+repMas(e,c.w);
     o.fade=c.s.length>=3&&c.nt>=2&&(function(){var T=c.s.filter(function(x){return x[0]===c.w;});return T[T.length-1][1]<=Math.floor(T[0][1]*0.7);})();
     return o;});
   var both=X.filter(function(o){return o.c&&o.p;}),cv=0,pv=0,cr=0,pr=0;both.forEach(function(o){cv+=o.c.vol;pv+=o.p.vol;cr+=o.c.reps;pr+=o.p.reps;});
@@ -1507,14 +1513,14 @@ function cmpNext(x,pre){
   var fd=x.X.filter(function(o){return o.c&&o.fade&&o.st!=="up";});if(fd.length)next.push('En '+cmpList(fd.map(function(o){return o.n;}))+' se te cayeron mucho las reps de la primera a la última serie: descansa el tiempo completo ('+esc(fd[0].e.rest)+').');
   var eq2=eq.filter(function(o){return !o.top;});if(eq2.length)next.push('En '+cmpList(eq2.map(function(o){return o.n;}))+' busca +1 rep en la primera serie con el mismo peso.');
   if(x.mc&&x.goal&&x.mc>x.goal+15)next.push('Usa el reloj de descanso y no alargues las pausas, para terminar en ≈'+x.goal+' min.');
-  if(!next.length)next.push('Sigue con lo que te sugiere cada ejercicio: +1 rep hasta el tope del rango y luego +'+STEP+' lb.');
+  if(!next.length)next.push('Sigue con lo que te sugiere cada ejercicio: +1 rep hasta el tope del rango (2 más si pesa menos de 50 lb) y luego +'+STEP+' lb.');
   return next.slice(0,4);}
 /* al empezar: las recomendaciones que dejó la última sesión de esta rutina (solo si hoy todavía no la terminas) */
 function recoHTML(k,d){
   var ids=exList(k,d).map(exId),P=prevSession(k,d,ids);if(!P)return '';
   var x=cmpData(k,P.d);
   if(!x){var dd0=P.doc,bi=blockInfo(P.d);x={deload:!bi.pre&&bi.wk===5,mc:0,goal:0,X:exList(k,P.d).map(function(e){var n=setsN(e,P.d),c=sessSum(dd0.s[exId(e)],n),rr=repRange(e.sr),o={e:e,n:String(e.n).split(" (")[0].split(",")[0],c:c,p:null};
-    if(c){o.top=rr&&c.nt>=Math.min(2,n)&&c.minR>=rr[1];var T=c.s.filter(function(z){return z[0]===c.w;});o.fade=c.s.length>=3&&T.length>=2&&T[T.length-1][1]<=Math.floor(T[0][1]*0.7);}return o;})};}
+    if(c){o.top=rr&&c.nt>=Math.min(2,n)&&c.minR>=rr[1]+repMas(e,c.w);var T=c.s.filter(function(z){return z[0]===c.w;});o.fade=c.s.length>=3&&T.length>=2&&T[T.length-1][1]<=Math.floor(T[0][1]*0.7);}return o;})};}
   var pd=P.d;
   return more("reco",cmI("foco")+'<b>Consejo de la vez pasada</b>','<ul>'+cmpNext(x,true).map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul>',"cmpb n reco");}
 function cmpList(a){a=a.map(function(x){return '<b style="color:var(--fg)">'+esc(x)+'</b>';});return a.length<2?a.join(""):a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
@@ -1778,7 +1784,7 @@ function renderMus(){
   el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Series por músculo</h3><span class="r eyebrow">'+mon.getDate()+'–'+end.getDate()+' '+MES3[end.getMonth()]+'</span></div>'+
     '<div class="seg" role="group" aria-label="Semana de series por músculo"><button type="button" data-muswk="0" aria-pressed="'+(musWk===0)+'">Esta semana</button><button type="button" data-muswk="-1" aria-pressed="'+(musWk===-1)+'">La pasada</button></div>'+
     '<div class="mus-l">'+rows+'</div>'+
-    more("mus","¿Cómo se cuenta?",'<p class="small muted">Los ejercicios que solo ayudan cuentan como media serie (por ejemplo, el press de banca suma media serie de tríceps). La línea marca 10 series por semana: con más series semanales por músculo el crecimiento tiende a ser mayor (Schoenfeld 2017; Pelland 2024), siempre que te recuperes bien.</p>');
+    more("mus","¿Cómo se cuenta?",'<p class="small muted">Los ejercicios que solo ayudan cuentan como media serie (por ejemplo, el press de banca suma media serie de tríceps). La línea marca 10 series por semana: con más series semanales por músculo el crecimiento tiende a ser mayor (Schoenfeld 2017; Pelland 2026), siempre que te recuperes bien.</p>');
 }
 $("pgmus").addEventListener("click",function(e){var b=e.target.closest("[data-muswk]");if(!b)return;musWk=+b.dataset.muswk;renderMus();});
 /* ===== fin F3 ===== */
@@ -3212,12 +3218,12 @@ function renderGuia(){
     '<li><b>Anota y marca.</b> En Entreno escribe el peso y las reps de cada serie y toca la palomita. Así la app sabe qué hiciste.</li>'+
     '<li><b>Descansa.</b> Al marcar una serie arranca el reloj de descanso abajo. Cuando suene, sigue.</li>'+
     '<li><b>¿Cuánto peso?</b> La primera vez, uno con el que te sobren 2–3 reps. Después la app te dice «Hoy: X lb».</li>'+
-    '<li><b>¿Cuándo subir?</b> Cuando llegues al número más alto de reps en todas las series, subes 5 lb. La app te avisa.</li>'+
+    '<li><b>¿Cuándo subir?</b> Cuando llegues al número más alto de reps en todas las series, subes 5 lb. Si el peso es de menos de 50 lb, primero haz 2 reps más en todas. La app te avisa.</li>'+
     '<li><b>Reps de sobra.</b> Cuántas más podrías hacer antes de no poder. Cambia cada semana: lo ves arriba en Entreno.</li>'+
     '<li><b>Básicos y aislamientos.</b> Un básico mueve varios músculos a la vez (press, remo, peso muerto). Un aislamiento trabaja uno solo (curl, extensiones).</li>'+
-    '<li><b>La semana 6 es ligera.</b> La mitad de las series para que el cuerpo descanse. Luego empieza otro bloque.</li>'+
+    '<li><b>La semana 6 es ligera.</b> La mitad de las series para que el cuerpo descanse. Es costumbre de entrenadores; no está probado que haga crecer más. Luego empieza otro bloque.</li>'+
     '</ul><button type="button" class="btn ghost sm" data-tour="open" style="justify-self:start">Ver la bienvenida otra vez</button></section>'+
-    '<section class="card" style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Bloques de 6 semanas</h2><div class="blk">'+blk+'</div>'+more("gprog","Cómo subir de peso, reps de sobra (RIR) y fuerza estimada (1RM)",'<p class="small">Usa <b>doble progresión</b>: cuando llegues al número más alto de reps en todas las series, con buena técnica, sube el peso lo mínimo posible (2.5–5 %) y vuelve al número más bajo de reps. La app te muestra lo que hiciste la última vez para que sepas qué superar.</p><p class="small"><b>RIR</b> (repeticiones en reserva): cuántas reps más podrías hacer antes de no poder con una más. RIR 2 = terminas la serie sintiendo que te quedaban 2. <b>1RM est.</b> (en Progreso): el peso que podrías levantar una sola vez, calculado con tu mejor serie; sirve para comparar series con distinto peso y reps.</p><p class="note info">Si te molestan los codos, cambia barra por polea o mancuerna en ese ejercicio y quita 1 serie de brazo ese día.'+(PF.BV?'':' Si después de 2 bloques los brazos ya no progresan y te recuperas bien, agrega 1 serie al curl inclinado y 1 a la extensión sobre la cabeza.')+'</p>')+'</section>'+
+    '<section class="card" style="display:grid;gap:10px"><h2 style="font-size:1.35rem">Bloques de 6 semanas</h2><div class="blk">'+blk+'</div>'+more("gprog","Cómo subir de peso, reps de sobra (RIR) y fuerza estimada (1RM)",'<p class="small">Usa <b>doble progresión</b>: cuando llegues al número más alto de reps en todas las series, con buena técnica, sube 5 lb y vuelve al número más bajo de reps. Si el peso es de menos de 50 lb, 5 lb son un salto grande: primero haz 2 reps más en todas. La app te muestra lo que hiciste la última vez para que sepas qué superar.</p><p class="small"><b>RIR</b> (repeticiones en reserva): cuántas reps más podrías hacer antes de no poder con una más. RIR 2 = terminas la serie sintiendo que te quedaban 2. <b>1RM est.</b> (en Progreso): el peso que podrías levantar una sola vez, calculado con tu mejor serie; sirve para comparar series con distinto peso y reps. Es más exacta con series de 10 reps o menos.</p><p class="note info">Si te molestan los codos, cambia barra por polea o mancuerna en ese ejercicio y quita 1 serie de brazo ese día.'+(PF.BV?'':' Si después de 2 bloques los brazos ya no progresan y te recuperas bien, agrega 1 serie al curl inclinado y 1 a la extensión sobre la cabeza.')+'</p>')+'</section>'+
     (PF.TX.lcaB?'<section class="card lcap" id="lcap"><h2 style="font-size:1.35rem">'+esc(PF.TX.lcaH||"")+'</h2>'+lca.map(function(n){return '<p class="small">'+n+'</p>';}).join("")+more("glca","Cómo ir quitando límites",PF.TX.lcaB)+'</section>':'')+
     '<div class="guide-why" style="display:grid;gap:10px">'+why+'</div>'+
     '<details class="src-d"><summary>Fuentes de la rutina</summary>'+srcTx(FR.gymsrc)+'</details>'+
