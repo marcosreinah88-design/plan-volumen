@@ -164,8 +164,8 @@ function yoHTML(){var c=yoCfg();
   h+=yoAjHTML(c);
   var bl="";
   S.it.forEach(function(x){var p=YOX[x.id],ok=ys.indexOf(x.id)>=0;if(!S.mia&&p.b!==bl){bl=p.b;h+='<h3 class="yobl">'+YOBN[bl]+'</h3>';}
-    h+='<article class="ex yoex'+(ok?' complete':'')+'" data-y="'+x.id+'"><div class="yoim">'+yoSVG(p)+'</div><div class="yotx"><h4>'+esc(p.n)+'</h4><span class="small">'+yoTx(x)+'</span><p class="small muted">'+esc(p.c)+'</p>'+
-      (p.b==="fin"||ok||fut||S.mia?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div>'+
+    h+='<article class="ex yoex'+(ok?' complete':'')+'" data-y="'+x.id+'"><div class="yoim">'+yoSVG(p)+'</div><div class="yotx"><h4>'+esc(p.n)+'</h4><span class="small">'+yoTx(x)+'</span><p class="small muted">'+esc(p.c)+'</p><div class="yobs">'+mdBtnX("yo-"+x.id,"Cómo hacerlo")+
+      (p.b==="fin"||ok||fut||S.mia?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div></div>'+
       '<input type="checkbox" class="chk" data-yoc="'+x.id+'"'+(ok?' checked':'')+(fut?' disabled':'')+' aria-label="Marcar '+esc(p.n)+' como hecha"></article>';});
   if(!(r.m>0)&&n>0)h+='<button type="button" class="btn ghost wo-fin" data-yo="fin">Terminar aquí ('+n+' de '+tot+' posturas)</button>';
   h+=more("yoseg","Antes de empezar",'<p class="small muted">Estira hasta sentir tensión, nunca dolor. Si algo duele o te mareas, sal de la postura. Si tienes glaucoma, no hagas las posturas con la cabeza abajo (perro boca abajo y flexión de pie): cámbialas.</p>')+
@@ -195,12 +195,13 @@ function yoWake(on){try{if(!on){if(YOW)YOW.release();YOW=null;return;}if(navigat
 function yoIni(d){var S=yoSes(d),P=yoPasos(S,yoReg(d).ys||[]);if(!P.length)return;if(typeof ensureAudio==="function")ensureAudio();
   yoPara();YG={d:d,P:P,i:0,prep:true,end:Date.now()+YOTR*1000,left:0,pau:false,iv:setInterval(yoTick,250)};yoWake(true);}
 function yoPara(){if(YG){clearInterval(YG.iv);YG=null;}yoWake(false);}
+function yoPausa(){var g=YG;if(!g)return;if(g.pau){g.pau=false;g.end=Date.now()+g.left;}else{g.left=Math.max(0,g.end-Date.now());g.pau=true;}renderEntreno();}
 function yoSig(){var g=YG,p=g.P[g.i];g.i++;g.prep=true;g.pau=false;g.end=Date.now()+YOTR*1000;var fin=g.i>=g.P.length,d=g.d;
   if(fin)yoPara();if(p.ult)yoMarca(d,p.id,true);else if(typeof sfx==="function")sfx("serie");
   if(fin&&!(yoReg(d).m>0))yoFin(d);if(view==="entreno")renderEntreno();}
 function yoGuiaHTML(){if(!YG)return "";var g=YG,p=g.P[g.i],q=YOX[p.id],nx=g.P[g.i+1];
   return '<div class="card yoguia"><span class="eyebrow" id="yofase"></span><div class="yogim">'+yoSVG(q)+'</div><h2>'+esc(q.n)+'</h2><p class="small">'+[p.lado?"Lado "+p.lado:"",p.v?"vuelta "+p.v+" de "+p.vt:""].filter(Boolean).join(" · ")+'</p>'+
-    '<b class="yorel" id="yorel" role="timer"></b><div class="prog"><i id="yobar"></i></div><p class="small muted">'+esc(q.c)+'</p>'+
+    '<b class="yorel" id="yorel" role="timer"></b><div class="prog"><i id="yobar"></i></div><p class="small muted">'+esc(q.c)+'</p>'+mdBtnX("yo-"+p.id,"Cómo hacerlo")+
     '<div class="yobt"><button type="button" class="btn ghost" data-yo="pau">'+(g.pau?'Seguir':'Pausa')+'</button><button type="button" class="btn pri" data-yo="sig">Siguiente</button></div>'+
     '<p class="small muted">'+(nx?'Después: '+esc(YOX[nx.id].n)+(nx.lado?' ('+nx.lado+')':''):'Es la última')+' · <button type="button" class="lnk" data-yo="salir">Salir de la guía</button></p></div>';}
 function yoTick(){var g=YG;if(!g)return;var p=g.P[g.i],ms=g.pau?g.left:g.end-Date.now();
@@ -225,7 +226,7 @@ function ngSemana(mon){var g=0,P=depPlan(),s=0;for(var i=0;i<7;i++){var x=addD(m
     if(!(b=t.closest("[data-yo]")))return;var a=b.dataset.yo,d=yoDia();
     if(a==="ini"){yoIni(d);re();var g=$("yogp");if(g)g.scrollIntoView({block:"center"});return;}
     if(a==="sig"){if(YG)yoSig();return;}
-    if(a==="pau"&&YG){if(YG.pau){YG.pau=false;YG.end=Date.now()+YG.left;}else{YG.left=Math.max(0,YG.end-Date.now());YG.pau=true;}re();return;}
+    if(a==="pau"&&YG){yoPausa();return;}
     if(a==="salir")yoPara();
     if(a==="fin")yoFin(d);
     if(a==="seguir"){var r=yoReg(d);r.m=0;yoPon(d,r);}

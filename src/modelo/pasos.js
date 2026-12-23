@@ -26,7 +26,11 @@ var E={
  fem:{t:"El femoral creció 14 % sentado y 9 % acostado, en 12 semanas. Sentado, el músculo trabaja más estirado.",f:"Maeo y col., 2021 (20 personas)",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC7969179"},
  tal:{t:"De pie, la pantorrilla completa creció más que sentado, en 12 semanas. Sentado se trabaja sobre todo el sóleo.",f:"Kinoshita y col., 2023 (14 personas)",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10753835"},
  tab:{t:"Las reps hechas en la parte baja, con el talón abajo, hicieron crecer más la pantorrilla. No recortes la bajada.",f:"Kassiano y col., 2023",u:"https://pubmed.ncbi.nlm.nih.gov/37015016/"},
- pla:{t:"Apoyar los codos más adelante y meter la cadera hace trabajar más el abdomen que la plancha normal. Úsalo cuando la normal ya sea fácil.",f:"Schoenfeld y col., 2014",u:"https://scholarworks.uni.edu/facpub/1370"}
+ pla:{t:"Apoyar los codos más adelante y meter la cadera hace trabajar más el abdomen que la plancha normal. Úsalo cuando la normal ya sea fácil.",f:"Schoenfeld y col., 2014",u:"https://scholarworks.uni.edu/facpub/1370"},
+ once:{t:"Es parte del FIFA 11+ o de un calentamiento parecido. Ese programa bajó 39 % las lesiones en fútbol. Se midió el programa completo, no cada ejercicio por separado.",f:"Thorborg y col., 2017 (metaanálisis de 6 estudios)",u:"https://vbn.aau.dk/en/publications/effect-of-specific-exercise-based-football-injury-prevention-prog"},
+ nor:{t:"Los programas que incluyen este ejercicio bajaron cerca de la mitad las lesiones de isquios.",f:"van Dyk y col., 2019 (15 estudios, 8,459 atletas)",u:"https://search.pedro.org.au/search-results/record-detail/56553"},
+ cop:{t:"Hacerlo 3 veces por semana antes de la temporada y 1 durante ella se asoció con 41 % menos riesgo de molestias en la ingle. Otro estudio no encontró efecto (Lindblom 2022).",f:"Harøy y col., 2019 (35 equipos de futbolistas)",u:"https://research.regionh.dk/en/publications/the-adductor-strengthening-programme-prevents-groin-problems-amon/"},
+ hom:{t:"Un calentamiento de 10 min que incluía rotar el hombro contra una liga bajó las molestias de hombro: 17 % contra 23 %. Fue en balonmano, no en tenis ni pádel.",f:"Andersson y col., 2017 (660 jugadores)",u:"https://nih.brage.unit.no/nih-xmlui/handle/11250/2418389"}
 };
 var T=`
 press-inclinado-mancuernas|Pon el banco a unos 30° y apoya bien los pies en el piso.|Junta las escápulas y baja las mancuernas a los lados del pecho, hasta sentir que se estira.|Empuja hacia arriba hasta casi estirar los brazos, sin chocar las mancuernas.|Los codos van un poco cerrados, no en línea con los hombros.|inc
@@ -212,6 +216,158 @@ rueda-barra|Arrodíllate con las manos en la barra y aprieta abdomen y glúteos.
 plancha-lateral|Apoya el codo debajo del hombro y pon un pie sobre el otro.|Sube la cadera hasta quedar en línea recta.|Aguanta el tiempo que toca y cambia de lado.|Cuando la cadera se cae, la serie terminó.|
 bicho-muerto|Acuéstate con los brazos hacia arriba y las rodillas a 90°.|Baja lento un brazo y la pierna contraria.|Regresa y cambia de lado.|La espalda baja se queda pegada al piso.|vel
 giro-ruso|Siéntate con las rodillas dobladas e inclina el tronco hacia atrás.|Gira el tronco llevando las manos hacia un lado.|Pasa al otro lado con control.|Gira los hombros, no solo los brazos.|vel
+yo-respira|Siéntate con las piernas cruzadas y la espalda larga.|Inhala por la nariz y siente cómo se abren las costillas.|Exhala por la nariz, lento, y suelta los hombros.|Si te mareas, respira normal: aquí no se fuerza nada.|
+yo-gato-vaca|Ponte en cuatro puntos, con las manos bajo los hombros y las rodillas bajo la cadera.|Inhala, baja el abdomen y abre el pecho.|Exhala y redondea la espalda, con la cabeza suelta.|Muévete al ritmo de tu respiración, sin llegar al dolor.|
+yo-gato-silla|Siéntate en la orilla de una silla firme, con las manos en los muslos.|Inhala y abre el pecho.|Exhala y redondea la espalda.|Los pies se quedan completos en el piso.|
+yo-lateral|Siéntate con las piernas cruzadas y apoya una mano en el piso.|Lleva el otro brazo por arriba de la cabeza.|Respira y alárgate hacia el lado. Luego cambia.|Las dos caderas se quedan en el piso.|
+yo-montana|Párate con los pies al ancho de la cadera.|Reparte el peso en los dos pies.|Crece hacia arriba, con los brazos sueltos a los lados.|Rodillas firmes, sin trabarlas hacia atrás.|
+yo-brazos|Párate con los pies al ancho de la cadera.|Inhala y sube los brazos junto a las orejas.|Baja los hombros y sigue respirando.|No saques las costillas para subir más los brazos.|
+yo-media-flex|De pie, dobla un poco las rodillas.|Inclínate desde la cadera y apoya las manos en las espinillas.|Alarga la espalda como una mesa y mira al piso.|Si la espalda se redondea, dobla más las rodillas.|
+yo-flexion|De pie, dobla las rodillas.|Inclínate desde la cadera y suelta el tronco.|Deja colgar la cabeza y los brazos, y respira.|No rebotes para llegar más abajo.|
+yo-perro|Ponte en cuatro puntos y apoya bien las manos.|Sube la cadera hacia arriba y atrás.|Dobla un poco las rodillas para alargar la espalda.|La espalda larga importa más que bajar los talones.|
+yo-guerrero-1|Da un paso largo al frente y deja firme el pie de atrás.|Dobla la rodilla de adelante hasta que quede sobre el tobillo.|Sube los brazos y respira. Luego cambia de lado.|La rodilla no se va hacia dentro.|
+yo-guerrero-2|Abre las piernas y gira un pie hacia afuera.|Dobla esa rodilla hacia los dedos del pie.|Abre los brazos a los lados y mira sobre la mano de adelante.|El tronco va derecho, no se inclina al frente.|
+yo-angulo|Desde guerrero 2, apoya el antebrazo en el muslo.|Estira el otro brazo por arriba de la oreja.|Alarga todo ese lado y respira. Luego cambia.|No dejes caer todo el peso en el muslo.|
+yo-triangulo|Abre las piernas, casi rectas, y gira un pie hacia afuera.|Inclínate hacia ese lado y apoya la mano en la espinilla.|Lleva el otro brazo al techo. Luego cambia de lado.|La mano va en la espinilla, no en la rodilla.|
+yo-zancada|Pon una rodilla en el piso, sobre una cobija, y el otro pie adelante.|Lleva la cadera al frente hasta sentir que se estira.|Respira y aguanta. Luego cambia de lado.|El tronco se queda derecho, sin arquear la espalda baja.|
+yo-silla|Junta los pies o ponlos al ancho de la cadera.|Lleva la cadera hacia atrás, como si te sentaras.|Sube los brazos y respira.|El peso va en los talones y las rodillas no se juntan.|
+yo-arbol|Pasa el peso a un pie.|Apoya el otro pie en la pantorrilla o en el muslo.|Junta las manos en el pecho y mira un punto fijo. Luego cambia.|Nunca apoyes el pie en la rodilla. Usa la pared si te mueves.|
+yo-plancha-rod|Pon las manos bajo los hombros y las rodillas en el piso.|Lleva la cadera al frente hasta quedar recto de la cabeza a las rodillas.|Aprieta el abdomen y respira.|La cadera no se cae ni se levanta.|
+yo-plancha|Pon las manos bajo los hombros.|Estira las piernas y apoya las puntas de los pies.|Aprieta el abdomen y respira.|Cuando la cadera se cae, baja las rodillas.|
+yo-plancha-ant|Apoya los antebrazos, con los codos bajo los hombros.|Estira las piernas y apoya las puntas de los pies.|Aprieta el abdomen y respira.|No aguantes la respiración.|
+yo-plancha-lat|Desde plancha, gira y apoya una mano y el borde del pie.|Sube la cadera y lleva el otro brazo al techo.|Respira y aguanta. Luego cambia de lado.|Si cuesta, apoya la rodilla de abajo.|
+yo-guerrero-3|Pasa el peso a una pierna, con la rodilla un poco doblada.|Inclina el tronco y sube la otra pierna hacia atrás.|Busca que tronco y pierna queden a la misma altura. Luego cambia.|La cadera mira al piso, no se abre a un lado.|
+yo-barco|Siéntate con las rodillas dobladas.|Inclínate un poco hacia atrás y levanta los pies.|Estira los brazos al frente y respira.|Si la espalda se redondea, deja las rodillas dobladas.|
+yo-puente|Acuéstate boca arriba, con los pies en el piso.|Aprieta los glúteos y sube la cadera.|Respira arriba y baja lento.|No gires la cabeza mientras estás arriba.|
+yo-langosta|Acuéstate boca abajo, con los brazos a los lados.|Sube un poco el pecho y las piernas.|Aguanta respirando y baja lento.|Mira al piso, sin forzar el cuello.|
+yo-esfinge|Acuéstate boca abajo y apoya los antebrazos.|Pon los codos bajo los hombros.|Alarga el pecho al frente y respira.|Si molesta la espalda baja, lleva los codos más adelante.|
+yo-cobra|Acuéstate boca abajo, con las manos junto a las costillas.|Sube el pecho con la fuerza de la espalda.|Empuja poco con las manos y respira.|Los codos se quedan un poco doblados.|
+yo-nino|Siéntate en los talones y abre las rodillas.|Lleva la frente al piso y alarga los brazos.|Respira y suelta la espalda.|Si no llegas a los talones, pon una cobija doblada en medio.|
+yo-mariposa|Siéntate y junta las plantas de los pies.|Suelta las rodillas hacia los lados.|Alarga la espalda y respira.|No empujes las rodillas con las manos.|
+yo-pinza|Siéntate con las piernas al frente y las rodillas un poco dobladas.|Inclínate desde la cadera.|Apoya las manos donde llegues y respira.|No jales para llegar a los pies.|
+yo-paloma|Desde cuatro puntos, lleva una rodilla al frente y dobla la pierna.|Estira la otra pierna hacia atrás.|Baja la cadera hasta donde sea cómodo y respira. Luego cambia.|Si duele la rodilla, sal y haz la figura 4 acostado.|
+yo-figura-4|Acuéstate boca arriba y cruza un tobillo sobre el otro muslo.|Toma la pierna de abajo por atrás del muslo.|Acércala al pecho y respira. Luego cambia.|La cabeza y los hombros se quedan en el piso.|
+yo-isquios|Acuéstate y pasa una cinta o toalla por un pie.|Sube esa pierna hasta sentir que se estira por atrás.|Respira y aguanta. Luego cambia.|La rodilla puede ir un poco doblada.|
+yo-torsion|Acuéstate con los brazos abiertos y las rodillas dobladas.|Deja caer las rodillas juntas a un lado.|Respira y regresa lento. Luego cambia.|Los hombros se quedan en el piso, aunque las rodillas no lleguen.|
+yo-rodillas|Acuéstate boca arriba.|Toma las piernas por atrás de los muslos.|Acércalas al pecho y respira.|La cabeza se queda en el piso.|
+yo-pared|Siéntate de lado, con la cadera cerca de la pared.|Acuéstate y sube las piernas a la pared.|Suelta los brazos y respira.|Si se te duermen los pies, baja las piernas.|
+yo-savasana|Acuéstate boca arriba, con brazos y piernas sueltos.|Cierra los ojos y respira normal.|No hagas nada más hasta que termine el tiempo.|Al terminar, gira de lado antes de levantarte.|
+co-correr|Corre con el tronco un poco inclinado al frente y la mirada lejos.|Apoya el pie cerca de tu cuerpo, no muy adelante.|Mueve los brazos al frente y atrás, con los codos doblados.|Si no puedes platicar, vas más rápido que suave.|
+co-caminar|Camina derecho, con la mirada al frente.|Apoya el talón y empuja con la punta.|Deja que los brazos se muevan solos.|Pasos cómodos: para ir más rápido, da más pasos.|
+dp-tro|Trota con pasos cortos y el tronco derecho.|Apoya el pie cerca de tu cuerpo.|Mueve los brazos sin apretar las manos.|Sin prisa: es para entrar en calor.|once
+dp-vel|Inclina un poco todo el cuerpo al frente.|Sube la rodilla y empuja fuerte el piso.|Mueve los brazos con fuerza, al frente y atrás.|Frena poco a poco, no de golpe.|
+dp-tcu|Acelera poco a poco los primeros metros.|Mantén pasos largos y sueltos, sin llegar a tu máximo.|Regresa caminando.|Hombros y manos sueltos.|once
+dp-sol|Camina derecho y sin prisa.|Suelta los brazos y los hombros.|Sigue hasta que respires tranquilo.|No te sientes de golpe al terminar.|
+dp-cad|Trota suave y cada pocos pasos sube una rodilla.|Llévala hacia afuera, abriendo la cadera, y bájala.|De regreso, hazlo de afuera hacia adentro.|El tronco se queda derecho y al frente.|once
+dp-lat|Dobla un poco las rodillas y baja la cadera.|Da un paso de lado y acerca el otro pie.|Sigue de lado y cambia a la mitad.|No cruces los pies ni los juntes del todo.|once
+dp-dee|Baja la cadera y abre los pies más que los hombros.|Empuja con el pie contrario a donde vas.|Muévete de lado con las manos arriba.|No juntes los pies: ahí pierdes el equilibrio.|
+dp-atr|Avanza rápido unos pasos.|Frena con pasos cortos y la cadera baja.|Regresa de espaldas con pasos cortos.|De espaldas, revisa antes que no haya nada atrás.|once
+dp-bra|De pie, con los brazos sueltos.|Haz círculos chicos y luego grandes.|Hazlos hacia adelante y hacia atrás.|Si el hombro molesta, haz el círculo más chico.|
+dp-sa0|Dobla las rodillas y lleva los brazos hacia atrás.|Salta hacia arriba con ayuda de los brazos.|Cae en los dos pies y dobla las rodillas.|Las rodillas no se juntan al caer.|once
+dp-sa1|Párate en un pie, con la rodilla un poco doblada.|Salta de lado al otro pie.|Cae suave y aguanta un segundo antes de regresar.|La rodilla queda en línea con el pie.|once
+dp-cai|Dobla las rodillas y salta con los dos pies.|Cae en un solo pie, con la rodilla doblada.|Aguanta 2 segundos y cambia de pie.|Si la rodilla se va hacia dentro, salta más bajo.|
+dp-sa2|Salta con los dos pies hacia adelante y regresa al centro.|Sigue hacia atrás y hacia cada lado.|Hazlo rápido, con saltos bajos.|Cae suave y con las rodillas dobladas.|once
+dp-zan|Empuja fuerte el piso con un pie.|Sube la otra rodilla y vuela un paso largo.|Cae en el otro pie y sigue. Regresa trotando.|Cae con el pie cerca del cuerpo, no muy adelante.|once
+dp-cor|Corre unos pasos y baja un poco la cadera.|Planta el pie de afuera.|Empuja y sal hacia el otro lado.|La rodilla va sobre el pie, no hacia dentro.|once
+dp-rab|Empieza en el centro, con las rodillas dobladas.|Corre a una esquina y toca la línea.|Frena, cambia de dirección y regresa al centro.|Baja la cadera antes de frenar.|
+dp-hoh|Trota junto a tu compañero, a un brazo de distancia.|Salten al mismo tiempo y toquen hombro con hombro.|Caigan en los dos pies, con las rodillas dobladas.|El choque es suave. Aquí solo se dibuja a uno de los dos.|once
+dp-pl0|Apoya los antebrazos, con los codos bajo los hombros.|Sube la cadera hasta quedar en línea recta.|Aprieta abdomen y glúteos y aguanta.|Cuando la cadera se cae, descansa.|pla
+dp-pl1|Ponte en plancha, con los codos bajo los hombros.|Levanta una pierna 2 segundos.|Bájala y levanta la otra.|La cadera no gira ni se cae.|once
+dp-pl2|Ponte en plancha, con los codos bajo los hombros.|Levanta una pierna y mantenla arriba.|A la mitad del tiempo, cambia de pierna.|Si la cadera se cae, apoya los dos pies.|once
+dp-xla|Pon las manos un poco más abiertas que los hombros.|Baja hasta que el pecho quede cerca del piso.|Empuja hasta estirar los brazos.|El cuerpo va recto. Si cuesta, apoya las rodillas.|
+dp-ll0|Acuéstate de lado y apoya el antebrazo, con el codo bajo el hombro.|Dobla la rodilla de abajo y déjala en el piso.|Sube la cadera y aguanta. Cambia a la mitad del tiempo.|El cuerpo queda recto de hombros a rodillas.|once
+dp-ll1|Apoya el antebrazo de lado y estira las piernas.|Sube la cadera hasta quedar en línea recta.|Baja la cadera cerca del piso y vuelve a subir. Luego cambia.|No gires el pecho hacia el piso.|once
+dp-ll2|Ponte en plancha de lado, con las piernas estiradas.|Sube la pierna de arriba.|Bájala lento sin mover la cadera. Luego cambia.|La cadera se queda arriba todo el tiempo.|once
+dp-cop|Acuéstate de lado y apoya la pierna de arriba en una banca.|Apoya el antebrazo y sube la cadera.|Junta la pierna de abajo con la de arriba y baja lento. Luego cambia.|Para empezar, apoya la rodilla en la banca y no el pie.|cop
+dp-esc|Ponte en plancha con las manos bajo los hombros.|Junta los omóplatos sin doblar los codos.|Empuja el piso y sepáralos.|Solo se mueven los hombros; la cadera se queda igual.|
+dp-nor|Arrodíllate y pide que te sujeten los tobillos.|Déjate caer al frente lo más lento que puedas.|Frena con las manos y regresa empujando el piso.|No dobles la cadera: vas recto de rodillas a hombros.|nor
+dp-pue|Acuéstate boca arriba, con un pie en el piso y el otro en el aire.|Aprieta el glúteo y sube la cadera.|Baja lento. Cambia a la mitad del tiempo.|La cadera sube pareja, sin caerse de un lado.|
+vj-pu1|Acuéstate boca arriba, con un pie en el piso y el otro en el aire.|Aprieta el glúteo y sube la cadera.|Baja lento. Termina un lado y luego el otro.|La cadera sube pareja, sin caerse de un lado.|vel
+vj-pue|Acuéstate boca arriba, con los pies en el piso.|Aprieta los glúteos y sube la cadera.|Aguanta 2 segundos arriba y baja lento.|Termina con glúteo, sin arquear la espalda.|vel
+dp-eq0|Párate en un pie, con la rodilla un poco doblada.|Sostén el balón enfrente con las dos manos.|Aguanta y cambia de pie a la mitad.|La rodilla queda en línea con el pie.|once
+dp-eq1|Párate en un pie, con la rodilla un poco doblada.|Lanza el balón a la pared o a alguien.|Atrápalo sin bajar el otro pie. Cambia a la mitad.|Si pierdes el equilibrio, apoya el pie y vuelve a empezar.|once
+dp-eq2|Párate en un pie, con el balón en las manos.|Dobla la rodilla y la cadera y lleva el balón al piso.|Regresa y súbelo arriba de la cabeza. Cambia a la mitad.|Baja solo hasta donde controles la rodilla.|
+dp-se0|Pon los pies al ancho de la cadera.|Baja como si te sentaras en una silla.|Sube y termina de puntas.|Las rodillas van en línea con los pies.|once
+dp-se2|Párate en un pie, cerca de algo para sostenerte.|Baja poco, llevando la cadera hacia atrás.|Sube empujando con todo el pie. Cambia a la mitad.|La rodilla no se va hacia dentro.|once
+dp-se1|Da un paso largo al frente.|Baja hasta que la rodilla de atrás quede cerca del piso.|Sube y sigue con la otra pierna.|El tronco va derecho y la rodilla en línea con el pie.|once
+dp-con|Lleva el balón cerca, con toques cortos.|Usa la parte de adentro para ir a un lado y la de afuera para el otro.|Pasa entre los conos con los dos pies.|Levanta la mirada entre toque y toque.|
+dp-jue|Marca una cancha chica y haz equipos parejos.|Pasa y muévete para recibir otra vez.|Si pierdes el balón, ayuda a recuperarlo.|Nada de barridas: es para mejorar la condición.|
+dp-piv|Pon el balón enfrente.|Tócalo con la suela de un pie.|Cambia al otro pie con un brinco corto.|Toca suave, no cargues tu peso en el balón.|
+dp-dom|Suelta el balón y golpéalo con el empeine.|Mantén el pie firme y el toque bajo.|Alterna los pies sin que caiga.|Si se va lejos, deja un bote y sigue.|
+dp-par|Pon el pie de apoyo junto al balón.|Pega con la parte de adentro del pie.|Recibe de regreso, controla y vuelve a pasar.|El pie de apoyo apunta a donde va el pase.|
+dp-pas|Recibe y controla con el primer toque.|Pasa con la parte de adentro del pie.|Muévete a otro lugar después de pasar.|El primer toque va hacia donde quieres jugar.|
+dp-ron|Los de afuera pasan y uno en medio intenta quitar.|Pasa con la parte de adentro, a uno o dos toques.|Muévete para que te puedan pasar.|Abre el cuerpo para ver a más compañeros.|
+dp-giro|Pasa a la pared y espera el balón de lado.|Gira con el primer toque.|Sal conduciendo hacia el otro lado.|Mira atrás antes de recibir.|
+dp-tir|Acércate y pon el pie de apoyo junto al balón.|Pega con el empeine, con el tobillo firme.|Deja que la pierna siga hacia donde tiras.|Si te haces hacia atrás, el balón se va arriba.|
+dp-bot|Dobla las rodillas y abre los pies.|Empuja el balón con los dedos, sin palmearlo.|Bota bajo, alto y a los lados. Luego cambia de mano.|Mira al frente, no al balón.|
+dp-cam|Avanza con las rodillas dobladas.|Pasa el balón a la otra mano con un bote bajo.|Hazlo por enfrente, entre las piernas y por la espalda.|El bote del cambio va abajo de la rodilla.|
+dp-lib|Pon los pies al ancho de los hombros y dobla las rodillas.|Sube el balón, con el codo debajo.|Estira piernas y brazo, y termina con la muñeca doblada.|Haz siempre la misma rutina antes de tirar.|
+dp-cer|Párate cerca del aro, con las rodillas dobladas.|Sube el balón, con el codo debajo.|Tira y deja la mano arriba un momento.|Aléjate solo cuando ya metas desde cerca.|
+dp-mov|Bota hacia el lugar donde vas a tirar.|Frena en dos tiempos, con las rodillas dobladas.|Sube derecho y tira.|Frena bien antes de subir, para no irte de lado.|
+dp-ban|Acércate botando y da dos pasos largos.|Sube la rodilla del lado con que tiras.|Suelta el balón arriba, contra el tablero.|Cae en los dos pies, con las rodillas dobladas.|
+dp-pab|Sostén el balón en el pecho, con los codos doblados.|Da un paso y estira los brazos hacia tu compañero.|En el picado, bota el balón cerca de él.|Los pulgares terminan hacia abajo.|
+dp-ant|Junta las manos y estira los brazos al frente.|Baja la cadera y ponte debajo del balón.|Pega con los antebrazos y empuja con las piernas.|Los brazos casi no se mueven y los codos no se doblan.|
+dp-pel|Recibe con los antebrazos juntos.|Acomoda con los dedos, arriba de la frente.|Regresa con un ataque suave.|Primero control, luego fuerza.|
+dp-rec|Espera con las rodillas dobladas y los brazos separados.|Muévete hasta quedar detrás del balón.|Junta los antebrazos y dirígelo al punto fijo.|Llega antes de juntar los brazos.|
+dp-ded|Ponte debajo del balón, con las manos sobre la frente.|Recibe con los dedos abiertos y los codos doblados.|Estira brazos y piernas para empujarlo.|El balón toca los dedos, no las palmas.|
+dp-aut|Manda el balón hacia arriba con los antebrazos.|Muévete para quedar debajo.|Tócalo con los dedos y repite.|Que suba alto: así te da tiempo de acomodarte.|
+dp-saq|Ponte de lado y sostén el balón enfrente.|Lánzalo arriba y lleva el otro brazo hacia atrás.|Pégale arriba, con la mano abierta y firme.|El lanzamiento va bajo y enfrente de ti.|
+dp-rem|Da tres pasos, cada uno más rápido.|Lleva los brazos atrás y salta con los dos pies.|Pega arriba y adelante, con el brazo estirado.|Cae en los dos pies, con las rodillas dobladas.|
+dp-blo|Muévete de lado junto a la red, con las manos arriba.|Dobla las rodillas y salta derecho.|Estira los brazos arriba de la red, sin tocarla.|Cae en los dos pies y no de lado.|
+dp-dev|Baja la cadera y abre los pies.|Muévete de lado sin levantarte.|Toca el piso con las dos manos y cambia de lado.|Baja con las piernas, no solo con la espalda.|
+dp-rde|Gira los hombros y lleva la raqueta atrás.|Da un paso y pega enfrente del cuerpo.|Termina arriba, del otro lado, y regresa al centro.|Sujeta firme, sin apretar todo el tiempo.|
+dp-rre|Gira los hombros y prepara la raqueta temprano.|Da un paso y pega enfrente del cuerpo.|Deja que la raqueta siga y regresa al centro.|También se vale a dos manos.|
+dp-rpe|Pega en diagonal, con control.|Regresa al centro después de cada golpe.|Dobla las rodillas mientras el otro pega.|Pasa la red con margen: aquí se busca que dure.|
+dp-rso|Haz el golpe completo, sin pelota.|Regresa al centro con pasos cortos.|Ve al siguiente golpe, del otro lado.|Revisa que no haya nadie cerca de la raqueta.|
+dp-rvo|Ponte cerca, con la raqueta arriba y enfrente.|Gira un poco los hombros.|Bloquea la pelota con un golpe corto.|Casi no lleves la raqueta hacia atrás.|
+dp-rvp|En la red, pega corto y con la raqueta arriba.|Atrás, pega con control hacia tu compañero.|Cambien de lugar a la mitad.|El de atrás no pega al cuerpo del otro.|
+dp-req|Párate en un pie, con la rodilla un poco doblada.|Haz tu golpe lento, sin pelota.|Regresa sin bajar el otro pie. Cambia a la mitad.|Más lento es mejor que más fuerte.|
+dp-rgi|Abre los pies y pon la raqueta enfrente.|Gira el tronco despacio hacia un lado.|Regresa al centro y gira al otro.|Gira suave, sin rebotar al final.|
+dp-rsp|Espera con las rodillas dobladas.|Brinca bajo y cae con los dos pies abiertos.|Sal dos pasos hacia un lado. Luego hacia el otro.|El brinco es corto: apenas despegas los pies.|
+dp-rsa|Ponte de lado y lanza la pelota arriba y enfrente.|Dobla las rodillas y lleva la raqueta detrás de la cabeza.|Estírate y pega en el punto más alto.|Si la lanzaste mal, déjala caer y repite.|
+dp-rpu|Saca como lo haces en un partido.|Regresa a tu lugar, con las rodillas dobladas.|Juega el punto completo y luego cambien quién saca.|Calienta el hombro antes de sacar fuerte.|
+dp-rac|Échate la pelota al frente.|Pega avanzando, enfrente del cuerpo.|Sigue hasta la red y termina con la raqueta arriba.|No te frenes para pegar: el golpe va con el paso.|
+dp-rsl|Gira los hombros y sube la raqueta.|Pega de arriba hacia abajo, con la raqueta un poco abierta.|Sigue hacia adelante, largo y suave.|La muñeca va firme, no cortes de golpe.|
+dp-psa|Ponte de lado y deja botar la pelota.|Pega a la altura de la cintura o más abajo.|Sigue hacia la esquina y sube a la red.|No la golpees antes de que bote.|
+dp-psl|Echa la pelota a la pared del fondo.|Muévete con ella y espera a que salga.|Pega enfrente del cuerpo, hacia adelante.|Deja espacio entre tú y la pared.|
+dp-pgl|Dobla las rodillas y baja la raqueta.|Pega de abajo hacia arriba.|Termina con la raqueta alta.|Busca altura y fondo, no fuerza.|
+dp-pba|Ponte de lado y sube los dos brazos.|Apunta a la pelota con la mano libre.|Pega arriba y enfrente, con control.|No es un remate: importa dónde cae.|
+dp-rro|Amarra la liga a la altura del codo y ponte de lado.|Con el codo pegado al cuerpo, lleva la mano hacia afuera.|Regresa lento. Cambia de brazo a la mitad.|El codo no se despega del cuerpo.|hom
+dp-rmu|Apoya el antebrazo en la mesa, con la palma hacia abajo y la mano fuera.|Sube la mano con ayuda de la otra.|Suelta la ayuda y baja lento. Cambia a la mitad.|Usa un peso que no te haga apretar los dientes.|
+dp-xgu|Pon un pie adelante y las dos manos junto a la cara.|Mueve primero el pie del lado a donde vas.|El otro pie lo sigue a la misma distancia.|No cruces ni juntes los pies.|
+dp-xpi|Empieza en guardia, con las rodillas sueltas.|Entra, sal y muévete a los lados con pasos cortos.|Cambia de dirección sin perder la guardia.|Las manos se quedan arriba, aunque te canses.|
+dp-xjr|Empieza en guardia.|Estira la mano de adelante y regrésala a la cara.|Gira la cadera y el pie de atrás, y estira la otra.|No estires el codo hasta trabarlo.|
+dp-xco|Haz jab y recto, con giro de cadera.|Sigue con un gancho, con el codo doblado.|Da un paso y regresa a la guardia.|La mano que no pega cuida la cara.|
+dp-xga|Baja un poco y gira el pie y la cadera.|En el gancho, el codo va doblado y a la altura del hombro.|En el uppercut, la mano sube con la palma hacia ti.|La fuerza sale de la cadera, no del brazo.|
+dp-xso|Imagina a alguien enfrente y empieza en guardia.|Combina golpes, pasos y esquivas.|Regresa a la guardia después de cada golpe.|No estires el codo hasta trabarlo.|
+dp-xde|Empieza en guardia.|Dobla las rodillas y lleva la cabeza a un lado.|Pasa al otro lado y sube a la guardia.|Bajas con las rodillas, no con la espalda.|
+dp-xes|Tu compañero marca lento, sin tocarte.|Dobla las rodillas y saca la cabeza de la línea.|Regresa a la guardia y espera el siguiente.|Mira el pecho del otro, no sus manos.|
+dp-xcj|Con vendas y guantes, ponte a un brazo del costal.|Pega el jab y regresa la mano a la cara.|Gira la cadera y pega el recto.|La muñeca va recta al pegar.|
+dp-xcc|Con vendas y guantes, entra con un paso.|Pega tres o cuatro golpes seguidos.|Sal y vuelve a la guardia antes de repetir.|La muñeca va recta en cada golpe.|
+dp-xcf|Con vendas y guantes, ponte a un brazo del costal.|Pega rápido y ligero 10 segundos.|Baja el ritmo 10 segundos y repite.|Si la muñeca se dobla, pega más suave.|
+dp-xma|Con vendas y guantes, espera en guardia.|Pega donde te marque la manopla.|Regresa a la guardia después de cada golpe.|Nadie tira a la cabeza.|
+dp-xcu|Codos cerca del cuerpo y manos a la altura de la cadera.|Gira la cuerda con las muñecas.|Salta bajo y de puntas.|Rodillas sueltas: apenas despegas los pies.|
+dp-xrs|Empieza con el salto normal.|Cambia de un pie al otro, como si trotaras.|Sube el ritmo sin saltar más alto.|Si te enredas, baja el ritmo y sigue.|
+na-cro|Ve boca abajo y mira al fondo.|Entra con la mano al frente, jala hacia la cadera y saca el codo.|Patea corto y seguido.|Gira la cabeza de lado para respirar, no la levantes.|
+na-lib|Escoge el estilo que mejor te salga.|Si es crol, jala hasta la cadera y saca el codo.|Respira de lado, sin levantar la cabeza.|Baja el ritmo antes de perder la forma.|
+na-com|Nada los cuatro estilos en orden: mariposa, dorso, pecho y crol.|Reparte la distancia en partes iguales.|Guarda fuerza para el final.|Aquí se dibuja el crol; mira cada estilo en su propia tarjeta.|
+na-bra|Pon la tabla o el pull entre los muslos y no patees.|Entra con la mano al frente y jala hacia la cadera.|Gira el cuerpo con cada brazada.|Si molesta el hombro, para.|
+na-pat|Toma la tabla con los brazos estirados.|Patea desde la cadera, con las rodillas casi rectas.|Mantén los pies sueltos y la patada corta.|No dobles mucho la rodilla.|
+na-dor|Ve boca arriba, con la cadera cerca de la superficie.|Saca el brazo recto y entra arriba de la cabeza.|Jala hacia la cadera y patea corto y seguido.|La cabeza se queda quieta, mirando arriba.|
+na-pec|Estira los brazos al frente.|Abre las manos, jala y saca la cabeza para respirar.|Lleva los talones a la cadera, patea en círculo y deslízate.|Si molesta la rodilla, cambia de estilo.|
+na-mar|Entra con las dos manos al frente.|Jala hacia la cadera y saca los dos brazos juntos.|Patea con los dos pies: una al entrar y otra al salir.|El movimiento sale del pecho y la cadera.|
+bi-bici|Ajusta el asiento: abajo, la rodilla queda un poco doblada.|Pedalea parejo, con las rodillas apuntando al frente.|Lleva los codos sueltos y la espalda larga.|La cadera no se mueve de lado a lado.|
+vj-lag|Pon las manos un poco más abiertas que los hombros.|Baja hasta que el pecho quede cerca del piso.|Empuja hasta estirar los brazos.|Si cuesta, apoya las rodillas.|lag
+vj-lagc|Pon las manos juntas, debajo del pecho.|Baja con los codos cerca del cuerpo.|Empuja hasta estirar los brazos.|Si molesta la muñeca, separa un poco las manos.|lag
+vj-pla|Apoya los antebrazos, con los codos bajo los hombros.|Sube la cadera hasta quedar en línea recta.|Aprieta abdomen y glúteos y aguanta.|Cuando la cadera se cae, la serie terminó.|pla
+vj-pll|Apoya el codo debajo del hombro y pon un pie sobre el otro.|Sube la cadera hasta quedar en línea recta.|Aguanta el tiempo que toca y cambia de lado.|Cuando la cadera se cae, la serie terminó.|
+vj-bic|Acuéstate con los brazos hacia arriba y las rodillas a 90°.|Baja lento un brazo y la pierna contraria.|Regresa y cambia de lado.|La espalda baja se queda pegada al piso.|vel
+vj-lagp|Pon los pies en la cama o en una silla firme.|Baja hasta que la cara quede cerca del piso.|Empuja hasta estirar los brazos.|El cuerpo va recto, sin que se caiga la cadera.|vel
+vj-fon|Pega la silla a la pared y toma la orilla con las manos.|Baja con la espalda cerca de la silla.|Empuja hasta estirar los brazos.|Baja solo hasta donde el hombro esté cómodo.|fon
+vj-rem|Acuéstate bajo una mesa pesada y toma la orilla.|Jala el pecho hacia la mesa, con el cuerpo recto.|Baja lento.|Antes de empezar, revisa que la mesa no se levante.|vel
+vj-sup|Acuéstate boca abajo, con los brazos al frente.|Sube brazos, pecho y piernas.|Aguanta 2 segundos y baja lento.|Mira al piso, sin forzar el cuello.|
+vj-cur|Toma la mochila con las dos manos y los brazos abajo.|Sube doblando los codos.|Baja lento hasta casi estirar.|Los codos se quedan junto al cuerpo.|vel
+vj-tal|Pon la mitad de adelante del pie en un escalón y sostente.|Baja el talón lo más que puedas.|Sube hasta quedar de puntas.|No rebotes abajo.|tab
 `;
 var P={};T.trim().split("\n").forEach(function(l){var a=l.split("|"),n=a.length;P[a[0]]={p:a.slice(1,n-2),ojo:a[n-2]};if(a[n-1])P[a[0]].e=a[n-1];});
 module.exports={P:P,E:E};

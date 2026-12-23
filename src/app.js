@@ -1797,7 +1797,7 @@ function openLB(e){
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(mid?mdHTML(e.n):fotos)+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span>'+(e.rest?'<span>· descanso '+esc(e.rest)+'</span>':'')+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+(mid&&fotos?more("mdfo","Fotos",fotos+LBF):fotos?LBF:'');
   $("lb").hidden=false;if(mid)mdCorre(mid,mz?mz.p:[],mz?mz.s:[]);$("lbbox").querySelector("[data-close]").focus();
 }
-function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();}
+function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();}
 $("lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("lb").hidden)closeLB();});
 

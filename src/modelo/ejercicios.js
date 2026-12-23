@@ -445,4 +445,4 @@ var NUCA={m:"t",t:[.10,1.60,.07],k:[1,-.1,.35],g:[-.3,1,0],ab:0};
 /* de dónde se ve mejor el músculo que trabaja */
 var CAM={"peso-muerto":[112,8],"peso-muerto-rumano":[118,8],"rumano-mancuernas":[118,8],"rumano-smith":[125,8],"buenos-dias":[118,8],"curl-femoral-pie":[112,8],"rack-pull":[118,8],"peso-muerto-maquina":[62,10],"pull-through":[62,8],"talones-pie":[112,6],"talones-smith":[125,6],"talones-mancuerna":[112,6]};
 Object.keys(CAM).forEach(function(k){M[k].cam=CAM[k];});
-module.exports={M:M};
+module.exports={M:M,mas:mas,sen:sen,cos:cos,c:c,x:x,hueso:hueso,pies:pies,parado:parado,sentado:sentado,BE:BE};
