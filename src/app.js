@@ -107,14 +107,17 @@ function e1rm(kg,r){return kg*(1+r/30);}
    levantas es tu peso menos la ayuda. Se usa un peso fijo (el inicial) para que subir de peso no cuente como avance en el ejercicio.
    Todo lo que lea pesos de las series pasa por asSet() o asCarga(). ===== */
 var ASX={"dominadas-asistidas":1,"dominadas-con-lastre-o-asistidas-segun-tu-nivel":1};
+/* dominadas normales (Marcos, 23 dic 2026: "se entiende que es con tu mismo peso"): el peso vacío o 0 es tu peso; lo que anotes es lastre extra */
+var DOMX={"dominadas":1,"dominadas-supinas":1};
 function esAs(e){return !!(e&&(e.bwx||ASX[e.id]===1));}
 function asKg(){if(BASEKG)return BASEKG;var W=getDoc("weights",{e:[]}).e,m=null;W.forEach(function(r){if(!m||r[0]<m[0])m=r;});return m?m[1]:0;}
 /* serie guardada → [peso, reps]; asistidas en negativo, con un 3.er dato si no anotaste la ayuda (no se compara como "sin ayuda") */
-function asSet(id,r){var w=+r[0]||0,n=+r[1]||0;if(ASX[id]!==1)return [w,n];
+function asSet(id,r){var w=+r[0]||0,n=+r[1]||0;if(DOMX[id]===1)return [asKg()&&w>=asKg()*LB*0.9?0:w,n];   /* si anotaste tu peso completo, no es lastre */
+  if(ASX[id]!==1)return [w,n];
   w=Math.abs(w);if(asKg()&&w>=asKg()*LB*0.9)w=0;   /* una ayuda casi igual a tu peso no tiene sentido: es tu peso completo, o sea sin ayuda (así se anotó el 6 nov) */
   return r[0]===""||r[0]==null?[0,n,1]:[w?-w:0,n];}
 /* lb que levantas en una serie ya leída con asSet() */
-function asCarga(id,x){if(ASX[id]!==1)return x[0];return x[2]||!asKg()?0:Math.max(0,asKg()*LB+x[0]);}
+function asCarga(id,x){if(DOMX[id]===1)return asKg()?asKg()*LB+x[0]:x[0];if(ASX[id]!==1)return x[0];return x[2]||!asKg()?0:Math.max(0,asKg()*LB+x[0]);}
 function e1s(id,x){var w=asCarga(id,x);return w>0&&x[1]>0?e1rm(w,x[1]):0;}
 /* en asistidas, si hay series con la ayuda anotada, las que no la traen no cuentan para el peso */
 function asCon(S){var T=S.filter(function(x){return !x[2];});return T.length?T:S;}
@@ -1304,18 +1307,20 @@ var noteOpen={};
 function noteH(e,id,pre,post){var t=(pre||'')+(e.note?'<p class="ex-note">'+esc(noteTx(e.note))+'</p>':'')+bwH(e)+(post||'');if(!t)return "";var on=!!noteOpen[id];
   return '<button type="button" class="lnk ntog" data-note="'+id+'" aria-expanded="'+on+'" aria-controls="nt-'+id+'">Detalles<i class="chv" aria-hidden="true"></i></button><div class="ex-nt" id="nt-'+id+'"'+(on?'':' hidden')+'>'+t+'</div>';}
 function noteTx(n){if(n.indexOf("{prueba}")<0)return n;var t=nextTest(),x=!t?"":sameDay(t,TODAY)?"hoy toca":blockInfo(TODAY).wk===4&&ddiff(t,TODAY)<7?"este viernes "+t.getDate()+" "+MES3[t.getMonth()]:"la próxima: viernes "+t.getDate()+" "+MES3[t.getMonth()];return n.replace("{prueba}",x);}
-function bwH(e){return esAs(e)?'<p class="ex-note">Anota la <b>ayuda</b> que marca la máquina o la liga. Menos ayuda = cargas más de tu peso, y eso cuenta como avance. Si las haces sin ayuda, pon 0.'+(asKg()?'':' Anota tu peso en Progreso para poder calcular tu fuerza y tus récords aquí.')+'</p>':"";}
+function bwH(e){if(DOMX[e.id]===1)return '<p class="ex-note">Cuenta tu propio peso: no hace falta anotarlo. Si usas lastre, anota solo el lastre.</p>';
+  return esAs(e)?'<p class="ex-note">Anota la <b>ayuda</b> que marca la máquina o la liga. Menos ayuda = cargas más de tu peso, y eso cuenta como avance. Si las haces sin ayuda, pon 0.'+(asKg()?'':' Anota tu peso en Progreso para poder calcular tu fuerza y tus récords aquí.')+'</p>':"";}
 function altH(e){var b=e._base||e;if(!b.alt)return "";var on=e!==b,o=on?b:b.alt;return '<p class="ex-alt">'+esc(on?b.alt.altl:b.altl)+' <button type="button" class="lnk" data-alt="'+exId(b)+'">Cambiar a '+esc(o.n.split(" (")[0].toLowerCase())+'</button></p>';}
 /* ===== peso sugerido: doble progresión. Si la vez pasada llegaste al tope de reps en todas las series con tu peso más alto, hoy +5 lb; si no, mismo peso y +1 rep.
    Pesos ligeros (aprobado por Marcos el 22 dic 2026, auditoría científica): si 5 lb son más del 10 % del peso (menos de 50 lb), primero
    2 reps arriba del tope en todas y luego sube. ACSM 2009: subir 2–10 % al hacer 1–2 reps de más; Plotkin 2022: avanzar con reps
    hace crecer parecido. En asistidas no aplica: lo que levantas es tu peso menos la ayuda, y 5 lb son menos del 10 %. Ahí avanzar es quitar ayuda (sugAs) ===== */
 var STEP=5;
-function repMas(e,top){return !esAs(e)&&STEP>top*0.1?2:0;}
+function repMas(e,top){return !esAs(e)&&!(e&&DOMX[e.id]===1)&&STEP>top*0.1?2:0;}
 function repRange(sr){var m=String(sr).match(/(\d+)\s*[–-]\s*(\d+)/);if(m)return [+m[1],+m[2]];m=/×\s*(\d+)\s*$/.exec(String(sr));return m?[+m[1],+m[1]]:null;}
 function sugFor(e,last,n,kg,bo){
   if(!last||!last.s)return null;var rr=repRange(e.sr);if(!rr)return null;
   if(esAs(e))return sugAs(last,rr,n,kg);
+  if(DOMX[e.id]===1)last={d:last.d,s:last.s.map(function(x){return asSet(e.id,x);})};
   var S=last.s.filter(function(x){return +x[0]>0&&+x[1]>0;});if(!S.length)return null;
   var top=Math.max.apply(null,S.map(function(x){return +x[0];})),T=S.filter(function(x){return +x[0]===top;}),minR=Math.min.apply(null,T.map(function(x){return +x[1];}));
   var bi=blockInfo(woDate());
@@ -1696,7 +1701,7 @@ function updateLast(id,e){
   if(chg){var was=B[id];
     /* volviste a dejar la misma serie que ya era tu récord: se regresa sin celebrarlo otra vez */
     if(was&&was.x){if(was.x[0]===td&&was.x[1]===b.e)was=null;else b.x=was.x;}
-    B[id]=b;sput("best",B);if(was){sfx("record");}if(was)toast("Nuevo récord en "+e.n.split(" (")[0].toLowerCase()+": "+(as?(b.kg?kgs(-b.kg)+" lb de ayuda":"sin ayuda"):kgs(b.kg)+" lb")+" × "+b.r);}
+    B[id]=b;sput("best",B);if(was){sfx("record");}if(was)toast("Nuevo récord en "+e.n.split(" (")[0].toLowerCase()+": "+(as?(b.kg?kgs(-b.kg)+" lb de ayuda":"sin ayuda"):DOMX[id]===1&&!b.kg?"tu peso":kgs(b.kg)+" lb")+" × "+b.r);}
 }
 $("v-entreno").addEventListener("click",function(e){if(roWo()&&e.target.closest("[data-unit],[data-bar],.go,[data-rod],[data-alt],[data-fin],[data-sess],[data-wmode],[data-rkset],[data-wtoday]"))roBlock(e);},true);
 $("v-entreno").addEventListener("input",function(e){if(roWo())roBlock(e);},true);
@@ -2513,7 +2518,7 @@ function ogRound(x){return x<40?Math.round(x/2.5)*2.5:Math.round(x/5)*5;}
 /* equivalencia por ejercicio: en el cambio de gym más reciente (última sesión en uno y primera en el otro, a ≤6 semanas),
    compara el 1RM estimado (Epley). f = 1RM uni / 1RM casa, así que peso en la uni ≈ peso en casa × f */
 function ogFactor(id,D){
-  if(ASX[id]===1)return null;   /* la ayuda de dos máquinas no se convierte con un factor */
+  if(ASX[id]===1||DOMX[id]===1)return null;   /* la ayuda de dos máquinas no se convierte con un factor */
   var U=exHistory(id,D,"u"),C=exHistory(id,D,"c");if(!U.length||!C.length)return null;
   var A=U.map(function(h){return {h:h,c:0};}).concat(C.map(function(h){return {h:h,c:1};})).sort(function(a,b){return a.h.d<b.h.d?-1:a.h.d>b.h.d?1:0;}),best=null;
   for(var i=1;i<A.length;i++){if(A[i].c===A[i-1].c)continue;

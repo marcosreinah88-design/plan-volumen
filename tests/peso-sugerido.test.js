@@ -28,6 +28,8 @@ ok(x(45,8)[0]===-45&&x(40,8)[0]>x(45,8)[0]&&x(0,8)[0]===0,"se lee en negativo: m
 ok(C.e1s(D,x(40,8))>C.e1s(D,x(45,8))&&C.e1s(D,x(0,8))>C.e1s(D,x(5,8)),"récord: menos ayuda gana");
 ok(C.e1s(D,x("",8))===0&&C.asCon([x("",8),x(45,8)]).length===1,"sin anotar la ayuda no cuenta como sin ayuda");
 ok(x(154,3)[0]===0&&x(100,3)[0]===-100,"tu peso completo anotado = sin ayuda");
+const nd=(w,r)=>C.e1s("dominadas",C.asSet("dominadas",[w,r,1]));
+ok(nd("",8)>0&&nd("",8)===nd(0,8)&&nd(154,8)===nd(0,8)&&nd(10,8)>nd(0,8)&&nd(0,8)>C.e1s(D,x(5,8)),"dominadas normales: tu peso, más el lastre si hay");
 ok(C.asSet("curl",[45,8,1]).join()==="45,8"&&C.e1s("curl",[45,8])===45*(1+8/30),"los demás ejercicios igual que siempre");
 /* semana ligera y pausa mandan primero */
 C.bl={wk:5};ok(/Semana ligera/.test(s(15,[22,22,22]).t),"semana ligera");C.bl={wk:1};

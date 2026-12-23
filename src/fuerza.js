@@ -49,7 +49,7 @@ function fzSesHTML(h){if(!h)return "";var d=fromIso(h.d);
   return '<div class="fzses"><span class="fzsd">'+DAYS[d.getDay()].n+' '+fmtD(h.d)+(h.og?' · casa':'')+'</span><div class="fzsp">'+h.sets.map(function(x,i){return '<span><i>'+(i+1)+'</i>'+fzSet(x)+'</span>';}).join("")+'</div></div>';}
 /* lo grande: tu mejor serie y cuánto subiste */
 function fzTopHTML(H,chg,desde){var best=H.reduce(function(a,b){return b.e1>a.e1?b:a;}),bs=best.sets.reduce(function(a,x){return e1s(exStat,x)>e1s(exStat,a)?x:a;}),first=desde||H[0];
-  var c1='<div class="fzbig gold">'+cmI("trofeo")+'<span>Tu mejor vez</span><b>'+(bs[0]?kgs(bs[0])+'<small> lb</small>':bs[1]+'<small> reps</small>')+'</b><em>'+(bs[0]?'× '+bs[1]+' · ':ASX[exStat]===1&&!bs[2]?'sin ayuda · ':'')+fmtD(best.d)+'</em></div>';
+  var c1='<div class="fzbig gold">'+cmI("trofeo")+'<span>Tu mejor vez</span><b>'+(bs[0]?kgs(bs[0])+'<small> lb</small>':bs[1]+'<small> reps</small>')+'</b><em>'+(bs[0]?'× '+bs[1]+' · ':ASX[exStat]===1&&!bs[2]?'sin ayuda · ':DOMX[exStat]===1?'con tu peso · ':'')+fmtD(best.d)+'</em></div>';
   var c2;if(H.length<2||chg==null)c2='<div class="fzbig">'+cmI("listo")+'<span>Ya empezaste</span><b>1<small> vez</small></b><em>La próxima ya ves si subes</em></div>';
   else if(chg>0)c2='<div class="fzbig up">'+cmI("sube")+'<span>Más fuerte</span><b>+'+chg+'<small> %</small></b><em>que el '+fmtD(first.d)+'</em></div>';
   else if(chg===0)c2='<div class="fzbig eq">'+cmI("igual")+'<span>Igual de fuerte</span><b>0<small> %</small></b><em>que el '+fmtD(first.d)+'</em></div>';
