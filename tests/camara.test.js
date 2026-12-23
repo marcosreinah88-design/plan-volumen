@@ -44,6 +44,24 @@ Object.keys(E.CAM_G).forEach(function(k){ok(!!E.CAM_M[k],"grupo sin movimiento: 
 E.CAM_UNI.forEach(function(i){ok(!!E.camMov(i)&&E.camMov(i).uni===1,"a un lado que no se mide: "+i);});
 Object.keys(E.CAM_M).forEach(function(k){var m=E.CAM_M[k];ok((m.j||m.dist||m.tilt)&&(m.fin===1||m.fin===-1)&&m.min>=15&&m.ve&&m.d,"movimiento incompleto: "+k);ok(!!E.CAM_G[k],"movimiento sin ejercicios: "+k);});
 Object.keys(E.CAM_PR).forEach(function(k){ok(!!E.CAM_M[k]&&E.CAM_PR[k].length===3,"prueba de un movimiento que no existe: "+k);});
+/* avisos de técnica: persona de lado, curl con el torso que se va "tr" grados al doblar; f = qué tan de frente */
+function lado(k,o){var L=[];for(var i=0;i<33;i++)L.push(P(0.5,0.5));function g(a){return a*Math.PI/180;}var f=o.f||0.01,t=g(-(o.tr||0)*k),b=0,c=g(165-115*k);
+  [0,1].forEach(function(d){var z=d?f:-f,sx=0.5+z+0.3*Math.sin(t),sy=0.6-0.3*Math.cos(t),ex=sx+0.12*Math.sin(b),ey=sy+0.12*Math.cos(b),r=b+Math.PI-c;
+    L[11+d]=P(sx,sy);L[23+d]=P(0.5+z,0.6);L[25+d]=P(0.5+z,0.75);L[27+d]=P(0.5+z,0.9);L[13+d]=P(ex,ey);L[15+d]=P(ex+0.12*Math.sin(r),ey+0.12*Math.cos(r));});return L;}
+function tecnica(id,O,pinta){var S=C.camSerie(E.camMov(id)),t=0,v=[];function cu(k,o){t+=1000/15;if(C.camCuadro(S,(pinta||lado)(k,o),null,1,t)==="rep"){var a=C.camVivo(S);if(a)v.push(a);}}
+  for(var i=0;i<20;i++)cu(0,{});O.forEach(function(o){for(var i=1;i<=15;i++)cu(i/15,o);for(i=1;i<=18;i++)cu(1-i/18,o);});for(i=0;i<8;i++)cu(0,{});return {A:C.camAvisos(S),v:v,n:C.camN(S)};}
+var q=tecnica("curl-mancuernas",rep(8,{tr:3}));ok(q.n===8&&!q.A.L.length&&q.A.ok&&!q.v.length,"estricta: sin avisos "+JSON.stringify(q));
+q=tecnica("curl-mancuernas",rep(4,{tr:2}).concat(rep(4,{tr:20})));ok(q.A.L.length===1&&q.A.L[0].k==="tr"&&q.A.L[0].i.join()==="5,6,7,8"&&q.v.join()==="tr","balanceo en las últimas 4, avisado una vez: "+JSON.stringify(q));
+q=tecnica("curl-mancuernas",rep(3,{}).concat([{tr:20}],rep(4,{})));ok(!q.A.L.length&&!q.v.length,"una sola rep no se avisa");
+q=tecnica("curl-mancuernas",rep(8,{tr:20,f:0.12}));ok(q.A.fre&&!q.A.L.length,"de frente dice que no lo pudo revisar");
+q=tecnica("remo-barra",rep(8,{tr:40}));ok(!q.A.L.length&&!q.A.ok,"remo con barra no se revisa");
+/* solo se avisa lo que respalda un estudio (CONTEXTO.md): sin estudio, la cámara cuenta y no opina */
+ok(Object.keys(E.CAM_Q).sort().join()==="curl,dominada,sentadilla,triceps","avisos sin estudio que los respalde: "+Object.keys(E.CAM_Q));
+["elevaciones-laterales","remo-polea-sentado","jalon-pecho","press-militar-mancuernas","lagartijas"].forEach(function(i){var r=tecnica(i,rep(8,{tr:40}));ok(!r.A.L.length&&!r.v.length&&!E.camMov(i).q,"sin estudio no avisa: "+i);});
+Object.keys(E.CAM_Q).forEach(function(k){ok(!!E.CAM_G[k],"revisa un movimiento que no existe: "+k);});Object.keys(E.CAM_QX).forEach(function(k){ok(!!E.camMov(k),"revisa un ejercicio que no se mide: "+k);});
+ok(C.camSan([{t:1,c:2,r:3,a:"tr-inc",b:1},{t:1,c:2,r:3,a:"<i>"},{t:1,c:2,r:3,b:7}]).length===1,"avisos guardados limpios");
+/* subir a un banco: la rodilla se dobla dos veces por rep, la cadera sube una */
+q=tecnica("subidas-banco",rep(8,{}),function(k){var L=lado(0,{});L.forEach(function(p,i){if(i>10&&i!==27&&i!==28)p.y-=0.15*k;});return L;});ok(q.n===8,"subidas al banco: "+q.n);
 /* criterio para decidir */
 function L(k,e,d){return rep(k-e,{t:1,c:10,r:10}).concat(rep(e,{t:1,c:10,r:10+d}));}
 ok(C.camConf(L(9,0,0)).pasa===null,"menos de 10 no decide");ok(C.camConf(L(10,2,1)).pasa===true,"8 de 10 pasa");
