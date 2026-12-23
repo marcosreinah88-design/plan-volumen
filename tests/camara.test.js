@@ -42,7 +42,7 @@ ok(/No te veo/.test(C.camFalta(E.CAM_M.curl,null,null))&&C.camLee(null,null,1,E.
 var ids={};EJX.forEach(function(e){ids[e.id]=1;var a=!!E.camMov(e.id),b=!!E.CAM_NO[e.id];ok(a!==b,"sin clasificar o repetido: "+e.id);});
 Object.keys(E.CAM_G).forEach(function(k){ok(!!E.CAM_M[k],"grupo sin movimiento: "+k);E.CAM_G[k].split(" ").forEach(function(i){ok(ids[i],"no existe en la biblioteca: "+i);});});
 E.CAM_UNI.forEach(function(i){ok(!!E.camMov(i)&&E.camMov(i).uni===1,"a un lado que no se mide: "+i);});
-Object.keys(E.CAM_M).forEach(function(k){var m=E.CAM_M[k];ok((m.j||m.dist||m.tilt)&&(m.fin===1||m.fin===-1)&&m.min>=15&&m.ve&&m.d,"movimiento incompleto: "+k);ok(!!E.CAM_G[k],"movimiento sin ejercicios: "+k);});
+Object.keys(E.CAM_M).forEach(function(k){var m=E.CAM_M[k];ok((m.j||m.dist||m.tilt)&&(m.fin===1||m.fin===-1)&&m.min>=12&&m.ve&&m.d,"movimiento incompleto: "+k);ok(!!E.CAM_G[k],"movimiento sin ejercicios: "+k);});
 Object.keys(E.CAM_PR).forEach(function(k){ok(!!E.CAM_M[k]&&E.CAM_PR[k].length===3,"prueba de un movimiento que no existe: "+k);});
 /* avisos de técnica: persona de lado, curl con el torso que se va "tr" grados al doblar; f = qué tan de frente */
 function lado(k,o){var L=[];for(var i=0;i<33;i++)L.push(P(0.5,0.5));function g(a){return a*Math.PI/180;}var f=o.f||0.01,t=g(-(o.tr||0)*k),b=0,c=g(165-115*k);

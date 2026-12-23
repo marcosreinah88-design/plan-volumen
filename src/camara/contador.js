@@ -49,6 +49,8 @@ function camLee(P,W,asp,m,lados){if(!P||P.length<33)return null;var tam=camTam(P
     if(!s.length)return null;v=m.uno?Math.min.apply(null,s):s.reduce(function(a,b){return a+b;},0)/s.length;
     if(m.baja){var h=[0,1].filter(function(d){return camV(P[23+d])>=CAM_VIS&&camV(P[27+d])>=CAM_VIS;}).map(function(d){return 100*(P[27+d].y-P[23+d].y)/tam;}); /* qué tan alta está la cadera: de frente los ángulos casi no cambian */
       if(!h.length||!tam)return null;v=(v+h.reduce(function(a,b){return a+b;},0)/h.length)/2;}
+    if(m.emp){if(!tam)return null;var e=[0,1].filter(function(d){return l.indexOf("id".charAt(d))>=0;}).map(function(d){return 100*Math.abs(P[15+d].y-P[11+d].y)/tam;}); /* qué tan lejos están las manos de los hombros, hacia arriba o abajo */
+      v=(v+e.reduce(function(a,b){return a+b;},0)/e.length)/2;}
     if(m.torso){var d=l==="d"?1:0;v=(v+Math.abs(Math.atan2((P[11+d].x-P[23+d].x)*asp,P[23+d].y-P[11+d].y))*180/Math.PI)/2;}}
   var A=m.a||23,k=camV(P[A])>=camV(P[A+1])?A:A+1,z=camV(P[k])>=CAM_VIS;
   var x=z?P[k].x*asp:null,y=z?P[k].y:null;return {v:v,l:l,vis:vis,tam:tam,x:x,y:y,k:k,p:camPose(P,asp,tam,x,y)};}
