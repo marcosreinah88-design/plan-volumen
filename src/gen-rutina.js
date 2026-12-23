@@ -40,6 +40,10 @@ var MIN_SERIE=3,MIN_CAL=5;
    las dos se contradecían. GR_NOTAS son las notas viejas que siguen en rutinas guardadas: no se muestran. */
 var GR_NOTAS=["Termina cada serie cuando todavía te queden 1 o 2 reps con buena técnica.","Termina cada serie a 1–2 reps del fallo: con buena técnica, te quedarían 1 o 2 más."];   /* RIR0: texto de antes del 22 dic 2026, sigue en rutinas guardadas */
 
+/* Embarazo (auditoría científica, 22 dic 2026): el gym no se quita (ACOG 804, 2020, incluye pesas en un embarazo sin complicaciones), pero la rutina
+   no está hecha para eso. Boca arriba mucho rato, aguantar la respiración y las señales para parar: ACOG 804 y PMC11193983 (revisión de pesas en el embarazo). */
+var GR_EMB='<b>Embarazo:</b> esta rutina no está hecha para el embarazo. Enséñasela a tu médico antes de seguir. Usa pesos moderados, no aguantes la respiración y cambia lo que se hace boca arriba por banca inclinada. Para y llama a tu médico si tienes sangrado, salida de líquido, contracciones con dolor, dolor en el pecho, mareo, falta de aire antes de esforzarte, o dolor o hinchazón en la pantorrilla. <b>Lactancia:</b> puedes entrenar normal si tu médico ya te dio de alta.';
+
 function genRutina(o,BIB){
   BIB=BIB||(typeof EJX!=="undefined"?{EJX:EJX,EJEQ:EJEQ,ejPuede:ejPuede}:null);
   var n=Math.max(2,Math.min(6,Math.round(o.dias||3))),mi=Math.max(30,Math.min(120,Math.round(o.min||60))),nv=[0,1,2].indexOf(o.nivel)>=0?o.nivel:0;
@@ -103,4 +107,4 @@ function genRutina(o,BIB){
      la bienvenida sugiere más minutos o más días; no se inventan series. Hombro frontal no cuenta: lo cubren los empujes */
   out.cortos=Object.keys(vol).filter(function(g){return !sinOp[g]&&g!=="Hombro frontal"&&vol[g]<(CHICOS[g]?4:6);});
   return out;}
-if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS,GR_DIAS:GR_DIAS,META:META,META_CH:META_CH,MIN_SERIE:MIN_SERIE,MIN_CAL:MIN_CAL,GR_NOTAS:GR_NOTAS};
+if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_EMB:GR_EMB,GR_MUS:GR_MUS,GR_DIAS:GR_DIAS,META:META,META_CH:META_CH,MIN_SERIE:MIN_SERIE,MIN_CAL:MIN_CAL,GR_NOTAS:GR_NOTAS};

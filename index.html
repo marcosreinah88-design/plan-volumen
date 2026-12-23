@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-xxj0er75QKZS3bTSGGKdJqmFmwc5lO8FW9XXNuJWKRw=' 'sha256-1dk9k2UQLG30Kwjk8GG/oBQawhj13q7Tk7RqsQKf5EI=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-5yjzkA1jI/UbOzFmIJOS1nGgs48McNq2T4/iyctursE=' 'sha256-1dk9k2UQLG30Kwjk8GG/oBQawhj13q7Tk7RqsQKf5EI=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:9afd703850-->
+<!--pv-app--><!--pv-v:a4c154bfc0-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3932,6 +3932,10 @@ var MIN_SERIE=3,MIN_CAL=5;
    las dos se contradecían. GR_NOTAS son las notas viejas que siguen en rutinas guardadas: no se muestran. */
 var GR_NOTAS=["Termina cada serie cuando todavía te queden 1 o 2 reps con buena técnica.","Termina cada serie a 1–2 reps del fallo: con buena técnica, te quedarían 1 o 2 más."];   /* RIR0: texto de antes del 22 dic 2026, sigue en rutinas guardadas */
 
+/* Embarazo (auditoría científica, 22 dic 2026): el gym no se quita (ACOG 804, 2020, incluye pesas en un embarazo sin complicaciones), pero la rutina
+   no está hecha para eso. Boca arriba mucho rato, aguantar la respiración y las señales para parar: ACOG 804 y PMC11193983 (revisión de pesas en el embarazo). */
+var GR_EMB='<b>Embarazo:</b> esta rutina no está hecha para el embarazo. Enséñasela a tu médico antes de seguir. Usa pesos moderados, no aguantes la respiración y cambia lo que se hace boca arriba por banca inclinada. Para y llama a tu médico si tienes sangrado, salida de líquido, contracciones con dolor, dolor en el pecho, mareo, falta de aire antes de esforzarte, o dolor o hinchazón en la pantorrilla. <b>Lactancia:</b> puedes entrenar normal si tu médico ya te dio de alta.';
+
 function genRutina(o,BIB){
   BIB=BIB||(typeof EJX!=="undefined"?{EJX:EJX,EJEQ:EJEQ,ejPuede:ejPuede}:null);
   var n=Math.max(2,Math.min(6,Math.round(o.dias||3))),mi=Math.max(30,Math.min(120,Math.round(o.min||60))),nv=[0,1,2].indexOf(o.nivel)>=0?o.nivel:0;
@@ -3995,7 +3999,7 @@ function genRutina(o,BIB){
      la bienvenida sugiere más minutos o más días; no se inventan series. Hombro frontal no cuenta: lo cubren los empujes */
   out.cortos=Object.keys(vol).filter(function(g){return !sinOp[g]&&g!=="Hombro frontal"&&vol[g]<(CHICOS[g]?4:6);});
   return out;}
-if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS,GR_DIAS:GR_DIAS,META:META,META_CH:META_CH,MIN_SERIE:MIN_SERIE,MIN_CAL:MIN_CAL,GR_NOTAS:GR_NOTAS};
+if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_EMB:GR_EMB,GR_MUS:GR_MUS,GR_DIAS:GR_DIAS,META:META,META_CH:META_CH,MIN_SERIE:MIN_SERIE,MIN_CAL:MIN_CAL,GR_NOTAS:GR_NOTAS};
 
 /* ===== generador de dieta (fase 2 de la app pública, paso 5, 15 dic 2026)
    Calcula la meta de calorías y macros y arma 2 menús por semana con el banco de platillos (platillos.js).
@@ -4009,7 +4013,7 @@ if(typeof module!=="undefined")module.exports={genRutina:genRutina,GR_MUS:GR_MUS
      Helms 2023: subir más rápido sumó sobre todo grasa, no músculo ni fuerza);
      bajar grasa −0.5 % por semana (Helms 2014: 0.5–1 %); recomposición y mantener = gasto del día.
      1 kg por semana ≈ 7 700 kcal → kcal diarias = % × peso × 1 100.
-   - Proteína: 1.6 g/kg (Morton 2018; Nunes 2022, 62 estudios: el efecto aparece desde 1.6 g/kg en menores de 65); 2.2 g/kg en déficit (Helms 2014). Con IMC de 30 o más se usa el peso que daría
+   - Proteína: 1.6 g/kg (Morton 2018; Nunes 2022, 62 estudios: el efecto aparece desde 1.6 g/kg en menores de 65); 2.2 g/kg en déficit (Helms 2014; Refalo 2025: hasta ~1.9 g/kg se pierde menos masa magra y más no estorba). Con IMC de 30 o más se usa el peso que daría
      IMC 25, para no inflarla. La proteína en polvo cuenta dentro.
    - Grasa: 25 % de las kcal, nunca menos de 20 % (Thomas 2016, posición ACSM/AND/DC: 20–35 %). Carbohidratos: el resto.
    - Límites que no se rompen: nunca por debajo del gasto basal; sin déficit con IMC < 18.5, embarazo o lactancia,
@@ -4061,7 +4065,10 @@ function genDieta(o,BP){
     notas.push(sinNumeros?"Por tus respuestas sobre la comida, el plan no lleva déficit ni números. Si te preocupa cómo comes, habla con un profesional de la salud."
       :o.embarazo?"En embarazo o lactancia no se baja de peso: el plan queda en mantenimiento. Tu médico o nutriólogo ajusta las calorías."
       :"Con IMC menor a 18.5 no se baja de peso: el plan queda en mantenimiento.");}
-  if(o.embarazo)notas.push("Embarazo o lactancia: revisa este plan con tu médico o nutriólogo antes de empezar.");
+  /* CDC: +340 kcal al día en el 2.º trimestre, +450 en el 3.º y +330 a 400 en lactancia. No se suman solas porque la app no sabe el trimestre
+     ni si es embarazo o lactancia: se avisa (sin números si el plan va sin números). */
+  if(o.embarazo)notas.push("Embarazo o lactancia: revisa este plan con tu médico o nutriólogo antes de empezar. "+(sinNumeros?"El plan no incluye la comida extra que se necesita desde el cuarto mes y en lactancia.":
+    "Tus calorías no incluyen lo extra que se necesita: unas 340 más al día del cuarto al sexto mes, unas 450 en los últimos tres y de 330 a 400 en lactancia."));
   var ritmo=obj==="ganar"?((o.nivel||0)>=2?0.25:0.5):obj==="bajar"?-0.5:0;
   ritmo=Math.max(-1,ritmo);
   /* sin pesas, el superávit sube sobre todo grasa: el músculo necesita entrenar fuerza (Helms 2023 lo midió incluso entrenando) */
@@ -6050,6 +6057,7 @@ function renderEntreno(){
     if(ddiff(cd,TODAY)<0)notes=(wtoday?'<p class="note info">Lo que anotes se guarda <b>hoy</b>. <a href="#" data-wtoday="0">Guardarlo el '+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+'</a></p>':'<p class="note info">Lo que anotes se guarda el <b>'+DAYS[cd.getDay()].n.toLowerCase()+' '+cd.getDate()+' '+MES3[cd.getMonth()]+'</b> y sale en ese día en Hoy. <a href="#" data-wtoday="1">¿Lo hiciste hoy?</a></p>')+notes;
     else notes='<p class="note info">'+(GD[todayK]?'Hoy toca <b>'+esc(GD[todayK].t)+'</b>.':'<b>Hoy descansas.</b>')+'</p>'+notes;}
   if(gymClosed(woDate()))notes='<p class="note info"><b>Marcaste el gym cerrado este día.</b> Si entrenas en otro lado, anota tus series y el día cuenta normal.</p>'+notes;
+  if(PF.BV&&PF.BV.r&&PF.BV.r.emb&&PF.BV.r.sexo!=="h")notes='<p class="note">'+GR_EMB+' Si ya no aplica, usa «Actualizar mi plan» en Más › General.</p>'+notes;
   if(LEGK[k]){var rr0=rodReady();if(rr0)notes+='<p class="note info"><b>Rodilla: '+rr0.w+' semanas sin molestias.</b> Pregúntale a tu fisio por la sentadilla en Smith o hack hasta 90°.</p>';}
   if(wm==="ocu")notes='<p class="note info"><b>Semana ocupada:</b> 2 series por ejercicio; jueves y sábado descansas sin culpa.</p>'+notes;
   if(ro&&fwk(wfor))notes='<p class="note info"><b>Vista previa del '+DAYS[wfor.getDay()].n.toLowerCase()+' '+wfor.getDate()+' '+MES3[wfor.getMonth()]+'.</b> Así viene tu rutina; se anota cuando llegue el día. <a href="#" data-wk="0">Volver a esta semana</a></p>';
@@ -7918,7 +7926,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.23-68a38c";
+var APPV="2026.12.23-9e8297";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8943,6 +8951,7 @@ function bvPlanHTML(P){
   else{var K=Object.keys(r.dias);
     rt='<ul class="bvdays">'+K.map(function(k){var x=r.dias[k];return '<li><span class="bvdd">'+DN[k]+'</span><span class="bvdx"><b>'+esc(x.t)+'</b><small>'+x.ex.length+' ejercicios · '+x.min+' min</small></span></li>';}).join("")+'</ul>';
     if(r.faltan.length)rt+='<p class="small">No encontré ejercicio para '+esc(r.faltan.map(function(x){return musGrTx(x.g).toLowerCase();}).join(", "))+' con lo que marcaste (equipo, nivel, molestias y ejercicios que no quieres). Pregúntale a un fisioterapeuta o entrenador.</p>';
+    if(bvR.emb&&bvR.sexo!=="h")rt+='<p class="alert">'+GR_EMB+'</p>';
     rt+='<p class="bvnote">'+'Cada semana la app te dice cuántas reps dejar de sobra en cada serie.'+'</p>';
     if(r.cortos.length)rt+='<p class="small muted">Con '+bvR.min+' min no alcanzan las series mínimas para '+esc(r.cortos.map(function(x){return musGrTx(x).toLowerCase();}).join(", ").replace(/, ([^,]*)$/," y $1"))+'. Si puedes, sube los minutos o los días.</p>';
     rt='<p class="bvmeta">'+K.length+' días por semana</p>'+rt;}
@@ -9569,7 +9578,8 @@ if(typeof module!=="undefined")module.exports={cocSan:cocSan,cocNotas:cocNotas,c
    - Solo se pide lo que trae su medición. El músculo va hacia arriba y la grasa hacia abajo.
    - La meta de grasa no baja del rango normal para su sexo y edad (MTG; Gallagher 2000, Am J Clin Nutr 72:694-701). Tampoco hay meta de
      grasa con embarazo o lactancia, peso bajo (IMC < 18.5), plan sin números ni enfermedad de la lista.
-   - Músculo: en estudios con hombres sanos se ganan en promedio 1.5 kg en 4 a 24 semanas de pesas (Benito 2020, PMC7068252). ===== */
+   - Músculo: en estudios con hombres sanos se ganan en promedio 1.5 kg en 4 a 24 semanas de pesas (Benito 2020, PMC7068252).
+     Mujeres: mismo cambio en proporción y un poco menos en absoluto (Refalo 2025, PeerJ 19042, 29 estudios). ===== */
 var MTG={h:[[8,20],[11,22],[13,25]],m:[[21,33],[23,34],[24,36]]};
 /* rango normal de grasa [desde, hasta) por sexo ("h" u otro = mujer) y edad */
 function mtRango(sexo,edad){var L=MTG[sexo==="h"?"h":"m"];return L[edad>=60?2:edad>=40?1:0];}
@@ -9622,7 +9632,7 @@ function mtPinta(foco){var P=MTZ.P,box=$("lbbox");
     '<div class="chips" role="group" aria-label="'+t+': cuánto quieres cambiar">'+mtOps(k).map(function(o){return '<button type="button" class="chip" data-mtv="'+k+'" data-v="'+o[0]+'" aria-pressed="'+(MTZ[k]===o[0])+'">'+o[1]+'</button>';}).join("")+'</div>'+
     '<label class="tmh"><span>Llegar a ('+u+')</span><input type="text" inputmode="decimal" maxlength="6" data-mti="'+k+'" value="'+esc(MTZ[k])+'" placeholder="Sin meta"></label><p class="small muted">'+nota+'</p></section>';};
   box.innerHTML='<div class="h"><h3 id="lbt">Mis metas</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    (P.mm!=null?sec("mm","Músculo",bw(P.mm),bwU(),'Se gana despacio. En estudios con hombres, el promedio fue '+(bwU()==="lb"?'3.4 lb':'1.5 kg')+' en 1 a 6 meses de pesas.'):'')+
+    (P.mm!=null?sec("mm","Músculo",bw(P.mm),bwU(),(PF.BV&&PF.BV.r&&PF.BV.r.sexo==="m"?'Se gana despacio. En proporción, mujeres y hombres ganan casi lo mismo; en '+(bwU()==="lb"?'libras':'kilos')+', las mujeres un poco menos.':'Se gana despacio. En estudios con hombres, el promedio fue '+(bwU()==="lb"?'3.4 lb':'1.5 kg')+' en 1 a 6 meses de pesas.')):'')+
     (P.gp!=null?sec("gp","Grasa",fmt1.format(P.gp),"%",'Para tu edad y sexo, lo normal empieza en '+P.min+' %.'):'')+
     '<p class="small muted">Tu rutina y tu dieta no cambian con esto. Para comparar, mídete siempre igual: misma báscula, misma hora y en ayunas.</p>'+
     '<p class="small bverr" id="mterr" role="alert"></p><div class="gbtns"><button type="button" class="btn pri" data-mtok="1">Guardar</button>'+(MTZ.hay?'<button type="button" class="btn ghost" data-mtno="1">Quitar metas</button>':'')+'</div>';
@@ -10342,7 +10352,7 @@ function yoHTML(){var c=yoCfg();
       (p.b==="fin"||ok||fut||S.mia?'':'<button type="button" class="lnk hl" data-yono="'+x.id+'" aria-label="Cambiar '+esc(p.n)+' por otra">'+ic("swap")+'Cambiar</button>')+'</div>'+
       '<input type="checkbox" class="chk" data-yoc="'+x.id+'"'+(ok?' checked':'')+(fut?' disabled':'')+' aria-label="Marcar '+esc(p.n)+' como hecha"></article>';});
   if(!(r.m>0)&&n>0)h+='<button type="button" class="btn ghost wo-fin" data-yo="fin">Terminar aquí ('+n+' de '+tot+' posturas)</button>';
-  h+=more("yoseg","Antes de empezar",'<p class="small muted">Estira hasta sentir tensión, nunca dolor. Si algo duele, sal de la postura. Si tienes glaucoma, no hagas las posturas con la cabeza abajo (perro boca abajo y flexión de pie): cámbialas.</p>')+
+  h+=more("yoseg","Antes de empezar",'<p class="small muted">Estira hasta sentir tensión, nunca dolor. Si algo duele o te mareas, sal de la postura. Si tienes glaucoma, no hagas las posturas con la cabeza abajo (perro boca abajo y flexión de pie): cámbialas.</p>')+
     more("yoev","De dónde sale esta rutina",'<p class="small muted">Estirar 30 s y hasta 60 s por músculo, 2 o 3 días por semana o más: Colegio Americano de Medicina del Deporte (Garber 2011). En mayores de 60, el yoga mejoró fuerza de piernas, equilibrio y flexibilidad (Sivaramakrishnan 2019). No lleva parado de cabeza, de hombros ni loto, que son las posturas con más lesiones reportadas (Cramer 2013). Los segundos de las posturas de fuerza son una elección práctica para subir poco a poco.</p>');
   return h;}
 /* sesiones de yoga ya hechas: {fecha: sesión} */
@@ -10673,7 +10683,7 @@ function coHTML(){var c=coCfg();
   h+='<div class="card">'+serLista("cor",S)+'</div>'+coAjHTML(c,sem);
   var z=coZonas();
   h+=more("coseg","Antes de empezar",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return x==="rod"?"la rodilla":"la espalda baja";}).join(" y ")+': pregúntale a tu médico o fisioterapeuta antes de seguir el plan. ':'')+'Si sientes dolor en el pecho, mareo o te falta el aire de forma rara, para y busca ayuda médica. Si te duele una articulación o cambias la pisada por dolor, deja de correr ese día.</p>')+
-    more("coev","De dónde sale este plan",'<p class="small muted">En 5,205 corredores, hacer una carrera más de 10 % más larga que la mayor de los últimos 30 días se asoció con más lesiones (Frandsen 2025). El plan de cero usa el formato de caminar y correr de un estudio con 532 principiantes (Buist 2008); subir más lento no bajó las lesiones ahí. Las series de 4 × 4 min mejoraron más la capacidad aeróbica que correr suave (Helgerud 2007), y contra correr seguido la ventaja es pequeña (Milanović 2015). Ningún reparto entre suave y fuerte mejoró más los tiempos de carrera (Oliveira 2024). El ciclo de 4 semanas y cuándo avanza la semana son elecciones prácticas.</p>');
+    more("coev","De dónde sale este plan",'<p class="small muted">En 5,205 corredores, hacer una carrera más de 10 % más larga que la mayor de los últimos 30 días se asoció con más lesiones (Frandsen 2025). El plan de cero usa el formato de caminar y correr de un estudio con 532 principiantes (Buist 2008); subir más lento no bajó las lesiones ahí. Las series de 4 × 4 min mejoraron más la capacidad aeróbica que correr suave (Helgerud 2007), y contra correr seguido la ventaja es pequeña (Milanović 2015). Ningún reparto entre suave y fuerte mejoró más los tiempos; casi todo suave con un poco muy fuerte subió algo más la capacidad aeróbica, sobre todo en atletas (Oliveira 2024). El ciclo de 4 semanas y cuándo avanza la semana son elecciones prácticas.</p>');
   return h;}
 function coFinHTML(r){var M=DEP_MIN.concat(DEP_MIN.indexOf(r.m)<0?[r.m]:[]).sort(function(a,b){return a-b;}),T=serTipos("cor");
   return '<div class="card yofin"><b>'+ic("check")+'Carrera guardada'+(depRitmo("cor",r)?': '+r.km+' km a '+depRitmo("cor",r):'')+'</b><div class="depx"><label><span>Minutos</span><select data-cof="m">'+M.map(function(m){return '<option value="'+m+'"'+(m===r.m?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select></label>'+
@@ -10834,7 +10844,7 @@ function naHTML(){var c=naCfg();
   h+='<div class="card">'+serLista("nat",S)+'</div>'+naAjHTML(c,sem);
   var z=coZonas(["hom","rod","lum"]);
   h+=more("naseg","Antes de meterte al agua",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return {hom:"el hombro",rod:"la rodilla",lum:"la espalda baja"}[x];}).join(" y ")+': pregúntale a tu médico o fisioterapeuta antes de seguir el plan. ':'')+'Nada con alguien o donde haya salvavidas. No aguantes la respiración bajo el agua ni respires muy rápido antes de sumergirte: te puedes desmayar. No nades si tomaste alcohol. Si te duele el hombro, sientes dolor en el pecho o te mareas, sal del agua.'+(!c.mia&&c.nv===1&&c.al===50?' En alberca de 50 m usa el carril de la orilla, para agarrarte si te cansas.':'')+'</p>')+
-    more("naev","De dónde sale este plan",'<p class="small muted">Nadar mejora la capacidad aeróbica en adultos sanos (Lahart 2018, 29 estudios). Las series fuertes con 2 min de descanso siguen un estudio con 62 mujeres sin entrenar: bajaron la presión parecido a nadar una hora seguida (Mohr 2014). Más volumen se ha asociado con dolor de hombro en adolescentes que compiten, pero nadie ha probado cuánto subir por semana. Por eso la tabla de 12 semanas, subir 15 % o menos, las series a ritmo y el ciclo de 4 semanas son elecciones prácticas.</p>');
+    more("naev","De dónde sale este plan",'<p class="small muted">Nadar mejora la capacidad aeróbica en adultos sanos (Lahart 2018, 29 estudios). Las series fuertes con 2 min de descanso siguen un estudio con 62 mujeres sin entrenar y con la presión un poco alta: bajaron la presión parecido a nadar una hora seguida (Mohr 2014). Más volumen se ha asociado con dolor de hombro en adolescentes que compiten, pero nadie ha probado cuánto subir por semana. Por eso la tabla de 12 semanas, subir 15 % o menos, las series a ritmo y el ciclo de 4 semanas son elecciones prácticas.</p>');
   return h;}
 function naFinHTML(r){var M=DEP_MIN.concat(DEP_MIN.indexOf(r.m)<0?[r.m]:[]).sort(function(a,b){return a-b;}),T=serTipos("nat"),N=(r.tr||[]).filter(function(x){return x[0]!=="des";});
   return '<div class="card yofin"><b>'+ic("check")+'Sesión guardada'+(r.mt?': '+depNum(r.mt)+' m':'')+'</b><div class="depx"><label><span>Minutos</span><select data-naf="m">'+M.map(function(m){return '<option value="'+m+'"'+(m===r.m?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select></label>'+
@@ -10966,7 +10976,7 @@ function biHTML(){var c=biCfg();
   h+='<div class="card">'+serLista("bic",S)+'</div>'+biAjHTML(c,sem);
   var z=coZonas(["rod","lum","mun"]);
   h+=more("biseg","Antes de empezar",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return {rod:"la rodilla",lum:"la espalda baja",mun:"la muñeca"}[x];}).join(" y ")+': pregúntale a tu médico o fisioterapeuta antes de seguir el plan. ':'')+'En la calle usa casco y luces, y haz lo fuerte en un lugar sin cruces. No mires la pantalla mientras avanzas: la voz te dice cada cambio. Pedalea a la velocidad que te acomode. Si es tu primera clase de spinning, baja la intensidad: hay casos de daño muscular serio en quien va por primera vez. Si después tienes mucho dolor o debilidad en las piernas, o la orina oscura, ve a urgencias. Con dolor en el pecho, mareo o falta de aire rara, para y busca ayuda médica.</p>')+
-    more("biev","De dónde sale este plan",'<p class="small muted">En 35 ciclistas recreativos entrenados, las series de 4 × 8 min mejoraron más la capacidad aeróbica que las de 4 × 4, las de 4 × 16 o andar solo suave (Seiler 2013). Las series cortas de 30 s fuerte y 15 s suave ganaron a las de 5 min en 16 ciclistas que compiten (Rønnestad 2015); son pocos, y tú puedes responder distinto. Ningún reparto entre suave y fuerte fue mejor en contrarreloj (Oliveira 2024). En bici fija, 2 o 3 días por semana mejoraron la condición, con evidencia de baja calidad (Chavarrias 2019). El casco se asocia con 60 % menos lesiones graves de cabeza (Høye 2018). Todavía no se sabe bien qué posición evita el dolor de rodilla (Bini 2018). La tabla de 8 semanas, subir 15 % o menos y el ciclo de 4 semanas son elecciones prácticas.</p>');
+    more("biev","De dónde sale este plan",'<p class="small muted">En 35 ciclistas recreativos entrenados, las series de 4 × 8 min mejoraron más la capacidad aeróbica que las de 4 × 4, las de 4 × 16 o andar solo suave (Seiler 2013). Las series cortas de 30 s fuerte y 15 s suave ganaron a las de 5 min en 16 ciclistas que compiten (Rønnestad 2015); son pocos, y tú puedes responder distinto. Ningún reparto entre suave y fuerte fue mejor en contrarreloj; casi todo suave con un poco muy fuerte subió algo más la capacidad aeróbica, sobre todo en atletas (Oliveira 2024). En bici fija, 2 o 3 días por semana mejoraron la condición, con evidencia de baja calidad (Chavarrias 2019). El casco se asocia con 60 % menos lesiones graves de cabeza (Høye 2018). Todavía no se sabe bien qué posición evita el dolor de rodilla (Bini 2018). La tabla de 8 semanas, subir 15 % o menos y el ciclo de 4 semanas son elecciones prácticas.</p>');
   return h;}
 function biFinHTML(r){var M=DEP_MIN.concat(DEP_MIN.indexOf(r.m)<0?[r.m]:[]).sort(function(a,b){return a-b;}),T=serTipos("bic");
   return '<div class="card yofin"><b>'+ic("check")+'Salida guardada'+(depRitmo("bic",r)?': '+r.km+' km a '+depRitmo("bic",r):'')+'</b><div class="depx"><label><span>Minutos</span><select data-bif="m">'+M.map(function(m){return '<option value="'+m+'"'+(m===r.m?' selected':'')+'>'+depMinTx(m)+'</option>';}).join("")+'</select></label>'+
@@ -11209,7 +11219,7 @@ function eqHTML(k){var c=eqCfg(k),nom=depNom(k).toLowerCase(),A=function(a){retu
   if(fut)h+='<p class="note info">Vista previa: se anota cuando llegue el día.</p>';
   h+='<div class="card">'+serLista(k,S)+'</div>'+eqAjHTML(c);
   var z=coZonas(["rod","hom","lum","cod","mun"]),N={rod:"la rodilla",hom:"el hombro",lum:"la espalda baja",cod:"el codo",mun:"la muñeca"};
-  h+=more("eqseg","Antes de empezar",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return N[x];}).join(" y ")+'. '+(c.mia?'':'Quité los ejercicios que más la cargan, pero ')+(c.mia?'P':'p')+'regúntale a tu médico o fisioterapeuta antes de volver a '+(k==="box"?"entrenar":"jugar")+'. ':'')+'Los ejercicios de fuerza se hacen bien antes que rápido: sube de nivel cuando te salgan sin perder la postura. Si algo duele, déjalo. '+(k==="box"?"Para el costal y las manoplas usa vendas y guantes, y empieza sin buscar fuerza. ":"")+'Si te golpeas la cabeza y te sientes raro, no sigas y busca ayuda médica.</p>')+
+  h+=more("eqseg","Antes de empezar",'<p class="small muted">'+(z.length?'Marcaste que cuidas '+z.map(function(x){return N[x];}).join(" y ")+'. '+(c.mia?'':'Quité los ejercicios que más la cargan, pero ')+(c.mia?'P':'p')+'regúntale a tu médico o fisioterapeuta antes de volver a '+(k==="box"?"entrenar":"jugar")+'. ':'')+'Los ejercicios de fuerza se hacen bien antes que rápido: sube de nivel cuando te salgan sin perder la postura. Si algo duele, déjalo. Con dolor en el pecho, mareo o falta de aire rara, para y busca ayuda médica. '+(k==="box"?"Para el costal y las manoplas usa vendas y guantes, y empieza sin buscar fuerza. ":"")+'Si te golpeas la cabeza y te sientes raro, no sigas y busca ayuda médica.</p>')+
     more("eqev","De dónde sale esta práctica",'<p class="small muted">'+eqEvi(k)+(eqRq(k)||k==="box"?'':' Los programas con nórdico de isquios bajan a la mitad las lesiones de ese músculo (van Dyk 2019). El juego reducido y las carreras cortas mejoran parecido, con pocos estudios (Clemente 2021). El calentamiento original dura unos 20 min; aquí va más corto. Los ejercicios con balón, su orden y sus minutos son elecciones prácticas.')+'</p>');
   return h;}
 function eqFinHTML(k,r){var T=serTipos(k),N=[],V={};
