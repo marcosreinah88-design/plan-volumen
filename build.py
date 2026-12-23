@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','buscar.js','hevy.js','entreno.js','orden.js','tecnica.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -128,6 +128,15 @@ csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'se
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
 ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier cambio ahí también actualiza la app
+# cámara de técnica (23 dic 2026): página aparte en camara/, con su propia CSP (deja correr WebAssembly y la cámara, y solo habla con
+# este mismo sitio). La CSP de la app no cambia. camara/ia/ trae MediaPipe Pose tal cual (no lo arma este script).
+cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['contador.js','camara.js'])
+assert '</script' not in cj
+ch=open(base+'src/camara/camara.html',encoding='utf-8').read().replace('/*CSS*/',open(base+'src/camara/camara.css',encoding='utf-8').read()).replace('/*JS*/',cj)
+ccsp=("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-"+base64.b64encode(hashlib.sha256(cj.encode('utf-8')).digest()).decode()+"'; "
+      "style-src 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+os.makedirs(out+'camara',exist_ok=True)
+open(out+'camara/index.html','w',encoding='utf-8').write(ch.replace('%%CSP%%',ccsp))
 # la huella va en el <head>: sw.js solo guarda como versión nueva la página que la trae (nunca una vieja que siga en el servidor)
 html=html.replace('<!--pv-app-->','<!--pv-app--><!--pv-v:'+ver+'-->',1)
 open(out+'index.html','w',encoding='utf-8').write(html)
@@ -147,7 +156,18 @@ self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(cache
   return Promise.all([fetch(INICIO,{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.clone().text().then(function(t){
     if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
     c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
+/* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
+   no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
+function camara(e,ia){var req=e.request,k=ia?req:CAMURL;return caches.open(CAM).then(function(c){
+  function copia(){return c.match(k).then(function(r){return r||Response.error();});}
+  function red(){return fetch(req.url,{cache:ia?"default":"no-store",credentials:"same-origin"}).then(function(r){
+    if(!ok(r))return ia?r:copia();
+    var cp=r.clone();if(ia){e.waitUntil(c.put(k,cp).catch(function(){}));return r;}
+    return r.clone().text().then(function(t){if(t.indexOf("<!--pv-camara-->")<0)return copia();return c.put(k,cp).then(function(){return r;},function(){return r;});});});}
+  if(ia)return c.match(k).then(function(r){return r||red();});
+  return Promise.race([red(),new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(copia);});}
 function ok(r){return r&&r.ok&&r.type==="basic"&&!r.redirected;}
 /* la app de verdad trae la marca pv-app; si no (página del wifi, error), no se guarda ni se muestra */
 function revisar(r,nav){if(!ok(r))return Promise.resolve(false);if(!nav)return Promise.resolve(true);
@@ -174,7 +194,9 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;e.respondWith(/\\/ex\\/[^\\/]+\\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
+    if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    e.respondWith(/\\/ex\\/[^\\/]+\\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.

@@ -22,6 +22,7 @@ function busL(){
     {t:"Mis tomas",s:"Medicamentos y suplementos, con aviso",w:"Más › Tu día",k:"medicamento medicamentos medicina pastilla pastillas tratamiento vitamina vitaminas suplemento suplementos creatina omega hierro receta toma recordatorio salud",ic:"cre",go:"tom"},
     {t:"Pausar mi plan",s:"Exámenes, enfermedad o descanso, sin perder tu racha",w:"Más › Tu día",k:"pausa pausar examenes finales enfermo enferma enfermedad gripa lesion lesionado descanso descansar parar racha trabajo no puedo entrenar ya volvi",ic:"moon",go:"pau"},
     {t:"Zonas que cuido",s:"Lo que te duele o molesta al entrenar",w:"Más › Tu día",k:"dolor duele molestia rodilla hombro espalda baja codo muñeca lesion zona cuidar",ic:"heart",go:"zon",zu:1},
+    {t:"Cámara de técnica (prueba)",s:"Cuenta tus reps del curl con la cámara",w:"Más › Tu progreso",k:"camara tecnica video contar repeticiones reps recorrido curl biceps forma",ic:"camera",go:"tec",tc:1},
     {t:"Meta de agua",s:"Cuánta agua al día",w:"Hoy › Agua",k:"agua litros ml mililitros hidratacion jarra vasos meta",ic:"gear",go:"agu"},
     {t:"Rutina de yoga",s:"Tu yoga con dibujos y reloj",w:"Entreno",k:"yoga posturas estirar estiramiento flexibilidad equilibrio relajar respiracion nivel",ic:"ball",go:"yog",yo:1},
     {t:"Plan de correr",s:"Tus sesiones con guía, reloj y GPS",w:"Entreno",k:"correr running carrera trotar intervalos series ritmo kilometros caminar plan 5k 10k caminadora",ic:"ball",go:"cor",co:1},
@@ -56,7 +57,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
+  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.tc||(typeof tecOn==="function"&&typeof PF!=="undefined"&&tecOn()))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -88,6 +89,7 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="tom"){renderMas();tmAbrir();return;}
   if(o.go==="coc"){cmSeg="batch";show("comida");cocAbrir();return;}
   if(o.go==="pau"){renderMas();pzAbrir();return;}
+  if(o.go==="tec"){tecAbrir();return;}
   if(o.go==="zon"){renderMas();zuAbrir();return;}
   if(o.go==="agu"){agOpen=true;selDay=TODAY;show("hoy");setTimeout(function(){var a=$("agd");if(a){a.scrollIntoView({block:"center"});fx(a,"bushl",2000);}},60);return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}

@@ -1,5 +1,5 @@
-/* versión 36ab3ac0be: cada build cambia este número y el teléfono baja la app nueva */
-var V="36ab3ac0be",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión c87b09f204: cada build cambia este número y el teléfono baja la app nueva */
+var V="c87b09f204",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* imágenes de ejercicios: en su propia caché, que no se borra al cambiar de versión (cada imagen nueva lleva otro nombre) */
 var IMGC="pvimg",IMGS="58209a8891 ef930b492a 6fc887db89 438f2624d0 cc27c5b5ff 259a20e892 d04e1d258a 52acd72e94 fc78147085 a182cc1fa3 8928e9fc71 17a7f3244d 40ec935301 9a0d2fe078 4733fd5af3 ae29d3662c 1facf8acd7 5ef836a13f 6562ac2dcf 8002823f96 f1ff0b4858 6e84bc9381 fcdbe16dff 71d5799c02 9feb1bab06 eddcbc5cac 61e003aa95 3f3a71a4bc 4656628957 0b67701bb8 c0103c3df3 d32f5ee800 c604d9775f 40d709dfa3 bfb759e4e8 130a9259c9 9ced978f01 df93339235 008536b857 355fc01397 d8ca41aba9 844ba47647 cf44867f4f 2c6f85ee50 bec78746d8 5b8207aec2 955db7d615 e86564d593 cffa756424 0e33760082 2854f5d04b 85263b7b1a ddba0fe76a 135dfc48ee 20b0534e84 82a1541e7d ab1aa3d854 e7635e7843 978bcdffc4 8371076683 bc352b568c eb78475759 1faa0dddeb d213fa2aef a195c6e888 d94bb63bca 48f6733ad5 09bb5f4557 148886adec ea3deeedc4 13440bee76 c74d1c28d6 de13f86cc4 9c3c3d8bc7 288c60f7df c4f007e808 d541855809 5ccf0d5cee c32ad3f8e0 9fa7bf1e8f f96fe9aaa9 d1793123a5 ac7eeb0738 657013f878 85856af33a 65eeabc6e1 e385abbdf5 907a0550a9".split(" ").map(function(h){return "ex/r-"+h+".jpg";});
 var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
@@ -9,7 +9,18 @@ self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(cache
   return Promise.all([fetch(INICIO,{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.clone().text().then(function(t){
     if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
     c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
+/* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
+   no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
+function camara(e,ia){var req=e.request,k=ia?req:CAMURL;return caches.open(CAM).then(function(c){
+  function copia(){return c.match(k).then(function(r){return r||Response.error();});}
+  function red(){return fetch(req.url,{cache:ia?"default":"no-store",credentials:"same-origin"}).then(function(r){
+    if(!ok(r))return ia?r:copia();
+    var cp=r.clone();if(ia){e.waitUntil(c.put(k,cp).catch(function(){}));return r;}
+    return r.clone().text().then(function(t){if(t.indexOf("<!--pv-camara-->")<0)return copia();return c.put(k,cp).then(function(){return r;},function(){return r;});});});}
+  if(ia)return c.match(k).then(function(r){return r||red();});
+  return Promise.race([red(),new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(copia);});}
 function ok(r){return r&&r.ok&&r.type==="basic"&&!r.redirected;}
 /* la app de verdad trae la marca pv-app; si no (página del wifi, error), no se guarda ni se muestra */
 function revisar(r,nav){if(!ok(r))return Promise.resolve(false);if(!nav)return Promise.resolve(true);
@@ -36,7 +47,9 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;e.respondWith(/\/ex\/[^\/]+\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
+    if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    e.respondWith(/\/ex\/[^\/]+\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.

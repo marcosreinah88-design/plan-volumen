@@ -1,0 +1,91 @@
+/* ===== cámara de técnica, etapa 1: pantalla. Vive en su propia página (camara/) para no pesarle a la app: no se descarga nada
+   hasta tocar "Abrir cámara". El programa de visión (MediaPipe Pose 0.10.35, Apache-2.0) y su modelo están en camara/ia/ del repo.
+   Privacidad: el video nunca se graba ni sale; la CSP de esta página solo deja hablar con este mismo sitio. Se fijó la 0.10.35
+   porque desde la 1.0 la librería manda estadísticas de uso a Google. En localStorage solo queda cuántas contó y cuántas hiciste. */
+var IA="./ia/0.10.35/",LOG="pvmcam:log",$=function(i){return document.getElementById(i);};
+var S={lm:null,cam:null,cara:"user",on:false,lado:null,C:null,base:null,listo:0,t:-1,ult:0,vista:0,lock:null,seg:0,cq:0};
+function lee(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function pon(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function log(){try{return camSan(JSON.parse(lee(LOG)||"[]"));}catch(e){return [];}}
+try{var th=lee("pvm:theme");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}
+function vozOn(){return typeof speechSynthesis!=="undefined"&&lee("pvmui:voz")!=="0";}
+function di(t){if(!vozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-MX";u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}
+function est(t){if($("est").textContent!==t)$("est").textContent=t;}
+function ve(k){["ini","cam","res"].forEach(function(x){$(x).hidden=x!==k;});window.scrollTo(0,0);}
+function vozTx(){$("voz").textContent=vozOn()?"Voz: sí":"Voz: no";$("voz").hidden=typeof speechSynthesis==="undefined";}
+function confHTML(){var c=camConf(log());
+  if(!c.n)return '<h2>¿Es confiable?</h2><p class="sub">Todavía no se sabe. Haz '+CAM_META+' series y anota cuántas reps hiciste de verdad; con eso se decide si seguimos.</p>';
+  return '<h2>¿Es confiable?</h2><p>Contó exacto en <b>'+c.ex+' de '+c.n+'</b> '+(c.n===1?'serie':'series')+'. '+(c.peor?'Su peor error: '+c.peor+(c.peor===1?' rep.':' reps.'):'Sin errores.')+'</p>'+
+    '<p class="sub">'+(c.pasa==null?'Faltan '+(CAM_META-c.n)+' para decidir.':c.pasa?'Pasó la prueba: 8 de cada 10 exactas y ningún error mayor de 1 rep.':'No pasó la prueba: necesita 8 de cada 10 exactas y ningún error mayor de 1 rep.')+'</p>'+
+    '<div class="fila"><button type="button" class="btn sec" data-a="copia">Copiar resultados</button></div>';}
+function ini(m){ve("ini");$("conf").innerHTML=confHTML();if(m){$("aviso").textContent=m;$("aviso").classList.add("mal");}}
+/* ----- cámara ----- */
+function para(){S.on=false;S.vista++;if(S.cam){S.cam.getTracks().forEach(function(t){t.stop();});S.cam=null;}$("v").srcObject=null;if(S.lock){S.lock.release().catch(function(){});S.lock=null;}}
+function despierta(){try{if(navigator.wakeLock&&!S.lock&&S.on)navigator.wakeLock.request("screen").then(function(l){if(!S.on){l.release();return;}S.lock=l;l.addEventListener("release",function(){S.lock=null;});},function(){});}catch(e){}}
+function prende(){var n=++S.vista;if(S.cam)S.cam.getTracks().forEach(function(t){t.stop();});S.cam=null;
+  return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:S.cara,width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}}).then(function(m){
+    if(n!==S.vista){m.getTracks().forEach(function(t){t.stop();});return false;}
+    S.cam=m;$("v").srcObject=m;$("marco").classList.toggle("esp",S.cara==="user");return $("v").play().then(function(){return true;});});}
+function limpia(){S.C=camCont();S.lado=null;S.base=null;S.listo=0;S.ult=0;S.fuera=0;$("num").textContent="";}
+/* ----- visión: tarjeta gráfica y, si no se puede, procesador ----- */
+function crea(L,d){return L.PoseLandmarker.createFromOptions({wasmLoaderPath:IA+"vision_wasm_internal.js",wasmBinaryPath:IA+"vision_wasm_internal.wasm"},
+  {baseOptions:{modelAssetPath:IA+"pose_full.task",delegate:d},runningMode:"VIDEO",numPoses:1});}
+function carga(d){if(S.lm&&!d)return Promise.resolve();
+  return import("./ia/0.10.35/vision_bundle.mjs").then(function(L){if(d)return crea(L,d);return crea(L,"GPU").catch(function(){return crea(L,"CPU");});}).then(function(l){if(S.lm)try{S.lm.close();}catch(e){}S.lm=l;S.cpu=d==="CPU";S.err=0;});}
+function abre(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ini("Este navegador no deja usar la cámara.");return;}
+  $("aviso").classList.remove("mal");di(" ");ve("cam");vozTx();limpia();S.on=true;est("Abriendo la cámara…");despierta();
+  prende().then(function(ok){if(!ok)return;var v=S.vista;est("Preparando…");
+    return carga().then(function(){if(S.on&&S.cam)cuadro();},function(){if(!S.on)return;para();ini("No se pudo bajar la parte que analiza el video. Revisa tu internet e intenta otra vez.");});
+  }).catch(function(e){para();ini(e&&e.name==="NotAllowedError"?"Falta el permiso de la cámara. En el iPhone: Ajustes › Apps › Safari › Cámara › Permitir.":"No se pudo abrir la cámara. Cierra otras apps que la usen e intenta otra vez.");});}
+function cuadro(){if(!S.on)return;var v=$("v");
+  if(v.readyState>=2&&v.videoWidth&&v.currentTime!==S.t){S.t=v.currentTime;
+    var ms=Math.max(S.seg+1,Math.round(performance.now()));S.seg=ms;
+    try{var r=S.lm.detectForVideo(v,ms);S.err=0;S.cq++;mira(r.landmarks&&r.landmarks[0],v.videoWidth/v.videoHeight,ms);}
+    catch(e){if(++S.err>5){if(S.cpu){para();ini("El análisis falló en este celular. Cuéntale a Claude qué modelo es.");return;}
+      est("Preparando…");carga("CPU").then(cuadro,function(){para();ini("El análisis falló en este celular. Cuéntale a Claude qué modelo es.");});return;}}}
+  requestAnimationFrame(cuadro);}
+function mira(P,asp,t){var r=camLee(P,asp,S.lado);dibuja(P,r);
+  if(!S.base){ /* espera a que estés de lado, completo y con el brazo estirado 1 segundo */
+    var f=camFalta(r);if(f){S.listo=0;S.lado=null;est(f);return;}
+    if(!S.listo){S.listo=t;S.lado=r.lado;est("Quédate así…");return;}
+    if(t-S.listo<1000)return;
+    S.base={x:r.x,y:r.y,torso:r.torso};S.ini=t;S.ult=t;S.cq=0;$("num").textContent="0";est("Listo, empieza");di("Listo, empieza");return;}
+  if(!r){if(!S.fuera)S.fuera=t;if(t-S.fuera>1500){est("No veo tu brazo completo");if(S.C.reps.length&&t-S.fuera>4000)termina();}return;}
+  /* te moviste de lugar (vas por el celular o dejaste la barra): se cierra la serie para no contar de más */
+  if(Math.hypot(r.x-S.base.x,r.y-S.base.y)>S.base.torso*0.6){if(!S.fuera)S.fuera=t;if(t-S.fuera>400){if(S.C.reps.length)termina();else{limpia();est("Te moviste. Colócate otra vez");}}return;}
+  S.fuera=0;
+  if(camPaso(S.C,t,r.ang)){S.ult=t;var n=S.C.reps.length;$("num").textContent=n;di(String(n));}
+  est(S.C.reps.length?"Contando":"Listo, empieza");
+  if(S.C.reps.length&&t-S.ult>12000)termina();}
+function dibuja(P,r){var v=$("v"),c=$("c"),x=c.getContext("2d");if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight;}
+  x.clearRect(0,0,c.width,c.height);if(!r||!P)return;var l=(r.lado==="i"?[11,13,15]:[12,14,16]).map(function(i){return [P[i].x*c.width,P[i].y*c.height];});
+  x.lineCap=x.lineJoin="round";x.lineWidth=Math.max(5,c.width/90);x.strokeStyle=S.base?"#3DDC97":"#FFFFFF";x.beginPath();l.forEach(function(p,i){x[i?"lineTo":"moveTo"](p[0],p[1]);});x.stroke();
+  x.fillStyle="#6B93FF";l.forEach(function(p){x.beginPath();x.arc(p[0],p[1],x.lineWidth*1.1,0,7);x.fill();});}
+/* ----- resultado ----- */
+function termina(){if(!S.on)return;var R=camResumen(S.C),seg=S.base?(S.seg-S.ini)/1000:0,fps=seg>1?S.cq/seg:0;para();
+  if(!S.base){ini();return;}
+  S.R=R;if(R.n)di("Serie terminada. "+R.n);
+  var h='<a class="back" href="../">‹ Regresar</a><h1>Tu serie</h1><section class="caja"><div class="fila"><span class="tot">'+R.n+'</span><span>'+(R.n===1?'rep contada':'reps contadas')+'</span></div>';
+  if(R.n>=3){var q={};R.cortas.forEach(function(c){q[c.i]=1;});
+    h+='<ol class="reps" aria-label="Recorrido de cada rep">'+R.reps.map(function(r,i){return '<li'+(q[i+1]?' class="c" aria-label="Rep '+(i+1)+', más corta"':'')+'>'+(i+1)+'</li>';}).join("")+'</ol>';
+    h+='<p>'+(R.cortas.length?'Más cortas que tus mejores: '+R.cortas.map(function(c){return 'la '+c.i+' ('+(c.q==="abajo"?'no bajaste igual':c.q==="arriba"?'no subiste igual':'ni subiste ni bajaste igual')+')';}).join(", ")+'.':'Todas con un recorrido parecido.')+'</p>';}
+  if(R.n&&!R.estira)h+='<p>Parece que no estiras el brazo abajo. Prueba bajar más, sin soltar el control.</p>';
+  if(fps&&fps<10)h+='<p class="nota mal">El celular analizó muy pocos cuadros por segundo ('+Math.round(fps)+'); puede haber fallado.</p>';
+  h+='</section><form class="caja" id="real"><label for="nr"><b>¿Cuántas hiciste de verdad?</b></label><div class="fila"><input id="nr" type="number" inputmode="numeric" min="0" max="199" step="1" required><button type="submit" class="btn">Guardar</button></div><p class="nota">Sirve para medir qué tan bien cuenta. No cambia tu entreno.</p></form>'+
+    '<div class="fila"><button type="button" class="btn sec" data-a="otra">Otra serie</button></div>';
+  $("res").innerHTML=h;ve("res");}
+document.addEventListener("submit",function(e){if(e.target.id!=="real")return;e.preventDefault();var n=parseInt($("nr").value,10);if(!(n>=0&&n<200))return;
+  var L=log();L.push({t:Date.now(),c:S.R.n,r:n});pon(LOG,JSON.stringify(camSan(L)));
+  e.target.outerHTML='<section class="caja" role="status">'+confHTML()+'</section>';});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;
+  if(b.dataset.a==="otra"){abre();return;}
+  if(b.dataset.a==="copia"){var c=camConf(log()),t="Cámara de técnica: "+c.ex+" de "+c.n+" series exactas. Contó/hice: "+log().map(function(x){return x.c+"/"+x.r;}).join(", ");
+    navigator.clipboard.writeText(t).then(function(){b.textContent="Copiado";},function(){b.textContent="No se pudo copiar";});}});
+$("abre").addEventListener("click",abre);$("fin").addEventListener("click",termina);
+$("gira").addEventListener("click",function(){S.cara=S.cara==="user"?"environment":"user";limpia();est("Abriendo la cámara…");prende().catch(function(){para();ini("No se pudo abrir esa cámara.");});});
+$("voz").addEventListener("click",function(){pon("pvmui:voz",vozOn()?"0":"1");vozTx();});
+/* si sales de la pantalla se apaga la cámara */
+document.addEventListener("visibilitychange",function(){if(document.hidden&&S.on){if(S.C.reps.length)termina();else{para();ini();}}});
+window.addEventListener("pagehide",para);
+ini();

@@ -27,6 +27,14 @@ if(m){const csp={};m[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{
   ok(scripts.every(s=>!/\ssrc=/.test(s[0])),'no se cargan scripts de fuera');}
 ok(/<meta name="referrer" content="no-referrer">/.test(html),'falta referrer no-referrer');
 
+// 1b. cámara de técnica (camara/): solo habla con este mismo sitio, así el video no puede salir; sin eval de JS
+const cam=rd('camara/index.html'),mc=/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(cam);ok(mc,'camara/index.html sin CSP');
+if(mc){const c={};mc[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{const p=d.split(/\s+/);c[p[0]]=p.slice(1).join(' ');});
+  ok(c['default-src']==="'none'"&&c['connect-src']==="'self'"&&c['img-src']==="'self'"&&c['frame-src']==="'none'"&&c['form-action']==="'none'",'camara: la CSP deja hablar con otro sitio');
+  ok(/^'self' 'wasm-unsafe-eval' 'sha256-[A-Za-z0-9+/=]+'$/.test(c['script-src']||''),'camara: script-src');}
+ok(!/MediaRecorder|toDataURL|toBlob|captureStream|sendBeacon/.test(rd('src/camara/camara.js')),'camara: no debe grabar ni exportar video');
+ok(!/odml\.pa\.googleapis|play\.googleapis/.test(rd('camara/ia/0.10.35/vision_bundle.mjs')),'camara: la librería manda estadísticas a Google');
+
 // 2. código peligroso
 const SRC=fs.readdirSync(path.join(R,'src')).filter(f=>/\.js$/.test(f)).map(f=>['src/'+f,rd('src/'+f)]);
 SRC.forEach(([f,s])=>{ok(!/\beval\s*\(|new\s+Function\s*\(|document\.write\s*\(/.test(s),f+': eval/new Function/document.write');

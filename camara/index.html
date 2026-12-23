@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!--pv-camara-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-KknYeyKN8P+teCbjgTNbzEU/pvXAfwBdOLNHHKg4n70='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0E1113">
+<link rel="icon" href="../icons/icon-192.png">
+<title>Cámara de técnica</title>
+<style>:root{--bg:#0E1113;--sf:#171C20;--ln:#343D45;--fg:#ECEFF1;--mu:#9AA4AC;--ac:#6B93FF;--pri:#3A66E8;--ok:#3DDC97;--wa:#FF8A65;color-scheme:dark}
+:root[data-theme="light"]{--bg:#EEF1F3;--sf:#fff;--ln:#C5CDD3;--fg:#12171B;--mu:#55606A;--ac:#2C5BE0;--pri:#2C5BE0;--ok:#08805A;--wa:#C2410C;color-scheme:light}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#EEF1F3;--sf:#fff;--ln:#C5CDD3;--fg:#12171B;--mu:#55606A;--ac:#2C5BE0;--pri:#2C5BE0;--ok:#08805A;--wa:#C2410C;color-scheme:light}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;touch-action:manipulation;-webkit-text-size-adjust:100%}
+#ini,#res{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 28px);display:grid;gap:16px}
+h1{font-size:26px;line-height:1.2;margin:0}h2{font-size:17px;margin:0}p{margin:0}a{color:var(--ac)}
+.back{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center;justify-self:start}
+.sub,.nota{color:var(--mu)}.nota{font-size:14px}.nota.mal{color:var(--wa)}
+.pasos{margin:0;padding-left:22px;display:grid;gap:10px}
+.btn{font-weight:600;font-size:16px;line-height:1.2;font-family:inherit;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid transparent;background:var(--pri);color:#fff;cursor:pointer}
+.btn.sec{background:var(--sf);color:var(--fg);border-color:var(--ln)}.btn:disabled{opacity:.5}
+.btn:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.caja{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:14px 16px;display:grid;gap:10px}
+details.caja{display:block}details p{margin-top:10px;color:var(--mu);font-size:15px}summary{font-weight:600;min-height:28px;cursor:pointer}
+.fila{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.tot{font-size:64px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.reps{display:flex;gap:6px;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.reps li{min-width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:600;border:1px solid var(--ok);color:var(--ok)}
+.reps li.c{border-style:dashed;border-color:var(--wa);color:var(--wa)}
+input[type=number]{font-weight:600;font-size:20px;line-height:1;font-family:inherit;width:92px;height:48px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--fg);text-align:center}
+#cam{position:fixed;inset:0;background:#000;color:#fff;overflow:hidden}
+#marco{position:absolute;inset:0}#marco video,#marco canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#marco.esp video,#marco.esp canvas{transform:scaleX(-1)}
+#arriba{position:absolute;left:0;right:0;top:0;padding:calc(env(safe-area-inset-top) + 14px) 16px 14px;text-align:center}
+#est{display:inline-block;background:rgba(0,0,0,.72);border-radius:12px;padding:10px 16px;font-weight:600;font-size:22px;line-height:1.25}
+#num{position:absolute;right:16px;bottom:calc(env(safe-area-inset-bottom) + 84px);font-size:min(44vw,240px);line-height:.85;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 2px 18px rgba(0,0,0,.9)}
+#abajo{position:absolute;left:0;right:0;bottom:0;padding:12px 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:8px;justify-content:center;background:rgba(0,0,0,.55)}
+#abajo .btn{padding:0 14px}#abajo .sec{background:rgba(23,28,32,.9);color:#fff;border-color:#4b565f}
+</style>
+</head>
+<body>
+<main id="ini">
+  <a class="back" href="../">‹ Regresar</a>
+  <h1>Cámara de técnica</h1>
+  <p class="sub">Prueba con un ejercicio: curl de pie, con barra o mancuernas. Cuenta tus reps y te dice cuáles quedaron más cortas.</p>
+  <ol class="pasos">
+    <li><b>Apoya el celular</b> parado, a la altura de tu cintura o pecho y a unos 2 metros.</li>
+    <li><b>Ponte de lado</b>, con el brazo que se ve libre. Que salgas de la cabeza a la cadera.</li>
+    <li><b>Estira el brazo.</b> Cuando diga «Listo», empieza.</li>
+  </ol>
+  <button type="button" class="btn" id="abre">Abrir cámara</button>
+  <p class="nota" id="aviso" role="status">La primera vez baja unos 20 MB. Después funciona sin internet.</p>
+  <section class="caja" id="conf"></section>
+  <details class="caja"><summary>Qué puede fallar</summary>
+    <p>El video se analiza en tu celular. No se graba ni se sube a ningún lado.</p>
+    <p>Se equivoca si hay poca luz, si algo tapa tu brazo, si pasa gente detrás o si no estás de lado.</p>
+    <p>El ángulo del codo trae un error de unos 10° aun con buena vista (<a href="https://www.research-collection.ethz.ch/items/62b944dd-2f46-401c-acdc-b9d98ee4d441" target="_blank" rel="noopener">estudio de la ETH de Zúrich</a>). Por eso solo marca diferencias grandes, no grados.</p>
+    <p>Contar bien depende de dónde pongas el celular: en otro estudio, con sentadillas, fue de 0 a 95 % de aciertos según el lugar (<a href="https://mhealth.jmir.org/2026/1/e82412/PDF" target="_blank" rel="noopener">JMIR 2026</a>).</p>
+    <p>No ve tu espalda, tus muñecas ni si te duele algo. No sustituye a un entrenador.</p>
+  </details>
+</main>
+<main id="cam" hidden>
+  <div id="marco"><video id="v" playsinline muted autoplay></video><canvas id="c"></canvas></div>
+  <div id="arriba"><span id="est" role="status" aria-live="polite">Abriendo la cámara…</span></div>
+  <div id="num" aria-hidden="true"></div>
+  <div id="abajo"><button type="button" class="btn sec" id="gira">Cambiar cámara</button><button type="button" class="btn sec" id="voz"></button><button type="button" class="btn" id="fin">Terminar</button></div>
+</main>
+<main id="res" hidden></main>
+<script type="module">/* ===== cámara de técnica, etapa 1 (23 dic 2026, pedido de Marcos): cuentas puras, sin cámara ni pantalla. Prueba: tests/camara.test.js
+   Entran los 33 puntos del cuerpo que da MediaPipe Pose (BlazePose) y sale el ángulo del codo, las reps y el recorrido.
+   Ángulo del codo: 180 = brazo estirado; baja al doblarlo. Se mide en el plano de la imagen, por eso hay que grabar de lado.
+   Qué tan exacto es (y por qué no se enseña como dato exacto):
+   - Codo con BlazePose contra laboratorio: error medio 10.5° en la mejor vista (el movimiento de lado a la cámara) y peor en otras;
+     se queda corto cuando el codo se dobla mucho (ETH Zürich, research-collection 62b944dd-2f46-401c-acdc-b9d98ee4d441).
+   - Contar reps depende mucho de dónde va el celular: sentadilla de 0 a 95.5 % de aciertos según ángulo y distancia (JMIR mHealth 2026, e82412).
+   Los umbrales de abajo son decisión de diseño, no salen de un estudio: AMP y CORTA son más grandes que ese error de 10°. ===== */
+var CAM_AMP=40,    /* grados que se tiene que mover el codo, de ida y de vuelta, para que sea una rep */
+  CAM_CORTA=25,    /* grados menos que tus mejores reps de la serie para llamarla "más corta" */
+  CAM_ESTIRA=140,  /* abajo, por debajo de esto el brazo no quedó estirado (40° de margen, por el error de la medición) */
+  CAM_VIS=0.5,     /* confianza mínima de hombro, codo y muñeca */
+  CAM_MINT=500;    /* ms: una rep más rápida que esto es un brinco de la medición */
+function camAng(a,b,c,asp){ /* ángulo en b; x va de 0 a 1 igual que y, por eso se corrige con ancho/alto del video */
+  var ax=(a.x-b.x)*asp,ay=a.y-b.y,cx=(c.x-b.x)*asp,cy=c.y-b.y,m=Math.hypot(ax,ay)*Math.hypot(cx,cy);
+  if(!m)return null;return Math.acos(Math.max(-1,Math.min(1,(ax*cx+ay*cy)/m)))*180/Math.PI;}
+function camMed(l){if(!l.length)return null;var s=l.slice().sort(function(a,b){return a-b;}),m=s.length>>1;return s.length%2?s[m]:(s[m-1]+s[m])/2;}
+/* un cuadro → {lado,ang,vis,x,y,torso,ancho} o null si no se ve el brazo. lado fijo = "i"/"d"; sin él, el brazo que mejor se ve */
+function camLee(P,asp,lado){if(!P||P.length<25)return null;
+  function v(p){return p&&isFinite(p.x)&&isFinite(p.y)?(p.visibility==null?1:p.visibility):0;}
+  var L={i:[11,13,15,23],d:[12,14,16,24]};
+  function vis(k){return Math.min(v(P[L[k][0]]),v(P[L[k][1]]),v(P[L[k][2]]));}
+  var k=lado||(vis("i")>=vis("d")?"i":"d"),vk=vis(k);if(vk<CAM_VIS)return null;
+  var h=P[L[k][0]],c=P[L[k][1]],m=P[L[k][2]],q=P[L[k][3]],ang=camAng(h,c,m,asp);if(ang==null)return null;
+  var torso=v(q)>=CAM_VIS?Math.hypot((h.x-q.x)*asp,h.y-q.y):null;
+  return {lado:k,ang:ang,vis:vk,x:h.x*asp,y:h.y,torso:torso,ancho:torso?Math.abs(P[11].x-P[12].x)*asp/torso:null};}
+/* qué le falta para empezar; "" = listo. De frente los hombros se ven casi tan anchos como largo es el torso */
+function camFalta(r){if(!r)return "No veo tu brazo completo";if(!r.torso)return "Aléjate: tengo que verte de la cabeza a la cadera";
+  if(r.torso<0.15)return "Acércate un poco";if(r.ancho>0.55)return "Ponte de lado a la cámara";if(r.ang<130)return "Estira el brazo para empezar";return "";}
+/* contador: busca subidas y bajadas del ángulo de más de CAM_AMP grados; lo que tiembla menos que eso no cuenta */
+function camCont(){return {f:"abajo",max:null,min:null,t0:0,ult:[],reps:[]};}
+function camPaso(C,t,ang){ /* regresa true si acaba de completarse una rep */
+  C.ult.push(ang);if(C.ult.length>3)C.ult.shift();var a=camMed(C.ult),u=C.reps[C.reps.length-1];
+  if(C.max==null){C.max=a;C.t0=t;return false;}
+  if(C.f==="abajo"){if(a>=C.max){C.max=a;C.t0=t;}if(u&&u.fin==null)u.baja=C.max;
+    if(a<C.max-CAM_AMP){if(u)u.fin=1;C.f="arriba";C.min=a;C.de=C.max;}return false;}
+  if(a<C.min){C.min=a;}
+  if(a>C.min+CAM_AMP){C.f="abajo";C.max=a;var ok=t-C.t0>=CAM_MINT;if(ok)C.reps.push({t:t,de:C.de,sube:C.min,baja:a,fin:null});C.t0=t;return ok;}
+  return false;}
+/* resumen de la serie. Una rep se compara con tus mejores de esa misma serie, no contra un ángulo ideal */
+function camResumen(C){var R=C.reps.map(function(r){return {sube:Math.round(r.sube),baja:Math.round(r.baja)};}),n=R.length;
+  if(!n)return {n:0,cortas:[],estira:true,reps:R};
+  function top(l){return camMed(l.slice(0,Math.min(3,l.length)));}
+  var ms=top(R.map(function(r){return r.sube;}).sort(function(a,b){return a-b;})),mb=top(R.map(function(r){return r.baja;}).sort(function(a,b){return b-a;}));
+  var cortas=[];R.forEach(function(r,i){var ar=r.sube-ms>=CAM_CORTA,ab=mb-r.baja>=CAM_CORTA;if(ar||ab)cortas.push({i:i+1,q:ar&&ab?"los dos":ar?"arriba":"abajo"});});
+  return {n:n,cortas:cortas,estira:camMed(R.map(function(r){return r.baja;}))>=CAM_ESTIRA,reps:R};}
+/* qué tan confiable va: L = [{c: contó la cámara, r: hiciste}] */
+var CAM_META=10;   /* series para decidir; pasa con 8 de 10 exactas y ninguna fallada por más de 1 */
+function camConf(L){var n=L.length,ex=0,peor=0;L.forEach(function(x){var d=Math.abs(x.c-x.r);if(!d)ex++;if(d>peor)peor=d;});
+  return {n:n,ex:ex,peor:peor,pasa:n<CAM_META?null:ex/n>=0.8&&peor<=1};}
+function camSan(L){return (Array.isArray(L)?L:[]).filter(function(x){return x&&[x.t,x.c,x.r].every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0;})&&x.c<200&&x.r<200;}).slice(-100);}
+
+
+/* ===== cámara de técnica, etapa 1: pantalla. Vive en su propia página (camara/) para no pesarle a la app: no se descarga nada
+   hasta tocar "Abrir cámara". El programa de visión (MediaPipe Pose 0.10.35, Apache-2.0) y su modelo están en camara/ia/ del repo.
+   Privacidad: el video nunca se graba ni sale; la CSP de esta página solo deja hablar con este mismo sitio. Se fijó la 0.10.35
+   porque desde la 1.0 la librería manda estadísticas de uso a Google. En localStorage solo queda cuántas contó y cuántas hiciste. */
+var IA="./ia/0.10.35/",LOG="pvmcam:log",$=function(i){return document.getElementById(i);};
+var S={lm:null,cam:null,cara:"user",on:false,lado:null,C:null,base:null,listo:0,t:-1,ult:0,vista:0,lock:null,seg:0,cq:0};
+function lee(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function pon(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function log(){try{return camSan(JSON.parse(lee(LOG)||"[]"));}catch(e){return [];}}
+try{var th=lee("pvm:theme");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}
+function vozOn(){return typeof speechSynthesis!=="undefined"&&lee("pvmui:voz")!=="0";}
+function di(t){if(!vozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-MX";u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}
+function est(t){if($("est").textContent!==t)$("est").textContent=t;}
+function ve(k){["ini","cam","res"].forEach(function(x){$(x).hidden=x!==k;});window.scrollTo(0,0);}
+function vozTx(){$("voz").textContent=vozOn()?"Voz: sí":"Voz: no";$("voz").hidden=typeof speechSynthesis==="undefined";}
+function confHTML(){var c=camConf(log());
+  if(!c.n)return '<h2>¿Es confiable?</h2><p class="sub">Todavía no se sabe. Haz '+CAM_META+' series y anota cuántas reps hiciste de verdad; con eso se decide si seguimos.</p>';
+  return '<h2>¿Es confiable?</h2><p>Contó exacto en <b>'+c.ex+' de '+c.n+'</b> '+(c.n===1?'serie':'series')+'. '+(c.peor?'Su peor error: '+c.peor+(c.peor===1?' rep.':' reps.'):'Sin errores.')+'</p>'+
+    '<p class="sub">'+(c.pasa==null?'Faltan '+(CAM_META-c.n)+' para decidir.':c.pasa?'Pasó la prueba: 8 de cada 10 exactas y ningún error mayor de 1 rep.':'No pasó la prueba: necesita 8 de cada 10 exactas y ningún error mayor de 1 rep.')+'</p>'+
+    '<div class="fila"><button type="button" class="btn sec" data-a="copia">Copiar resultados</button></div>';}
+function ini(m){ve("ini");$("conf").innerHTML=confHTML();if(m){$("aviso").textContent=m;$("aviso").classList.add("mal");}}
+/* ----- cámara ----- */
+function para(){S.on=false;S.vista++;if(S.cam){S.cam.getTracks().forEach(function(t){t.stop();});S.cam=null;}$("v").srcObject=null;if(S.lock){S.lock.release().catch(function(){});S.lock=null;}}
+function despierta(){try{if(navigator.wakeLock&&!S.lock&&S.on)navigator.wakeLock.request("screen").then(function(l){if(!S.on){l.release();return;}S.lock=l;l.addEventListener("release",function(){S.lock=null;});},function(){});}catch(e){}}
+function prende(){var n=++S.vista;if(S.cam)S.cam.getTracks().forEach(function(t){t.stop();});S.cam=null;
+  return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:S.cara,width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}}).then(function(m){
+    if(n!==S.vista){m.getTracks().forEach(function(t){t.stop();});return false;}
+    S.cam=m;$("v").srcObject=m;$("marco").classList.toggle("esp",S.cara==="user");return $("v").play().then(function(){return true;});});}
+function limpia(){S.C=camCont();S.lado=null;S.base=null;S.listo=0;S.ult=0;S.fuera=0;$("num").textContent="";}
+/* ----- visión: tarjeta gráfica y, si no se puede, procesador ----- */
+function crea(L,d){return L.PoseLandmarker.createFromOptions({wasmLoaderPath:IA+"vision_wasm_internal.js",wasmBinaryPath:IA+"vision_wasm_internal.wasm"},
+  {baseOptions:{modelAssetPath:IA+"pose_full.task",delegate:d},runningMode:"VIDEO",numPoses:1});}
+function carga(d){if(S.lm&&!d)return Promise.resolve();
+  return import("./ia/0.10.35/vision_bundle.mjs").then(function(L){if(d)return crea(L,d);return crea(L,"GPU").catch(function(){return crea(L,"CPU");});}).then(function(l){if(S.lm)try{S.lm.close();}catch(e){}S.lm=l;S.cpu=d==="CPU";S.err=0;});}
+function abre(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){ini("Este navegador no deja usar la cámara.");return;}
+  $("aviso").classList.remove("mal");di(" ");ve("cam");vozTx();limpia();S.on=true;est("Abriendo la cámara…");despierta();
+  prende().then(function(ok){if(!ok)return;var v=S.vista;est("Preparando…");
+    return carga().then(function(){if(S.on&&S.cam)cuadro();},function(){if(!S.on)return;para();ini("No se pudo bajar la parte que analiza el video. Revisa tu internet e intenta otra vez.");});
+  }).catch(function(e){para();ini(e&&e.name==="NotAllowedError"?"Falta el permiso de la cámara. En el iPhone: Ajustes › Apps › Safari › Cámara › Permitir.":"No se pudo abrir la cámara. Cierra otras apps que la usen e intenta otra vez.");});}
+function cuadro(){if(!S.on)return;var v=$("v");
+  if(v.readyState>=2&&v.videoWidth&&v.currentTime!==S.t){S.t=v.currentTime;
+    var ms=Math.max(S.seg+1,Math.round(performance.now()));S.seg=ms;
+    try{var r=S.lm.detectForVideo(v,ms);S.err=0;S.cq++;mira(r.landmarks&&r.landmarks[0],v.videoWidth/v.videoHeight,ms);}
+    catch(e){if(++S.err>5){if(S.cpu){para();ini("El análisis falló en este celular. Cuéntale a Claude qué modelo es.");return;}
+      est("Preparando…");carga("CPU").then(cuadro,function(){para();ini("El análisis falló en este celular. Cuéntale a Claude qué modelo es.");});return;}}}
+  requestAnimationFrame(cuadro);}
+function mira(P,asp,t){var r=camLee(P,asp,S.lado);dibuja(P,r);
+  if(!S.base){ /* espera a que estés de lado, completo y con el brazo estirado 1 segundo */
+    var f=camFalta(r);if(f){S.listo=0;S.lado=null;est(f);return;}
+    if(!S.listo){S.listo=t;S.lado=r.lado;est("Quédate así…");return;}
+    if(t-S.listo<1000)return;
+    S.base={x:r.x,y:r.y,torso:r.torso};S.ini=t;S.ult=t;S.cq=0;$("num").textContent="0";est("Listo, empieza");di("Listo, empieza");return;}
+  if(!r){if(!S.fuera)S.fuera=t;if(t-S.fuera>1500){est("No veo tu brazo completo");if(S.C.reps.length&&t-S.fuera>4000)termina();}return;}
+  /* te moviste de lugar (vas por el celular o dejaste la barra): se cierra la serie para no contar de más */
+  if(Math.hypot(r.x-S.base.x,r.y-S.base.y)>S.base.torso*0.6){if(!S.fuera)S.fuera=t;if(t-S.fuera>400){if(S.C.reps.length)termina();else{limpia();est("Te moviste. Colócate otra vez");}}return;}
+  S.fuera=0;
+  if(camPaso(S.C,t,r.ang)){S.ult=t;var n=S.C.reps.length;$("num").textContent=n;di(String(n));}
+  est(S.C.reps.length?"Contando":"Listo, empieza");
+  if(S.C.reps.length&&t-S.ult>12000)termina();}
+function dibuja(P,r){var v=$("v"),c=$("c"),x=c.getContext("2d");if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight;}
+  x.clearRect(0,0,c.width,c.height);if(!r||!P)return;var l=(r.lado==="i"?[11,13,15]:[12,14,16]).map(function(i){return [P[i].x*c.width,P[i].y*c.height];});
+  x.lineCap=x.lineJoin="round";x.lineWidth=Math.max(5,c.width/90);x.strokeStyle=S.base?"#3DDC97":"#FFFFFF";x.beginPath();l.forEach(function(p,i){x[i?"lineTo":"moveTo"](p[0],p[1]);});x.stroke();
+  x.fillStyle="#6B93FF";l.forEach(function(p){x.beginPath();x.arc(p[0],p[1],x.lineWidth*1.1,0,7);x.fill();});}
+/* ----- resultado ----- */
+function termina(){if(!S.on)return;var R=camResumen(S.C),seg=S.base?(S.seg-S.ini)/1000:0,fps=seg>1?S.cq/seg:0;para();
+  if(!S.base){ini();return;}
+  S.R=R;if(R.n)di("Serie terminada. "+R.n);
+  var h='<a class="back" href="../">‹ Regresar</a><h1>Tu serie</h1><section class="caja"><div class="fila"><span class="tot">'+R.n+'</span><span>'+(R.n===1?'rep contada':'reps contadas')+'</span></div>';
+  if(R.n>=3){var q={};R.cortas.forEach(function(c){q[c.i]=1;});
+    h+='<ol class="reps" aria-label="Recorrido de cada rep">'+R.reps.map(function(r,i){return '<li'+(q[i+1]?' class="c" aria-label="Rep '+(i+1)+', más corta"':'')+'>'+(i+1)+'</li>';}).join("")+'</ol>';
+    h+='<p>'+(R.cortas.length?'Más cortas que tus mejores: '+R.cortas.map(function(c){return 'la '+c.i+' ('+(c.q==="abajo"?'no bajaste igual':c.q==="arriba"?'no subiste igual':'ni subiste ni bajaste igual')+')';}).join(", ")+'.':'Todas con un recorrido parecido.')+'</p>';}
+  if(R.n&&!R.estira)h+='<p>Parece que no estiras el brazo abajo. Prueba bajar más, sin soltar el control.</p>';
+  if(fps&&fps<10)h+='<p class="nota mal">El celular analizó muy pocos cuadros por segundo ('+Math.round(fps)+'); puede haber fallado.</p>';
+  h+='</section><form class="caja" id="real"><label for="nr"><b>¿Cuántas hiciste de verdad?</b></label><div class="fila"><input id="nr" type="number" inputmode="numeric" min="0" max="199" step="1" required><button type="submit" class="btn">Guardar</button></div><p class="nota">Sirve para medir qué tan bien cuenta. No cambia tu entreno.</p></form>'+
+    '<div class="fila"><button type="button" class="btn sec" data-a="otra">Otra serie</button></div>';
+  $("res").innerHTML=h;ve("res");}
+document.addEventListener("submit",function(e){if(e.target.id!=="real")return;e.preventDefault();var n=parseInt($("nr").value,10);if(!(n>=0&&n<200))return;
+  var L=log();L.push({t:Date.now(),c:S.R.n,r:n});pon(LOG,JSON.stringify(camSan(L)));
+  e.target.outerHTML='<section class="caja" role="status">'+confHTML()+'</section>';});
+document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;
+  if(b.dataset.a==="otra"){abre();return;}
+  if(b.dataset.a==="copia"){var c=camConf(log()),t="Cámara de técnica: "+c.ex+" de "+c.n+" series exactas. Contó/hice: "+log().map(function(x){return x.c+"/"+x.r;}).join(", ");
+    navigator.clipboard.writeText(t).then(function(){b.textContent="Copiado";},function(){b.textContent="No se pudo copiar";});}});
+$("abre").addEventListener("click",abre);$("fin").addEventListener("click",termina);
+$("gira").addEventListener("click",function(){S.cara=S.cara==="user"?"environment":"user";limpia();est("Abriendo la cámara…");prende().catch(function(){para();ini("No se pudo abrir esa cámara.");});});
+$("voz").addEventListener("click",function(){pon("pvmui:voz",vozOn()?"0":"1");vozTx();});
+/* si sales de la pantalla se apaga la cámara */
+document.addEventListener("visibilitychange",function(){if(document.hidden&&S.on){if(S.C.reps.length)termina();else{para();ini();}}});
+window.addEventListener("pagehide",para);
+ini();
+</script>
+</body>
+</html>
