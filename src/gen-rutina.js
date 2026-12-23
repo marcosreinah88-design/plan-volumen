@@ -12,7 +12,7 @@
    - Reps: las de la biblioteca (básicos 6–10, aislados 10–20). Descanso 2–3 min en básicos, 90 s en aislados (Schoenfeld 2016, descansos;
      Singer 2024, metaanálisis: más de 60 s ayuda un poco al músculo, sin ventaja clara pasando ~90 s).
    - Esfuerzo: lo dice la app cada semana (RIRP). Hasta el 22 dic 2026 cada ejercicio traía además "1–2 reps del fallo" (Refalo 2024, J Sports Sci,
-     metaanálisis: llegar al fallo no da más músculo que quedarse cerca; cansa más); se quitó porque se contradecía con lo de la semana (decidido por Marcos).
+     ensayo con 18 personas: llegar al fallo no dio más músculo que quedarse a 1–2 reps; cansa más); se quitó porque se contradecía con lo de la semana (decidido por Marcos).
    - Filtros duros: solo equipo que tiene, nivel (quien nunca ha entrenado o lleva menos de 1 año no recibe ejercicios de nivel 2),
      sin ejercicios que carguen una zona con molestia y sin los que no quiere. Si un músculo se queda sin opción, va en `faltan`
      y la app manda a un profesional (no lo inventa).

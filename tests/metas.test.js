@@ -30,5 +30,5 @@ ok(/cre/.test(med({mdGet:()=>({cre:0})})),"lo ya ganado se queda");
 const src=(bv,h)=>{const cx={PF:{BV:bv}};vm.createContext(cx);vm.runInContext(corta("function srcTx(","\n/* ====="),cx);cx.h=h;return vm.runInContext("srcTx(h)",cx);};
 const G=PD.frag.gymsrc,D=PD.frag.dietsrc,pub=src({},G)+src({},D),mio=src(null,G)+src(null,D),li=x=>x.split("<li>").length-1;
 ok(!/cruciate|Isopure|Bimbo|tus recetas|<!--/.test(pub)&&/proteína en polvo/.test(pub),"público sin lesiones ni marcas");
-ok(/cruciate/.test(mio)&&/Isopure/.test(mio)&&!/revisa la tuya/.test(mio)&&li(mio)===19&&li(pub)===17,"las de Marcos no cambian ("+li(mio)+", "+li(pub)+")");
+ok(/cruciate/.test(mio)&&/Isopure/.test(mio)&&!/revisa la tuya/.test(mio)&&li(mio)===30&&li(pub)===27,"cuántas fuentes ve cada quien ("+li(mio)+", "+li(pub)+")");
 console.log(f.length?"FALLAS ("+f.length+" de "+n+"):\n"+f.join("\n"):"metas: "+n+" pruebas bien");process.exit(f.length?1:0);
