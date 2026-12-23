@@ -127,7 +127,7 @@ function cchCalc(){var ref=cchRef(),mon=mondayOf(ref),nx=addD(ref,1),ri=iso(ref)
     if(!bn.pre&&bn.wk===5)I.push({ic:"luna",t:(ddiff(nx,TODAY)<=0?"Esta":"La próxima")+" es semana ligera",p:"Mismo peso, menos esfuerzo: no llegues al límite. En fuerza no se cambia nada.",q:"Un grupo de expertos recomienda bajar el ritmo unos 7 días cada 4 a 6 semanas para quitar cansancio.",l:"Es opinión de expertos: todavía no se sabe si hace falta.",f:["bell"]});
     /* un ejercicio por semana: con el de esta revisión ya contestado, el siguiente espera */
     else if(!per&&!Object.keys(E).some(function(k){var x=E[k];return x.t==="c"&&!x.del&&x.d>=ri;})){var c2=null,GG=GDat(TODAY),vis={},og=!!ogOn();
-      GK.forEach(function(k){(GG[k]?GG[k].ex:[]).forEach(function(e){var id=exId(e);if(vis[id]||e.bwx)return;vis[id]=1;
+      GK.forEach(function(k){(GG[k]?GG[k].ex:[]).forEach(function(e){var id=exId(e);if(vis[id]||esAs(e))return;vis[id]=1;
         var H=cchHist(id,ref,og),x=cchStall(H);if(!x||x.u.d<iso(addD(ref,-13)))return;var kc="c:"+id+":"+x.b.d,s0=swOf(id),zs=swZonas();
         /* lo que carga una zona que cuidas no se propone cambiar: eso lo decide quien te atiende */
         if((E[kc]&&!E[kc].del)||!s0||s0.z.some(function(q){return zs.indexOf(q)>=0;})||!swBtn(e,k))return;
