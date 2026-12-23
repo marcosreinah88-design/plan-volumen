@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-2C+ko+4BKQzNFiOBg4fQuqWaqF7m9br2Lo3HzHv1BVQ=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ekpkKCuwWl75Cxq5izGhK1gBo9RbigHMfLOyT4yZncM=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:ce234ce91b-->
+<!--pv-app--><!--pv-v:c250946eb6-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -8104,7 +8104,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.23-3b4d24";
+var APPV="2026.12.23-af69d3";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -14284,7 +14284,7 @@ $("pgtl").addEventListener("click",function(e){var b=e.target.closest("[data-ort
   if(!pgMore){pgMore=true;pgSegUI();renderProgreso();}var c=$(id);if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});});
 
 /* ===== cámara de técnica: qué se mide en cada ejercicio de la biblioteca (mismos id que EJX en src/biblioteca.js).
-   CAM_M, un movimiento: j articulaciones (camLee), alto: solo qué tan arriba está la cadera en la imagen (al subir a un banco la rodilla se dobla dos veces por rep), baja: suma qué tan alta está la cadera (de frente los ángulos casi no cambian), torso: suma qué tan acostado está, uno: de los dos lados, el más doblado (si no, el promedio), fin: la rep termina con la señal alta (1) o baja (-1), min: lo mínimo que se
+   CAM_M, un movimiento: j articulaciones (camLee), alto: solo qué tan arriba está la cadera en la imagen (al subir a un banco la rodilla se dobla dos veces por rep), baja: suma qué tan alta está la cadera (de frente los ángulos casi no cambian), torso: suma qué tan acostado está, emp: suma qué tan lejos están las manos de los hombros en vertical (press acostado y lagartijas), uno: de los dos lados, el más doblado (si no, el promedio), fin: la rep termina con la señal alta (1) o baja (-1), min: lo mínimo que se
    tiene que mover, a: punto que se queda en su lugar (11 hombro, 15 muñeca, 23 cadera, 27 tobillo),
    pz: es de pierna o abdomen (los brazos no importan), ve: qué tiene que verse, d: dónde va el celular, est: avisar si no estira el brazo,
    tx: qué decir de una rep corta [no llegó a la señal alta, a la baja]; sin él, subir y bajar. */
@@ -14293,8 +14293,8 @@ var CAM_M={
   curl:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,min:25,a:23,est:1,ve:"tu hombro, codo y muñeca",d:LADO},
   triceps:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,min:15,a:23,ve:"tu hombro, codo y muñeca",d:LADO},
   press:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:-1,min:25,a:23,ve:"tu hombro, codo y muñeca",d:DIAG},
-  banca:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,min:20,a:11,ve:"tu hombro, codo y muñeca",d:DIAG},
-  lagartija:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,min:20,a:15,ve:"tu hombro, codo y muñeca",d:DIAG},
+  banca:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,emp:1,min:12,a:11,ve:"tu hombro, codo y muñeca",d:DIAG},
+  lagartija:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,emp:1,min:12,a:15,ve:"tu hombro, codo y muñeca",d:DIAG},
   fondos:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,min:20,a:15,ve:"tu hombro, codo y muñeca",d:DIAG},
   dominada:{tx:["no estiraste igual","no jalaste igual"],j:["hombro"],fin:1,min:15,a:15,ve:"tu cadera, hombro, codo y muñeca",d:DIAG},
   jalon:{tx:["no estiraste igual","no jalaste igual"],j:["hombro"],fin:1,min:15,a:23,ve:"tu cadera, hombro, codo y muñeca",d:DIAG},
@@ -14353,16 +14353,18 @@ var CAM_G={
 /* un brazo o una pierna a la vez: se siguen los dos lados y cuenta el que trabaja */
 var CAM_UNI="remo-polea-sentado remo-maquina-palanca curl-concentrado curl-predicador-mancuerna curl-bayesiano martillo-cruzado ext-triceps-mancuerna-cabeza patada-triceps jalon-triceps-una-mano jalon-una-mano remo-polea-alta-una-mano remo-mancuerna-banco remo-mancuerna-apoyo remo-landmine remo-polea-baja-una-mano elevaciones-laterales-polea lateral-inclinado frontales-polea ext-cuadriceps-una curl-femoral-pie".split(" ");
 var CAM_X={pallof:{d:LADO},"rueda-barra":{a:27},"press-banca-neutro":{d:LADO},"aperturas-mancuernas":{d:DIAG},"aperturas-inclinado-mancuernas":{d:DIAG}};
+/* sentado o de pie las manos van al frente, no hacia arriba: solo el codo */
+"press-pecho-maquina press-inclinado-maquina press-declinado-maquina press-pecho-polea".split(" ").forEach(function(i){CAM_X[i]={emp:0,min:20};});
 var CHICO="Se mueve tan poco que la cámara no lo distingue de un temblor.",GIRO="Es un giro, y la cámara no mide bien los giros.",QUIETO="No tiene reps: es aguantar.";
 var CAM_NO={"curl-muneca":CHICO,"curl-muneca-barra":CHICO,"curl-muneca-inverso-barra":CHICO,"curl-muneca-polea":CHICO,"talones-pie":CHICO,"talones-sentado":CHICO,"talones-mancuerna":CHICO,"talones-prensa":CHICO,"talones-smith":CHICO,"talones-sentado-mancuerna":CHICO,
   "encogimientos-barra":CHICO,"encogimientos-mancuernas":CHICO,"encogimientos-polea":CHICO,"encogimientos-maquina":CHICO,crunch:CHICO,"crunch-maquina":CHICO,"patada-gluteo-polea":CHICO,"rotacion-externa-polea":GIRO,"lenador-polea":GIRO,"giro-ruso":GIRO,"bicho-muerto":"Brazos y piernas se mueven cruzados y se confunde.",plancha:QUIETO,"plancha-lateral":QUIETO};
 /* con cuántas series en video se midió cada movimiento: [series, % exactas, % con error de 1 o menos] (23 dic 2026, ver CONTEXTO.md).
    El que no está aquí solo se revisó con las dos fotos del ejercicio: falta probarlo */
-var CAM_PR={curl:[59,92,95],triceps:[186,55,92],press:[60,93,100],banca:[53,60,79],lagartija:[174,74,90],dominada:[90,68,94],remo:[64,94,98],sube:[56,98,100],frontal:[119,76,92],sentadilla:[119,84,95],zancada:[170,82,91],situp:[153,56,89],bisagra:[18,72,94]};
+var CAM_PR={curl:[63,87,94],triceps:[234,52,92],press:[60,93,100],banca:[76,61,83],lagartija:[211,71,89],dominada:[127,69,94],remo:[64,94,98],sube:[56,98,100],frontal:[137,74,91],sentadilla:[145,83,94],zancada:[204,82,93],situp:[182,54,87],bisagra:[18,72,94]};
 /* movimiento de un ejercicio de la biblioteca, listo para camSerie; null si no se puede medir */
 /* Qué se revisa además de contar (camTec y camRep en contador.js): tr = grados que se puede mover el torso en una rep antes de avisar, inc = sentadilla
    más inclinada que las demás. Solo entra lo que un estudio respalda (regla de Marcos, 23 dic 2026; cuál respalda cada uno, en CONTEXTO.md). */
-var CAM_Q={curl:{tr:10},triceps:{tr:10},dominada:{tr:25},sentadilla:{inc:1}},
+var CAM_Q={curl:{tr:10},triceps:{tr:10},dominada:{tr:20},sentadilla:{inc:1}},
   CAM_QX={};
 /* la barra en la espalda tapa los hombros y en la hack el torso va recargado */
 "sentadilla-barra sentadilla-frontal sentadilla-smith sentadilla-cajon sentadilla-hack".split(" ").forEach(function(i){CAM_QX[i]=null;});
