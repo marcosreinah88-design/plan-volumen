@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!--pv-camara-->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-e80kWSBHmowcms4edBKEGGnz8EUVibg+J+7a1xKTTFU='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-JJ1iQ/kpqaIxi/V0hvY+MD6O4u36lQjitY7DVKVKKU0='; style-src 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
@@ -42,6 +42,7 @@ input[type=number]{font-weight:600;font-size:20px;line-height:1;font-family:inhe
 #abajo{position:absolute;left:0;right:0;bottom:0;padding:12px 12px calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:8px;justify-content:center;background:rgba(0,0,0,.55)}
 #abajo .btn{padding:0 14px}#abajo .sec{background:rgba(23,28,32,.9);color:#fff;border-color:#4b565f}
 .campo{display:grid;gap:6px;font-weight:600}select{font:inherit;font-weight:400;min-height:48px;width:100%;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--sf);color:var(--fg)}select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+#est.av{color:#FFC857;font-weight:800}
 </style>
 </head>
 <body>
@@ -49,6 +50,7 @@ input[type=number]{font-weight:600;font-size:20px;line-height:1;font-family:inhe
   <a class="back" href="../">‹ Regresar</a>
   <h1 id="tit">Cámara de técnica</h1>
   <p class="sub">Cuenta tus reps y te dice cuáles quedaron más cortas.</p>
+  <p class="sub" id="rev"></p>
   <label class="campo" for="ej">Ejercicio<select id="ej"></select></label>
   <ol class="pasos">
     <li><b>Apoya el celular.</b> <span id="p1"></span></li>
@@ -66,7 +68,8 @@ input[type=number]{font-weight:600;font-size:20px;line-height:1;font-family:inhe
     <p>No sirve para muñeca, talones, encogimientos, giros ni planchas: se mueve muy poco o no lo distingue.</p>
     <p>El ángulo del codo trae un error de unos 10° aun con buena vista (<a href="https://www.research-collection.ethz.ch/items/62b944dd-2f46-401c-acdc-b9d98ee4d441" target="_blank" rel="noopener">estudio de la ETH de Zúrich</a>). Por eso solo marca diferencias grandes, no grados.</p>
     <p>Contar bien depende de dónde pongas el celular: en otro estudio, con sentadillas, fue de 0 a 95 % de aciertos según el lugar (<a href="https://mhealth.jmir.org/2026/1/e82412/PDF" target="_blank" rel="noopener">JMIR 2026</a>).</p>
-    <p>No ve tu espalda, tus muñecas ni si te duele algo. No sustituye a un entrenador.</p>
+    <p>Los avisos de técnica se probaron con un modelo 3D que se mueve mal a propósito y con videos de internet. En los videos difíciles, 1 de cada 5 avisos fue falso, y los errores chicos se le van.</p>
+    <p>No ve si tu espalda se redondea, tus muñecas ni si te duele algo. No sustituye a un entrenador.</p>
   </details>
 </main>
 <main id="cam" hidden>
@@ -76,9 +79,9 @@ input[type=number]{font-weight:600;font-size:20px;line-height:1;font-family:inhe
   <div id="abajo"><button type="button" class="btn sec" id="gira">Cambiar cámara</button><button type="button" class="btn sec" id="voz"></button><button type="button" class="btn" id="fin">Terminar</button></div>
 </main>
 <main id="res" hidden></main>
-<script type="module">var NOM={"curl-inclinado":"Curl inclinado con mancuernas","curl-predicador":"Curl en banco predicador","curl-barra":"Curl con barra","curl-mancuernas":"Curl con mancuernas","curl-bayesiano":"Curl bayesiano (polea por detrás del cuerpo)","curl-polea-baja":"Curl en polea baja","curl-martillo":"Curl martillo","curl-concentrado":"Curl concentrado","martillo-cruzado":"Curl martillo cruzado","martillo-cuerda":"Curl martillo con cuerda en polea","martillo-inclinado":"Curl martillo en banco inclinado","curl-predicador-barra":"Curl predicador con barra","curl-predicador-mancuerna":"Curl predicador con mancuerna, a una mano","curl-maquina":"Curl de bíceps en máquina","curl-polea-alta":"Curl en polea alta, brazos abiertos","curl-barra-z":"Curl con barra Z","curl-inverso-barra":"Curl inverso con barra","curl-zottman":"Curl Zottman","curl-arana":"Curl araña con mancuernas","ext-triceps-polea-cabeza":"Extensión de tríceps sobre la cabeza en polea","ext-triceps-mancuerna-cabeza":"Extensión de tríceps sobre la cabeza con mancuerna, a una mano","press-frances-mancuernas":"Press francés con mancuernas","press-frances-barra":"Press francés con barra","jalon-triceps-cuerda":"Jalón de tríceps con cuerda","jalon-triceps-barra":"Extensión de tríceps en polea con barra recta","patada-triceps":"Patada de tríceps con mancuerna","jalon-triceps-v":"Jalón de tríceps con barra en V","jalon-triceps-supino":"Jalón de tríceps con agarre supino","jalon-triceps-una-mano":"Jalón de tríceps a una mano","ext-triceps-polea-acostado":"Extensión de tríceps acostado en polea","ext-triceps-maquina":"Extensión de tríceps en máquina","ext-triceps-mancuernas-acostado":"Extensión de tríceps acostado con mancuernas","ext-triceps-sentado":"Extensión de tríceps sentado, una mancuerna a dos manos","ext-triceps-barra-cabeza":"Extensión de tríceps sobre la cabeza con barra","press-militar-mancuernas":"Press militar con mancuernas, sentado","press-hombro-pie":"Press de hombro con mancuernas, de pie","press-hombro-maquina":"Press de hombro en máquina","press-arnold":"Press Arnold con mancuernas","press-militar-barra":"Press militar con barra, de pie","press-militar-barra-sentado":"Press militar con barra, sentado","press-hombro-smith":"Press de hombro en Smith","press-hombro-polea":"Press de hombro en polea, sentado","pallof":"Press Pallof en polea","press-inclinado-mancuernas":"Press inclinado con mancuernas","press-banca-barra":"Press de banca con barra","press-banca-mancuernas":"Press de banca con mancuernas","press-pecho-maquina":"Press de pecho en máquina","press-inclinado-maquina":"Press inclinado en máquina o Smith","press-suelo-mancuernas":"Press en el piso con mancuernas","press-inclinado-barra":"Press inclinado con barra","press-declinado-barra":"Press declinado con barra","press-declinado-mancuernas":"Press declinado con mancuernas","press-banca-smith":"Press de banca en Smith","press-declinado-maquina":"Press declinado en máquina","press-banca-neutro":"Press de banca con mancuernas, agarre neutro","press-inclinado-neutro":"Press inclinado con mancuernas, agarre neutro","press-pecho-polea":"Press de pecho en polea, de pie","press-cerrado":"Press de banca agarre cerrado","press-cerrado-mancuernas":"Press cerrado con mancuernas","press-cerrado-smith":"Press cerrado en Smith","lagartijas":"Lagartijas","lagartijas-cerradas":"Lagartijas cerradas","fondos":"Fondos en paralelas","fondos-maquina":"Fondos en máquina","fondos-banco":"Fondos en banco","dominadas":"Dominadas","dominadas-asistidas":"Dominadas asistidas (máquina o liga)","dominadas-supinas":"Dominadas con agarre supino","jalon-pecho":"Jalón al pecho","jalon-supino":"Jalón al pecho con agarre supino","jalon-abierto":"Jalón al pecho con agarre abierto","jalon-cerrado":"Jalón al pecho con agarre cerrado","jalon-v":"Jalón al pecho con agarre en V","jalon-una-mano":"Jalón a una mano en polea alta","remo-polea-alta-una-mano":"Remo en polea alta a una mano, de rodillas","remo-alto-maquina":"Remo alto en máquina","remo-pecho-apoyado":"Remo con pecho apoyado (máquina o barra T)","remo-polea-sentado":"Remo en polea sentado","remo-mancuerna-banco":"Remo con mancuerna a una mano, apoyado en banco","remo-inclinado-banco":"Remo con mancuernas, pecho en banco inclinado","remo-mancuerna-apoyo":"Remo con mancuerna a una mano, apoyado en silla o rodilla","remo-mancuernas-inclinado":"Remo con mancuernas inclinado hacia el frente","remo-barra":"Remo con barra inclinado","remo-barra-supino":"Remo con barra, agarre supino","remo-t-libre":"Remo en barra T libre","remo-landmine":"Remo a una mano con barra en esquina (landmine)","remo-polea-v":"Remo en polea sentado, agarre en V","remo-polea-baja-una-mano":"Remo en polea baja a una mano, de pie","remo-maquina-palanca":"Remo en máquina de palanca","remo-smith":"Remo inclinado en Smith","face-pull":"Face pull con cuerda","remo-menton-barra":"Remo al mentón con barra, agarre abierto","remo-menton-mancuernas":"Remo al mentón con mancuernas","pullover-polea":"Pullover en polea alta","jalon-brazos-rectos":"Jalón con brazos rectos en polea","pullover-mancuerna":"Pullover con mancuerna","inclinacion-lateral":"Inclinación lateral con mancuerna","elevaciones-laterales":"Elevaciones laterales con mancuernas","elevaciones-laterales-polea":"Elevaciones laterales en polea, a una mano","laterales-sentado":"Elevaciones laterales sentado","lateral-inclinado":"Elevación lateral de lado en banco inclinado","frontales-mancuernas":"Elevaciones frontales con mancuernas","frontales-polea":"Elevación frontal en polea","aperturas-polea":"Aperturas en polea","aperturas-maquina":"Aperturas en máquina (pec deck)","aperturas-mancuernas":"Aperturas con mancuernas en banco","cruce-poleas-alto":"Cruce de poleas de arriba hacia abajo","cruce-poleas-bajo":"Cruce de poleas de abajo hacia arriba","aperturas-inclinado-polea":"Aperturas en banco inclinado con poleas","aperturas-inclinado-mancuernas":"Aperturas inclinadas con mancuernas","aperturas-polea-una-mano":"Aperturas en polea a una mano","pajaros-mancuernas":"Pájaros con mancuernas (aperturas inversas inclinado)","pajaros-sentado":"Pájaros sentado con mancuernas","aperturas-inversas-maquina":"Aperturas inversas en máquina","aperturas-inversas-polea":"Aperturas inversas en polea","sentadilla-barra":"Sentadilla con barra","sentadilla-goblet":"Sentadilla goblet con mancuerna","sentadilla-hack":"Sentadilla hack en máquina","sentadilla-frontal":"Sentadilla frontal con barra","sentadilla-smith":"Sentadilla en Smith","sentadilla-cajon":"Sentadilla al cajón con barra","sentadilla-mancuernas":"Sentadilla con mancuernas a los lados","sentadilla-sumo-mancuerna":"Sentadilla sumo con mancuerna","prensa":"Prensa de piernas","split-squat":"Sentadilla dividida con mancuernas","zancadas":"Zancadas con mancuernas","zancadas-barra":"Zancadas con barra","zancada-atras":"Zancada hacia atrás con mancuernas","subidas-banco":"Subidas al banco con mancuernas","split-smith":"Sentadilla dividida en Smith","peso-muerto":"Peso muerto con barra","peso-muerto-rumano":"Peso muerto rumano con barra","rumano-mancuernas":"Peso muerto rumano con mancuernas","peso-muerto-sumo":"Peso muerto sumo","rack-pull":"Peso muerto desde soportes (rack pull)","buenos-dias":"Buenos días con barra","rumano-smith":"Peso muerto rumano en Smith","peso-muerto-maquina":"Peso muerto en máquina","pull-through":"Pull-through en polea","hiperextensiones":"Hiperextensiones en banco romano","hip-thrust":"Hip thrust con barra","hip-thrust-mancuerna":"Hip thrust con mancuerna","puente-gluteo":"Puente de glúteo con mancuerna, en el piso","crunch-polea":"Crunch en polea","elevacion-piernas-colgado":"Elevación de piernas colgado","crunch-inverso-polea":"Crunch inverso en polea","crunch-inverso":"Crunch inverso","elevacion-piernas-banco":"Elevación de piernas acostado en banco","rueda-barra":"Rodillo abdominal con barra","crunch-declinado":"Crunch en banco declinado","ext-cuadriceps":"Extensión de cuádriceps","ext-cuadriceps-una":"Extensión de cuádriceps a una pierna","curl-femoral-sentado":"Curl femoral sentado","curl-femoral-acostado":"Curl femoral acostado","curl-femoral-pie":"Curl femoral de pie en máquina","glute-ham":"Elevación glúteo-femoral (GHD)","aductores":"Aductores en máquina","aductores-polea":"Aductores en polea","abductores":"Abductores en máquina"};
+<script type="module">var NOM={"curl-inclinado":"Curl inclinado con mancuernas","curl-predicador":"Curl en banco predicador","curl-barra":"Curl con barra","curl-mancuernas":"Curl con mancuernas","curl-bayesiano":"Curl bayesiano (polea por detrás del cuerpo)","curl-polea-baja":"Curl en polea baja","curl-martillo":"Curl martillo","curl-concentrado":"Curl concentrado","martillo-cruzado":"Curl martillo cruzado","martillo-cuerda":"Curl martillo con cuerda en polea","martillo-inclinado":"Curl martillo en banco inclinado","curl-predicador-barra":"Curl predicador con barra","curl-predicador-mancuerna":"Curl predicador con mancuerna, a una mano","curl-maquina":"Curl de bíceps en máquina","curl-polea-alta":"Curl en polea alta, brazos abiertos","curl-barra-z":"Curl con barra Z","curl-inverso-barra":"Curl inverso con barra","curl-zottman":"Curl Zottman","curl-arana":"Curl araña con mancuernas","ext-triceps-polea-cabeza":"Extensión de tríceps sobre la cabeza en polea","ext-triceps-mancuerna-cabeza":"Extensión de tríceps sobre la cabeza con mancuerna, a una mano","press-frances-mancuernas":"Press francés con mancuernas","press-frances-barra":"Press francés con barra","jalon-triceps-cuerda":"Jalón de tríceps con cuerda","jalon-triceps-barra":"Extensión de tríceps en polea con barra recta","patada-triceps":"Patada de tríceps con mancuerna","jalon-triceps-v":"Jalón de tríceps con barra en V","jalon-triceps-supino":"Jalón de tríceps con agarre supino","jalon-triceps-una-mano":"Jalón de tríceps a una mano","ext-triceps-polea-acostado":"Extensión de tríceps acostado en polea","ext-triceps-maquina":"Extensión de tríceps en máquina","ext-triceps-mancuernas-acostado":"Extensión de tríceps acostado con mancuernas","ext-triceps-sentado":"Extensión de tríceps sentado, una mancuerna a dos manos","ext-triceps-barra-cabeza":"Extensión de tríceps sobre la cabeza con barra","press-militar-mancuernas":"Press militar con mancuernas, sentado","press-hombro-pie":"Press de hombro con mancuernas, de pie","press-hombro-maquina":"Press de hombro en máquina","press-arnold":"Press Arnold con mancuernas","press-militar-barra":"Press militar con barra, de pie","press-militar-barra-sentado":"Press militar con barra, sentado","press-hombro-smith":"Press de hombro en Smith","press-hombro-polea":"Press de hombro en polea, sentado","pallof":"Press Pallof en polea","press-inclinado-mancuernas":"Press inclinado con mancuernas","press-banca-barra":"Press de banca con barra","press-banca-mancuernas":"Press de banca con mancuernas","press-pecho-maquina":"Press de pecho en máquina","press-inclinado-maquina":"Press inclinado en máquina o Smith","press-suelo-mancuernas":"Press en el piso con mancuernas","press-inclinado-barra":"Press inclinado con barra","press-declinado-barra":"Press declinado con barra","press-declinado-mancuernas":"Press declinado con mancuernas","press-banca-smith":"Press de banca en Smith","press-declinado-maquina":"Press declinado en máquina","press-banca-neutro":"Press de banca con mancuernas, agarre neutro","press-inclinado-neutro":"Press inclinado con mancuernas, agarre neutro","press-pecho-polea":"Press de pecho en polea, de pie","press-cerrado":"Press de banca agarre cerrado","press-cerrado-mancuernas":"Press cerrado con mancuernas","press-cerrado-smith":"Press cerrado en Smith","lagartijas":"Lagartijas","lagartijas-cerradas":"Lagartijas cerradas","fondos":"Fondos en paralelas","fondos-maquina":"Fondos en máquina","fondos-banco":"Fondos en banco","dominadas":"Dominadas","dominadas-asistidas":"Dominadas asistidas (máquina o liga)","dominadas-supinas":"Dominadas con agarre supino","jalon-pecho":"Jalón al pecho","jalon-supino":"Jalón al pecho con agarre supino","jalon-abierto":"Jalón al pecho con agarre abierto","jalon-cerrado":"Jalón al pecho con agarre cerrado","jalon-v":"Jalón al pecho con agarre en V","jalon-una-mano":"Jalón a una mano en polea alta","remo-polea-alta-una-mano":"Remo en polea alta a una mano, de rodillas","remo-alto-maquina":"Remo alto en máquina","remo-pecho-apoyado":"Remo con pecho apoyado (máquina o barra T)","remo-polea-sentado":"Remo en polea sentado","remo-mancuerna-banco":"Remo con mancuerna a una mano, apoyado en banco","remo-inclinado-banco":"Remo con mancuernas, pecho en banco inclinado","remo-mancuerna-apoyo":"Remo con mancuerna a una mano, apoyado en silla o rodilla","remo-mancuernas-inclinado":"Remo con mancuernas inclinado hacia el frente","remo-barra":"Remo con barra inclinado","remo-barra-supino":"Remo con barra, agarre supino","remo-t-libre":"Remo en barra T libre","remo-landmine":"Remo a una mano con barra en esquina (landmine)","remo-polea-v":"Remo en polea sentado, agarre en V","remo-polea-baja-una-mano":"Remo en polea baja a una mano, de pie","remo-maquina-palanca":"Remo en máquina de palanca","remo-smith":"Remo inclinado en Smith","face-pull":"Face pull con cuerda","remo-menton-barra":"Remo al mentón con barra, agarre abierto","remo-menton-mancuernas":"Remo al mentón con mancuernas","pullover-polea":"Pullover en polea alta","jalon-brazos-rectos":"Jalón con brazos rectos en polea","pullover-mancuerna":"Pullover con mancuerna","inclinacion-lateral":"Inclinación lateral con mancuerna","elevaciones-laterales":"Elevaciones laterales con mancuernas","elevaciones-laterales-polea":"Elevaciones laterales en polea, a una mano","laterales-sentado":"Elevaciones laterales sentado","lateral-inclinado":"Elevación lateral de lado en banco inclinado","frontales-mancuernas":"Elevaciones frontales con mancuernas","frontales-polea":"Elevación frontal en polea","aperturas-polea":"Aperturas en polea","aperturas-maquina":"Aperturas en máquina (pec deck)","aperturas-mancuernas":"Aperturas con mancuernas en banco","cruce-poleas-alto":"Cruce de poleas de arriba hacia abajo","cruce-poleas-bajo":"Cruce de poleas de abajo hacia arriba","aperturas-inclinado-polea":"Aperturas en banco inclinado con poleas","aperturas-inclinado-mancuernas":"Aperturas inclinadas con mancuernas","aperturas-polea-una-mano":"Aperturas en polea a una mano","pajaros-mancuernas":"Pájaros con mancuernas (aperturas inversas inclinado)","pajaros-sentado":"Pájaros sentado con mancuernas","aperturas-inversas-maquina":"Aperturas inversas en máquina","aperturas-inversas-polea":"Aperturas inversas en polea","sentadilla-barra":"Sentadilla con barra","sentadilla-goblet":"Sentadilla goblet con mancuerna","sentadilla-hack":"Sentadilla hack en máquina","sentadilla-frontal":"Sentadilla frontal con barra","sentadilla-smith":"Sentadilla en Smith","sentadilla-cajon":"Sentadilla al cajón con barra","sentadilla-mancuernas":"Sentadilla con mancuernas a los lados","sentadilla-sumo-mancuerna":"Sentadilla sumo con mancuerna","prensa":"Prensa de piernas","split-squat":"Sentadilla dividida con mancuernas","zancadas":"Zancadas con mancuernas","zancadas-barra":"Zancadas con barra","zancada-atras":"Zancada hacia atrás con mancuernas","split-smith":"Sentadilla dividida en Smith","subidas-banco":"Subidas al banco con mancuernas","peso-muerto":"Peso muerto con barra","peso-muerto-rumano":"Peso muerto rumano con barra","rumano-mancuernas":"Peso muerto rumano con mancuernas","peso-muerto-sumo":"Peso muerto sumo","rack-pull":"Peso muerto desde soportes (rack pull)","buenos-dias":"Buenos días con barra","rumano-smith":"Peso muerto rumano en Smith","peso-muerto-maquina":"Peso muerto en máquina","pull-through":"Pull-through en polea","hiperextensiones":"Hiperextensiones en banco romano","hip-thrust":"Hip thrust con barra","hip-thrust-mancuerna":"Hip thrust con mancuerna","puente-gluteo":"Puente de glúteo con mancuerna, en el piso","crunch-polea":"Crunch en polea","elevacion-piernas-colgado":"Elevación de piernas colgado","crunch-inverso-polea":"Crunch inverso en polea","crunch-inverso":"Crunch inverso","elevacion-piernas-banco":"Elevación de piernas acostado en banco","rueda-barra":"Rodillo abdominal con barra","crunch-declinado":"Crunch en banco declinado","ext-cuadriceps":"Extensión de cuádriceps","ext-cuadriceps-una":"Extensión de cuádriceps a una pierna","curl-femoral-sentado":"Curl femoral sentado","curl-femoral-acostado":"Curl femoral acostado","curl-femoral-pie":"Curl femoral de pie en máquina","glute-ham":"Elevación glúteo-femoral (GHD)","aductores":"Aductores en máquina","aductores-polea":"Aductores en polea","abductores":"Abductores en máquina"};
 /* ===== cámara de técnica: qué se mide en cada ejercicio de la biblioteca (mismos id que EJX en src/biblioteca.js).
-   CAM_M, un movimiento: j articulaciones (camLee), baja: suma qué tan alta está la cadera (de frente los ángulos casi no cambian), torso: suma qué tan acostado está, uno: de los dos lados, el más doblado (si no, el promedio), fin: la rep termina con la señal alta (1) o baja (-1), min: lo mínimo que se
+   CAM_M, un movimiento: j articulaciones (camLee), alto: solo qué tan arriba está la cadera en la imagen (al subir a un banco la rodilla se dobla dos veces por rep), baja: suma qué tan alta está la cadera (de frente los ángulos casi no cambian), torso: suma qué tan acostado está, uno: de los dos lados, el más doblado (si no, el promedio), fin: la rep termina con la señal alta (1) o baja (-1), min: lo mínimo que se
    tiene que mover, a: punto que se queda en su lugar (11 hombro, 15 muñeca, 23 cadera, 27 tobillo),
    pz: es de pierna o abdomen (los brazos no importan), ve: qué tiene que verse, d: dónde va el celular, est: avisar si no estira el brazo,
    tx: qué decir de una rep corta [no llegó a la señal alta, a la baja]; sin él, subir y bajar. */
@@ -94,7 +97,7 @@ var CAM_M={
   jalon:{tx:["no estiraste igual","no jalaste igual"],j:["hombro"],fin:1,min:15,a:23,ve:"tu cadera, hombro, codo y muñeca",d:DIAG},
   remo:{tx:["no estiraste igual","no jalaste igual"],j:["codo"],fin:1,min:20,a:23,ve:"tu hombro, codo y muñeca",d:LADO},
   recto:{j:["hombro"],fin:1,min:20,a:23,ve:"tu cadera, hombro y codo",d:LADO},
-  sube:{j:["hombro"],fin:-1,min:20,a:23,ve:"tu cadera, hombro y codo",d:FRENTE},
+  sube:{j:["hombro"],fin:-1,min:20,a:23,ve:"tu cadera, hombro y codo",d:DIAG},
   frontal:{j:["hombro"],fin:-1,min:20,a:23,ve:"tu cadera, hombro y codo",d:LADO},
   pullover:{j:["hombro"],fin:-1,min:20,a:23,ve:"tu cadera, hombro y codo",d:LADO},
   lateral:{tx:["no te inclinaste igual","no te inclinaste igual"],pz:1,tilt:1,fin:1,min:15,a:23,ve:"tus hombros y tu cadera",d:FRENTE},
@@ -103,6 +106,7 @@ var CAM_M={
   sentadilla:{pz:1,baja:1,j:["cadera","rodilla"],uno:1,fin:1,min:15,a:27,ve:"tu hombro, cadera, rodilla y tobillo",d:DIAG},
   prensa:{tx:["no estiraste igual","no doblaste igual"],pz:1,j:["cadera","rodilla"],uno:1,fin:1,min:20,a:23,ve:"tu hombro, cadera, rodilla y tobillo",d:LADO},
   zancada:{pz:1,baja:1,j:["cadera","rodilla"],uno:1,fin:1,min:15,a:27,ve:"tu hombro, cadera, rodilla y tobillo",d:LADO},
+  subida:{pz:1,alto:1,j:["rodilla"],fin:-1,min:25,a:23,ve:"tu cadera, rodilla y tobillo",d:LADO},
   bisagra:{pz:1,j:["cadera"],fin:1,min:30,a:27,ve:"tu hombro, cadera y rodilla",d:LADO},
   puente:{pz:1,j:["cadera"],fin:1,min:15,a:11,ve:"tu hombro, cadera y rodilla",d:LADO},
   abdomen:{tx:["no estiraste igual","no cerraste igual"],pz:1,j:["cadera"],fin:-1,min:15,a:23,ve:"tu hombro, cadera y rodilla",d:LADO},
@@ -132,7 +136,8 @@ var CAM_G={
   abre:"pajaros-mancuernas pajaros-sentado aperturas-inversas-maquina aperturas-inversas-polea",
   sentadilla:"sentadilla-barra sentadilla-goblet sentadilla-hack sentadilla-frontal sentadilla-smith sentadilla-cajon sentadilla-mancuernas sentadilla-sumo-mancuerna",
   prensa:"prensa",
-  zancada:"split-squat zancadas zancadas-barra zancada-atras subidas-banco split-smith",
+  zancada:"split-squat zancadas zancadas-barra zancada-atras split-smith",
+  subida:"subidas-banco",
   bisagra:"peso-muerto peso-muerto-rumano rumano-mancuernas peso-muerto-sumo rack-pull buenos-dias rumano-smith peso-muerto-maquina pull-through hiperextensiones",
   puente:"hip-thrust hip-thrust-mancuerna puente-gluteo",
   abdomen:"crunch-polea elevacion-piernas-colgado crunch-inverso-polea crunch-inverso elevacion-piernas-banco rueda-barra",
@@ -143,8 +148,8 @@ var CAM_G={
   separa:"abductores"
 };
 /* un brazo o una pierna a la vez: se siguen los dos lados y cuenta el que trabaja */
-var CAM_UNI="remo-polea-sentado remo-maquina-palanca curl-concentrado curl-predicador-mancuerna curl-bayesiano martillo-cruzado ext-triceps-mancuerna-cabeza patada-triceps jalon-triceps-una-mano jalon-una-mano remo-polea-alta-una-mano remo-mancuerna-banco remo-mancuerna-apoyo remo-landmine remo-polea-baja-una-mano elevaciones-laterales-polea lateral-inclinado ext-cuadriceps-una curl-femoral-pie".split(" ");
-var CAM_X={pallof:{d:LADO},"rueda-barra":{a:27}};
+var CAM_UNI="remo-polea-sentado remo-maquina-palanca curl-concentrado curl-predicador-mancuerna curl-bayesiano martillo-cruzado ext-triceps-mancuerna-cabeza patada-triceps jalon-triceps-una-mano jalon-una-mano remo-polea-alta-una-mano remo-mancuerna-banco remo-mancuerna-apoyo remo-landmine remo-polea-baja-una-mano elevaciones-laterales-polea lateral-inclinado frontales-polea ext-cuadriceps-una curl-femoral-pie".split(" ");
+var CAM_X={pallof:{d:LADO},"rueda-barra":{a:27},"press-banca-neutro":{d:LADO},"aperturas-mancuernas":{d:DIAG},"aperturas-inclinado-mancuernas":{d:DIAG}};
 var CHICO="Se mueve tan poco que la cámara no lo distingue de un temblor.",GIRO="Es un giro, y la cámara no mide bien los giros.",QUIETO="No tiene reps: es aguantar.";
 var CAM_NO={"curl-muneca":CHICO,"curl-muneca-barra":CHICO,"curl-muneca-inverso-barra":CHICO,"curl-muneca-polea":CHICO,"talones-pie":CHICO,"talones-sentado":CHICO,"talones-mancuerna":CHICO,"talones-prensa":CHICO,"talones-smith":CHICO,"talones-sentado-mancuerna":CHICO,
   "encogimientos-barra":CHICO,"encogimientos-mancuernas":CHICO,"encogimientos-polea":CHICO,"encogimientos-maquina":CHICO,crunch:CHICO,"crunch-maquina":CHICO,"patada-gluteo-polea":CHICO,"rotacion-externa-polea":GIRO,"lenador-polea":GIRO,"giro-ruso":GIRO,"bicho-muerto":"Brazos y piernas se mueven cruzados y se confunde.",plancha:QUIETO,"plancha-lateral":QUIETO};
@@ -152,7 +157,17 @@ var CAM_NO={"curl-muneca":CHICO,"curl-muneca-barra":CHICO,"curl-muneca-inverso-b
    El que no está aquí solo se revisó con las dos fotos del ejercicio: falta probarlo */
 var CAM_PR={curl:[59,92,95],triceps:[186,55,92],press:[60,93,100],banca:[53,60,79],lagartija:[174,74,90],dominada:[90,68,94],remo:[64,94,98],sube:[56,98,100],frontal:[119,76,92],sentadilla:[119,84,95],zancada:[170,82,91],situp:[153,56,89],bisagra:[18,72,94]};
 /* movimiento de un ejercicio de la biblioteca, listo para camSerie; null si no se puede medir */
-function camMov(id){for(var g in CAM_G)if((" "+CAM_G[g]+" ").indexOf(" "+id+" ")>=0){var m={g:g},k,x=CAM_X[id]||{};for(k in CAM_M[g])m[k]=CAM_M[g][k];for(k in x)m[k]=x[k];if(CAM_UNI.indexOf(id)>=0){m.uni=1;delete m.uno;}return m;}return null;}
+/* Qué se revisa además de contar (camTec y camRep en contador.js): tr = grados que se puede mover el torso en una rep antes de avisar, br = lo mismo
+   para el brazo que se queda quieto, cad = cadera en línea, inc = sentadilla más inclinada que las demás. Los límites salen de medir series bien
+   hechas y con error (CONTEXTO.md). En el remo con barra los discos tapan el cuerpo y se equivoca: ahí no se revisa nada; en el curl con barra, solo el torso */
+var CAM_Q={curl:{tr:10},triceps:{tr:10},press:{tr:10},sube:{tr:10},frontal:{tr:10},recto:{tr:15},remo:{tr:20},jalon:{tr:25},dominada:{tr:25},lagartija:{cad:1},sentadilla:{inc:1}},
+  CAM_QX={};
+"curl-mancuernas curl-martillo martillo-cuerda curl-polea-baja jalon-triceps-cuerda jalon-triceps-barra jalon-triceps-v jalon-triceps-supino jalon-triceps-una-mano".split(" ").forEach(function(i){CAM_QX[i]={tr:10,br:45};});
+"remo-barra remo-barra-supino remo-t-libre remo-smith remo-landmine".split(" ").forEach(function(i){CAM_QX[i]=null;});
+/* la barra en la espalda tapa los hombros y en la hack el torso va recargado */
+"sentadilla-barra sentadilla-frontal sentadilla-smith sentadilla-cajon sentadilla-hack".split(" ").forEach(function(i){CAM_QX[i]=null;});
+"remo-menton-barra remo-menton-mancuernas".split(" ").forEach(function(i){CAM_QX[i]={tr:10};});
+function camMov(id){for(var g in CAM_G)if((" "+CAM_G[g]+" ").indexOf(" "+id+" ")>=0){var m={g:g},k,x=CAM_X[id]||{};for(k in CAM_M[g])m[k]=CAM_M[g][k];for(k in x)m[k]=x[k];if(CAM_UNI.indexOf(id)>=0){m.uni=1;delete m.uno;}m.q=CAM_QX[id]===undefined?CAM_Q[g]||null:CAM_QX[id];return m;}return null;}
 
 
 "use strict"; /* igual que en la página: así las pruebas truenan si falta declarar algo */
@@ -195,6 +210,7 @@ function camPose(P,asp,tam,x,y){var o=["codo","hombro","cadera","rodilla"].map(f
 function camLee(P,W,asp,m,lados){if(!P||P.length<33)return null;var tam=camTam(P,asp),v=null,l="",vis=1;
   if(m.dist){var a=m.dist==="manos"?15:25;vis=Math.min(camV(P[a]),camV(P[a+1]));if(vis<CAM_VIS||!tam)return null;
     v=100*Math.hypot((P[a].x-P[a+1].x)*asp,P[a].y-P[a+1].y)/tam;l="id";}
+  else if(m.alto){vis=Math.min(camV(P[23]),camV(P[24]));if(vis<CAM_VIS||!tam)return null;v=-50*(P[23].y+P[24].y)/tam;l=camV(P[25])>=camV(P[26])?"i":"d";}
   else if(m.tilt){vis=Math.min(camV(P[11]),camV(P[12]),camV(P[23]),camV(P[24]));if(vis<CAM_VIS||!tam)return null;
     v=Math.atan2((P[11].x+P[12].x-P[23].x-P[24].x)*asp,P[23].y+P[24].y-P[11].y-P[12].y)*180/Math.PI;l="id";}
   else{var s=[];vis=0;["i","d"].forEach(function(k,d){if(lados&&lados.indexOf(k)<0)return;
@@ -253,7 +269,7 @@ function camResumen(S){var C=camC(S);var m=C.m,R=camSolo(C.reps,m).map(function(
   return {n:n,cortas:cortas,estira:!m.est||camMed(R.map(function(r){return r.alto;}))>=CAM_ESTIRA,reps:R};}
 /* ----- la serie completa: esperar a que te veas completo, contar, y cerrar sola -----
    camCuadro regresa: falta (qué arreglar antes de empezar), espera, listo, rep, cuenta, perdido, fin. camN = reps que se enseñan */
-function camSerie(m){return {m:m,C:camCont(m),C2:m.uni?camCont(m):null,on:false,q:0,ult:0,fuera:0,lejos:0,lado:null,msj:""};}
+function camSerie(m){return {m:m,C:camCont(m),C2:m.uni?camCont(m):null,on:false,q:0,ult:0,fuera:0,lejos:0,lado:null,msj:"",H:[],av:null};}
 /* de un lado a la vez: el contador del lado que más se ha movido */
 function camC(S){function mv(C){return C.reps.reduce(function(a,r){return a+r.alto-r.bajo;},0);}return S.C2&&mv(S.C2)>mv(S.C)?S.C2:S.C||S;}
 function camN(S){return camSolo(camC(S).reps,S.m).length;}
@@ -268,18 +284,66 @@ function camCuadro(S,P,W,asp,t){var m=S.m,r=camLee(P,W,asp,m,S.lado),C;
   if(!r){if(!S.fuera)S.fuera=t;
     if(t-S.fuera>5000){if(n>2)return "fin";var z=camSerie(m);for(var k in z)S[k]=z[k];S.msj=camFalta(m,P,r);return "falta";}
     return t-S.fuera>1500?"perdido":"cuenta";}
-  S.fuera=0;var h=false;
-  if(m.uni){if(a)h=camPaso(S.C,t,a.v,a.p)&&S.C;if(b)h=camPaso(S.C2,t,b.v,b.p)&&S.C2||h;C=camC(S);if(h!==C)h=false;R=C.reps;}
-  else h=camPaso(C,t,r.v,r.p);
+  S.fuera=0;var h=false,ht=m.q?camTec(P,asp,t):null;if(ht){S.H.push(ht);while(S.H[0].t<t-20000)S.H.shift();}
+  function mide(c){var l=c.reps,u=l[l.length-1];if(m.q)u.q=camRep(S.H,u,l.length>1?l[l.length-2].t:0,m);return c;}
+  if(m.uni){if(a)h=camPaso(S.C,t,a.v,a.p)&&mide(S.C);if(b)h=camPaso(S.C2,t,b.v,b.p)&&mide(S.C2)||h;C=camC(S);if(h!==C)h=false;R=C.reps;}
+  else h=camPaso(C,t,r.v,r.p)&&!!mide(C);
   if(h){if(R.length>1&&n<3&&t-S.ult>8000)R.splice(0,R.length-1);S.ult=t;return "rep";}
   if(n>2&&t-S.ult>Math.max(6000,Math.min(15000,3*camRitmo(camSolo(R,m)))))return "fin";
   return "cuenta";}
 function camRitmo(R){var d=[];for(var i=1;i<R.length;i++)d.push(R[i].tp-R[i-1].tp);return d.length?camMed(d):5000;}
-/* qué tan confiable va: L = [{t, c: contó la cámara, r: hiciste, e: ejercicio}] */
+/* qué tan confiable va: L = [{t, c: contó la cámara, r: hiciste, e: ejercicio, a: avisos de técnica, b: 1 si fueron ciertos, 0 si no}] */
 var CAM_META=10;   /* series para decidir; pasa con 8 de 10 exactas y ninguna fallada por más de 1 */
 function camConf(L){var n=L.length,ex=0,peor=0;L.forEach(function(x){var d=Math.abs(x.c-x.r);if(!d)ex++;if(d>peor)peor=d;});
   return {n:n,ex:ex,peor:peor,pasa:n<CAM_META?null:ex/n>=0.8&&peor<=1};}
-function camSan(L){return (Array.isArray(L)?L:[]).filter(function(x){return x&&[x.t,x.c,x.r].every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0;})&&x.c<200&&x.r<200&&(x.e==null||/^[a-z0-9-]{1,60}$/.test(x.e));}).slice(-300);}
+function camSan(L){return (Array.isArray(L)?L:[]).filter(function(x){return x&&[x.t,x.c,x.r].every(function(v){return typeof v==="number"&&isFinite(v)&&v>=0;})&&x.c<200&&x.r<200&&(x.e==null||/^[a-z0-9-]{1,60}$/.test(x.e))&&(x.a==null||/^[a-z-]{2,30}$/.test(x.a))&&(x.b==null||x.b===0||x.b===1);}).slice(-300);}
+/* ===== cámara de técnica: avisos de cómo te mueves (23 dic 2026, pedido de Marcos). Cuentas puras, sin cámara ni pantalla.
+   Solo se avisa lo que se midió que sí se distingue (CONTEXTO.md › Cámara de técnica): cuánto se mueve el torso en cada rep, el brazo que
+   debía quedarse quieto, la cadera en lagartijas y la sentadilla más inclinada que las demás. La espalda redonda NO: los 33 puntos del
+   cuerpo no traen ninguno en la columna. Qué se revisa en cada ejercicio está en CAM_Q (ejercicios.js). ===== */
+var CAM_FRE=0.62,   /* ancho de hombros entre torso: arriba de esto estás de frente y el balanceo no se ve */
+  CAM_CHI=0.12,     /* torso mínimo en la imagen; más lejos, el temblor de los puntos parece movimiento */
+  CAM_CAE=8,CAM_ALZ=-10,   /* cadera fuera de la línea hombro-tobillo, en % de esa línea: caída o levantada */
+  CAM_INC=8;        /* grados de más que tus otras sentadillas */
+/* medidas de un cuadro: tr inclinación del torso (0 = derecho), br brazo contra el torso, cad cadera contra la línea del cuerpo, an qué tan de frente estás */
+function camTec(P,asp,t){function v(i){return camV(P[i]);}
+  if(!P||P.length<33||[11,12,23,24].some(function(i){return v(i)<0.6||P[i].x<0||P[i].x>1||P[i].y<0||P[i].y>0.98;}))return null; /* fuera de la imagen los puntos se inventan */
+  function g(ax,ay){return Math.atan2(ax,ay)*180/Math.PI;}
+  var sx=(P[11].x+P[12].x)/2*asp,sy=(P[11].y+P[12].y)/2,cx=(P[23].x+P[24].x)/2*asp,cy=(P[23].y+P[24].y)/2,L=Math.hypot(sx-cx,sy-cy),d=v(13)>=v(14)?0:1,o={t:t,tr:null,br:null,cad:null,an:null};
+  if(L<CAM_CHI)return null;
+  o.tr=g(sx-cx,cy-sy);o.an=Math.abs(P[11].x-P[12].x)*asp/L;
+  if(v(13+d)>=CAM_VIS){var b=g((P[13+d].x-P[11+d].x)*asp,P[13+d].y-P[11+d].y)+o.tr;o.br=b>180?b-360:b<-180?b+360:b;}
+  d=v(27)>=v(28)?0:1;if(v(27+d)>=CAM_VIS){var A=P[11+d],T=P[27+d],H=P[23+d],ux=(T.x-A.x)*asp,uy=T.y-A.y,q=ux*ux+uy*uy;
+    if(q>2.2*L*L&&Math.abs(ux)>Math.abs(uy))o.cad=100*(ux*(H.y-A.y)-uy*(H.x-A.x)*asp)/q*(ux>0?1:-1);}
+  return o;}
+function camRan(l,p){if(l.length<4)return null;var s=l.slice().sort(function(a,b){return a-b;}),k=Math.floor(p*s.length);return s[s.length-1-k]-s[k];}
+/* medidas de una rep: r = la rep del contador, H = cuadros guardados, d = desde cuándo buscar */
+function camRep(H,r,d,m){var Q=m.q,o={},x=H.filter(function(h){return h.t>=Math.max(d,r.tp-3500)&&h.t<=r.t;});if(!Q||x.length<4)return o;
+  function l(k){var v=x.map(function(h){return h[k];}).filter(function(z){return z!=null;});return v.map(function(_,i){return camMed(v.slice(Math.max(0,i-1),i+2));});}
+  var an=camMed(l("an")),k=Math.max(0.6,Math.sqrt(Math.max(0,1-Math.pow(an/0.8,2))));   /* en diagonal el balanceo se ve más chico: se compensa */
+  if(an>CAM_FRE&&(Q.tr||Q.br||Q.inc))o.fre=true;
+  else{if(Q.tr){o.tr=camRan(l("tr"),0.04);if(o.tr!=null){o.tr/=k;if(o.tr>70)o.tr=null;}}   /* más de 70° es que se perdieron los puntos */
+    if(Q.br){o.br=camRan(l("br"),0.04);if(o.br!=null&&(o.br/=k)>110)o.br=null;}
+    if(Q.inc){var y=l("tr").map(Math.abs).sort(function(a,b){return a-b;});if(y.length>3)o.inc=y[Math.floor(y.length*0.95)]/k;}}
+  if(Q.cad){var c=l("cad");if(c.length>3)o.cad=camMed(c);}
+  return o;}
+/* qué se le avisa a esa rep: "tr" torso, "br" brazo, "cae" o "alz" cadera, "inc" inclinado. ant = reps de antes o de toda la serie, para comparar */
+function camFallo(r,ant,m){var Q=m.q,q=r.q,o=[];if(!Q||!q)return o;
+  if(q.tr!=null&&q.tr>=Q.tr)o.push("tr");else if(q.br!=null&&q.br>=Q.br)o.push("br");
+  if(q.cad!=null){if(q.cad>=CAM_CAE)o.push("cae");else if(q.cad<=CAM_ALZ)o.push("alz");}
+  if(q.inc!=null){var b=ant.filter(function(z){return z!==r&&z.q&&z.q.inc!=null;}).map(function(z){return z.q.inc;});if(b.length>=3&&q.inc-camMed(b)>=CAM_INC)o.push("inc");}
+  return o;}
+/* aviso al momento: desde la cuarta rep, a la segunda seguida con lo mismo (la sentadilla, a la primera), y no se repite hasta 4 reps después */
+function camVivo(S){var T=camC(S).reps,m=S.m,R=camSolo(T,m),n=R.length;if(!m.q||n<4||R[n-1]!==T[T.length-1])return ""; /* antes de la 4 no se sabe qué fue acomodarte */
+  if(Math.max(R[n-1].q&&R[n-1].q.tr||0,R[n-2].q&&R[n-2].q.tr||0)>m.q.tr+35)return ""; /* eso ya es dejar el peso */
+  var a=camFallo(R[n-1],R,m),b=camFallo(R[n-2],R,m),k=a.filter(function(x){return x==="inc"||b.indexOf(x)>=0;})[0];
+  if(!k||S.av&&S.av.k===k&&n-S.av.n<4)return "";S.av={k:k,n:n};return k;}
+/* resumen: en qué reps pasó cada cosa. Una sola rep no se dice (puede ser un error de la cámara), salvo la sentadilla inclinada */
+function camAvisos(S){var m=S.m,R=camSolo(camC(S).reps,m),o={L:[],fre:false,n:R.length};if(!m.q||R.length<3)return o;
+  var F=R.map(function(r){return camFallo(r,R,m);});
+  ["tr","br","cae","alz","inc"].forEach(function(k){var i=[];F.forEach(function(f,j){if(f.indexOf(k)>=0)i.push(j+1);});if(i.length>=(k==="inc"?1:2))o.L.push({k:k,i:i});});
+  o.fre=R.filter(function(r){return r.q&&r.q.fre;}).length>R.length/2;
+  o.ok=!o.fre&&R.filter(function(r){return r.q&&[r.q.tr,r.q.br,r.q.cad,r.q.inc].some(function(x){return x!=null;});}).length>R.length/2;return o;}
 
 
 /* ===== cámara de técnica: pantalla. Vive en su propia página (camara/) para no pesarle a la app: no se descarga nada
@@ -299,9 +363,24 @@ function est(t){if($("est").textContent!==t)$("est").textContent=t;}
 function ve(k){["ini","cam","res"].forEach(function(x){$(x).hidden=x!==k;});window.scrollTo(0,0);}
 function vozTx(){$("voz").textContent=vozOn()?"Voz: sí":"Voz: no";$("voz").hidden=typeof speechSynthesis==="undefined";}
 /* ----- ejercicio ----- */
+/* avisos de técnica: v = lo que dice al momento, r = resumen, x = qué hacer */
+var TQ={tr:{v:"Torso quieto",r:"Tu torso se balanceó",x:"Si la querías estricta, prueba con un poco menos de peso."},
+  br:{v:"Codos quietos",r:"Tus codos se movieron de lugar",x:"Déjalos junto al cuerpo; que solo se doble el codo."},
+  cae:{v:"Sube la cadera",r:"Tu cadera se cayó",x:"Aprieta abdomen y glúteos. Si cuesta, apoya las manos en un banco."},
+  alz:{v:"Baja la cadera",r:"Tu cadera quedó muy arriba",x:"Haz una línea recta de los hombros a los tobillos."},
+  inc:{v:"Pecho arriba",r:"Te inclinaste más que en tus otras reps",x:"Puede ser cansancio. Si se repite, termina ahí la serie o baja el peso."}};
+function revisa(){var q=MV.q,o=[];if(!q)return "";if(q.tr)o.push(MV.g==="dominada"?"que no te columpies":"que no balancees el torso");if(q.br)o.push("que los codos no se muevan de lugar");if(q.cad)o.push("que la cadera no se caiga ni quede muy arriba");if(q.inc)o.push("que no te inclines más que en tus otras reps");return o.join(" y ");}
+function lista(l){return l.length>1?l.slice(0,-1).join(", ")+" y "+l[l.length-1]:String(l[0]);}
+function avisosHTML(A){if(!MV.q||A.n<3)return "";var h='<section class="caja"><h2>Tu técnica</h2>';
+  if(A.fre)return h+'<p>No la pude revisar: estabas de frente. Pon el celular '+MV.d+'.</p></section>';
+  if(!A.L.length)return h+'<p>'+(A.ok?'No vi errores en lo que reviso aquí: '+revisa()+'.':'No la pude revisar: no te vi completo.')+'</p></section>';
+  A.L.forEach(function(a){var t=TQ[a.k];h+='<p><b>'+t.r+' en '+(a.i.length===1?'la rep ':a.i.length+' de '+A.n+' reps: ')+lista(a.i)+'.</b> '+(a.k==="tr"&&MV.g==="dominada"?"Frena abajo antes de la siguiente.":t.x)+'</p>';});
+  if(A.L.some(function(a){return a.k==="tr";}))h+='<p class="nota">Balancearte no arruina la serie: en un estudio de 8 semanas con principiantes, el brazo que hizo curl y tríceps con impulso creció parecido al que los hizo estrictos (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11970409/" target="_blank" rel="noopener">Augustin 2025</a>). Pero si un día te balanceas y otro no, no sabes si de verdad subiste de peso.</p>';
+  return h+'</section>';}
 function elige(id){if(!NOM[id]||!camMov(id))id="curl-barra";EJ=id;MV=camMov(id);$("ej").value=id;$("tit").textContent=NOM[id];
-  $("p1").textContent="Ponlo "+MV.d+", parado y a unos 2 metros. Que no se mueva.";$("p2").textContent="Tiene que ver "+MV.ve+(MV.uni?" del lado que trabaja":"")+". Que nadie más salga en la imagen.";
-  var p=CAM_PR[MV.g];$("prob").textContent=p?"Probado con "+p[0]+" series en video de este tipo de movimiento: contó exacto en "+p[1]+" de cada 100, y en "+p[2]+" de cada 100 se equivocó por 1 rep como mucho.":"Este movimiento no se ha probado en video, solo con fotos. Puede contar mal: anota cuántas hiciste para saberlo.";
+  $("p1").textContent="Ponlo "+MV.d+(MV.uni?" del lado que trabaja":"")+", parado y a unos 2 metros. Que no se mueva.";$("p2").textContent="Tiene que ver "+MV.ve+". Que nadie más salga en la imagen.";
+  var p=CAM_PR[MV.g];$("prob").textContent=p?"Probado con "+p[0]+" series en video de este tipo de movimiento: contó exacto en "+p[1]+" de cada 100, y en "+p[2]+" de cada 100 se equivocó por 1 rep como mucho.":"Este movimiento no se ha probado con videos de personas, solo con nuestro modelo 3D. Puede contar mal: anota cuántas hiciste para saberlo.";
+  var rv=revisa();$("rev").textContent=rv?"También revisa "+rv+". Te avisa en voz alta y al final. Puede equivocarse.":"En este ejercicio solo cuenta y compara tus reps; no revisa la técnica.";
   $("prob").classList.toggle("mal",!p);$("conf").innerHTML=confHTML();}
 function mios(){return log().filter(function(x){var m=camMov(x.e||"curl-barra");return m&&m.g===MV.g;});}
 function confHTML(){var c=camConf(mios()),tot=log().length;
@@ -317,7 +396,7 @@ function prende(){var n=++S.vista;if(S.cam)S.cam.getTracks().forEach(function(t)
   return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:S.cara,width:{ideal:640},height:{ideal:480},frameRate:{ideal:30}}}).then(function(m){
     if(n!==S.vista){m.getTracks().forEach(function(t){t.stop();});return false;}
     S.cam=m;$("v").srcObject=m;$("marco").classList.toggle("esp",S.cara==="user");return $("v").play().then(function(){return true;});});}
-function limpia(){S.Q=camSerie(MV);S.n=0;S.ini=0;$("num").textContent="";}
+function limpia(){S.Q=camSerie(MV);S.n=0;S.ini=0;S.avK="";$("est").classList.remove("av");$("num").textContent="";}
 /* ----- visión: tarjeta gráfica y, si no se puede, procesador ----- */
 function crea(L,d){return L.PoseLandmarker.createFromOptions({wasmLoaderPath:IA+"vision_wasm_internal.js",wasmBinaryPath:IA+"vision_wasm_internal.wasm"},
   {baseOptions:{modelAssetPath:IA+"pose_full.task",delegate:d},runningMode:"VIDEO",numPoses:1});}
@@ -342,8 +421,9 @@ function mira(P,W,asp,t){var Q=S.Q,e=camCuadro(Q,P,W,asp,t);dibuja(P,Q.r);
   if(e==="listo"){S.ini=t;S.cq=0;S.n=0;$("num").textContent="0";est("Listo, empieza");di("Listo, empieza");return;}
   if(e==="fin"){termina();return;}
   if(e==="perdido"){est("No veo "+MV.ve);return;}
-  var n=camN(Q);if(n!==S.n){if(n>S.n)di(String(n));S.n=n;$("num").textContent=n;} /* puede bajar: al ver las demás se nota cuál era acomodarte */
-  est(n?"Contando":"Listo, empieza");}
+  var n=camN(Q);if(e==="rep"){var av=camVivo(Q);if(av){S.avT=t;S.avK=av;}}
+  if(n!==S.n){if(n>S.n)di(n+(av?". "+TQ[av].v:""));S.n=n;$("num").textContent=n;} /* puede bajar: al ver las demás se nota cuál era acomodarte */
+  var hay=S.avK&&t-S.avT<3500;$("est").classList.toggle("av",!!hay);est(hay?TQ[S.avK].v:n?"Contando":"Listo, empieza");}
 function dibuja(P,r){var v=$("v"),c=$("c"),x=c.getContext("2d");if(c.width!==v.videoWidth||c.height!==v.videoHeight){c.width=v.videoWidth;c.height=v.videoHeight;}
   x.clearRect(0,0,c.width,c.height);if(!r||!P)return;var L=[];
   if(MV.dist)L=[MV.dist==="manos"?[15,16]:[25,26]];else if(MV.tilt)L=[[11,23],[12,24]];
@@ -353,9 +433,9 @@ function dibuja(P,r){var v=$("v"),c=$("c"),x=c.getContext("2d");if(c.width!==v.v
   L.forEach(function(l){x.beginPath();l.forEach(function(p,i){x[i?"lineTo":"moveTo"](p[0],p[1]);});x.stroke();});
   L.forEach(function(l){l.forEach(function(p){x.beginPath();x.arc(p[0],p[1],x.lineWidth*1.1,0,7);x.fill();});});}
 /* ----- resultado ----- */
-function termina(){if(!S.on)return;var R=camResumen(S.Q),seg=S.ini?(S.seg-S.ini)/1000:0,fps=seg>1?S.cq/seg:0;para();
+function termina(){if(!S.on)return;var R=camResumen(S.Q),A=camAvisos(S.Q),seg=S.ini?(S.seg-S.ini)/1000:0,fps=seg>1?S.cq/seg:0;para();
   if(!S.ini){ini();return;}
-  S.R=R;var tx=MV.tx||["no subiste igual","no bajaste igual"],de=camC(S.Q).reps.length-R.n;if(R.n)di("Serie terminada. "+R.n);
+  S.R=R;R.a=A.L.map(function(x){return x.k;}).join("-");var tx=MV.tx||["no subiste igual","no bajaste igual"],de=camC(S.Q).reps.length-R.n;if(R.n)di("Serie terminada. "+R.n);
   var h='<a class="back" href="../">‹ Regresar</a><h1>'+NOM[EJ]+'</h1><section class="caja"><div class="fila"><span class="tot">'+R.n+'</span><span>'+(R.n===1?'rep contada':'reps contadas')+'</span></div>';
   if(R.n>=3){var q={};R.cortas.forEach(function(c){q[c.i]=1;});
     h+='<ol class="reps" aria-label="Recorrido de cada rep">'+R.reps.map(function(r,i){return '<li'+(q[i+1]?' class="c" aria-label="Rep '+(i+1)+', más corta"':'')+'>'+(i+1)+'</li>';}).join("")+'</ol>';
@@ -363,15 +443,15 @@ function termina(){if(!S.on)return;var R=camResumen(S.Q),seg=S.ini?(S.seg-S.ini)
   if(R.n&&!R.estira)h+='<p>Parece que no estiras el brazo abajo. Prueba bajar más, sin soltar el control.</p>';
   if(R.n&&de>0)h+='<p class="nota">No conté '+(de===1?'un movimiento':de+' movimientos')+' de antes o después de tu serie.</p>';
   if(fps&&fps<10)h+='<p class="nota mal">El celular analizó muy pocos cuadros por segundo ('+Math.round(fps)+'); puede haber fallado.</p>';
-  h+='</section><form class="caja" id="real"><label for="nr"><b>¿Cuántas hiciste de verdad?</b></label><div class="fila"><input id="nr" type="number" inputmode="numeric" min="0" max="199" step="1" required><button type="submit" class="btn">Guardar</button></div><p class="nota">Sirve para medir qué tan bien cuenta. No cambia tu entreno.</p></form>'+
+  h+='</section>'+avisosHTML(A)+'<form class="caja" id="real">'+(A.L.length?'<label class="campo" for="av">¿Fue cierto lo que te avisé?<select id="av"><option value="">No sé</option><option value="1">Sí</option><option value="0">No</option></select></label>':'')+'<label for="nr"><b>¿Cuántas hiciste de verdad?</b></label><div class="fila"><input id="nr" type="number" inputmode="numeric" min="0" max="199" step="1" required><button type="submit" class="btn">Guardar</button></div><p class="nota">Sirve para medir qué tan bien cuenta. No cambia tu entreno.</p>'+'</form>'+
     '<div class="fila"><button type="button" class="btn sec" data-a="otra">Otra serie</button></div>';
   $("res").innerHTML=h;ve("res");}
 document.addEventListener("submit",function(e){if(e.target.id!=="real")return;e.preventDefault();var n=parseInt($("nr").value,10);if(!(n>=0&&n<200))return;
-  var L=log();L.push({t:Date.now(),c:S.R.n,r:n,e:EJ});pon(LOG,JSON.stringify(camSan(L)));
+  var L=log();var x={t:Date.now(),c:S.R.n,r:n,e:EJ},a=$("av");if(S.R.a){x.a=S.R.a;if(a&&a.value)x.b=+a.value;}L.push(x);pon(LOG,JSON.stringify(camSan(L)));
   e.target.outerHTML='<section class="caja" role="status">'+confHTML()+'</section>';});
 document.addEventListener("click",function(e){var b=e.target.closest("[data-a]");if(!b)return;
   if(b.dataset.a==="otra"){abre();return;}
-  if(b.dataset.a==="copia"){var c=camConf(log()),t="Cámara de técnica: "+c.ex+" de "+c.n+" series exactas. Contó/hice: "+log().map(function(x){return (x.e||"curl-barra")+" "+x.c+"/"+x.r;}).join(", ");
+  if(b.dataset.a==="copia"){var c=camConf(log()),t="Cámara de técnica: "+c.ex+" de "+c.n+" series exactas. Contó/hice: "+log().map(function(x){return (x.e||"curl-barra")+" "+x.c+"/"+x.r+(x.a?" ["+x.a+(x.b==null?"":x.b?" cierto":" falso")+"]":"");}).join(", ");
     navigator.clipboard.writeText(t).then(function(){b.textContent="Copiado";},function(){b.textContent="No se pudo copiar";});}});
 $("abre").addEventListener("click",abre);$("fin").addEventListener("click",termina);
 $("gira").addEventListener("click",function(){S.cara=S.cara==="user"?"environment":"user";limpia();est("Abriendo la cámara…");prende().catch(function(){para();ini("No se pudo abrir esa cámara.");});});
