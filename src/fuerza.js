@@ -35,10 +35,10 @@ var FZMN={pecS:"pecho",pec:"pecho",dA:"hombro de enfrente",dL:"hombro de lado",d
   tri:"tríceps",lum:"espalda baja",glu:"glúteos",isq:"parte de atrás del muslo",gem:"pantorrilla",sol:"pantorrilla"};
 function fzMusTx(e){var m=e?musOf(e):null;if(!m||!m.p.length)return "";var a=[];m.p.forEach(function(k){var t=FZMN[k]||MUSN[k];if(a.indexOf(t)<0)a.push(t);});
   return a.length<2?a[0]:a.slice(0,-1).join(", ")+" y "+a[a.length-1];}
-/* número + unidad: con peso en lb; sin peso (asistidas, peso corporal) solo reps */
-function fzSet(x){return x[0]>0?'<b>'+kgs(x[0])+'</b> lb × '+x[1]:'<b>'+x[1]+'</b> reps';}
+/* número + unidad: con peso en lb (asistidas: la ayuda, en negativo); sin peso solo reps */
+function fzSet(x){return x[0]?'<b>'+kgs(x[0])+'</b> lb × '+x[1]:'<b>'+x[1]+'</b> reps';}
 /* barras de cada vez: peso de la serie más pesada de cada día (las últimas 8). La más alta lleva trofeo. */
-function fzBarsHTML(H,sel){var L=H.slice(-8),off=H.length-L.length,useR=L.every(function(h){return !(h.top[0]>0);});
+function fzBarsHTML(H,sel){var L=H.slice(-8),off=H.length-L.length,useR=L.every(function(h){return !h.top[0];});
   var V=L.map(function(h){return useR?h.top[1]:h.top[0];}),mx=Math.max.apply(null,V),mn=Math.min.apply(null,V),bi=-1;
   V.forEach(function(v,i){if(v===mx)bi=i;});
   return '<div class="fzbars" role="group" aria-label="'+(useR?'Repeticiones':'Peso más alto')+' de cada vez que lo hiciste">'+L.map(function(h,i){var v=V[i],pc=mx>mn?32+68*(v-mn)/(mx-mn):70,gi=off+i,d=fromIso(h.d);
@@ -48,8 +48,8 @@ function fzBarsHTML(H,sel){var L=H.slice(-8),off=H.length-L.length,useR=L.every(
 function fzSesHTML(h){if(!h)return "";var d=fromIso(h.d);
   return '<div class="fzses"><span class="fzsd">'+DAYS[d.getDay()].n+' '+fmtD(h.d)+(h.og?' · casa':'')+'</span><div class="fzsp">'+h.sets.map(function(x,i){return '<span><i>'+(i+1)+'</i>'+fzSet(x)+'</span>';}).join("")+'</div></div>';}
 /* lo grande: tu mejor serie y cuánto subiste */
-function fzTopHTML(H,chg){var best=H.reduce(function(a,b){return b.e1>a.e1?b:a;}),bs=best.sets.reduce(function(a,x){return e1rm(x[0],x[1])>e1rm(a[0],a[1])?x:a;}),first=H[0];
-  var c1='<div class="fzbig gold">'+cmI("trofeo")+'<span>Tu mejor vez</span><b>'+(bs[0]>0?kgs(bs[0])+'<small> lb</small>':bs[1]+'<small> reps</small>')+'</b><em>'+(bs[0]>0?'× '+bs[1]+' · ':'')+fmtD(best.d)+'</em></div>';
+function fzTopHTML(H,chg,desde){var best=H.reduce(function(a,b){return b.e1>a.e1?b:a;}),bs=best.sets.reduce(function(a,x){return e1s(exStat,x)>e1s(exStat,a)?x:a;}),first=desde||H[0];
+  var c1='<div class="fzbig gold">'+cmI("trofeo")+'<span>Tu mejor vez</span><b>'+(bs[0]?kgs(bs[0])+'<small> lb</small>':bs[1]+'<small> reps</small>')+'</b><em>'+(bs[0]?'× '+bs[1]+' · ':ASX[exStat]===1&&!bs[2]?'sin ayuda · ':'')+fmtD(best.d)+'</em></div>';
   var c2;if(H.length<2||chg==null)c2='<div class="fzbig">'+cmI("listo")+'<span>Ya empezaste</span><b>1<small> vez</small></b><em>La próxima ya ves si subes</em></div>';
   else if(chg>0)c2='<div class="fzbig up">'+cmI("sube")+'<span>Más fuerte</span><b>+'+chg+'<small> %</small></b><em>que el '+fmtD(first.d)+'</em></div>';
   else if(chg===0)c2='<div class="fzbig eq">'+cmI("igual")+'<span>Igual de fuerte</span><b>0<small> %</small></b><em>que el '+fmtD(first.d)+'</em></div>';
@@ -58,4 +58,4 @@ function fzTopHTML(H,chg){var best=H.reduce(function(a,b){return b.e1>a.e1?b:a;}
 /* récords: una tarjeta por ejercicio con su cuerpo chiquito y el peso en grande */
 function fzRecHTML(B,ids,all){var byId={};allEx().forEach(function(x){byId[x.id]=x;});
   return '<div class="fzrecs">'+ids.slice(0,all?999:6).map(function(id){var b=B[id],x=byId[id]||{n:b.n};
-    return '<button type="button" class="fzrc" data-exs="'+esc(id)+'">'+fzMini(x)+'<span class="fzrn">'+esc(fzCorto(b.n))+'</span><b>'+(b.kg>0?kgs(b.kg)+'<small> lb</small>':b.r+'<small> reps</small>')+'</b><em>'+(b.kg>0?'× '+b.r+' · ':'')+fmtD(b.d)+'</em></button>';}).join("")+'</div>';}
+    return '<button type="button" class="fzrc" data-exs="'+esc(id)+'">'+fzMini(x)+'<span class="fzrn">'+esc(fzCorto(b.n))+'</span><b>'+(b.kg?kgs(b.kg)+'<small> lb</small>':b.r+'<small> reps</small>')+'</b><em>'+(b.kg?'× '+b.r+' · ':'')+fmtD(b.d)+'</em></button>';}).join("")+'</div>';}
