@@ -31,7 +31,7 @@ alter table public.amg_reto_p enable row level security;
 revoke all on table public.amg_reto, public.amg_reto_p from anon, authenticated;
 
 create or replace function public.amg_r_hoy() returns date
-language sql stable set search_path = '' as $$ select (now() at time zone 'America/Mexico_City')::date; $$;
+language sql stable security definer set search_path = '' as $$ select (now() at time zone 'America/Mexico_City')::date; $$;
 
 -- Si ya nadie que haya aceptado queda en el reto, se borra (con sus invitaciones).
 create or replace function public.amg_r_vacio() returns trigger
