@@ -28,10 +28,12 @@ const nav={request:{method:'GET',mode:'navigate',url:B+'?a=1'}};
 (async()=>{
   let s=arma(html);await s.manda('install');await s.manda('activate');s.limpia();
   let r=await s.manda('fetch',nav);ok((await r.text())===html&&s.red().length===0,'abre de la copia sin pedir nada a internet');
-  await s.manda('message',{data:{pvimg:1}});ok(s.red().length===new Set(usa).size,'baja las imágenes de la rutina una vez');
+  await s.manda('message',{data:{pvimg:1}});ok(s.red().length===new Set(usa).size+2,'baja las imágenes de la rutina y el modelo una vez');
+  const mu=s.red().filter(u=>/json/.test(u));ok(mu.length===2&&mu.every(u=>/\?v=[0-9a-f]{10}$/.test(u)),'el modelo se pide con su huella');
+  s.limpia();r=await s.manda('fetch',{request:{method:'GET',mode:'cors',url:mu[0]}});ok(r&&s.red().length===0,'modelo desde la copia');
   s.limpia();await s.manda('message',{data:{pvimg:1}});ok(s.red().length===0,'y no las vuelve a bajar');
   r=await s.manda('fetch',{request:{method:'GET',mode:'no-cors',url:B+usa[0]}});ok(r&&s.red().length===0,'imagen desde la copia');
-  s.cach['pv-vieja']={};await s.manda('activate');ok(!s.cach['pv-vieja']&&s.cach.pvimg,'al cambiar de versión se quedan las imágenes');
+  s.cach['pv-vieja']={};await s.manda('activate');ok(!s.cach['pv-vieja']&&s.cach.pvimg&&s.cach.pvmod,'al cambiar de versión se quedan las imágenes');
   s=arma(html.replace('pv-v:'+ver,'pv-v:0000000000'));let fallo=false;await s.manda('install').catch(()=>{fallo=true;});ok(fallo,'no instala una página de otra versión');
   s=arma('<html>wifi del gym</html>');r=await s.manda('fetch',nav);ok(r&&!Object.keys(s.cach['pv-'+ver]).length,'no guarda la página del wifi');
   console.log('ok',n);
