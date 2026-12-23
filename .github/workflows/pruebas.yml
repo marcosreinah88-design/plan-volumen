@@ -28,7 +28,8 @@ jobs:
         run: |
           python3 -m pip install --quiet "pillow==13.*"
           python3 build.py
-          git diff --exit-code -- index.html sw.js manifest.webmanifest || { echo "::error::index.html/sw.js no están al día: corre python3 build.py y súbelos."; exit 1; }
+          git add -N ex
+          git diff --exit-code --stat -- index.html sw.js manifest.webmanifest ex || { echo "::error::index.html/sw.js/ex no están al día: corre python3 build.py y súbelos."; exit 1; }
       - name: Seguridad
         run: node tests/seguridad.test.js
       - name: Pruebas
