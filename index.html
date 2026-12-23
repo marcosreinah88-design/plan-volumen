@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-IU+ezGwFAsZSYzzziFEYRrLyXAc7u32OkTZXZheQU10=' 'sha256-6R+UREHlc7s65Uc13CRepJfNixKdSh6QKNj/iX7g054=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-xoz5SvkoLXIurCtac09GMtuFQBWzH0m67mQFsrQxEv8=' 'sha256-6R+UREHlc7s65Uc13CRepJfNixKdSh6QKNj/iX7g054=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:62b5bb094b-->
+<!--pv-app--><!--pv-v:8e91bae7bf-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -6072,9 +6072,6 @@ function sugFor(e,last,n,kg,bo){
   if(pb&&pb.n>7){var cut=pb.n>=28?0.2:0.1,wr=Math.min(top,ogRound(top*(1-cut)));
     return {k:"eq",w:wr,r:rr[0],s:'Hoy <b>'+wTx(wr,kg,true,bo)+'</b>, suave (vuelves de pausa)',t:'Hoy: <b>'+wTx(wr,kg,true,bo)+'</b> × '+rr[0]+'–'+rr[1]+', sin llegar al límite (vuelves de '+pb.n+' días de pausa). Si sale fácil, la próxima regresas a '+wTx(top,kg,false,bo)+'.'};}
   if(!bi.pre&&bi.wk===5)return {k:"eq",w:top,s:'Semana ligera: <b>'+wTx(top,kg,false,bo)+'</b>',t:'Semana ligera: <b>'+wTx(top,kg,false,bo)+'</b>, sin llegar al límite.'};
-  /* bajada de 10 % que aprobaste en el entrenador semanal: una vez, y de ahí la progresión de siempre */
-  var cb=typeof cchBaja==="function"?cchBaja(exId(e),last,ogDay(woDate())):null;
-  if(cb&&cb.w<top)return {k:"eq",w:cb.w,r:rr[1],s:'Baja a <b>'+wTx(cb.w,kg,true,bo)+'</b> · busca '+rr[1]+' reps',t:'Hoy: <b>'+wTx(cb.w,kg,true,bo)+'</b> × '+rr[1]+' reps, como aprobaste en tu revisión de la semana. De ahí vuelves a subir.'};
   var mas=repMas(e,top);
   if(mas&&T.length>=Math.min(2,n)&&minR>=rr[1]&&minR<rr[1]+mas)return {k:"eq",w:top,s:'<b>'+wTx(top,kg,false,bo)+'</b> · llega a '+(rr[1]+mas)+' reps',t:'Hoy: <b>'+wTx(top,kg,false,bo)+'</b> otra vez. Es un peso ligero: cuando hagas '+(rr[1]+mas)+' reps en todas, subes '+stTx(kg)+'.'};
   if(T.length>=Math.min(2,n)&&minR>=rr[1]+mas)return {k:"up",w:top+STEP,r:rr[0],s:'<i aria-hidden="true">↑</i> Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b>',t:'Hoy sube a <b>'+wTx(top+STEP,kg,true,bo)+'</b> × '+rr[0]+' reps o más'+(e.bwx?' ('+stTx(kg)+' menos de ayuda)':'')+'.'};
@@ -6099,9 +6096,9 @@ function stallOf(id,D,og){
   return {n:run,b:B};}
 function stallH(e,id,D,og,kg,bo){
   var bi=blockInfo(woDate());if(!bi.pre&&bi.wk===5)return '';
-  var x=stallOf(id,D,og);if(!x||cchEnCurso(id,x.b.d))return '';
+  var x=stallOf(id,D,og);if(!x)return '';
   return '<p class="ex-sug st"><b>Estancado:</b> '+x.n+' sesiones sin superar '+wTx(x.b.top[0],kg,false,bo)+' × '+x.b.top[1]+' ('+fmtD(x.b.d)+').</p>'+
-    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más y come lo del plan: dormir poco o comer menos puede bajar tu fuerza.</li><li>Si sigue igual 2 sesiones más: baja 10 % y vuelve a subir poco a poco, o cámbialo por una variante del mismo músculo, si tú quieres.</li></ol>');}
+    more("st-"+id,"Qué hacer",'<ol class="small muted"><li>Descansa el tiempo completo entre series ('+esc(e.rest)+') y cuida la técnica.</li><li>Duerme 7 h o más: dormir poco puede bajar tu fuerza.</li><li>Si sigue igual, puedes cambiarlo por otro del mismo músculo.</li></ol>');}
 /* ===== rodilla: dolor 0–10 al terminar pierna (dd.rod); avisa cuando llevas 2+ semanas sin molestias ===== */
 var LEGK=PF.LEGK;
 function rodList(){var D=collectDays(),out=[];Object.keys(D).sort().forEach(function(dt){var v=D[dt].rod;if(typeof v==="number")out.push([dt,v]);});return out;}
@@ -8016,7 +8013,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.23-6efa25";
+var APPV="2026.12.23-cd7768";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -13466,17 +13463,18 @@ function rsRachaHTML(S2,mc){
 /* ===== Entrenador semanal, etapa 1 (23 dic 2026). Aprobado por Marcos: "cada semana junta tus registros y te dice qué ajustar, con
    fuente científica; nada cambia sin tu aprobación".
    Cada domingo revisa la semana que termina (los demás días, la última completa) y propone como mucho una cosa de cada tipo:
-     m = modo de la semana que viene · k = ½ taza de arroz o pasta más o menos en la comida · b = bajar 10 % un ejercicio estancado y
-     volver a subir · c = cambiar ese ejercicio (abre la hoja de Cambiar). Todo lo demás son avisos sin botón.
+     m = modo de la semana que viene · k = ½ taza de arroz o pasta más o menos en la comida · c = cambiar un ejercicio estancado (abre la
+     hoja de Cambiar). Todo lo demás son avisos sin botón.
+   Regla de Marcos (23 dic 2026): solo se propone lo que tiene evidencia. Por eso se quitó «bajar 10 % y volver a subir» (clave b): ningún
+   estudio encontrado lo prueba. No regresarla sin uno.
    Usa las cuentas que ya existen (wTrend, WMETA, mgCi, exHistory, wkGoal, dcount, wsumData): aquí solo se decide.
    Doc "entrenador" {e:{clave:{t,r,d,…,_t}}}: r 1 = aprobado, 0 = rechazado. Lo rechazado no se vuelve a proponer mientras siga siendo la
    misma situación (el mismo estancamiento, o el peso sin haber regresado a la meta, o sin una semana ganada en medio).
-   Los umbrales (3 sesiones, 2 comparables, 10 %, 70 % de la dieta, 28 días, ½ taza) son decisiones prácticas, no de un estudio: la
+   Los umbrales (3 sesiones, 2 comparables, 70 % de la dieta, 28 días, ½ taza) son decisiones prácticas, no de un estudio: la
    pantalla lo dice. Fuentes en CCH_F: solo lo que se leyó. ===== */
 var CCH_KC=115,CCH_HC=25,CCH_P=2;   /* ½ taza de arroz cocido (USDA; igual que en la auditoría de dieta) */
 var CCH_F={
   iraki:["Iraki 2019","https://doi.org/10.3390/sports7070154"],
-  plotkin:["Plotkin 2022","https://doi.org/10.7717/peerj.14142"],
   singer:["Singer 2024","https://doi.org/10.3389/fspor.2024.1429789"],
   kassiano:["Kassiano 2022","https://doi.org/10.1519/JSC.0000000000004258"],
   baz:["Baz-Valle 2019","https://doi.org/10.1371/journal.pone.0226989"],
@@ -13487,7 +13485,7 @@ var CCH_F={
 /* ---------- lo guardado (cuentas puras, con prueba) ---------- */
 var CCHD=/^\d{4}-\d\d-\d\d$/;
 function cchSan(e){var o={};if(!e||typeof e!=="object"||Array.isArray(e))return o;
-  Object.keys(e).slice(-400).forEach(function(k){var x=e[k];if(!/^[bckm]:[a-z0-9:-]{1,78}$/.test(k)||!x||typeof x!=="object"||Array.isArray(x))return;
+  Object.keys(e).slice(-400).forEach(function(k){var x=e[k];if(!/^[ckm]:[a-z0-9:-]{1,78}$/.test(k)||!x||typeof x!=="object"||Array.isArray(x))return;
     var y={t:k.charAt(0),_t:typeof x._t==="number"&&isFinite(x._t)?x._t:0};
     if(x.del===1){y.del=1;o[k]=y;return;}
     if(!CCHD.test(x.d||"")||(x.r!==0&&x.r!==1))return;y.d=x.d;y.r=x.r;
@@ -13495,10 +13493,9 @@ function cchSan(e){var o={};if(!e||typeof e!=="object"||Array.isArray(e))return 
     if(CCHD.test(x.f||""))y.f=x.f;
     if(CCHD.test(x.s||""))y.s=x.s;
     if(x.v===1||x.v===-1)y.v=x.v;
-    if(x.og===1)y.og=1;
     if(x.mo==="ocu"||x.mo==="sup")y.mo=x.mo;
-    ["w","e","k"].forEach(function(f){if(typeof x[f]==="number"&&isFinite(x[f])&&Math.abs(x[f])<2000)y[f]=x[f];});
-    if((y.t==="k"&&!y.v)||(y.t==="b"&&(!y.x||(y.r&&!(y.w>0))))||(y.t==="m"&&(!y.mo||!y.s)))return;
+    if(typeof x.k==="number"&&isFinite(x.k)&&Math.abs(x.k)<100)y.k=x.k;
+    if((y.t==="k"&&!y.v)||(y.t==="m"&&(!y.mo||!y.s)))return;
     o[k]=y;});
   return o;}
 /* dos equipos: por decisión gana la copia más nueva */
@@ -13540,13 +13537,6 @@ function cchHist(id,ref,og){var a=iso(ref),de="";pzTodas().forEach(function(p){i
 function cchNom(n){return String(n).split(" (")[0].split(",")[0];}
 function cchLow(n){n=cchNom(n);return n.charAt(0).toLowerCase()+n.slice(1);}
 function cchTaza(v){return '½ taza '+(v>0?'más':'menos');}
-/* bajada aprobada que todavía no se usa: la lee sugFor(). Las sesiones de la semana ligera no la gastan */
-function cchBaja(id,last,og){var E=cchDoc(),r=null;Object.keys(E).forEach(function(k){var x=E[k];
-    if(x.t==="b"&&!x.del&&x.r===1&&x.x===id&&!!x.og===!!og&&(!r||x.d>r.d))r=x;});
-  if(!r)return null;var bi=last&&last.d?blockInfo(fromIso(last.d)):null;
-  return last&&last.d&&last.d>=r.d&&(bi.pre||bi.wk!==5)?null:r;}
-/* ¿sigue en curso una bajada de este ejercicio? entonces Entreno ya no repite "Estancado" */
-function cchEnCurso(id,B){var x=cchDoc()["b:"+id+":"+B];return !!(x&&!x.del&&x.r===1);}
 
 var CCHC={k:"",v:null};
 function cchData(){var key=iso(TODAY)+"|"+Object.keys(S.cache).reduce(function(a,k){return a+((S.cache[k]||{})._t||0)%1e9;},0);if(CCHC.k===key)return CCHC.v;
@@ -13598,22 +13588,16 @@ function cchCalc(){var ref=cchRef(),mon=mondayOf(ref),nx=addD(ref,1),ri=iso(ref)
   if(!NORUT){var up=w.up.length;V.push([up?"listo":"pesa",up?"Subiste en "+up+(up===1?" ejercicio":" ejercicios"):"Sin subir peso ni reps",up?"Contra tu sesión anterior":!b0.pre&&b0.wk===5?"Fue semana ligera: es lo normal":!b0.pre&&b0.wk===0?"Empezaste bloque: aquí se deja más de sobra":"Contra tu sesión anterior"]);
     if(!bn.pre&&bn.wk===5)I.push({ic:"luna",t:(ddiff(nx,TODAY)<=0?"Esta":"La próxima")+" es semana ligera",p:"Mismo peso, menos esfuerzo: no llegues al límite. En fuerza no se cambia nada.",q:"Un grupo de expertos recomienda bajar el ritmo unos 7 días cada 4 a 6 semanas para quitar cansancio.",l:"Es opinión de expertos: todavía no se sabe si hace falta.",f:["bell"]});
     /* un ejercicio por semana: con el de esta revisión ya contestado, el siguiente espera */
-    else if(!per&&!Object.keys(E).some(function(k){var x=E[k];return /[bc]/.test(x.t)&&!x.del&&x.d>=ri;})){var c2=null,GG=GDat(TODAY),vis={},og=!!ogOn();
+    else if(!per&&!Object.keys(E).some(function(k){var x=E[k];return x.t==="c"&&!x.del&&x.d>=ri;})){var c2=null,GG=GDat(TODAY),vis={},og=!!ogOn();
       GK.forEach(function(k){(GG[k]?GG[k].ex:[]).forEach(function(e){var id=exId(e);if(vis[id]||e.bwx)return;vis[id]=1;
-        var H=cchHist(id,ref,og),x=cchStall(H);if(!x||x.u.d<iso(addD(ref,-13)))return;var kb="b:"+id+":"+x.b.d,kc="c:"+id+":"+x.b.d,A=E[kb],w1=x.u.top[0],w9=Math.min(w1,ogRound(w1*0.9)),pr=null;
-        if(A&&A.del)A=null;
-        if(!A&&w9<w1&&w9>0)pr="b";
-        else if((!A||(A.r===0?A.d<iso(mon):H.filter(function(h){return h.d>=A.d;}).length>=5))&&(!E[kc]||E[kc].del)){var s0=swOf(id),zs=swZonas();
-          /* lo que carga una zona que cuidas no se propone cambiar: eso lo decide quien te atiende */
-          if(s0&&!s0.z.some(function(q){return zs.indexOf(q)>=0;})&&swBtn(e,k))pr="c";}
-        if(pr&&(!c2||x.n>c2.x.n))c2={pr:pr,e:e,id:id,k:k,x:x,w1:w1,w9:w9,kb:kb,kc:kc};});});
-      if(c2){var kg=exKg(c2.id,collectDays()),rr=repRange(c2.e.sr),bo=nbOf(c2.e,c2.id,{},collectDays()),nom=esc(cchLow(c2.e.n)),dat=c2.x.n+" sesiones sin superar "+wTx(c2.x.b.top[0],kg,false,bo)+" × "+c2.x.b.top[1]+" ("+fmtD(c2.x.b.d)+").";
-        if(c2.pr==="b")P.push({t:"b",key:c2.kb,d:{x:c2.id,w:c2.w9,e:c2.x.b.e1,og:og?1:0},ic:"pesa",h:"Baja 10 % en "+nom+" y vuelve a subir",
-          p:"Llevas "+dat+" La próxima vez la app te sugiere <b>"+wTx(c2.w9,kg,true,bo)+"</b>"+(rr?" buscando "+rr[1]+" reps":"")+", y de ahí subes como siempre. Descansa completo entre series ("+esc(c2.e.rest)+").",si:"Bajar y volver a subir",
-          q:"En 8 semanas, avanzar con más reps hizo crecer el músculo casi igual que avanzar con más peso. Así, con menos peso y más reps sigues avanzando. Descansar más de 1 minuto entre series podría ayudar un poco.",l:"No hay un estudio que pruebe justo esto de bajar 10 %. Es una forma prudente de salir del atorón, y para fuerza máxima subir peso fue un poquito mejor.",f:["plotkin","singer"]});
-        else P.push({t:"c",key:c2.kc,d:{x:c2.id},go:[c2.k,c2.id],ic:"intercambio",h:"Cambia "+nom+" por uno parecido",
-          p:"Llevas "+dat+" Puedes elegir otro que trabaje lo mismo. Tu historial no se borra.",si:"Ver opciones",
-          q:"Cambiar ejercicios con orden puede ayudar al músculo y a la fuerza; cambiarlos a cada rato puede estorbar. En otro estudio, variar dio resultados parecidos y más motivación.",l:"Son pocos estudios, casi todos con hombres jóvenes, y ninguno probó cambiarlo por estar atorado.",f:["kassiano","baz"]});}}}
+        var H=cchHist(id,ref,og),x=cchStall(H);if(!x||x.u.d<iso(addD(ref,-13)))return;var kc="c:"+id+":"+x.b.d,s0=swOf(id),zs=swZonas();
+        /* lo que carga una zona que cuidas no se propone cambiar: eso lo decide quien te atiende */
+        if((E[kc]&&!E[kc].del)||!s0||s0.z.some(function(q){return zs.indexOf(q)>=0;})||!swBtn(e,k))return;
+        if(!c2||x.n>c2.x.n)c2={e:e,id:id,k:k,x:x,kc:kc};});});
+      if(c2){var kg=exKg(c2.id,collectDays()),bo=nbOf(c2.e,c2.id,{},collectDays()),nom=esc(cchLow(c2.e.n)),dat=c2.x.n+" sesiones sin superar "+wTx(c2.x.b.top[0],kg,false,bo)+" × "+c2.x.b.top[1]+" ("+fmtD(c2.x.b.d)+").";
+        P.push({t:"c",key:c2.kc,d:{x:c2.id},go:[c2.k,c2.id],ic:"intercambio",h:"Cambia "+nom+" por uno parecido",
+          p:"Llevas "+dat+" Puedes elegir otro que trabaje lo mismo; tu historial no se borra. Si prefieres seguir con este, descansa completo entre series ("+esc(c2.e.rest)+").",si:"Ver opciones",
+          q:"Cambiar ejercicios con orden puede ayudar al músculo y a la fuerza; cambiarlos a cada rato puede estorbar. En otro estudio, variar dio resultados parecidos y más motivación. Descansar más de 1 minuto entre series podría ayudar un poco al músculo.",l:"Son pocos estudios, casi todos con hombres jóvenes, y ninguno probó cambiarlo por estar atorado.",f:["kassiano","baz","singer"]});}}}
   return {ref:ref,mon:mon,P:P,I:I,V:V};}
 
 /* ---------- pantalla ---------- */
@@ -13621,14 +13605,10 @@ function cchFs(L){return L.map(function(k){return '<a href="'+CCH_F[k][1]+'" tar
 function cchPq(x,k){return x.q?more("cch-"+k,"¿Por qué?",'<p class="small muted">'+x.q+'</p><p class="small muted"><b>Hasta dónde se sabe:</b> '+x.l+'</p><p class="small muted">Fuente: '+cchFs(x.f)+'</p>'):'';}
 function cchPH(x){return '<div class="cchp">'+cmI(x.ic)+'<div><h4>'+x.h+'</h4><p>'+x.p+'</p><div class="cchb"><button type="button" class="btn pri sm" data-cch="si" data-k="'+esc(x.key)+'">'+x.si+'</button><button type="button" class="btn ghost sm" data-cch="no" data-k="'+esc(x.key)+'">No, gracias</button></div>'+cchPq(x,x.t)+'</div></div>';}
 function cchIH(x,i){return '<div class="cchi'+(x.c?' '+x.c:'')+'">'+cmI(x.ic)+'<div><b>'+x.t+'</b><p>'+x.p+'</p>'+cchPq(x,"i"+i)+'</div></div>';}
-function cchDeW(x){var kg=exKg(x.x,collectDays()),e=cchEx(x.x);return wTx(x.w,kg,true,e?nbOf(e,x.x,{},collectDays()):0);}
 function cchEx(id){var r=null;GK.some(function(k){return (GDat(TODAY)[k]?GDat(TODAY)[k].ex:[]).some(function(e){if(exId(e)===id){r=e;return true;}return false;});});return r;}
 function cchExN(id){var e=cchEx(id)||swRutEx(id)||swOf(id);return e?cchNom(e.n):"Ejercicio";}
 /* qué se decidió y cómo va: [título, cómo va, ¿se puede deshacer?] */
 function cchRes(k,x){var hoy=iso(TODAY);
-  if(x.t==="b"){var n=esc(cchExN(x.x));if(!x.r)return ["Bajar 10 % en "+n,"Dijiste que no"];
-    var H=cchHist(x.x,TODAY,x.og).filter(function(h){return h.d>=x.d;}),m=H.reduce(function(a,h){return Math.max(a,h.e1);},0);
-    return ["Bajar 10 % en "+n,!H.length?"La próxima: "+cchDeW(x):m>x.e?"Funcionó: ya superaste tu mejor marca":H.length===1?"Va 1 sesión":"Van "+H.length+" sesiones, todavía sin superar tu marca",!H.length];}
   if(x.t==="k"){var T=cchTaza(x.v)+" de arroz o pasta";if(!x.r)return [T,"Dijiste que no"];if(x.f)return [T,"Lo quitaste el "+fmtD(x.f)];
     var q=cchDesde();if(q&&x.d<q)return [T,"Era de tu plan anterior"];
     var dd=ddiff(TODAY,fromIso(x.d));if(dd<28)return [T,"Se revisa el "+fmtD(iso(addD(fromIso(x.d),28))),true];
@@ -13660,7 +13640,7 @@ function cchSi(x){var r=Object.assign({t:x.t,r:1,d:iso(TODAY)},x.d);
     show("entreno");wsel=x.go[0];wtoday=false;wfor=null;renderEntreno();var L=WG()[wsel]?WG()[wsel].ex:[],i=-1;L.forEach(function(e,j){if(exId(e)===x.go[1])i=j;});if(i>=0&&!roWo())swAbrir(i);return;}
   if(x.t==="m")setMode(fromIso(x.d.s),x.d.mo);
   cchPon(x.key,r);if(typeof sfx==="function")sfx("serie");renderAll();
-  toast(x.t==="k"?"Listo: ya sale en tu comida":x.t==="b"?"Listo: sale la próxima vez que lo hagas":"Listo: esa semana queda en modo "+(x.d.mo==="ocu"?"Ocupada":"Supervivencia"));}
+  toast(x.t==="k"?"Listo: ya sale en tu comida":"Listo: esa semana queda en modo "+(x.d.mo==="ocu"?"Ocupada":"Supervivencia"));}
 function cchDes(k){var x=cchDoc()[k];if(!x||x.del)return;
   if(x.t==="k"&&x.r&&x.d<iso(TODAY)){var y=cp(x);y.f=iso(TODAY);cchPon(k,y);}
   else{if(x.t==="m"&&x.r&&modeOf(fromIso(x.s))===x.mo)setMode(fromIso(x.s),"full");cchPon(k,null);}
