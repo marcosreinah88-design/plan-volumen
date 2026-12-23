@@ -28,6 +28,18 @@ TS_HOST=' https://challenges.cloudflare.com' if NUBE_TS else ''
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 data=json.load(open(base+'src/data.json',encoding='utf-8'))
+# Las imágenes de la rutina (base64 en data.json, así las usa el artefacto de Claude) salen a ex/r-<huella>.jpg: metidas en
+# index.html pesaban la mitad de la app y se leían en cada arranque. El nombre cambia si cambia la imagen; sw.js las guarda.
+import base64,glob
+os.makedirs(out+'ex',exist_ok=True)
+IMGS=[]
+for i,v in enumerate(data['img']):
+    assert v.startswith('data:image/jpeg;base64,'),'data.json img %d: solo JPEG en base64'%i
+    b=base64.b64decode(v.split(',',1)[1]);f='ex/r-'+hashlib.sha1(b).hexdigest()[:10]+'.jpg'
+    if not os.path.exists(out+f):open(out+f,'wb').write(b)
+    data['img'][i]=f;IMGS.append(f)
+for f in glob.glob(out+'ex/r-*.jpg'):
+    if 'ex/'+os.path.basename(f) not in IMGS:os.remove(f)
 dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 # versión = fecha + huella de todo el código. Si el código no cambió se conserva la fecha que ya tenía index.html:
 # así armar la app otro día (p. ej. la revisión automática) da exactamente el mismo archivo
@@ -61,7 +73,7 @@ head='''<!doctype html>
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--sp-bg:#EEF1F3;--sp-fg:#55606A;--sp-tr:rgba(85,96,106,.18);--sp-ac:#2C5BE0}}
 :root[data-theme="light"]{--sp-bg:#EEF1F3;--sp-fg:#55606A;--sp-tr:rgba(85,96,106,.18);--sp-ac:#2C5BE0}
 html{background:var(--sp-bg)}
-#pvsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--sp-bg);color:var(--sp-fg);transition:opacity .35s ease,visibility .35s}
+#pvsp{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:var(--sp-bg);color:var(--sp-fg);transition:opacity .18s ease,visibility .18s}
 #pvsp img{width:112px;height:112px;border-radius:25px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
 #pvsp .sb{width:120px;height:3px;border-radius:3px;background:var(--sp-tr);overflow:hidden;position:relative}
 #pvsp .sb i{position:absolute;top:0;bottom:0;left:0;width:40%;border-radius:3px;background:var(--sp-ac);animation:pvsp 1.1s ease-in-out infinite}
@@ -76,16 +88,20 @@ html{background:var(--sp-bg)}
 '''
 tail='''
 <script>
-(function(){var s=document.getElementById("pvsp");if(!s)return;function fuera(){s.className="out";setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},450);}
+(function(){var s=document.getElementById("pvsp");if(!s)return;function fuera(){s.className="out";setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},260);}
   if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(fuera);});else fuera();})();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(function(r){r.update();}).catch(function(){});
   /* la app de la Mac (y el iPhone) se queda abierta días: busca versión nueva al volver a la ventana y cada 30 min */
   var lastChk=Date.now();function chk(){if(Date.now()-lastChk<60000)return;lastChk=Date.now();navigator.serviceWorker.getRegistration().then(function(r){if(r)return r.update();}).catch(function(){});}
   document.addEventListener("visibilitychange",function(){if(!document.hidden)chk();});window.addEventListener("focus",chk);setInterval(function(){lastChk=0;chk();},30*60000);
-  /* llegó versión nueva: recarga, pero nunca mientras escribes un peso o reps (espera a que sueltes el campo) */
-  var reloaded=false;function busy(){var a=document.activeElement;return !!a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);}
-  function reload(){if(reloaded)return;if(busy()){document.addEventListener("focusout",function(){setTimeout(reload,800);},{once:true});return;}reloaded=true;location.reload();}
-  navigator.serviceWorker.addEventListener("controllerchange",reload);}
+  /* llegó versión nueva: recarga solo si todavía no tocas nada; si ya la estás usando (una serie, una carrera con GPS)
+     no te saca: avisa "Versión nueva lista" (verBar en src/app.js). La primera instalación no recarga: ya es la nueva. */
+  var teniaSW=!!navigator.serviceWorker.controller,tocada=false,recargada=false;
+  ["pointerdown","keydown"].forEach(function(n){window.addEventListener(n,function(){tocada=true;},{capture:true,passive:true});});
+  function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
+  navigator.serviceWorker.addEventListener("controllerchange",nueva);
+  /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
@@ -102,7 +118,6 @@ for w,h,r in SPL:
 head=head.replace('%%SPLASHLINKS%%','\n'.join(links))
 # Seguridad: política de contenido (CSP). Solo corren los scripts de esta build (por su huella sha256);
 # cualquier código metido en la página no se ejecuta, y solo se puede hablar con GitHub.
-import re,base64
 html=head+body+tail
 hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
@@ -112,7 +127,6 @@ csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'se
      "manifest-src 'self'; worker-src 'self'; frame-src "+(TS_HOST.strip() or "'none'")+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
-open(out+'index.html','w',encoding='utf-8').write(html)
 ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier cambio ahí también actualiza la app
 # cámara de técnica (23 dic 2026): página aparte en camara/, con su propia CSP (deja correr WebAssembly y la cámara, y solo habla con
 # este mismo sitio). La CSP de la app no cambia. camara/ia/ trae MediaPipe Pose tal cual (no lo arma este script).
@@ -123,22 +137,30 @@ ccsp=("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-"+base64
       "style-src 'unsafe-inline'; img-src 'self'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
 os.makedirs(out+'camara',exist_ok=True)
 open(out+'camara/index.html','w',encoding='utf-8').write(ch.replace('%%CSP%%',ccsp))
+# la huella va en el <head>: sw.js solo guarda como versión nueva la página que la trae (nunca una vieja que siga en el servidor)
+html=html.replace('<!--pv-app-->','<!--pv-app--><!--pv-v:'+ver+'-->',1)
+open(out+'index.html','w',encoding='utf-8').write(html)
 open(out+'manifest.webmanifest','w',encoding='utf-8').write(json.dumps({
  "name":"Plan de Volumen","short_name":"Volumen","start_url":"./","scope":"./","display":"standalone",
  "background_color":"#0E1113","theme_color":"#0E1113","lang":"es",
  "version":APPV,
  "icons":[{"src":"icons/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icons/icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False,indent=1))
 open(out+'sw.js','w',encoding='utf-8').write('''/* versión %s: cada build cambia este número y el teléfono baja la app nueva */
-var C="pv-%s",FILES=["./","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
-self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES);}));});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=="pv-fonts"&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
-/* Arranque sin internet o con señal mala: la app se pide a internet, pero si no contesta en 3 s
-   (o falla, o regresa una página rara del wifi del gym) se abre la copia guardada. La versión nueva
-   se sigue bajando en segundo plano y queda lista para la próxima vez. */
-var WAIT=3000,FONTS="pv-fonts",CAM="pv-camara-0.10.35";
+var V="%s",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* imágenes de ejercicios: en su propia caché, que no se borra al cambiar de versión (cada imagen nueva lleva otro nombre) */
+var IMGC="pvimg",IMGS="%s".split(" ").map(function(h){return "ex/r-"+h+".jpg";});
+var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
+/* la app nueva se baja sin pasar por la caché del navegador y solo se acepta si trae la huella de esta versión;
+   si no (servidor a medias, wifi del gym), la instalación falla, sigue la versión de antes y se reintenta después */
+self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
+  return Promise.all([fetch(INICIO,{cache:"no-store",credentials:"same-origin"}).then(function(r){return r.clone().text().then(function(t){
+    if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
+    c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
 /* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
    no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
-function camara(e,ia){var req=e.request,k=ia?req:new URL("camara/",self.registration.scope).href;return caches.open(CAM).then(function(c){
+function camara(e,ia){var req=e.request,k=ia?req:CAMURL;return caches.open(CAM).then(function(c){
   function copia(){return c.match(k).then(function(r){return r||Response.error();});}
   function red(){return fetch(req.url,{cache:ia?"default":"no-store",credentials:"same-origin"}).then(function(r){
     if(!ok(r))return ia?r:copia();
@@ -150,16 +172,21 @@ function ok(r){return r&&r.ok&&r.type==="basic"&&!r.redirected;}
 /* la app de verdad trae la marca pv-app; si no (página del wifi, error), no se guarda ni se muestra */
 function revisar(r,nav){if(!ok(r))return Promise.resolve(false);if(!nav)return Promise.resolve(true);
   return r.clone().text().then(function(t){return t.indexOf("<!--pv-app-->")>=0;},function(){return false;});}
-function guardar(req,r,nav){return revisar(r,nav).then(function(b){if(!b)return null;var cp=r.clone();caches.open(C).then(function(c){return c.put(req,cp);}).catch(function(){});return r;});}
-function copia(req,nav){return caches.match(req,{ignoreSearch:true}).then(function(r){return r||(nav?caches.match("index.html").then(function(x){return x||caches.match("./");}):undefined);});}
-function app(e){var req=e.request,nav=req.mode==="navigate",key=nav?new Request(new URL("./",location.href).href):req;
-  var red=fetch(req.url,{cache:"no-store",credentials:"same-origin"}).then(function(r){return guardar(key,r,nav);});
-  e.waitUntil(red.catch(function(){}));
-  return new Promise(function(res){var listo=false,t;
-    function deCopia(){if(listo)return;copia(key,nav).then(function(r){if(listo)return;if(r){listo=true;clearTimeout(t);res(r);}});}
-    t=setTimeout(deCopia,WAIT);
-    red.then(function(r){if(listo)return;if(r){listo=true;clearTimeout(t);res(r);}else{copia(key,nav).then(function(c){if(listo)return;listo=true;clearTimeout(t);res(c||Response.error());});}},
-      function(){copia(key,nav).then(function(c){if(listo)return;listo=true;clearTimeout(t);res(c||Response.error());});});});}
+/* Arranque: la app abre SIEMPRE de la copia guardada, sin esperar a internet (antes bajaba ~1.7 MB en cada apertura).
+   La versión nueva llega aparte: el navegador revisa sw.js al abrir y la página revisa el manifest (verChk en src/app.js).
+   A internet solo se va si no hay copia. */
+function app(e){var req=e.request,nav=req.mode==="navigate",key=nav?INICIO:req;
+  return caches.open(C).then(function(c){return c.match(key,{ignoreSearch:true}).then(function(h){if(h)return h;
+    return fetch(nav?INICIO:req).then(function(r){return revisar(r,nav).then(function(b){if(b)c.put(key,r.clone()).catch(function(){});return r;});});});});}
+function imagen(e){var req=e.request;return caches.open(IMGC).then(function(c){return c.match(req,{ignoreSearch:true}).then(function(h){if(h)return h;
+  return fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;});});});}
+/* con la app ya abierta: baja las imágenes de la rutina que falten, de 4 en 4, y quita las que ya no se usan */
+function bajaImgs(){return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},quiero={};
+  ks.forEach(function(k){ya[k.url]=1;});var urls=IMGS.map(function(f){return new URL(f,location.href).href;});urls.forEach(function(u){quiero[u]=1;});
+  var L=urls.filter(function(u){return !ya[u];});
+  function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(ok(r))return c.put(u,r);}).catch(function(){L=[];}).then(una);}
+  return Promise.all([una(),una(),una(),una()].concat(ks.filter(function(k){return /\\/ex\\/r-/.test(k.url)&&!quiero[k.url];}).map(function(k){return c.delete(k);})));});});}
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs());});
 /* letras de Google: se guardan la primera vez y después salen de la copia (sin internet no bloquean la pantalla) */
 function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return Promise.race([fetch(req).then(function(r){if(r&&(r.ok||r.type==="opaque"))c.put(req,r.clone()).catch(function(){});return r;}),
@@ -168,9 +195,8 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
-    var cp=new URL("camara/",self.registration.scope).pathname;
-    if(u.pathname.indexOf(cp)===0){e.respondWith(camara(e,u.pathname.indexOf(cp+"ia/")===0));return;}
-    e.respondWith(app(e));return;}
+    if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    e.respondWith(/\\/ex\\/[^\\/]+\\.jpg$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
@@ -183,7 +209,7 @@ self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};
   var p=d&&typeof d.k==="string"?avTexto(d.k).then(function(x){return x&&x.t?{t:x.t,b:x.b,tag:x.g||d.k}:{t:"Plan de Volumen",b:"Tienes un pendiente. Toca para verlo.",tag:d.k};}):Promise.resolve(d);
   e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
-'''%(ver,ver))
+'''%(ver,ver,' '.join(f[5:-4] for f in IMGS)))
 # la versión de esta build también va en el manifest ("version", el navegador lo ignora): la app lo revisa con datos y, si
 # cambió, baja la app nueva mientras está abierta. Va en el manifest y no en un archivo aparte porque la copia de Vercel solo
 # publica index.html, manifest.webmanifest, sw.js, icons y ex.
