@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!--pv-camara-->
+<meta http-equiv="Content-Security-Policy" content="%%CSP%%">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0E1113">
+<link rel="icon" href="../icons/icon-192.png">
+<title>Cámara de técnica</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<main id="ini">
+  <a class="back" href="../">‹ Regresar</a>
+  <h1>Cámara de técnica</h1>
+  <p class="sub">Prueba con un ejercicio: curl de pie, con barra o mancuernas. Cuenta tus reps y te dice cuáles quedaron más cortas.</p>
+  <ol class="pasos">
+    <li><b>Apoya el celular</b> parado, a la altura de tu cintura o pecho y a unos 2 metros.</li>
+    <li><b>Ponte de lado</b>, con el brazo que se ve libre. Que salgas de la cabeza a la cadera.</li>
+    <li><b>Estira el brazo.</b> Cuando diga «Listo», empieza.</li>
+  </ol>
+  <button type="button" class="btn" id="abre">Abrir cámara</button>
+  <p class="nota" id="aviso" role="status">La primera vez baja unos 20 MB. Después funciona sin internet.</p>
+  <section class="caja" id="conf"></section>
+  <details class="caja"><summary>Qué puede fallar</summary>
+    <p>El video se analiza en tu celular. No se graba ni se sube a ningún lado.</p>
+    <p>Se equivoca si hay poca luz, si algo tapa tu brazo, si pasa gente detrás o si no estás de lado.</p>
+    <p>El ángulo del codo trae un error de unos 10° aun con buena vista (<a href="https://www.research-collection.ethz.ch/items/62b944dd-2f46-401c-acdc-b9d98ee4d441" target="_blank" rel="noopener">estudio de la ETH de Zúrich</a>). Por eso solo marca diferencias grandes, no grados.</p>
+    <p>Contar bien depende de dónde pongas el celular: en otro estudio, con sentadillas, fue de 0 a 95 % de aciertos según el lugar (<a href="https://mhealth.jmir.org/2026/1/e82412/PDF" target="_blank" rel="noopener">JMIR 2026</a>).</p>
+    <p>No ve tu espalda, tus muñecas ni si te duele algo. No sustituye a un entrenador.</p>
+  </details>
+</main>
+<main id="cam" hidden>
+  <div id="marco"><video id="v" playsinline muted autoplay></video><canvas id="c"></canvas></div>
+  <div id="arriba"><span id="est" role="status" aria-live="polite">Abriendo la cámara…</span></div>
+  <div id="num" aria-hidden="true"></div>
+  <div id="abajo"><button type="button" class="btn sec" id="gira">Cambiar cámara</button><button type="button" class="btn sec" id="voz"></button><button type="button" class="btn" id="fin">Terminar</button></div>
+</main>
+<main id="res" hidden></main>
+<script type="module">/*JS*/</script>
+</body>
+</html>

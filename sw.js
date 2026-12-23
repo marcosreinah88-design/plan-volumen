@@ -1,11 +1,21 @@
-/* versión 8ba391532e: cada build cambia este número y el teléfono baja la app nueva */
-var C="pv-8ba391532e",FILES=["./","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión 1cf980b51d: cada build cambia este número y el teléfono baja la app nueva */
+var C="pv-1cf980b51d",FILES=["./","manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){return c.addAll(FILES);}));});
-self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=="pv-fonts";}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!=="pv-fonts"&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
 /* Arranque sin internet o con señal mala: la app se pide a internet, pero si no contesta en 3 s
    (o falla, o regresa una página rara del wifi del gym) se abre la copia guardada. La versión nueva
    se sigue bajando en segundo plano y queda lista para la próxima vez. */
-var WAIT=3000,FONTS="pv-fonts";
+var WAIT=3000,FONTS="pv-fonts",CAM="pv-camara-0.10.35";
+/* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
+   no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
+function camara(e,ia){var req=e.request,k=ia?req:new URL("camara/",self.registration.scope).href;return caches.open(CAM).then(function(c){
+  function copia(){return c.match(k).then(function(r){return r||Response.error();});}
+  function red(){return fetch(req.url,{cache:ia?"default":"no-store",credentials:"same-origin"}).then(function(r){
+    if(!ok(r))return ia?r:copia();
+    var cp=r.clone();if(ia){e.waitUntil(c.put(k,cp).catch(function(){}));return r;}
+    return r.clone().text().then(function(t){if(t.indexOf("<!--pv-camara-->")<0)return copia();return c.put(k,cp).then(function(){return r;},function(){return r;});});});}
+  if(ia)return c.match(k).then(function(r){return r||red();});
+  return Promise.race([red(),new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(copia);});}
 function ok(r){return r&&r.ok&&r.type==="basic"&&!r.redirected;}
 /* la app de verdad trae la marca pv-app; si no (página del wifi, error), no se guarda ni se muestra */
 function revisar(r,nav){if(!ok(r))return Promise.resolve(false);if(!nav)return Promise.resolve(true);
@@ -27,7 +37,10 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;e.respondWith(app(e));return;}
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
+    var cp=new URL("camara/",self.registration.scope).pathname;
+    if(u.pathname.indexOf(cp)===0){e.respondWith(camara(e,u.pathname.indexOf(cp+"ia/")===0));return;}
+    e.respondWith(app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
