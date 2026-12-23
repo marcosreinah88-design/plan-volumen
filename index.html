@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-Xco9292IG/5rA49IzvYi3lCYwvuGVOQyEmPKl08+1xM=' 'sha256-6R+UREHlc7s65Uc13CRepJfNixKdSh6QKNj/iX7g054=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-2C+ko+4BKQzNFiOBg4fQuqWaqF7m9br2Lo3HzHv1BVQ=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:43cf5ba9a1-->
+<!--pv-app--><!--pv-v:ce234ce91b-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -8104,7 +8104,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.23-d3fe26";
+var APPV="2026.12.23-3b4d24";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -14688,13 +14688,15 @@ if(typeof module!=="undefined")module.exports=MDL;
      celular y solo le pasa los números a la app. De internet solo se pide el producto a Open Food Facts, con el código y nada más.
    - Los datos de Open Food Facts los llenan voluntarios: nunca se anota nada sin que se vean, se pueden corregir y, si las kcal no
      cuadran con los gramos, se avisa. Lo corregido queda guardado y es lo que sale la próxima vez, también sin internet.
+   - Sin internet (pedido por Marcos el mismo día): escaner/mx.txt trae los productos de México de Open Food Facts con todos los datos
+     (src/escaner/productos.js). Se busca primero ahí y solo si no está se pide a internet. sw.js guarda la copia y el lector (prArch).
    - No cambia la dieta ni los menús: solo suma a lo comido del día.
    - Documento "prod" = {e:{código:{n,b,k,p,h,l,f,u,po,g,o,us,_t} | {del:1,_t}}}, valores por 100 g o ml. En el día, dd.pr =
      {id:{n,g,u,k,p,h,l,c,r,t} | 0 quitado}: lo que se comió, ya calculado (corregir el producto después no cambia días pasados);
      r = comida que sustituye.
    - Solo lo ve quien no pasó por la bienvenida (Marcos): antes de abrirlo a otros va en el aviso de privacidad (Open Food Facts).
    Evidencia (PR_POR): Burke 2011, revisión de 22 estudios: registrar se asocia con bajar más de peso, evidencia débil. ===== */
-var PR_V="9c12775407",PR_MAX=300,PR_DIA=40;
+var PR_V="9c12775407",PR_DV="30ace5d727",PR_MAX=300,PR_DIA=40;
 /* ---------- cuentas puras (tests/escaner.test.js) ---------- */
 /* código escrito o leído → como lo guarda Open Food Facts (8 o 13 dígitos), "" si el dígito verificador no cuadra */
 function prCod(s){s=String(s==null?"":s).replace(/[\s-]/g,"");if(!/^\d{8}$|^\d{12,14}$/.test(s))return "";
@@ -14713,6 +14715,9 @@ function prOFF(j){var P=j&&j.product;if(!P||typeof P!=="object"||j.status===0)re
   var o={n:prTxt(P.product_name_es||P.product_name,60),b:prTxt(String(P.brands||"").split(",")[0],40),k:k,p:g("proteins_100g",100),h:g("carbohydrates_100g",100),l:g("fat_100g",100),f:g("fiber_100g",100),
     u:/(^|[\s\d])(ml|cl|l|lt|litros?|fl oz)\b/i.test(q)&&!/^k?g\b/i.test(q.trim())?"ml":"g"};
   var po=prNum(P.serving_quantity,2000);if(po)o.po=po;return o;}
+/* renglón de la copia de México (escaner/mx.txt) → producto, o null */
+function prMx(t,c){if(!t||!c)return null;var i=t.indexOf("\n"+c+"\t");if(i<0)return null;var L=t.slice(i+1,t.indexOf("\n",i+1)).split("\t"),x={n:prTxt(L[1],60),b:prTxt(L[2],40),k:prNum(L[3],950),p:prNum(L[4],100),h:prNum(L[5],100),l:prNum(L[6],100),f:L[7]?prNum(L[7],100):null,u:L[8]==="m"?"ml":"g"};
+  var po=prNum(L[9],2000);if(po)x.po=po;return prFalta(x)?null:x;}
 /* ¿las kcal cuadran con los gramos? 4, 4 y 9 kcal por gramo (Atwater), 2 la fibra. Unas etiquetas suman la fibra a los carbohidratos y
    otras no, por eso hay un rango; el margen es 20 % más 10 kcal. Si no cuadra puede ser un error o alcohol/edulcorantes: solo avisa */
 function prCuadra(x){if([x.k,x.p,x.h,x.l].some(function(v){return v==null;}))return true;
@@ -14761,8 +14766,14 @@ function prMeal(k){try{return mealName(selDay,k).toLowerCase();}catch(e){return 
 function prMealH(k,dd){if(!prOn())return "";var L=prLista(dd,k);
   if(L.length)return '<div class="ocb"><p class="small muted">Cuenta lo que anotaste en Productos, no lo del plan: '+L.map(function(q){return esc(q.x.n);}).join(", ")+'.</p>'+(prNo()?'':'<button type="button" class="lnk" data-prab="'+k+'">Agregar otro producto</button>')+'</div>';
   return prNo()?'':'<button type="button" class="lnk prmb" data-prab="'+k+'">'+(prCam()?'Escanear lo que comiste':'Buscar el producto que comiste')+'</button>';}
-var PRZ=null,PR_N=0;
-function prAbrir(m){if(prNo())return;PRZ={paso:"scan",r:m||"",d:selDay};lbFrom=document.activeElement;prPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+var PRZ=null,PR_N=0,PR_TX="",PR_TP=null;
+function prMxUrl(){return "escaner/mx.txt?v="+PR_DV;}
+/* lo que sw.js guarda para escanear sin internet (unos 2 MB, una vez; build.py lo manda al abrir la app) */
+function prArch(){return prOn()?[prMxUrl()].concat(prCam()?["escaner/?v="+PR_V,"escaner/zx-3.1.9/zxing.js","escaner/zx-3.1.9/zxing_reader.wasm"]:[]):[];}
+if(typeof window!=="undefined")window.pvEsc=prArch;
+/* la copia se lee al abrir la hoja; nunca falla: sin ella queda "" y se sigue con internet o la etiqueta */
+function prCarga(){if(PR_TX)return Promise.resolve(PR_TX);if(!PR_TP)PR_TP=fetch(prMxUrl()).then(function(r){return r.ok?r.text():"";}).then(function(t){PR_TP=null;return PR_TX=t.slice(0,2)==="# "?t:"";}).catch(function(){PR_TP=null;return "";});return PR_TP;}
+function prAbrir(m){if(prNo())return;PRZ={paso:"scan",r:m||"",d:selDay};lbFrom=document.activeElement;prPinta();prCarga();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
 /* se llama al cerrar la hoja: quita el marco, y con él se apaga la cámara */
 function prCierra(){PRZ=null;PR_N++;var f=$("prfr");if(f)f.remove();}
 var PR_POR='<p class="small muted">En una revisión de 22 estudios, registrar la comida, el ejercicio o el peso se relacionó con bajar más de peso. Los autores llaman débil a esa evidencia, y no estudiaron subir músculo. Aquí sirve para saber cuánto comiste cuando te sales del plan. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3268700/" target="_blank" rel="noopener">Burke 2011</a>.</p>';
@@ -14807,18 +14818,21 @@ function prLee(Z){var F=Z.F,x={n:prTxt(F.n,60),u:F.u==="ml"?"ml":"g"},por=100;if
 function prTot(){var t=$("prt");if(!t||!PRZ||PRZ.paso!=="prod")return;var r=prLee(PRZ);if(typeof r==="string"||r.falta){t.textContent="";return;}var q=prDe(r.x,r.g);
   t.innerHTML='<b>'+fmt.format(q.k)+' kcal</b> · '+fmt1.format(q.p)+' g proteína'+(prCuadra(r.x)?'':'<small>Las calorías no cuadran con los gramos. Compáralas con la etiqueta.</small>');}
 function prVe(c,x,o){PRZ.paso="prod";PRZ.c=c;PRZ.av=o.av||"";PRZ.edit=!!o.edit;PRZ.off=!!o.off;PRZ.F=cp(x);PRZ.F.por="100";if(!PRZ.F.u)PRZ.F.u="g";PRZ.g=x.g?String(x.g):x.po?String(x.po):"";PR_N++;prPinta(o.edit?'[data-prf="n"]':"#prgr");}
-/* código → lo guardado, o Open Food Facts, o copiar la etiqueta */
+/* código → lo guardado, la copia de México, Open Food Facts por internet o copiar la etiqueta */
 function prBusca(s){if(!PRZ)return;var c=prCod(s),er=$("prerr");if(!c){if(er)er.textContent="Ese código no cuadra. Revisa los números.";return;}
   var g=(prDoc().e||{})[c];if(g&&!g.del){prVe(c,g,{});return;}
   if(prTienda(c)){prVe("",{},{edit:1,av:"Ese código lo pone la tienda al pesar el producto y no está en ninguna base. Copia la etiqueta."});return;}
-  if(navigator.onLine===false){prVe(c,{},{edit:1,av:"Sin internet no puedo buscarlo. Copia la etiqueta y la próxima vez ya sale solo."});return;}
-  PRZ.paso="busca";prPinta();var n=++PR_N,ac=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},12000);
+  PRZ.paso="busca";prPinta();var n=++PR_N;
+  Promise.race([prCarga(),new Promise(function(si){setTimeout(function(){si("");},6000);})]).then(function(t){if(n!==PR_N||!PRZ)return;var x=prMx(t,c);if(x){x.o="off";prVe(c,x,{off:1,av:prCuadra(x)?"":PR_OJO});}else prRed(c);});}
+var PR_OJO="Ojo: las calorías no cuadran con los gramos. Compáralas con la etiqueta antes de anotarlo.";
+function prRed(c){if(navigator.onLine===false){prVe(c,{},{edit:1,av:"No está en la copia que tienes guardada y no hay internet. Copia la etiqueta y la próxima vez ya sale solo."});return;}
+  var n=++PR_N,ac=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},12000);
   fetch("https://world.openfoodfacts.org/api/v2/product/"+c+".json?fields=code,product_name,product_name_es,brands,quantity,product_quantity_unit,serving_quantity,serving_quantity_unit,nutrition_data_per,nutriments",
     {credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("off "+r.status);return r.json();}).then(function(j){
       clearTimeout(tm);if(n!==PR_N||!PRZ)return;var x=j&&prOFF(j);
       if(!x||(!x.n&&x.k==null)){prVe(c,{},{edit:1,av:"No está en Open Food Facts. Copia la etiqueta y la próxima vez ya sale solo."});return;}
       if(prFalta(x)){prVe(c,x,{edit:1,off:1,av:"Le faltan datos. Complétalos con la etiqueta."});return;}
-      x.o="off";prVe(c,x,{off:1,av:prCuadra(x)?"":"Ojo: las calorías no cuadran con los gramos. Compáralas con la etiqueta antes de anotarlo."});
+      x.o="off";prVe(c,x,{off:1,av:prCuadra(x)?"":PR_OJO});
     }).catch(function(){clearTimeout(tm);if(n!==PR_N||!PRZ)return;prVe(c,{},{edit:1,av:"No pude conectarme con Open Food Facts. Copia la etiqueta o intenta más tarde."});});}
 function prAnota(){var Z=PRZ,r=prLee(Z),er=$("prerr");if(typeof r==="string"||r.falta){er.textContent=r.falta||r;return;}
   var d=Z.d,dd=dayDoc(d);if(prLista(dd).length>=PR_DIA){er.textContent="Ya son "+PR_DIA+" productos en este día.";return;}
@@ -14849,7 +14863,7 @@ if(typeof document!=="undefined"&&document.getElementById("prc"))(function(){
     else if(D.pra==="ok")prAnota();});
   lb.addEventListener("input",function(e){if(!PRZ||PRZ.paso!=="prod")return;var t=e.target;if(t.id==="prgr")PRZ.g=t.value;else if(t.dataset.prf)PRZ.F[t.dataset.prf]=t.value;else return;prTot();});
 })();
-if(typeof module!=="undefined")module.exports={prCod:prCod,prTienda:prTienda,prOFF:prOFF,prCuadra:prCuadra,prDe:prDe,prSan:prSan,prSanDia:prSanDia,prJunta:prJunta,prJuntaDia:prJuntaDia,prLista:prLista,prSuma:prSuma,prLee:prLee,PR_MAX:PR_MAX};
+if(typeof module!=="undefined")module.exports={prMx:prMx,prCod:prCod,prTienda:prTienda,prOFF:prOFF,prCuadra:prCuadra,prDe:prDe,prSan:prSan,prSanDia:prSanDia,prJunta:prJunta,prJuntaDia:prJuntaDia,prLista:prLista,prSuma:prSuma,prLee:prLee,PR_MAX:PR_MAX};
 
 /* arranque: si estabas a media sesión, abre Entreno */
 setSync("local");
@@ -14889,7 +14903,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
   navigator.serviceWorker.addEventListener("controllerchange",nueva);
   /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
-  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[]});}).catch(function(){});},3000);}
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[]});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
