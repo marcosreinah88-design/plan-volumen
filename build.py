@@ -141,7 +141,7 @@ assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
 ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier cambio ahí también actualiza la app
 # cámara de técnica (23 dic 2026): página aparte en camara/, con su propia CSP (deja correr WebAssembly y la cámara, y solo habla con
 # este mismo sitio). La CSP de la app no cambia. camara/ia/ trae MediaPipe Pose tal cual (no lo arma este script).
-cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['ejercicios.js','contador.js','camara.js'])
+cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['ejercicios.js','contador.js','pesos.js','red.js','camara.js'])
 # nombres de los ejercicios que la cámara puede medir (los de CAM_G), para el selector
 cg=re.search(r'(?s)var CAM_G=\{(.*?)\n\};',cj).group(1);cid=' '.join(re.findall(r'"([^"]*)"',cg)).split()
 cn=dict(re.findall(r'\{id:"([^"]+)",n:"([^"]+)"',open(base+'src/biblioteca.js',encoding='utf-8').read()))
