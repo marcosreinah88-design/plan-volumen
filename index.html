@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-+cWJIpLnV/umJdGnBBwHATQRYnOxhG1GMiVuZDkjyss=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-MDthdQXKY4SEzYB0pLqLT7E6kCTfgADHX8mdfwpy+T8=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:f1307ddf71-->
+<!--pv-app--><!--pv-v:c626dd78f5-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3538,7 +3538,7 @@ function pfReload(){var now="";try{now=localStorage.getItem("pvm:perfil")||"";}c
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 /* foto j (0 inicio, 1 final) de un ejercicio, sacada de nuestro modelo (src/modelo/fotos.js): ex/m-<id>-0.webp y -1.webp. build.py pone IM_V (la
    huella de todas las fotos) e IM_A (los que usan las fotos de otro). Sin build.py (el artefacto de Claude) salen las de data.json (img) */
-var IM_V="76a748a746",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
+var IM_V="ba4a2e50a4",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
 function mdFoto(id,j){return IM_V&&id?"ex/m-"+(IM_A[id]||id)+"-"+j+".webp?v="+IM_V:"";}
 function exImg(e,j){if(IM_V)return mdFoto(mdDe(e),j);var im=e&&e.img||[];return im.length?IMG[im[j]!=null?im[j]:im[0]]||"":"";}
 
@@ -8104,7 +8104,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.24-511193";
+var APPV="2026.12.24-de3994";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
