@@ -2,22 +2,20 @@
 -- Supabase → SQL Editor → New query → Run, DESPUÉS de amigos.sql, amigos2.sql y juntos.sql (y retos.sql, si ya está).
 -- Se puede correr otra vez sin romper nada.
 --
--- Formas de entrar (el mismo día Marcos agregó Face ID o huella, Google y Microsoft; Apple no, porque cobra):
---   c = usuario y contraseña · p = passkey (Face ID, huella) · r = clave de recuperación.
---   Cada una guarda ver_x (sha256 de lo que manda la app para probar que es la persona) y llave_x (la llave del respaldo, SIEMPRE
---   cifrada con ese secreto). Toda cuenta tiene c o p, y r. Google y Microsoft solo dicen de quién es la cuenta: después hay que
---   abrirla con c, p o r. Marcos (24 dic): "quítame la capacidad de verlos". No agregar nunca una llave que se pueda leer aquí.
+-- Formas de entrar: c = usuario y contraseña · p = passkey (Face ID, huella) · g = Google · m = Microsoft.
+--   Con Google o Microsoft la app guarda un secreto al azar en el Drive o el OneDrive de la persona y entra con él. Aquí no llega su
+--   correo, su nombre ni su foto, y Supabase no participa en esa entrada.
+--   Cada forma guarda ver_x (sha256 de lo que manda la app para probar que es la persona) y llave_x (la llave del respaldo, SIEMPRE
+--   cifrada con ese secreto). Toda cuenta tiene al menos una. Marcos (24 dic): "quítame la capacidad de verlos". No agregar nunca una
+--   llave que se pueda leer aquí.
 --
 -- Qué guarda (solo de quien crea una cuenta):
 --   cta_cuenta : usuario (inventado, o al azar si entró con passkey, Google o Microsoft), UN respaldo cifrado, sus llaves, la
 --                versión del aviso que aceptó con fecha y hora (constancia del consentimiento) y la última vez que se usó.
---                ext = huella (sha256) de su número de cuenta de Google o Microsoft. El correo, nombre y foto que mandan ellos se
---                borran al momento, con el usuario que crea Supabase (cta_da_pase).
 --   cta_ses    : qué equipos (sesión anónima) entraron a la cuenta.
---   cta_pase   : papelito de un solo uso (15 min) para pasar de la sesión de Google o Microsoft a la anónima del equipo.
 --   cta_fallo  : intentos fallidos de entrar, para frenar a quien adivina contraseñas. Se borran a las 24 horas.
--- El respaldo se cifra en el equipo (AES-256-GCM) antes de subir. Aquí nunca llegan la contraseña, la clave de recuperación ni
--- el secreto de la passkey. Nadie que vea esta base puede abrir el respaldo ni recuperarlo si se pierden todas.
+-- El respaldo se cifra en el equipo (AES-256-GCM) antes de subir. Aquí nunca llegan la contraseña ni
+-- los secretos de la passkey, Google o Microsoft. Nadie que vea esta base puede abrir el respaldo ni recuperarlo si se pierden todas.
 -- Cuánto dura: hasta que la persona borre su cuenta, o 12 meses sin abrir la app (cta_limpiar).
 -- Tope de espacio: cada respaldo ≤ 3 MB; no se crean cuentas nuevas si la tabla pasa de 300 MB (el plan gratis da 500).
 --
@@ -29,8 +27,8 @@ create table if not exists public.cta_cuenta (
   usuario text not null unique check (usuario ~ '^[a-z0-9_.]{4,20}$'),
   ver_c bytea, llave_c text check (char_length(llave_c) <= 300),          -- contraseña
   ver_p bytea, llave_p text check (char_length(llave_p) <= 300),          -- passkey
-  ver_r bytea unique, llave_r text check (char_length(llave_r) <= 300),   -- clave de recuperación (sirve sin saber el usuario)
-  ext text unique check (ext ~ '^[ga]:[0-9a-f]{64}$'),                    -- 'g:' Google o 'a:' Microsoft + sha256 de su número
+  ver_g bytea, llave_g text check (char_length(llave_g) <= 300),          -- Google (secreto en su Drive)
+  ver_m bytea, llave_m text check (char_length(llave_m) <= 300),          -- Microsoft (secreto en su OneDrive)
   datos text check (datos is null or octet_length(datos) <= 3145728),
   rev bigint not null default 0,
   acepta_v text not null check (char_length(acepta_v) between 1 and 20),
@@ -38,8 +36,8 @@ create table if not exists public.cta_cuenta (
   creada timestamptz not null default now(),
   visto timestamptz not null default now(),
   constraint cta_formas check (
-    (ver_c is null) = (llave_c is null) and (ver_p is null) = (llave_p is null) and ver_r is not null and llave_r is not null
-    and (ver_c is not null or ver_p is not null))
+    (ver_c is null) = (llave_c is null) and (ver_p is null) = (llave_p is null) and (ver_g is null) = (llave_g is null)
+    and (ver_m is null) = (llave_m is null) and num_nonnulls(ver_c, ver_p, ver_g, ver_m) >= 1)
 );
 create table if not exists public.cta_ses (
   usuario uuid primary key references auth.users (id) on delete cascade,
@@ -53,16 +51,10 @@ create table if not exists public.cta_fallo (
   t timestamptz not null default now()
 );
 create index if not exists cta_fallo_k on public.cta_fallo (k, t);
-create table if not exists public.cta_pase (
-  h bytea primary key,         -- sha256 del papelito
-  ext text not null,
-  t timestamptz not null default now()
-);
 alter table public.cta_cuenta enable row level security;
-alter table public.cta_pase enable row level security;
 alter table public.cta_ses enable row level security;
 alter table public.cta_fallo enable row level security;
-revoke all on table public.cta_cuenta, public.cta_ses, public.cta_fallo, public.cta_pase from anon, authenticated;
+revoke all on table public.cta_cuenta, public.cta_ses, public.cta_fallo from anon, authenticated;
 
 -- Lo que manda la app: 32 bytes en base64url (43 caracteres). null si viene mal.
 create or replace function public.cta_huella(p text) returns bytea
@@ -76,14 +68,11 @@ language sql stable security definer set search_path = '' as $$
   select s.cuenta from public.cta_ses s where s.usuario = auth.uid() and s.activa;
 $$;
 
--- El usuario de Google o Microsoft se borra al dar el pase; aquí, por si alguien salió antes de llegar a ese paso.
+-- Cuentas sin uso e intentos viejos.
 create or replace function public.cta_limpiar() returns void
 language sql security definer set search_path = '' as $$
   delete from public.cta_cuenta where visto < now() - interval '12 months';
   delete from public.cta_fallo where t < now() - interval '24 hours';
-  delete from public.cta_pase where t < now() - interval '15 minutes';
-  delete from auth.users u where not coalesce(u.is_anonymous, false) and u.raw_app_meta_data->>'provider' in ('google', 'azure')
-     and greatest(u.created_at, coalesce(u.last_sign_in_at, u.created_at)) < now() - interval '1 day';
 $$;
 
 -- ¿Otro equipo de esta cuenta tiene un perfil de Amigos que se puede traer a este? (y este no tiene uno)
@@ -100,97 +89,56 @@ begin
   return o;
 end $$;
 
--- Qué formas de entrar tiene: letras de c, p y xg o xa (amarrada a Google o a Microsoft).
+-- Qué formas de entrar tiene: letras de c, p, g y m.
 create or replace function public.cta_f(c uuid) returns text
 language sql stable security definer set search_path = '' as $$
-  select concat(case when ver_c is not null then 'c' end, case when ver_p is not null then 'p' end, case when ext is not null then 'x' || left(ext, 1) end)
+  select concat(case when ver_c is not null then 'c' end, case when ver_p is not null then 'p' end, case when ver_g is not null then 'g' end, case when ver_m is not null then 'm' end)
     from public.cta_cuenta where id = c;
 $$;
-
--- Google o Microsoft, paso 1: lo llama la sesión de Google o Microsoft y recibe un papelito de un solo uso. La cuenta se amarra a la
--- identidad con la que se acaba de entrar (proveedor + su número), no al correo: así un correo repetido no abre la cuenta de otro.
--- Aquí mismo se borra el usuario que creó Supabase, con su correo, nombre y foto: solo queda la huella de su número.
-create or replace function public.cta_da_pase() returns jsonb
-language plpgsql security definer set search_path = '' as $$
-declare u uuid := auth.uid(); e text; k text := replace(gen_random_uuid()::text || gen_random_uuid()::text, '-', '');
-begin
-  if u is null then raise exception 'sesion'; end if;
-  if (select coalesce(a.is_anonymous, false) from auth.users a where a.id = u) then return '{"e":"ext"}'; end if;
-  select left(i.provider, 1) || ':' || encode(sha256(convert_to(i.provider || ':' || i.provider_id, 'UTF8')), 'hex') into e from auth.identities i
-   where i.user_id = u and i.provider in ('google', 'azure') and i.last_sign_in_at > now() - interval '15 minutes'
-   order by i.last_sign_in_at desc limit 1;
-  if e is null then return '{"e":"ext"}'; end if;
-  delete from public.cta_pase where ext = e or t < now() - interval '15 minutes';
-  insert into public.cta_pase (h, ext) values (sha256(convert_to(k, 'UTF8')), e);
-  -- La bitácora de Supabase también apunta el correo. Si no hay permiso, no se detiene la entrada: ver el paso de Audit Logs en LEEME.
-  begin delete from auth.audit_log_entries where payload->>'actor_id' = u::text; exception when others then null; end;
-  delete from auth.users where id = u;
-  return jsonb_build_object('ok', true, 'pase', k);
-end $$;
-
--- Paso 2: lo llama la sesión anónima del equipo con el papelito. Cuenta nueva: {"nueva":true} (el papelito sigue sirviendo para
--- cta_crear). Si ya existe, regresa el usuario; no abre nada: falta la passkey, la contraseña o la clave.
-create or replace function public.cta_ext(p_pase text) returns jsonb
-language plpgsql security definer set search_path = '' as $$
-declare u uuid := auth.uid(); p public.cta_pase; x public.cta_cuenta;
-begin
-  if u is null then raise exception 'sesion'; end if;
-  select * into p from public.cta_pase where h = sha256(convert_to(coalesce(p_pase, ''), 'UTF8')) and t > now() - interval '15 minutes';
-  if p.h is null then return '{"e":"ext"}'; end if;
-  select * into x from public.cta_cuenta where ext = p.ext;
-  if x.id is null then return '{"nueva":true}'; end if;
-  delete from public.cta_pase where h = p.h;
-  return jsonb_build_object('usuario', x.usuario, 'f', public.cta_f(x.id));
-end $$;
 
 -- ¿Vienen bien las formas de entrar? {"c":[valor, llave], "p":null, …}. Las que no van se quedan como están; null la quita.
 create or replace function public.cta_l_ok(l jsonb) returns boolean
 language sql immutable security definer set search_path = '' as $$
   select jsonb_typeof(l) = 'object' and not exists (select 1 from jsonb_each(case when jsonb_typeof(l) = 'object' then l else '{}' end) j
-    where j.key not in ('c', 'p', 'r') or not (jsonb_typeof(j.value) = 'null' or (jsonb_typeof(j.value) = 'array' and jsonb_array_length(j.value) = 2
+    where j.key not in ('c', 'p', 'g', 'm') or not (jsonb_typeof(j.value) = 'null' or (jsonb_typeof(j.value) = 'array' and jsonb_array_length(j.value) = 2
       and public.cta_huella(j.value->>0) is not null
       and (char_length(j.value->>1) between 40 and 300) is true)));
 $$;
 
--- Crear la cuenta de este equipo. p_pase solo si viene de Google o Microsoft.
-create or replace function public.cta_crear(p_usuario text, p_l jsonb, p_acepta text, p_pase text default null) returns jsonb
+-- Crear la cuenta de este equipo.
+create or replace function public.cta_crear(p_usuario text, p_l jsonb, p_acepta text) returns jsonb
 language plpgsql security definer set search_path = '' as $$
-declare u uuid := auth.uid(); us text := lower(btrim(coalesce(p_usuario, ''))); c uuid; p public.cta_pase; k text;
+declare u uuid := auth.uid(); us text := lower(btrim(coalesce(p_usuario, ''))); c uuid;
 begin
   if u is null then raise exception 'sesion'; end if;
   if us !~ '^[a-z0-9_.]{4,20}$' then return '{"e":"usuario"}'; end if;
   if public.cta_l_ok(p_l) is not true or coalesce(char_length(p_acepta), 0) not between 1 and 20 then return '{"e":"datos"}'; end if;
   if public.cta_mia() is not null then return '{"e":"ya"}'; end if;
-  if p_pase is not null then
-    select * into p from public.cta_pase where h = sha256(convert_to(p_pase, 'UTF8')) and t > now() - interval '15 minutes';
-    if p.h is null then return '{"e":"ext"}'; end if;
-  end if;
   if (select count(*) from public.cta_fallo f where f.k = 'n:' || u and f.t > now() - interval '24 hours') >= 3 then return '{"e":"limite"}'; end if;
   perform public.cta_limpiar();
   if pg_total_relation_size('public.cta_cuenta') > 314572800 then return '{"e":"lleno"}'; end if;
   begin
-    insert into public.cta_cuenta (usuario, ver_c, llave_c, ver_p, llave_p, ver_r, llave_r, ext, acepta_v)
-    values (us, public.cta_huella(p_l->'c'->>0), p_l->'c'->>1, public.cta_huella(p_l->'p'->>0), p_l->'p'->>1, public.cta_huella(p_l->'r'->>0), p_l->'r'->>1,
-            p.ext, p_acepta) returning id into c;
-  exception when unique_violation then get stacked diagnostics k = constraint_name; return case when k like '%ext%' then '{"e":"ext"}' else '{"e":"ocupado"}' end;
+    insert into public.cta_cuenta (usuario, ver_c, llave_c, ver_p, llave_p, ver_g, llave_g, ver_m, llave_m, acepta_v)
+    values (us, public.cta_huella(p_l->'c'->>0), p_l->'c'->>1, public.cta_huella(p_l->'p'->>0), p_l->'p'->>1,
+            public.cta_huella(p_l->'g'->>0), p_l->'g'->>1, public.cta_huella(p_l->'m'->>0), p_l->'m'->>1, p_acepta) returning id into c;
+  exception when unique_violation then return '{"e":"ocupado"}';
             when check_violation then return '{"e":"datos"}';
   end;
-  delete from public.cta_pase where h = p.h;
   insert into public.cta_fallo (k) values ('n:' || u);
   insert into public.cta_ses as s (usuario, cuenta) values (u, c)
     on conflict (usuario) do update set cuenta = excluded.cuenta, activa = true, t = now();
   return jsonb_build_object('ok', true, 'rev', 0);
 end $$;
 
--- Revisa una forma de entrar (p_tipo c, p o r). La clave de recuperación sirve sin usuario (125 bits al azar). Regresa la cuenta, o null y anota el intento.
+-- Revisa una forma de entrar (p_tipo c, p, g o m). Regresa la cuenta, o null y anota el intento.
 -- Freno: 8 intentos por equipo en 15 min y 30 por cuenta en 1 hora.
 create or replace function public.cta_revisa(p_usuario text, p_clave text, p_tipo text) returns uuid
 language plpgsql security definer set search_path = '' as $$
 declare us text := lower(btrim(coalesce(p_usuario, ''))); c uuid; h bytea := public.cta_huella(p_clave);
 begin
-  select x.id into c from public.cta_cuenta x where h is not null
-    and (case p_tipo when 'c' then x.usuario = us and x.ver_c = h when 'p' then x.usuario = us and x.ver_p = h when 'r' then x.ver_r = h else false end);
-  if c is null then insert into public.cta_fallo (k) values ('s:' || auth.uid()), ('c:' || left(case when p_tipo = 'r' then '' else us end, 20)); end if;
+  select x.id into c from public.cta_cuenta x where h is not null and x.usuario = us
+    and (case p_tipo when 'c' then x.ver_c when 'p' then x.ver_p when 'g' then x.ver_g when 'm' then x.ver_m end) = h;
+  if c is null then insert into public.cta_fallo (k) values ('s:' || auth.uid()), ('c:' || left(us, 20)); end if;
   return c;
 end $$;
 create or replace function public.cta_frenada(p_usuario text) returns boolean
@@ -211,7 +159,16 @@ begin
   insert into public.cta_ses as s (usuario, cuenta) values (u, c)
     on conflict (usuario) do update set cuenta = excluded.cuenta, activa = true, t = now();
   update public.cta_cuenta set visto = now() where id = c returning * into x;
-  return jsonb_build_object('ok', true, 'usuario', x.usuario, 'f', public.cta_f(c), 'llave', case p_tipo when 'c' then x.llave_c when 'p' then x.llave_p else x.llave_r end);
+  return jsonb_build_object('ok', true, 'usuario', x.usuario, 'f', public.cta_f(c), 'llave', case p_tipo when 'c' then x.llave_c when 'p' then x.llave_p when 'g' then x.llave_g else x.llave_m end);
+end $$;
+
+-- ¿Esta forma abre alguna cuenta? Sin entrar: para no agregar a una cuenta un Google o Microsoft que ya abre otra.
+create or replace function public.cta_prueba(p_usuario text, p_clave text, p_tipo text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+begin
+  if auth.uid() is null then raise exception 'sesion'; end if;
+  if public.cta_frenada(p_usuario) then return '{"e":"espera"}'; end if;
+  return case when public.cta_revisa(p_usuario, p_clave, p_tipo) is null then '{"e":"clave"}' else '{"ok":true}' end::jsonb;
 end $$;
 
 -- Bajar el respaldo. Si p_rev es la que ya tiene el equipo, solo regresa el número (no gasta internet).
@@ -241,7 +198,7 @@ begin
 end $$;
 
 -- Cambiar formas de entrar (pide probar una de ahora). Las que no vengan se quedan igual; null
--- quita. Cierra la cuenta en los demás equipos, menos si solo se agrega una passkey.
+-- quita. Cierra la cuenta en los demás equipos, menos si no cambia la contraseña.
 create or replace function public.cta_clave(p_usuario text, p_clave text, p_tipo text, p_l jsonb) returns jsonb
 language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid(); c uuid;
@@ -255,11 +212,12 @@ begin
     update public.cta_cuenta x set
       ver_c = case when p_l ? 'c' then public.cta_huella(p_l->'c'->>0) else x.ver_c end, llave_c = case when p_l ? 'c' then p_l->'c'->>1 else x.llave_c end,
       ver_p = case when p_l ? 'p' then public.cta_huella(p_l->'p'->>0) else x.ver_p end, llave_p = case when p_l ? 'p' then p_l->'p'->>1 else x.llave_p end,
-      ver_r = case when p_l ? 'r' then public.cta_huella(p_l->'r'->>0) else x.ver_r end, llave_r = case when p_l ? 'r' then p_l->'r'->>1 else x.llave_r end,
+      ver_g = case when p_l ? 'g' then public.cta_huella(p_l->'g'->>0) else x.ver_g end, llave_g = case when p_l ? 'g' then p_l->'g'->>1 else x.llave_g end,
+      ver_m = case when p_l ? 'm' then public.cta_huella(p_l->'m'->>0) else x.ver_m end, llave_m = case when p_l ? 'm' then p_l->'m'->>1 else x.llave_m end,
       visto = now() where x.id = c;
-  exception when check_violation or unique_violation then return '{"e":"datos"}';
+  exception when check_violation then return '{"e":"datos"}';
   end;
-  if p_l - 'p' <> '{}' then update public.cta_ses set activa = false where cuenta = c and usuario <> u; end if;
+  if p_l ? 'c' then update public.cta_ses set activa = false where cuenta = c and usuario <> u; end if;
   insert into public.cta_ses as s (usuario, cuenta) values (u, c)
     on conflict (usuario) do update set cuenta = excluded.cuenta, activa = true, t = now();
   return '{"ok":true}';
@@ -333,15 +291,14 @@ end $$;
 revoke all on function public.cta_huella(text) from public, anon, authenticated;
 revoke all on function public.cta_f(uuid) from public, anon, authenticated;
 revoke all on function public.cta_l_ok(jsonb) from public, anon, authenticated;
-revoke all on function public.cta_da_pase() from public, anon, authenticated;
-revoke all on function public.cta_ext(text) from public, anon, authenticated;
 revoke all on function public.cta_mia() from public, anon, authenticated;
 revoke all on function public.cta_limpiar() from public, anon, authenticated;
 revoke all on function public.cta_amg_de(uuid) from public, anon, authenticated;
-revoke all on function public.cta_crear(text, jsonb, text, text) from public, anon, authenticated;
+revoke all on function public.cta_crear(text, jsonb, text) from public, anon, authenticated;
 revoke all on function public.cta_revisa(text, text, text) from public, anon, authenticated;
 revoke all on function public.cta_frenada(text) from public, anon, authenticated;
 revoke all on function public.cta_entrar(text, text, text) from public, anon, authenticated;
+revoke all on function public.cta_prueba(text, text, text) from public, anon, authenticated;
 revoke all on function public.cta_bajar(bigint) from public, anon, authenticated;
 revoke all on function public.cta_subir(bigint, text) from public, anon, authenticated;
 revoke all on function public.cta_clave(text, text, text, jsonb) from public, anon, authenticated;
@@ -349,10 +306,9 @@ revoke all on function public.cta_acepta(text) from public, anon, authenticated;
 revoke all on function public.cta_salir() from public, anon, authenticated;
 revoke all on function public.cta_borrar() from public, anon, authenticated;
 revoke all on function public.cta_traer_amigos() from public, anon, authenticated;
-grant execute on function public.cta_crear(text, jsonb, text, text) to authenticated;
-grant execute on function public.cta_da_pase() to authenticated;
-grant execute on function public.cta_ext(text) to authenticated;
+grant execute on function public.cta_crear(text, jsonb, text) to authenticated;
 grant execute on function public.cta_entrar(text, text, text) to authenticated;
+grant execute on function public.cta_prueba(text, text, text) to authenticated;
 grant execute on function public.cta_bajar(bigint) to authenticated;
 grant execute on function public.cta_subir(bigint, text) to authenticated;
 grant execute on function public.cta_clave(text, text, text, jsonb) to authenticated;

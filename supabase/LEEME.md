@@ -63,28 +63,29 @@ Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 
 Una sola vez: SQL Editor → correr `sql/cuentas.sql`. Con eso ya sirven Face ID o huella y usuario + contraseña. No hay función nueva.
 Qué guarda la nube: usuario (inventado o al azar), respaldo cifrado en el equipo (AES-256), sus llaves, huellas para comprobar cada forma
 de entrar, constancia del consentimiento y última vez de uso. Nadie más puede abrir el
-respaldo, tampoco quien administra la base. De Google o Microsoft solo queda la huella de su número de cuenta: el correo, nombre y foto
-se borran al entrar.
+respaldo, tampoco quien administra la base. Google y Microsoft no pasan por Supabase: el secreto con el que se entra vive en el Drive o el
+OneDrive de cada persona, y no nos llega su correo, su nombre ni su foto. No hay que prender nada en Authentication → Providers.
+**Conviene prender Google junto con las cuentas:** es lo que deja entrar a quien cambia de iPhone a Android.
 
-### Google (opcional, gratis)
-1. [Google Auth Platform](https://console.cloud.google.com/auth): proyecto nuevo, nombre de la app y correo de contacto. Audience: External,
-   y luego "Publish app" (solo se piden correo y perfil, que no necesitan revisión de Google).
-2. Data Access: agregar `openid`. Clients → Create client → Web application. Authorized JavaScript origins:
-   `https://marcosreinah88-design.github.io`. Authorized redirect URIs: `https://vdfcqfgnxuphcpaesizf.supabase.co/auth/v1/callback`.
-3. Supabase → Authentication → Sign In / Providers → Google: prender y pegar Client ID y Client Secret (el secreto SOLO va ahí).
-4. Supabase → Authentication → URL Configuration → Redirect URLs: agregar `https://marcosreinah88-design.github.io/plan-volumen/`.
-5. Supabase → Authentication → Audit Logs: apagar "Write audit logs to the database". Si no, la base puede quedarse con los correos.
-6. `CTA_EXT=["google"]` en `src/legal.js`, `LEGAL_V` y `LEGAL_F` nuevas, build y PR.
+### Google (gratis, sin tarjeta)
+1. [Google Cloud](https://console.cloud.google.com): proyecto nuevo → APIs & Services → Library → **Google Drive API** → Enable.
+2. [Google Auth Platform](https://console.cloud.google.com/auth): nombre de la app «Plan de Volumen» y correo de contacto. Audience: External,
+   y luego **Publish app**. Data Access: agregar solo `https://www.googleapis.com/auth/drive.appdata` (Google lo clasifica como no sensible).
+3. Clients → Create client → Web application. Authorized redirect URIs: `https://marcosreinah88-design.github.io/plan-volumen/` (igual, con la
+   diagonal final). El Client **secret** no se usa: no copiarlo a ningún lado.
+4. El Client ID (termina en `.apps.googleusercontent.com`; es público) va en `CTA_ID.google` de `src/legal.js`, con `LEGAL_V` y `LEGAL_F`
+   nuevas, build y PR.
 
 ### Microsoft (opcional; no cobra, pero pide tarjeta)
 Registrar la app pide un directorio de Microsoft Entra. Con cuenta personal eso es abrir una cuenta de Azure, que pide tarjeta para
 comprobar identidad y puede apartar 1 dólar por un rato. No pasar a "pago por uso".
-1. [Entra → App registrations](https://entra.microsoft.com) → New registration. Cuentas: cualquier organización y personales. Redirect URI (Web):
-   la misma de Supabase de arriba.
-2. Certificates & secrets → New client secret: copiar el **Value**. Vence: anotar la fecha para renovarlo.
-3. Manifest: agregar los optional claims `xms_edov` y `email` (así Supabase sabe si el correo está verificado).
-4. Supabase → Providers → Azure: pegar Application (client) ID y el secreto. Redirect URLs y Audit Logs: igual que con Google.
-5. `CTA_EXT=["google","azure"]`, `LEGAL_V` y `LEGAL_F` nuevas, build y PR.
+1. [Entra → App registrations](https://entra.microsoft.com) → New registration, nombre «Plan de Volumen». Cuentas: solo personales de Microsoft.
+   Redirect URI: tipo **Single-page application (SPA)**, `https://marcosreinah88-design.github.io/plan-volumen/`. Sin client secret.
+2. API permissions → Microsoft Graph → Delegated → `Files.ReadWrite.AppFolder`.
+3. El Application (client) ID va en `CTA_ID.azure` de `src/legal.js`, igual que con Google.
+
+**No borrar ese proyecto de Google ni ese registro de Microsoft, ni cambiar su Client ID:** la carpeta de cada persona está ligada a él, y quien
+entra así perdería esa forma de entrar.
 
 **No se puede restablecer una contraseña desde aquí**: si alguien pierde todas sus formas de entrar, lo único posible es borrar su cuenta
 (`delete from public.cta_cuenta where usuario = '...';`).
