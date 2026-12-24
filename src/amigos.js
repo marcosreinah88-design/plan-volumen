@@ -185,7 +185,7 @@ function amgPerfForm(y){var c=AMG.col==null?(y?y.color:0):+AMG.col;y=y||{};
   return '<label class="amgf"><span>Tu nombre (puede ser un apodo)</span><input id="amgnm" type="text" maxlength="30" autocomplete="nickname" value="'+esc(y.nombre||"")+'"></label>'+
     '<label class="amgf"><span>Tu usuario, para que te encuentren</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgal" type="text" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(y.alias||"")+'"></span></label>'+
     '<div class="amgf"><span>Tu color</span><div class="amgcol" role="group" aria-label="Tu color">'+AMG_COL.map(function(x,i){return '<button type="button" data-amgcol="'+i+'" aria-pressed="'+(i===c)+'" aria-label="Color '+(i+1)+'" style="background:'+x+'"></button>';}).join("")+'</div></div>';}
-function amgAltaHTML(){return '<div class="card amgalta"><h3>Entra a Amigos</h3><p>Comparte tus entrenos con tus amigos, como en Instagram pero solo entre ustedes: tu rutina, tus series y pesos, tus fotos y tus historias.</p>'+
+function amgAltaHTML(){return ctAmgHTML()+'<div class="card amgalta"><h3>Entra a Amigos</h3><p>Comparte tus entrenos con tus amigos, como en Instagram pero solo entre ustedes: tu rutina, tus series y pesos, tus fotos y tus historias.</p>'+
   amgPrivHTML()+amgPerfForm(AMG.yo)+
   (typeof lgAbre==="function"?'<p class="small muted">Al entrar, tus amigos verán lo que publiques. <button type="button" class="lnk" data-amglg="p">Lee el aviso de privacidad</button>.</p>':'')+
   (AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'')+'<button type="button" class="btn pri" data-amg="alta"'+(AMG.busy?' disabled':'')+'>'+(AMG.busy==="alta"?'Entrando…':'Entrar a Amigos')+'</button></div>';}
