@@ -129,7 +129,8 @@ if(typeof document!=="undefined")(function(){
   function no(el){return !el||!el.closest||!!el.closest('script,style,textarea,[translate="no"]');}
   /* data-lgc="tab": la misma palabra se dice distinto según dónde sale (Comida = pestaña o tiempo de comida); clave "Comida@tab" */
   function tr(s,el){var c=el&&el.getAttribute("data-lgc");return c&&/^comida$/i.test(s.trim())?LGT(s.trim()+"@"+c):LGT(s);}
-  function nodo(n){var s=n.data;if(HN.get(n)===s||!/[A-Za-z\d]/.test(s))return;var t=tr(s,n.parentElement);HN.set(n,t);if(t!==s)n.data=t;}
+  /* nodo de texto: nodeValue es siempre texto, el navegador nunca lo lee como HTML */
+  function nodo(n){var s=n.nodeValue;if(HN.get(n)===s||!/[A-Za-z\d]/.test(s))return;var t=tr(s,n.parentElement);HN.set(n,t);if(t!==s)n.nodeValue=t;}
   function atr(el,a){var s=el.getAttribute(a);if(!s)return;var h=HA.get(el);if(!h)HA.set(el,h={});if(h[a]===s)return;var t=tr(s,el);h[a]=t;if(t!==s)el.setAttribute(a,t);}
   function atrs(el){AT.forEach(function(a){if(el.hasAttribute(a))atr(el,a);});}
   function arbol(r){if(r.nodeType===3){if(!no(r.parentElement))nodo(r);return;}if(r.nodeType!==1||no(r))return;
