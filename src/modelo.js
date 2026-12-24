@@ -134,21 +134,28 @@ function mdNorm(P,T){var N=new Float32Array(P.length),i,k;for(i=0;i<T.length;i+=
     x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;[a,b,c].forEach(function(q){N[q]+=x;N[q+1]+=y;N[q+2]+=z;});}
   for(i=0;i<N.length;i+=3){k=Math.sqrt(N[i]*N[i]+N[i+1]*N[i+1]+N[i+2]*N[i+2])||1;N[i]/=k;N[i+1]/=k;N[i+2]/=k;}return N;}
 var MD_LUZ="vec3 vv=normalize(V);vec3 L=normalize(vec3(vv.x*.75+vv.z*.45,.85,vv.z*.75-vv.x*.45));vec3 n=normalize(N);float d=dot(n,L)*.5+.5;float r=pow(1.-max(dot(n,normalize(V)),0.),3.);";
-var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;attribute vec4 f;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;varying vec3 N,V;varying vec4 C;varying vec4 D;"+
+var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;attribute vec4 f;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;uniform float F;varying vec3 N,V;varying vec4 C;varying vec4 D;"+
   "void main(){D=f;vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;int j=int(i==0?b.x:i==1?b.y:i==2?b.z:b.w)*2;vec4 q=Q[j];if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
-  "float l=length(r);r/=l;d/=l;vec3 v=p+2.*cross(r.xyz,cross(r.xyz,p)+r.w*p)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));"+
+  "float l=length(r);r/=l;d/=l;vec3 h=p+n*smoothstep(.3,.9,c.x)*(-.001+.0055*F);  /* se hincha al hacer fuerza */ vec3 v=h+2.*cross(r.xyz,cross(r.xyz,h)+r.w*h)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));"+
   "N=n+2.*cross(r.xyz,cross(r.xyz,n)+r.w*n);V=E-v;C=c;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
 /* músculo: D.x cruza las fibras y D.y las recorre; en cada entero hay un surco o un tendón, y D.z cuenta las fibras. De ahí salen el vientre
    abultado, las estrías y la orilla. Sin OES_standard_derivatives se queda el color con sus surcos, sin relieve */
 var MD_LADO=["pec","dL","bic","ant","tri","obl","rom","lum","glu","adu","sol"];  /* vecinos con signo contrario, para que la unión salga pareja */
-var MD_FC="#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 N,V;varying vec4 C;varying vec4 D;uniform mediump float S;uniform float F;uniform vec4 K;uniform vec3 P,G,O,Z;void main(){if(S>.5){gl_FragColor=K;return;}"+
-  "float o=smoothstep(.46,.54,C.z),t=smoothstep(.46,.54,C.w),m=smoothstep(.30,.46,C.x),s=smoothstep(.30,.46,C.y)*(1.-m),q=max(m,s);"+
-  "vec2 e=.5-abs(fract(D.xy)-.5);float su=smoothstep(.0,.13,e.x),te=smoothstep(.05,.17,e.y),vi=sqrt(smoothstep(.0,.5,e.x)*smoothstep(-.05,.4,e.y));float or=smoothstep(.32,.62,max(C.x,C.y)),fi=sin(6.283*D.z+1.3*sin(D.y*7.)),ju=smoothstep(.0,.30,abs(D.w));su=mix(.55,su,ju);vi=mix(.45,vi,ju);fi*=ju;te=mix(1.,te,ju);vec3 n0=normalize(N);\n"+
-  "#ifdef GL_OES_standard_derivatives\nfi*=1.-smoothstep(.22,.55,fwidth(D.z));float h=q*(or*.0014+vi*.0036*(.7+.5*F)+fi*.00012);vec3 dx=-dFdx(V),dy=-dFdy(V),a1=cross(dy,n0),a2=cross(n0,dx);float dt=dot(dx,a1);n0=normalize(abs(dt)*n0-sign(dt)*(dFdx(h)*a1+dFdy(h)*a2));\n#endif\n"+
+var MD_FC="#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 N,V;varying vec4 C;varying vec4 D;uniform mediump float S;uniform float F;uniform vec4 K;uniform vec3 P,G,O,Z;"+
+  "float az(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float ru(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(az(i),az(i+vec2(1.,0.)),f.x),mix(az(i+vec2(0.,1.)),az(i+vec2(1.,1.)),f.x),f.y);}"+
+  "void main(){if(S>.5){gl_FragColor=K;return;}float ju=smoothstep(.0,.30,abs(D.w)),w1=1.,w2=1.;\n"+
+  /* cerca se ven las fibras finas; lejos, solo los haces: así no parpadea */
+  "#ifdef GL_OES_standard_derivatives\nfloat fw=fwidth(D.z);w1=1.-smoothstep(.30,.80,fw);w2=1.-smoothstep(.09,.24,fw);\n#endif\n"+
+  "w1*=ju;w2*=ju;float zz=D.z+.55*(ru(vec2(D.z*.35,D.y*5.))-.5)*2.,ha=ru(vec2(zz*1.15+7.,D.y*2.2)),fb=ru(vec2(zz*4.3,D.y*7.)),fa=abs(fract(zz)-.5)*2.;float pe=smoothstep(.72,1.,fa)*w1;"+
+  "float bo=(ru(vec2(D.z*1.1,D.y*9.))-.5)*.10*ju,o=smoothstep(.46,.54,C.z),t=smoothstep(.46,.54,C.w),m=smoothstep(.30,.44,C.x+bo),s=smoothstep(.30,.44,C.y+bo)*(1.-m),q=max(m,s);"+
+  "vec2 e=.5-abs(fract(D.xy)-.5);float su=mix(.75,smoothstep(-.02,.16,e.x),ju),ey=e.y+(ha-.5)*.12*w1,te=mix(.55,smoothstep(.05,.22,ey),ju),vi=mix(.55,sqrt(smoothstep(.0,.5,e.x)*smoothstep(-.06,.42,e.y)),ju),or=smoothstep(.30,.72,max(C.x,C.y));vec3 n0=normalize(N);\n"+
+  "#ifdef GL_OES_standard_derivatives\nfloat h=q*(or*.0022+vi*.0050*(.7+.5*F)+((1.-fa*fa)*.00022+(ha-.5)*.00030)*w1+(fb-.5)*.00012*w2);vec3 dx=-dFdx(V),dy=-dFdy(V),a1=cross(dy,n0),a2=cross(n0,dx);float dt=dot(dx,a1);n0=normalize(abs(dt)*n0-sign(dt)*(dFdx(h)*a1+dFdy(h)*a2));\n#endif\n"+
   MD_LUZ.replace("normalize(N)","n0")+
-  "vec3 mu=P*(.62+.48*vi)*(.66+.34*su)*(1.+.09*fi);mu=mix(mu,vec3(.84,.76,.70)*(.8+.1*fi),(1.-te)*.55);mu*=.74+.26*or;mu*=.94+.14*F;"+
-  "vec3 a=mix(G,mu,m);a=mix(a,mix(G,mu,.42),s);a=mix(mix(a,mix(O,a,.10+.80*max(m,s*.6)),o),Z,t);"+
-  "vec3 c=a*(.36+.80*d*d)+vec3(.10)*r*(1.-.6*m)+vec3(.20)*m*(1.-.5*o)*pow(max(dot(n,normalize(L+vv)),0.),26.);gl_FragColor=vec4(c,1.);}";
+  /* carne: más oscura entre haces y en los surcos, con vetas claras de tejido y tendón marfil que entra entre las fibras */
+  "vec3 mu=mix(P*vec3(.50,.36,.38),P*vec3(1.12,1.25,1.22),vi*.75+.25*or);mu*=1.+((ha-.5)*.42)*w1+((fb-.5)*.30)*w2;mu=mix(mu,vec3(.80,.56,.50),pe*.22);mu*=mix(.58,1.,su)*(.62+.38*or);"+
+  "mu=mix(vec3(.88,.84,.78)*(.86+.16*fb*w2+.10*ha),mu,mix(.14,1.,te));mu*=.94+.12*F;"+
+  "vec3 a=mix(G,mu,m);a=mix(a,mix(G,mu,.45),s);a=mix(mix(a,mix(O,a,.10+.80*max(m,s*.6)),o),Z,t);"+
+  "float b=max(dot(n,normalize(L+vv)),0.),br=m*(1.-.6*o)*(.7+.6*(fb-.5)*w2);vec3 c=a*(.36+.80*d*d)+vec3(.10)*r*(1.-.4*m)+vec3(1.,.93,.90)*br*(.10*pow(b,12.)+.20*pow(b,60.));gl_FragColor=vec4(c,1.);}";
 var MD_VP="attribute vec3 p,n;uniform mat4 M;uniform vec3 A,X,Y,W,H,E;uniform float R;uniform mediump float S;varying vec3 N,V;void main(){vec3 q=R<0.?p*H:sign(p)*max(H-R,vec3(0.))+n*min(vec3(R),H);vec3 v=A+X*q.x+Y*q.y+W*q.z;"+
   "N=X*n.x+Y*n.y+W*n.z;V=E-v;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
 var MD_FP="precision mediump float;varying vec3 N,V;uniform float S;uniform vec4 K;uniform vec3 G;void main(){if(S>.5){gl_FragColor=K;return;}"+MD_LUZ+"gl_FragColor=vec4(G*(.42+.72*d*d)+vec3(.12)*r+vec3(.16)*pow(max(dot(n,normalize(L+normalize(V))),0.),28.),1.);}";
@@ -175,13 +182,13 @@ function mdVista(cv,C,S){
   var Y=mdMalla(C),bB=buf(Y.b),bW=buf(Y.w),bT=buf(Y.t,gl.ELEMENT_ARRAY_BUFFER),bP=null,bN=null,bC=null,bF=null,
     G={x:mdCaja(),c:mdCil()};["x","c"].forEach(function(k){G[k]={p:buf(new Float32Array(G[k].p)),n:buf(new Float32Array(G[k].n)),t:buf(new Uint16Array(G[k].t),gl.ELEMENT_ARRAY_BUFFER),k:G[k].t.length};});
   var bS=buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
-  var o={D:null,yaw:0,pit:.1,zoom:1,col:{mus:[.74,.24,.18],cuerpo:[.70,.73,.77],ropa:[.17,.20,.27],tenis:[.24,.27,.34],sombra:[0,0,0,.22],piso:[.5,.55,.6,.16]},perdido:false};
+  var o={D:null,yaw:0,pit:.1,zoom:1,col:{mus:[.66,.19,.16],cuerpo:[.70,.73,.77],ropa:[.17,.20,.27],tenis:[.24,.27,.34],sombra:[0,0,0,.22],piso:[.5,.55,.6,.16]},perdido:false};
   cv.addEventListener("webglcontextlost",function(e){e.preventDefault();o.perdido=true;});
   o.poner=function(D,mp,ms){o.D=D;[bP,bN,bC,bF].forEach(function(b){if(b)gl.deleteBuffer(b);});
     var ab=D.ab,pts=ab?Y.ab:Y.ce,n=Y.n,c=new Float32Array(n*4),f=new Float32Array(n*4),i,j,ip=mp.map(function(k){return C.mus.indexOf(k);}),is=ms.map(function(k){return C.mus.indexOf(k);});
     bP=buf(pts);bN=buf(mdNorm(pts,Y.t));
-    for(i=0;i<n;i++){var g=-1,gw=-1,g2=0;for(j=0;j<2;j++){var m=Y.m[i*2+j],w=Y.mw[i*2+j]/255,a=ip.indexOf(m)>=0,b=!a&&is.indexOf(m)>=0;if(a)c[i*4]=Math.max(c[i*4],w);else if(b)c[i*4+1]=Math.max(c[i*4+1],w);if(a||b){if(/^(rom|lum|brq|pecS)$/.test(C.mus[m]))w*=.5;if(w>gw){g2=Math.max(gw,0);gw=w;g=j;}else g2=Math.max(g2,w);}}
-      j=Math.max(g,0);f[i*4]=Y.fu[i*2+j]/2000;f[i*4+1]=Y.fv[i*2+j]/2000;f[i*4+2]=f[i*4]*Y.fk[Y.m[i*2+j]];f[i*4+3]=(MD_LADO.indexOf(C.mus[Y.m[i*2+j]])<0?1:-1)*(g<0?1:(gw-g2)/(gw+g2+.001));  /* fibras del músculo que se ve en ese punto; la última pasa por 0 donde se juntan dos (los cuatro de arriba van debajo de su vecino) */c[i*4+2]=Y.c[i*2]/255;c[i*4+3]=Y.c[i*2+1]/255;}
+    for(i=0;i<n;i++){var g=-1,gw=-1,g2=0;for(j=0;j<2;j++){var m=Y.m[i*2+j],w=Y.mw[i*2+j]/255,a=ip.indexOf(m)>=0,b=!a&&is.indexOf(m)>=0;if(a)c[i*4]=Math.max(c[i*4],w);else if(b)c[i*4+1]=Math.max(c[i*4+1],w);if(a||b){if(/^(rom|lum|brq|pecS)$/.test(C.mus[m]))w*=.5;if(b)w*=.4;if(w>gw){g2=Math.max(gw,0);gw=w;g=j;}else g2=Math.max(g2,w);}}
+      j=Math.max(g,0);f[i*4]=Y.fu[i*2+j]/2000;f[i*4+1]=Y.fv[i*2+j]/2000;f[i*4+2]=f[i*4]*Y.fk[Y.m[i*2+j]];f[i*4+3]=(MD_LADO.indexOf(C.mus[Y.m[i*2+j]])<0?1:-1)*(g<0?1:(gw-g2)/(gw+g2+.001));  /* fibras del músculo que se ve en ese punto; la última pasa por 0 donde se juntan dos (los cuatro de arriba van debajo de su vecino, y el que ayuda, debajo del que trabaja) */c[i*4+2]=Y.c[i*2]/255;c[i*4+3]=Y.c[i*2+1]/255;}
     bC=buf(c);bF=buf(f);
     /* encuadre: esfera que cubre el cuerpo y el equipo en todas las poses */
     var lo=[9,9,9],hi=[-9,-9,-9],fij=[];function mete(p,r){for(var q=0;q<3;q++){lo[q]=Math.min(lo[q],p[q]-r);hi[q]=Math.max(hi[q],p[q]+r);}}
