@@ -1,7 +1,7 @@
-/* versión 40ffd69fca: cada build cambia este número y el teléfono baja la app nueva */
-var V="40ffd69fca",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión 52a3b6a695: cada build cambia este número y el teléfono baja la app nueva */
+var V="52a3b6a695",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
-var IMGC="pvimg",IMGV="9a0c5435ff";
+var IMGC="pvimg",IMGV="1f7be021d4";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
 var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=0e0caddab7";});
 var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
