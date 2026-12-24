@@ -149,6 +149,7 @@ def miembro(h,t,ref,seg):
     d=t-h;L=np.linalg.norm(d);d/=L;r=ref-d*(ref@d);r/=np.linalg.norm(r);u=np.cross(d,r);q=Pm-h;tt=q@d/L;return tt,np.degrees(np.arctan2(q@u,q@r))
 def sector(tt,an,t0,t1,c,w,et=.07,ea=16):
     da=np.abs((an-c+180)%360-180);return ss(t0-et,t0+et,tt)*(1-ss(t1-et,t1+et,tt))*(1-ss(w-ea,w+ea,da))
+hus=lambda t,a,b,p0,p1:p0+(1-p0)*np.sin(np.pi*np.clip((t-a)/(b-a),0,1)**p1)   # ancho de huso: delgado en las puntas
 sh,el,wr=H['upperarm01.L'],H['lowerarm01.L'],H['wrist.L'];hp,kn,an=H['upperleg01.L'],H['lowerleg01.L'],H['foot.L']
 bis=np.cross(el-sh,wr-el);bis/=np.linalg.norm(bis);fw=np.cross(bis,el-sh)  # hacia donde dobla el codo = cara del bíceps
 if fw@(wr-el)<0:fw=-fw
@@ -156,6 +157,7 @@ fw/=np.linalg.norm(fw)
 tb,ab=miembro(sh,el,fw,0);tf,af=miembro(el,wr,fw,0);tm,am=miembro(hp,kn,np.array([0,0,1.]),0);tp,ap=miembro(kn,an,np.array([0,0,1.]),0)
 def signo(tt,an,v,cen):  # +1 si el ángulo positivo mira hacia v
     m=(tt>.3)&(tt<.7)&(np.abs(an-90)<25);return 1 if (Pm[m].mean(0)-cen)@v>0 else -1
+gmm=lambda a,c:(a-c+180)%360-180
 sb=signo(tb,ab,np.array([1.,1,0]),(sh+el)/2);sf=signo(tf,af,np.array([1.,1,0]),(el+wr)/2);sm=signo(tm,am,np.array([1.,0,0]),(hp+kn)/2);spp=signo(tp,ap,np.array([1.,0,0]),(kn+an)/2)
 ab,af,am,ap=ab*sb,af*sf,am*sm,ap*spp   # positivo = hacia afuera
 aU=ss(.25,.6,WM[:,[b('bra1L'),b('bra1R'),b('bra2L'),b('bra2R'),b('clavL'),b('clavR')]].sum(1));aF=WM[:,[b(k+s) for s in 'LR' for k in('ant1','ant2')]].sum(1)
@@ -168,8 +170,8 @@ M['pecS']=poly([(.012,S-.015),(shx-.03,S+.01),(shx+.0,S-.045),(.012,S-.085)])*fr
 M['pec']=poly([(.012,S-.03),(shx-.02,S-.01),(shx+.005,S-.075),(shx-.035,S-.15),(.10,S-.185),(.012,S-.165)])*fr*ss(.2,.6,tor+.15)
 de=lambda c,w:sector(tb,ab,-.45,.42,c,w,et=.1,ea=12)*aU*ss(shy-.2,shy-.12,y)
 M['dA']=de(25,38)*ss(-.1,.15,N[:,2]);M['dL']=de(88,34);M['dP']=de(152,36)*ss(-.1,.15,-N[:,2])
-M['bic']=sector(tb,ab,.32,.92,-8,50)*(1-ss(.35,.6,aF));M['brq']=np.maximum(sector(tb,ab,.55,1.0,62,20)*(1-ss(.6,.9,aF)),sector(tf,af,-.05,.45,55,24))
-M['tri']=sector(tb,ab,.22,.93,180,68)*ss(.2,.5,arm);M['ant']=sector(tf,af,.03,.72,0,200,et=.1)*ss(.3,.7,aF)
+M['bic']=sector(tb,ab,.24,.90,-8,56*hus(tb,.16,1.06,.22,1.15),ea=11)*(1-ss(.5,.8,aF));M['brq']=np.maximum(sector(tb,ab,.55,1.0,62,20)*(1-ss(.6,.9,aF)),sector(tf,af,-.05,.45,55,24))
+M['tri']=sector(tb,ab,.16,.97,180,76*hus(tb,.0,1.12,.35,.85),ea=11)*ss(.2,.5,arm);M['ant']=sector(tf,af,.03,.80,0,200,et=.1)*ss(.3,.7,aF)
 M['abs']=poly([(0,pub+.02),(.045,pub+.05),(.075,omb),(.075,ribs+.045),(0,ribs+.065)])*fr*tor*(1-ss(.0,.02,np.zeros(n)))
 M['obl']=poly([(.085,ribs+.02),(.20,ribs+.03),(.20,cad+.07),(.12,cad+.05),(.085,omb)])*tor*ss(-.75,-.35,N[:,2])*(1-lg)
 M['abs']*=ss(yhi-.004,yhi+.022,y);M['obl']*=ss(yhi-.004,yhi+.022,y)
@@ -178,8 +180,8 @@ M['rom']=poly([(.005,S-.02),(.105,S-.03),(.115,S-.15),(.005,S-.18)])*bk*tor
 M['lat']=poly([(.02,S-.19),(.115,S-.155),(shx-.01,S-.10),(shx+.02,S-.17),(.155,ribs-.02),(.05,cad+.10),(.02,cad+.13)])*ss(-.35,.1,-N[:,2])*ss(.2,.6,tor+.1)
 M['lum']=poly([(0,S-.24),(.055,S-.26),(.075,cad+.07),(0,cad+.045)])*bk*tor
 M['glu']=poly([(.0,cad+.02),(.05,cad+.075),(.15,cad+.06),(.21,cad-.01),(.18,cad-.095),(.02,cad-.095)],.016)*ss(-.35,.05,-N[:,2])
-M['cua']=sector(tm,am,.13,.97,12,66)*lg;M['adu']=sector(tm,am,.05,.62,-100,34)*ss(.2,.6,lg);M['isq']=sector(tm,am,.24,.97,180,58)*lg
-M['gem']=sector(tp,ap,.02,.48,180,78)*sn;M['sol']=np.maximum(sector(tp,ap,.42,.80,180,88),sector(tp,ap,.25,.62,108,20)*.8)*sn
+M['cua']=sector(tm,am,.13,.96+.05*np.cos(np.radians(am+50)),10,72*hus(tm,-.25,1.12,.30,.95),ea=11)*lg;M['adu']=sector(tm,am,.05,.62,-100,34)*ss(.2,.6,lg);M['isq']=sector(tm,am,.22,1.0,180,64*hus(tm,-.05,1.2,.35,.9),ea=11)*lg
+M['gem']=sector(tp,ap,.0,np.where(gmm(ap,150)<0,.47,.53),180,86*hus(tp,-.22,.62,.25,.95),ea=11)*sn;M['sol']=np.maximum(sector(tp,ap,.40,.86,180,92*hus(tp,.0,1.05,.25,.7),ea=11),sector(tp,ap,.25,.62,108,20)*.8)*sn
 M['lum']*=ss(yhi-.004,yhi+.022,y)
 MK=['pecS','pec','dA','dL','dP','bic','brq','ant','abs','obl','cua','adu','trp','lat','rom','tri','lum','glu','isq','gem','sol']
 MM=np.stack([M[k] for k in MK],1)
@@ -191,9 +193,9 @@ fan=lambda ox,oy:np.degrees(np.arctan2(y-oy,ax-ox));cl=lambda v:np.clip(v,.04,.9
 pI=(shx+.045,S-.10);fp=(np.degrees(np.arctan2(y-pI[1],pI[0]-ax)));rp=np.hypot(ax-pI[0],y-pI[1])
 la=(shx+.02,S-.085);fl=np.degrees(np.arctan2(la[1]-y,la[0]-ax));tr0=(shx-.005,S+.01);ft=np.degrees(np.arctan2(y-tr0[1],tr0[0]-ax))
 vb=cl((tb-.22)/.74);vm=cl((tm-.10)/.88)
-FI={'pecS':(.5+(fp-30)/70,cl(1-rp/.25),16),'pec':(.5+(fp+18)/95,cl(1-rp/.25),20),
+FI={'pecS':(.5+(fp-30)/70,cl(1-rp/.26),20),'pec':(.5+(fp+18)/95,cl(1-rp/.26),26),
  'dA':(.5+gm(ab,25)/80,cl((tb+.35)/.85),9),'dL':(.5+gm(ab,88)/72,cl((tb+.35)/.85),9),'dP':(.5+gm(ab,152)/80,cl((tb+.35)/.85),9),
- 'bic':(1+gm(ab,-8)/54,cl((tb-.26)/.70),8),'brq':(.5+gm(ab,62)/60,cl((tb-.45)/.60),7),'tri':(1+gm(ab,180)/72,cl((tb-.14)/.80),9),
+ 'bic':(1+gm(ab,-8)/54,cl((tb-.20)/.74),11),'brq':(.5+gm(ab,62)/60,cl((tb-.45)/.60),7),'tri':(1+gm(ab,180)/72,cl((tb-.08)/.88),12),
  'ant':(np.abs(gm(af,0))/45,cl((tf+.05)/.85),5),'abs':(ax/.078,(y-(omb-.052))/.062,8),'obl':(3+(ax*.62-y*.78+S*.78-.12)/.042,np.full(n,.5),4),
  'cua':(1.5+gm(am,12)/46,vm,8),'adu':(1+gm(am,-100)/34,vm,6),'isq':(1+gm(am,180)/56,vm,8),'gem':(1+gm(ap,180)/72,cl(tp/.52),9),'sol':(.5+gm(ap,150)/110,cl((tp-.2)/.62),10),
  'trp':(2+ft/62,cl(np.hypot(ax-tr0[0],y-tr0[1])/.24),10),'rom':(.5+(y-S+.10-ax*.55)/.16,cl(ax/.12),14),'lat':(.5+(fl-52)/100,cl(np.hypot(ax-la[0],y-la[1])/.36),20),
