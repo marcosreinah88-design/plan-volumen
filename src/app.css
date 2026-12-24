@@ -2995,3 +2995,6 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .ctrec{font:700 1.12rem/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
 .ctamg{display:grid;gap:8px;justify-items:start}.ctamg h3,.ctamg p{margin:0}
 #ctcard .btn:disabled{opacity:.5}
+.ctvias{display:grid;gap:8px}.ctvias .btn{width:100%;justify-content:center}
+.cttag{font-size:.75rem;font-weight:600;opacity:.9;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px}
+.ctlnk{justify-self:start;min-height:44px}.ctprot{display:grid;gap:10px}.ctprot p{margin:0}

@@ -19,16 +19,18 @@ await ok("usuario y contraseña: qué sirve y qué no",()=>{
 await ok("clave de recuperación: 25 letras al azar, distinta cada vez y se puede escribir con guiones, minúsculas u O por 0",()=>{
   const a=cx.ctRecNueva(),b=cx.ctRecNueva();assert(cx.ctRecOk(a)&&a!==b);assert.strictEqual(cx.ctRecVer(a).length,29);
   assert.strictEqual(cx.ctRecNorm(cx.ctRecVer(a).toLowerCase().replace(/0/g,"o").replace(/1/g,"l")),a);assert(!cx.ctRecOk("CORTA"));});
-const raw=crypto.getRandomValues(new Uint8Array(32)),us="ana.92",pw="nube taza limón";let L,sobre;
-await ok("contraseña y clave de recuperación abren la misma llave; otra contraseña no",async()=>{
-  L=await cx.ctLlaves(raw,us,pw);const d=await cx.ctDePw(pw,us),r=await cx.ctDeRec(L.rec,us);
-  assert.strictEqual(d.a,L.p_ver);assert.strictEqual(r.a,L.p_ver_r);assert(/^[\w-]{43}$/.test(L.p_ver)&&/^[\w-]{43}$/.test(L.p_ver_r)&&L.p_ver!==L.p_ver_r);
-  const A=u=>"plan-volumen/cuenta/llave/"+u;
-  assert.deepStrictEqual([...await cx.ctAbre(d.k,L.p_llave,A(us)+"/c")],[...raw]);assert.deepStrictEqual([...await cx.ctAbre(r.k,L.p_llave_r,A(us)+"/r")],[...raw]);
-  const x=await cx.ctDePw(pw+"!",us);assert.notStrictEqual(x.a,d.a);await falla(cx.ctAbre(x.k,L.p_llave,A(us)+"/c"),"abrir");
-  const y=await cx.ctDePw(pw,"otra.92");assert.notStrictEqual(y.a,d.a);});
-await ok("lo que se manda al servidor no trae la contraseña, la clave ni la llave",()=>{
-  const env=JSON.stringify([L.p_ver,L.p_ver_r,L.p_llave,L.p_llave_r]);[pw,L.rec,cx.b64u(raw)].forEach(s=>assert(env.indexOf(s)<0));});
+const raw=crypto.getRandomValues(new Uint8Array(32)),us="ana.92",pw="nube taza limón",prf=crypto.getRandomValues(new Uint8Array(32));let L,P,sobre;
+await ok("contraseña, passkey y clave de recuperación abren la misma llave; otra contraseña, otro usuario u otra passkey no",async()=>{
+  L=await cx.ctFormas(await cx.ctDePw(pw,us),"c",raw,us);const dp=await cx.ctDeriva(prf,us,"p");P=await cx.ctForma(dp,raw,us,"p");
+  const c=await cx.ctDePw(pw,us),r=await cx.ctDeRec(L.rec),vals=[L.l.c[0],L.l.r[0],P[0]];
+  assert.strictEqual(c.a,L.l.c[0]);assert.strictEqual(r.a,L.l.r[0]);vals.forEach(v=>assert(/^[\w-]{43}$/.test(v)));assert.strictEqual(new Set(vals).size,3);
+  for(const [d,w,t] of [[c,L.l.c,"c"],[r,L.l.r,"r"],[dp,P,"p"]])assert.deepStrictEqual([...await cx.ctAbre(d.k,w[1],cx.ctAAD(us,t))],[...raw]);
+  const x=await cx.ctDePw(pw+"!",us);assert.notStrictEqual(x.a,c.a);await falla(cx.ctAbre(x.k,L.l.c[1],cx.ctAAD(us,"c")),"abrir");
+  assert.notStrictEqual((await cx.ctDePw(pw,"otra.92")).a,c.a);assert.notStrictEqual((await cx.ctDeriva(crypto.getRandomValues(new Uint8Array(32)),us,"p")).a,dp.a);
+  await falla(cx.ctAbre(dp.k,L.l.c[1],cx.ctAAD(us,"c")),"abrir");});
+await ok("lo que se manda al servidor no trae la contraseña, el secreto de la passkey, la clave ni la llave",()=>{
+  const env=JSON.stringify([L.l,P]);[pw,L.rec,cx.b64u(raw),cx.b64u(prf)].forEach(s=>assert(env.indexOf(s)<0));});
+await ok("el usuario al azar (passkey, Google, Microsoft) es válido y no se repite",()=>{const a=cx.ctUsAzar();assert(cx.ctUsOk(a)&&a!==cx.ctUsAzar()&&/^k[0-9a-z]{16}$/.test(a));});
 await ok("respaldo: ida y vuelta, sin nada legible, y con el formato que acepta el servidor",async()=>{
   sobre=await cx.ctSella(raw,us,docs);assert(/^1\.[01]\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]+$/.test(sobre));
   assert(!/weights|curl|perfil/.test(sobre+Buffer.from(sobre.split(".")[3],"base64url").toString("latin1")));
@@ -56,14 +58,18 @@ await ok("al entrar en un equipo con un plan más nuevo, manda el plan de la cue
   assert.strictEqual(cx.ctJunta(loc,docs,true,cx.mergeDocs).out.perfil.p.BV.x,"ñ é 日");assert.strictEqual(cx.ctJunta(loc,docs,false,cx.mergeDocs).out.perfil.p.BV.x,"otro");});
 await ok("claves que no son registros no entran",()=>{assert.deepStrictEqual(Object.keys(cx.ctJunta({"pvmgh:tok":{a:1}},{raro:{a:1}},false,cx.mergeDocs).out),[]);});
 /* interruptor CTA_ON (src/legal.js): apagada, ni la app ni los textos hablan de la cuenta */
-const lg=rd("src/legal.js").split("/* constancia del consentimiento */")[0],textos=on=>vm.runInNewContext(lg.replace(/var CTA_ON=(true|false)/,"var CTA_ON="+on)+";[LEGAL_CORTO(),LEGAL_AVISO(),LEGAL_TERM()]").map(String);
+const lg=rd("src/legal.js").split("/* constancia del consentimiento */")[0],textos=(on,ex)=>vm.runInNewContext(lg.replace(/var CTA_ON=(true|false)/,"var CTA_ON="+on).replace(/var CTA_EXT=\[.*?\]/,"var CTA_EXT="+JSON.stringify(ex||[]))+";[LEGAL_CORTO(),LEGAL_AVISO(),LEGAL_TERM()]").map(String);
 const HABLA=/crea[srn]* una cuenta|tu cuenta(?! y asumes| y bajo)(?!<\/b>, con tu clave)|clave de recuperación|contraseña|respaldo cifrado|12 meses/i;
 await ok("apagada: el aviso y los términos no mencionan la cuenta; prendida, los tres sí",()=>{
   textos(false).forEach((t,i)=>{const m=HABLA.exec(t);assert(!m,"texto "+i+": "+(m&&t.slice(Math.max(0,m.index-60),m.index+60)));});textos(true).forEach((t,i)=>assert(HABLA.test(t),"texto "+i));
   [true,false].forEach(o=>textos(o).forEach(t=>assert(!/undefined|ctT\(/.test(t))));});
+await ok("Google y Microsoft: solo salen en los textos si están prendidos, y entonces dicen quién podría abrir el respaldo y recomiendan Face ID",()=>{
+  textos(true).concat(textos(false,["google"])).forEach(t=>assert(!/quien administra la app podría|Microsoft/.test(t)));
+  textos(true,["google","azure"]).forEach(t=>assert(/Google o Microsoft/.test(t)&&/quien administra la app podría abrir/.test(t)&&/recomendamos mucho/.test(t)&&!/XN/.test(t)));
+  textos(true,["google"]).forEach(t=>assert(!/Microsoft|XN/.test(t)));});
 await ok("apagada no se ofrece ni se sincroniza nada; no se prende sin subir LEGAL_V (hay que volver a pedir aceptar)",()=>{
   Object.assign(cx,{PWA:true,ghOn:()=>false,niaToken(){},PF:{BV:{}}});cx.window=cx;cx.CTA_ON=false;
   assert(!cx.ctPuede()&&!cx.ctOn()&&cx.ctHTML()===""&&cx.ctIntroHTML()===""&&cx.ctAmgHTML()==="");cx.CTA_ON=true;assert(cx.ctPuede());
-  const L=require("../src/legal.js");assert(!L.CTA_ON||L.LEGAL_V>"2026-12-24b","sube LEGAL_V y LEGAL_F al prender la cuenta");});
+  const L=require("../src/legal.js");assert(!L.CTA_ON&&!L.CTA_EXT.length||L.LEGAL_V>"2026-12-24b","sube LEGAL_V y LEGAL_F al prender la cuenta");});
 console.log("\n"+n+" pruebas, 0 fallas");
 })().catch(e=>{console.error(e);process.exit(1);});
