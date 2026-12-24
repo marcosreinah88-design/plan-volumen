@@ -6,18 +6,18 @@
    - Todo se cifra AQUÍ antes de subir, con una llave al azar (k). Esa llave viaja cifrada una vez por cada forma de entrar. De cada
      secreto salen con HKDF dos valores: "entrar" (se manda para probar que eres tú; el servidor guarda su sha256) y "llave" (nunca sale).
        c contraseña → PBKDF2 (600 000) · p passkey → extensión PRF de WebAuthn (32 bytes que solo da la passkey) · r clave de
-       recuperación (125 bits al azar; entra sola, sin usuario) · e SIN PROTEGER: solo Google o Microsoft, y la llave va tal cual.
-   - Con c, p y r nadie más puede abrir el respaldo, ni Marcos ni Supabase, ni recuperarlo si se pierden todas. Con e, quien administra
-     la base SÍ podría: la app lo dice antes de crear y recomienda la passkey. Al protegerla, el respaldo se cifra con OTRA llave.
-   - Google o Microsoft solo prueban quién es: su sesión se usa una vez para pedir un pase (cta_da_pase) y se cierra. El equipo sigue
+       recuperación (125 bits al azar; entra sola, sin usuario).
+   - Nadie más puede abrir el respaldo, ni Marcos ni Supabase, ni recuperarlo si se pierden todas. Marcos (24 dic): "quítame la capacidad
+     de verlos". Por eso Google o Microsoft siempre piden además passkey o contraseña. No agregar una forma que no cifre la llave.
+   - Google o Microsoft solo prueban quién es: su sesión se usa una vez para pedir un pase (cta_da_pase) y el servidor borra ahí mismo ese usuario, con su correo, nombre y foto. El equipo sigue
      con su sesión anónima, así que Amigos, avisos e IA no cambian.
    - La passkey se sincroniza en el llavero de iCloud o de Google, no entre los dos: de iPhone a Android se entra con la clave de recuperación.
    - Qué lleva: los mismos documentos que el respaldo .json (DOCRE). Fotos no. Claves de GitHub/Gemini tampoco.
    - Se junta con mergeDocs, igual que GitHub. Número de versión (rev): si otro equipo subió antes, se baja, se junta y se sube.
    - Al ENTRAR en un equipo, el plan (perfil) y los ajustes (cfg) de la cuenta mandan sobre los del equipo: si alguien hizo la
      bienvenida otra vez en el celular nuevo, ese plan más nuevo borraría el suyo.
-   - En el equipo: pvmct:s = {u usuario, k llave del respaldo, a valor de entrada, at de qué forma (c p r e), f formas que tiene la cuenta
-     (c p e, y xg o xa = Google o Microsoft), rev, h huella de lo último subido, t, lv, am}.
+   - En el equipo: pvmct:s = {u usuario, k llave del respaldo, a valor de entrada, at de qué forma (c p r), f formas que tiene la cuenta
+     (c p, y xg o xa = Google o Microsoft), rev, h huella de lo último subido, t, lv, am}.
      Los registros ya están sin cifrar en el mismo lugar, así que guardarla aquí no abre nada nuevo. "Borrar mis datos" la quita.
    Servidor: supabase/sql/cuentas.sql (funciones cta_*). Prueba: tests/cuenta.test.js. ===== */
 var CTK="pvmct:s",CT_IT=600000,CT_AB="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
@@ -32,8 +32,7 @@ var CTE={usuario:"El usuario lleva de 4 a 20 caracteres: letras sin acentos, nú
   abrir:"No se pudo abrir tu respaldo: está dañado o es de otra versión. No se tocó nada.",viejo:"Este celular es muy viejo para abrir tu respaldo. Actualiza su sistema e intenta otra vez.",
   fuera:"Cambió la forma de entrar desde otro equipo. Entra otra vez.",
   pkno:"Este equipo no puede proteger tu respaldo con Face ID o huella. Actualiza su sistema o usa una contraseña.",pkx:"No se completó. Toca el botón para intentarlo otra vez.",
-  pkc:"Esa llave no abre ninguna cuenta. Prueba con otra o con tu clave de recuperación.",ext:"No se pudo entrar así. Intenta otra vez.",extno:"Todavía no hay una cuenta con ese correo. Si eres nuevo, empieza desde el inicio.",
-  cambio:"Tu otro equipo estaba guardando. Intenta otra vez.",nada:"No encontramos un perfil de Amigos en tus otros equipos."};
+  pkc:"Esa llave no abre ninguna cuenta. Prueba con otra o con tu clave de recuperación.",ext:"No se pudo entrar así. Intenta otra vez.",extno:"Todavía no hay una cuenta con ese acceso. Si eres nuevo, empieza desde el inicio.",nada:"No encontramos un perfil de Amigos en tus otros equipos."};
 
 /* ---------- cuentas puras (las usan las pruebas) ---------- */
 function ctUs(v){return String(v||"").trim().toLowerCase();}
@@ -56,7 +55,6 @@ function ctDeriva(base,us,t){
 function ctDePw(pw,us){return crypto.subtle.importKey("raw",ctB(pw),"PBKDF2",false,["deriveBits"]).then(function(b){
   return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:ctB("plan-volumen/cuenta/v1/"+us),iterations:CT_IT},b,256);}).then(function(x){return ctDeriva(x,us,"c");});}
 function ctDeRec(rec){return ctDeriva(ctB(rec),"","r");}
-function ctDeEq(raw,us){return ctDeriva(raw,us,"e");}
 function ctAAD(us,t){return "plan-volumen/cuenta/llave/"+(t==="r"?"":us)+"/"+t;}
 /* una forma de entrar para el servidor: [valor de entrada, llave del respaldo cifrada] */
 function ctForma(d,raw,us,t){return ctCifra(d.k,raw,ctAAD(us,t)).then(function(c){return [d.a,c];});}
@@ -169,12 +167,12 @@ function ctFalla(m){CT.err=CTE[m];ctPinta();}
 function ctFormas(d,t,raw,us){var rec=ctRecNueva();return ctDeRec(rec).then(function(dr){return Promise.all([ctForma(d,raw,us,t),ctForma(dr,raw,us,"r")]);})
   .then(function(w){var l={r:w[1]};l[t]=w[0];return {l:l,rec:rec};});}
 function ctGuardaRec(rec){ctRecPend(rec);CT.rec=rec;CT.recOk=false;}
-/* t: c contraseña · p passkey · e sin proteger (solo con pase de Google o Microsoft) */
+/* t: c contraseña · p passkey. Con pase, la cuenta queda amarrada a Google o Microsoft */
 function ctCrear(t){var ex=CT.pase||"",us=t==="c"&&!ex?ctUs(CT.f.u):ctUsAzar(),pw=ctPw(CT.f.p),mal;
-  if(!ctUsOk(us))return ctFalla("usuario");if(t==="c"&&(mal=ctPwMal(pw,us)))return ctFalla(mal);if(!CT.f.ok)return ctFalla("acepto");if(t==="e"&&!ex)return ctFalla("ext");
-  ctHaz(function(){var raw=crypto.getRandomValues(new Uint8Array(32)),d;return (t==="p"?ctPkCrea(us):t==="c"?ctDePw(pw,us):ctDeEq(raw,us)).then(function(x){d=x;return t==="e"?{l:{e:[d.a,b64u(raw)]},rec:""}:ctFormas(d,t,raw,us);})
+  if(!ctUsOk(us))return ctFalla("usuario");if(t==="c"&&(mal=ctPwMal(pw,us)))return ctFalla(mal);if(!CT.f.ok)return ctFalla("acepto");
+  ctHaz(function(){var raw=crypto.getRandomValues(new Uint8Array(32)),d;return (t==="p"?ctPkCrea(us):ctDePw(pw,us)).then(function(x){d=x;return ctFormas(d,t,raw,us);})
     .then(function(L){return ctRpc("cta_crear",{p_usuario:us,p_l:L.l,p_acepta:LEGAL_V,p_pase:ex||null}).then(function(){
-      ctSet({u:us,k:b64u(raw),a:d.a,at:t,f:t+(ex?"x"+CT.x.charAt(0):""),rev:0,h:"",t:0,lv:LEGAL_V,am:0});CT.f={};CT.p="";CT.pase="";if(L.rec)ctGuardaRec(L.rec);ghPersist();ctSync();});});});}
+      ctSet({u:us,k:b64u(raw),a:d.a,at:t,f:t+(ex?"x"+CT.x.charAt(0):""),rev:0,h:"",t:0,lv:LEGAL_V,am:0});CT.f={};CT.p="";CT.pase="";ctGuardaRec(L.rec);ghPersist();ctSync();});});});}
 /* ya hay llave: se guarda la sesión del equipo y se baja todo */
 function ctAbreAqui(us,raw,a,at,f){ctSet({u:us,k:b64u(raw),a:a,at:at,f:f||"",rn:at==="r"?1:0,rev:-1,h:"",t:0,lv:"",am:0,en:1});CT.f={};CT.p="";CT.ext=null;ghPersist();
   return ctSync({entra:1}).then(function(ok){if(!ok)return;toast("Listo: tu avance ya está en este equipo");pfReload();});}
@@ -192,20 +190,12 @@ function ctCambiar(){var s=ctGet(),pw=ctPw(CT.f.p),va=ctPw(CT.f.v),mal;if(!s)ret
     return ctRpc("cta_clave",{p_usuario:s.u,p_clave:v.a,p_tipo:sin?"r":"c",p_l:L.l}).then(function(){
       ctPon({a:d.a,at:"c",fuera:0,rn:0});CT.f={};CT.p="";ctGuardaRec(L.rec);});});});});});}
 /* agregar passkey a una cuenta con contraseña o clave: mismo respaldo, misma llave */
-function ctPkAgrega(){var s=ctGet();if(!s)return;if((s.f||"").indexOf("e")>=0)return ctProteger("p");
+function ctPkAgrega(){var s=ctGet();if(!s)return;
   ctHaz(function(){return ctPkCrea(s.u).then(function(d){return ctForma(d,unb64u(s.k),s.u,"p").then(function(w){return ctRpc("cta_clave",{p_usuario:s.u,p_clave:s.a,p_tipo:s.at||"c",p_l:{p:w}});})
     .then(function(){var f=s.f||"";ctPon({a:d.a,at:"p",rn:0,f:f.indexOf("p")<0?f+"p":f});toast("Listo: ya entras con Face ID o huella");});});});}
-/* cuenta de Google o Microsoft sin proteger → protegida. Llave nueva: la vieja la pudo leer quien administra la base */
-function ctProteger(t){var s=ctGet(),pw=ctPw(CT.f.p),mal;if(!s)return;if(t==="c"&&(mal=ctPwMal(pw,s.u)))return ctFalla(mal);
-  ctHaz(function(){var raw=crypto.getRandomValues(new Uint8Array(32));return (t==="p"?ctPkCrea(s.u):ctDePw(pw,s.u)).then(function(d){return ctFormas(d,t,raw,s.u).then(function(L){
-    var va=function(otra){return ctSync().then(function(ok){if(!ok)throw new Error("cambio");var docs=ctJunta(allDocs(),{},false,mergeDocs).out,rev=+ctGet().rev||0;
-      return ctSella(raw,s.u,docs).then(function(txt){CT.run=Date.now();return ctRpc("cta_clave",{p_usuario:s.u,p_clave:s.a,p_tipo:"e",p_l:L.l,p_datos:txt,p_rev:rev});}).then(function(j){CT.run=0;
-        ctPon({k:b64u(raw),a:d.a,at:t,f:t+"x"+((s.f||"").split("x")[1]||""),rev:+j.rev,h:"",t:Date.now()});CT.f={};CT.p="";ctGuardaRec(L.rec);},
-        function(e){CT.run=0;if(e.message==="cambio"&&!otra)return va(true);throw e;});});};
-    return va(false);});});});}
 
 /* ---------- Google y Microsoft (PKCE, sin librería) ----------
-   Sale a la página de Google o Microsoft y regresa con ?code=. Su sesión no se guarda: se pide un pase y se cierra. */
+   Sale a la página de Google o Microsoft y regresa con ?code=. Su sesión no se guarda: se pide un pase y el servidor borra ese usuario. */
 var CT_XN={google:"Google",azure:"Microsoft"};
 function ctExtVe(x,modo){var v=b64u(crypto.getRandomValues(new Uint8Array(32)));
   ctHaz(function(){return crypto.subtle.digest("SHA-256",ctB(v)).then(function(h){
@@ -220,12 +210,11 @@ function ctExtVuelve(){var q=new URLSearchParams(location.search),code=q.get("co
   if(!code)return ctFalla("ext");
   ctHaz(function(){return niaAuth("token?grant_type=pkce",{auth_code:code,code_verifier:o.v}).then(function(r){var t=r.st===200&&r.j&&r.j.access_token;if(typeof t!=="string")throw new Error("ext");
       var H={"authorization":"Bearer "+t,"apikey":NUBE.pub,"content-type":"application/json"};
-      return niaPost(NUBE.url+"/rest/v1/rpc/cta_da_pase",H,{},30000).then(function(p){niaPost(NUBE.url+"/auth/v1/logout?scope=local",H,{},15000).catch(function(){});
+      return niaPost(NUBE.url+"/rest/v1/rpc/cta_da_pase",H,{},30000).then(function(p){
         if(!p.j||typeof p.j.pase!=="string")throw new Error(p.st===404?"falta":"ext");return p.j.pase;});},function(){throw new Error("red");})
     .then(function(pase){return ctRpc("cta_ext",{p_pase:pase}).then(function(j){
       if(j.nueva){if(ctGate()||!PF.BV)throw new Error("extno");CT.pase=pase;CT.x=o.x;CT.p="extn";return;}
       if(ctGet()&&ctGet().u!==j.usuario)throw new Error("ya");
-      if(j.llave){var raw=unb64u(j.llave);return ctDeEq(raw,j.usuario).then(function(d){return ctAbreAqui(j.usuario,raw,d.a,"e",j.f);});}
       CT.ext={us:j.usuario,f:j.f||""};CT.x=o.x;CT.p="extp";});});});}
 /* clave de recuperación que todavía no confirman haber guardado (solo mientras tanto, solo en este equipo) */
 function ctRecPend(v){try{if(v===undefined)return localStorage.getItem("pvmct:r")||"";if(v)localStorage.setItem("pvmct:r",v);else localStorage.removeItem("pvmct:r");}catch(e){}return "";}
@@ -257,9 +246,8 @@ function ctCard(){var s=ctGet(),h="",st="";
     h=ctForm("crear",'<p class="small muted">Inventa un usuario que no diga quién eres. No pedimos correo ni nombre.</p>'+ctIn("u","Usuario",{ac:"username"})+ctIn("p","Contraseña (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+
       '<p class="note">Si pierdes tu contraseña y tu clave de recuperación, nadie puede abrir tu respaldo, tampoco nosotros.</p>'+ctOk()+ctBts("crear","Crear cuenta"));}
   else if(CT.p==="extn"){st="Nueva";var xn=CT_XN[CT.x]||"tu correo";
-    h='<p><b>Protege tu respaldo.</b></p><p class="small">Te recomendamos mucho activar Face ID o huella: es un toque y así <b>solo tú</b> puedes abrir tus datos.</p>'+
-      '<p class="note">Si sigues solo con '+xn+', quien administra la app podría abrir tu respaldo, con tus datos de salud.</p>'+ctOk()+
-      '<div class="ctvias">'+(ctPkPuede()?ctB1("pk","Activar Face ID o huella",1,"Recomendado"):'')+ctB1("extc","Proteger con una contraseña",!ctPkPuede())+ctB1("exte","Seguir solo con "+xn)+'</div>'+ctErrH()+ctNo();}
+    h='<p><b>Un paso más: protege tu respaldo.</b></p><p class="small">'+xn+' nos dice que eres tú. Con esto, además, <b>solo tú</b> puedes abrir tus datos: nosotros no podemos verlos.</p>'+ctOk()+
+      '<div class="ctvias">'+(ctPkPuede()?ctB1("pk","Activar Face ID o huella",1,"Recomendado"):'')+ctB1("extc","Usar una contraseña",!ctPkPuede())+'</div>'+ctErrH()+ctNo();}
   else if(CT.p==="extnc"){st="Nueva";h=ctForm("crear",ctIn("p","Contraseña (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+ctOk()+ctBts("crear","Crear cuenta"));}
   else if(CT.p==="extp"){st="Entrar";var ef=CT.ext?CT.ext.f:"";
     h='<p>Encontramos tu cuenta. Tu respaldo está protegido: falta abrirlo.</p>'+(ef.indexOf("p")>=0&&ctPkPuede()?'<div class="ctvias">'+ctB1("pke","Usar Face ID o huella",1)+'</div>':'')+
@@ -270,7 +258,6 @@ function ctCard(){var s=ctGet(),h="",st="";
     h=ctForm("entrar",ctIn("u","Usuario",{ac:"username"})+ctIn("p","Contraseña",{pw:1,ac:"current-password"})+ctOjo()+ctJuntaTx()+ctBts("entrar","Entrar")+ctLnk("olvide","Olvidé mi contraseña"));}
   else if(CT.p==="olvide"){st="Recuperar";
     h=ctForm("olvide",'<p class="small muted">Escribe la clave de recuperación que guardaste al crear tu cuenta.</p>'+ctIn("r","Clave de recuperación",{ph:"XXXXX-XXXXX-XXXXX-XXXXX-XXXXX"})+ctJuntaTx()+ctBts("olvide","Entrar"));}
-  else if(s&&CT.p==="protc"){st="Proteger";h=ctForm("proteger",'<p class="small muted">Desde ahora entrarás con '+ctComo(s)+' y esta contraseña.</p>'+ctIn("p","Contraseña (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+ctBts("proteger","Proteger mi respaldo"));}
   else if(s&&CT.p==="clave"){st="Contraseña";var sn=s.at==="r"&&s.rn;
     h=ctForm("clave",'<input type="text" value="'+esc(s.u)+'" autocomplete="username" readonly hidden>'+(sn?'':ctIn("v","Contraseña de ahora",{pw:1,ac:"current-password"}))+ctIn("p","Contraseña nueva (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+'<p class="small muted">Se cierra la sesión en los equipos que entraron con la contraseña y te damos otra clave de recuperación.</p>'+ctBts("clave","Cambiar"));}
   else if(s&&CT.p==="borrar"){st="Borrar";
@@ -284,7 +271,7 @@ function ctCard(){var s=ctGet(),h="",st="";
       more("ctmas","Más opciones",'<div class="gbtns">'+((s.f||"").indexOf("c")>=0?'<button type="button" class="btn ghost sm" data-ct="clave">Cambiar contraseña</button>':'')+'<button type="button" class="btn ghost sm" data-ct="borrar">Borrar cuenta</button></div>');}
   else{var g=ctGate();h='<p class="small muted">'+(g?'Entra y tu plan, tus registros y tus récords aparecen aquí.':'Si cambias o pierdes tu celular, entras y sigues donde te quedaste. Es gratis y opcional.')+'</p>'+
       '<div class="gbtns">'+(g?'':'<button type="button" class="btn pri" data-ct="crear">Crear cuenta</button>')+'<button type="button" class="btn '+(g?'pri':'ghost')+'" data-ct="entrar">'+(g?'Entrar a mi cuenta':'Ya tengo cuenta')+'</button></div>'+
-      more("ctq","Qué se guarda y quién lo ve",'<p class="small muted">Tu plan, registros, pesos, medidas y ajustes, sin fotos. Se cifran en tu celular antes de subir. Con Face ID, huella o contraseña, solo tú los puedes abrir.'+(ctExtL().length?' Si entras solo con '+ctExtN()+' y no activas esa protección, quien administra la app podría abrirlos.':'')+'</p>');}
+      more("ctq","Qué se guarda y quién lo ve",'<p class="small muted">Tu plan, registros, pesos, medidas y ajustes, sin fotos. Se cifran en tu celular antes de subir y solo tú los puedes abrir. Nosotros no podemos verlos.</p>');}
   return ajRow("Tu cuenta",st,h);}
 function ctErrH(){return CT.err?'<p class="note" role="alert">'+esc(CT.err)+'</p>':'';}
 function ctB1(k,t,pri,tag){return '<button type="button" class="btn '+(pri?'pri':'ghost')+'" data-ct="'+k+'"'+(CT.busy?' disabled':'')+'>'+t+(tag?' <span class="cttag">'+tag+'</span>':'')+'</button>';}
@@ -296,43 +283,41 @@ function ctExtN(){return ctExtL().map(function(x){return CT_XN[x];}).join(" o ")
 /* botones para crear o entrar: la passkey primero */
 function ctVias(m){var pk=ctPkPuede(),L=ctExtL();
   return '<div class="ctvias">'+(pk?ctB1(m==="crear"?"pk":"pke","Con Face ID o huella",1,m==="crear"?"Recomendado":""):'')+L.map(function(x){return ctB1("x-"+x,"Con "+CT_XN[x]);}).join("")+ctB1(m+"c","Con usuario y contraseña",!pk)+'</div>'+ctErrH()+
-    (m==="crear"?(L.length?'<p class="small muted">'+ctExtN()+' le pasa a la app tu correo, tu nombre y tu foto. No los usamos para nada más que entrar.</p>':''):ctJuntaTx());}
+    (m==="crear"?(L.length?'<p class="small muted">'+ctExtN()+' solo nos dice que eres tú. Tu correo, tu nombre y tu foto se borran al momento.</p>':''):ctJuntaTx());}
 function ctComo(s){var f=s.f||"",a=[];if(f.indexOf("x")>=0)a.push(f.indexOf("xa")>=0?"Microsoft":"Google");if(f.indexOf("p")>=0)a.push("Face ID o huella");if(f.indexOf("c")>=0)a.push("contraseña");return a.join(f.indexOf("x")>=0?" y ":" o ")||"tu cuenta";}
-/* recomendar la protección: fuerte si el respaldo se puede abrir desde la nube, suave si solo falta la comodidad de la passkey */
-function ctProtH(s){var f=s.f||"";if(f.indexOf("e")>=0)return '<div class="note ctprot"><p><b>Tu respaldo no está protegido.</b> Quien administra la app podría abrirlo. Te recomendamos mucho activar Face ID o huella: es un toque.</p><div class="ctvias">'+(ctPkPuede()?ctB1("pka","Activar Face ID o huella",1):'')+ctB1("protc","Proteger con una contraseña",!ctPkPuede())+'</div></div>';
+/* recomendar Face ID o huella a quien todavía no la tiene */
+function ctProtH(s){var f=s.f||"";
   if(s.rn)return '<div class="note ctprot"><p>Entraste con tu clave de recuperación. Pon otra forma de entrar para no depender de ella.</p><div class="ctvias">'+(ctPkPuede()?ctB1("pka","Activar Face ID o huella",1):'')+(f.indexOf("c")>=0?ctB1("clave","Poner contraseña nueva",!ctPkPuede()):'')+'</div></div>';
   return f&&f.indexOf("p")<0&&ctPkPuede()?'<div class="ctvias">'+ctB1("pka","Entrar también con Face ID o huella",0,"Recomendado")+'</div>':'';}
 function ctPinta(){var c=$("ctcard");if(c)c.innerHTML=ctCard();}
 /* Hoy: invitación a crear cuenta cuando ya hay avance que perder (5 días con registros), y Amigos por traer */
 function ctIntroHTML(){if(!ctPuede()||ctGate())return "";var s=ctGet();
   if(s){if(ctRecPend())return ctAviso("Guarda tu clave de recuperación","Sin ella puedes quedarte sin forma de entrar.","ver","Verla");
-    if((s.f||"").indexOf("e")>=0){try{if(!localStorage.getItem("pvmui:ctpk"))return ctAviso("Protege tu respaldo","Activa Face ID o huella para que solo tú puedas abrir tus datos. Es un toque.","ver","Protegerlo",2);}catch(e){}}
     return s.am?ctAviso("Tus amigos están en tu otro equipo","Tráelos para seguir viendo sus entrenos aquí.","amigos","Traer Amigos"):"";}
   try{if(localStorage.getItem("pvmui:ctno"))return "";}catch(e){return "";}
   if(Object.keys(allDocs()).filter(function(k){return k.indexOf("d-")===0;}).length<5)return "";
   return ctAviso("No pierdas tu avance","Crea una cuenta gratis y, si cambias de celular, sigues donde te quedaste.","ver","Crear cuenta",1);}
 /* Amigos, pantalla de entrada: quien cambió de celular recupera su perfil en vez de hacer otro */
 function ctAmgHTML(){var s=ctOn()?ctGet():null;return s&&s.am?'<div class="card ctamg">'+ctAviso("Ya tienes un perfil de Amigos","Está en tu otro equipo. Tráelo con tus amigos y publicaciones en vez de hacer uno nuevo.","amigos","Traer Amigos a este equipo")+'</div>':"";}
-function ctAviso(t,p,k,b,no){return '<h3>'+t+'</h3><p class="small muted">'+p+'</p><div class="gbtns"><button type="button" class="btn pri sm" data-ct="'+k+'">'+b+'</button>'+(no?'<button type="button" class="btn ghost sm" data-ct="'+(no===2?'ahorapk':'ahorano')+'">Ahora no</button>':'')+'</div>';}
+function ctAviso(t,p,k,b,no){return '<h3>'+t+'</h3><p class="small muted">'+p+'</p><div class="gbtns"><button type="button" class="btn pri sm" data-ct="'+k+'">'+b+'</button>'+(no?'<button type="button" class="btn ghost sm" data-ct="ahorano">Ahora no</button>':'')+'</div>';}
 function ctBaja(){var t="Plan de Volumen\nClave de recuperación: "+ctRecVer(CT.rec)+"\n\nCon esta clave entras si pierdes tus otras formas de entrar o cambias de marca de celular. No la compartas.\n",nm="plan-de-volumen-clave.txt";
   try{var f=new File([t],nm,{type:"text/plain"});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(function(){});return;}}catch(e){}
   var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download=nm;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},2000);}
 if(typeof document!=="undefined"){(function(){
   document.addEventListener("click",function(e){var b=e.target.closest("[data-ct]");if(!b||CT.busy)return;var k=b.dataset.ct;
-    if(/^(crear|crearc|entrar|entrarc|olvide|clave|borrar|protc|extc)$/.test(k)){var u=CT.f.u||(k==="entrarc"&&ctGet()&&(ctGet().f||"").indexOf("c")>=0?ctGet().u:""),ok=/^(crearc|extc)$/.test(k)&&CT.f.ok;CT.f=u?{u:u}:{};if(ok)CT.f.ok=true;CT.err="";CT.p=k==="extc"?"extnc":k;ctPinta();return;}
-    if(k==="pk")return ctCrear("p");if(k==="exte")return ctCrear("e");if(k==="pke")return ctEntrar("p");if(k==="pka")return ctPkAgrega();
+    if(/^(crear|crearc|entrar|entrarc|olvide|clave|borrar|extc)$/.test(k)){var u=CT.f.u||(k==="entrarc"&&ctGet()&&(ctGet().f||"").indexOf("c")>=0?ctGet().u:""),ok=/^(crearc|extc)$/.test(k)&&CT.f.ok;CT.f=u?{u:u}:{};if(ok)CT.f.ok=true;CT.err="";CT.p=k==="extc"?"extnc":k;ctPinta();return;}
+    if(k==="pk")return ctCrear("p");if(k==="pke")return ctEntrar("p");if(k==="pka")return ctPkAgrega();
     if(k.slice(0,2)==="x-")return ctExtVe(k.slice(2),CT.p);
     if(k==="no"){CT.p="";CT.f={};CT.pase="";CT.ext=null;CT.err="";CT.ver=false;ctPinta();}
     else if(k==="ver"){show("ajustes",{aj:"Tus datos"});var c=$("ctcard");if(c)c.scrollIntoView({block:"start"});}
     else if(k==="ahorano"){try{localStorage.setItem("pvmui:ctno","1");}catch(er){}renderIntro();}
-    else if(k==="ahorapk"){try{localStorage.setItem("pvmui:ctpk","1");}catch(er){}renderIntro();}
     else if(k==="ya")ctSync({man:1});else if(k==="salir")ctSalir();else if(k==="amigos")ctAmigos();
     else if(k==="quita"){ctSet(null);CT.serr="";ctPinta();}
     else if(k==="copia"){if(navigator.clipboard)navigator.clipboard.writeText(ctRecVer(CT.rec)).then(function(){toast("Copiada. Pégala en Notas o en tu gestor de contraseñas");},function(){toast("No se pudo copiar. Anótala a mano");});}
     else if(k==="baja")ctBaja();
     else if(k==="recok"&&CT.recOk){CT.rec="";CT.recOk=false;ctRecPend("");ctPinta();}});
   document.addEventListener("submit",function(e){var f=e.target.closest("[data-ctform]");if(!f)return;e.preventDefault();var k=f.dataset.ctform;
-    if(k==="crear")ctCrear("c");else if(k==="entrar")ctEntrar("c");else if(k==="olvide")ctEntrar("r");else if(k==="proteger")ctProteger("c");else if(k==="clave")ctCambiar();else if(k==="borrar")ctBorrar();});
+    if(k==="crear")ctCrear("c");else if(k==="entrar")ctEntrar("c");else if(k==="olvide")ctEntrar("r");else if(k==="clave")ctCambiar();else if(k==="borrar")ctBorrar();});
   document.addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.ctf;if(k)CT.f[k]=e.target.value;});
   document.addEventListener("change",function(e){var d=e.target.dataset;if(!d)return;if(d.ctver){CT.ver=e.target.checked;ctPinta();}else if(d.ctok)CT.f.ok=e.target.checked;else if(d.ctrec){CT.recOk=e.target.checked;ctPinta();}});
   document.addEventListener("visibilitychange",function(){if(!ctOn())return;ctSync();});

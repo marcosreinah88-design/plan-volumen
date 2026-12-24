@@ -62,9 +62,9 @@ Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 
 `LEGAL_V` nueva y `LEGAL_F` con la fecha, 3) `python3 build.py` y PR.
 Una sola vez: SQL Editor → correr `sql/cuentas.sql`. Con eso ya sirven Face ID o huella y usuario + contraseña. No hay función nueva.
 Qué guarda la nube: usuario (inventado o al azar), respaldo cifrado en el equipo (AES-256), sus llaves, huellas para comprobar cada forma
-de entrar, constancia del consentimiento y última vez de uso. Con Face ID, huella o contraseña nadie más puede abrir el respaldo. **Quien
-entra solo con Google o Microsoft sin protegerlo deja su llave legible en `llave_e`**: no abrirla salvo que la persona lo pida o la ley lo
-obligue, porque eso promete el aviso de privacidad.
+de entrar, constancia del consentimiento y última vez de uso. Nadie más puede abrir el
+respaldo, tampoco quien administra la base. De Google o Microsoft solo queda la huella de su número de cuenta: el correo, nombre y foto
+se borran al entrar.
 
 ### Google (opcional, gratis)
 1. [Google Auth Platform](https://console.cloud.google.com/auth): proyecto nuevo, nombre de la app y correo de contacto. Audience: External,
@@ -73,7 +73,8 @@ obligue, porque eso promete el aviso de privacidad.
    `https://marcosreinah88-design.github.io`. Authorized redirect URIs: `https://vdfcqfgnxuphcpaesizf.supabase.co/auth/v1/callback`.
 3. Supabase → Authentication → Sign In / Providers → Google: prender y pegar Client ID y Client Secret (el secreto SOLO va ahí).
 4. Supabase → Authentication → URL Configuration → Redirect URLs: agregar `https://marcosreinah88-design.github.io/plan-volumen/`.
-5. `CTA_EXT=["google"]` en `src/legal.js`, `LEGAL_V` y `LEGAL_F` nuevas, build y PR.
+5. Supabase → Authentication → Audit Logs: apagar "Write audit logs to the database". Si no, la base puede quedarse con los correos.
+6. `CTA_EXT=["google"]` en `src/legal.js`, `LEGAL_V` y `LEGAL_F` nuevas, build y PR.
 
 ### Microsoft (opcional; no cobra, pero pide tarjeta)
 Registrar la app pide un directorio de Microsoft Entra. Con cuenta personal eso es abrir una cuenta de Azure, que pide tarjeta para
@@ -82,10 +83,10 @@ comprobar identidad y puede apartar 1 dólar por un rato. No pasar a "pago por u
    la misma de Supabase de arriba.
 2. Certificates & secrets → New client secret: copiar el **Value**. Vence: anotar la fecha para renovarlo.
 3. Manifest: agregar los optional claims `xms_edov` y `email` (así Supabase sabe si el correo está verificado).
-4. Supabase → Providers → Azure: pegar Application (client) ID y el secreto. Redirect URLs: igual que con Google.
+4. Supabase → Providers → Azure: pegar Application (client) ID y el secreto. Redirect URLs y Audit Logs: igual que con Google.
 5. `CTA_EXT=["google","azure"]`, `LEGAL_V` y `LEGAL_F` nuevas, build y PR.
 
-**No se puede restablecer una contraseña desde aquí**: si alguien con su respaldo protegido pierde todas sus formas de entrar, lo único posible es borrar su cuenta
+**No se puede restablecer una contraseña desde aquí**: si alguien pierde todas sus formas de entrar, lo único posible es borrar su cuenta
 (`delete from public.cta_cuenta where usuario = '...';`).
 Espacio: máximo 3 MB por respaldo y no se crean cuentas nuevas si la tabla pasa de 300 MB. El plan Free no trae copias de seguridad:
 si se pierde la base, cada equipo conserva sus registros y los vuelve a subir al crear otra cuenta.

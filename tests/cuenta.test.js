@@ -30,6 +30,9 @@ await ok("contraseña, passkey y clave de recuperación abren la misma llave; ot
   await falla(cx.ctAbre(dp.k,L.l.c[1],cx.ctAAD(us,"c")),"abrir");});
 await ok("lo que se manda al servidor no trae la contraseña, el secreto de la passkey, la clave ni la llave",()=>{
   const env=JSON.stringify([L.l,P]);[pw,L.rec,cx.b64u(raw),cx.b64u(prf)].forEach(s=>assert(env.indexOf(s)<0));});
+await ok("no existe una forma de entrar que deje la llave legible en la base (Marcos: quítame la capacidad de verlos)",()=>{
+  const sql=rd("supabase/sql/cuentas.sql"),cu=rd("src/cuenta.js");assert.deepStrictEqual([...new Set(sql.match(/\bllave_[a-z]+\b/g))].sort(),["llave_c","llave_p","llave_r","llave_x"]);
+  assert(!/p_[a-z]*:\s*b64u\(raw\)|\[d\.a,\s*b64u\(raw\)\]/.test(cu));});
 await ok("el usuario al azar (passkey, Google, Microsoft) es válido y no se repite",()=>{const a=cx.ctUsAzar();assert(cx.ctUsOk(a)&&a!==cx.ctUsAzar()&&/^k[0-9a-z]{16}$/.test(a));});
 await ok("respaldo: ida y vuelta, sin nada legible, y con el formato que acepta el servidor",async()=>{
   sobre=await cx.ctSella(raw,us,docs);assert(/^1\.[01]\.[A-Za-z0-9_-]{16}\.[A-Za-z0-9_-]+$/.test(sobre));
@@ -63,9 +66,9 @@ const HABLA=/crea[srn]* una cuenta|tu cuenta(?! y asumes| y bajo)(?!<\/b>, con t
 await ok("apagada: el aviso y los términos no mencionan la cuenta; prendida, los tres sí",()=>{
   textos(false).forEach((t,i)=>{const m=HABLA.exec(t);assert(!m,"texto "+i+": "+(m&&t.slice(Math.max(0,m.index-60),m.index+60)));});textos(true).forEach((t,i)=>assert(HABLA.test(t),"texto "+i));
   [true,false].forEach(o=>textos(o).forEach(t=>assert(!/undefined|ctT\(/.test(t))));});
-await ok("Google y Microsoft: solo salen en los textos si están prendidos, y entonces dicen quién podría abrir el respaldo y recomiendan Face ID",()=>{
-  textos(true).concat(textos(false,["google"])).forEach(t=>assert(!/quien administra la app podría|Microsoft/.test(t)));
-  textos(true,["google","azure"]).forEach(t=>assert(/Google o Microsoft/.test(t)&&/quien administra la app podría abrir/.test(t)&&/recomendamos mucho/.test(t)&&!/XN/.test(t)));
+await ok("Google y Microsoft: solo salen en los textos si están prendidos, y dicen que el correo se borra; siempre recomiendan Face ID y nadie más abre el respaldo",()=>{
+  textos(true).concat(textos(false,["google"])).forEach(t=>assert(!/Microsoft/.test(t)));
+  textos(true,["google","azure"]).forEach((t,i)=>assert((i===2||/Google o Microsoft/.test(t)&&/se borran al momento/.test(t))&&!/podría abrir/.test(t)&&/recomendamos mucho/.test(t)&&!/XN/.test(t)));
   textos(true,["google"]).forEach(t=>assert(!/Microsoft|XN/.test(t)));});
 await ok("apagada no se ofrece ni se sincroniza nada; no se prende sin subir LEGAL_V (hay que volver a pedir aceptar)",()=>{
   Object.assign(cx,{PWA:true,ghOn:()=>false,niaToken(){},PF:{BV:{}}});cx.window=cx;cx.CTA_ON=false;
