@@ -1,9 +1,9 @@
-/* versión cf8474148b: cada build cambia este número y el teléfono baja la app nueva */
-var V="cf8474148b",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión ad6d7e823e: cada build cambia este número y el teléfono baja la app nueva */
+var V="ad6d7e823e",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
-var IMGC="pvimg",IMGV="c65edb44d5";
+var IMGC="pvimg",IMGV="c0f8707c63";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
-var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=0bc6d8be5b";});
+var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=88e54e9af5";});
 var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
 /* la app nueva se baja sin pasar por la caché del navegador y solo se acepta si trae la huella de esta versión;
    si no (servidor a medias, wifi del gym), la instalación falla, sigue la versión de antes y se reintenta después */
