@@ -2986,3 +2986,12 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .prin i{position:absolute;right:12px;top:0;height:44px;display:flex;align-items:center;font-style:normal;font-size:.86rem;color:var(--muted);pointer-events:none}
 .prt{margin:0;font-size:1rem;background:var(--food-soft);border-radius:12px;padding:10px 12px}
 .prt small{display:block;color:var(--warn);font-size:.84rem;margin-top:2px}
+
+/* cuenta con respaldo (cuenta.js, 24 dic 2026) */
+#ctcard p{margin:0}
+.ctf{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ctf .lgl.small{justify-self:start;min-height:44px}
+.ctojo{display:flex;gap:8px;align-items:center;min-height:32px}.ctojo input{width:20px;height:20px;margin:0;accent-color:var(--pri)}
+.ctrec{font:700 1.12rem/1.6 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;text-align:center;background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:12px;user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.ctamg{display:grid;gap:8px;justify-items:start}.ctamg h3,.ctamg p{margin:0}
+#ctcard .btn:disabled{opacity:.5}

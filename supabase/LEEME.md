@@ -1,7 +1,7 @@
 # Supabase: nutriólogo IA (fase 2, paso 8)
 
-Lo que vive en el proyecto de Supabase de la app. Nada de esto guarda datos personales: solo un id anónimo por equipo,
-la fecha y cuántas revisiones usó.
+Lo que vive en el proyecto de Supabase de la app. El nutriólogo IA solo guarda un id anónimo por equipo, la fecha y cuántas
+revisiones usó. Amigos, avisos y cuentas guardan lo que dice su sección de abajo.
 
 | Archivo | Dónde va |
 |---|---|
@@ -11,6 +11,7 @@ la fecha y cuántas revisiones usó.
 | `sql/amigos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (Amigos: perfiles, amistades, publicaciones, fotos, reacciones) |
 | `sql/amigos2.sql` | SQL Editor → correr DESPUÉS de `amigos.sql` (19 dic: historias de 24 h, me gusta, perfiles de amigos). Se puede correr más de una vez |
 | `sql/juntos.sql` | SQL Editor → correr DESPUÉS de `amigos2.sql` (19 dic: Entrenar juntos, dos amigos con la misma rutina en vivo). Se puede correr más de una vez |
+| `sql/cuentas.sql` | SQL Editor → correr DESPUÉS de `juntos.sql` (24 dic: cuentas con respaldo cifrado). Se puede correr más de una vez. Correrlo ANTES de fusionar el PR que trae `src/cuenta.js` |
 | `functions/avisos/` | Se despliega sola con la acción (avisos al celular: GET da la llave pública, POST lo llama el reloj) |
 | `functions/nutriologo/index.ts` | Edge Functions → Deploy a new function → Via Editor, nombre `nutriologo` → pegar → Deploy function |
 
@@ -55,3 +56,13 @@ Una sola vez, en este orden:
 Qué guarda la nube: suscripción push + hora y código de cada aviso (el texto se queda en el celular). Se borra al mandarse,
 con "Apagar avisos", con "Borrar mis datos" o tras 30 días sin abrir la app.
 Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 500 000 llamadas al mes).
+
+## Cuentas con respaldo (24 dic 2026)
+Una sola vez: SQL Editor → correr `sql/cuentas.sql`. No hay función nueva que desplegar ni proveedor que prender: la app llama las
+funciones SQL `cta_*` con su sesión anónima.
+Qué guarda la nube: usuario inventado, respaldo cifrado en el equipo (AES-256), sus llaves cifradas, huella de la contraseña y de la
+clave de recuperación, constancia del consentimiento y última vez de uso. Nadie puede abrir el respaldo sin la contraseña o la clave.
+**No se puede restablecer una contraseña desde aquí**: si alguien pierde las dos, lo único posible es borrar su cuenta
+(`delete from public.cta_cuenta where usuario = '...';`).
+Espacio: máximo 3 MB por respaldo y no se crean cuentas nuevas si la tabla pasa de 300 MB. El plan Free no trae copias de seguridad:
+si se pierde la base, cada equipo conserva sus registros y los vuelve a subir al crear otra cuenta.

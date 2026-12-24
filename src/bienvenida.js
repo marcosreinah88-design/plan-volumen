@@ -58,7 +58,7 @@ function bvGateOn(){
   return true;}
 function bvGate(){document.documentElement.classList.add("gate");
   if(!$("gatec")){var d=document.createElement("div");d.id="gatec";d.className="card gatec";
-    d.innerHTML='<span class="eyebrow">Recupera tus datos</span><h2>Conecta tu sincronización o carga tu respaldo</h2>'+
+    d.innerHTML='<span class="eyebrow">Recupera tus datos</span><h2>Entra a tu cuenta, conecta tu sincronización o carga tu respaldo</h2>'+
       '<p class="small muted">Tu rutina y tu plan de comida aparecen cuando lleguen tus datos a este equipo.</p>'+
       '<div class="gbtns"><button type="button" class="btn ghost sm" data-bvnuevo="1">Soy nuevo: empezar desde el inicio</button></div>';
     var v=$("v-ajustes");if(v)v.insertBefore(d,$("ajbody"));
@@ -172,7 +172,7 @@ function bvHTML(){
     '<ol class="bvsteps"><li><span>'+bvIc("user")+'</span><div><b>Cuéntanos de ti</b><small>Edad, peso, estatura y qué quieres lograr</small></div></li>'+
     '<li><span>'+bvIc("gym")+'</span><div><b>Elige tu deporte</b><small>Arma tu rutina o pide que la app la haga</small></div></li>'+
     '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Qué te toca y qué comer cada día para rendir</small></div></li></ol>'+
-    '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo. No hay publicidad.</span></p>'+
+    '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo, a menos que crees una cuenta. No hay publicidad.</span></p>'+
     '<div class="bvb col"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
     '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div></div>';
   if(bvP===1){e=bvEsMenor();h=bvHd(1)+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
