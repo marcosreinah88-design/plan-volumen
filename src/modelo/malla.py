@@ -2,15 +2,17 @@
 Uso: python3 src/modelo/malla.py <carpeta data/mpfb2>   (necesita numpy, scipy y fast_simplification)
 De dónde sale: malla base, formas y huesos de MakeHuman / MPFB2, licencia CC0 1.0 (dominio público: se puede usar, cambiar y publicar).
 La carpeta viene dentro del paquete libre «anny» de PyPI: pip download anny --no-deps, y se descomprime el .whl.
-Qué hace: hombre joven con músculo, junta 137 huesos en 28, suaviza cara y pies (maniquí, no una persona real), cierra las manos
-para que agarren barra o mancuerna, pinta short y tenis, marca los 21 músculos de MUSN y baja la malla a unos 6 mil puntos."""
+Qué hace: hombre joven con músculo, junta 137 huesos en 28, suaviza los pies (maniquí: cara lisa, ojos sin pintar), cierra las manos
+para que agarren barra o mancuerna, pinta short y tenis, marca los 21 músculos de MUSN y baja la malla a unos 13 mil puntos.
+Cada punto lleva además hacia dónde corren las fibras de sus músculos (u = a lo ancho, v = a lo largo); con eso modelo.js dibuja el relieve."""
 import sys,json,gzip,base64,os
 import numpy as np
 import scipy.sparse as sp
 import fast_simplification
 D=sys.argv[1].rstrip('/')+'/'
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../ex/cuerpo.json')
-N_OBJ=13500  # triángulos que se quieren al final
+N_OBJ=25000  # triángulos que se quieren al final
+K_CARA=2.4   # la cabeza se simplifica como si fuera más grande: guarda más puntos y la cara no se deforma
 
 # ---- malla base (OBJ: Y arriba, Z al frente, decímetros) ----
 V=[];faces=[];g=None;HV={}
@@ -19,7 +21,7 @@ for l in open(D+'3dobjs/base.obj'):
     elif l.startswith('g '):g=l.split()[1]
     elif l.startswith('f '):
         f=[int(x.split('/')[0])-1 for x in l.split()[1:]]
-        if g=='body':faces.append(f)
+        if g in('body','helper-l-eye','helper-r-eye'):faces.append(f)
         elif g.startswith('joint-'):HV.setdefault(g,set()).update(f)
 V=np.array(V)
 def tgt(n,k):
@@ -82,15 +84,14 @@ def normales(P,tri):
     return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-12)
 A=adj(n,tri)
 b=lambda k:BN.index(k)
-# ---- cara de maniquí y pies de tenis: suavizar ----
+# ---- pies de tenis: suavizar ----
 def suave(m,k):
     global P
     m=m[:,None]
     for _ in range(k):P=P+m*.6*(A@P-P)
-hd=WM[:,b('cabeza')];cara=hd*np.clip((P[:,2]-(H['head'][2]-.01))/.03,0,1)*np.clip((T['head'][1]-.005-P[:,1])/.04,0,1)
-suave(np.clip(cara,0,1),45);suave(hd,6)
+# la cara no se suaviza: con la malla suavizada los ojos y la boca se abrían y se veía deforme (23 dic 2026)
 yt=.105
-pie=np.clip((yt+.02-P[:,1])/.03,0,1);suave(pie,30);P=P+normales(P,tri)*(pie*.007)[:,None];P[:,1]=np.where(P[:,1]<.006,0,P[:,1])
+pie=np.clip((yt+.02-P[:,1])/.03,0,1);suave(pie,70);P=P+normales(P,tri)*(pie*.007)[:,None];P[:,1]=np.where(P[:,1]<.006,0,P[:,1])
 # short: pelvis y medio muslo, un poco separado de la piel
 cad=H['upperleg01.L'][1];rod=H['lowerleg01.L'][1];ylo=rod+(cad-rod)*.42;yhi=cad+.105
 fr=np.abs(P[:,0])<.36
@@ -179,26 +180,48 @@ M['lum']=poly([(0,S-.24),(.055,S-.26),(.075,cad+.07),(0,cad+.045)])*bk*tor
 M['glu']=poly([(.0,cad+.02),(.05,cad+.075),(.15,cad+.06),(.21,cad-.01),(.18,cad-.095),(.02,cad-.095)],.016)*ss(-.35,.05,-N[:,2])
 M['cua']=sector(tm,am,.13,.97,12,66)*lg;M['adu']=sector(tm,am,.05,.62,-100,34)*ss(.2,.6,lg);M['isq']=sector(tm,am,.24,.97,180,58)*lg
 M['gem']=sector(tp,ap,.02,.48,180,78)*sn;M['sol']=np.maximum(sector(tp,ap,.42,.80,180,88),sector(tp,ap,.25,.62,108,20)*.8)*sn
+M['lum']*=ss(yhi-.004,yhi+.022,y)
 MK=['pecS','pec','dA','dL','dP','bic','brq','ant','abs','obl','cua','adu','trp','lat','rom','tri','lum','glu','isq','gem','sol']
 MM=np.stack([M[k] for k in MK],1)
 for _ in range(3):MM=.5*MM+.5*(A@MM)
+# fibras: por músculo, u cruza las fibras (en cada entero hay un surco entre dos partes del músculo) y v las recorre (en cada entero, un tendón);
+# FK = cuántas fibras se dibujan por unidad de u
+aba=lambda c:(ab-c+180)%360-180;gm=lambda a,c:(a-c+180)%360-180
+fan=lambda ox,oy:np.degrees(np.arctan2(y-oy,ax-ox));cl=lambda v:np.clip(v,.04,.96)
+pI=(shx+.045,S-.10);fp=(np.degrees(np.arctan2(y-pI[1],pI[0]-ax)));rp=np.hypot(ax-pI[0],y-pI[1])
+la=(shx+.02,S-.085);fl=np.degrees(np.arctan2(la[1]-y,la[0]-ax));tr0=(shx-.005,S+.01);ft=np.degrees(np.arctan2(y-tr0[1],tr0[0]-ax))
+vb=cl((tb-.22)/.74);vm=cl((tm-.10)/.88)
+FI={'pecS':(.5+(fp-30)/70,cl(1-rp/.25),16),'pec':(.5+(fp+18)/95,cl(1-rp/.25),20),
+ 'dA':(.5+gm(ab,25)/80,cl((tb+.35)/.85),9),'dL':(.5+gm(ab,88)/72,cl((tb+.35)/.85),9),'dP':(.5+gm(ab,152)/80,cl((tb+.35)/.85),9),
+ 'bic':(1+gm(ab,-8)/54,cl((tb-.26)/.70),8),'brq':(.5+gm(ab,62)/60,cl((tb-.45)/.60),7),'tri':(1+gm(ab,180)/72,cl((tb-.14)/.80),9),
+ 'ant':(np.abs(gm(af,0))/45,cl((tf+.05)/.85),5),'abs':(ax/.078,(y-(omb-.052))/.062,8),'obl':(3+(ax*.62-y*.78+S*.78-.12)/.042,np.full(n,.5),4),
+ 'cua':(1.5+gm(am,12)/46,vm,8),'adu':(1+gm(am,-100)/34,vm,6),'isq':(1+gm(am,180)/56,vm,8),'gem':(1+gm(ap,180)/72,cl(tp/.52),9),'sol':(.5+gm(ap,150)/110,cl((tp-.2)/.62),10),
+ 'trp':(2+ft/62,cl(np.hypot(ax-tr0[0],y-tr0[1])/.24),10),'rom':(.5+(y-S+.10-ax*.55)/.16,cl(ax/.12),14),'lat':(.5+(fl-52)/100,cl(np.hypot(ax-la[0],y-la[1])/.36),20),
+ 'lum':(ax/.062,np.full(n,.5),7),'glu':(.5+(y-cad+.02-ax*.75+.08)/.24,cl(ax/.21),20)}
+UU=np.stack([FI[k][0] for k in MK],1);VV=np.stack([FI[k][1] for k in MK],1)
 # ropa: distancia a la orilla (128 = orilla, más = adentro), así el borde sale parejo aunque la malla sea gruesa
 orilla=lambda d:np.clip(128+d/.05*127,0,255)
 tono=np.stack([orilla(np.where(manos<.2,np.minimum(P[:,1]-ylo,yhi-P[:,1]),-1)),orilla(np.where(manos<.2,yt-P[:,1],-1))],1)
 
 # ---- simplificar: se conservan los datos del punto original más cercano ----
 import scipy.spatial as ssp
+cy=H['head'][1]-.03
 def simp(tr):
-    r=1-N_OBJ/len(tr);p,f=fast_simplification.simplify(P.astype(np.float32),tr.astype(np.int32),r,agg=3);return p.astype(float),f
+    # estira la cabeza (y lo de arriba del cuello), simplifica y la regresa a su tamaño
+    t=P[:,1]>cy;c=np.array([0,cy,.03]);E=P.copy();E[t]=c+(P[t]-c)*(1+(K_CARA-1)*np.clip((P[t,1:2]-cy)/.05,0,1))
+    r=1-N_OBJ/len(tr);p,f=fast_simplification.simplify(E.astype(np.float32),tr.astype(np.int32),r,agg=3);p=p.astype(float)
+    # regreso: se busca la altura original que da la estirada (creciente, se invierte con tabla)
+    h=np.linspace(0,.6,60001);g=h*(1+(K_CARA-1)*np.clip(h/.05,0,1));u=p[:,1]>cy;h0=np.interp(p[u,1]-cy,g,h);e=1+(K_CARA-1)*np.clip(h0/.05,0,1);p[u]=c+(p[u]-c)/e[:,None];return p,f
 Q,F=simp(tri);print('puntos',len(Q),'triángulos',len(F))
 k=ssp.cKDTree(P);dd,ii=k.query(Q,3);w=1/(dd+1e-5);w/=w.sum(1,keepdims=True)
 mix=lambda X:(X[ii]*(w[...,None] if X.ndim>1 else w)).sum(1)
-QG=Q+mix(G-P);QW=mix(WM);QM=mix(MM);QT=np.round(mix(tono)).astype(int)
+QG=Q+mix(G-P);QW=mix(WM);QM=mix(MM);QU=UU[ii[:,0]];QV=VV[ii[:,0]];QT=np.round(mix(tono)).astype(int)
 # orden de puntos: por triángulos (mejor compresión)
-o=np.argsort(-QW[:,[b('manoL'),b('manoR')]].sum(1),kind='stable');inv=np.empty(len(o),int);inv[o]=np.arange(len(o));Q,QG,QW,QM,QT=Q[o],QG[o],QW[o],QM[o],QT[o];F=inv[F]
+o=np.argsort(-QW[:,[b('manoL'),b('manoR')]].sum(1),kind='stable');inv=np.empty(len(o),int);inv[o]=np.arange(len(o));Q,QG,QW,QM,QT,QU,QV=Q[o],QG[o],QW[o],QM[o],QT[o],QU[o],QV[o];F=inv[F]
 nh=int((np.linalg.norm(QG-Q,axis=1)>2e-4).nonzero()[0].max())+1
 top=np.argsort(-QW,1)[:,:4];tw=np.take_along_axis(QW,top,1);tw/=tw.sum(1,keepdims=True);tw=np.round(tw*255).astype(int);tw[:,0]+=255-tw.sum(1)
 mt=np.argsort(-QM,1)[:,:2];mw=np.round(np.take_along_axis(QM,mt,1)*255).clip(0,255).astype(int)
+fu=np.round(np.take_along_axis(QU,mt,1)*2000).clip(-32000,32000).astype(int);fv=np.round(np.take_along_axis(QV,mt,1)*2000).clip(-32000,32000).astype(int)
 b64=lambda a,t:base64.b64encode(np.ascontiguousarray(a).astype(t).tobytes()).decode()
 Z=10000.
 J={}
@@ -208,6 +231,6 @@ for s in 'LR':
     for k_,h in dict(clav='clavicle',bra1='upperarm01',bra2='upperarm02',ant1='lowerarm01',ant2='lowerarm02',mano='wrist',mus1='upperleg01',mus2='upperleg02',pant='lowerleg01',pie='foot',dedo='toe3-1').items():pj(k_+s,H[h+'.'+s])
 res={'fuente':'MakeHuman / MPFB2, CC0 1.0 (dominio público)','n':len(Q),'huesos':BN,'j':J,'mus':MK,'nh':nh,
  'ag':{s:{q:[round(float(x),4) for x in v] for q,v in AG[s].items()} for s in 'LR'},
- 'p':b64(np.round(Q*Z),'<i2'),'g':b64(np.round(QG[:nh]*Z),'<i2'),'t':b64(F,'<u2'),'b':b64(top,'u1'),'w':b64(tw,'u1'),'m':b64(mt,'u1'),'mw':b64(mw,'u1'),'c':b64(QT,'u1')}
+ 'p':b64(np.round(Q*Z),'<i2'),'g':b64(np.round(QG[:nh]*Z),'<i2'),'t':b64(F,'<u2'),'b':b64(top,'u1'),'w':b64(tw,'u1'),'m':b64(mt,'u1'),'mw':b64(mw,'u1'),'c':b64(QT,'u1'),'fu':b64(fu,'<i2'),'fv':b64(fv,'<i2'),'fk':[FI[k][2] for k in MK]}
 s=json.dumps(res,ensure_ascii=False,separators=(',',':'));open(OUT,'w').write(s)
 print(len(s)//1024,'KB,',len(gzip.compress(s.encode()))//1024,'KB comprimido; mano',nh,{k:v for k,v in J.items() if k[-1]!='R'},AG['L'])

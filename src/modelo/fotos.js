@@ -3,7 +3,7 @@
    Uso: node src/modelo/fotos.js [id,id…|todo]   (necesita Playwright y Pillow). Sin ids rehace solo las que cambiaron.
    Después: python3 build.py. src/modelo/fotos.json guarda la huella de cada movimiento; tests/modelo.test.js avisa si falta rehacer una. */
 var fs=require("fs"),path=require("path"),cr=require("crypto"),R=path.join(__dirname,"../.."),MDL=require("../modelo.js");
-var FO_V=1,TAM=320;
+var FO_V=2,TAM=320;
 /* pose final: la más lejos de la primera; aquí van las que se escogieron a mano (número de pose, desde 0): final, o [inicio, final] */
 var FIN={};
 /* recorte ajustado solo a la persona: en la alberca los carriles la dejaban muy chica */
@@ -26,7 +26,7 @@ if(require.main===module)(async function(){
   fs.readdirSync(path.join(R,"ex")).forEach(function(n){var m=n.match(/^m-(.+)-[01]\.webp$/);if(m&&!L[m[1]])fs.unlinkSync(path.join(R,"ex",n));});
   if(ids.length){var tmp=fs.mkdtempSync(path.join(require("os").tmpdir(),"fotos-"));var M=lee("ex/modelos.json").m,C=lee("ex/cuerpo.json"),b=await require("playwright").chromium.launch({args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader"]}),cola=ids.slice();
     async function una(){var p=await b.newPage();await p.addScriptTag({path:path.join(R,"src/modelo.js")});
-      await p.evaluate(function(C){var S=MDL.huesos(C);window.cv=document.createElement("canvas");cv.width=cv.height=640;window.V=MDL.vista(cv,C,S);V.col.piso=[0,0,0,0];V.col.mus=[.92,.42,.17];},C);
+      await p.evaluate(function(C){var S=MDL.huesos(C);window.cv=document.createElement("canvas");cv.width=cv.height=640;window.V=MDL.vista(cv,C,S);V.col.piso=[0,0,0,0];},C);
       for(var id;(id=cola.shift());){var r=await p.evaluate(function(a){V.poner(MDL.abre(a.m),a.mu[0],a.mu[1]);V.zoom=.86;var F=function(t){V.pinta(t);return cv.toDataURL("image/png");},r=a.t.map(F);if(a.sola){V.poner(MDL.abre(Object.assign({},a.m,{eq:[]})),[],[]);V.zoom=.86;r=r.concat(a.t.map(F));}return r;},{sola:SOLA.test(id),m:M[id],mu:L[id].mu,t:L[id].t});
         r.forEach(function(u,j){fs.writeFileSync(path.join(tmp,id+"-"+j+".png"),Buffer.from(u.split(",")[1],"base64"));});}}
     await Promise.all([una(),una(),una(),una()]);await b.close();

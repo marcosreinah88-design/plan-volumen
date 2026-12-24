@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-Yz64yhp5jkzZwZEf/U2M9klPOBdokT+Yfkd3EZ9wwDM=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-F1n4IqsFRRK+U7DKKb9ZKcKbJ8OeS5BWrSmRnjR5pKs=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:cf8474148b-->
+<!--pv-app--><!--pv-v:ad6d7e823e-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3538,7 +3538,7 @@ function pfReload(){var now="";try{now=localStorage.getItem("pvm:perfil")||"";}c
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 /* foto j (0 inicio, 1 final) de un ejercicio, sacada de nuestro modelo (src/modelo/fotos.js): ex/m-<id>-0.webp y -1.webp. build.py pone IM_V (la
    huella de todas las fotos) e IM_A (los que usan las fotos de otro). Sin build.py (el artefacto de Claude) salen las de data.json (img) */
-var IM_V="c65edb44d5",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
+var IM_V="c0f8707c63",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
 function mdFoto(id,j){return IM_V&&id?"ex/m-"+(IM_A[id]||id)+"-"+j+".webp?v="+IM_V:"";}
 function exImg(e,j){if(IM_V)return mdFoto(mdDe(e),j);var im=e&&e.img||[];return im.length?IMG[im[j]!=null?im[j]:im[0]]||"":"";}
 
@@ -8104,7 +8104,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.24-f6cfa9";
+var APPV="2026.12.24-7a74cb";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -14525,18 +14525,26 @@ function mdCuadro(D,s){var z0;if(D.cic){z0=D.s.reduce(function(a,b){return a+b;}
 function mdB64(s,T){var b=atob(s),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);}
 /* datos del cuerpo listos para la tarjeta gráfica: puntos con mano abierta o cerrada, normales y colores según los músculos */
 function mdMalla(C){var p=mdB64(C.p,Int16Array),g=mdB64(C.g,Int16Array),n=C.n,A=new Float32Array(n*3),i;for(i=0;i<n*3;i++)A[i]=p[i]/10000;var G=new Float32Array(A);for(i=0;i<C.nh*3;i++)G[i]=g[i]/10000;
-  return {n:n,ab:A,ce:G,t:mdB64(C.t,Uint16Array),b:mdB64(C.b,Uint8Array),w:mdB64(C.w,Uint8Array),m:mdB64(C.m,Uint8Array),mw:mdB64(C.mw,Uint8Array),c:mdB64(C.c,Uint8Array)};}
+  return {n:n,ab:A,ce:G,t:mdB64(C.t,Uint16Array),b:mdB64(C.b,Uint8Array),w:mdB64(C.w,Uint8Array),m:mdB64(C.m,Uint8Array),mw:mdB64(C.mw,Uint8Array),c:mdB64(C.c,Uint8Array),fu:mdB64(C.fu,Int16Array),fv:mdB64(C.fv,Int16Array),fk:C.fk};}
 function mdNorm(P,T){var N=new Float32Array(P.length),i,k;for(i=0;i<T.length;i+=3){var a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],
     x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;[a,b,c].forEach(function(q){N[q]+=x;N[q+1]+=y;N[q+2]+=z;});}
   for(i=0;i<N.length;i+=3){k=Math.sqrt(N[i]*N[i]+N[i+1]*N[i+1]+N[i+2]*N[i+2])||1;N[i]/=k;N[i+1]/=k;N[i+2]/=k;}return N;}
 var MD_LUZ="vec3 vv=normalize(V);vec3 L=normalize(vec3(vv.x*.75+vv.z*.45,.85,vv.z*.75-vv.x*.45));vec3 n=normalize(N);float d=dot(n,L)*.5+.5;float r=pow(1.-max(dot(n,normalize(V)),0.),3.);";
-var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;varying vec3 N,V;varying vec4 C;"+
-  "void main(){vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;int j=int(i==0?b.x:i==1?b.y:i==2?b.z:b.w)*2;vec4 q=Q[j];if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
+var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;attribute vec4 f;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;varying vec3 N,V;varying vec4 C;varying vec4 D;"+
+  "void main(){D=f;vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;int j=int(i==0?b.x:i==1?b.y:i==2?b.z:b.w)*2;vec4 q=Q[j];if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
   "float l=length(r);r/=l;d/=l;vec3 v=p+2.*cross(r.xyz,cross(r.xyz,p)+r.w*p)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));"+
   "N=n+2.*cross(r.xyz,cross(r.xyz,n)+r.w*n);V=E-v;C=c;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
-var MD_FC="precision mediump float;varying vec3 N,V;varying vec4 C;uniform float S,F;uniform vec4 K;uniform vec3 P,G,O,Z;void main(){if(S>.5){gl_FragColor=K;return;}"+MD_LUZ+
-  "float o=smoothstep(.46,.54,C.z),t=smoothstep(.46,.54,C.w);vec3 a=G;float m=smoothstep(.30,.62,C.x),s=smoothstep(.30,.62,C.y);a=mix(a,mix(G,P,.42),s*(1.-m));a=mix(a,P*(.92+.16*F),m);a=mix(mix(a,mix(O,a,.12+.62*max(m,s*.55)),o),Z,t);"+
-  "vec3 c=a*(.36+.80*d*d)+vec3(.10)*r*(1.-.6*m);gl_FragColor=vec4(c,1.);}";
+/* músculo: D.x cruza las fibras y D.y las recorre; en cada entero hay un surco o un tendón, y D.z cuenta las fibras. De ahí salen el vientre
+   abultado, las estrías y la orilla. Sin OES_standard_derivatives se queda el color con sus surcos, sin relieve */
+var MD_LADO=["pec","dL","bic","ant","tri","obl","rom","lum","glu","adu","sol"];  /* vecinos con signo contrario, para que la unión salga pareja */
+var MD_FC="#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 N,V;varying vec4 C;varying vec4 D;uniform mediump float S;uniform float F;uniform vec4 K;uniform vec3 P,G,O,Z;void main(){if(S>.5){gl_FragColor=K;return;}"+
+  "float o=smoothstep(.46,.54,C.z),t=smoothstep(.46,.54,C.w),m=smoothstep(.30,.46,C.x),s=smoothstep(.30,.46,C.y)*(1.-m),q=max(m,s);"+
+  "vec2 e=.5-abs(fract(D.xy)-.5);float su=smoothstep(.0,.13,e.x),te=smoothstep(.05,.17,e.y),vi=sqrt(smoothstep(.0,.5,e.x)*smoothstep(-.05,.4,e.y));float or=smoothstep(.32,.62,max(C.x,C.y)),fi=sin(6.283*D.z+1.3*sin(D.y*7.)),ju=smoothstep(.0,.30,abs(D.w));su=mix(.55,su,ju);vi=mix(.45,vi,ju);fi*=ju;te=mix(1.,te,ju);vec3 n0=normalize(N);\n"+
+  "#ifdef GL_OES_standard_derivatives\nfi*=1.-smoothstep(.22,.55,fwidth(D.z));float h=q*(or*.0014+vi*.0036*(.7+.5*F)+fi*.00012);vec3 dx=-dFdx(V),dy=-dFdy(V),a1=cross(dy,n0),a2=cross(n0,dx);float dt=dot(dx,a1);n0=normalize(abs(dt)*n0-sign(dt)*(dFdx(h)*a1+dFdy(h)*a2));\n#endif\n"+
+  MD_LUZ.replace("normalize(N)","n0")+
+  "vec3 mu=P*(.62+.48*vi)*(.66+.34*su)*(1.+.09*fi);mu=mix(mu,vec3(.84,.76,.70)*(.8+.1*fi),(1.-te)*.55);mu*=.74+.26*or;mu*=.94+.14*F;"+
+  "vec3 a=mix(G,mu,m);a=mix(a,mix(G,mu,.42),s);a=mix(mix(a,mix(O,a,.10+.80*max(m,s*.6)),o),Z,t);"+
+  "vec3 c=a*(.36+.80*d*d)+vec3(.10)*r*(1.-.6*m)+vec3(.20)*m*(1.-.5*o)*pow(max(dot(n,normalize(L+vv)),0.),26.);gl_FragColor=vec4(c,1.);}";
 var MD_VP="attribute vec3 p,n;uniform mat4 M;uniform vec3 A,X,Y,W,H,E;uniform float R;uniform mediump float S;varying vec3 N,V;void main(){vec3 q=R<0.?p*H:sign(p)*max(H-R,vec3(0.))+n*min(vec3(R),H);vec3 v=A+X*q.x+Y*q.y+W*q.z;"+
   "N=X*n.x+Y*n.y+W*n.z;V=E-v;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
 var MD_FP="precision mediump float;varying vec3 N,V;uniform float S;uniform vec4 K;uniform vec3 G;void main(){if(S>.5){gl_FragColor=K;return;}"+MD_LUZ+"gl_FragColor=vec4(G*(.42+.72*d*d)+vec3(.12)*r+vec3(.16)*pow(max(dot(n,normalize(L+normalize(V))),0.),28.),1.);}";
@@ -14553,23 +14561,24 @@ function mdCil(){var P=[],N=[],T=[],k=20,i,s;for(i=0;i<=k;i++){var a=i/k*2*Math.
   [1,-1].forEach(function(q){var o=P.length/3;P.push(q,0,0);N.push(q,0,0);for(i=0;i<=k;i++){var a=i/k*2*Math.PI;P.push(q,Math.cos(a),Math.sin(a));N.push(q,0,0);if(i<k)T.push(o,o+1+i,o+2+i);}});return {p:P,n:N,t:T};}
 /* vista en un <canvas>: poner(def,músculos,colores), pinta(segundo). null si el equipo no tiene WebGL */
 function mdVista(cv,C,S){
-  var gl=null;try{gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});}catch(e){}if(!gl||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<70)return null;
+  var gl=null;try{gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});}catch(e){}if(gl)gl.getExtension("OES_standard_derivatives");if(!gl||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<70)return null;
   function prog(v,f){var p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(x){var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);gl.attachShader(p,s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&typeof console!=="undefined")console.warn(gl.getShaderInfoLog(s));});
     gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){if(typeof console!=="undefined")console.warn(gl.getProgramInfoLog(p));return null;}var o={p:p,u:{},a:{}},i,n;n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(i=0;i<n;i++){var u=gl.getActiveUniform(p,i).name;o.u[u.replace("[0]","")]=gl.getUniformLocation(p,u);}
     n=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);for(i=0;i<n;i++){var t=gl.getActiveAttrib(p,i).name;o.a[t]=gl.getAttribLocation(p,t);}return o;}
   var PC=prog(MD_VC,MD_FC),PP=prog(MD_VP,MD_FP),PS=prog(MD_VS,MD_FS);if(!PC||!PP||!PS)return null;
   function buf(d,t){var b=gl.createBuffer();gl.bindBuffer(t||gl.ARRAY_BUFFER,b);gl.bufferData(t||gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b;}
   function at(p,n,b,k,t,nr){if(p.a[n]===undefined)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(p.a[n]);gl.vertexAttribPointer(p.a[n],k,t||gl.FLOAT,!!nr,0,0);}
-  var Y=mdMalla(C),bB=buf(Y.b),bW=buf(Y.w),bT=buf(Y.t,gl.ELEMENT_ARRAY_BUFFER),bP=null,bN=null,bC=null,
+  var Y=mdMalla(C),bB=buf(Y.b),bW=buf(Y.w),bT=buf(Y.t,gl.ELEMENT_ARRAY_BUFFER),bP=null,bN=null,bC=null,bF=null,
     G={x:mdCaja(),c:mdCil()};["x","c"].forEach(function(k){G[k]={p:buf(new Float32Array(G[k].p)),n:buf(new Float32Array(G[k].n)),t:buf(new Uint16Array(G[k].t),gl.ELEMENT_ARRAY_BUFFER),k:G[k].t.length};});
   var bS=buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
-  var o={D:null,yaw:0,pit:.1,zoom:1,col:{mus:[.96,.65,.14],cuerpo:[.70,.73,.77],ropa:[.17,.20,.27],tenis:[.24,.27,.34],sombra:[0,0,0,.22],piso:[.5,.55,.6,.16]},perdido:false};
+  var o={D:null,yaw:0,pit:.1,zoom:1,col:{mus:[.74,.24,.18],cuerpo:[.70,.73,.77],ropa:[.17,.20,.27],tenis:[.24,.27,.34],sombra:[0,0,0,.22],piso:[.5,.55,.6,.16]},perdido:false};
   cv.addEventListener("webglcontextlost",function(e){e.preventDefault();o.perdido=true;});
-  o.poner=function(D,mp,ms){o.D=D;[bP,bN,bC].forEach(function(b){if(b)gl.deleteBuffer(b);});
-    var ab=D.ab,pts=ab?Y.ab:Y.ce,n=Y.n,c=new Float32Array(n*4),i,j,ip=mp.map(function(k){return C.mus.indexOf(k);}),is=ms.map(function(k){return C.mus.indexOf(k);});
+  o.poner=function(D,mp,ms){o.D=D;[bP,bN,bC,bF].forEach(function(b){if(b)gl.deleteBuffer(b);});
+    var ab=D.ab,pts=ab?Y.ab:Y.ce,n=Y.n,c=new Float32Array(n*4),f=new Float32Array(n*4),i,j,ip=mp.map(function(k){return C.mus.indexOf(k);}),is=ms.map(function(k){return C.mus.indexOf(k);});
     bP=buf(pts);bN=buf(mdNorm(pts,Y.t));
-    for(i=0;i<n;i++){for(j=0;j<2;j++){var m=Y.m[i*2+j],w=Y.mw[i*2+j]/255;if(ip.indexOf(m)>=0)c[i*4]=Math.max(c[i*4],w);else if(is.indexOf(m)>=0)c[i*4+1]=Math.max(c[i*4+1],w);}c[i*4+2]=Y.c[i*2]/255;c[i*4+3]=Y.c[i*2+1]/255;}
-    bC=buf(c);
+    for(i=0;i<n;i++){var g=-1,gw=-1,g2=0;for(j=0;j<2;j++){var m=Y.m[i*2+j],w=Y.mw[i*2+j]/255,a=ip.indexOf(m)>=0,b=!a&&is.indexOf(m)>=0;if(a)c[i*4]=Math.max(c[i*4],w);else if(b)c[i*4+1]=Math.max(c[i*4+1],w);if(a||b){if(/^(rom|lum|brq|pecS)$/.test(C.mus[m]))w*=.5;if(w>gw){g2=Math.max(gw,0);gw=w;g=j;}else g2=Math.max(g2,w);}}
+      j=Math.max(g,0);f[i*4]=Y.fu[i*2+j]/2000;f[i*4+1]=Y.fv[i*2+j]/2000;f[i*4+2]=f[i*4]*Y.fk[Y.m[i*2+j]];f[i*4+3]=(MD_LADO.indexOf(C.mus[Y.m[i*2+j]])<0?1:-1)*(g<0?1:(gw-g2)/(gw+g2+.001));  /* fibras del músculo que se ve en ese punto; la última pasa por 0 donde se juntan dos (los cuatro de arriba van debajo de su vecino) */c[i*4+2]=Y.c[i*2]/255;c[i*4+3]=Y.c[i*2+1]/255;}
+    bC=buf(c);bF=buf(f);
     /* encuadre: esfera que cubre el cuerpo y el equipo en todas las poses */
     var lo=[9,9,9],hi=[-9,-9,-9],fij=[];function mete(p,r){for(var q=0;q<3;q++){lo[q]=Math.min(lo[q],p[q]-r);hi[q]=Math.max(hi[q],p[q]+r);}}
     D.k.forEach(function(P){var X=mdPose(S,P),k;for(k in X.b)mete(X.b[k].p,k==="cabeza"?.2:.09);mete(X.m.L.c,.07);mete(X.m.R.c,.07);(D.eq||[]).forEach(function(e){var fijo=e.k==="x"||e.k==="c"||e.k==="bola";mdPiezas([e],X,P).forEach(function(z){if(z.c==="cable"||z.pl)return;var r=z.f==="c"?z.r:Math.min(z.w,z.h)/2;if(fijo)fij.push([z.a,r],[z.b,r]);else{mete(z.a,r);mete(z.b,r);}});});});
@@ -14582,11 +14591,11 @@ function mdVista(cv,C,S){
       dist=(Math.max(al/2,an/2/asp)/Math.tan(f/2)*1.02+fo*.26)/o.zoom,dir=[sy*Math.cos(o.pit),Math.sin(o.pit),cy*Math.cos(o.pit)],ojo=mV(o.cen,dir,dist);ojo[1]=Math.max(ojo[1],.06);var M=mdMat(ojo,o.cen,asp,f);
     var qs=new Float32Array(C.huesos.length*8);C.huesos.forEach(function(n,j){var b=X.b[n],r=b.q,J=C.j[n],t=mR(b.p,qV(r,J)),d=qM([t[0]*.5,t[1]*.5,t[2]*.5,0],r);for(k=0;k<4;k++){qs[j*8+k]=r[k];qs[j*8+4+k]=d[k];}});
     gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
-    gl.useProgram(PS.p);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniformMatrix4fv(PS.u.M,false,M);gl.uniform3f(PS.u.A,o.cen[0],Math.max(o.tam[0],o.tam[2])*.5+.55,o.cen[2]);gl.uniform4fv(PS.u.K,o.col.piso);for(i=0;i<5;i++)gl.disableVertexAttribArray(i);at(PS,"p",bS,2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);gl.depthMask(true);
+    gl.useProgram(PS.p);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniformMatrix4fv(PS.u.M,false,M);gl.uniform3f(PS.u.A,o.cen[0],Math.max(o.tam[0],o.tam[2])*.5+.55,o.cen[2]);gl.uniform4fv(PS.u.K,o.col.piso);for(i=0;i<6;i++)gl.disableVertexAttribArray(i);at(PS,"p",bS,2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);gl.depthMask(true);
     var Z=mdPiezas(o.D.eq,X,q.P,q.f),s=o.col.sombra,ks=[s[0]*s[3],s[1]*s[3],s[2]*s[3],s[3]],pas;
     for(pas=1;pas>=0;pas--){
       gl.useProgram(PC.p);gl.uniformMatrix4fv(PC.u.M,false,M);gl.uniform3fv(PC.u.E,ojo);gl.uniform4fv(PC.u.Q,qs);gl.uniform1f(PC.u.S,pas);gl.uniform4fv(PC.u.K,ks);gl.uniform3fv(PC.u.P,o.col.mus);gl.uniform3fv(PC.u.G,o.col.cuerpo);gl.uniform3fv(PC.u.O,o.col.ropa);gl.uniform3fv(PC.u.Z,o.col.tenis);
-      gl.uniform1f(PC.u.F,q.i===0?q.x:1-q.x);at(PC,"p",bP,3);at(PC,"n",bN,3);at(PC,"c",bC,4);at(PC,"b",bB,4,gl.UNSIGNED_BYTE);at(PC,"w",bW,4,gl.UNSIGNED_BYTE,true);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bT);gl.drawElements(gl.TRIANGLES,Y.t.length,gl.UNSIGNED_SHORT,0);
+      gl.uniform1f(PC.u.F,q.i===0?q.x:1-q.x);at(PC,"p",bP,3);at(PC,"n",bN,3);at(PC,"c",bC,4);at(PC,"f",bF,4);at(PC,"b",bB,4,gl.UNSIGNED_BYTE);at(PC,"w",bW,4,gl.UNSIGNED_BYTE,true);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bT);gl.drawElements(gl.TRIANGLES,Y.t.length,gl.UNSIGNED_SHORT,0);
       gl.useProgram(PP.p);gl.uniformMatrix4fv(PP.u.M,false,M);gl.uniform3fv(PP.u.E,ojo);gl.uniform1f(PP.u.S,pas);gl.uniform4fv(PP.u.K,ks);
       for(i=0;i<Z.length;i++){if(pas&&Z[i].pl)continue;var z=Z[i],g=G[z.f],d=mR(z.b,z.a),l=mL(d),x=l>1e-6?mN(d):[1,0,0],up=z.u||(Math.abs(x[1])<.9?[0,1,0]:[1,0,0]);if(Math.abs(mD(mN(up),x))>.98)up=Math.abs(x[2])<.9?[0,0,1]:[1,0,0];var y=mPerp(up,x),w=mX(x,y);
         gl.uniform3fv(PP.u.A,mV(z.a,d,.5));gl.uniform3fv(PP.u.X,x);gl.uniform3fv(PP.u.Y,y);gl.uniform3fv(PP.u.W,w);if(z.f==="c"){gl.uniform3f(PP.u.H,l/2,z.r,z.r);gl.uniform1f(PP.u.R,-1);}else{gl.uniform3f(PP.u.H,l/2,z.h/2,z.w/2);gl.uniform1f(PP.u.R,z.ro||Math.min(.022,z.h/2,z.w/2));}
@@ -14598,7 +14607,7 @@ return {huesos:mdHuesos,pose:mdPose,piezas:mdPiezas,cuadro:mdCuadro,abre:mdAbre,
 /* --- 3) la hoja «Cómo hacerlo» (en #lb) ---
    MD_V es la huella de los dos archivos (la pone build.py): si cambian, se piden con otro ?v= y no sale una copia vieja. Sin build.py
    (el artefacto de Claude, que no tiene la carpeta ex/) queda vacía y la hoja enseña las fotos de siempre. */
-var MD_V="0bc6d8be5b",MDX={d:null,no:0};
+var MD_V="88e54e9af5",MDX={d:null,no:0};
 /* qué modelo le toca a un ejercicio: el de la biblioteca que es ese mismo ejercicio. El cuádriceps "solo de 90° a 45°" tiene el suyo,
    porque ahí el recorrido corto es a propósito. Uno creado a mano no tiene. */
 function mdDe(e){if(!MD_V||!e)return null;var id=exId(e);if(id==="extension-de-cuadriceps-solo-de-90-a-45")return "ext-cuadriceps-45";var x=swOf(id);
@@ -14621,7 +14630,7 @@ function mdCorre(id,mp,ms){var turno=++MDX.no;
     if(D&&D.eq)D.eq.forEach(function(e){if(e.k==="raq")e.pad=MDX.pad?1:0;});  /* pádel: pala en vez de raqueta */
     if($("cmop"))$("cmop").innerHTML=mdPasosHTML(m&&m.t,R.E);if(!D){mdFalla("Este ejercicio todavía no tiene modelo.");return;}
     var V=MDL.vista(cv,R.C,R.S);if(!V){mdFalla("Este equipo no puede mostrar el modelo."+mdFo(" Abajo están las fotos."));return;}
-    V.poner(D,mp,ms);var cw=/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(getComputedStyle(cv).getPropertyValue("--warn").trim());if(cw)V.col.mus=[1,2,3].map(function(k){return parseInt(cw[k],16)/255;});  /* el mismo color que el dibujo de músculos */
+    V.poner(D,mp,ms);
     var q=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,t=0,ant=0,lento=false,alto=!!q,meta=null,sucio=true,w0=0,h0=0,bs=$("cmobs");
     function rotulo(){var b=bs.querySelector('[data-md="pausa"]');b.innerHTML=ic(alto?"play":"pausa")+"<span>"+(alto?"Reproducir":"Pausa")+"</span>";}
     function medida(){var k=Math.min(2,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(w!==w0||h!==h0)){cv.width=w0=w;cv.height=h0=h;sucio=true;}}
