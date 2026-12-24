@@ -244,7 +244,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 .thumbs img{width:56px;height:56px;object-fit:contain;display:block}
 .thumbs img+img{border-left:1px solid var(--line)}
 .thumbs .num{position:absolute;left:4px;top:4px;font-family:var(--display);font-weight:800;font-size:.9rem;background:var(--bg);color:var(--fg);border-radius:6px;padding:1px 6px;line-height:1.2}
-.ex-info{display:grid;gap:4px;min-width:0}
+.ex-info{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
 .ex-info h3{font-size:1rem;line-height:1.25;font-weight:700}
 .ex-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
 .ex-meta .ss{color:var(--gym);background:var(--gym-soft);border-radius:5px;padding:1px 6px}
@@ -284,6 +284,10 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:40;background:rgba(5,8,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
+/* con la ventana abierta no se pinta ni se mueve lo de atrás: en iPhone una tarjeta animada podía quedar encima de la ventana */
+body:has(>.lb:not([hidden]))>:is(main,.top,.nav,.timer){visibility:hidden}
+html:has(body>.lb:not([hidden])),html:has(body>.lb:not([hidden])) body{overflow:hidden}
+.lb .box{overscroll-behavior:contain}
 .lb .box{background:var(--surface);border:1px solid var(--line2);border-radius:20px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:grid;gap:12px;padding:14px}
 .lb .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lb .imgs figure{margin:0;display:grid;gap:4px}
@@ -2746,7 +2750,10 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .ex.en .ex-top .enfold{align-self:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);cursor:pointer;display:grid;place-items:center;padding:0}
 .ex.en .ex-top .enfold::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
 .ex.en .ex-top .enfold[aria-expanded="true"]::before{transform:translateY(2px) rotate(-135deg)}
-.ex.en:not(.fold) .ex-top{grid-template-columns:auto minmax(0,1fr) auto auto}
+/* abierta: la flecha va debajo del dibujo de músculos, para dejarle el ancho al nombre */
+.ex.en:not(.fold) .ex-top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr}
+.ex.en:not(.fold) .ex-top>:is(.thumbs,.ex-info){grid-row:1/span 2}
+.ex.en:not(.fold) .ex-top>.enfold{grid-column:3;align-self:start;justify-self:center}
 .ex.en.fold .ex-top{grid-template-columns:auto minmax(0,1fr) auto}
 .ex.en.fold.enok{opacity:.72}
 .ex.en.fold.enok .enfold{background:var(--ok);border-color:var(--ok)}
@@ -2914,6 +2921,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .fov>svg{bottom:auto;right:6px;top:calc(50% + 6px)}.fob>.swop~.fov>svg,.fob>.cjop~.fov>svg{top:calc(50% + 14px)}.fob>.armim~.fov>svg{right:2px}
 .yoex{grid-template-columns:104px minmax(0,1fr) auto}
 .yoex .fopar{flex-direction:column;align-items:center}.yoex .fopar img{width:84px;height:84px}
+@media (max-width:375px){.ex.en:not(.fold) .thumbs img{width:46px;height:46px}}
 @media (max-width:350px){.ex.en .thumbs img{width:46px;height:46px}.yoex{grid-template-columns:84px minmax(0,1fr) auto}}
 /* ===== entrenador semanal (entrenador.js, 23 dic 2026) ===== */
 .cch{display:grid;gap:12px}

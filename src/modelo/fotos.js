@@ -3,7 +3,7 @@
    Uso: node src/modelo/fotos.js [id,id…|todo]   (necesita Playwright y Pillow). Sin ids rehace solo las que cambiaron.
    Después: python3 build.py. src/modelo/fotos.json guarda la huella de cada movimiento; tests/modelo.test.js avisa si falta rehacer una. */
 var fs=require("fs"),path=require("path"),cr=require("crypto"),R=path.join(__dirname,"../.."),MDL=require("../modelo.js");
-var FO_V=3,TAM=320;
+var FO_V=4,TAM=320;
 /* pose final: la más lejos de la primera; aquí van las que se escogieron a mano (número de pose, desde 0): final, o [inicio, final] */
 var FIN={};
 /* recorte ajustado solo a la persona: en la alberca los carriles la dejaban muy chica */
