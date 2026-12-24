@@ -135,8 +135,9 @@ function mdNorm(P,T){var N=new Float32Array(P.length),i,k;for(i=0;i<T.length;i+=
   for(i=0;i<N.length;i+=3){k=Math.sqrt(N[i]*N[i]+N[i+1]*N[i+1]+N[i+2]*N[i+2])||1;N[i]/=k;N[i+1]/=k;N[i+2]/=k;}return N;}
 var MD_LUZ="vec3 vv=normalize(V);vec3 L=normalize(vec3(vv.x*.75+vv.z*.45,.85,vv.z*.75-vv.x*.45));vec3 n=normalize(N);float d=dot(n,L)*.5+.5;float r=pow(1.-max(dot(n,normalize(V)),0.),3.);";
 var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;attribute vec4 f;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;uniform float F;varying vec3 N,V;varying vec4 C;varying vec4 D;"+
-  "void main(){D=f;vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;int j=int(i==0?b.x:i==1?b.y:i==2?b.z:b.w)*2;vec4 q=Q[j];if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
-  "float l=length(r);r/=l;d/=l;vec3 h=p+n*smoothstep(.3,.9,c.x)*(-.001+.0055*F);  /* se hincha al hacer fuerza */ vec3 v=h+2.*cross(r.xyz,cross(r.xyz,h)+r.w*h)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));"+
+  "vec3 gi(vec4 q,vec4 t,vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p)+2.*(q.w*t.xyz-t.w*q.xyz+cross(q.xyz,t.xyz));}"+
+  "void main(){D=f;vec3 h=p+n*smoothstep(.3,.9,c.x)*(-.001+.0055*F),li=vec3(0.);float ho=0.;  /* h: se hincha al hacer fuerza */ vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;float bi=i==0?b.x:i==1?b.y:i==2?b.z:b.w;int j=int(bi)*2;vec4 q=Q[j];li+=gi(q,Q[j+1],h)*k;if(bi>5.5&&bi<8.5||bi>16.5&&bi<19.5)ho+=k;  /* hombro: huesos 6 a 8 y 17 a 19 */ if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
+  "float l=length(r);r/=l;d/=l;vec3 v=mix(gi(r,d,h),li,.65*min(1.,ho*5.));  /* en el hombro se mezcla con el promedio simple: solo con el otro, la axila se hacía bola */ "+
   "N=n+2.*cross(r.xyz,cross(r.xyz,n)+r.w*n);V=E-v;C=c;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
 /* músculo: D.x cruza las fibras y D.y las recorre; en cada entero hay un surco o un tendón, y D.z cuenta las fibras. De ahí salen el vientre
    abultado, las estrías y la orilla. Sin OES_standard_derivatives se queda el color con sus surcos, sin relieve */

@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-MDthdQXKY4SEzYB0pLqLT7E6kCTfgADHX8mdfwpy+T8=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-KAT0/XQeyc5p1pVcZAFUcA48RDxOMbOt68T8MVbeEEk=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:c626dd78f5-->
+<!--pv-app--><!--pv-v:40ffd69fca-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -310,7 +310,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 .thumbs img{width:56px;height:56px;object-fit:contain;display:block}
 .thumbs img+img{border-left:1px solid var(--line)}
 .thumbs .num{position:absolute;left:4px;top:4px;font-family:var(--display);font-weight:800;font-size:.9rem;background:var(--bg);color:var(--fg);border-radius:6px;padding:1px 6px;line-height:1.2}
-.ex-info{display:grid;gap:4px;min-width:0}
+.ex-info{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
 .ex-info h3{font-size:1rem;line-height:1.25;font-weight:700}
 .ex-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
 .ex-meta .ss{color:var(--gym);background:var(--gym-soft);border-radius:5px;padding:1px 6px}
@@ -350,6 +350,10 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:40;background:rgba(5,8,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
+/* con la ventana abierta no se pinta ni se mueve lo de atrás: en iPhone una tarjeta animada podía quedar encima de la ventana */
+body:has(>.lb:not([hidden]))>:is(main,.top,.nav,.timer){visibility:hidden}
+html:has(body>.lb:not([hidden])),html:has(body>.lb:not([hidden])) body{overflow:hidden}
+.lb .box{overscroll-behavior:contain}
 .lb .box{background:var(--surface);border:1px solid var(--line2);border-radius:20px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:grid;gap:12px;padding:14px}
 .lb .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lb .imgs figure{margin:0;display:grid;gap:4px}
@@ -2812,7 +2816,10 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .ex.en .ex-top .enfold{align-self:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);cursor:pointer;display:grid;place-items:center;padding:0}
 .ex.en .ex-top .enfold::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
 .ex.en .ex-top .enfold[aria-expanded="true"]::before{transform:translateY(2px) rotate(-135deg)}
-.ex.en:not(.fold) .ex-top{grid-template-columns:auto minmax(0,1fr) auto auto}
+/* abierta: la flecha va debajo del dibujo de músculos, para dejarle el ancho al nombre */
+.ex.en:not(.fold) .ex-top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr}
+.ex.en:not(.fold) .ex-top>:is(.thumbs,.ex-info){grid-row:1/span 2}
+.ex.en:not(.fold) .ex-top>.enfold{grid-column:3;align-self:start;justify-self:center}
 .ex.en.fold .ex-top{grid-template-columns:auto minmax(0,1fr) auto}
 .ex.en.fold.enok{opacity:.72}
 .ex.en.fold.enok .enfold{background:var(--ok);border-color:var(--ok)}
@@ -2980,6 +2987,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .fov>svg{bottom:auto;right:6px;top:calc(50% + 6px)}.fob>.swop~.fov>svg,.fob>.cjop~.fov>svg{top:calc(50% + 14px)}.fob>.armim~.fov>svg{right:2px}
 .yoex{grid-template-columns:104px minmax(0,1fr) auto}
 .yoex .fopar{flex-direction:column;align-items:center}.yoex .fopar img{width:84px;height:84px}
+@media (max-width:375px){.ex.en:not(.fold) .thumbs img{width:46px;height:46px}}
 @media (max-width:350px){.ex.en .thumbs img{width:46px;height:46px}.yoex{grid-template-columns:84px minmax(0,1fr) auto}}
 /* ===== entrenador semanal (entrenador.js, 23 dic 2026) ===== */
 .cch{display:grid;gap:12px}
@@ -3538,7 +3546,7 @@ function pfReload(){var now="";try{now=localStorage.getItem("pvm:perfil")||"";}c
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 /* foto j (0 inicio, 1 final) de un ejercicio, sacada de nuestro modelo (src/modelo/fotos.js): ex/m-<id>-0.webp y -1.webp. build.py pone IM_V (la
    huella de todas las fotos) e IM_A (los que usan las fotos de otro). Sin build.py (el artefacto de Claude) salen las de data.json (img) */
-var IM_V="ba4a2e50a4",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
+var IM_V="9a0c5435ff",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
 function mdFoto(id,j){return IM_V&&id?"ex/m-"+(IM_A[id]||id)+"-"+j+".webp?v="+IM_V:"";}
 function exImg(e,j){if(IM_V)return mdFoto(mdDe(e),j);var im=e&&e.img||[];return im.length?IMG[im[j]!=null?im[j]:im[0]]||"":"";}
 
@@ -8104,7 +8112,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.24-de3994";
+var APPV="2026.12.24-1f2db3";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -14531,8 +14539,9 @@ function mdNorm(P,T){var N=new Float32Array(P.length),i,k;for(i=0;i<T.length;i+=
   for(i=0;i<N.length;i+=3){k=Math.sqrt(N[i]*N[i]+N[i+1]*N[i+1]+N[i+2]*N[i+2])||1;N[i]/=k;N[i+1]/=k;N[i+2]/=k;}return N;}
 var MD_LUZ="vec3 vv=normalize(V);vec3 L=normalize(vec3(vv.x*.75+vv.z*.45,.85,vv.z*.75-vv.x*.45));vec3 n=normalize(N);float d=dot(n,L)*.5+.5;float r=pow(1.-max(dot(n,normalize(V)),0.),3.);";
 var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;attribute vec4 f;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;uniform float F;varying vec3 N,V;varying vec4 C;varying vec4 D;"+
-  "void main(){D=f;vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;int j=int(i==0?b.x:i==1?b.y:i==2?b.z:b.w)*2;vec4 q=Q[j];if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
-  "float l=length(r);r/=l;d/=l;vec3 h=p+n*smoothstep(.3,.9,c.x)*(-.001+.0055*F);  /* se hincha al hacer fuerza */ vec3 v=h+2.*cross(r.xyz,cross(r.xyz,h)+r.w*h)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));"+
+  "vec3 gi(vec4 q,vec4 t,vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p)+2.*(q.w*t.xyz-t.w*q.xyz+cross(q.xyz,t.xyz));}"+
+  "void main(){D=f;vec3 h=p+n*smoothstep(.3,.9,c.x)*(-.001+.0055*F),li=vec3(0.);float ho=0.;  /* h: se hincha al hacer fuerza */ vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;float bi=i==0?b.x:i==1?b.y:i==2?b.z:b.w;int j=int(bi)*2;vec4 q=Q[j];li+=gi(q,Q[j+1],h)*k;if(bi>5.5&&bi<8.5||bi>16.5&&bi<19.5)ho+=k;  /* hombro: huesos 6 a 8 y 17 a 19 */ if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
+  "float l=length(r);r/=l;d/=l;vec3 v=mix(gi(r,d,h),li,.65*min(1.,ho*5.));  /* en el hombro se mezcla con el promedio simple: solo con el otro, la axila se hacía bola */ "+
   "N=n+2.*cross(r.xyz,cross(r.xyz,n)+r.w*n);V=E-v;C=c;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
 /* músculo: D.x cruza las fibras y D.y las recorre; en cada entero hay un surco o un tendón, y D.z cuenta las fibras. De ahí salen el vientre
    abultado, las estrías y la orilla. Sin OES_standard_derivatives se queda el color con sus surcos, sin relieve */
@@ -14614,7 +14623,7 @@ return {huesos:mdHuesos,pose:mdPose,piezas:mdPiezas,cuadro:mdCuadro,abre:mdAbre,
 /* --- 3) la hoja «Cómo hacerlo» (en #lb) ---
    MD_V es la huella de los dos archivos (la pone build.py): si cambian, se piden con otro ?v= y no sale una copia vieja. Sin build.py
    (el artefacto de Claude, que no tiene la carpeta ex/) queda vacía y la hoja enseña las fotos de siempre. */
-var MD_V="d38db76dff",MDX={d:null,no:0};
+var MD_V="0e0caddab7",MDX={d:null,no:0};
 /* qué modelo le toca a un ejercicio: el de la biblioteca que es ese mismo ejercicio. El cuádriceps "solo de 90° a 45°" tiene el suyo,
    porque ahí el recorrido corto es a propósito. Uno creado a mano no tiene. */
 function mdDe(e){if(!MD_V||!e)return null;var id=exId(e);if(id==="extension-de-cuadriceps-solo-de-90-a-45")return "ext-cuadriceps-45";var x=swOf(id);

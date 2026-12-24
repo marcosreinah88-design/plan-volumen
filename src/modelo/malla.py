@@ -12,6 +12,7 @@ import fast_simplification
 D=sys.argv[1].rstrip('/')+'/'
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../ex/cuerpo.json')
 N_OBJ=25000  # triángulos que se quieren al final
+AX_R=(.052,.092);AX_C=(.02,.12)  # m: a qué distancia deja de jalar el brazo y a qué altura bajo el hombro deja de jalar la clavícula
 K_CARA=2.4   # la cabeza se simplifica como si fuera más grande: guarda más puntos y la cara no se deforma
 
 # ---- malla base (OBJ: Y arriba, Z al frente, decímetros) ----
@@ -84,6 +85,17 @@ def normales(P,tri):
     return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-12)
 A=adj(n,tri)
 b=lambda k:BN.index(k)
+# ---- axila: el brazo y la clavícula jalan solo lo suyo. Los pesos de MakeHuman llegaban hasta media espalda y, al subir los brazos,
+# los costados se estiraban como alas (24 dic 2026). Lo que se les quita se lo queda el pecho. ----
+_s=lambda a,c,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(c-a),0,1))
+for s_,lado in (('L',1),('R',-1)):
+    h,e=H['upperarm01.'+s_],H['lowerarm01.'+s_];d=e-h;L_=np.linalg.norm(d);d/=L_;t_=np.clip((P-h)@d,-.02,L_);r_=np.linalg.norm(P-h-t_[:,None]*d,axis=1)
+    lej=_s(*AX_R,r_)*_s(-.015,.05,h[1]-P[:,1])          # lejos del hueso del brazo y debajo del hombro
+    baj=_s(*AX_C,h[1]-P[:,1])*(P[:,0]*lado>0)  # debajo de la axila
+    br=[b('bra1'+s_),b('bra2'+s_)];cl=b('clav'+s_);q0=(WM[:,br]*lej[:,None]).copy();q1=WM[:,cl]*np.maximum(baj,0)
+    WM[:,br]-=q0;WM[:,cl]-=q1;WM[:,b('pecho')]+=q0.sum(1)+q1
+zo=np.clip(1-np.abs(P[:,1]-H['upperarm01.L'][1]+.07)/.16,0,1)*np.clip((.30-np.abs(P[:,0]))/.06,0,1)*np.clip((np.abs(P[:,0])-.09)/.04,0,1)
+for _ in range(4):WM=WM+(zo*.7)[:,None]*(A@WM-WM)
 # ---- pies de tenis: suavizar ----
 def suave(m,k):
     global P
