@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-/k8XlBtvd2rOmWwcTCLG7hUJSjlwkcuH+HzZ0J0a0X0=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-L44zyi3SjjZ3o+qvreOlL15GVrF8ju/N386lWd60O6M=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:d79aba0854-->
+<!--pv-app--><!--pv-v:20af5f3118-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3311,7 +3311,7 @@ if(typeof document!=="undefined")(function(){
   var AT=["aria-label","title","placeholder","alt"],SEL=AT.map(function(a){return "["+a+"]";}).join(","),HN=new WeakMap(),HA=new WeakMap();
   function no(el){return !el||!el.closest||!!el.closest('script,style,textarea,[translate="no"]');}
   /* data-lgc="tab": la misma palabra se dice distinto según dónde sale (Comida = pestaña o tiempo de comida); clave "Comida@tab" */
-  function tr(s,el){var c=el&&el.getAttribute("data-lgc");return c&&s.trim()==="Comida"?LGT(s.trim()+"@"+c):LGT(s);}
+  function tr(s,el){var c=el&&el.getAttribute("data-lgc");return c&&/^comida$/i.test(s.trim())?LGT(s.trim()+"@"+c):LGT(s);}
   function nodo(n){var s=n.data;if(HN.get(n)===s||!/[A-Za-z\d]/.test(s))return;var t=tr(s,n.parentElement);HN.set(n,t);if(t!==s)n.data=t;}
   function atr(el,a){var s=el.getAttribute(a);if(!s)return;var h=HA.get(el);if(!h)HA.set(el,h={});if(h[a]===s)return;var t=tr(s,el);h[a]=t;if(t!==s)el.setAttribute(a,t);}
   function atrs(el){AT.forEach(function(a){if(el.hasAttribute(a))atr(el,a);});}
@@ -8258,7 +8258,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.24-7a304a";
+var APPV="2026.12.24-c52694";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
