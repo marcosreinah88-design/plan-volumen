@@ -68,13 +68,13 @@ function rsBar(a,b,cls){return '<i class="rsbr '+cls+'"><b style="width:'+(b?Mat
 function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu semana</h3><span>'+mon.getDate()+(mon.getMonth()!==addD(mon,6).getMonth()?' '+MES3[mon.getMonth()]:'')+' – '+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div>';
   h+='<div class="rstres">'+
     '<div class="rst gym">'+cmI("pesa")+'<span>'+GYT+'</span><b>'+W.ts+'<small>/'+W.tp+'</small></b><em>'+(NOGYM?'sesiones':'series')+'</em>'+rsBar(W.ts,W.tp,"g")+'</div>'+
-    '<div class="rst com">'+cmI("plato")+'<span>Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+
+    '<div class="rst com">'+cmI("plato")+'<span data-lgc="tab">Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+
     '<div class="rst agua">'+cmI("gota")+'<span>Agua</span><b>'+fmt1.format(Math.round(W.water/100)/10)+'<small> L</small></b><em>'+(W.upto?'≈ '+fmt1.format(Math.round(W.water/W.upto/100)/10)+' L al día':'')+'</em>'+rsBar(W.water,agE()*Math.max(1,W.upto),"a")+'</div></div>';
   var sel=null;W.D.forEach(function(x,i){if(sameDay(x.d,TODAY))sel=i;});if(sel==null)sel=W.D.length-1;
   h+='<div class="rsdays" role="group" aria-label="Cada día de la semana">'+W.D.map(function(x,i){var st=dayStat(x.d),ok=!st.fut&&!st.pre&&st.both&&!st.pz;
     return '<button type="button" class="rsd'+(sameDay(x.d,TODAY)?' hoy':'')+(st.fut?' fut':'')+'" data-rsd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DAYS[x.d.getDay()].n+': '+x.ds+' de '+x.tot+(NOGYM?' sesiones, ':' series, ')+x.m.n+' de '+x.m.of+' comidas">'+
       '<em>'+(ok?cmI("listo"):'')+'</em><div class="rsdb"><i class="g"><b style="height:'+(x.tot?Math.min(100,Math.round(x.ds/x.tot*100)):0)+'%"></b></i><i class="f"><b style="height:'+(x.m.of?Math.round(x.m.n/x.m.of*100):0)+'%"></b></i></div><span>'+DAYS[x.d.getDay()].s+'</span></button>';}).join("")+'</div>';
-  h+='<div class="rsleg"><span><i class="g"></i>'+GYT.toLowerCase()+'</span><span><i class="f"></i>comida</span><span>'+cmI("listo")+'día en verde</span></div>';
+  h+='<div class="rsleg"><span><i class="g"></i>'+GYT.toLowerCase()+'</span><span data-lgc="tab"><i class="f"></i>comida</span><span>'+cmI("listo")+'día en verde</span></div>';
   h+=rsDiaHTML(W.D[sel]);
   if(W.gmin>=1)h+='<p class="cmnote">'+cmI("reloj")+'<span>Esta semana entrenaste <b>'+dur(W.gmin)+'</b></span></p>';
   return h;}

@@ -113,7 +113,7 @@ function niaHTML(){if(!niaOn())return "";
         (s?' <a class="small muted" href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a>':'')+'</span></li>';}).join("")+'</ul>';
     o+=more("niah","Lo que calculó la app",'<ul class="ajp">'+u.hechos.map(function(x){
       return '<li><span>Menú '+esc(x.menu)+'</span><b>'+fmt.format(+x.kcal||0)+' kcal ('+(x.difKcalPct>0?'+':'')+esc(x.difKcalPct)+' %) · '+esc(x.prot)+' g proteína · '+esc(x.frutaYVerduraG)+' g fruta y verdura</b></li>';}).join("")+'</ul>');
-    o+='<p class="small muted">Revisado el '+esc(new Date(u.f+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}))+'.'+(u.quedan>0?' Te quedan '+u.quedan+' hoy.':'')+'</p>';}
+    o+='<p class="small muted">Revisado el '+esc(new Date(u.f+"T12:00").toLocaleDateString(lgLoc(),{day:"numeric",month:"short"}))+'.'+(u.quedan>0?' Te quedan '+u.quedan+' hoy.':'')+'</p>';}
   else if(u)o+='<p class="small muted">Tu plan cambió desde la última revisión.</p>';
   if(NIA.err)o+='<p class="small" role="status">'+esc(NIA.err)+'</p>';
   o+='<button type="button" class="btn'+(vale?' ghost':'')+' sm" data-nia="1"'+(NIA.busy?' disabled':'')+' style="justify-self:start">'+(NIA.busy?'Revisando… (hasta 1 min)':vale?'Revisar otra vez':'Revisar mi plan')+'</button></div>';

@@ -8,7 +8,8 @@ var BUS={q:""};
 function busN(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
 /* lista → resultados ordenados: primero los que empiezan con lo que escribiste, luego los que lo tienen en el título */
 function busFind(L,q){var qn=busN(q);if(!qn)return [];var ws=qn.split(" ");
-  return L.map(function(x,i){var tn=busN(x.t),hay=tn+" "+busN(x.s)+" "+busN(x.w)+" "+busN(x.k);
+  var T=typeof LB==="function"?LB:String,T1=typeof LT==="function"?LT:String;   /* en otro idioma se busca en los dos */
+  return L.map(function(x,i){var tn=busN(T1(x.t)),hay=[x.t,x.s,x.w,x.k].map(function(s){return busN(T(s||""));}).join(" ");
       if(!ws.every(function(w){return hay.indexOf(w)>=0;}))return null;
       var sc=tn.indexOf(qn)===0||(" "+tn).indexOf(" "+qn)>=0?3:ws.every(function(w){return tn.indexOf(w)>=0;})?2:1;
       return {x:x,sc:sc,i:i};})
@@ -33,6 +34,7 @@ function busL(){
     {t:"Modo viaje",s:"Rutina de 20 min sin aparatos, sin perder tu racha",w:"Hoy",k:"viaje viajar vacaciones hotel playa sin gym fuera casa peso corporal sin aparatos maleta",ic:"sun",go:"vj"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
+    {t:"Idioma",s:"Español, inglés, italiano, alemán o francés",w:G,k:"idioma lengua lenguaje traducir traduccion espanol ingles italiano aleman frances language english italiano deutsch sprache francais langue lingua",ic:"gear",aj:"General",sel:".lga"},
     {t:"Sonidos",s:"No, bajos o normales",w:G,k:"sonido volumen ruido silencio silenciar callar efectos apagar audio",ic:"gear",aj:"General",sel:"[data-ajsnd]"},
     {t:"Otro horario por fechas",s:"Vacaciones, otro semestre u otro turno",w:"Más › Tu horario",k:"vacaciones semestre turno temporada fechas viaje universidad escuela regresar clases descanso cambio de horario",ic:"clock",go:"hor",bv:1},
     {t:"Día de cocinar",s:"Qué días y a qué hora cocinas",w:"Comida › Cocinar",k:"cocinar cocina dia hora domingo sabado miercoles martes preparar comida batch meal prep",ic:"meal",go:"coc",gen:1},
@@ -75,7 +77,7 @@ function busPinta(){var r=$("busr"),g=$("masgr"),x=document.querySelector(".busx
 /* llegar al ajuste: abre los plegables que lo tapan, baja hasta él y lo resalta */
 function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
   if(o.sel)el=V.querySelector(o.sel);
-  if(!el&&o.card){V.querySelectorAll(".ajc h3").forEach(function(h){if(!el&&h.textContent.trim()===o.card)el=h.closest(".ajc");});}
+  if(!el&&o.card){V.querySelectorAll(".ajc h3").forEach(function(h){if(!el&&(h.textContent.trim()===o.card||h.textContent.trim()===LT(o.card)))el=h.closest(".ajc");});}
   if(!el)return;
   for(var p=el;p&&p!==V;p=p.parentElement){if(p.tagName==="DETAILS"&&!p.open){p.open=true;if(p.dataset.mk)MORE[p.dataset.mk]=true;}}
   var hl=el.closest(".ajl,.avcat")||(el.tagName==="BUTTON"||el.tagName==="DETAILS"?el:el.closest(".ajc,.card"))||el;

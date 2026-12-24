@@ -1,0 +1,375 @@
+# Agregados a mano: palabras sueltas, y las que cambian según dónde salen ("clave@lugar", con data-lgc="lugar" en el HTML)
+# español ¦ inglés ¦ italiano ¦ alemán ¦ francés. {} = hueco (número, nombre…). Lo arma build.py en ex/lang-*.json.
+Comida@tab ¦ Food ¦ Cibo ¦ Essen ¦ Repas
+Idioma ¦ Language ¦ Lingua ¦ Sprache ¦ Langue
+Idioma de la app ¦ App language ¦ Lingua dell'app ¦ App-Sprache ¦ Langue de l'app
+Se guarda solo en este equipo ¦ Saved only on this device ¦ Si salva solo su questo dispositivo ¦ Wird nur auf diesem Gerät gespeichert ¦ Enregistrée seulement sur cet appareil
+Español, inglés, italiano, alemán o francés ¦ Spanish, English, Italian, German or French ¦ Spagnolo, inglese, italiano, tedesco o francese ¦ Spanisch, Englisch, Italienisch, Deutsch oder Französisch ¦ Espagnol, anglais, italien, allemand ou français
+Esta es una traducción de cortesía. Si algo no coincide, vale la versión en español. ¦ This is a courtesy translation. If anything differs, the Spanish version prevails. ¦ Questa è una traduzione di cortesia. In caso di differenze vale la versione in spagnolo. ¦ Dies ist eine Übersetzung zur Orientierung. Bei Abweichungen gilt die spanische Fassung. ¦ Ceci est une traduction de courtoisie. En cas de différence, la version espagnole prévaut.
+acceder ¦ access ¦ accedere ¦ Auskunft ¦ accéder
+rectificarlos ¦ correct it ¦ rettificarli ¦ Berichtigung ¦ les rectifier
+cancelarlos ¦ delete it ¦ cancellarli ¦ Löschung ¦ les supprimer
+oponerte ¦ object ¦ opporti ¦ Widerspruch ¦ t'opposer
+{} de {} ¦ {} of {} ¦ {} di {} ¦ {} von {} ¦ {} sur {}
+{} g de {} ¦ {} g of {} ¦ {} g di {} ¦ {} g {} ¦ {} g de {}
+≈{} g de {} ¦ ≈{} g of {} ¦ ≈{} g di {} ¦ ≈{} g {} ¦ ≈{} g de {}
+Cada una lleva: {} ¦ Each one has: {} ¦ Ognuna contiene: {} ¦ Jede enthält: {} ¦ Chacune contient : {}
+Prepara {} porciones de {} ¦ Prepare {} portions of {} ¦ Prepara {} porzioni di {} ¦ Bereite {} Portionen zu: {} ¦ Prépare {} portions de {}
+Abrir {} ¦ Open {} ¦ Apri {} ¦ {} öffnen ¦ Ouvrir {}
+Cerrar {} ¦ Close {} ¦ Chiudi {} ¦ {} schließen ¦ Fermer {}
+Subir {} ¦ Move {} up ¦ Sposta su {} ¦ {} nach oben ¦ Monter {}
+Bajar {} ¦ Move {} down ¦ Sposta giù {} ¦ {} nach unten ¦ Descendre {}
+Quitar {} ¦ Remove {} ¦ Togli {} ¦ {} entfernen ¦ Retirer {}
+Subir el bloque {} ¦ Move block {} up ¦ Sposta su il blocco {} ¦ Block {} nach oben ¦ Monter le bloc {}
+Bajar el bloque {} ¦ Move block {} down ¦ Sposta giù il blocco {} ¦ Block {} nach unten ¦ Descendre le bloc {}
+Quitar el bloque {} ¦ Remove block {} ¦ Togli il blocco {} ¦ Block {} entfernen ¦ Retirer le bloc {}
+Cuánto en el bloque {} ¦ How much in block {} ¦ Quanto nel blocco {} ¦ Wie viel in Block {} ¦ Combien dans le bloc {}
+Cuánto en el bloque {}, tramo {} ¦ How much in block {}, segment {} ¦ Quanto nel blocco {}, tratto {} ¦ Wie viel in Block {}, Abschnitt {} ¦ Combien dans le bloc {}, portion {}
+Estilo en el bloque {} ¦ Stroke in block {} ¦ Stile nel blocco {} ¦ Stil in Block {} ¦ Nage dans le bloc {}
+Estilo en el bloque {}, tramo {} ¦ Stroke in block {}, segment {} ¦ Stile nel blocco {}, tratto {} ¦ Stil in Block {}, Abschnitt {} ¦ Nage dans le bloc {}, portion {}
+Semana {} de {} ¦ Week {} of {} ¦ Settimana {} di {} ¦ Woche {} von {} ¦ Semaine {} sur {}
+Tramo {} de {} ¦ Segment {} of {} ¦ Tratto {} di {} ¦ Abschnitt {} von {} ¦ Portion {} sur {}
+Opción {} ¦ Option {} ¦ Opzione {} ¦ Option {} ¦ Option {}
+Versión {} ¦ Version {} ¦ Versione {} ¦ Version {} ¦ Version {}
+Repite {} veces ¦ Repeat {} times ¦ Ripeti {} volte ¦ {}-mal wiederholen ¦ Répète {} fois
+Hoy hice {} ¦ Today I did {} ¦ Oggi ho fatto {} ¦ Heute gemacht: {} ¦ Aujourd'hui j'ai fait {}
+Trabaja {} ¦ Works {} ¦ Allena {} ¦ Trainiert {} ¦ Travaille {}
+Ayudan: ¦ Helpers ¦ Aiutano ¦ Mithilfe ¦ En aide
+Ayudan {} ¦ Helped by {} ¦ Aiutano {} ¦ Mithilfe von {} ¦ Aidé par {}
+descanso {} ¦ rest {} ¦ recupero {} ¦ Pause {} ¦ repos {}
+{} registros para {} ¦ {} entries for {} ¦ {} registrazioni per {} ¦ {} Einträge für {} ¦ {} enregistrements pour {}
+Hiciste menos de lo planeado en ¦ You did less than planned in ¦ Hai fatto meno del previsto in ¦ Weniger als geplant bei ¦ Tu as fait moins que prévu en
+Más series no hacen falta: con terminar las que ya tienes alcanza. ¦ You don't need more sets: finishing the ones you have is enough. ¦ Non servono più serie: basta finire quelle che hai già. ¦ Mehr Sätze brauchst du nicht: Es reicht, die geplanten zu beenden. ¦ Pas besoin de plus de séries : il suffit de terminer celles que tu as déjà.
+Busca el peso con el que saques esas reps con el mismo esfuerzo (sin llegar a no poder más); con esa sesión calculo cuánto equivale cada aparato. ¦ Find the weight that gives you those reps with the same effort (without going to failure); with that session I work out how the machines compare. ¦ Trova il peso con cui fai quelle ripetizioni con lo stesso sforzo (senza arrivare a non farcela più); con quella sessione calcolo a quanto equivale ogni macchina. ¦ Such das Gewicht, mit dem du diese Wdh. bei gleicher Anstrengung schaffst (ohne bis zum Versagen zu gehen); aus dieser Einheit berechne ich, wie sich die Geräte entsprechen. ¦ Cherche le poids avec lequel tu fais ces reps au même effort (sans aller à l'échec) ; avec cette séance je calcule l'équivalence de chaque machine.
+Entiendo que la app es educativa y no sustituye a un médico, nutriólogo ni entrenador. ¦ I understand that the app is educational and does not replace a doctor, dietitian or trainer. ¦ Capisco che l'app è educativa e non sostituisce un medico, un nutrizionista o un allenatore. ¦ Ich verstehe, dass die App nur informiert und keinen Arzt, keine Ernährungsfachkraft und keinen Trainer ersetzt. ¦ Je comprends que l'app est éducative et ne remplace pas un médecin, un diététicien ou un entraîneur.
+Se guardan en este equipo y, si activas la sincronización, cifrados en tu cuenta de GitHub, y puedo borrarlos cuando quiera. ¦ They are stored on this device and, if you turn on sync, encrypted in your GitHub account, and I can delete them whenever I want. ¦ Si salvano su questo dispositivo e, se attivi la sincronizzazione, cifrati nel tuo account GitHub, e posso cancellarli quando voglio. ¦ Sie werden auf diesem Gerät gespeichert und, wenn du die Synchronisierung aktivierst, verschlüsselt in deinem GitHub-Konto, und ich kann sie jederzeit löschen. ¦ Elles sont enregistrées sur cet appareil et, si tu actives la synchronisation, chiffrées dans ton compte GitHub, et je peux les supprimer quand je veux.
+Lo que escribes no se manda a la IA. ¦ What you type is not sent to the AI. ¦ Quello che scrivi non viene inviato all'IA. ¦ Was du schreibst, wird nicht an die KI geschickt. ¦ Ce que tu écris n'est pas envoyé à l'IA.
+Los aceptaste el {} (versión {}). Dudas o derechos ARCO: ¦ You accepted them on {} (version {}). Questions or data (ARCO) rights: ¦ Li hai accettati il {} (versione {}). Dubbi o diritti ARCO: ¦ Akzeptiert am {} (Version {}). Fragen oder ARCO-Rechte: ¦ Tu les as acceptés le {} (version {}). Questions ou droits ARCO :
+Revisar tu avance ayuda: en 138 estudios, quienes lo hacían lograron más sus metas, sobre todo si lo anotaban ( ¦ Checking your progress helps: in 138 studies, people who did it reached their goals more, especially if they wrote it down ( ¦ Controllare i progressi aiuta: in 138 studi, chi lo faceva raggiungeva di più i suoi obiettivi, soprattutto se li annotava ( ¦ Fortschritt prüfen hilft: In 138 Studien erreichten Menschen, die das taten, ihre Ziele öfter, vor allem wenn sie ihn notierten ( ¦ Suivre tes progrès aide : dans 138 études, ceux qui le faisaient atteignaient plus leurs objectifs, surtout s'ils les notaient (
+Aún no llega este día ¦ This day hasn't come yet ¦ Questo giorno non è ancora arrivato ¦ Dieser Tag kommt noch ¦ Ce jour n'est pas encore arrivé
+Semana pasada: solo para ver ¦ Past week: view only ¦ Settimana passata: solo da vedere ¦ Vergangene Woche: nur ansehen ¦ Semaine passée : lecture seule
+La extensión de tríceps sobre la cabeza produjo más crecimiento que la misma extensión con el brazo abajo (Maeo et al., 2023). Hacer solo la mitad del recorrido donde el músculo está estirado da resultados parecidos al recorrido completo (Wolf et al., 2025). ¦ Overhead triceps extensions produced more growth than the same extension with the arm down (Maeo et al., 2023). Doing only the half of the range where the muscle is stretched gives similar results to the full range (Wolf et al., 2025). ¦ L'estensione dei tricipiti sopra la testa ha prodotto più crescita della stessa estensione con il braccio in basso (Maeo et al., 2023). Fare solo la metà del movimento in cui il muscolo è allungato dà risultati simili al movimento completo (Wolf et al., 2025). ¦ Trizepsstrecken über Kopf brachte mehr Wachstum als dieselbe Übung mit dem Arm unten (Maeo et al., 2023). Nur die Hälfte der Bewegung, in der der Muskel gedehnt ist, bringt ähnliche Ergebnisse wie die volle Bewegung (Wolf et al., 2025). ¦ L'extension triceps au-dessus de la tête a produit plus de croissance que la même extension bras en bas (Maeo et al., 2023). Ne faire que la moitié de l'amplitude où le muscle est étiré donne des résultats proches de l'amplitude complète (Wolf et al., 2025).
+El peso alto y el bajo hacen crecer el músculo de forma parecida si la serie te cuesta (Schoenfeld et al., 2021). ¦ Heavy and light weights grow muscle similarly if the set is hard (Schoenfeld et al., 2021). ¦ Pesi alti e bassi fanno crescere il muscolo in modo simile se la serie è impegnativa (Schoenfeld et al., 2021). ¦ Hohes und niedriges Gewicht lassen den Muskel ähnlich wachsen, wenn der Satz anstrengend ist (Schoenfeld et al., 2021). ¦ Les charges lourdes et légères font grandir le muscle de façon proche si la série est difficile (Schoenfeld et al., 2021).
+Robinson et al. (2024) encontraron que el músculo crece más cuando terminas la serie cerca de no poder más: sirve dejar de 0 a 5 reps de sobra. ¦ Robinson et al. (2024) found that muscle grows more when you end the set close to failure: leaving 0 to 5 reps in reserve works. ¦ Robinson et al. (2024) hanno visto che il muscolo cresce di più quando finisci la serie vicino al cedimento: vanno bene da 0 a 5 ripetizioni di riserva. ¦ Robinson et al. (2024) fanden, dass der Muskel mehr wächst, wenn du den Satz nah am Versagen beendest: 0 bis 5 Wdh. in Reserve sind passend. ¦ Robinson et al. (2024) ont vu que le muscle grandit plus quand tu finis la série près de l'échec : garder de 0 à 5 reps en réserve convient.
+Según Remmert et al. (2025), después de unas 8 series directas de un músculo en el mismo día casi no se ve beneficio extra. Es un número aproximado, no un límite. ¦ According to Remmert et al. (2025), after about 8 direct sets for a muscle in the same day there is almost no extra benefit. It's an approximate number, not a limit. ¦ Secondo Remmert et al. (2025), dopo circa 8 serie dirette per un muscolo nello stesso giorno non c'è quasi beneficio in più. È un numero approssimativo, non un limite. ¦ Laut Remmert et al. (2025) bringt mehr als etwa 8 direkte Sätze pro Muskel am selben Tag kaum Zusatznutzen. Das ist ein Richtwert, keine Grenze. ¦ Selon Remmert et al. (2025), après environ 8 séries directes d'un muscle le même jour, il n'y a presque plus de bénéfice. C'est un ordre de grandeur, pas une limite.
+Si falto un entreno → al día siguiente voy, aunque sea la sesión corta ¦ If I miss a workout → I go the next day, even if it's the short session ¦ Se salto un allenamento → vado il giorno dopo, anche solo per la sessione breve ¦ Wenn ich ein Training verpasse → gehe ich am nächsten Tag, auch wenn es die kurze Einheit ist ¦ Si je rate un entraînement → j'y vais le lendemain, même pour la séance courte
+Si tengo exámenes → el domingo elijo el modo Ocupada y no dejo de ir ¦ If I have exams → on Sunday I choose Busy mode and keep going ¦ Se ho esami → la domenica scelgo la modalità Impegnata e continuo ad andare ¦ Wenn ich Prüfungen habe → wähle ich sonntags den Modus Stressig und gehe weiter hin ¦ Si j'ai des examens → le dimanche je choisis le mode Chargée et je continue d'y aller
+Si un día no me da el tiempo → hago la sesión corta de 30–40 min ¦ If I run out of time one day → I do the short 30–40 min session ¦ Se un giorno non ho tempo → faccio la sessione breve da 30–40 min ¦ Wenn an einem Tag die Zeit fehlt → mache ich die kurze Einheit von 30–40 Min. ¦ Si un jour je manque de temps → je fais la séance courte de 30–40 min
+Tus goles ¦ Your goals ¦ I tuoi gol ¦ Deine Tore ¦ Tes buts
+Tus puntos ¦ Your points ¦ I tuoi punti ¦ Deine Punkte ¦ Tes points
+Situación {} ¦ Situation {} ¦ Situazione {} ¦ Situation {} ¦ Situation {}
+Fuente: ¦ Source ¦ Fonte ¦ Quelle ¦ Source
+Gluten ¦ Gluten ¦ Glutine ¦ Gluten ¦ Gluten
+Pescado ¦ Fish ¦ Pesce ¦ Fisch ¦ Poisson
+Cacahuate ¦ Peanut ¦ Arachidi ¦ Erdnuss ¦ Cacahuète
+Soya ¦ Soy ¦ Soia ¦ Soja ¦ Soja
+Sulfitos ¦ Sulfites ¦ Solfiti ¦ Sulfite ¦ Sulfites
+Antebrazo ¦ Forearm ¦ Avambraccio ¦ Unterarm ¦ Avant-bras
+Trapecio ¦ Traps ¦ Trapezio ¦ Trapez ¦ Trapèzes
+Adentro del muslo ¦ Inner thigh ¦ Interno coscia ¦ Innenschenkel ¦ Intérieur de la cuisse
+Aperturas en máquina ¦ Machine flye ¦ Croci alla macchina ¦ Butterfly ¦ Écarté à la machine
+Dominadas asistidas ¦ Assisted pull-ups ¦ Trazioni assistite ¦ Assistierte Klimmzüge ¦ Tractions assistées
+Press de banca plano ¦ Flat bench press ¦ Panca piana ¦ Flachbankdrücken ¦ Développé couché
+Curl bayesiano ¦ Bayesian curl ¦ Curl bayesiano ¦ Bayesian Curl ¦ Curl bayésien
+Curl de muñeca ¦ Wrist curl ¦ Curl per i polsi ¦ Handgelenkcurl ¦ Curl de poignet
+Remo con pecho apoyado ¦ Chest-supported row ¦ Rematore con petto appoggiato ¦ Rudern mit Brustauflage ¦ Rowing buste appuyé
+Elevaciones laterales en polea ¦ Cable lateral raise ¦ Alzate laterali al cavo ¦ Seitheben am Kabel ¦ Élévations latérales à la poulie
+Extensión de tríceps sobre la cabeza ¦ Overhead triceps extension ¦ Estensione tricipiti sopra la testa ¦ Trizepsstrecken über Kopf ¦ Extension triceps au-dessus de la tête
+Press francés con barra EZ ¦ EZ-bar skull crusher ¦ French press con bilanciere EZ ¦ French Press mit SZ-Stange ¦ Barre au front (barre EZ)
+Remo con mancuerna a una mano ¦ One-arm dumbbell row ¦ Rematore con manubrio a una mano ¦ Einarmiges Kurzhantelrudern ¦ Rowing haltère à une main
+chica ¦ small ¦ piccola ¦ klein ¦ petite
+grande ¦ large ¦ grande ¦ groß ¦ grande
+taza ¦ cup ¦ tazza ¦ Tasse ¦ tasse
+tazas ¦ cups ¦ tazze ¦ Tassen ¦ tasses
+cda ¦ tbsp ¦ cucchiaio ¦ EL ¦ c. à soupe
+cdas ¦ tbsp ¦ cucchiai ¦ EL ¦ c. à soupe
+cdas copeteadas ¦ heaped tbsp ¦ cucchiai colmi ¦ gehäufte EL ¦ c. à soupe bombées
+cdita ¦ tsp ¦ cucchiaino ¦ TL ¦ c. à café
+cditas ¦ tsp ¦ cucchiaini ¦ TL ¦ c. à café
+pieza ¦ piece ¦ pezzo ¦ Stück ¦ pièce
+piezas ¦ pieces ¦ pezzi ¦ Stück ¦ pièces
+pieza mediana ¦ medium piece ¦ pezzo medio ¦ mittleres Stück ¦ pièce moyenne
+rebanada ¦ slice ¦ fetta ¦ Scheibe ¦ tranche
+rebanadas ¦ slices ¦ fette ¦ Scheiben ¦ tranches
+mitades ¦ halves ¦ metà ¦ Hälften ¦ moitiés
+frasco ¦ jar ¦ vasetto ¦ Glas ¦ pot
+paquete ¦ packet ¦ pacco ¦ Packung ¦ paquet
+vaso ¦ glass ¦ bicchiere ¦ Glas ¦ verre
+scoop ¦ scoop ¦ scoop ¦ Scoop ¦ dose
+scoops ¦ scoops ¦ scoop ¦ Scoops ¦ doses
+scoops a la semana ¦ scoops a week ¦ scoop a settimana ¦ Scoops pro Woche ¦ doses par semaine
+vez ¦ time ¦ volta ¦ Mal ¦ fois
+veces ¦ times ¦ volte ¦ Mal ¦ fois
+seguidos ¦ in a row ¦ di fila ¦ in Folge ¦ d'affilée
+sesiones ¦ sessions ¦ sessioni ¦ Einheiten ¦ séances
+taza cocida ¦ cup cooked ¦ tazza cotta ¦ Tasse gekocht ¦ tasse cuite
+de taza ¦ cup ¦ di tazza ¦ Tasse ¦ de tasse
+de lata ¦ of a can ¦ di lattina ¦ Dose ¦ de boîte
+de lata grande ¦ of a large can ¦ di lattina grande ¦ große Dose ¦ d'une grande boîte
+g crudo ¦ g raw ¦ g crudo ¦ g roh ¦ g cru
+g cocido ¦ g cooked ¦ g cotto ¦ g gekocht ¦ g cuit
+g seca ¦ g dry ¦ g secca ¦ g trocken ¦ g sèches
+g ya cocido ¦ g cooked ¦ g già cotto ¦ g gekocht ¦ g cuit
+grandes, peso crudo ¦ large, raw weight ¦ grandi, peso crudo ¦ große, Rohgewicht ¦ grosses, poids cru
+máximo {} taza ¦ max. {} cup ¦ massimo {} tazza ¦ höchstens {} Tasse ¦ max. {} tasse
+una palma ¦ one palm ¦ un palmo ¦ eine Handfläche ¦ une paume
+= {} equivalentes ¦ = {} equivalents ¦ = {} equivalenti ¦ = {} Äquivalente ¦ = {} équivalents
+crudo ¦ raw ¦ crudo ¦ roh ¦ cru
+cruda ¦ raw ¦ cruda ¦ roh ¦ crue
+peso crudo ¦ raw weight ¦ peso crudo ¦ Rohgewicht ¦ poids cru
+terminado ¦ finished ¦ finito ¦ beendet ¦ terminé
+elige ¦ choose ¦ scegli ¦ wähle ¦ choisis
+carga ¦ load ¦ carico ¦ Last ¦ charge
+velocidad ¦ speed ¦ velocità ¦ Tempo ¦ vitesse
+cerrado ¦ closed ¦ chiuso ¦ geschlossen ¦ fermé
+libres ¦ free ¦ liberi ¦ frei ¦ libres
+granos ¦ kernels ¦ chicchi ¦ Körner ¦ grains
+carbos ¦ carbs ¦ carbo ¦ Kohlenh. ¦ glucides
+prot. ¦ prot. ¦ prot. ¦ Prot. ¦ prot.
+post-entreno ¦ post-workout ¦ post-allenamento ¦ nach dem Training ¦ après entraînement
+prueba ¦ test ¦ test ¦ Test ¦ test
+Sin aguacate ¦ No avocado ¦ Senza avocado ¦ Ohne Avocado ¦ Sans avocat
+Sin frijol ¦ No beans ¦ Senza fagioli ¦ Ohne Bohnen ¦ Sans haricots
+Plátanos ¦ Bananas ¦ Banane ¦ Bananen ¦ Bananes
+Filete ¦ Fillet ¦ Filetto ¦ Filet ¦ Filet
+Mermelada ¦ Jam ¦ Marmellata ¦ Marmelade ¦ Confiture
+Arroz cocido ¦ Cooked rice ¦ Riso cotto ¦ Gekochter Reis ¦ Riz cuit
+Papa cocida ¦ Cooked potato ¦ Patata cotta ¦ Gekochte Kartoffel ¦ Pomme de terre cuite
+Pasta o fideo cocido ¦ Cooked pasta or noodles ¦ Pasta cotta ¦ Gekochte Nudeln ¦ Pâtes ou nouilles cuites
+Frijoles cocidos o charros ¦ Cooked or charro beans ¦ Fagioli cotti o charros ¦ Gekochte Bohnen ¦ Haricots cuits
+Lentejas cocidas ¦ Cooked lentils ¦ Lenticchie cotte ¦ Gekochte Linsen ¦ Lentilles cuites
+Papaya picada ¦ Chopped papaya ¦ Papaya a pezzi ¦ Papaya in Stücken ¦ Papaye en dés
+Tortilla de harina grande ¦ Large flour tortilla ¦ Tortilla di farina grande ¦ Große Weizentortilla ¦ Grande tortilla de blé
+Pan de caja integral ¦ Wholemeal sliced bread ¦ Pane integrale in cassetta ¦ Vollkorntoast ¦ Pain de mie complet
+Pan integral o pan tostado ¦ Wholemeal bread or crisp toast ¦ Pane integrale o fette biscottate ¦ Vollkornbrot oder Zwieback ¦ Pain complet ou biscottes
+Bolillo sin migajón ¦ Bolillo roll without the crumb ¦ Panino bolillo senza mollica ¦ Bolillo ohne Krume ¦ Petit pain bolillo sans mie
+Cacahuates naturales ¦ Natural peanuts ¦ Arachidi naturali ¦ Naturbelassene Erdnüsse ¦ Cacahuètes nature
+Aceite (canola, oliva, maíz) ¦ Oil (canola, olive, corn) ¦ Olio (colza, oliva, mais) ¦ Öl (Raps, Olive, Mais) ¦ Huile (colza, olive, maïs)
+Atún en agua escurrido ¦ Drained tuna in water ¦ Tonno al naturale sgocciolato ¦ Thunfisch in Wasser, abgetropft ¦ Thon au naturel égoutté
+Bistec, pulpa o chambarete magro ¦ Lean steak, round or shank ¦ Bistecca, polpa o stinco magro ¦ Mageres Steak, Keule oder Haxe ¦ Bifteck, rond ou jarret maigre
+Pierna o muslo sin piel ¦ Skinless leg or thigh ¦ Coscia o sovracoscia senza pelle ¦ Keule oder Oberschenkel ohne Haut ¦ Cuisse sans peau
+Leche descremada o deslactosada light ¦ Skim or light lactose-free milk ¦ Latte scremato o delattosato light ¦ Fettarme oder laktosefreie Light-Milch ¦ Lait écrémé ou délactosé allégé
+Jitomate o tomate verde ¦ Tomato or tomatillo ¦ Pomodoro o tomatillo ¦ Tomate oder Tomatillo ¦ Tomate ou tomatillo
+Verduras mixtas congeladas ¦ Frozen mixed vegetables ¦ Verdure miste surgelate ¦ Tiefkühl-Mischgemüse ¦ Légumes mélangés surgelés
+Chile, cilantro, limón, cebolla en salsa ¦ Chili, coriander, lime, onion in salsa ¦ Peperoncino, coriandolo, lime, cipolla in salsa ¦ Chili, Koriander, Limette, Zwiebel in Salsa ¦ Piment, coriandre, citron vert, oignon en sauce
+Proteína Isopure ¦ Isopure protein ¦ Proteine Isopure ¦ Isopure-Protein ¦ Protéine Isopure
+Aún sin datos ¦ No data yet ¦ Ancora senza dati ¦ Noch keine Daten ¦ Pas encore de données
+kcal de {} ¦ kcal of {} ¦ kcal di {} ¦ kcal von {} ¦ kcal sur {}
+proteína de {} ¦ protein of {} ¦ proteine di {} ¦ Protein von {} ¦ protéines sur {}
+de {} ¦ of {} ¦ di {} ¦ von {} ¦ sur {}
+≈ {} de reposo ¦ ≈ {} resting ¦ ≈ {} di riposo ¦ ≈ {} Ruhe ¦ ≈ {} de repos
+semana {} de {} ¦ week {} of {} ¦ settimana {} di {} ¦ Woche {} von {} ¦ semaine {} sur {}
+solo para ver ¦ view only ¦ solo da vedere ¦ nur ansehen ¦ lecture seule
+{} s por lado ¦ {} s per side ¦ {} s per lato ¦ {} s pro Seite ¦ {} s par côté
+{} min por lado ¦ {} min per side ¦ {} min per lato ¦ {} Min. pro Seite ¦ {} min par côté
+desde el {} ¦ since {} ¦ dal {} ¦ seit {} ¦ depuis le {}
+hasta el {} ¦ until {} ¦ fino a {} ¦ bis {} ¦ jusqu'au {}
+Fuerte {} m ¦ Hard {} m ¦ Forte {} m ¦ Schnell {} m ¦ Rapide {} m
+Calentar {} m ¦ Warm up {} m ¦ Riscaldamento {} m ¦ Aufwärmen {} m ¦ Échauffement {} m
+Sube {} en ¦ Add {} on ¦ Aumenta {} in ¦ Steigere {} bei ¦ Monte de {} sur
+Se estira: ¦ Stretches ¦ Si allunga ¦ Dehnt ¦ Étire
+{} veces este año ¦ {} times this year ¦ {} volte quest'anno ¦ {}-mal in diesem Jahr ¦ {} fois cette année
+Marcaste que cuidas {} ¦ You marked that you protect {} ¦ Hai segnato che proteggi {} ¦ Du schonst laut Angabe {} ¦ Tu as indiqué ménager {}
+Quité los ejercicios que más la cargan, pero pregúntale a tu médico o fisioterapeuta antes de volver a jugar ¦ I removed the exercises that load it most, but ask your doctor or physiotherapist before playing again ¦ Ho tolto gli esercizi che la caricano di più, ma chiedi al medico o al fisioterapista prima di tornare a giocare ¦ Die Übungen, die am meisten belasten, sind entfernt, aber frag deinen Arzt oder Physiotherapeuten, bevor du wieder spielst ¦ J'ai retiré les exercices qui la sollicitent le plus, mais demande à ton médecin ou kiné avant de rejouer
+Quité los ejercicios que más la cargan, pero pregúntale a tu médico o fisioterapeuta antes de volver a entrenar ¦ I removed the exercises that load it most, but ask your doctor or physiotherapist before training again ¦ Ho tolto gli esercizi che la caricano di più, ma chiedi al medico o al fisioterapista prima di tornare ad allenarti ¦ Die Übungen, die am meisten belasten, sind entfernt, aber frag deinen Arzt oder Physiotherapeuten, bevor du wieder trainierst ¦ J'ai retiré les exercices qui la sollicitent le plus, mais demande à ton médecin ou kiné avant de reprendre
+Pregúntale a tu médico o fisioterapeuta antes de volver a jugar ¦ Ask your doctor or physiotherapist before playing again ¦ Chiedi al medico o al fisioterapista prima di tornare a giocare ¦ Frag deinen Arzt oder Physiotherapeuten, bevor du wieder spielst ¦ Demande à ton médecin ou kiné avant de rejouer
+Pregúntale a tu médico o fisioterapeuta antes de volver a entrenar ¦ Ask your doctor or physiotherapist before training again ¦ Chiedi al medico o al fisioterapista prima di tornare ad allenarti ¦ Frag deinen Arzt oder Physiotherapeuten, bevor du wieder trainierst ¦ Demande à ton médecin ou kiné avant de reprendre
+la rodilla ¦ your knee ¦ il ginocchio ¦ das Knie ¦ le genou
+la espalda baja ¦ your lower back ¦ la zona lombare ¦ den unteren Rücken ¦ le bas du dos
+la muñeca ¦ your wrist ¦ il polso ¦ das Handgelenk ¦ le poignet
+el hombro ¦ your shoulder ¦ la spalla ¦ die Schulter ¦ l'épaule
+el codo ¦ your elbow ¦ il gomito ¦ den Ellbogen ¦ le coude
+el tobillo ¦ your ankle ¦ la caviglia ¦ das Sprunggelenk ¦ la cheville
+la cadera ¦ your hip ¦ l'anca ¦ die Hüfte ¦ la hanche
+{} de {} en polvo ¦ {} of {} powder ¦ {} di {} in polvere ¦ {} {}pulver ¦ {} de {} en poudre
+se te cayeron mucho las reps de la primera a la última serie: descansa el tiempo completo ({}) ¦ your reps dropped a lot from the first to the last set: rest the full time ({}) ¦ le ripetizioni sono calate molto dalla prima all'ultima serie: riposa per tutto il tempo ({}) ¦ deine Wdh. sind vom ersten zum letzten Satz stark gefallen: Pausiere die volle Zeit ({}) ¦ tes reps ont beaucoup baissé de la première à la dernière série : repose-toi le temps complet ({})
+la vez pasada llegaste al tope de reps en todas. ¦ last time you hit the top of the rep range in all of them. ¦ l'altra volta sei arrivato al massimo di ripetizioni in tutte. ¦ letztes Mal hast du in allen die obere Wdh.-Zahl erreicht. ¦ la dernière fois tu as atteint le haut de la fourchette partout.
+antebrazo ¦ forearm ¦ avambraccio ¦ Unterarm ¦ avant-bras
+trapecio ¦ traps ¦ trapezio ¦ Trapez ¦ trapèzes
+oblicuos ¦ obliques ¦ obliqui ¦ seitliche Bauchmuskeln ¦ obliques
+aductores ¦ inner thighs ¦ adduttori ¦ Adduktoren ¦ adducteurs
+gemelos ¦ calves ¦ gemelli ¦ Waden ¦ mollets
+braquial ¦ brachialis ¦ brachiale ¦ Brachialis ¦ brachial
+sóleo ¦ soleus ¦ soleo ¦ Soleus ¦ soléaire
+bíceps ¦ biceps ¦ bicipiti ¦ Bizeps ¦ biceps
+tríceps ¦ triceps ¦ tricipiti ¦ Trizeps ¦ triceps
+cuádriceps ¦ quads ¦ quadricipiti ¦ Quadrizeps ¦ quadriceps
+isquiotibiales ¦ hamstrings ¦ femorali ¦ Beinbeuger ¦ ischio-jambiers
+glúteos ¦ glutes ¦ glutei ¦ Gesäß ¦ fessiers
+lumbares ¦ lower back ¦ lombari ¦ unterer Rücken ¦ lombaires
+abdomen ¦ abs ¦ addome ¦ Bauch ¦ abdominaux
+pecho ¦ chest ¦ petto ¦ Brust ¦ pectoraux
+listo ¦ done ¦ fatto ¦ fertig ¦ fait
+lista ¦ done ¦ fatta ¦ fertig ¦ faite
+nuevo ¦ new ¦ nuovo ¦ neu ¦ nouveau
+nueva ¦ new ¦ nuova ¦ neu ¦ nouvelle
+fijo ¦ fixed ¦ fisso ¦ fest ¦ fixe
+fija ¦ fixed ¦ fissa ¦ fest ¦ fixe
+semanas ¦ weeks ¦ settimane ¦ Wochen ¦ semaines
+semana ¦ week ¦ settimana ¦ Woche ¦ semaine
+hace ¦ ago ¦ fa ¦ vor ¦ il y a
+hace {} min ¦ {} min ago ¦ {} min fa ¦ vor {} Min. ¦ il y a {} min
+hace {} h ¦ {} h ago ¦ {} h fa ¦ vor {} Std. ¦ il y a {} h
+baja ¦ goes down ¦ scende ¦ sinkt ¦ baisse
+alta ¦ high ¦ alta ¦ hoch ¦ haute
+saludable ¦ healthy ¦ sano ¦ gesund ¦ sain
+ayuda ¦ help ¦ aiuto ¦ Hilfe ¦ aide
+usa ¦ use ¦ usa ¦ nimm ¦ utilise
+registros ¦ entries ¦ registrazioni ¦ Einträge ¦ enregistrements
+rutinas ¦ routines ¦ schede ¦ Pläne ¦ programmes
+bloques ¦ blocks ¦ blocchi ¦ Blöcke ¦ blocs
+bloque ¦ block ¦ blocco ¦ Block ¦ bloc
+horas ¦ hours ¦ ore ¦ Stunden ¦ heures
+minuto ¦ minute ¦ minuto ¦ Minute ¦ minute
+ganar ¦ gain ¦ aumentare ¦ zunehmen ¦ prendre
+bajar ¦ lose ¦ dimagrire ¦ abnehmen ¦ perdre
+mantener ¦ maintain ¦ mantenere ¦ halten ¦ maintenir
+ganada ¦ earned ¦ vinta ¦ gewonnen ¦ gagnée
+juegas ¦ you play ¦ giochi ¦ du spielst ¦ tu joues
+goles ¦ goals ¦ gol ¦ Tore ¦ buts
+gol ¦ goal ¦ gol ¦ Tor ¦ but
+puntos ¦ points ¦ punti ¦ Punkte ¦ points
+punto ¦ point ¦ punto ¦ Punkt ¦ point
+esfuerzo ¦ effort ¦ sforzo ¦ Anstrengung ¦ effort
+mejor ¦ best ¦ meglio ¦ besser ¦ mieux
+partidos ¦ matches ¦ partite ¦ Spiele ¦ matchs
+menos ¦ less ¦ meno ¦ weniger ¦ moins
+más ¦ more ¦ più ¦ mehr ¦ plus
+entrenar ¦ train ¦ allenarsi ¦ trainieren ¦ t'entraîner
+entrenando ¦ training ¦ in allenamento ¦ im Training ¦ à l'entraînement
+jugar ¦ play ¦ giocare ¦ spielen ¦ jouer
+gramos ¦ grams ¦ grammi ¦ Gramm ¦ grammes
+mililitros ¦ millilitres ¦ millilitri ¦ Milliliter ¦ millilitres
+logro ¦ achievement ¦ traguardo ¦ Erfolg ¦ exploit
+derecho ¦ right ¦ destro ¦ rechts ¦ droit
+izquierdo ¦ left ¦ sinistro ¦ links ¦ gauche
+vuelta ¦ round ¦ giro ¦ Runde ¦ tour
+vueltas ¦ rounds ¦ giri ¦ Runden ¦ tours
+cada ¦ every ¦ ogni ¦ jede ¦ chaque
+latas ¦ cans ¦ lattine ¦ Dosen ¦ boîtes
+lata ¦ can ¦ lattina ¦ Dose ¦ boîte
+latas grandes ¦ large cans ¦ lattine grandi ¦ große Dosen ¦ grandes boîtes
+grandes ¦ large ¦ grandi ¦ große ¦ grosses
+Boloñesa ({} porciones) ¦ Bolognese ({} portions) ¦ Bolognese ({} porzioni) ¦ Bolognese ({} Portionen) ¦ Bolognaise ({} portions)
+Chili con carne ({} porciones) ¦ Chili con carne ({} portions) ¦ Chili con carne ({} porzioni) ¦ Chili con Carne ({} Portionen) ¦ Chili con carne ({} portions)
+Pollo teriyaki ({} porciones) ¦ Teriyaki chicken ({} portions) ¦ Pollo teriyaki ({} porzioni) ¦ Teriyaki-Hähnchen ({} Portionen) ¦ Poulet teriyaki ({} portions)
+Pasta con atún ({} porciones) ¦ Tuna pasta ({} portions) ¦ Pasta al tonno ({} porzioni) ¦ Thunfischnudeln ({} Portionen) ¦ Pâtes au thon ({} portions)
+Hamburguesas ({} carnes) ¦ Burgers ({} patties) ¦ Hamburger ({} dischi di carne) ¦ Burger ({} Pattys) ¦ Burgers ({} steaks)
+Relleno de las quesadillas ({} noches) ¦ Quesadilla filling ({} nights) ¦ Ripieno delle quesadillas ({} sere) ¦ Quesadilla-Füllung ({} Abende) ¦ Garniture des quesadillas ({} soirs)
+La de hoy y la del lunes al refri; las del martes y el miércoles al congelador (pasa cada una al refri la noche anterior) ¦ Today's and Monday's in the fridge; Tuesday's and Wednesday's in the freezer (move each one to the fridge the night before) ¦ Quello di oggi e di lunedì in frigo; quelli di martedì e mercoledì in congelatore (passa ognuno in frigo la sera prima) ¦ Heute und Montag in den Kühlschrank; Dienstag und Mittwoch ins Gefrierfach (jeweils am Vorabend in den Kühlschrank) ¦ Ceux d'aujourd'hui et lundi au frigo ; ceux de mardi et mercredi au congélateur (passe chacun au frigo la veille)
+La del jueves al refri; las del viernes y el sábado al congelador (pasa cada una al refri la noche anterior) ¦ Thursday's in the fridge; Friday's and Saturday's in the freezer (move each one to the fridge the night before) ¦ Quello di giovedì in frigo; quelli di venerdì e sabato in congelatore (passa ognuno in frigo la sera prima) ¦ Donnerstag in den Kühlschrank; Freitag und Samstag ins Gefrierfach (jeweils am Vorabend in den Kühlschrank) ¦ Celui de jeudi au frigo ; ceux de vendredi et samedi au congélateur (passe chacun au frigo la veille)
+Gratinados {} min en air fryer ¦ Melted {} min in the air fryer ¦ Gratinati {} min in friggitrice ad aria ¦ {} Min. im Airfryer überbacken ¦ Gratinés {} min à l'air fryer
+El scoop de Isopure batido en 1 taza de leche dentro del termo ¦ The scoop of Isopure shaken into 1 cup of milk in the thermos ¦ Lo scoop di Isopure mescolato in 1 tazza di latte nel thermos ¦ Den Scoop Isopure in 1 Tasse Milch im Thermobecher schütteln ¦ La dose d'Isopure mélangée à 1 tasse de lait dans le thermos
+Sirve tu plato así ¦ Serve your plate like this ¦ Servi il piatto così ¦ So richtest du an ¦ Sers ton assiette ainsi
+{} g diarios para el licuado ¦ {} g a day for the shake ¦ {} g al giorno per il frullato ¦ {} g täglich für den Shake ¦ {} g par jour pour le smoothie
+aceite ¦ oil ¦ olio ¦ Öl ¦ huile
+arroz ¦ rice ¦ riso ¦ Reis ¦ riz
+arroz o pasta o {} papas grandes ¦ rice or pasta or {} large potatoes ¦ riso o pasta o {} patate grandi ¦ Reis oder Nudeln oder {} große Kartoffeln ¦ riz ou pâtes ou {} grosses pommes de terre
+atún escurrido ¦ drained tuna ¦ tonno sgocciolato ¦ abgetropfter Thunfisch ¦ thon égoutté
+bistec ¦ beef steak ¦ bistecca ¦ Rindersteak ¦ bifteck
+bistec (crudo) guisado con jitomate ¦ beef steak (raw) stewed with tomato ¦ bistecca (cruda) in umido con pomodoro ¦ Rindersteak (roh), geschmort mit Tomate ¦ bifteck (cru) mijoté avec tomate
+bistec (crudo) con 1 cebolla ¦ beef steak (raw) with 1 onion ¦ bistecca (cruda) con 1 cipolla ¦ Rindersteak (roh) mit 1 Zwiebel ¦ bifteck (cru) avec 1 oignon
+bolillos ¦ bolillo rolls ¦ panini bolillo ¦ Bolillo-Brötchen ¦ petits pains bolillo
+caldillo de jitomate ¦ tomato broth ¦ brodo di pomodoro ¦ Tomatenbrühe ¦ bouillon de tomate
+carne o pollo guisado ¦ meat or stewed chicken ¦ carne o pollo in umido ¦ Fleisch oder geschmortes Hähnchen ¦ viande ou poulet mijoté
+cebolla en rodajas en {} cditas de aceite ¦ sliced onion in {} tsp of oil ¦ cipolla a rondelle in {} cucchiaini di olio ¦ Zwiebel in Ringen in {} TL Öl ¦ oignon en rondelles dans {} c. à café d'huile
+chili ¦ chili ¦ chili ¦ Chili ¦ chili
+croquetas en air fryer a {} °C {} min ¦ croquettes in the air fryer at {} °C for {} min ¦ crocchette in friggitrice ad aria a {} °C per {} min ¦ Kroketten im Airfryer bei {} °C {} Min. ¦ croquettes à l'air fryer à {} °C {} min
+delgada de queso ¦ thin slice of cheese ¦ sottile di formaggio ¦ dünne Scheibe Käse ¦ fine de fromage
+rebanada delgada de queso ¦ thin slice of cheese ¦ fetta sottile di formaggio ¦ dünne Scheibe Käse ¦ fine tranche de fromage
+frijoles ¦ beans ¦ fagioli ¦ Bohnen ¦ haricots
+frijol ¦ beans ¦ fagioli ¦ Bohnen ¦ haricots
+frijoles licuados ¦ blended beans ¦ fagioli frullati ¦ pürierte Bohnen ¦ haricots mixés
+frijoles refritos ¦ refried beans ¦ fagioli rifritti ¦ Bohnenmus ¦ haricots frits
+jamón ¦ ham ¦ prosciutto ¦ Schinken ¦ jambon
+jitomate licuado ¦ blended tomato ¦ pomodoro frullato ¦ pürierte Tomate ¦ tomate mixée
+jitomate ¦ tomato ¦ pomodoro ¦ Tomate ¦ tomate
+o {} cajita de leche de {} ml ¦ or {} carton of milk, {} ml ¦ o {} brik di latte da {} ml ¦ oder {} Päckchen Milch, {} ml ¦ ou {} briquette de lait de {} ml
+o {} rebanadas de jamón de pavo, si ya lo compraste ¦ or {} slices of turkey ham, if you already bought it ¦ o {} fette di prosciutto di tacchino, se l'hai già comprato ¦ oder {} Scheiben Putenschinken, falls schon gekauft ¦ ou {} tranches de jambon de dinde, si tu l'as déjà acheté
+o {} piezas de pan tostado ¦ or {} pieces of crisp toast ¦ o {} fette biscottate ¦ oder {} Zwiebäcke ¦ ou {} biscottes
+pan integral tostado ¦ toasted wholemeal bread ¦ pane integrale tostato ¦ getoastetes Vollkornbrot ¦ pain complet grillé
+pan integral ¦ wholemeal bread ¦ pane integrale ¦ Vollkornbrot ¦ pain complet
+pan tostado ¦ crisp toast ¦ fette biscottate ¦ Zwieback ¦ biscottes
+panela ¦ panela ¦ panela ¦ Panela ¦ panela
+panela desmoronado ¦ crumbled panela ¦ panela sbriciolata ¦ zerbröselter Panela ¦ panela émiettée
+panela en cubos ¦ cubed panela ¦ panela a cubetti ¦ Panela in Würfeln ¦ panela en dés
+panela y salsa ¦ panela and salsa ¦ panela e salsa ¦ Panela und Salsa ¦ panela et salsa
+papa cruda en gajos ¦ raw potato wedges ¦ patate crude a spicchi ¦ rohe Kartoffelspalten ¦ pommes de terre crues en quartiers
+papa cocida ¦ cooked potato ¦ patate cotte ¦ gekochte Kartoffeln ¦ pommes de terre cuites
+papa ¦ potato ¦ patate ¦ Kartoffeln ¦ pommes de terre
+parmesano rallado ¦ grated parmesan ¦ parmigiano grattugiato ¦ geriebener Parmesan ¦ parmesan râpé
+parmesano ¦ parmesan ¦ parmigiano ¦ Parmesan ¦ parmesan
+pasta cocida ¦ cooked pasta ¦ pasta cotta ¦ gekochte Nudeln ¦ pâtes cuites
+pechuga (cruda) cocida y deshebrada ¦ chicken breast (raw) cooked and shredded ¦ petto di pollo (crudo) cotto e sfilacciato ¦ Hähnchenbrust (roh), gekocht und zerzupft ¦ blanc de poulet (cru) cuit et effiloché
+pechuga (peso crudo) cocida y deshebrada ¦ chicken breast (raw weight) cooked and shredded ¦ petto di pollo (peso crudo) cotto e sfilacciato ¦ Hähnchenbrust (Rohgewicht), gekocht und zerzupft ¦ blanc de poulet (poids cru) cuit et effiloché
+pechuga (cruda) en cubos ¦ cubed chicken breast (raw) ¦ petto di pollo (crudo) a cubetti ¦ Hähnchenbrust (roh) in Würfeln ¦ blanc de poulet (cru) en dés
+pechuga (cruda) en cubos dorada en {} cditas de aceite y bañada en salsa teriyaki casera ¦ cubed chicken breast (raw) browned in {} tsp of oil and covered in homemade teriyaki sauce ¦ petto di pollo (crudo) a cubetti dorato in {} cucchiaini di olio e coperto di salsa teriyaki fatta in casa ¦ Hähnchenbrust (roh) in Würfeln, in {} TL Öl gebräunt, mit selbst gemachter Teriyakisoße ¦ blanc de poulet (cru) en dés doré dans {} c. à café d'huile et nappé de sauce teriyaki maison
+pechuga (cruda) en cubos guisada con jitomate ¦ cubed chicken breast (raw) stewed with tomato ¦ petto di pollo (crudo) a cubetti in umido con pomodoro ¦ Hähnchenbrust (roh) in Würfeln, geschmort mit Tomate ¦ blanc de poulet (cru) en dés mijoté avec tomate
+pechuga (cruda) hecha tinga ¦ chicken breast (raw) as tinga ¦ petto di pollo (crudo) in tinga ¦ Hähnchenbrust (roh) als Tinga ¦ blanc de poulet (cru) en tinga
+picadillo ¦ picadillo ¦ picadillo ¦ Picadillo ¦ picadillo
+pico de gallo ¦ pico de gallo ¦ pico de gallo ¦ Pico de Gallo ¦ pico de gallo
+plátano en rodajas ¦ sliced banana ¦ banana a rondelle ¦ Banane in Scheiben ¦ banane en rondelles
+res molida ¦ ground beef ¦ manzo macinato ¦ Rinderhack ¦ bœuf haché
+res molida (cruda) ¦ ground beef (raw) ¦ manzo macinato (crudo) ¦ Rinderhack (roh) ¦ bœuf haché (cru)
+res molida (cruda) hecha picadillo con calabacita ¦ ground beef (raw) as picadillo with zucchini ¦ manzo macinato (crudo) in picadillo con zucchine ¦ Rinderhack (roh) als Picadillo mit Zucchini ¦ bœuf haché (cru) en picadillo avec courgette
+res molida {}/{} cruda con calabacita ¦ raw {}/{} ground beef with zucchini ¦ manzo macinato {}/{} crudo con zucchine ¦ rohes Rinderhack {}/{} mit Zucchini ¦ bœuf haché {}/{} cru avec courgette
+res molida {}/{} cruda con {} g de papa y calabacita en cubitos ¦ raw {}/{} ground beef with {} g of diced potato and zucchini ¦ manzo macinato {}/{} crudo con {} g di patate e zucchine a cubetti ¦ rohes Rinderhack {}/{} mit {} g Kartoffel- und Zucchiniwürfeln ¦ bœuf haché {}/{} cru avec {} g de pomme de terre et courgette en dés
+res molida {}/{} cruda ¦ raw {}/{} ground beef ¦ manzo macinato {}/{} crudo ¦ rohes Rinderhack {}/{} ¦ bœuf haché {}/{} cru
+res molida {}/{} (cruda) ¦ {}/{} ground beef (raw) ¦ manzo macinato {}/{} (crudo) ¦ Rinderhack {}/{} (roh) ¦ bœuf haché {}/{} (cru)
+sal y pimienta ¦ salt and black pepper ¦ sale e pepe ¦ Salz und Pfeffer ¦ sel et poivre
+salsa de jitomate natural ¦ natural tomato sauce ¦ salsa di pomodoro naturale ¦ natürliche Tomatensoße ¦ sauce tomate nature
+tortillas de maíz pasadas por el comal ¦ corn tortillas warmed on the griddle ¦ tortillas di mais passate sulla piastra ¦ in der Pfanne erwärmte Maistortillas ¦ tortillas de maïs passées à la poêle
+tortillas de harina chicas ¦ small flour tortillas ¦ tortillas di farina piccole ¦ kleine Weizentortillas ¦ petites tortillas de blé
+tortillas de harina chicas (≈ {} g c/u) con salsa de jitomate casera ¦ small flour tortillas (≈ {} g each) with homemade tomato sauce ¦ tortillas di farina piccole (≈ {} g l'una) con salsa di pomodoro fatta in casa ¦ kleine Weizentortillas (≈ {} g pro Stück) mit hausgemachter Tomatensoße ¦ petites tortillas de blé (≈ {} g pièce) avec sauce tomate maison
+tortillinas, ≈ {} g c/u ¦ tortillinas, ≈ {} g each ¦ tortillinas, ≈ {} g l'una ¦ Tortillinas, ≈ {} g pro Stück ¦ tortillinas, ≈ {} g pièce
+tostadas horneadas ¦ baked tostadas ¦ tostadas al forno ¦ gebackene Tostadas ¦ tostadas au four
+yogur griego natural ¦ plain Greek yogurt ¦ yogurt greco naturale ¦ griechischer Joghurt natur ¦ yaourt grec nature
+yogur griego natural chico ¦ small plain Greek yogurt ¦ yogurt greco naturale piccolo ¦ kleiner griechischer Joghurt natur ¦ petit yaourt grec nature
+leche descremada o deslactosada light ¦ skim or light lactose-free milk ¦ latte scremato o delattosato light ¦ fettarme oder laktosefreie Light-Milch ¦ lait écrémé ou délactosé allégé
+leche descremada ¦ skim milk ¦ latte scremato ¦ fettarme Milch ¦ lait écrémé
+pasta cocida (≈ {} g seca) con su salsa ¦ cooked pasta (≈ {} g dry) with its sauce ¦ pasta cotta (≈ {} g secca) con la sua salsa ¦ gekochte Nudeln (≈ {} g trocken) mit Soße ¦ pâtes cuites (≈ {} g sèches) avec leur sauce
+papa (≈ {} grandes, peso crudo) cocida y machacada ¦ potato (≈ {} large, raw weight) cooked and mashed ¦ patate (≈ {} grandi, peso crudo) cotte e schiacciate ¦ Kartoffeln (≈ {} große, Rohgewicht), gekocht und zerdrückt ¦ pommes de terre (≈ {} grosses, poids cru) cuites et écrasées
+da más proteína ¦ gives more protein ¦ dà più proteine ¦ liefert mehr Protein ¦ apporte plus de protéines
+verdes ¦ green ¦ verdi ¦ grün ¦ vertes
+Cocinar {} ¦ Cook {} ¦ Cucinare {} ¦ {} kochen ¦ Cuisiner {}
+Arroz con pollo a la sartén ¦ Skillet chicken and rice ¦ Riso con pollo in padella ¦ Reispfanne mit Hähnchen ¦ Riz au poulet à la poêle
+{} cda de {} ¦ {} tbsp of {} ¦ {} cucchiaio di {} ¦ {} EL {} ¦ {} c. à soupe de {}
+{} cdas de {} ¦ {} tbsp of {} ¦ {} cucchiai di {} ¦ {} EL {} ¦ {} c. à soupe de {}
+{} cdita de {} ¦ {} tsp of {} ¦ {} cucchiaino di {} ¦ {} TL {} ¦ {} c. à café de {}
+{} cditas de {} ¦ {} tsp of {} ¦ {} cucchiaini di {} ¦ {} TL {} ¦ {} c. à café de {}
+{} taza de {} ¦ {} cup of {} ¦ {} tazza di {} ¦ {} Tasse {} ¦ {} tasse de {}
+{} tazas de {} ¦ {} cups of {} ¦ {} tazze di {} ¦ {} Tassen {} ¦ {} tasses de {}
+{} rebanada de {} ¦ {} slice of {} ¦ {} fetta di {} ¦ {} Scheibe {} ¦ {} tranche de {}
+{} rebanadas de {} ¦ {} slices of {} ¦ {} fette di {} ¦ {} Scheiben {} ¦ {} tranches de {}
+ajo ¦ garlic ¦ aglio ¦ Knoblauch ¦ ail
+maicena ¦ cornstarch ¦ amido di mais ¦ Maisstärke ¦ maïzena
+salsa de soya ¦ soy sauce ¦ salsa di soia ¦ Sojasoße ¦ sauce soja
+soya ¦ soy sauce ¦ soia ¦ Sojasoße ¦ soja
+miel ¦ honey ¦ miele ¦ Honig ¦ miel
+tinga ¦ tinga ¦ tinga ¦ Tinga ¦ tinga
+platillos para ti: {} desayunos, {} pre-entrenos y {} comidas y cenas. ¦ dishes left for you: {} breakfasts, {} pre-workouts and {} lunches and dinners. ¦ piatti per te: {} colazioni, {} pre-allenamento e {} pranzi e cene. ¦ Gerichte für dich: {} Frühstücke, {} Pre-Workouts und {} Mittag- und Abendessen. ¦ plats pour toi : {} petits-déjeuners, {} pré-entraînements et {} déjeuners et dîners.
+Quedan ¦ There are ¦ Restano ¦ Es bleiben ¦ Il reste
+duró {} ¦ lasted {} ¦ è durato {} ¦ dauerte {} ¦ a duré {}
+{}: {}. Abajo puedes poner tus kilómetros y qué tan duro fue. ¦ {}: {}. Below you can enter your kilometres and how hard it was. ¦ {}: {}. Sotto puoi mettere i chilometri e quanto è stato duro. ¦ {}: {}. Unten kannst du deine Kilometer und die Anstrengung eintragen. ¦ {} : {}. Plus bas tu peux indiquer tes kilomètres et l'intensité.
+peso seco ¦ dry weight ¦ peso secco ¦ Trockengewicht ¦ poids sec
+Para llevar ¦ To go ¦ Da portare ¦ Zum Mitnehmen ¦ À emporter
+llevas {} de {} pesadas (lun, mié y vie en ayunas). ¦ you have {} of {} weigh-ins (Mon, Wed and Fri, fasted). ¦ hai {} di {} pesate (lun, mer e ven a digiuno). ¦ du hast {} von {} Messungen (Mo, Mi und Fr nüchtern). ¦ tu as {} pesées sur {} (lun, mer et ven à jeun).
+calabacita ¦ zucchini ¦ zucchine ¦ Zucchini ¦ courgette
+cebolla ¦ onion ¦ cipolla ¦ Zwiebel ¦ oignon
+pimiento ¦ pepper ¦ peperone ¦ Paprika ¦ poivron
+chile ¦ chili ¦ peperoncino ¦ Chili ¦ piment
+champiñones ¦ mushrooms ¦ funghi ¦ Champignons ¦ champignons
+{} salteados ¦ sautéed {} ¦ {} saltati ¦ gebratene {} ¦ {} sautés
+{} salteados en {} ¦ {} sautéed in {} ¦ {} saltati in {} ¦ {} in {} gebraten ¦ {} sautés dans {}
+{} picados ¦ chopped {} ¦ {} tritati ¦ gehackte {} ¦ {} hachés
+{} en {} cdita de aceite ¦ {} in {} tsp of oil ¦ {} in {} cucchiaino di olio ¦ {} in {} TL Öl ¦ {} dans {} c. à café d'huile
+{} en {} cditas de aceite ¦ {} in {} tsp of oil ¦ {} in {} cucchiaini di olio ¦ {} in {} TL Öl ¦ {} dans {} c. à café d'huile
+Cocinar para el {} ¦ Cook for {} ¦ Cucinare per {} ¦ Kochen für {} ¦ Cuisiner pour {}
+Escurrido ¦ Drained ¦ Sgocciolato ¦ Abgetropft ¦ Égoutté
+semana {} ¦ week {} ¦ settimana {} ¦ Woche {} ¦ semaine {}
+Ejercicio {} de {} ¦ Exercise {} of {} ¦ Esercizio {} di {} ¦ Übung {} von {} ¦ Exercice {} sur {}
+Al terminar el partido, cambia los minutos y pon el resultado. ¦ When the match is over, change the minutes and enter the score. ¦ A fine partita, cambia i minuti e inserisci il risultato. ¦ Nach dem Spiel änderst du die Minuten und trägst das Ergebnis ein. ¦ À la fin du match, change les minutes et saisis le résultat.
+Hoy ya cenas así ¦ Tonight you already have this for dinner ¦ Stasera ceni già così ¦ Heute Abend isst du schon so ¦ Ce soir, tu dînes déjà ainsi
+Si no te cabe la leche, cámbiala por 1 yogur griego natural chico ¦ If the milk is too much, swap it for 1 small plain Greek yogurt ¦ Se il latte è troppo, sostituiscilo con 1 yogurt greco bianco piccolo ¦ Wenn dir die Milch zu viel ist, nimm stattdessen 1 kleinen griechischen Naturjoghurt ¦ Si le lait est de trop, remplace-le par 1 petit yaourt grec nature
+Un plato con la mitad de verduras, un cuarto de proteína (carne, pollo o pescado) y un cuarto de cereal (arroz, pasta, tortilla o papa). ¦ A plate with half vegetables, a quarter protein (meat, chicken or fish) and a quarter grains (rice, pasta, tortilla or potato). ¦ Un piatto con metà verdure, un quarto di proteine (carne, pollo o pesce) e un quarto di cereali (riso, pasta, tortilla o patate). ¦ Ein Teller mit zur Hälfte Gemüse, einem Viertel Eiweiß (Fleisch, Hähnchen oder Fisch) und einem Viertel Getreide (Reis, Nudeln, Tortilla oder Kartoffeln). ¦ Une assiette avec une moitié de légumes, un quart de protéines (viande, poulet ou poisson) et un quart de céréales (riz, pâtes, tortilla ou pomme de terre).
+comida@tab ¦ food ¦ cibo ¦ Essen ¦ repas

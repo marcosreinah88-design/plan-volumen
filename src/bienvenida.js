@@ -168,7 +168,7 @@ function bvHTML(){
   if(bvP===0)return '<div class="bvbox bvhero"><div class="bvhcard"><img class="bvlogo" src="icons/icon-192.png" alt="" width="72" height="72">'+
     '<p class="eyebrow">Plan de Volumen</p><h2>Tu deporte y tu comida, hechos para ti</h2>'+
     '<p class="bvlead">Gym, yoga, correr, fútbol, natación o lo que hagas. Arma tu rutina a tu gusto o deja que la app la haga con reglas de estudios publicados.</p>'+
-    '<span class="bvpill">'+bvIc("clock")+'7 pasos · unos 3 minutos</span></div>'+
+    '<span class="bvpill">'+bvIc("clock")+'7 pasos · unos 3 minutos</span></div>'+lgChips()+
     '<ol class="bvsteps"><li><span>'+bvIc("user")+'</span><div><b>Cuéntanos de ti</b><small>Edad, peso, estatura y qué quieres lograr</small></div></li>'+
     '<li><span>'+bvIc("gym")+'</span><div><b>Elige tu deporte</b><small>Arma tu rutina o pide que la app la haga</small></div></li>'+
     '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Qué te toca y qué comer cada día para rendir</small></div></li></ol>'+
@@ -350,7 +350,7 @@ function bvGAplica(r){var m=bvR.gmode;
   var ids=r.ids.slice();r.alIds.forEach(function(x){bvAdd(ids,x);});
   if(ids.length){bvGMarca(ids,m,false);return;}
   r.pl.forEach(function(id){bvDel(bvR.siPlat,id);bvDel(bvR.noPlat,id);bvAdd(m==="si"?bvR.siPlat:bvR.noPlat,id);});}
-function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT});bvR.gres=R;
+function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT,lg:LG});bvR.gres=R;
   if(bvR.gmode==="al")R.forEach(function(r){if(!r.al.length&&!r.ids.length){var t=r.t.replace(/[<>"'`\\]/g,"").slice(0,40);if(t&&bvR.alerTxt.indexOf(t)<0&&bvR.alerTxt.length<10)bvR.alerTxt.push(t);}});}
 
 /* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).

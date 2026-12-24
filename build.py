@@ -7,6 +7,8 @@ out=base;os.makedirs(out+'icons',exist_ok=True)
 t=open(base+'src/app.html',encoding='utf-8').read()
 css=open(base+'src/app.css',encoding='utf-8').read()
 js=open(base+'src/app.js',encoding='utf-8').read().replace('/*DIET*/',open(base+'src/diet.js',encoding='utf-8').read())
+assert js.count('/*IDIOMA*/')==1
+js=js.replace('/*IDIOMA*/',open(base+'src/idioma.js',encoding='utf-8').read())
 assert js.count('/*PERFIL*/')==1
 js=js.replace('/*PERFIL*/',open(base+'src/perfil.js',encoding='utf-8').read())
 # fase 2 de la app pública: biblioteca, banco de platillos, generadores y bienvenida
@@ -51,6 +53,23 @@ eh=open(base+'src/escaner/escaner.html',encoding='utf-8').read().replace('/*JS*/
 open(out+'escaner/index.html','w',encoding='utf-8').write(eh)
 assert js.count('var PR_MAX=300,')==1
 js=js.replace('var PR_MAX=300,','var PR_V="'+hashlib.sha1(eh.encode()).hexdigest()[:10]+'",PR_DV="'+hashlib.sha1(open(out+'escaner/mx.txt','rb').read()).hexdigest()[:10]+'",PR_MAX=300,')
+# idiomas: src/idiomas/*.txt ("español ¦ inglés ¦ italiano ¦ alemán ¦ francés") -> ex/lang-<id>.json, que la app pide solo si se usa ese idioma
+LGI=['en','it','de','fr'];LGD={l:{} for l in LGI}
+for f in sorted(glob.glob(base+'src/idiomas/*.txt')):
+    for n,ln in enumerate(open(f,encoding='utf-8'),1):
+        ln=ln.rstrip('\n')
+        if not ln.strip() or ln.startswith('# '):continue
+        p=[x.strip() for x in ln.split('¦')]
+        assert len(p)==5 and all(p),'%s:%d debe tener 5 textos separados por ¦'%(f,n)
+        for l,x in zip(LGI,p[1:]):
+            assert len(re.findall(r'\{\d?\}',x))==p[0].count('{}'),'%s:%d (%s) no tiene los mismos huecos {}'%(f,n,l)
+            LGD[l][p[0]]=x
+LGH={}
+for l in LGI:
+    b=json.dumps(LGD[l],ensure_ascii=False,separators=(',',':')).encode();LGH[l]=hashlib.sha1(b).hexdigest()[:10]
+    open(out+'ex/lang-'+l+'.json','wb').write(b)
+assert js.count('LG_V={},')==1
+js=js.replace('LG_V={},','LG_V='+json.dumps(LGH,separators=(',',':'))+',')
 dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 # versión = fecha + huella de todo el código. Si el código no cambió se conserva la fecha que ya tenía index.html:
 # así armar la app otro día (p. ej. la revisión automática) da exactamente el mismo archivo
@@ -100,7 +119,9 @@ html{background:var(--sp-bg)}
 tail='''
 <script>
 (function(){var s=document.getElementById("pvsp");if(!s)return;function fuera(){s.className="out";setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},260);}
-  if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(fuera);});else fuera();})();
+  function ya(){if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(fuera);});else fuera();}
+  /* en otro idioma se espera la traducción (4 s como máximo) para no enseñar la app en español primero */
+  if(window.pvLang)Promise.race([window.pvLang,new Promise(function(r){setTimeout(r,4000);})]).then(ya,ya);else ya();})();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(function(r){r.update();}).catch(function(){});
   /* la app de la Mac (y el iPhone) se queda abierta días: busca versión nueva al volver a la ventana y cada 30 min */
   var lastChk=Date.now();function chk(){if(Date.now()-lastChk<60000)return;lastChk=Date.now();navigator.serviceWorker.getRegistration().then(function(r){if(r)return r.update();}).catch(function(){});}
@@ -112,7 +133,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
   navigator.serviceWorker.addEventListener("controllerchange",nueva);
   /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
-  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[]});}).catch(function(){});},3000);}
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[],lang:window.pvLgF||""});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
@@ -205,7 +226,9 @@ function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\\\.webp\\\\?v="+I
   return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}));});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}).then(function(){return bajaLang(e.data.lang);}));});
+/* idioma: el diccionario que usa la página, para tenerlo sin internet desde la primera vez */
+function bajaLang(f){return typeof f==="string"&&/^ex\\/lang-[a-z]{2}\\.json\\?v=[0-9a-f]{10}$/.test(f)?modelo(new Request(new URL(f,location.href).href)).catch(function(){}):null;}
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
 function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
@@ -226,7 +249,7 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
     if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
-    if(/\\/ex\\/(cuerpo|modelos)\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
+    if(/\\/ex\\/(cuerpo|modelos|lang-[a-z]{2})\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
     e.respondWith(/\\/ex\\/[^\\/]+\\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular

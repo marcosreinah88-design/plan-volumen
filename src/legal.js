@@ -119,7 +119,7 @@ function lgEl(){var d=$("lg");if(d)return d;d=document.createElement("div");d.id
   return d;}
 var lgRe={on:false,st:{t:false,p:false}};
 function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
-  d.innerHTML='<div class="bvbox lgdoc">'+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
+  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
   d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
 function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if(!$("bv")||$("bv").hidden)document.documentElement.classList.remove("bvon");}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */
@@ -130,7 +130,7 @@ function lgPide(){var d=lgEl();lgRe.on=true;d.setAttribute("aria-label","Aviso d
 function lgRevisa(){if(typeof PF!=="undefined"&&PF.BV&&!lgVigente())lgPide();}
 /* Ajustes → Tus datos */
 function lgAjHTML(){if(!(typeof PF!=="undefined"&&PF.BV))return "";var o=lgGet();
-  return ajRow("Aviso de privacidad y términos",o?"Aceptados":"",'<p class="small muted">'+(o?'Los aceptaste el '+esc(new Date(o.t).toLocaleString("es-MX",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))+' (versión '+esc(o.v)+').':'Todavía no los aceptas en este equipo.')+
+  return ajRow("Aviso de privacidad y términos",o?"Aceptados":"",'<p class="small muted">'+(o?'Los aceptaste el '+esc(new Date(o.t).toLocaleString(lgLoc(),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))+' (versión '+esc(o.v)+').':'Todavía no los aceptas en este equipo.')+
     ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button></div>');}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
