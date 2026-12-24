@@ -55,5 +55,15 @@ await ok("al entrar en un equipo con un plan más nuevo, manda el plan de la cue
   const loc={perfil:{p:{BV:{x:"otro"}},_t:99}};
   assert.strictEqual(cx.ctJunta(loc,docs,true,cx.mergeDocs).out.perfil.p.BV.x,"ñ é 日");assert.strictEqual(cx.ctJunta(loc,docs,false,cx.mergeDocs).out.perfil.p.BV.x,"otro");});
 await ok("claves que no son registros no entran",()=>{assert.deepStrictEqual(Object.keys(cx.ctJunta({"pvmgh:tok":{a:1}},{raro:{a:1}},false,cx.mergeDocs).out),[]);});
+/* interruptor CTA_ON (src/legal.js): apagada, ni la app ni los textos hablan de la cuenta */
+const lg=rd("src/legal.js").split("/* constancia del consentimiento */")[0],textos=on=>vm.runInNewContext(lg.replace(/var CTA_ON=(true|false)/,"var CTA_ON="+on)+";[LEGAL_CORTO(),LEGAL_AVISO(),LEGAL_TERM()]").map(String);
+const HABLA=/crea[srn]* una cuenta|tu cuenta(?! y asumes| y bajo)(?!<\/b>, con tu clave)|clave de recuperación|contraseña|respaldo cifrado|12 meses/i;
+await ok("apagada: el aviso y los términos no mencionan la cuenta; prendida, los tres sí",()=>{
+  textos(false).forEach((t,i)=>{const m=HABLA.exec(t);assert(!m,"texto "+i+": "+(m&&t.slice(Math.max(0,m.index-60),m.index+60)));});textos(true).forEach((t,i)=>assert(HABLA.test(t),"texto "+i));
+  [true,false].forEach(o=>textos(o).forEach(t=>assert(!/undefined|ctT\(/.test(t))));});
+await ok("apagada no se ofrece ni se sincroniza nada; no se prende sin subir LEGAL_V (hay que volver a pedir aceptar)",()=>{
+  Object.assign(cx,{PWA:true,ghOn:()=>false,niaToken(){},PF:{BV:{}}});cx.window=cx;cx.CTA_ON=false;
+  assert(!cx.ctPuede()&&!cx.ctOn()&&cx.ctHTML()===""&&cx.ctIntroHTML()===""&&cx.ctAmgHTML()==="");cx.CTA_ON=true;assert(cx.ctPuede());
+  const L=require("../src/legal.js");assert(!L.CTA_ON||L.LEGAL_V>"2026-12-24b","sube LEGAL_V y LEGAL_F al prender la cuenta");});
 console.log("\n"+n+" pruebas, 0 fallas");
 })().catch(e=>{console.error(e);process.exit(1);});

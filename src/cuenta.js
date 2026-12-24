@@ -78,7 +78,7 @@ function ctGet(){try{var s=JSON.parse(localStorage.getItem(CTK)||"null");return 
 function ctSet(s){try{if(s)localStorage.setItem(CTK,JSON.stringify(s));else localStorage.removeItem(CTK);}catch(e){}}
 function ctPon(o){var s=ctGet();if(!s)return;Object.keys(o).forEach(function(k){s[k]=o[k];});ctSet(s);}
 function ctGate(){return typeof bvGateOn==="function"&&bvGateOn();}
-function ctPuede(){return !!(PWA&&NUBE.url&&NUBE.pub&&typeof niaToken==="function"&&!ghOn()&&window.crypto&&crypto.subtle&&(PF.BV||ctGate()));}
+function ctPuede(){return !!(CTA_ON&&PWA&&NUBE.url&&NUBE.pub&&typeof niaToken==="function"&&!ghOn()&&window.crypto&&crypto.subtle&&(PF.BV||ctGate()));}
 function ctOn(){return ctPuede()&&!!ctGet();}
 
 /* ---------- nube ---------- */

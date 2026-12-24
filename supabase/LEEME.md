@@ -11,7 +11,7 @@ revisiones usó. Amigos, avisos y cuentas guardan lo que dice su sección de aba
 | `sql/amigos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (Amigos: perfiles, amistades, publicaciones, fotos, reacciones) |
 | `sql/amigos2.sql` | SQL Editor → correr DESPUÉS de `amigos.sql` (19 dic: historias de 24 h, me gusta, perfiles de amigos). Se puede correr más de una vez |
 | `sql/juntos.sql` | SQL Editor → correr DESPUÉS de `amigos2.sql` (19 dic: Entrenar juntos, dos amigos con la misma rutina en vivo). Se puede correr más de una vez |
-| `sql/cuentas.sql` | SQL Editor → correr DESPUÉS de `juntos.sql` (24 dic: cuentas con respaldo cifrado). Se puede correr más de una vez. Correrlo ANTES de fusionar el PR que trae `src/cuenta.js` |
+| `sql/cuentas.sql` | SQL Editor → correr DESPUÉS de `juntos.sql` (24 dic: cuentas con respaldo cifrado). Se puede correr más de una vez. Correrlo ANTES de prender la cuenta (`CTA_ON` en `src/legal.js`) |
 | `functions/avisos/` | Se despliega sola con la acción (avisos al celular: GET da la llave pública, POST lo llama el reloj) |
 | `functions/nutriologo/index.ts` | Edge Functions → Deploy a new function → Via Editor, nombre `nutriologo` → pegar → Deploy function |
 
@@ -58,6 +58,8 @@ con "Apagar avisos", con "Borrar mis datos" o tras 30 días sin abrir la app.
 Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 500 000 llamadas al mes).
 
 ## Cuentas con respaldo (24 dic 2026)
+**Están apagadas** hasta que se corra este SQL. Orden para prenderlas: 1) correr el SQL, 2) en `src/legal.js` poner `CTA_ON=true`,
+`LEGAL_V` nueva y `LEGAL_F` con la fecha, 3) `python3 build.py` y PR.
 Una sola vez: SQL Editor → correr `sql/cuentas.sql`. No hay función nueva que desplegar ni proveedor que prender: la app llama las
 funciones SQL `cta_*` con su sesión anónima.
 Qué guarda la nube: usuario inventado, respaldo cifrado en el equipo (AES-256), sus llaves cifradas, huella de la contraseña y de la

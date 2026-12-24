@@ -30,7 +30,7 @@ function brNube(){if(!NUBE.url||!NUBE.pub)return Promise.resolve();
     return niaPost(NUBE.url+"/functions/v1/borrar-datos",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},{v:1},30000)
       .then(function(x){if(x.st===200||x.st===401)return;throw new Error("nube");});});}
 function brHTML(){if(!brOn())return "";
-  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA, avisos, Amigos y tu cuenta con su respaldo). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
+  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA, avisos'+ctT(', Amigos y tu cuenta con su respaldo',' y Amigos')+'). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
     more("brq","Qué no se borra",'<p class="small muted">Tus otros equipos (usa este botón en cada uno) y, si conectaste la sincronización, tu copia cifrada en tu cuenta de GitHub: bórrala en gist.github.com. Lo que ya revisó la IA no se guarda en la nube.</p>');
   if(BR.err)o+='<p class="small" role="status">'+esc(BR.err)+'</p>';
   var ct=!!ctGet();if(ct&&BR.paso===0)o+='<p class="small"><b>¿Cambiaste de celular?</b> En el viejo usa «Borrar solo este equipo»: tu cuenta y tu respaldo se quedan.</p>';
