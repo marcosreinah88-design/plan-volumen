@@ -25,6 +25,11 @@ assert NUBE_URL=='' or re.fullmatch(r'https://[a-z0-9]+\.supabase\.co',NUBE_URL)
 NUBE_TS=_nube.group(3)
 assert NUBE_TS=='' or (NUBE_URL and re.fullmatch(r'[0-9]x[0-9A-Za-z_-]{20,}',NUBE_TS)), 'NUBE.ts debe ser la Site key de Turnstile'
 TS_HOST=' https://challenges.cloudflare.com' if NUBE_TS else ''
+# cuenta: con Client ID de Google o Microsoft (CTA_ID en src/legal.js) se puede hablar con el Drive o el OneDrive de la persona
+_cid=re.search(r'var CTA_ID=\{google:"([^"]*)",azure:"([^"]*)"\}',open(base+'src/legal.js',encoding='utf-8').read())
+assert _cid, 'src/legal.js sin CTA_ID'
+assert re.fullmatch(r'([0-9]+-[0-9a-z]+\.apps\.googleusercontent\.com)?',_cid.group(1)) and re.fullmatch(r'([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})?',_cid.group(2)), 'CTA_ID: solo el Client ID, nunca un secreto'
+NB_HOST=(' https://www.googleapis.com' if _cid.group(1) else '')+(' https://login.microsoftonline.com https://graph.microsoft.com' if _cid.group(2) else '')
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 data=json.load(open(base+'src/data.json',encoding='utf-8'))
@@ -134,7 +139,7 @@ hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
     hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()+"'")
 csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org"+(" "+NUBE_URL if NUBE_URL else "")+"; "
+     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org"+(" "+NUBE_URL if NUBE_URL else "")+NB_HOST+"; "
      "manifest-src 'self'; worker-src 'self'; frame-src 'self'"+TS_HOST+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)

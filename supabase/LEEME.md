@@ -60,11 +60,34 @@ Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 
 ## Cuentas con respaldo (24 dic 2026)
 **Están apagadas** hasta que se corra este SQL. Orden para prenderlas: 1) correr el SQL, 2) en `src/legal.js` poner `CTA_ON=true`,
 `LEGAL_V` nueva y `LEGAL_F` con la fecha, 3) `python3 build.py` y PR.
-Una sola vez: SQL Editor → correr `sql/cuentas.sql`. No hay función nueva que desplegar ni proveedor que prender: la app llama las
-funciones SQL `cta_*` con su sesión anónima.
-Qué guarda la nube: usuario inventado, respaldo cifrado en el equipo (AES-256), sus llaves cifradas, huella de la contraseña y de la
-clave de recuperación, constancia del consentimiento y última vez de uso. Nadie puede abrir el respaldo sin la contraseña o la clave.
-**No se puede restablecer una contraseña desde aquí**: si alguien pierde las dos, lo único posible es borrar su cuenta
+Una sola vez: SQL Editor → correr `sql/cuentas.sql`. Con eso ya sirven Face ID o huella y usuario + contraseña. No hay función nueva.
+Qué guarda la nube: usuario (inventado o al azar), respaldo cifrado en el equipo (AES-256), sus llaves, huellas para comprobar cada forma
+de entrar, constancia del consentimiento y última vez de uso. Nadie más puede abrir el
+respaldo, tampoco quien administra la base. Google y Microsoft no pasan por Supabase: el secreto con el que se entra vive en el Drive o el
+OneDrive de cada persona, y no nos llega su correo, su nombre ni su foto. No hay que prender nada en Authentication → Providers.
+**Conviene prender Google junto con las cuentas:** es lo que deja entrar a quien cambia de iPhone a Android.
+
+### Google (gratis, sin tarjeta)
+1. [Google Cloud](https://console.cloud.google.com): proyecto nuevo → APIs & Services → Library → **Google Drive API** → Enable.
+2. [Google Auth Platform](https://console.cloud.google.com/auth): nombre de la app «Plan de Volumen» y correo de contacto. Audience: External,
+   y luego **Publish app**. Data Access: agregar solo `https://www.googleapis.com/auth/drive.appdata` (Google lo clasifica como no sensible).
+3. Clients → Create client → Web application. Authorized redirect URIs: `https://marcosreinah88-design.github.io/plan-volumen/` (igual, con la
+   diagonal final). El Client **secret** no se usa: no copiarlo a ningún lado.
+4. El Client ID (termina en `.apps.googleusercontent.com`; es público) va en `CTA_ID.google` de `src/legal.js`, con `LEGAL_V` y `LEGAL_F`
+   nuevas, build y PR.
+
+### Microsoft (opcional; no cobra, pero pide tarjeta)
+Registrar la app pide un directorio de Microsoft Entra. Con cuenta personal eso es abrir una cuenta de Azure, que pide tarjeta para
+comprobar identidad y puede apartar 1 dólar por un rato. No pasar a "pago por uso".
+1. [Entra → App registrations](https://entra.microsoft.com) → New registration, nombre «Plan de Volumen». Cuentas: solo personales de Microsoft.
+   Redirect URI: tipo **Single-page application (SPA)**, `https://marcosreinah88-design.github.io/plan-volumen/`. Sin client secret.
+2. API permissions → Microsoft Graph → Delegated → `Files.ReadWrite.AppFolder`.
+3. El Application (client) ID va en `CTA_ID.azure` de `src/legal.js`, igual que con Google.
+
+**No borrar ese proyecto de Google ni ese registro de Microsoft, ni cambiar su Client ID:** la carpeta de cada persona está ligada a él, y quien
+entra así perdería esa forma de entrar.
+
+**No se puede restablecer una contraseña desde aquí**: si alguien pierde todas sus formas de entrar, lo único posible es borrar su cuenta
 (`delete from public.cta_cuenta where usuario = '...';`).
 Espacio: máximo 3 MB por respaldo y no se crean cuentas nuevas si la tabla pasa de 300 MB. El plan Free no trae copias de seguridad:
 si se pierde la base, cada equipo conserva sus registros y los vuelve a subir al crear otra cuenta.
