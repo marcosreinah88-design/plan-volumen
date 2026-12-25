@@ -1793,7 +1793,7 @@ Qué avisos quieres ¦ Which notifications you want ¦ Quali notifiche vuoi ¦ W
 Vale para todos tus equipos. ¦ Applies to all your devices. ¦ Vale per tutti i tuoi dispositivi. ¦ Gilt für alle deine Geräte. ¦ Valable pour tous tes appareils.
 Tus datos ¦ Your data ¦ I tuoi dati ¦ Deine Daten ¦ Tes données
 Sincronización ¦ Sync ¦ Sincronizzazione ¦ Synchronisierung ¦ Synchronisation
-Conectada ¦ Connected ¦ Collegata ¦ Verbunden ¦ Connectée
+Conectada ¦ Connected ¦ Collegata ¦ Verbunden ¦ Connexion active
 Apagada ¦ Off ¦ Spenta ¦ Aus ¦ Désactivée
 Acerca ¦ About ¦ Informazioni ¦ Über ¦ À propos
 IA para la Tanita ¦ AI for the Tanita ¦ IA per la Tanita ¦ KI für die Tanita ¦ IA pour la Tanita

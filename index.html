@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-eAQNAS7boXmzB5kNNdYuVBkOH/GSpSvAti+0zOQYJo8=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ibGezJ0EedraM4Dell03Fv4RBgesvFYe4aow9gWHuZM=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:59d5825f57-->
+<!--pv-app--><!--pv-v:4195580b92-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3255,7 +3255,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
    - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
    - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
    ===== */
-var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"a250d8832b","it":"19c8a44c68","de":"d96f2c7d39","fr":"28aa3d4a89"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"8c928bc5e9","it":"4456880917","de":"b179dc1ec3","fr":"7dc321dfcc"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
 var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
   it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
   de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
@@ -3344,14 +3344,15 @@ function lgMotor(id,dic){
     /* por partes. Un texto largo se traduce completo o se queda en español: nunca una frase a medias */
     for(i=0;i<SEP.length;i++){var q=(i===1?c.replace(/\b(n[úu]m|art)\. /g,"$1.\u0002"):c).split(SEP[i]);if(q.length<3)continue;if(i===1)q=q.map(function(x){return x.replace(/\u0002/g," ");});var hubo=false,falta=false;
       for(k=0;k<q.length;k+=2){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(q[k]))continue;var u=lgT(q[k],h+1,true);if(u!=null){hubo=true;q[k]=u;}else{falta=true;if(c.length>45)break;}}
-      if(hubo&&(!falta||c.length<=45))return q.join("");}
+      if(hubo&&(!falta||c.length<=45)){if(id==="fr"&&i===3)for(k=1;k<q.length;k+=2)q[k]=" "+q[k];return q.join("");}}
     /* "A y B": en el " y " donde las dos partes se entienden */
     for(i=c.indexOf(" y ");i>0;i=c.indexOf(" y ",i+1)){var ya1=lgT(c.slice(0,i),h+1,true),yb=ya1!=null?lgT(c.slice(i+3),h+1,true):null;if(yb!=null)return ya1+" "+LG_CJ[id][0]+" "+yb;}
     return null;}
   function lgT(s,h,nul){var p=lgParte(s),c=centro(p[1],h||0);if(c==null)return nul?null:s;
     if(!p[1])return s;if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
+    if(id==="fr")p[2]=p[2].replace(/^[:;]/," $&");
     return p[0]+c+p[2];}
-  return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$/.exec(s);if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
+  return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$|^()(o)()$/.exec(s);if(cj&&cj[5])return LG_CJ[id][1];if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
     if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(s))return /\d[.,]\d/.test(s)?numero(s):s;
     var r=C.get(s);if(r!==undefined)return r;var a=/^\s*/.exec(s)[0],z=/\s*$/.exec(s.slice(a.length))[0],m=lgLimpia(s.slice(a.length,z?-z.length:undefined));
     r=lgT(m,0,true);M.clear();if(r==null){r=numero(s);if(T_FALTA)T_FALTA(m);}else r=a+numero(r)+z;
@@ -8327,7 +8328,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.25-95d401";
+var APPV="2026.12.25-19a540";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -13819,7 +13820,7 @@ function rtSube(){if(RT.busy)return Promise.resolve();var hoy=iso(TODAY),p=Promi
 function rtPinta(){if(typeof amgEnVista==="function"&&amgEnVista()&&AMG.tab==="retos"&&AMG.yo)amgPinta();else if(typeof amgDot==="function")amgDot();}
 /* ---------- pintar ---------- */
 function rtFecha(s,n){var d=addD(fromIso(s),n||0);return d.getDate()+" "+MES3[d.getMonth()];}
-function rtNoms(L){L=L.map(function(p){return esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];}
+function rtNoms(L){var y=typeof LG_CJ!=="undefined"&&LG_CJ[LG]?LG_CJ[LG][0]:"y";L=L.map(function(p){return p.nombre==="tú"&&typeof LT==="function"?LT("tú"):esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" "+y+" "+L[L.length-1];}
 function rtBarras(r,p,F){var h="";for(var i=0;i<r.sem;i++){var a=p.av[i],st=!a?"":!a[1]?" des":a[0]>=a[1]?" ok":"",pc=a&&a[1]?a[0]/a[1]*100:0;
     h+='<i class="'+(F.k==="on"&&F.i===i?'cur':'')+st+'"><b style="width:'+pc.toFixed(0)+'%"></b></i>';}
   return '<span class="rtb" aria-hidden="true">'+h+'</span>';}

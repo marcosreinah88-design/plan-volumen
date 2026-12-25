@@ -52,7 +52,7 @@ function rtSube(){if(RT.busy)return Promise.resolve();var hoy=iso(TODAY),p=Promi
 function rtPinta(){if(typeof amgEnVista==="function"&&amgEnVista()&&AMG.tab==="retos"&&AMG.yo)amgPinta();else if(typeof amgDot==="function")amgDot();}
 /* ---------- pintar ---------- */
 function rtFecha(s,n){var d=addD(fromIso(s),n||0);return d.getDate()+" "+MES3[d.getMonth()];}
-function rtNoms(L){L=L.map(function(p){return esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];}
+function rtNoms(L){var y=typeof LG_CJ!=="undefined"&&LG_CJ[LG]?LG_CJ[LG][0]:"y";L=L.map(function(p){return p.nombre==="tú"&&typeof LT==="function"?LT("tú"):esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" "+y+" "+L[L.length-1];}
 function rtBarras(r,p,F){var h="";for(var i=0;i<r.sem;i++){var a=p.av[i],st=!a?"":!a[1]?" des":a[0]>=a[1]?" ok":"",pc=a&&a[1]?a[0]/a[1]*100:0;
     h+='<i class="'+(F.k==="on"&&F.i===i?'cur':'')+st+'"><b style="width:'+pc.toFixed(0)+'%"></b></i>';}
   return '<span class="rtb" aria-hidden="true">'+h+'</span>';}

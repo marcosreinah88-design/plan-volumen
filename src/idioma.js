@@ -98,14 +98,15 @@ function lgMotor(id,dic){
     /* por partes. Un texto largo se traduce completo o se queda en español: nunca una frase a medias */
     for(i=0;i<SEP.length;i++){var q=(i===1?c.replace(/\b(n[úu]m|art)\. /g,"$1.\u0002"):c).split(SEP[i]);if(q.length<3)continue;if(i===1)q=q.map(function(x){return x.replace(/\u0002/g," ");});var hubo=false,falta=false;
       for(k=0;k<q.length;k+=2){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(q[k]))continue;var u=lgT(q[k],h+1,true);if(u!=null){hubo=true;q[k]=u;}else{falta=true;if(c.length>45)break;}}
-      if(hubo&&(!falta||c.length<=45))return q.join("");}
+      if(hubo&&(!falta||c.length<=45)){if(id==="fr"&&i===3)for(k=1;k<q.length;k+=2)q[k]=" "+q[k];return q.join("");}}
     /* "A y B": en el " y " donde las dos partes se entienden */
     for(i=c.indexOf(" y ");i>0;i=c.indexOf(" y ",i+1)){var ya1=lgT(c.slice(0,i),h+1,true),yb=ya1!=null?lgT(c.slice(i+3),h+1,true):null;if(yb!=null)return ya1+" "+LG_CJ[id][0]+" "+yb;}
     return null;}
   function lgT(s,h,nul){var p=lgParte(s),c=centro(p[1],h||0);if(c==null)return nul?null:s;
     if(!p[1])return s;if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
+    if(id==="fr")p[2]=p[2].replace(/^[:;]/," $&");
     return p[0]+c+p[2];}
-  return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$/.exec(s);if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
+  return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$|^()(o)()$/.exec(s);if(cj&&cj[5])return LG_CJ[id][1];if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
     if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(s))return /\d[.,]\d/.test(s)?numero(s):s;
     var r=C.get(s);if(r!==undefined)return r;var a=/^\s*/.exec(s)[0],z=/\s*$/.exec(s.slice(a.length))[0],m=lgLimpia(s.slice(a.length,z?-z.length:undefined));
     r=lgT(m,0,true);M.clear();if(r==null){r=numero(s);if(T_FALTA)T_FALTA(m);}else r=a+numero(r)+z;
