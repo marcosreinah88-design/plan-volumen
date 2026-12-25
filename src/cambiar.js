@@ -84,7 +84,7 @@ function swCands(e,k){var src=swSrc(e);if(!src||!src.m||!src.m.length)return [];
 /* todos los ejercicios, en grupos: [título, lista]. g = músculo elegido ("" todos), q = búsqueda (busca en todos). Recomendados aparte (skip) */
 function swTodosL(e,g,q,skip){var src=swSrc(e),M=src?swMus(src):[],G=armGr(),w=swNorm(q).trim().split(/\s+/).filter(Boolean),ids={};(skip||[]).forEach(function(x){ids[x.id]=1;});
   function de(x,L){return x.m.some(function(m){return L.indexOf(m)>=0;});}
-  if(w.length)return [["",EJX.filter(function(x){var n=swNorm(x.n);return w.every(function(p){return n.indexOf(p)>=0;});})]];
+  if(w.length)return [["",EJX.filter(function(x){var n=swNorm(LB(x.n));return w.every(function(p){return n.indexOf(p)>=0;});})]];
   if(g)return [["",EJX.filter(function(x){return de(x,G[g]||[]);})]];
   var out=[],pri=M.length?EJX.filter(function(x){return de(x,M);}):[];pri.forEach(function(x){if(!ids[x.id])ids[x.id]=2;});
   var r=pri.filter(function(x){return ids[x.id]===2;});if(r.length)out.push(["Más de "+swGn(src),r]);

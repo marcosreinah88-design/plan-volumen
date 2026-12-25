@@ -36,7 +36,7 @@ function avnBorraTextos(){return new Promise(function(ok){try{var r=indexedDB.de
 /* ---- lista de avisos: los de avBuild() (lo que el usuario dejó encendido) + el de prueba ---- */
 function avnLista(){var A=avBuild().items.slice(0,190),now=Date.now(),t=+avnLs("test")||0;
   if(t>now&&t-now<15*60000)A.push({at:t,tag:"prueba-"+t,t:"Aviso de prueba",b:"Si ves esto, tus avisos ya llegan a este celular."});
-  return Promise.all(A.map(function(x){return avnK(x.tag).then(function(k){return {k:k,at:Math.round(x.at),t:x.t,b:x.b,g:x.tag};});}));}
+  return Promise.all(A.map(function(x){return avnK(x.tag).then(function(k){return {k:k,at:Math.round(x.at),t:LT(x.t),b:LT(x.b),g:x.tag};});}));}
 /* ---- nube ---- */
 function avnRpc(fn,body,tok,keep){return fetch(NUBE.url+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,credentials:"omit",referrerPolicy:"no-referrer",
   headers:{"apikey":NUBE.pub,"authorization":"Bearer "+tok,"content-type":"application/json"},body:JSON.stringify(body)});}
@@ -56,10 +56,10 @@ function avnSoon(){if(!avnOn())return;clearTimeout(AVN.timer);AVN.timer=setTimeo
 /* ---- fin del descanso ---- */
 var AVN_DESC={t:"Se acabó el descanso",b:"A la siguiente serie"};
 function avnDescanso(si){if(!si||!TM.end||!avCatOn("descanso"))return null;var left=TM.end-Date.now();if(left<8000)return null;
-  return {k:avnDk(),at:Math.round(TM.end),t:AVN_DESC.t,b:AVN_DESC.b,g:"descanso"};}
+  return {k:avnDk(),at:Math.round(TM.end),t:LT(AVN_DESC.t),b:LT(AVN_DESC.b),g:"descanso"};}
 /* al empezar un descanso: deja listo el texto y la sesión, para que al salir de la app baste una sola petición */
 function avnRest(label){if(!avnOn()||!avCatOn("descanso"))return;label=String(label||"").slice(0,120);AVN_DESC.b=!label?"A la siguiente serie":/^Sigue:/.test(label)?label:"Siguiente serie: "+label;
-  avnTextos([{k:avnDk(),at:Date.now(),t:AVN_DESC.t,b:AVN_DESC.b,g:"descanso"}]).catch(function(){});
+  avnTextos([{k:avnDk(),at:Date.now(),t:LT(AVN_DESC.t),b:LT(AVN_DESC.b),g:"descanso"}]).catch(function(){});
   var s=niaSes();if(!s||s.e-15*60000<Date.now())niaToken(false).catch(function(){});
   if(!AVN.items)avnLista().then(function(L){AVN.items=L;}).catch(function(){});}
 function avnSalir(){if(!avnOn()||!AVN.items)return;var R=avnDescanso(true);if(!R)return;

@@ -64,7 +64,7 @@ function gpsMts(g){return g.tr.reduce(function(a,x){return a+x[2];},0);}
 function gpsNatB(g){var p=g.P[g.i];return '<button type="button" class="btn pri gpsgo" data-gps="sig">'+(p.k==="des"?'Empezar ya':p.u==="m"?'Ya llegué':'Siguiente')+'</button>'+(p.rt>1&&p.r<p.rt?'<button type="button" class="btn ghost" data-gps="serie">Ya hice toda la serie</button>':'');}
 /* voz del teléfono: solo con sonidos prendidos; se apaga en la misma pantalla */
 function gpsVozOn(){try{return typeof speechSynthesis!=="undefined"&&localStorage.getItem("pvmui:voz")!=="0"&&(typeof sndLvl!=="function"||!!sndLvl());}catch(e){return false;}}
-function gpsVoz(t){if(!gpsVozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-MX";speechSynthesis.speak(u);}catch(e){}}
+function gpsVoz(t){if(!gpsVozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(LT(t));u.lang=lgLoc();speechSynthesis.speak(u);}catch(e){}}
 function gpsGuiaHTML(st){var g=st.g,T=serTipos(st.k),p=g.P[g.i],ag=st.k==="nat";
   if(!p)return '<div class="sergu sn1"><b class="sergn">Sesión completa</b><p class="small">Toca «Terminar y guardar». Si sigues, el tiempo también cuenta.</p></div>';
   var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];if(nx&&nx.k==="des"&&serEq(st.k)&&g.P[g.i+2])nx=g.P[g.i+2];

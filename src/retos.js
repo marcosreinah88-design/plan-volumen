@@ -52,19 +52,19 @@ function rtSube(){if(RT.busy)return Promise.resolve();var hoy=iso(TODAY),p=Promi
 function rtPinta(){if(typeof amgEnVista==="function"&&amgEnVista()&&AMG.tab==="retos"&&AMG.yo)amgPinta();else if(typeof amgDot==="function")amgDot();}
 /* ---------- pintar ---------- */
 function rtFecha(s,n){var d=addD(fromIso(s),n||0);return d.getDate()+" "+MES3[d.getMonth()];}
-function rtNoms(L){L=L.map(function(p){return esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];}
+function rtNoms(L){var y=typeof LG_CJ!=="undefined"&&LG_CJ[LG]?LG_CJ[LG][0]:"y";L=L.map(function(p){return p.nombre==="tú"&&typeof LT==="function"?LT("tú"):esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" "+y+" "+L[L.length-1];}
 function rtBarras(r,p,F){var h="";for(var i=0;i<r.sem;i++){var a=p.av[i],st=!a?"":!a[1]?" des":a[0]>=a[1]?" ok":"",pc=a&&a[1]?a[0]/a[1]*100:0;
     h+='<i class="'+(F.k==="on"&&F.i===i?'cur':'')+st+'"><b style="width:'+pc.toFixed(0)+'%"></b></i>';}
   return '<span class="rtb" aria-hidden="true">'+h+'</span>';}
 function rtFila(r,p,F,l){var s=rtSuma(p.av),a=F.k==="on"?p.av[F.i]:null,ganadas=p.av.filter(function(x){return x[1]&&x[0]>=x[1];}).length,
     tx=!p.ok?'Todavía no contesta':F.k==="pre"?'Listo para empezar':F.k==="fin"?ganadas+(ganadas===1?' semana completa':' semanas completas')+' de '+r.sem:!a?'Sin datos de esta semana todavía':!a[1]?'Sin entrenos planeados esta semana':a[0]>=a[1]?'Esta semana: completa':'Esta semana: '+a[0]+' de '+a[1];
   return '<li class="rtf'+(p.yo?' yo':'')+(p.ok?'':' pend')+'">'+(l?'<span class="rtl" aria-label="Lugar '+l+'">'+l+'</span>':'')+amgAv(p.nombre,p.color)+
-    '<div><b>'+(p.yo?'Tú':esc(p.nombre))+'</b><small>'+tx+'</small>'+(p.ok&&F.k!=="pre"?rtBarras(r,p,F):'')+'</div>'+
+    '<div>'+(p.yo?'<b>Tú':'<b translate="no">'+esc(p.nombre))+'</b><small>'+tx+'</small>'+(p.ok&&F.k!=="pre"?rtBarras(r,p,F):'')+'</div>'+
     (p.ok&&F.k!=="pre"&&s[1]?'<em>'+(r.tipo==="co"?Math.round(s[0]/s[1]*100)+'<small> %</small>':s[0]+'<small> de '+s[1]+'</small>')+'</em>':'')+'</li>';}
 function rtCard(r){var F=rtFase(r,iso(TODAY)),co=r.tipo==="co",ok=r.gente.filter(function(p){return p.ok;}),pend=r.gente.filter(function(p){return !p.ok;}),P=rtLugares(r.gente),h='<article class="card rt">';
   h+='<header><h3>'+RT_T[r.tipo]+', '+r.sem+' semanas</h3><small>'+(F.k==="pre"?'Empieza el lunes '+rtFecha(r.ini):F.k==="fin"?'Terminó el '+rtFecha(r.ini,r.sem*7-1):'Semana '+(F.i+1)+' de '+r.sem+' · termina el '+rtFecha(r.ini,r.sem*7-1))+'</small></header>';
   if(F.k!=="pre"&&ok.length>1){
-    if(co){if(F.k==="fin"){var g=P.filter(function(x){return x.l===1;}).map(function(x){return x.p;});if(g.length)h+='<p class="rtw">'+cmI("trofeo")+'<b>'+(g.length>1?'Empate en primer lugar: '+rtNoms(g.map(function(p){return p.yo?{nombre:"tú"}:p;})):g[0].yo?'Ganaste el reto':'Ganó '+esc(g[0].nombre))+'</b></p>';}}
+    if(co){if(F.k==="fin"){var g=P.filter(function(x){return x.l===1;}).map(function(x){return x.p;});if(g.length)h+='<p class="rtw">'+cmI("trofeo")+'<b>'+(g.length>1?'Empate en primer lugar: '+rtNoms(g.map(function(p){return p.yo?{nombre:"tú"}:p;})):g[0].yo?'Ganaste el reto':'Ganó <span translate="no">'+esc(g[0].nombre)+'</span>')+'</b></p>';}}
     else{var t=ok.reduce(function(a,p){var s=rtSuma(p.av);return [a[0]+s[0],a[1]+s[1]];},[0,0]);
       if(t[1])h+='<div class="rteq"><b>'+t[0]+'<small> de '+t[1]+' entrenos '+(F.k==="fin"?'entre todos':'hasta esta semana')+'</small></b><span class="rtt" aria-hidden="true"><i style="width:'+(t[0]/t[1]*100).toFixed(0)+'%"></i></span></div>';}}
   h+='<ul class="rtg">'+(co&&F.k!=="pre"?P.map(function(x){return rtFila(r,x.p,F,x.l);}):ok.map(function(p){return rtFila(r,p,F,0);})).join("")+(F.k==="fin"?'':pend.map(function(p){return rtFila(r,p,F,0);}).join(""))+'</ul>';
@@ -91,7 +91,7 @@ function rtNuevo(){RT.n={q:{},tipo:"eq",sem:4,ini:((TODAY.getDay()+6)%7)<2?0:1};
 function rtNPinta(){var N=RT.n;if(!N)return;var L=AMG.amigos.filter(function(a){return a.estado==="ok";}),n=Object.keys(N.q).length,m0=mondayOf(TODAY);
   function seg(k,O,lab){return '<div class="amgf"><span>'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+O.map(function(o){return '<button type="button" data-rto="'+k+':'+o[0]+'" aria-pressed="'+(String(N[k])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</div></div>';}
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Nuevo reto</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg rtn">'+
-    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color)+'<span><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
+    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color)+'<span translate="no"><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
     seg("tipo",[["eq","En equipo"],["co","Competencia"]],"Tipo de reto")+'<p class="small muted">'+(N.tipo==="eq"?'Suman los entrenos de todos. No hay lugares.':'Gana quien cumpla más de su propia meta de días.')+'</p>'+
     seg("sem",[[2,"2 semanas"],[4,"4 semanas"],[6,"6 semanas"]],"Duración")+
     seg("ini",[[0,"Esta semana"],[1,"Lunes "+rtFecha(iso(m0),7)]],"Empieza")+(N.ini===0?'<p class="small muted">Cuenta lo que ya entrenaste desde el lunes '+rtFecha(iso(m0))+'.</p>':'')+

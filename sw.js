@@ -1,5 +1,5 @@
-/* versión 9dc400955b: cada build cambia este número y el teléfono baja la app nueva */
-var V="9dc400955b",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión 4195580b92: cada build cambia este número y el teléfono baja la app nueva */
+var V="4195580b92",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
 var IMGC="pvimg",IMGV="5412302432";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
@@ -43,7 +43,9 @@ function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\.webp\\?v="+IMGV+
   return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}));});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}).then(function(){return bajaLang(e.data.lang);}));});
+/* idioma: el diccionario que usa la página, para tenerlo sin internet desde la primera vez */
+function bajaLang(f){return typeof f==="string"&&/^ex\/lang-[a-z]{2}\.json\?v=[0-9a-f]{10}$/.test(f)?modelo(new Request(new URL(f,location.href).href)).catch(function(){}):null;}
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
 function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
@@ -64,7 +66,7 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
     if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
-    if(/\/ex\/(cuerpo|modelos)\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
+    if(/\/ex\/(cuerpo|modelos|lang-[a-z]{2})\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
     e.respondWith(/\/ex\/[^\/]+\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular

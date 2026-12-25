@@ -92,7 +92,7 @@ function jtElegir(){var was=$("lb").hidden;if(was)lbFrom=document.activeElement;
 function jtElegirPinta(){var b=$("lbbox");if($("lb").hidden&&JT.lista)return;var L=JT.lista,G=WG()[wsel];
   b.innerHTML='<div class="h"><h3 id="lbt">¿Con quién entrenas hoy?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="jtsh">'+
     (L==null?'<p class="small muted">Cargando tus amigos…</p>':!L.length?'<p class="small muted">'+(JT.err?esc(JT.err):'Todavía no tienes amigos en Amigos. Agrégalos por su @usuario.')+'</p>'+(JT.err?'':'<button type="button" class="btn ghost" data-amg="abrir">Ir a Amigos</button>'):
-      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color)+'<div><b>'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
+      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color)+'<div><b translate="no">'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
     '<p class="small muted">Le llega en su app: '+esc(G?G.t:"tu rutina")+', '+(G?G.ex.length:0)+' ejercicios. Cada quien anota sus pesos.</p></div>';}
 function jtInvitar(id){var rut=jtRutina();if(!rut||JT.busy)return;JT.busy="inv";jtElegirPinta();
   amgRpc("amg_j_invitar",{p_otro:id,p_rut:rut}).then(function(j){var S=jtTomar(j);JT.busy="";if(!S)return;JT.k=wsel;amgLSet("jt",{id:S.id,k:wsel,mia:1,d:iso(TODAY)});
@@ -131,7 +131,7 @@ function jtBarHTML(S){var T=jtTot(),cy=jtCnt(S.yo),cs=jtCnt(S.su),y=amgYoLocal()
     '<div class="jtt"><b>Tú '+cy+' · '+esc(S.nombre)+' '+cs+' <span>de '+T+'</span></b><span aria-live="polite">'+st+'</span></div>'+
     '<div class="jtend"><span class="jtl"><i></i>En vivo</span>'+(JT.conf==="salir"?'<button type="button" class="lnk" data-jt="salir">Sí, salir</button>':'<button type="button" class="lnk" data-jt="salirq">Salir</button>')+'</div></div>';}
 function jtFinHTML(S){var y=amgYoLocal()||{nombre:"Tú",color:0},pub=amgLS("pub",{})[iso(TODAY)];
-  function col(n,c,E,yo){return '<div class="jtcol">'+jtAv(n,c)+'<b>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
+  function col(n,c,E,yo){return '<div class="jtcol">'+jtAv(n,c)+'<b'+(yo?'':' translate="no"')+'>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
   return '<div class="card jtfin"><h3>Terminaron juntos</h3><div class="jtcols">'+col(y.nombre,y.color,S.yo,1)+col(S.nombre,S.color,S.su,0)+'</div>'+
     '<div class="gbtns">'+(pub?'':'<button class="btn pri" type="button" data-jt="pub">Publicar juntos</button>')+'<button class="btn ghost" type="button" data-jt="listo">Listo</button></div>'+
     (pub?'<p class="small muted">Ya publicaste el entreno de hoy.</p>':'<p class="small muted">La publicación dice "entrenó con @'+esc(S.alias)+'". Solo la ven tus amigos.</p>')+'</div>';}
@@ -148,7 +148,7 @@ function jtEntreno(){var el=$("jtbar");if(!el)return;var h="",S=jtActiva(),today
       else{var a2=S.su&&S.su.s[j]?S.su.s[j]:[],n=jtNs(j),dn=a2.filter(function(z){return z!==0;}),lw=dn[dn.length-1],dots="";
         for(var q=0;q<n;q++)dots+='<i class="'+(a2[q]?'on':'')+'"></i>';
         r.className="jtx";r.style.setProperty("--c",AMG_COL[S.color]);
-        r.innerHTML=jtAv(S.nombre,S.color)+'<span class="who">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
+        r.innerHTML=jtAv(S.nombre,S.color)+'<span class="who" translate="no">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
       a.appendChild(r);});}
   else if(!S&&wsel===todayK&&!(dayDoc(TODAY).fin===1)&&WG()[wsel]&&WG()[wsel].ex.length&&wsel!=="sup")
     h='<div class="card jtmini jtinv"><div class="jtrow"><span class="jtico">'+ic("users")+'</span><div><b>Entrena con un amigo</b><span class="small muted">Hacen esta rutina y cada uno ve cómo va el otro.</span></div><button class="btn ghost sm" type="button" data-jt="elegir">Invitar</button></div></div>';

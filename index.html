@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-Bthbe0oCrS9l8HIWpnnS59bpe+mN9AEktOe9wGktzQs=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ibGezJ0EedraM4Dell03Fv4RBgesvFYe4aow9gWHuZM=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:9dc400955b-->
+<!--pv-app--><!--pv-v:4195580b92-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3070,6 +3070,11 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .prin i{position:absolute;right:12px;top:0;height:44px;display:flex;align-items:center;font-style:normal;font-size:.86rem;color:var(--muted);pointer-events:none}
 .prt{margin:0;font-size:1rem;background:var(--food-soft);border-radius:12px;padding:10px 12px}
 .prt small{display:block;color:var(--warn);font-size:.84rem;margin-top:2px}
+/* idioma (src/idioma.js) */
+.lgs{display:flex;flex-wrap:wrap;gap:8px}
+.lgs .chip{min-height:40px}
+.lgs .chip[aria-pressed="true"]{border-color:var(--acc);color:var(--fg);box-shadow:inset 0 0 0 1px var(--acc)}
+.bvhero .lgs{justify-content:center;gap:5px;margin:2px 0 6px}.bvhero .lgs .chip{padding:7px 9px;font-size:.8rem}
 
 /* cuenta con respaldo (cuenta.js, 24 dic 2026) */
 #ctcard p{margin:0}
@@ -3112,8 +3117,8 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 
 <header class="top">
   <div class="in">
-    <button type="button" class="back topback" id="topback" data-back hidden aria-label="Regresar"><span class="bk-ch" aria-hidden="true"></span><span id="topbackt">Más</span></button>
-    <div class="brand" id="brand"><i aria-hidden="true"></i>Volumen</div>
+    <button type="button" class="back topback" id="topback" data-back hidden aria-label="Regresar"><span class="bk-ch" aria-hidden="true"></span><span id="topbackt" data-lgc="tab">Más</span></button>
+    <div class="brand" id="brand" translate="no"><i aria-hidden="true"></i>Volumen</div>
     <div class="meta">
       <button class="pill gym" id="blkpill" type="button" hidden></button>
       <button class="pill" id="syncpill" type="button" hidden title="Dónde se guardan tus registros"><span class="sync" id="syncdot"></span><span id="synctxt">Este equipo</span></button>
@@ -3163,8 +3168,8 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
   </section>
 
   <!-- COMIDA -->
-  <section class="view" id="v-comida" aria-label="Comida" hidden>
-    <div class="sec-h"><h2>Comida</h2><span class="r eyebrow" id="cmsub"></span></div>
+  <section class="view" id="v-comida" aria-label="Comida" data-lgc="tab" hidden>
+    <div class="sec-h"><h2 data-lgc="tab">Comida</h2><span class="r eyebrow" id="cmsub"></span></div>
     <div class="menus" id="menus"></div>
     <div class="seg" id="cmseg" role="group" aria-label="Sección">
       <button type="button" data-s="semana"><svg class="fi" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2v12.4a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2Z" fill="#FFFFFF" stroke="#8E9BA8" stroke-width="1"/><path d="M3.5 6.6a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2V10h-17Z" fill="#E2463A" stroke="#9E2A20" stroke-width="0.8"/><path d="M8 3v3.4M16 3v3.4" fill="none" stroke="#3A414A" stroke-width="1.6"/><circle cx="8" cy="13.6" r="0.9" fill="#AEB8C2" stroke="none"/><circle cx="12" cy="13.6" r="0.9" fill="#AEB8C2" stroke="none"/><circle cx="16" cy="13.6" r="0.9" fill="#E2463A" stroke="none"/><circle cx="8" cy="17" r="0.9" fill="#AEB8C2" stroke="none"/><circle cx="12" cy="17" r="0.9" fill="#AEB8C2" stroke="none"/></svg>Semana</button>
@@ -3227,7 +3232,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
   <div class="in" id="nav">
     <button type="button" data-v="hoy"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg>Hoy</button>
     <button type="button" data-v="entreno"><svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>Entreno</button>
-    <button type="button" data-v="comida"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8.5 7.5c0-1.5 1-2 1-3.5M12.5 7.5c0-1.5 1-2 1-3.5M16.5 7.5c0-1.5 1-2 1-3.5"/></svg>Comida</button>
+    <button type="button" data-v="comida" data-lgc="tab"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 9 0 0 1-18 0Z"/><path d="M8.5 7.5c0-1.5 1-2 1-3.5M12.5 7.5c0-1.5 1-2 1-3.5M16.5 7.5c0-1.5 1-2 1-3.5"/></svg>Comida</button>
     <button type="button" data-v="progreso"><svg viewBox="0 0 24 24"><path d="M3.5 3.5v17h17"/><path d="M7.5 15l4-4.5 3 3 5.5-6.5"/></svg>Progreso</button>
     <button type="button" data-v="amigos"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Amigos<i class="mdot" id="amgdot" hidden></i></button>
   </div>
@@ -3239,6 +3244,162 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var PD=JSON.parse(document.getElementById("pvdata").textContent);
+/* ===== idiomas (23 dic 2026, pedido por Marcos: "Crea la versión en inglés italiano aleman y francés")
+   La app se escribe y guarda SIEMPRE en español; con otro idioma, este archivo traduce lo que ya está en pantalla (textos y
+   aria-label/title/placeholder) justo antes de pintarse. Así ninguna clave, nombre de ejercicio ni registro cambia de idioma.
+   - Idioma: localStorage "pvmui:lang" (de este equipo, no se sincroniza). Sin elegir: español si ya usaba la app; en la
+     bienvenida, el del celular si es uno de los cinco.
+   - Diccionarios: ex/lang-<id>.json, armados por build.py desde src/idiomas/*.txt; se piden solo si se usan (LG_V = huella).
+   - Una clave con {} es una frase con huecos ("Te faltan {} series"). En la traducción los huecos van {} en orden o {1}, {2}…
+     Los signos de las orillas (¿ ¡ · : , .) no cuentan. Lo que no está en el diccionario se queda en español.
+   - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
+   - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
+   ===== */
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"8c928bc5e9","it":"4456880917","de":"b179dc1ec3","fr":"7dc321dfcc"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
+  it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
+  de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
+  fr:{d:["dim","lun","mar","mer","jeu","ven","sam"],D:["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"],m:["janv.","févr.","mars","avr.","mai","juin","juil.","août","sept.","oct.","nov.","déc."],M:["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"]}};
+var LG_DD=["dom","lun","mar","mié","jue","vie","sáb"],LG_DL=["domingo","lunes","martes","miércoles","jueves","viernes","sábado"],LG_MM=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"],LG_ML=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+
+var LG_CJ={en:["and","or"],it:["e","o"],de:["und","oder"],fr:["et","ou"]};
+
+/* unidades: se quedan igual */
+var LG_UN=/^[\d.,:½¼¾⅓⅔≈–\/ -]*(?:min|kg|lb|ml|km|cm|kcal|bpm|PR|RIR|RPE|IMC|GPS|km\/h|min\/km)$/;
+
+/* ---- motor (sin página: lo usan las pruebas) ---- */
+var LG_ORI=/^[\s·:,;.()«»"“”¿¡!?…–—\-›‹←→✓+×*\p{Extended_Pictographic}\u{1F3FB}-\u{1F3FF}\uFE0F\u200D]*/u,LG_ORF=/[\s…·:,;()«»"“”›‹←→✓–—\-\p{Extended_Pictographic}\uFE0F\u200D]*$/u;
+function lgLimpia(s){return String(s).replace(/[ \n\t\r]+/g," ");}
+/* parte un texto en [orilla, centro, orilla] */
+function lgParte(s){var a=LG_ORI.exec(s)[0],r=s.slice(a.length),b=LG_ORF.exec(r)[0];
+  return [a,b?r.slice(0,-b.length):r,b];}
+function lgPals(s){return s.toLowerCase().match(/[a-záéíóúüñ]{2,}/g)||[];}
+function lgMotor(id,dic){
+  var X=Object.create(null),P=Object.create(null),C=new Map(),F=LGF[id],fre=Object.create(null),L=[];
+  Object.keys(dic).forEach(function(k){var p=lgParte(lgLimpia(k)),c=p[1],v=p[0]||p[2]?lgParte(dic[k])[1]:dic[k];if(k.indexOf("{}")<0)X[c]=v;else L.push(/\.$/.test(c)&&/\.$/.test(v)?[lgParte(c.slice(0,-1))[1],lgParte(v.slice(0,-1))[1]]:[c,v]);});
+  /* la app junta y separa frases: de un texto de varias frases también se saben por separado (si en la traducción van igual) */
+  function frases(t){return t.replace(/([.!?;]) (?=[¿¡«(\wÁÉÍÓÚÑáéíóúñÄÖÜäöüÀÈÊÎÔàèêîôœÇç{≈½])/g,"$1\u0001").split("\u0001");}
+  function nh(t){return (t.match(/\{\}/g)||[]).length;}
+  var LK=Object.create(null);L.forEach(function(x){LK[x[0]]=1;});
+  Object.keys(dic).forEach(function(k){if(!/[.!?;] /.test(k)||/\{\d\}/.test(dic[k]))return;var a=frases(k),b=frases(dic[k]);if(a.length<2||a.length!==b.length)return;
+    if(a.some(function(t,i){return nh(t)!==nh(b[i]);}))return;
+    a.forEach(function(t,i){var c=lgParte(lgParte(lgLimpia(t))[1].replace(/\.$/,""))[1],v=lgParte(lgParte(b[i])[1].replace(/\.$/,""))[1];if(c.length<3||!v)return;
+      if(nh(t)){if(!LK[c]&&c.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,"").length>8){LK[c]=1;L.push([c,v]);}}else if(!(c in X)&&!(c+"." in X))X[c]=v;});});
+  /* "… (cancelación)." a media frase llega sin el ").": también se sabe así */
+  Object.keys(X).forEach(function(k){var c=k.slice(0,-2);if(/\)\.$/.test(k)&&/\)\.$/.test(X[k])&&!(c in X))X[c]=X[k].slice(0,-2);});
+  /* "Elote (granos)" también se escribe "elote" */
+  Object.keys(X).forEach(function(k){var i=k.indexOf(" ("),b=i>2?k.slice(0,i):"",j=b?X[k].indexOf(" ("):0;if(b&&k.length<70&&j>0&&!(b in X))X[b]=X[k].slice(0,j);});
+  var XM=Object.create(null);Object.keys(X).forEach(function(k){if(k.length<70)XM[k.toLowerCase()]=X[k];});
+  L.forEach(function(x){lgPals(x[0]).forEach(function(w){fre[w]=(fre[w]||0)+1;});});
+  /* cada frase con huecos se busca por su palabra más rara */
+  L.forEach(function(x){var ps=lgPals(x[0]).sort(function(a,b){return fre[a]-fre[b]||b.length-a.length;}),w=ps[0];if(!w)return;
+    var fijo=x[0].replace(/\{\}/g,"").replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,"").length;
+    var re=new RegExp("^"+x[0].split("{}").map(function(p){return p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("([^]*?)")+"$");
+    (P[w]=P[w]||[]).push({re:re,t:x[1],f:fijo});});
+  Object.keys(P).forEach(function(w){P[w].sort(function(a,b){return b.f-a.f;});});
+  function mayus(s,o){return /^[A-ZÁÉÍÓÚÑ]/.test(o)?s.charAt(0).toUpperCase()+s.slice(1):s;}
+  function exacto(c){if(c in X)return X[c];var v;
+    if(/[.!?]$/.test(c)&&(v=c.slice(0,-1))in X)return X[v]+c.slice(-1);
+    if((v=c+".")in X)return X[v].replace(/\.$/,"");
+    v=c.charAt(0).toLowerCase()+c.slice(1);if(v!==c&&v in X)return mayus(X[v],c);
+    v=c.charAt(0).toUpperCase()+c.slice(1);if(v!==c&&v in X){v=X[v];return id==="de"?v:/^[A-Z][A-Z]/.test(v)||/^I\b/.test(v)?v:v.charAt(0).toLowerCase()+v.slice(1);}
+    if(/^[A-ZÁÉÍÓÚÑ0-9 ]{3,}$/.test(c)&&/[A-Z]/.test(c)){v=c.charAt(0)+c.slice(1).toLowerCase();if(v in X)return X[v].toUpperCase();}
+    return (v=XM[c.toLowerCase()])!=null?v:null;}
+  /* fechas: "Lun 23 dic", "23 de diciembre", "lunes" */
+  function fechas(s){
+    var D="("+LG_DL.concat(LG_DD).join("|")+")",M="("+LG_ML.concat(LG_MM).join("|")+")";
+    function dia(w){var l=w.toLowerCase(),i=LG_DL.indexOf(l),r=i>=0?F.D[i]:F.d[LG_DD.indexOf(l)];return r?mayus(r,w):w;}
+    function mes(w){var l=w.toLowerCase(),i=LG_ML.indexOf(l);return mayus(i>=0?F.M[i]:F.m[LG_MM.indexOf(l)],w);}
+    function dm(n,m,a){var t=mes(m);return (id==="en"?t+" "+n:id==="de"?n+". "+t:n+" "+t)+(a?(id==="en"?", ":" ")+a:"");}
+    /* solo si TODO el texto es una fecha: "vie", "Lun 21", "el dom 15 nov", "23 de diciembre de 2026", "14–20 dic", "nov 2026" */
+    var m=new RegExp("^(?:el )?"+D+"(?:[ ,]+(\\d{1,2}))?$","i").exec(s);if(m)return dia(m[1])+(m[2]?" "+m[2]:"");
+    m=new RegExp("^(?:el )?(?:"+D+"[ ,]+)?(?:(\\d{1,2})[–-])?(\\d{1,2})(?: de)? "+M+"(?:(?: de)? (\\d{4}))?$","i").exec(s);
+    if(m)return (m[1]?dia(m[1])+(id==="en"?", ":id==="de"?", ":" "):"")+dm((m[2]?m[2]+(id==="de"?".":"")+"–":"")+m[3],m[4],m[5]);
+    m=new RegExp("^"+M+"(?: (?:de )?(\\d{4}))?$","i").exec(s);if(m)return mes(m[1])+(m[2]?" "+m[2]:"");
+    /* "30 nov–6 dic" y "Domingo 12:00 y miércoles 16:00" */
+    m=new RegExp("^(\\d{1,2}) "+M+"[–-](\\d{1,2}) "+M+"$","i").exec(s);if(m)return dm(m[1],m[2])+" – "+dm(m[3],m[4]);
+    m=new RegExp("^"+D+" (\\d{1,2}:\\d{2}) y "+D+" (\\d{1,2}:\\d{2})$","i").exec(s);if(m)return dia(m[1])+" "+m[2]+{en:" and ",it:" e ",de:" und ",fr:" et "}[id]+dia(m[3])+" "+m[4];
+    return null;}
+  function numero(s){return id==="en"?s:s.replace(/(^|[^\d.,\w])(\d{1,3}(?:,\d{3})+)(?![\d,])/g,function(_,a,n){return a+n.replace(/,/g,"\u202f");})
+    .replace(/(^|[^\d.,\w\/-])(\d+)\.(\d{1,2})(?![\d.\w])/g,"$1$2,$3");}
+  var SEP=[/( · )/,/(\. )/,/( › )/,/(; |: )/,/( \+ )/,/( \| )/,/(, )/,/( \()/,/( [\/–—] )/];
+  /* null = no se pudo */
+  /* M recuerda cada pedazo durante una traducción: sin esto, un texto largo sin traducir se probaba miles de veces y congelaba la app */
+  var M=new Map();
+  function centro(c,h){var k=h+c,v=M.get(k);if(v===undefined){v=busca(c,h);M.set(k,v);}return v;}
+  function busca(c,h){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(c))return c;
+    if(LG_UN.test(c))return c;
+    var v=fechas(c);if(v!=null)return v;v=exacto(c);if(v!=null)return v;if(h>6)return null;
+    /* el título que sigue ya puede estar traducido (se leyó de la pantalla) */
+    if((i=/^(Abrir|Cerrar) ([A-ZÁÉÍÓÚÑÀÈÊÜÖÄŒ0-9].*)$/.exec(c))&&(v=exacto(i[1]))!=null){j=lgT(i[2],h+1,true);return v+": "+(j==null?i[2]:j);}
+    var ps=lgPals(c),ya={},best=null,i,j,k;
+    for(i=0;i<ps.length;i++){if(ya[ps[i]])continue;ya[ps[i]]=1;var B=P[ps[i]];if(!B)continue;
+      for(j=0;j<B.length;j++){if(best&&B[j].f<=best.f)break;var m=B[j].re.exec(c);if(!m)continue;
+        var hs=[],mal=false;for(k=1;k<m.length;k++){var t=lgT(m[k],h+1,true);if(t==null){if(B[j].f<5&&/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(m[k])||(B[j].f<40&&m[k].split(" ").length>3)){mal=true;break;}t=m[k];}hs.push(t);}
+        if(!mal){best={f:B[j].f,t:B[j].t,h:hs};break;}}}
+    if((!best||best.f<12)&&c.indexOf(" · ")>0){var ok=true,pt=c.split(" · ").map(function(x){var y=/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(x)?lgT(x,h+1,true):x;if(y==null)ok=false;return y;});if(ok)return pt.join(" · ");}
+    if(best){var n=0;return best.t.replace(/\{(\d?)\}/g,function(_,q){return best.h[q?q-1:n++]||"";});}
+    if(/[^.]\.$/.test(c)&&(v=lgT(c.slice(0,-1),h+1,true))!=null)return v+".";
+    if((v=/^([\d.,:×x%\/–\-½¼¾⅓⅔≈<>+ ]+)(\s*)(\D[^]*)$/.exec(c))&&v[1]){var r=lgT(v[3],h+1,true);if(r!=null)return v[1]+v[2]+r;}
+    /* por partes. Un texto largo se traduce completo o se queda en español: nunca una frase a medias */
+    for(i=0;i<SEP.length;i++){var q=(i===1?c.replace(/\b(n[úu]m|art)\. /g,"$1.\u0002"):c).split(SEP[i]);if(q.length<3)continue;if(i===1)q=q.map(function(x){return x.replace(/\u0002/g," ");});var hubo=false,falta=false;
+      for(k=0;k<q.length;k+=2){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(q[k]))continue;var u=lgT(q[k],h+1,true);if(u!=null){hubo=true;q[k]=u;}else{falta=true;if(c.length>45)break;}}
+      if(hubo&&(!falta||c.length<=45)){if(id==="fr"&&i===3)for(k=1;k<q.length;k+=2)q[k]=" "+q[k];return q.join("");}}
+    /* "A y B": en el " y " donde las dos partes se entienden */
+    for(i=c.indexOf(" y ");i>0;i=c.indexOf(" y ",i+1)){var ya1=lgT(c.slice(0,i),h+1,true),yb=ya1!=null?lgT(c.slice(i+3),h+1,true):null;if(yb!=null)return ya1+" "+LG_CJ[id][0]+" "+yb;}
+    return null;}
+  function lgT(s,h,nul){var p=lgParte(s),c=centro(p[1],h||0);if(c==null)return nul?null:s;
+    if(!p[1])return s;if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
+    if(id==="fr")p[2]=p[2].replace(/^[:;]/," $&");
+    return p[0]+c+p[2];}
+  return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$|^()(o)()$/.exec(s);if(cj&&cj[5])return LG_CJ[id][1];if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
+    if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(s))return /\d[.,]\d/.test(s)?numero(s):s;
+    var r=C.get(s);if(r!==undefined)return r;var a=/^\s*/.exec(s)[0],z=/\s*$/.exec(s.slice(a.length))[0],m=lgLimpia(s.slice(a.length,z?-z.length:undefined));
+    r=lgT(m,0,true);M.clear();if(r==null){r=numero(s);if(T_FALTA)T_FALTA(m);}else r=a+numero(r)+z;
+    if(C.size>8000)C.clear();C.set(s,r);return r;};}
+var T_FALTA=null;
+
+/* ---- página ---- */
+var LG="es",LGT=null;
+function LT(s){return LGT?LGT(s):s;}
+/* para buscar: en otro idioma, el nombre traducido y también el original */
+function LB(s){return LGT?LGT(s)+" "+s:s;}
+function lgLoc(){return LG_LOC[LG]||"es-MX";}
+function lgPon(id){try{localStorage.setItem("pvmui:lang",id);}catch(e){}location.reload();}
+function lgChips(){return !LG_V.en?"":'<div class="lgs" translate="no" role="group" aria-label="Idioma / Language">'+LGS.map(function(x){return '<button type="button" class="chip" lang="'+x[0]+'" data-idi="'+x[0]+'" aria-pressed="'+(LG===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';}
+if(typeof document!=="undefined")(function(){
+  var g=null;try{g=localStorage.getItem("pvmui:lang");}catch(e){}
+  function hay(x){return LGS.some(function(l){return l[0]===x;});}
+  if(!hay(g)){g="es";
+    try{var nuevo=!localStorage.getItem("pvm:perfil")&&!localStorage.getItem("pvmui:bv");
+      for(var i=0;nuevo&&i<localStorage.length;i++)if(/^pvm:(d-|weights$|tanita$|medidas$)/.test(localStorage.key(i)||""))nuevo=false;
+      if(nuevo){var n=String(navigator.language||"es").slice(0,2).toLowerCase();if(hay(n)&&n!=="es"){g=n;localStorage.setItem("pvmui:lang",n);}}}catch(e){}}
+  document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-idi]");if(b&&b.dataset.idi!==LG)lgPon(b.dataset.idi);});
+  if(g==="es"||!LG_V[g])return;
+  LG=g;document.documentElement.lang=g;
+  var AT=["aria-label","title","placeholder","alt"],SEL=AT.map(function(a){return "["+a+"]";}).join(","),HN=new WeakMap(),HA=new WeakMap();
+  function no(el){return !el||!el.closest||!!el.closest('script,style,textarea,[translate="no"]');}
+  /* data-lgc="tab": la misma palabra se dice distinto según dónde sale (Comida = pestaña o tiempo de comida); clave "Comida@tab" */
+  function tr(s,el){var c=el&&el.getAttribute("data-lgc");return c&&/^comida$/i.test(s.trim())?LGT(s.trim()+"@"+c):LGT(s);}
+  /* nodo de texto: nodeValue es siempre texto, el navegador nunca lo lee como HTML */
+  function nodo(n){var s=n.nodeValue;if(HN.get(n)===s||!/[A-Za-z\d]/.test(s))return;var t=tr(s,n.parentElement);HN.set(n,t);if(t!==s)n.nodeValue=t;}
+  function atr(el,a){var s=el.getAttribute(a);if(!s)return;var h=HA.get(el);if(!h)HA.set(el,h={});if(h[a]===s)return;var t=tr(s,el);h[a]=t;if(t!==s)el.setAttribute(a,t);}
+  function atrs(el){AT.forEach(function(a){if(el.hasAttribute(a))atr(el,a);});}
+  function arbol(r){if(r.nodeType===3){if(!no(r.parentElement))nodo(r);return;}if(r.nodeType!==1||no(r))return;
+    var w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT,{acceptNode:function(n){return n.nodeType===1&&(/^(SCRIPT|STYLE|TEXTAREA)$/i.test(n.nodeName)||n.getAttribute("translate")==="no")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT;}}),n;
+    atrs(r);while(n=w.nextNode()){if(n.nodeType===3)nodo(n);else atrs(n);}}
+  var ob=new MutationObserver(function(L){L.forEach(function(m){
+    if(m.type==="characterData"){if(!no(m.target.parentElement))nodo(m.target);}
+    else if(m.type==="attributes"){if(!no(m.target))atr(m.target,m.attributeName);}
+    else m.addedNodes.forEach(function(n){if(n.isConnected)arbol(n);});});});
+  window.pvLgF="ex/lang-"+g+".json?v="+LG_V[g];
+  window.pvLang=fetch(window.pvLgF).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    LGT=lgMotor(g,d);arbol(document.body);document.title=LGT(document.title);
+    ob.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
+    window.dispatchEvent(new Event("pv-lang"));
+  }).catch(function(){LG="es";document.documentElement.lang="es";});})();
+if(typeof module!=="undefined")module.exports={lgMotor:lgMotor,lgParte:lgParte,lgLimpia:lgLimpia,LGS:LGS,falta:function(f){T_FALTA=f;}};
+
 /* ===== perfil (fase 1 del plan de app pública, 15 dic 2026)
    Todo lo personal vive en el perfil y no en el resto del código: horario (gym, sueño, clases, vacaciones, semestres, pausas),
    horas y notas de cada comida, metas, medicamento, lesión y textos propios de la Guía. El código solo lee PF.
@@ -8167,7 +8328,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.25-1d8528";
+var APPV="2026.12.25-19a540";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8220,6 +8381,7 @@ function renderAjustes(){
   if(grp("General")){
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Los pesos del gym van en lb; en cada ejercicio puedes pasar a kg</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
     '<div class="ajl"><span><b>Tema</b><small>«Auto» usa el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>'+
+    (LG_V.en?'<div class="ajl lga"><span><b>Idioma</b><small>Se guarda solo en este equipo</small></span>'+lgChips()+'</div>':'')+
     '<div class="ajl"><span><b>Sonidos</b><small>Al marcar series, comidas y agua. Solo en este equipo; la alarma del descanso suena aparte</small></span>'+seg("data-ajsnd",String(sndLvl()),[["0","No"],["1","Bajos"],["2","Normales"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vno=VR.i==="2000-01-01",vst=vno?"Sin fechas":VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
   if(!PF.BV)h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"En estas fechas cambia tu horario. Al terminar, tu horario normal vuelve solo.")+'</p>')+
@@ -8720,7 +8882,7 @@ function lgEl(){var d=$("lg");if(d)return d;d=document.createElement("div");d.id
   return d;}
 var lgRe={on:false,st:{t:false,p:false}};
 function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
-  d.innerHTML='<div class="bvbox lgdoc">'+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
+  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
   d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
 function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */
@@ -8731,7 +8893,7 @@ function lgPide(){var d=lgEl();lgRe.on=true;d.setAttribute("aria-label","Aviso d
 function lgRevisa(){if(typeof PF!=="undefined"&&PF.BV&&!lgVigente())lgPide();}
 /* Ajustes → Tus datos */
 function lgAjHTML(){if(!(typeof PF!=="undefined"&&PF.BV))return "";var o=lgGet();
-  return ajRow("Aviso de privacidad y términos",o?"Aceptados":"",'<p class="small muted">'+(o?'Los aceptaste el '+esc(new Date(o.t).toLocaleString("es-MX",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))+' (versión '+esc(o.v)+').':'Todavía no los aceptas en este equipo.')+
+  return ajRow("Aviso de privacidad y términos",o?"Aceptados":"",'<p class="small muted">'+(o?'Los aceptaste el '+esc(new Date(o.t).toLocaleString(lgLoc(),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))+' (versión '+esc(o.v)+').':'Todavía no los aceptas en este equipo.')+
     ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button></div>');}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
@@ -8812,10 +8974,29 @@ var GUS_SIN={
  "calabacita":"calabacita","calabaza":"calabacita","brocoli":"brocoli","espinaca":"espinaca","lechuga":"lechuga","zanahoria":"zanahoria","nopal":"nopal","chayote":"chayote","ejote":"ejote","pepino":"pepino",
  "aguacate":"aguacate","palta":"aguacate","cacahuate":"a:cacahuate","mani":"a:cacahuate","cacahuete":"a:cacahuate","nuez":"a:nueces","almendra":"a:nueces","pistache":"a:nueces","avellana":"a:nueces",
  "soya":"a:soya","soja":"a:soya","sulfito":"a:sulfitos","miel":"miel","chile":"chile-polvo","picante":"chile-polvo"};
+/* lo mismo en otro idioma (24 dic 2026): palabra → lo que se busca en GUS_SIN (varias, separadas por espacio). Se busca como inicio de
+   palabra ("nut" también vale para "nuts"); con "=" va la palabra exacta; en alemán también dentro ("Kuhmilch"). Ante la duda se marca de más:
+   la persona ve lo encontrado antes de tocar "Marcar". */
+var GUS_LG={
+ en:"chicken:pollo turkey:pavo =ham:jamon =hams:jamon beef:res steak:bistec meat:carne pork:cerdo fish:pescado tuna:atun salmon:salmon tilapia:tilapia cod:pescado seafood:marisco,pescado shellfish:marisco shrimp:camaron,marisco prawn:camaron,marisco crab:marisco lobster:marisco crustacean:marisco =egg:huevo =eggs:huevo yolk:huevo dairy:lacteo lactose:lacteo milk:lacteo cheese:queso,lacteo yogurt:yogur,lacteo yoghurt:yogur,lacteo cream:crema,lacteo =butter:mantequilla whey:lacteo casein:lacteo bean:frijol lentil:lenteja chickpea:garbanzo legume:leguminosa tofu:tofu,soya gluten:gluten wheat:gluten flour:gluten celiac:gluten coeliac:gluten barley:gluten rye:gluten bread:pan corn:maiz maize:maiz rice:arroz pasta:pasta noodle:pasta oat:avena,gluten potato:papa =sweetpotato:camote fruit:fruta banana:platano apple:manzana orange:naranja strawberr:fresa mango:mango pineapple:pina papaya:papaya melon:melon vegetable:verdura tomato:tomate onion:cebolla pepper:pimiento mushroom:hongo zucchini:calabacita courgette:calabacita squash:calabaza broccoli:brocoli spinach:espinaca lettuce:lechuga carrot:zanahoria cucumber:pepino avocado:aguacate peanut:cacahuate =nut:nuez,cacahuate =nuts:nuez,cacahuate walnut:nuez pecan:nuez cashew:nuez hazelnut:nuez pistachio:nuez almond:nuez soy:soya sulfite:sulfito sulphite:sulfito honey:miel chili:chile chilli:chile spicy:picante",
+ it:"pollo:pollo tacchin:pavo prosciutto:jamon manzo:res bistecca:bistec carne:carne maiale:cerdo pesce:pescado tonno:atun salmone:salmon merluzzo:pescado =fruttidimare:marisco crostace:marisco gamber:camaron,marisco granchi:marisco aragosta:marisco mollusch:marisco uov:huevo tuorl:huevo latticin:lacteo lattosio:lacteo latte:lacteo formaggi:queso,lacteo yogurt:yogur,lacteo panna:crema,lacteo burro:mantequilla caseina:lacteo fagiol:frijol lenticch:lenteja cec:garbanzo legum:leguminosa tofu:tofu,soya glutine:gluten grano:gluten frumento:gluten farina:gluten celiac:gluten orzo:gluten segale:gluten pane:pan mais:maiz riso:arroz pasta:pasta avena:avena,gluten patat:papa frutt:fruta banan:platano mel:manzana aranc:naranja fragol:fresa mango:mango ananas:pina papaia:papaya melon:melon verdur:verdura pomodor:tomate cipoll:cebolla peperon:pimiento fung:hongo zucchin:calabacita broccol:brocoli spinac:espinaca lattug:lechuga carot:zanahoria cetriol:pepino avocado:aguacate arachid:cacahuate nocciolin:cacahuate =noci:nuez =noce:nuez nocciol:nuez mandorl:nuez pistacch:nuez anacard:nuez fruttasecca:nuez,cacahuate soia:soya solfit:sulfito =miele:miel peperoncin:chile piccant:picante",
+ de:"hahnchen:pollo huhn:pollo huhner:pollo pute:pavo truthahn:pavo schinken:jamon rind:res steak:bistec fleisch:carne schwein:cerdo fisch:pescado lachs:salmon kabeljau:pescado meeresfr:marisco,pescado schalentier:marisco schalenfr:nuez,cacahuate krebstier:marisco krustentier:marisco garnele:camaron,marisco shrimp:camaron,marisco krabbe:marisco hummer:marisco =ei:huevo =eier:huevo eigelb:huevo eiweiss:huevo milch:lacteo laktose:lacteo kase:queso,lacteo joghurt:yogur,lacteo quark:lacteo sahne:crema,lacteo butter:mantequilla molke:lacteo bohne:frijol linse:lenteja kichererbse:garbanzo hulsenfr:leguminosa tofu:tofu,soya gluten:gluten weizen:gluten mehl:gluten zoliakie:gluten gerste:gluten roggen:gluten dinkel:gluten brot:pan mais:maiz reis:arroz nudel:pasta pasta:pasta hafer:avena,gluten kartoffel:papa obst:fruta banane:platano apfel:manzana orange:naranja erdbeer:fresa mango:mango ananas:pina papaya:papaya melone:melon gemuse:verdura tomate:tomate zwiebel:cebolla paprika:pimiento pilz:hongo champignon:hongo zucchini:calabacita brokkoli:brocoli spinat:espinaca salat:lechuga karotte:zanahoria mohre:zanahoria gurke:pepino avocado:aguacate erdnuss:cacahuate erdnusse:cacahuate nuss:nuez,cacahuate nusse:nuez,cacahuate mandel:nuez pistazie:nuez cashew:nuez soja:soya sulfit:sulfito schwefel:sulfito honig:miel chili:chile scharf:picante",
+ fr:"poulet:pollo dinde:pavo jambon:jamon boeuf:res steak:bistec bifteck:bistec viande:carne porc:cerdo poisson:pescado thon:atun saumon:salmon morue:pescado cabillaud:pescado fruitsdemer:marisco,pescado crustace:marisco crevette:camaron,marisco crabe:marisco homard:marisco oeuf:huevo jaune:huevo laitier:lacteo laitage:lacteo lactose:lacteo =lait:lacteo fromage:queso,lacteo yaourt:yogur,lacteo creme:crema,lacteo beurre:mantequilla caseine:lacteo haricot:frijol lentille:lenteja poischiche:garbanzo legumineuse:leguminosa tofu:tofu,soya gluten:gluten =ble:gluten froment:gluten farine:gluten coeliaque:gluten orge:gluten seigle:gluten =pain:pan =mais:maiz =riz:arroz pate:pasta avoine:avena,gluten pommedeterre:papa patate:papa =fruit:fruta =fruits:fruta banane:platano =pomme:manzana =pommes:manzana orange:naranja fraise:fresa mangue:mango ananas:pina papaye:papaya melon:melon =legume:verdura =legumes:verdura tomate:tomate oignon:cebolla poivron:pimiento champignon:hongo courgette:calabacita brocoli:brocoli epinard:espinaca laitue:lechuga salade:lechuga carotte:zanahoria concombre:pepino avocat:aguacate cacahuete:cacahuate cacahouete:cacahuate arachide:cacahuate =noix:nuez =fruitsacoque:nuez amande:nuez pistache:nuez noisette:nuez soja:soya sulfite:sulfito =miel:miel piment:chile epice:picante"};
+/* frases que se leen como una sola palabra */
+var GUS_LGF={en:[["sweet potato","sweetpotato"]],it:[["frutti di mare","fruttidimare"],["frutta secca","fruttasecca"],["frutta a guscio","fruttasecca"]],de:[],fr:[["fruits de mer","fruitsdemer"],["fruits a coque","fruitsacoque"],["pois chiche","poischiche"],["pommes de terre","pommedeterre"],["pomme de terre","pommedeterre"]]};
+/* lo escrito en otro idioma → claves de GUS_SIN */
+function gusLg(t,lg){var L=GUS_LG[lg];if(!L)return [];var o=[],s=gusNorm(String(t).replace(/œ/gi,"oe").replace(/ß/g,"ss"));GUS_LGF[lg].forEach(function(f){s=s.split(f[0]).join(f[1]);});
+  var W=s.split(" "),D=L.split(" ").map(function(x){var p=x.split(":"),e=p[0].charAt(0)==="=";return [e?p[0].slice(1):p[0],e,p[1].split(",")];});
+  W.forEach(function(w){var m=D.filter(function(d){return d[1]?w===d[0]:w.indexOf(d[0])===0;});
+    if(!m.length&&lg==="de")m=D.filter(function(d){return !d[1]&&d[0].length>=4&&w.indexOf(d[0])>0;});
+    /* gana la palabra más larga: "peperoncino" es chile, no pimiento */
+    var n=m.reduce(function(a,d){return Math.max(a,d[0].length);},0);
+    m.forEach(function(d){if(d[0].length===n)d[2].forEach(function(k){if(o.indexOf(k)<0)o.push(k);});});});
+  return o;}
 /* busca un texto: devuelve [{t texto, al:[claves de ALG], ids:[ids de ALIM], pl:[ids de platillos]}] con lo que encontró;
-   lo que no encontró sale con todo vacío. D = {ALIM, ALG, PLAT, platAl} (los mismos datos de la app; lo usan las pruebas). */
+   lo que no encontró sale con todo vacío. D.lg = idioma de la app (opcional). D = {ALIM, ALG, PLAT, platAl} (los mismos datos de la app; lo usan las pruebas). */
 function gusBusca(txt,D){
-  var parts=String(txt||"").split(/[,;\n\/]+|\s+y\s+|\s+o\s+/i).map(function(s){return s.trim();}).filter(function(s){return s&&gusNorm(s).length>=3;}).slice(0,12);
+  var parts=String(txt||"").split(D.lg&&D.lg!=="es"?/[,;\n\/]+|\s+(?:and|or|und|oder|et|ou|e|ed|o|y)\s+/i:/[,;\n\/]+|\s+y\s+|\s+o\s+/i).map(function(s){return s.trim();}).filter(function(s){return s&&gusNorm(s).length>=(D.lg==="de"?2:3);}).slice(0,12);
   var IT=GUS_IT,out=[];
   parts.forEach(function(t){
     var q=gusPal(t).replace(/^(alergia|alergico|alergica|intolerancia|intolerante|no me gusta|no como|me gusta|sin) (a |al |de |la |el |los |las )?/,"").trim(),
@@ -8826,6 +9007,7 @@ function gusBusca(txt,D){
       if(x.indexOf("a:")===0)addAl(x.slice(2));
       else if(x.indexOf("g:")===0)addIds(Object.keys(D.ALIM).filter(function(k){return D.ALIM[k].g===x.slice(2)&&k!=="proteina-polvo";}));
       else addIds([x]);});}
+    if(D.lg&&D.lg!=="es")gusLg(t,D.lg).forEach(function(k){if(GUS_SIN[k])sin(GUS_SIN[k]);});
     if(q.length<3){out.push(r);return;}
     var w=" "+q+" ";
     /* 1) sinónimos como palabra (o frase) completa dentro de lo escrito */
@@ -8840,7 +9022,7 @@ function gusBusca(txt,D){
     r.alIds=Object.keys(D.ALIM).filter(function(k){return k!=="proteina-polvo"&&D.ALIM[k].al.some(function(a){return r.al.indexOf(a)>=0;});});
     out.push(r);});
   return out;}
-if(typeof module!=="undefined")module.exports={GUS_CAT:GUS_CAT,GUS_IT:GUS_IT,GUS_ALI:GUS_ALI,gusBusca:gusBusca,gusNorm:gusNorm,gusPal:gusPal,gusPlatIc:gusPlatIc};
+if(typeof module!=="undefined")module.exports={GUS_CAT:GUS_CAT,GUS_IT:GUS_IT,GUS_ALI:GUS_ALI,gusBusca:gusBusca,gusNorm:gusNorm,gusLg:gusLg,GUS_LG:GUS_LG,GUS_SIN:GUS_SIN,gusPal:gusPal,gusPlatIc:gusPlatIc};
 
 /* ===== bienvenida (fase 2 de la app pública, paso 6, 15 dic 2026)
    Sale solo en un equipo sin perfil, sin registros y que no la haya cerrado: el equipo de Marcos nunca la ve
@@ -9012,7 +9194,7 @@ function bvHTML(){
   if(bvP===0)return '<div class="bvbox bvhero"><div class="bvhcard"><img class="bvlogo" src="icons/icon-192.png" alt="" width="72" height="72">'+
     '<p class="eyebrow">Plan de Volumen</p><h2>Tu deporte y tu comida, hechos para ti</h2>'+
     '<p class="bvlead">Gym, yoga, correr, fútbol, natación o lo que hagas. Arma tu rutina a tu gusto o deja que la app la haga con reglas de estudios publicados.</p>'+
-    '<span class="bvpill">'+bvIc("clock")+'7 pasos · unos 3 minutos</span></div>'+
+    '<span class="bvpill">'+bvIc("clock")+'7 pasos · unos 3 minutos</span></div>'+lgChips()+
     '<ol class="bvsteps"><li><span>'+bvIc("user")+'</span><div><b>Cuéntanos de ti</b><small>Edad, peso, estatura y qué quieres lograr</small></div></li>'+
     '<li><span>'+bvIc("gym")+'</span><div><b>Elige tu deporte</b><small>Arma tu rutina o pide que la app la haga</small></div></li>'+
     '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Qué te toca y qué comer cada día para rendir</small></div></li></ol>'+
@@ -9194,7 +9376,7 @@ function bvGAplica(r){var m=bvR.gmode;
   var ids=r.ids.slice();r.alIds.forEach(function(x){bvAdd(ids,x);});
   if(ids.length){bvGMarca(ids,m,false);return;}
   r.pl.forEach(function(id){bvDel(bvR.siPlat,id);bvDel(bvR.noPlat,id);bvAdd(m==="si"?bvR.siPlat:bvR.noPlat,id);});}
-function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT});bvR.gres=R;
+function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT,lg:LG});bvR.gres=R;
   if(bvR.gmode==="al")R.forEach(function(r){if(!r.al.length&&!r.ids.length){var t=r.t.replace(/[<>"'`\\]/g,"").slice(0,40);if(t&&bvR.alerTxt.indexOf(t)<0&&bvR.alerTxt.length<10)bvR.alerTxt.push(t);}});}
 
 /* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).
@@ -9488,7 +9670,7 @@ function swCands(e,k){var src=swSrc(e);if(!src||!src.m||!src.m.length)return [];
 /* todos los ejercicios, en grupos: [título, lista]. g = músculo elegido ("" todos), q = búsqueda (busca en todos). Recomendados aparte (skip) */
 function swTodosL(e,g,q,skip){var src=swSrc(e),M=src?swMus(src):[],G=armGr(),w=swNorm(q).trim().split(/\s+/).filter(Boolean),ids={};(skip||[]).forEach(function(x){ids[x.id]=1;});
   function de(x,L){return x.m.some(function(m){return L.indexOf(m)>=0;});}
-  if(w.length)return [["",EJX.filter(function(x){var n=swNorm(x.n);return w.every(function(p){return n.indexOf(p)>=0;});})]];
+  if(w.length)return [["",EJX.filter(function(x){var n=swNorm(LB(x.n));return w.every(function(p){return n.indexOf(p)>=0;});})]];
   if(g)return [["",EJX.filter(function(x){return de(x,G[g]||[]);})]];
   var out=[],pri=M.length?EJX.filter(function(x){return de(x,M);}):[];pri.forEach(function(x){if(!ids[x.id])ids[x.id]=2;});
   var r=pri.filter(function(x){return ids[x.id]===2;});if(r.length)out.push(["Más de "+swGn(src),r]);
@@ -11644,7 +11826,7 @@ function armGyCard(e,i,n){var ds=ARMD.indexOf(e.d)<0?ARMD.concat([e.d]):ARMD;
   return '<article class="bvsec armc" data-i="'+i+'">'+armCab(e,i,n,e.n)+
     '<div class="armr"><div class="armf"><span>Series</span><div class="armst"><button type="button" data-armm="-1" aria-label="Quitar una serie">−</button><b>'+e.s+'</b><button type="button" data-armm="1" aria-label="Agregar una serie">+</button></div></div>'+
     '<div class="armf"><span>'+(e.u?'Segundos':'Reps')+'</span><div class="armab"><input type="number" inputmode="numeric" min="1" max="600" data-armv="a" value="'+e.a+'" aria-label="Mínimo"><i>a</i><input type="number" inputmode="numeric" min="1" max="600" data-armv="b" value="'+e.b+'" aria-label="Máximo"></div></div>'+
-    '<label class="armf"><span>Descanso</span><select data-armv="d">'+ds.map(function(d){return '<option'+(d===e.d?' selected':'')+'>'+d+'</option>';}).join("")+'</select></label></div>'+
+    '<label class="armf"><span>Descanso</span><select data-armv="d">'+ds.map(function(d){return '<option value="'+d+'"'+(d===e.d?' selected':'')+'>'+d+'</option>';}).join("")+'</select></label></div>'+
     '<input type="text" class="armno" maxlength="300" data-armv="no" value="'+esc(e.no||"")+'" placeholder="Nota (opcional)" aria-label="Nota de '+esc(e.n)+'"></article>';}
 function armYoCard(e,i,n){var p=YOX[e.id],S=[15,20,30,45,60,90,120,180,300,600];if(S.indexOf(e.s)<0)S=S.concat([e.s]).sort(function(a,b){return a-b;});
   return '<article class="bvsec armc" data-i="'+i+'">'+armCab(e,i,n,p.n)+'<div class="armr dos"><label class="armf"><span>Tiempo'+(p.l?' por lado':'')+'</span><select data-armv="s">'+S.map(function(s){return '<option value="'+s+'"'+(s===e.s?' selected':'')+'>'+(s>=60&&s%60===0?s/60+' min':s+' s')+'</option>';}).join("")+'</select></label>'+
@@ -11656,9 +11838,9 @@ function armVolHTML(){var V=armVol(armSan(ARM.D)),K=Object.keys(V).filter(functi
     '<p class="small muted">'+(baja.length?'Con pocas series: '+baja.map(function(g){return musGrTx(g).toLowerCase();}).join(", ")+'. Es tu decisión; para crecer se recomiendan al menos 6 por semana (4 en pantorrilla y abdomen).':'Todos los músculos llegan al mínimo recomendado para crecer.')+' Si un ejercicio solo ayuda a un músculo, le cuenta media serie.</p>');}
 /* ===== biblioteca ===== */
 function armLista(){var A=ARM,q=swNorm(A.q).trim();
-  if(A.tipo==="yog")return YOP.filter(function(p){return (!A.g||q||p.b===A.g)&&(!q||swNorm(p.n).indexOf(q)>=0);});
+  if(A.tipo==="yog")return YOP.filter(function(p){return (!A.g||q||p.b===A.g)&&(!q||swNorm(LB(p.n)).indexOf(q)>=0);});
   var M=A.g&&!q?armGr()[A.g]:null;   /* al buscar por nombre se busca en todos los músculos */
-  return EJX.filter(function(x){return (!M||x.m.some(function(m){return M.indexOf(m)>=0;}))&&(!A.f||(A.f==="mio"?ejPuede(x,A.eq):A.f==="sin"?!x.eq.length:x.eq.indexOf(A.f)>=0))&&(!q||q.split(/\s+/).every(function(w){return swNorm(x.n).indexOf(w)>=0;}));});}
+  return EJX.filter(function(x){return (!M||x.m.some(function(m){return M.indexOf(m)>=0;}))&&(!A.f||(A.f==="mio"?ejPuede(x,A.eq):A.f==="sin"?!x.eq.length:x.eq.indexOf(A.f)>=0))&&(!q||q.split(/\s+/).every(function(w){return swNorm(LB(x.n)).indexOf(w)>=0;}));});}
 function armBibHTML(){var A=ARM,y=A.tipo==="yog",G=y?Object.keys(YOBN).map(function(b){return [b,YOBN[b]];}):Object.keys(armGr()).map(function(g){return [g,musGrTx(g)];}),n=A.sel.length;
   return '<div class="bvtop armtop bib"><button type="button" class="lnk" data-arm="volver">← '+DEP_COR[A.dia]+'</button><b>'+(y?'Posturas':'Ejercicios')+'</b><span></span>'+
       '<input type="search" class="swq" id="armq" placeholder="Buscar" aria-label="Buscar" value="'+esc(A.q)+'">'+
@@ -11844,7 +12026,7 @@ function ardComHTML(k){var A=ARD,M=A.M,c=M[A.m][k];
     '<div class="ardb"><span class="ardpo"><button type="button" data-ardpo="0.9" aria-label="Porción más chica">−</button><span>Porción</span><button type="button" data-ardpo="1.1" aria-label="Porción más grande">+</button></span><button type="button" class="btn ghost sm" data-arda="'+k+'">+ Alimento</button><button type="button" class="btn ghost sm" data-ardp="'+k+'">Otro platillo</button></div></section>';}
 /* platillos del banco: primero los de ese tiempo; los que llevan sus alergias salen apagados */
 function ardPlatL(){var A=ARD,q=swNorm(A.q).trim(),t=A.k==="des"?"des":A.k==="pre"?"pre":"fuerte";
-  return PLAT.filter(function(p){return (A.g==="*"||q||p.t===t)&&(!q||swNorm(p.n).indexOf(q)>=0);});}
+  return PLAT.filter(function(p){return (A.g==="*"||q||p.t===t)&&(!q||swNorm(LB(p.n)).indexOf(q)>=0);});}
 function ardTop(t,ch){return '<div class="bvtop armtop bib"><button type="button" class="lnk" data-ard="volver">← Menú '+ARD.m+'</button><b>'+t+'</b><span></span><input type="search" class="swq" id="ardq" placeholder="Buscar" aria-label="Buscar" value="'+esc(ARD.q)+'"><div class="chips">'+ch+'</div></div>';}
 function ardPlatHTML(){var A=ARD;return ardTop(ARDN[A.k],[["","Para "+ARDN[A.k].toLowerCase()],["*","Todos"]].map(function(x){return '<button type="button" class="chip" data-ardgr="'+x[0]+'" aria-pressed="'+(A.g===x[0])+'">'+x[1]+'</button>';}).join(""))+'<div class="arml" id="ardl">'+ardPlatLHTML()+'</div>';}
 function ardPlatLHTML(){var A=ARD;return ardPlatL().map(function(p){var al=platAl(p).filter(function(a){return A.al.indexOf(a)>=0;}),cr=A.emb&&p.crudo,no=!al.length&&!platOk(p,[],A.fuera),m=platMac(p);
@@ -11855,7 +12037,7 @@ function ardAliHTML(){var A=ARD,n=A.sel.length;return ardTop("Alimentos",'<butto
     '<div class="arml" id="ardl">'+ardAliLHTML()+'</div><div class="bvft armft"><div class="bvb"><button type="button" class="btn pri" data-ard="agregar"'+(n?'':' disabled')+'>'+(n?'Agregar '+n:'Toca los que quieras')+'</button></div></div>';}
 function ardAliLHTML(){var A=ARD,q=swNorm(A.q).trim(),c=A.M[A.m][A.k],ya={},T={};(c?c.ing:[]).forEach(function(y){ya[y[0]]=1;});
   Object.keys(ALIM).forEach(function(k){if(!ALIM[k].mio)T[k]=ALIM[k];});Object.keys(A.M.alim).forEach(function(k){T[k]=A.M.alim[k];});
-  var h=Object.keys(T).filter(function(k){var x=T[k];return (q||!A.g||x.g===A.g)&&(!q||swNorm(x.n).indexOf(q)>=0);}).sort(function(a,b){return T[a].n.localeCompare(T[b].n,"es");}).map(function(k){var x=T[k],al=x.al.filter(function(a){return A.al.indexOf(a)>=0;}),on=A.sel.indexOf(k)>=0;
+  var h=Object.keys(T).filter(function(k){var x=T[k];return (q||!A.g||x.g===A.g)&&(!q||swNorm(LB(x.n)).indexOf(q)>=0);}).sort(function(a,b){return T[a].n.localeCompare(T[b].n,"es");}).map(function(k){var x=T[k],al=x.al.filter(function(a){return A.al.indexOf(a)>=0;}),on=A.sel.indexOf(k)>=0;
     return '<button type="button" class="armo ardo dos" data-ardal="'+k+'" aria-pressed="'+on+'"'+(ya[k]||al.length?' disabled':'')+'><span><b>'+esc(x.n)+'</b><small>'+(A.sn?ARDG[x.g]:x.k+' kcal · '+x.p+' g prot. en 100 g')+'</small>'+(al.length?'<small class="armz">Tienes alergia a esto</small>':ya[k]?'<small class="armya">Ya lo lleva</small>':'')+'</span><i class="armck">'+(on?A.sel.indexOf(k)+1:'')+'</i></button>';}).join("")||'<p class="small muted">No encontré ese alimento.</p>';
   if(!A.prop)return h+'<button type="button" class="btn ghost" data-ard="propio">¿No está? Agrega un alimento</button>';
   return h+bvSec("Tu alimento",'<p class="bvhint">Copia los datos de su etiqueta, por cada 100 g.</p><label class="bvf"><span>Nombre</span><input type="text" id="ardpn" maxlength="50" value="'+esc(A.prop.n)+'"></label><div class="ardq">'+[["k","Calorías (kcal)"],["p","Proteína (g)"],["h","Carbohidratos (g)"],["l","Grasa (g)"],["fi","Fibra (g)"]].map(function(x){return '<label class="armf"><span>'+x[1]+'</span><input type="number" inputmode="decimal" min="0" class="armno" id="ardp-'+x[0]+'"></label>';}).join("")+'</div>'+
@@ -12239,7 +12421,7 @@ function gpsMts(g){return g.tr.reduce(function(a,x){return a+x[2];},0);}
 function gpsNatB(g){var p=g.P[g.i];return '<button type="button" class="btn pri gpsgo" data-gps="sig">'+(p.k==="des"?'Empezar ya':p.u==="m"?'Ya llegué':'Siguiente')+'</button>'+(p.rt>1&&p.r<p.rt?'<button type="button" class="btn ghost" data-gps="serie">Ya hice toda la serie</button>':'');}
 /* voz del teléfono: solo con sonidos prendidos; se apaga en la misma pantalla */
 function gpsVozOn(){try{return typeof speechSynthesis!=="undefined"&&localStorage.getItem("pvmui:voz")!=="0"&&(typeof sndLvl!=="function"||!!sndLvl());}catch(e){return false;}}
-function gpsVoz(t){if(!gpsVozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-MX";speechSynthesis.speak(u);}catch(e){}}
+function gpsVoz(t){if(!gpsVozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(LT(t));u.lang=lgLoc();speechSynthesis.speak(u);}catch(e){}}
 function gpsGuiaHTML(st){var g=st.g,T=serTipos(st.k),p=g.P[g.i],ag=st.k==="nat";
   if(!p)return '<div class="sergu sn1"><b class="sergn">Sesión completa</b><p class="small">Toca «Terminar y guardar». Si sigues, el tiempo también cuenta.</p></div>';
   var f=serFalta(g,gpsMs(st),st.m),t=T[p.k],nx=g.P[g.i+1];if(nx&&nx.k==="des"&&serEq(st.k)&&g.P[g.i+2])nx=g.P[g.i+2];
@@ -12431,7 +12613,7 @@ function niaHTML(){if(!niaOn())return "";
         (s?' <a class="small muted" href="'+s[1]+'" target="_blank" rel="noopener noreferrer">'+esc(s[0])+'</a>':'')+'</span></li>';}).join("")+'</ul>';
     o+=more("niah","Lo que calculó la app",'<ul class="ajp">'+u.hechos.map(function(x){
       return '<li><span>Menú '+esc(x.menu)+'</span><b>'+fmt.format(+x.kcal||0)+' kcal ('+(x.difKcalPct>0?'+':'')+esc(x.difKcalPct)+' %) · '+esc(x.prot)+' g proteína · '+esc(x.frutaYVerduraG)+' g fruta y verdura</b></li>';}).join("")+'</ul>');
-    o+='<p class="small muted">Revisado el '+esc(new Date(u.f+"T12:00").toLocaleDateString("es-MX",{day:"numeric",month:"short"}))+'.'+(u.quedan>0?' Te quedan '+u.quedan+' hoy.':'')+'</p>';}
+    o+='<p class="small muted">Revisado el '+esc(new Date(u.f+"T12:00").toLocaleDateString(lgLoc(),{day:"numeric",month:"short"}))+'.'+(u.quedan>0?' Te quedan '+u.quedan+' hoy.':'')+'</p>';}
   else if(u)o+='<p class="small muted">Tu plan cambió desde la última revisión.</p>';
   if(NIA.err)o+='<p class="small" role="status">'+esc(NIA.err)+'</p>';
   o+='<button type="button" class="btn'+(vale?' ghost':'')+' sm" data-nia="1"'+(NIA.busy?' disabled':'')+' style="justify-self:start">'+(NIA.busy?'Revisando… (hasta 1 min)':vale?'Revisar otra vez':'Revisar mi plan')+'</button></div>';
@@ -12529,7 +12711,7 @@ function avnBorraTextos(){return new Promise(function(ok){try{var r=indexedDB.de
 /* ---- lista de avisos: los de avBuild() (lo que el usuario dejó encendido) + el de prueba ---- */
 function avnLista(){var A=avBuild().items.slice(0,190),now=Date.now(),t=+avnLs("test")||0;
   if(t>now&&t-now<15*60000)A.push({at:t,tag:"prueba-"+t,t:"Aviso de prueba",b:"Si ves esto, tus avisos ya llegan a este celular."});
-  return Promise.all(A.map(function(x){return avnK(x.tag).then(function(k){return {k:k,at:Math.round(x.at),t:x.t,b:x.b,g:x.tag};});}));}
+  return Promise.all(A.map(function(x){return avnK(x.tag).then(function(k){return {k:k,at:Math.round(x.at),t:LT(x.t),b:LT(x.b),g:x.tag};});}));}
 /* ---- nube ---- */
 function avnRpc(fn,body,tok,keep){return fetch(NUBE.url+"/rest/v1/rpc/"+fn,{method:"POST",keepalive:!!keep,credentials:"omit",referrerPolicy:"no-referrer",
   headers:{"apikey":NUBE.pub,"authorization":"Bearer "+tok,"content-type":"application/json"},body:JSON.stringify(body)});}
@@ -12549,10 +12731,10 @@ function avnSoon(){if(!avnOn())return;clearTimeout(AVN.timer);AVN.timer=setTimeo
 /* ---- fin del descanso ---- */
 var AVN_DESC={t:"Se acabó el descanso",b:"A la siguiente serie"};
 function avnDescanso(si){if(!si||!TM.end||!avCatOn("descanso"))return null;var left=TM.end-Date.now();if(left<8000)return null;
-  return {k:avnDk(),at:Math.round(TM.end),t:AVN_DESC.t,b:AVN_DESC.b,g:"descanso"};}
+  return {k:avnDk(),at:Math.round(TM.end),t:LT(AVN_DESC.t),b:LT(AVN_DESC.b),g:"descanso"};}
 /* al empezar un descanso: deja listo el texto y la sesión, para que al salir de la app baste una sola petición */
 function avnRest(label){if(!avnOn()||!avCatOn("descanso"))return;label=String(label||"").slice(0,120);AVN_DESC.b=!label?"A la siguiente serie":/^Sigue:/.test(label)?label:"Siguiente serie: "+label;
-  avnTextos([{k:avnDk(),at:Date.now(),t:AVN_DESC.t,b:AVN_DESC.b,g:"descanso"}]).catch(function(){});
+  avnTextos([{k:avnDk(),at:Date.now(),t:LT(AVN_DESC.t),b:LT(AVN_DESC.b),g:"descanso"}]).catch(function(){});
   var s=niaSes();if(!s||s.e-15*60000<Date.now())niaToken(false).catch(function(){});
   if(!AVN.items)avnLista().then(function(L){AVN.items=L;}).catch(function(){});}
 function avnSalir(){if(!avnOn()||!AVN.items)return;var R=avnDescanso(true);if(!R)return;
@@ -12764,7 +12946,7 @@ function amgExHTML(e,key){var S=e.s,bi=-1,mx=-1;S.forEach(function(s,i){var v=s[
     '<div class="fzsp amgxd"'+(ab?'':' hidden')+'>'+S.map(function(s,i){return '<span'+(i===bi&&S.length>1?' class="best"':'')+'><i>'+(i+1)+'</i>'+(s[0]==null?'<b>'+s[1]+'</b> reps':'<b>'+kgs(s[0])+'</b> lb × '+s[1])+'</span>';}).join("")+'</div></li>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
-    '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
+    '<div class="amgpw">'+(prev?'<b translate="no">'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'" translate="no">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
     (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
   if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgdbl="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i></div>';}
   else if(prev&&prev.foto)h+='<div class="amgft amgft0"><span class="small muted">Aquí va tu foto del día</span></div>';
@@ -12816,7 +12998,7 @@ function amgMuroHTML(){var ok=AMG.amigos.filter(function(a){return a.estado==="o
   return h;}
 function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){return a.estado==="recibida";}),env=A.filter(function(a){return a.estado==="enviada";}),ok=A.filter(function(a){return a.estado==="ok";});
   function fila(a,btns,link){return '<li class="amgfi">'+(link?'<button type="button" class="amgu" data-amgu="'+esc(a.alias)+'" aria-label="Ver el perfil de '+esc(a.nombre)+'">'+amgAv(a.nombre,a.color)+'</button>':amgAv(a.nombre,a.color))+
-    '<span>'+(link?'<button type="button" class="amgu amgun" data-amgu="'+esc(a.alias)+'">'+esc(a.nombre)+'</button>':'<b>'+esc(a.nombre)+'</b>')+'<small>@'+esc(a.alias)+'</small></span><span class="amgfb">'+btns+'</span></li>';}
+    '<span>'+(link?'<button type="button" class="amgu amgun" data-amgu="'+esc(a.alias)+'" translate="no">'+esc(a.nombre)+'</button>':'<b translate="no">'+esc(a.nombre)+'</b>')+'<small>@'+esc(a.alias)+'</small></span><span class="amgfb">'+btns+'</span></li>';}
   var h='<div class="card amgbus"><label class="amgf"><span>Busca a alguien por su usuario</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgq" type="text" maxlength="21" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="usuario"></span></label>'+
     '<button type="button" class="btn pri" data-amg="sol"'+(AMG.busy==="sol"?' disabled':'')+'>Enviar solicitud</button>'+
     (AMG.msg?'<p class="small amgmsg" role="status">'+esc(AMG.msg)+'</p>':'')+
@@ -12836,7 +13018,7 @@ function amgAjHTML(){var c=amgCfg();
 function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nombre:y.nombre,color:y.color,yo:true,posts:AMG.pp.length,amigos:AMG.amigos.filter(function(a){return a.estado==="ok";}).length});
   if(!F)return AMG.busy==="perfil"?'<p class="small muted">Cargando…</p>':'<p class="small muted">No puedes ver este perfil.</p>';
   var h=(AMG.ver?'<button type="button" class="lnk amgbk" data-amgtab="muro">‹ Regresar</button>':'')+
-    '<div class="amgpf">'+amgAv(F.nombre,F.color,"xl")+'<div class="amgpfd"><h3>'+esc(F.nombre)+'</h3><small>@'+esc(F.alias)+'</small>'+
+    '<div class="amgpf">'+amgAv(F.nombre,F.color,"xl")+'<div class="amgpfd"><h3 translate="no">'+esc(F.nombre)+'</h3><small>@'+esc(F.alias)+'</small>'+
     '<div class="amgpfn"><span><b>'+F.posts+'</b> publicaciones</span><span><b>'+F.amigos+'</b> amigos</span></div></div></div>';
   if(F.yo)h+='<div class="gbtns"><button type="button" class="btn ghost sm" data-amg="editar" aria-pressed="'+AMG.edit+'">'+(AMG.edit?'Listo':'Editar perfil')+'</button><button type="button" class="btn ghost sm" data-amg="compartir">Compartir mi usuario</button><button type="button" class="btn ghost sm" data-amg="hnueva">Subir historia</button></div>';
   if(F.yo&&AMG.edit)h+=amgAjHTML();
@@ -12892,7 +13074,7 @@ function amgSolicitar(){var q=String(($("amgq")||{}).value||"").trim().replace(/
   AMG.busy="sol";AMG.msg="";amgPinta();
   amgRpc("amg_solicitar",{p_alias:q}).then(function(r){AMG.msg={enviada:"Listo: le mandaste solicitud a @"+q+".",ok:"Ahora tú y @"+q+" son amigos.",ya:"Ya son amigos.",tu:"Ese eres tú.","no-existe":"Nadie usa @"+q+". Revisa cómo se escribe.",limite:"Mandaste muchas solicitudes que aún no te contestan. Espera a que te acepten."}[r]||AMG_E.red;
     return r==="ok"||r==="enviada"?amgCarga():null;},function(e){AMG.msg=amgErr(e);}).then(function(){AMG.busy="";if(amgEnVista())amgPinta();});}
-function amgCompartir(){var t="Agrégame en Plan de Volumen, en la pestaña Amigos: @"+(AMG.yo?AMG.yo.alias:"");
+function amgCompartir(){var t=LT("Agrégame en Plan de Volumen, en la pestaña Amigos: @"+(AMG.yo?AMG.yo.alias:""));
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copiado");},function(){toast(t);});else toast(t);}
 function amgRepinta(){if(amgEnVista())amgPinta();if(AMG.lbp&&!$("lb").hidden&&$("lbbox").querySelector(".amglbp"))amgLbPost(AMG.lbp);}
 function amgReac(id,r,solo){var p=amgFindP(id);if(!p)return;var nr=p.yo===r&&!solo?-1:r;if(nr===p.yo)return;
@@ -12925,11 +13107,11 @@ function amgSvMueve(st){var S=AMG.sv;if(!S)return;var G=AMG.hist[S.g];S.vis=null
   amgSvPinta();}
 function amgSvPinta(){var S=AMG.sv,d=amgSvEl();if(!S)return;var G=AMG.hist[S.g],it=G.items[S.i],u=AMG.hf[it.id];clearTimeout(AMG.svT);
   var h='<div class="amgsvb'+(S.pausa||S.vis?' pau':'')+'">'+G.items.map(function(x,i){return '<i class="'+(i<S.i?'done':i===S.i?'cur':'')+'"><b></b></i>';}).join("")+'</div>'+
-    '<div class="amgsvh">'+amgAv(G.nombre,G.color)+'<span><b>'+esc(G.mio?"Tu historia":G.nombre)+'</b><small>'+esc(amgHace(it.t))+'</small></span><button type="button" class="amgsvx" data-amgsv="x" aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<div class="amgsvh">'+amgAv(G.nombre,G.color)+'<span><b'+(G.mio?'':' translate="no"')+'>'+esc(G.mio?"Tu historia":G.nombre)+'</b><small>'+esc(amgHace(it.t))+'</small></span><button type="button" class="amgsvx" data-amgsv="x" aria-label="Cerrar">'+ic("x")+'</button></div>'+
     '<div class="amgsvi">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Historia de '+esc(G.nombre)+'">':'<span class="small">'+(u==="x"?'No se pudo cargar la historia':'Cargando…')+'</span>')+
-    (it.texto?'<p class="amgsvt">'+esc(it.texto)+'</p>':'')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i>'+
+    (it.texto?'<p class="amgsvt" translate="no">'+esc(it.texto)+'</p>':'')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i>'+
     '<button type="button" class="amgsvp" data-amgsv="prev" aria-label="Anterior"></button><button type="button" class="amgsvn" data-amgsv="next" aria-label="Siguiente"></button></div>';
-  if(G.mio){h+='<div class="amgsvf">'+(S.vis?'<div class="amgsvl"><b>Vistas</b>'+(S.vis.length?'<ul>'+S.vis.map(function(v){return '<li>'+amgAv(v.nombre,v.color)+'<span>'+esc(v.nombre)+'</span><small>'+(v.r>=0?AMG_R[v.r]:'')+'</small></li>';}).join("")+'</ul>':'<p class="small">Nadie la ha visto todavía.</p>')+'</div>':'')+
+  if(G.mio){h+='<div class="amgsvf">'+(S.vis?'<div class="amgsvl"><b>Vistas</b>'+(S.vis.length?'<ul>'+S.vis.map(function(v){return '<li>'+amgAv(v.nombre,v.color)+'<span translate="no">'+esc(v.nombre)+'</span><small>'+(v.r>=0?AMG_R[v.r]:'')+'</small></li>';}).join("")+'</ul>':'<p class="small">Nadie la ha visto todavía.</p>')+'</div>':'')+
       '<button type="button" class="btn ghost sm" data-amgsv="vistas">'+ic("eye")+(it.vistas!=null?it.vistas+' ':'')+'vistas</button>'+
       (AMG.conf==="hdel"+it.id?'<button type="button" class="btn ghost sm amgwarn" data-amgsv="borrar">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgsv="borrarq">Borrar</button>')+'</div>';}
   else h+='<div class="amgsvf" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgsr="0" aria-pressed="'+(it.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
@@ -13503,7 +13685,7 @@ function jtElegir(){var was=$("lb").hidden;if(was)lbFrom=document.activeElement;
 function jtElegirPinta(){var b=$("lbbox");if($("lb").hidden&&JT.lista)return;var L=JT.lista,G=WG()[wsel];
   b.innerHTML='<div class="h"><h3 id="lbt">¿Con quién entrenas hoy?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="jtsh">'+
     (L==null?'<p class="small muted">Cargando tus amigos…</p>':!L.length?'<p class="small muted">'+(JT.err?esc(JT.err):'Todavía no tienes amigos en Amigos. Agrégalos por su @usuario.')+'</p>'+(JT.err?'':'<button type="button" class="btn ghost" data-amg="abrir">Ir a Amigos</button>'):
-      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color)+'<div><b>'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
+      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color)+'<div><b translate="no">'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
     '<p class="small muted">Le llega en su app: '+esc(G?G.t:"tu rutina")+', '+(G?G.ex.length:0)+' ejercicios. Cada quien anota sus pesos.</p></div>';}
 function jtInvitar(id){var rut=jtRutina();if(!rut||JT.busy)return;JT.busy="inv";jtElegirPinta();
   amgRpc("amg_j_invitar",{p_otro:id,p_rut:rut}).then(function(j){var S=jtTomar(j);JT.busy="";if(!S)return;JT.k=wsel;amgLSet("jt",{id:S.id,k:wsel,mia:1,d:iso(TODAY)});
@@ -13542,7 +13724,7 @@ function jtBarHTML(S){var T=jtTot(),cy=jtCnt(S.yo),cs=jtCnt(S.su),y=amgYoLocal()
     '<div class="jtt"><b>Tú '+cy+' · '+esc(S.nombre)+' '+cs+' <span>de '+T+'</span></b><span aria-live="polite">'+st+'</span></div>'+
     '<div class="jtend"><span class="jtl"><i></i>En vivo</span>'+(JT.conf==="salir"?'<button type="button" class="lnk" data-jt="salir">Sí, salir</button>':'<button type="button" class="lnk" data-jt="salirq">Salir</button>')+'</div></div>';}
 function jtFinHTML(S){var y=amgYoLocal()||{nombre:"Tú",color:0},pub=amgLS("pub",{})[iso(TODAY)];
-  function col(n,c,E,yo){return '<div class="jtcol">'+jtAv(n,c)+'<b>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
+  function col(n,c,E,yo){return '<div class="jtcol">'+jtAv(n,c)+'<b'+(yo?'':' translate="no"')+'>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
   return '<div class="card jtfin"><h3>Terminaron juntos</h3><div class="jtcols">'+col(y.nombre,y.color,S.yo,1)+col(S.nombre,S.color,S.su,0)+'</div>'+
     '<div class="gbtns">'+(pub?'':'<button class="btn pri" type="button" data-jt="pub">Publicar juntos</button>')+'<button class="btn ghost" type="button" data-jt="listo">Listo</button></div>'+
     (pub?'<p class="small muted">Ya publicaste el entreno de hoy.</p>':'<p class="small muted">La publicación dice "entrenó con @'+esc(S.alias)+'". Solo la ven tus amigos.</p>')+'</div>';}
@@ -13559,7 +13741,7 @@ function jtEntreno(){var el=$("jtbar");if(!el)return;var h="",S=jtActiva(),today
       else{var a2=S.su&&S.su.s[j]?S.su.s[j]:[],n=jtNs(j),dn=a2.filter(function(z){return z!==0;}),lw=dn[dn.length-1],dots="";
         for(var q=0;q<n;q++)dots+='<i class="'+(a2[q]?'on':'')+'"></i>';
         r.className="jtx";r.style.setProperty("--c",AMG_COL[S.color]);
-        r.innerHTML=jtAv(S.nombre,S.color)+'<span class="who">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
+        r.innerHTML=jtAv(S.nombre,S.color)+'<span class="who" translate="no">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
       a.appendChild(r);});}
   else if(!S&&wsel===todayK&&!(dayDoc(TODAY).fin===1)&&WG()[wsel]&&WG()[wsel].ex.length&&wsel!=="sup")
     h='<div class="card jtmini jtinv"><div class="jtrow"><span class="jtico">'+ic("users")+'</span><div><b>Entrena con un amigo</b><span class="small muted">Hacen esta rutina y cada uno ve cómo va el otro.</span></div><button class="btn ghost sm" type="button" data-jt="elegir">Invitar</button></div></div>';
@@ -13638,19 +13820,19 @@ function rtSube(){if(RT.busy)return Promise.resolve();var hoy=iso(TODAY),p=Promi
 function rtPinta(){if(typeof amgEnVista==="function"&&amgEnVista()&&AMG.tab==="retos"&&AMG.yo)amgPinta();else if(typeof amgDot==="function")amgDot();}
 /* ---------- pintar ---------- */
 function rtFecha(s,n){var d=addD(fromIso(s),n||0);return d.getDate()+" "+MES3[d.getMonth()];}
-function rtNoms(L){L=L.map(function(p){return esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];}
+function rtNoms(L){var y=typeof LG_CJ!=="undefined"&&LG_CJ[LG]?LG_CJ[LG][0]:"y";L=L.map(function(p){return p.nombre==="tú"&&typeof LT==="function"?LT("tú"):esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" "+y+" "+L[L.length-1];}
 function rtBarras(r,p,F){var h="";for(var i=0;i<r.sem;i++){var a=p.av[i],st=!a?"":!a[1]?" des":a[0]>=a[1]?" ok":"",pc=a&&a[1]?a[0]/a[1]*100:0;
     h+='<i class="'+(F.k==="on"&&F.i===i?'cur':'')+st+'"><b style="width:'+pc.toFixed(0)+'%"></b></i>';}
   return '<span class="rtb" aria-hidden="true">'+h+'</span>';}
 function rtFila(r,p,F,l){var s=rtSuma(p.av),a=F.k==="on"?p.av[F.i]:null,ganadas=p.av.filter(function(x){return x[1]&&x[0]>=x[1];}).length,
     tx=!p.ok?'Todavía no contesta':F.k==="pre"?'Listo para empezar':F.k==="fin"?ganadas+(ganadas===1?' semana completa':' semanas completas')+' de '+r.sem:!a?'Sin datos de esta semana todavía':!a[1]?'Sin entrenos planeados esta semana':a[0]>=a[1]?'Esta semana: completa':'Esta semana: '+a[0]+' de '+a[1];
   return '<li class="rtf'+(p.yo?' yo':'')+(p.ok?'':' pend')+'">'+(l?'<span class="rtl" aria-label="Lugar '+l+'">'+l+'</span>':'')+amgAv(p.nombre,p.color)+
-    '<div><b>'+(p.yo?'Tú':esc(p.nombre))+'</b><small>'+tx+'</small>'+(p.ok&&F.k!=="pre"?rtBarras(r,p,F):'')+'</div>'+
+    '<div>'+(p.yo?'<b>Tú':'<b translate="no">'+esc(p.nombre))+'</b><small>'+tx+'</small>'+(p.ok&&F.k!=="pre"?rtBarras(r,p,F):'')+'</div>'+
     (p.ok&&F.k!=="pre"&&s[1]?'<em>'+(r.tipo==="co"?Math.round(s[0]/s[1]*100)+'<small> %</small>':s[0]+'<small> de '+s[1]+'</small>')+'</em>':'')+'</li>';}
 function rtCard(r){var F=rtFase(r,iso(TODAY)),co=r.tipo==="co",ok=r.gente.filter(function(p){return p.ok;}),pend=r.gente.filter(function(p){return !p.ok;}),P=rtLugares(r.gente),h='<article class="card rt">';
   h+='<header><h3>'+RT_T[r.tipo]+', '+r.sem+' semanas</h3><small>'+(F.k==="pre"?'Empieza el lunes '+rtFecha(r.ini):F.k==="fin"?'Terminó el '+rtFecha(r.ini,r.sem*7-1):'Semana '+(F.i+1)+' de '+r.sem+' · termina el '+rtFecha(r.ini,r.sem*7-1))+'</small></header>';
   if(F.k!=="pre"&&ok.length>1){
-    if(co){if(F.k==="fin"){var g=P.filter(function(x){return x.l===1;}).map(function(x){return x.p;});if(g.length)h+='<p class="rtw">'+cmI("trofeo")+'<b>'+(g.length>1?'Empate en primer lugar: '+rtNoms(g.map(function(p){return p.yo?{nombre:"tú"}:p;})):g[0].yo?'Ganaste el reto':'Ganó '+esc(g[0].nombre))+'</b></p>';}}
+    if(co){if(F.k==="fin"){var g=P.filter(function(x){return x.l===1;}).map(function(x){return x.p;});if(g.length)h+='<p class="rtw">'+cmI("trofeo")+'<b>'+(g.length>1?'Empate en primer lugar: '+rtNoms(g.map(function(p){return p.yo?{nombre:"tú"}:p;})):g[0].yo?'Ganaste el reto':'Ganó <span translate="no">'+esc(g[0].nombre)+'</span>')+'</b></p>';}}
     else{var t=ok.reduce(function(a,p){var s=rtSuma(p.av);return [a[0]+s[0],a[1]+s[1]];},[0,0]);
       if(t[1])h+='<div class="rteq"><b>'+t[0]+'<small> de '+t[1]+' entrenos '+(F.k==="fin"?'entre todos':'hasta esta semana')+'</small></b><span class="rtt" aria-hidden="true"><i style="width:'+(t[0]/t[1]*100).toFixed(0)+'%"></i></span></div>';}}
   h+='<ul class="rtg">'+(co&&F.k!=="pre"?P.map(function(x){return rtFila(r,x.p,F,x.l);}):ok.map(function(p){return rtFila(r,p,F,0);})).join("")+(F.k==="fin"?'':pend.map(function(p){return rtFila(r,p,F,0);}).join(""))+'</ul>';
@@ -13677,7 +13859,7 @@ function rtNuevo(){RT.n={q:{},tipo:"eq",sem:4,ini:((TODAY.getDay()+6)%7)<2?0:1};
 function rtNPinta(){var N=RT.n;if(!N)return;var L=AMG.amigos.filter(function(a){return a.estado==="ok";}),n=Object.keys(N.q).length,m0=mondayOf(TODAY);
   function seg(k,O,lab){return '<div class="amgf"><span>'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+O.map(function(o){return '<button type="button" data-rto="'+k+':'+o[0]+'" aria-pressed="'+(String(N[k])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</div></div>';}
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Nuevo reto</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg rtn">'+
-    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color)+'<span><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
+    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color)+'<span translate="no"><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
     seg("tipo",[["eq","En equipo"],["co","Competencia"]],"Tipo de reto")+'<p class="small muted">'+(N.tipo==="eq"?'Suman los entrenos de todos. No hay lugares.':'Gana quien cumpla más de su propia meta de días.')+'</p>'+
     seg("sem",[[2,"2 semanas"],[4,"4 semanas"],[6,"6 semanas"]],"Duración")+
     seg("ini",[[0,"Esta semana"],[1,"Lunes "+rtFecha(iso(m0),7)]],"Empieza")+(N.ini===0?'<p class="small muted">Cuenta lo que ya entrenaste desde el lunes '+rtFecha(iso(m0))+'.</p>':'')+
@@ -14087,13 +14269,13 @@ function rsBar(a,b,cls){return '<i class="rsbr '+cls+'"><b style="width:'+(b?Mat
 function rsSemanaHTML(W,mon){var h='<div class="fzh">'+cmI("calendario")+'<h3>Tu semana</h3><span>'+mon.getDate()+(mon.getMonth()!==addD(mon,6).getMonth()?' '+MES3[mon.getMonth()]:'')+' – '+addD(mon,6).getDate()+' '+MES3[addD(mon,6).getMonth()]+'</span></div>';
   h+='<div class="rstres">'+
     '<div class="rst gym">'+cmI("pesa")+'<span>'+GYT+'</span><b>'+W.ts+'<small>/'+W.tp+'</small></b><em>'+(NOGYM?'sesiones':'series')+'</em>'+rsBar(W.ts,W.tp,"g")+'</div>'+
-    '<div class="rst com">'+cmI("plato")+'<span>Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+
+    '<div class="rst com">'+cmI("plato")+'<span data-lgc="tab">Comida</span><b>'+W.tm+'<small>/'+W.tmo+'</small></b><em>comidas</em>'+rsBar(W.tm,W.tmo,"f")+'</div>'+
     '<div class="rst agua">'+cmI("gota")+'<span>Agua</span><b>'+fmt1.format(Math.round(W.water/100)/10)+'<small> L</small></b><em>'+(W.upto?'≈ '+fmt1.format(Math.round(W.water/W.upto/100)/10)+' L al día':'')+'</em>'+rsBar(W.water,agE()*Math.max(1,W.upto),"a")+'</div></div>';
   var sel=null;W.D.forEach(function(x,i){if(sameDay(x.d,TODAY))sel=i;});if(sel==null)sel=W.D.length-1;
   h+='<div class="rsdays" role="group" aria-label="Cada día de la semana">'+W.D.map(function(x,i){var st=dayStat(x.d),ok=!st.fut&&!st.pre&&st.both&&!st.pz;
     return '<button type="button" class="rsd'+(sameDay(x.d,TODAY)?' hoy':'')+(st.fut?' fut':'')+'" data-rsd="'+i+'" aria-pressed="'+(i===sel)+'" aria-label="'+DAYS[x.d.getDay()].n+': '+x.ds+' de '+x.tot+(NOGYM?' sesiones, ':' series, ')+x.m.n+' de '+x.m.of+' comidas">'+
       '<em>'+(ok?cmI("listo"):'')+'</em><div class="rsdb"><i class="g"><b style="height:'+(x.tot?Math.min(100,Math.round(x.ds/x.tot*100)):0)+'%"></b></i><i class="f"><b style="height:'+(x.m.of?Math.round(x.m.n/x.m.of*100):0)+'%"></b></i></div><span>'+DAYS[x.d.getDay()].s+'</span></button>';}).join("")+'</div>';
-  h+='<div class="rsleg"><span><i class="g"></i>'+GYT.toLowerCase()+'</span><span><i class="f"></i>comida</span><span>'+cmI("listo")+'día en verde</span></div>';
+  h+='<div class="rsleg"><span><i class="g"></i>'+GYT.toLowerCase()+'</span><span data-lgc="tab"><i class="f"></i>comida</span><span>'+cmI("listo")+'día en verde</span></div>';
   h+=rsDiaHTML(W.D[sel]);
   if(W.gmin>=1)h+='<p class="cmnote">'+cmI("reloj")+'<span>Esta semana entrenaste <b>'+dur(W.gmin)+'</b></span></p>';
   return h;}
@@ -14322,7 +14504,8 @@ var BUS={q:""};
 function busN(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();}
 /* lista → resultados ordenados: primero los que empiezan con lo que escribiste, luego los que lo tienen en el título */
 function busFind(L,q){var qn=busN(q);if(!qn)return [];var ws=qn.split(" ");
-  return L.map(function(x,i){var tn=busN(x.t),hay=tn+" "+busN(x.s)+" "+busN(x.w)+" "+busN(x.k);
+  var T=typeof LB==="function"?LB:String,T1=typeof LT==="function"?LT:String;   /* en otro idioma se busca en los dos */
+  return L.map(function(x,i){var tn=busN(T1(x.t)),hay=[x.t,x.s,x.w,x.k].map(function(s){return busN(T(s||""));}).join(" ");
       if(!ws.every(function(w){return hay.indexOf(w)>=0;}))return null;
       var sc=tn.indexOf(qn)===0||(" "+tn).indexOf(" "+qn)>=0?3:ws.every(function(w){return tn.indexOf(w)>=0;})?2:1;
       return {x:x,sc:sc,i:i};})
@@ -14347,6 +14530,7 @@ function busL(){
     {t:"Modo viaje",s:"Rutina de 20 min sin aparatos, sin perder tu racha",w:"Hoy",k:"viaje viajar vacaciones hotel playa sin gym fuera casa peso corporal sin aparatos maleta",ic:"sun",go:"vj"},
     {t:"Peso corporal en kg o lb",s:"Cómo ves tu peso",w:G,k:"unidades unidad kilos libras kg lb bascula pesarme",ic:"gear",aj:"General",sel:"[data-ajbw]"},
     {t:"Tema claro u oscuro",s:"Colores de la app",w:G,k:"modo oscuro claro noche apariencia colores color automatico pantalla negro blanco",ic:"gear",aj:"General",sel:"[data-ajth]"},
+    {t:"Idioma",s:"Español, inglés, italiano, alemán o francés",w:G,k:"idioma lengua lenguaje traducir traduccion espanol ingles italiano aleman frances language english italiano deutsch sprache francais langue lingua",ic:"gear",aj:"General",sel:".lga"},
     {t:"Sonidos",s:"No, bajos o normales",w:G,k:"sonido volumen ruido silencio silenciar callar efectos apagar audio",ic:"gear",aj:"General",sel:"[data-ajsnd]"},
     {t:"Otro horario por fechas",s:"Vacaciones, otro semestre u otro turno",w:"Más › Tu horario",k:"vacaciones semestre turno temporada fechas viaje universidad escuela regresar clases descanso cambio de horario",ic:"clock",go:"hor",bv:1},
     {t:"Día de cocinar",s:"Qué días y a qué hora cocinas",w:"Comida › Cocinar",k:"cocinar cocina dia hora domingo sabado miercoles martes preparar comida batch meal prep",ic:"meal",go:"coc",gen:1},
@@ -14390,7 +14574,7 @@ function busPinta(){var r=$("busr"),g=$("masgr"),x=document.querySelector(".busx
 /* llegar al ajuste: abre los plegables que lo tapan, baja hasta él y lo resalta */
 function busMark(o){var V=$("v-"+view);if(!V)return;var el=null;
   if(o.sel)el=V.querySelector(o.sel);
-  if(!el&&o.card){V.querySelectorAll(".ajc h3").forEach(function(h){if(!el&&h.textContent.trim()===o.card)el=h.closest(".ajc");});}
+  if(!el&&o.card){V.querySelectorAll(".ajc h3").forEach(function(h){if(!el&&(h.textContent.trim()===o.card||h.textContent.trim()===LT(o.card)))el=h.closest(".ajc");});}
   if(!el)return;
   for(var p=el;p&&p!==V;p=p.parentElement){if(p.tagName==="DETAILS"&&!p.open){p.open=true;if(p.dataset.mk)MORE[p.dataset.mk]=true;}}
   var hl=el.closest(".ajl,.avcat")||(el.tagName==="BUTTON"||el.tagName==="DETAILS"?el:el.closest(".ajc,.card"))||el;
@@ -14643,7 +14827,8 @@ function hvStPaint(){var o=$("hvst"),L=hvSlides(),s=L[HV.ix];clearTimeout(HV.tm)
 $("pgyr").addEventListener("click",function(e){if(e.target.closest("[data-hvyr]"))hvStOpen();});
 
 /* ===== 8. compartir como imagen ===== */
-function hvCanvas(t,sub,big,rows,foot){var c=document.createElement("canvas");c.width=1080;c.height=1350;var g=c.getContext("2d");if(!g)return null;
+function hvCanvas(t,sub,big,rows,foot){t=LT(t);sub=LT(sub);foot=LT(foot||"Hecho con Plan de Volumen");
+  var c=document.createElement("canvas");c.width=1080;c.height=1350;var g=c.getContext("2d");if(!g)return null;
   var gr=g.createLinearGradient(0,0,1080,1350);gr.addColorStop(0,"#1B2C57");gr.addColorStop(.55,"#121A2E");gr.addColorStop(1,"#0E1113");g.fillStyle=gr;g.fillRect(0,0,1080,1350);
   g.fillStyle="rgba(107,147,255,.16)";g.beginPath();g.arc(980,120,260,0,7);g.fill();g.fillStyle="rgba(255,138,61,.10)";g.beginPath();g.arc(60,1280,220,0,7);g.fill();
   g.fillStyle="#6B93FF";hvRR(g,80,90,64,64,18);g.fill();g.fillStyle="#fff";g.font="900 40px 'Arial Narrow',Impact,system-ui,sans-serif";g.textAlign="center";g.fillText("PV",112,137);g.textAlign="left";
@@ -14651,13 +14836,13 @@ function hvCanvas(t,sub,big,rows,foot){var c=document.createElement("canvas");c.
   g.fillStyle="#FFFFFF";g.font="900 112px 'Arial Narrow',Impact,system-ui,sans-serif";hvWrap(g,t.toUpperCase(),80,300,920,110,2);
   var y=470;big.forEach(function(b,i){var bx=80+(i%2)*470,by=y+Math.floor(i/2)*232,col=b[2]||"#6B93FF";g.fillStyle="rgba(255,255,255,.07)";hvRR(g,bx,by,440,206,32);g.fill();
     g.fillStyle=col;hvRR(g,bx,by,440,12,6);g.fill();g.beginPath();g.arc(bx+60,by+76,22,0,7);g.fill();
-    g.fillStyle="#FFFFFF";g.font="900 92px 'Arial Narrow',Impact,system-ui,sans-serif";g.fillText(String(b[0]),bx+34,by+170);
-    g.fillStyle="#B8C0C7";g.font="700 32px system-ui,-apple-system,sans-serif";g.fillText(b[1],bx+98,by+88);});
+    g.fillStyle="#FFFFFF";g.font="900 92px 'Arial Narrow',Impact,system-ui,sans-serif";g.fillText(LT(String(b[0])),bx+34,by+170);
+    g.fillStyle="#B8C0C7";g.font="700 32px system-ui,-apple-system,sans-serif";g.fillText(LT(b[1]),bx+98,by+88);});
   y=y+Math.ceil(big.length/2)*232+40;
   rows.slice(0,5).forEach(function(r,i){g.fillStyle="rgba(255,255,255,"+(i%2?".03":".07")+")";hvRR(g,80,y-46,920,70,20);g.fill();
     g.fillStyle="#3DDC97";g.beginPath();g.arc(116,y-11,9,0,7);g.fill();
-    g.font="700 34px system-ui,-apple-system,sans-serif";g.fillStyle="#ECEFF1";g.fillText(hvCut(g,r[0],560),144,y);g.fillStyle="#9DB8FF";g.textAlign="right";g.fillText(r[1],976,y);g.textAlign="left";y+=80;});
-  g.fillStyle="#8C969E";g.font="700 30px system-ui,-apple-system,sans-serif";g.fillText(foot||"Hecho con Plan de Volumen",80,1290);return c;}
+    g.font="700 34px system-ui,-apple-system,sans-serif";g.fillStyle="#ECEFF1";g.fillText(hvCut(g,LT(r[0]),560),144,y);g.fillStyle="#9DB8FF";g.textAlign="right";g.fillText(LT(r[1]),976,y);g.textAlign="left";y+=80;});
+  g.fillStyle="#8C969E";g.font="700 30px system-ui,-apple-system,sans-serif";g.fillText(foot,80,1290);return c;}
 function hvRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function hvCut(g,t,w){t=String(t);if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+"…").width>w)t=t.slice(0,-1);return t+"…";}
 function hvWrap(g,t,x,y,w,lh,max){var W=String(t).split(" "),line="",n=0;for(var i=0;i<W.length;i++){var tst=line?line+" "+W[i]:W[i];if(g.measureText(tst).width>w&&line){g.fillText(line,x,y);y+=lh;line=W[i];if(++n>=max-1){line=hvCut(g,W.slice(i).join(" "),w);break;}}else line=tst;}g.fillText(line,x,y);}
@@ -15479,7 +15664,9 @@ setTimeout(mdCheck,2500);
 
 <script>
 (function(){var s=document.getElementById("pvsp");if(!s)return;function fuera(){s.className="out";setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},260);}
-  if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(fuera);});else fuera();})();
+  function ya(){if(window.requestAnimationFrame)requestAnimationFrame(function(){requestAnimationFrame(fuera);});else fuera();}
+  /* en otro idioma se espera la traducción (4 s como máximo) para no enseñar la app en español primero */
+  if(window.pvLang)Promise.race([window.pvLang,new Promise(function(r){setTimeout(r,4000);})]).then(ya,ya);else ya();})();
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(function(r){r.update();}).catch(function(){});
   /* la app de la Mac (y el iPhone) se queda abierta días: busca versión nueva al volver a la ventana y cada 30 min */
   var lastChk=Date.now();function chk(){if(Date.now()-lastChk<60000)return;lastChk=Date.now();navigator.serviceWorker.getRegistration().then(function(r){if(r)return r.update();}).catch(function(){});}
@@ -15491,7 +15678,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
   navigator.serviceWorker.addEventListener("controllerchange",nueva);
   /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
-  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[]});}).catch(function(){});},3000);}
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[],lang:window.pvLgF||""});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>

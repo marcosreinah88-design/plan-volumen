@@ -2,6 +2,7 @@
 "use strict";
 var $=function(id){return document.getElementById(id);};
 var PD=JSON.parse(document.getElementById("pvdata").textContent);
+/*IDIOMA*/
 /*PERFIL*/
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 /* foto j (0 inicio, 1 final) de un ejercicio, sacada de nuestro modelo (src/modelo/fotos.js): ex/m-<id>-0.webp y -1.webp. build.py pone IM_V (la
@@ -3355,6 +3356,7 @@ function renderAjustes(){
   if(grp("General")){
   h+=ajRow("Unidades y apariencia","",'<div class="ajl"><span><b>Peso corporal</b><small>Los pesos del gym van en lb; en cada ejercicio puedes pasar a kg</small></span>'+seg("data-ajbw",C.bw==="lb"?"lb":"kg",[["kg","kg"],["lb","lb"]])+'</div>'+
     '<div class="ajl"><span><b>Tema</b><small>«Auto» usa el de tu equipo</small></span>'+seg("data-ajth",th,[["auto","Auto"],["light","Claro"],["dark","Oscuro"]])+'</div>'+
+    (LG_V.en?'<div class="ajl lga"><span><b>Idioma</b><small>Se guarda solo en este equipo</small></span>'+lgChips()+'</div>':'')+
     '<div class="ajl"><span><b>Sonidos</b><small>Al marcar series, comidas y agua. Solo en este equipo; la alarma del descanso suena aparte</small></span>'+seg("data-ajsnd",String(sndLvl()),[["0","No"],["1","Bajos"],["2","Normales"]])+'</div>');
   var VR=vacR(),vtd=iso(TODAY),vno=VR.i==="2000-01-01",vst=vno?"Sin fechas":VR.f<vtd?"Terminaron":VR.i>vtd?"Programadas":"Activas";
   if(!PF.BV)h+=ajRow("Vacaciones",vst,more("vach","Qué cambia en vacaciones",'<p class="small muted">'+esc(PF.TX.vach||"En estas fechas cambia tu horario. Al terminar, tu horario normal vuelve solo.")+'</p>')+

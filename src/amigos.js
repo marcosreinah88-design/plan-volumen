@@ -154,7 +154,7 @@ function amgExHTML(e,key){var S=e.s,bi=-1,mx=-1;S.forEach(function(s,i){var v=s[
     '<div class="fzsp amgxd"'+(ab?'':' hidden')+'>'+S.map(function(s,i){return '<span'+(i===bi&&S.length>1?' class="best"':'')+'><i>'+(i+1)+'</i>'+(s[0]==null?'<b>'+s[1]+'</b> reps':'<b>'+kgs(s[0])+'</b> lb × '+s[1])+'</span>';}).join("")+'</div></li>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
-    '<div class="amgpw">'+(prev?'<b>'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
+    '<div class="amgpw">'+(prev?'<b translate="no">'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'" translate="no">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
     (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
   if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgdbl="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i></div>';}
   else if(prev&&prev.foto)h+='<div class="amgft amgft0"><span class="small muted">Aquí va tu foto del día</span></div>';
@@ -206,7 +206,7 @@ function amgMuroHTML(){var ok=AMG.amigos.filter(function(a){return a.estado==="o
   return h;}
 function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){return a.estado==="recibida";}),env=A.filter(function(a){return a.estado==="enviada";}),ok=A.filter(function(a){return a.estado==="ok";});
   function fila(a,btns,link){return '<li class="amgfi">'+(link?'<button type="button" class="amgu" data-amgu="'+esc(a.alias)+'" aria-label="Ver el perfil de '+esc(a.nombre)+'">'+amgAv(a.nombre,a.color)+'</button>':amgAv(a.nombre,a.color))+
-    '<span>'+(link?'<button type="button" class="amgu amgun" data-amgu="'+esc(a.alias)+'">'+esc(a.nombre)+'</button>':'<b>'+esc(a.nombre)+'</b>')+'<small>@'+esc(a.alias)+'</small></span><span class="amgfb">'+btns+'</span></li>';}
+    '<span>'+(link?'<button type="button" class="amgu amgun" data-amgu="'+esc(a.alias)+'" translate="no">'+esc(a.nombre)+'</button>':'<b translate="no">'+esc(a.nombre)+'</b>')+'<small>@'+esc(a.alias)+'</small></span><span class="amgfb">'+btns+'</span></li>';}
   var h='<div class="card amgbus"><label class="amgf"><span>Busca a alguien por su usuario</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgq" type="text" maxlength="21" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="usuario"></span></label>'+
     '<button type="button" class="btn pri" data-amg="sol"'+(AMG.busy==="sol"?' disabled':'')+'>Enviar solicitud</button>'+
     (AMG.msg?'<p class="small amgmsg" role="status">'+esc(AMG.msg)+'</p>':'')+
@@ -226,7 +226,7 @@ function amgAjHTML(){var c=amgCfg();
 function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nombre:y.nombre,color:y.color,yo:true,posts:AMG.pp.length,amigos:AMG.amigos.filter(function(a){return a.estado==="ok";}).length});
   if(!F)return AMG.busy==="perfil"?'<p class="small muted">Cargando…</p>':'<p class="small muted">No puedes ver este perfil.</p>';
   var h=(AMG.ver?'<button type="button" class="lnk amgbk" data-amgtab="muro">‹ Regresar</button>':'')+
-    '<div class="amgpf">'+amgAv(F.nombre,F.color,"xl")+'<div class="amgpfd"><h3>'+esc(F.nombre)+'</h3><small>@'+esc(F.alias)+'</small>'+
+    '<div class="amgpf">'+amgAv(F.nombre,F.color,"xl")+'<div class="amgpfd"><h3 translate="no">'+esc(F.nombre)+'</h3><small>@'+esc(F.alias)+'</small>'+
     '<div class="amgpfn"><span><b>'+F.posts+'</b> publicaciones</span><span><b>'+F.amigos+'</b> amigos</span></div></div></div>';
   if(F.yo)h+='<div class="gbtns"><button type="button" class="btn ghost sm" data-amg="editar" aria-pressed="'+AMG.edit+'">'+(AMG.edit?'Listo':'Editar perfil')+'</button><button type="button" class="btn ghost sm" data-amg="compartir">Compartir mi usuario</button><button type="button" class="btn ghost sm" data-amg="hnueva">Subir historia</button></div>';
   if(F.yo&&AMG.edit)h+=amgAjHTML();
@@ -282,7 +282,7 @@ function amgSolicitar(){var q=String(($("amgq")||{}).value||"").trim().replace(/
   AMG.busy="sol";AMG.msg="";amgPinta();
   amgRpc("amg_solicitar",{p_alias:q}).then(function(r){AMG.msg={enviada:"Listo: le mandaste solicitud a @"+q+".",ok:"Ahora tú y @"+q+" son amigos.",ya:"Ya son amigos.",tu:"Ese eres tú.","no-existe":"Nadie usa @"+q+". Revisa cómo se escribe.",limite:"Mandaste muchas solicitudes que aún no te contestan. Espera a que te acepten."}[r]||AMG_E.red;
     return r==="ok"||r==="enviada"?amgCarga():null;},function(e){AMG.msg=amgErr(e);}).then(function(){AMG.busy="";if(amgEnVista())amgPinta();});}
-function amgCompartir(){var t="Agrégame en Plan de Volumen, en la pestaña Amigos: @"+(AMG.yo?AMG.yo.alias:"");
+function amgCompartir(){var t=LT("Agrégame en Plan de Volumen, en la pestaña Amigos: @"+(AMG.yo?AMG.yo.alias:""));
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copiado");},function(){toast(t);});else toast(t);}
 function amgRepinta(){if(amgEnVista())amgPinta();if(AMG.lbp&&!$("lb").hidden&&$("lbbox").querySelector(".amglbp"))amgLbPost(AMG.lbp);}
 function amgReac(id,r,solo){var p=amgFindP(id);if(!p)return;var nr=p.yo===r&&!solo?-1:r;if(nr===p.yo)return;
@@ -315,11 +315,11 @@ function amgSvMueve(st){var S=AMG.sv;if(!S)return;var G=AMG.hist[S.g];S.vis=null
   amgSvPinta();}
 function amgSvPinta(){var S=AMG.sv,d=amgSvEl();if(!S)return;var G=AMG.hist[S.g],it=G.items[S.i],u=AMG.hf[it.id];clearTimeout(AMG.svT);
   var h='<div class="amgsvb'+(S.pausa||S.vis?' pau':'')+'">'+G.items.map(function(x,i){return '<i class="'+(i<S.i?'done':i===S.i?'cur':'')+'"><b></b></i>';}).join("")+'</div>'+
-    '<div class="amgsvh">'+amgAv(G.nombre,G.color)+'<span><b>'+esc(G.mio?"Tu historia":G.nombre)+'</b><small>'+esc(amgHace(it.t))+'</small></span><button type="button" class="amgsvx" data-amgsv="x" aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<div class="amgsvh">'+amgAv(G.nombre,G.color)+'<span><b'+(G.mio?'':' translate="no"')+'>'+esc(G.mio?"Tu historia":G.nombre)+'</b><small>'+esc(amgHace(it.t))+'</small></span><button type="button" class="amgsvx" data-amgsv="x" aria-label="Cerrar">'+ic("x")+'</button></div>'+
     '<div class="amgsvi">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Historia de '+esc(G.nombre)+'">':'<span class="small">'+(u==="x"?'No se pudo cargar la historia':'Cargando…')+'</span>')+
-    (it.texto?'<p class="amgsvt">'+esc(it.texto)+'</p>':'')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i>'+
+    (it.texto?'<p class="amgsvt" translate="no">'+esc(it.texto)+'</p>':'')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i>'+
     '<button type="button" class="amgsvp" data-amgsv="prev" aria-label="Anterior"></button><button type="button" class="amgsvn" data-amgsv="next" aria-label="Siguiente"></button></div>';
-  if(G.mio){h+='<div class="amgsvf">'+(S.vis?'<div class="amgsvl"><b>Vistas</b>'+(S.vis.length?'<ul>'+S.vis.map(function(v){return '<li>'+amgAv(v.nombre,v.color)+'<span>'+esc(v.nombre)+'</span><small>'+(v.r>=0?AMG_R[v.r]:'')+'</small></li>';}).join("")+'</ul>':'<p class="small">Nadie la ha visto todavía.</p>')+'</div>':'')+
+  if(G.mio){h+='<div class="amgsvf">'+(S.vis?'<div class="amgsvl"><b>Vistas</b>'+(S.vis.length?'<ul>'+S.vis.map(function(v){return '<li>'+amgAv(v.nombre,v.color)+'<span translate="no">'+esc(v.nombre)+'</span><small>'+(v.r>=0?AMG_R[v.r]:'')+'</small></li>';}).join("")+'</ul>':'<p class="small">Nadie la ha visto todavía.</p>')+'</div>':'')+
       '<button type="button" class="btn ghost sm" data-amgsv="vistas">'+ic("eye")+(it.vistas!=null?it.vistas+' ':'')+'vistas</button>'+
       (AMG.conf==="hdel"+it.id?'<button type="button" class="btn ghost sm amgwarn" data-amgsv="borrar">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgsv="borrarq">Borrar</button>')+'</div>';}
   else h+='<div class="amgsvf" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgsr="0" aria-pressed="'+(it.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
