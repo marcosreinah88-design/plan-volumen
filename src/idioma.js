@@ -102,8 +102,14 @@ function lgMotor(id,dic){
     /* "A y B": en el " y " donde las dos partes se entienden */
     for(i=c.indexOf(" y ");i>0;i=c.indexOf(" y ",i+1)){var ya1=lgT(c.slice(0,i),h+1,true),yb=ya1!=null?lgT(c.slice(i+3),h+1,true):null;if(yb!=null)return ya1+" "+LG_CJ[id][0]+" "+yb;}
     return null;}
+  /* comillas y paréntesis de la orilla que hacen pareja con uno de adentro: van los de la traducción, no los del español */
+  function mas(t,a,b){return t.split(a).length-t.split(b).length;}
+  function par(p,c){var q=[id==="de"?["„","“"]:["“","”"],["«","»"]],i;
+    if(p[2].charAt(0)==="»"&&mas(p[1],"«","»")>0){for(i=0;i<2&&mas(c,q[i][0],q[i][1])<=0;i++);p[2]=(i<2?(id==="fr"&&i===1?" ":"")+q[i][1]:"")+p[2].slice(1);}
+    if(p[2].charAt(0)===")"&&mas(p[1],"(",")")>0&&mas(c,"(",")")<=0)p[2]=p[2].slice(1);
+    if(/«$/.test(p[0])&&mas(p[1],"»","«")>0){for(i=0;i<2&&mas(c,q[i][1],q[i][0])<=0;i++);p[0]=p[0].slice(0,-1)+(i<2?q[i][0]+(id==="fr"&&i===1?" ":""):"");}}
   function lgT(s,h,nul){var p=lgParte(s),c=centro(p[1],h||0);if(c==null)return nul?null:s;
-    if(!p[1])return s;if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
+    if(!p[1])return s;par(p,c);if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
     if(id==="fr")p[2]=p[2].replace(/^[:;]/," $&");
     return p[0]+c+p[2];}
   return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$|^()(o)()$/.exec(s);if(cj&&cj[5])return LG_CJ[id][1];if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
@@ -120,7 +126,7 @@ function LT(s){return LGT?LGT(s):s;}
 function LB(s){return LGT?LGT(s)+" "+s:s;}
 function lgLoc(){return LG_LOC[LG]||"es-MX";}
 function lgPon(id){try{localStorage.setItem("pvmui:lang",id);}catch(e){}location.reload();}
-function lgChips(){return !LG_V.en?"":'<div class="lgs" translate="no" role="group" aria-label="Idioma / Language">'+LGS.map(function(x){return '<button type="button" class="chip" lang="'+x[0]+'" data-idi="'+x[0]+'" aria-pressed="'+(LG===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';}
+function lgChips(){return !LG_V.en?"":'<div class="lgs" translate="no" role="group" aria-label="Idioma / Language">'+LGS.map(function(x){return '<button type="button" class="chip" lang="'+x[0]+'" data-idi="'+x[0]+'" aria-pressed="'+(LG===x[0])+'">'+x[1]+'</button>';}).join("")+'</div><p class="small muted lgn">Las traducciones pueden tener errores. Si algo no coincide, vale la versión en español.</p>';}
 if(typeof document!=="undefined")(function(){
   var g=null;try{g=localStorage.getItem("pvmui:lang");}catch(e){}
   function hay(x){return LGS.some(function(l){return l[0]===x;});}
