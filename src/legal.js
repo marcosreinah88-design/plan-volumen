@@ -24,7 +24,8 @@
    - 2026-12-24a (pedido de Marcos): cuenta con respaldo cifrado en la nube (cuenta.js, supabase/sql/cuentas.sql). Se quedó APAGADA (CTA_ON) y sin publicarse.
    - 2026-12-24b (Marcos: "de los términos revísalos tú"): revisión contra la LFPDPPP, su Reglamento, la LFPC (art. 90) y el contrato de datos
      de Supabase: quién atiende, solicitud gratis y qué lleva, prórroga, 15 días para acudir a la Secretaría, qué proveedor es encargado y cuál no.
-   - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql). ===== */
+   - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql).
+   - 2026-12-24d (pedido de Marcos): las traducciones pueden tener errores; vale el español y se limita la responsabilidad (términos, punto 8). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -36,7 +37,7 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-24c",LGK="pvmui:lg";
+var LEGAL_V="2026-12-24d",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -113,6 +114,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   ctT('<p><b>Tu cuenta.</b> Es opcional, gratuita y personal. Tú cuidas tus formas de entrar y tu celular, y respondes por lo que se haga con ellos, salvo que la falla sea del servicio. Si pierdes todas tus formas de entrar, <b>nadie puede recuperar tu respaldo</b>, tampoco el responsable. Si crees que alguien más puede entrar, cambia la contraseña. El responsable puede cerrar cuentas que se usen para dañar el servicio o a otras personas, y se borran las que pasan 12 meses sin uso.</p><p><b>Recomendación importante: activa Face ID o huella.</b> Te recomendamos mucho hacerlo al crear tu cuenta. Es un toque, no tienes que recordar una contraseña y no te la pueden robar con una página falsa. No es obligatorio: puedes usar una contraseña y activarla después en Ajustes → Tus datos → Tu cuenta. La llave de Face ID o huella vive en tu iCloud o en tu cuenta de Google, y no pasa de una marca a otra: agrega otra forma de entrar para no quedarte fuera.'+ctX(' Si entras con XN, no borres los datos de la app en tu XD: sin ellos, esa forma deja de servir.')+'</p>')+
   '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar, pausarse o terminar en cualquier momento, y la revisión con IA tiene un límite diario. '+ctT('El respaldo de la cuenta es una ayuda, no una garantía: puede no estar disponible, atrasarse o perderse. ')+'Tus registros siguen en tu equipo aunque la nube falle; descarga tu respaldo en Ajustes de vez en cuando. Si el servicio va a terminar y es posible, se avisa antes en la app.</p>'+
   '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas, de no consultar a un profesional'+ctT(', de perder tus formas de entrar a la cuenta, de compartirlas')+' o de fallas de los proveedores. Esto no quita la responsabilidad que la ley no permite excluir (por ejemplo, la de un daño hecho a propósito) ni los derechos que te dé la Ley Federal de Protección al Consumidor.</p>'+
+  '<p><b>Traducciones.</b> La app está escrita en español. Las versiones en inglés, italiano, alemán y francés son una ayuda: no las revisó un traductor profesional y pueden tener errores, también en ejercicios, alimentos, alergias y textos de salud. Si algo no coincide, vale la versión en español. Si una duda toca tu salud, no te guíes solo por la traducción: revisa el texto en español o consulta a un profesional. Hasta donde la ley lo permita, y con los mismos límites del párrafo anterior, el responsable no responde por daños que vengan de un error de traducción.</p>'+
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
   '<h3>10. Ley aplicable</h3><p>Estos términos se rigen por las leyes de México. Cualquier conflicto se resuelve ante los tribunales competentes de Puebla, sin quitarte los derechos que la ley te dé como usuario.</p>'+
   '<h3>11. Si una parte no vale</h3><p>Si una autoridad declara que una parte de estos términos no es válida, el resto sigue vigente.</p>';};
@@ -137,7 +139,7 @@ function lgEl(){var d=$("lg");if(d)return d;d=document.createElement("div");d.id
   return d;}
 var lgRe={on:false,st:{t:false,p:false}};
 function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
-  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
+  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía y puede tener errores. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
   d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
 function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */

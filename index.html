@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-ibGezJ0EedraM4Dell03Fv4RBgesvFYe4aow9gWHuZM=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-LSiwm7aYE6Gm6NUMiecYbEEJzvnvvlw8CvdU3WqLIEo=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:4195580b92-->
+<!--pv-app--><!--pv-v:adb3e89128-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3073,6 +3073,8 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 /* idioma (src/idioma.js) */
 .lgs{display:flex;flex-wrap:wrap;gap:8px}
 .lgs .chip{min-height:40px}
+.lgn{margin:0}
+.bvhero .lgn{text-align:center;margin:0 0 6px}
 .lgs .chip[aria-pressed="true"]{border-color:var(--acc);color:var(--fg);box-shadow:inset 0 0 0 1px var(--acc)}
 .bvhero .lgs{justify-content:center;gap:5px;margin:2px 0 6px}.bvhero .lgs .chip{padding:7px 9px;font-size:.8rem}
 
@@ -3255,7 +3257,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
    - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
    - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
    ===== */
-var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"8c928bc5e9","it":"4456880917","de":"b179dc1ec3","fr":"7dc321dfcc"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"b2a213efc1","it":"aa371814b1","de":"9a65acafac","fr":"3a21f383c9"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
 var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
   it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
   de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
@@ -3348,8 +3350,14 @@ function lgMotor(id,dic){
     /* "A y B": en el " y " donde las dos partes se entienden */
     for(i=c.indexOf(" y ");i>0;i=c.indexOf(" y ",i+1)){var ya1=lgT(c.slice(0,i),h+1,true),yb=ya1!=null?lgT(c.slice(i+3),h+1,true):null;if(yb!=null)return ya1+" "+LG_CJ[id][0]+" "+yb;}
     return null;}
+  /* comillas y paréntesis de la orilla que hacen pareja con uno de adentro: van los de la traducción, no los del español */
+  function mas(t,a,b){return t.split(a).length-t.split(b).length;}
+  function par(p,c){var q=[id==="de"?["„","“"]:["“","”"],["«","»"]],i;
+    if(p[2].charAt(0)==="»"&&mas(p[1],"«","»")>0){for(i=0;i<2&&mas(c,q[i][0],q[i][1])<=0;i++);p[2]=(i<2?(id==="fr"&&i===1?" ":"")+q[i][1]:"")+p[2].slice(1);}
+    if(p[2].charAt(0)===")"&&mas(p[1],"(",")")>0&&mas(c,"(",")")<=0)p[2]=p[2].slice(1);
+    if(/«$/.test(p[0])&&mas(p[1],"»","«")>0){for(i=0;i<2&&mas(c,q[i][1],q[i][0])<=0;i++);p[0]=p[0].slice(0,-1)+(i<2?q[i][0]+(id==="fr"&&i===1?" ":""):"");}}
   function lgT(s,h,nul){var p=lgParte(s),c=centro(p[1],h||0);if(c==null)return nul?null:s;
-    if(!p[1])return s;if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
+    if(!p[1])return s;par(p,c);if(id!=="es")p[0]=p[0].replace(/[¿¡]/g,"");if(/^[¿¡]/.test(c))c=c.slice(1);
     if(id==="fr")p[2]=p[2].replace(/^[:;]/," $&");
     return p[0]+c+p[2];}
   return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$|^()(o)()$/.exec(s);if(cj&&cj[5])return LG_CJ[id][1];if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
@@ -3366,7 +3374,7 @@ function LT(s){return LGT?LGT(s):s;}
 function LB(s){return LGT?LGT(s)+" "+s:s;}
 function lgLoc(){return LG_LOC[LG]||"es-MX";}
 function lgPon(id){try{localStorage.setItem("pvmui:lang",id);}catch(e){}location.reload();}
-function lgChips(){return !LG_V.en?"":'<div class="lgs" translate="no" role="group" aria-label="Idioma / Language">'+LGS.map(function(x){return '<button type="button" class="chip" lang="'+x[0]+'" data-idi="'+x[0]+'" aria-pressed="'+(LG===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>';}
+function lgChips(){return !LG_V.en?"":'<div class="lgs" translate="no" role="group" aria-label="Idioma / Language">'+LGS.map(function(x){return '<button type="button" class="chip" lang="'+x[0]+'" data-idi="'+x[0]+'" aria-pressed="'+(LG===x[0])+'">'+x[1]+'</button>';}).join("")+'</div><p class="small muted lgn">Las traducciones pueden tener errores. Si algo no coincide, vale la versión en español.</p>';}
 if(typeof document!=="undefined")(function(){
   var g=null;try{g=localStorage.getItem("pvmui:lang");}catch(e){}
   function hay(x){return LGS.some(function(l){return l[0]===x;});}
@@ -8328,7 +8336,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.25-19a540";
+var APPV="2026.12.25-23879e";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8769,7 +8777,8 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-24a (pedido de Marcos): cuenta con respaldo cifrado en la nube (cuenta.js, supabase/sql/cuentas.sql). Se quedó APAGADA (CTA_ON) y sin publicarse.
    - 2026-12-24b (Marcos: "de los términos revísalos tú"): revisión contra la LFPDPPP, su Reglamento, la LFPC (art. 90) y el contrato de datos
      de Supabase: quién atiende, solicitud gratis y qué lleva, prórroga, 15 días para acudir a la Secretaría, qué proveedor es encargado y cuál no.
-   - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql). ===== */
+   - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql).
+   - 2026-12-24d (pedido de Marcos): las traducciones pueden tener errores; vale el español y se limita la responsabilidad (términos, punto 8). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -8781,7 +8790,7 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-24c",LGK="pvmui:lg";
+var LEGAL_V="2026-12-24d",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -8858,6 +8867,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   ctT('<p><b>Tu cuenta.</b> Es opcional, gratuita y personal. Tú cuidas tus formas de entrar y tu celular, y respondes por lo que se haga con ellos, salvo que la falla sea del servicio. Si pierdes todas tus formas de entrar, <b>nadie puede recuperar tu respaldo</b>, tampoco el responsable. Si crees que alguien más puede entrar, cambia la contraseña. El responsable puede cerrar cuentas que se usen para dañar el servicio o a otras personas, y se borran las que pasan 12 meses sin uso.</p><p><b>Recomendación importante: activa Face ID o huella.</b> Te recomendamos mucho hacerlo al crear tu cuenta. Es un toque, no tienes que recordar una contraseña y no te la pueden robar con una página falsa. No es obligatorio: puedes usar una contraseña y activarla después en Ajustes → Tus datos → Tu cuenta. La llave de Face ID o huella vive en tu iCloud o en tu cuenta de Google, y no pasa de una marca a otra: agrega otra forma de entrar para no quedarte fuera.'+ctX(' Si entras con XN, no borres los datos de la app en tu XD: sin ellos, esa forma deja de servir.')+'</p>')+
   '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar, pausarse o terminar en cualquier momento, y la revisión con IA tiene un límite diario. '+ctT('El respaldo de la cuenta es una ayuda, no una garantía: puede no estar disponible, atrasarse o perderse. ')+'Tus registros siguen en tu equipo aunque la nube falle; descarga tu respaldo en Ajustes de vez en cuando. Si el servicio va a terminar y es posible, se avisa antes en la app.</p>'+
   '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas, de no consultar a un profesional'+ctT(', de perder tus formas de entrar a la cuenta, de compartirlas')+' o de fallas de los proveedores. Esto no quita la responsabilidad que la ley no permite excluir (por ejemplo, la de un daño hecho a propósito) ni los derechos que te dé la Ley Federal de Protección al Consumidor.</p>'+
+  '<p><b>Traducciones.</b> La app está escrita en español. Las versiones en inglés, italiano, alemán y francés son una ayuda: no las revisó un traductor profesional y pueden tener errores, también en ejercicios, alimentos, alergias y textos de salud. Si algo no coincide, vale la versión en español. Si una duda toca tu salud, no te guíes solo por la traducción: revisa el texto en español o consulta a un profesional. Hasta donde la ley lo permita, y con los mismos límites del párrafo anterior, el responsable no responde por daños que vengan de un error de traducción.</p>'+
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
   '<h3>10. Ley aplicable</h3><p>Estos términos se rigen por las leyes de México. Cualquier conflicto se resuelve ante los tribunales competentes de Puebla, sin quitarte los derechos que la ley te dé como usuario.</p>'+
   '<h3>11. Si una parte no vale</h3><p>Si una autoridad declara que una parte de estos términos no es válida, el resto sigue vigente.</p>';};
@@ -8882,7 +8892,7 @@ function lgEl(){var d=$("lg");if(d)return d;d=document.createElement("div");d.id
   return d;}
 var lgRe={on:false,st:{t:false,p:false}};
 function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
-  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
+  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía y puede tener errores. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
   d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
 function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */
