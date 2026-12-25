@@ -19,6 +19,7 @@ function busL(){
   var L=[
     {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Amigos",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
     {t:"Tus deportes",s:"Natación, fútbol, tenis… y qué días los haces",w:"Más › Tu día",k:"deporte deportes natacion nadar alberca tenis padel basquet basketball baloncesto futbol soccer voleibol correr running bici ciclismo caminar yoga box artes marciales baile escalar actividad otro entrenamiento gps strava recorrido ruta",ic:"ball",go:"dep"},
+    {t:"Escanear producto",s:"Anota lo que comiste con su código de barras",w:"Hoy › Productos",k:"escanear escaner codigo barras producto etiqueta comida extra calorias registrar anotar snack antojo",ic:"barras",go:"pr",pr:1},
     {t:"Mis tomas",s:"Medicamentos y suplementos, con aviso",w:"Más › Tu día",k:"medicamento medicamentos medicina pastilla pastillas tratamiento vitamina vitaminas suplemento suplementos creatina omega hierro receta toma recordatorio salud",ic:"cre",go:"tom"},
     {t:"Pausar mi plan",s:"Exámenes, enfermedad o descanso, sin perder tu racha",w:"Más › Tu día",k:"pausa pausar examenes finales enfermo enferma enfermedad gripa lesion lesionado descanso descansar parar racha trabajo no puedo entrenar ya volvi",ic:"moon",go:"pau"},
     {t:"Zonas que cuido",s:"Lo que te duele o molesta al entrenar",w:"Más › Tu día",k:"dolor duele molestia rodilla hombro espalda baja codo muñeca lesion zona cuidar",ic:"heart",go:"zon",zu:1},
@@ -43,8 +44,9 @@ function busL(){
   if(pwa){
     L.push({t:"Avisos",s:"Activar, apagar o mandar uno de prueba",w:A,k:"notificaciones notificacion recordatorios alarmas activar apagar prueba no me llegan",ic:"bell",aj:"Avisos",card:"Avisos"});
     (typeof avCats==="function"?avCats():typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
-    L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"},
-      {t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
+    if(typeof ctPuede==="function"&&ctPuede())L.push({t:"Tu cuenta",s:"Respaldo en la nube para cambiar de celular",w:D,k:"cuenta usuario contraseña respaldo nube cambiar de celular entrar sesion recuperar clave perder",ic:"cloud",aj:"Tus datos",card:"Tu cuenta"});
+    if(!(typeof ctOn==="function"&&ctOn()))L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"});
+    L.push({t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
     if(typeof amgOn==="function"&&amgOn())L.push({t:"Amigos",s:"Tu muro, tus amigos y qué publicas",w:"Pestaña Amigos",k:"amigos red social muro publicar compartir publicacion solicitud agregar quitar eliminar seguir foto reacciones historias historia me gusta like perfil copiar rutina instagram",ic:"users",go:"amg"});
     if(bv)L.push({t:"Aviso de privacidad y términos",s:"Lo que aceptaste",w:D,k:"privacidad terminos legal condiciones arco datos personales",ic:"cloud",aj:"Tus datos",card:"Aviso de privacidad y términos"});
     if(typeof brOn==="function"&&brOn())L.push({t:"Borrar mis datos",s:"Borra todo de este equipo y de la nube",w:D,k:"borrar eliminar cuenta todo datos",ic:"cloud",aj:"Tus datos",card:"Borrar mis datos"});
@@ -58,7 +60,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.tc||(typeof tecOn==="function"&&typeof PF!=="undefined"&&tecOn()))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
+  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.tc||(typeof tecOn==="function"&&typeof PF!=="undefined"&&tecOn()))&&(!x.pr||(typeof prOn==="function"&&typeof PF!=="undefined"&&prOn()))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -87,6 +89,7 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="cor"||o.go==="nat"||o.go==="bic"){YOT=o.go;show("entreno");return;}
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
+  if(o.go==="pr"){selDay=TODAY;show("hoy");prAbrir("");return;}
   if(o.go==="tom"){renderMas();tmAbrir();return;}
   if(o.go==="coc"){cmSeg="batch";show("comida");cocAbrir();return;}
   if(o.go==="pau"){renderMas();pzAbrir();return;}

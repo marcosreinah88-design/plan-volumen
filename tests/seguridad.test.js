@@ -17,9 +17,9 @@ if(m){const csp={};m[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{
   // único sitio de fuera permitido para scripts y marcos: el CAPTCHA de Cloudflare (Turnstile), y solo si hay Site key en src/nube.js
   const TS=/,ts:"([^"]+)"\}/.test(rd('src/nube.js')),CF='https://challenges.cloudflare.com';
   ok(csp['script-src']&&csp['script-src'].length&&csp['script-src'].every(x=>/^'sha256-[A-Za-z0-9+/=]+'$/.test(x)||(TS&&x===CF)),'script-src solo con huellas sha256 (y Turnstile)');
-  ok(csp['frame-src']&&csp['frame-src'].join(' ')===(TS?CF:"'none'"),"frame-src debe ser 'none' (o solo Turnstile)");
+  ok(csp['frame-src']&&csp['frame-src'].join(' ')==="'self'"+(TS?' '+CF:''),"frame-src: solo este sitio (lector de códigos) y Turnstile");
   ['object-src','base-uri','form-action'].forEach(k=>ok(csp[k]&&csp[k].join(' ')==="'none'",k+" debe ser 'none'"));
-  const CON=["'self'",'https://api.github.com','https://gist.githubusercontent.com','https://generativelanguage.googleapis.com'];
+  const CON=["'self'",'https://api.github.com','https://gist.githubusercontent.com','https://generativelanguage.googleapis.com','https://world.openfoodfacts.org'];
   (csp['connect-src']||[]).forEach(x=>ok(CON.indexOf(x)>=0||/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(x),'connect-src nuevo sin revisar: '+x));
   // imágenes de fuera: solo los cuadros del mapa del GPS (src/mapa.js)
   (csp['img-src']||[]).forEach(x=>ok(["'self'",'data:','blob:','https://tile.openstreetmap.org'].indexOf(x)>=0,'img-src nuevo sin revisar: '+x));
@@ -34,6 +34,13 @@ if(mc){const c={};mc[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{
   ok(/^'self' 'wasm-unsafe-eval' 'sha256-[A-Za-z0-9+/=]+'$/.test(c['script-src']||''),'camara: script-src');}
 ok(!/MediaRecorder|toDataURL|toBlob|captureStream|sendBeacon/.test(rd('src/camara/camara.js')),'camara: no debe grabar ni exportar video');
 ok(!/odml\.pa\.googleapis|play\.googleapis/.test(rd('camara/ia/0.10.35/vision_bundle.mjs')),'camara: la librería manda estadísticas a Google');
+
+// 1c. lector de códigos (escaner/): igual que la cámara, la imagen no puede salir
+const esc=rd('escaner/index.html'),me=/<meta http-equiv="Content-Security-Policy" content="([^"]+)">/.exec(esc);ok(me,'escaner/index.html sin CSP');
+if(me){const c={};me[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{const p=d.split(/\s+/);c[p[0]]=p.slice(1).join(' ');});
+  ok(c['default-src']==="'none'"&&c['connect-src']==="'self'"&&c['img-src']==="'none'"&&c['frame-src']==="'none'"&&c['form-action']==="'none'",'escaner: la CSP deja hablar con otro sitio');
+  ok(/^'self' 'wasm-unsafe-eval' 'sha256-[A-Za-z0-9+/=]+'$/.test(c['script-src']||''),'escaner: script-src');}
+ok(!/MediaRecorder|toDataURL|toBlob|captureStream|sendBeacon|fetch\(/.test(rd('src/escaner/lector.js')),'escaner: no debe grabar ni exportar la imagen');
 
 // 2. código peligroso
 const SRC=fs.readdirSync(path.join(R,'src')).filter(f=>/\.js$/.test(f)).map(f=>['src/'+f,rd('src/'+f)]);

@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-+Nb3fN6blV5IRcKqBjF+y8QGRvs9AOSA0Ogz56+L8o8=' 'sha256-6R+UREHlc7s65Uc13CRepJfNixKdSh6QKNj/iX7g054=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-8KdDBz+fytEZt9dsKYdNc5m9vdVy0V4xHyAA4WQAhcg=' 'sha256-CfSPYN+DzyDb96dUPzTYwSnrZOcg9EgN9USTzfglGpY=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:ad12597cc8-->
+<!--pv-app--><!--pv-v:f588a3793a-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -310,7 +310,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 .thumbs img{width:56px;height:56px;object-fit:contain;display:block}
 .thumbs img+img{border-left:1px solid var(--line)}
 .thumbs .num{position:absolute;left:4px;top:4px;font-family:var(--display);font-weight:800;font-size:.9rem;background:var(--bg);color:var(--fg);border-radius:6px;padding:1px 6px;line-height:1.2}
-.ex-info{display:grid;gap:4px;min-width:0}
+.ex-info{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0}
 .ex-info h3{font-size:1rem;line-height:1.25;font-weight:700}
 .ex-meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-family:var(--mono);font-size:.76rem;color:var(--muted)}
 .ex-meta .ss{color:var(--gym);background:var(--gym-soft);border-radius:5px;padding:1px 6px}
@@ -350,6 +350,10 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 /* lightbox */
 .lb{position:fixed;inset:0;z-index:40;background:rgba(5,8,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
+/* con la ventana abierta no se pinta ni se mueve lo de atrás: en iPhone una tarjeta animada podía quedar encima de la ventana */
+body:has(>.lb:not([hidden]))>:is(main,.top,.nav,.timer){visibility:hidden}
+html:has(body>.lb:not([hidden])),html:has(body>.lb:not([hidden])) body{overflow:hidden}
+.lb .box{overscroll-behavior:contain}
 .lb .box{background:var(--surface);border:1px solid var(--line2);border-radius:20px;max-width:640px;width:100%;max-height:100%;overflow:auto;display:grid;gap:12px;padding:14px}
 .lb .imgs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .lb .imgs figure{margin:0;display:grid;gap:4px}
@@ -2812,7 +2816,10 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .ex.en .ex-top .enfold{align-self:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--surface2);cursor:pointer;display:grid;place-items:center;padding:0}
 .ex.en .ex-top .enfold::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-2px) rotate(45deg)}
 .ex.en .ex-top .enfold[aria-expanded="true"]::before{transform:translateY(2px) rotate(-135deg)}
-.ex.en:not(.fold) .ex-top{grid-template-columns:auto minmax(0,1fr) auto auto}
+/* abierta: la flecha va debajo del dibujo de músculos, para dejarle el ancho al nombre */
+.ex.en:not(.fold) .ex-top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr}
+.ex.en:not(.fold) .ex-top>:is(.thumbs,.ex-info){grid-row:1/span 2}
+.ex.en:not(.fold) .ex-top>.enfold{grid-column:3;align-self:start;justify-self:center}
 .ex.en.fold .ex-top{grid-template-columns:auto minmax(0,1fr) auto}
 .ex.en.fold.enok{opacity:.72}
 .ex.en.fold.enok .enfold{background:var(--ok);border-color:var(--ok)}
@@ -2980,6 +2987,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .fov>svg{bottom:auto;right:6px;top:calc(50% + 6px)}.fob>.swop~.fov>svg,.fob>.cjop~.fov>svg{top:calc(50% + 14px)}.fob>.armim~.fov>svg{right:2px}
 .yoex{grid-template-columns:104px minmax(0,1fr) auto}
 .yoex .fopar{flex-direction:column;align-items:center}.yoex .fopar img{width:84px;height:84px}
+@media (max-width:375px){.ex.en:not(.fold) .thumbs img{width:46px;height:46px}}
 @media (max-width:350px){.ex.en .thumbs img{width:46px;height:46px}.yoex{grid-template-columns:84px minmax(0,1fr) auto}}
 /* ===== entrenador semanal (entrenador.js, 23 dic 2026) ===== */
 .cch{display:grid;gap:12px}
@@ -3027,6 +3035,79 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .rtps{display:grid;gap:6px}.rtp{appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:14px;border:1px solid var(--line2);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
 .rtp>span:nth-child(2){flex:1;min-width:0;display:grid}.rtp small{color:var(--muted)}.rtp[aria-pressed="true"]{border-color:var(--gym);background:var(--gym-soft)}.rtp[disabled]{opacity:.5}.rtp>svg{width:20px;height:20px;stroke:var(--gym);stroke-width:2.5;fill:none}
 
+/* ===== escáner de productos (escaner.js, 23 dic 2026) ===== */
+.prc{display:grid;gap:10px}
+.prc[hidden]{display:none}
+.prh{display:flex;align-items:center;gap:8px}
+.prh svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--food);stroke-width:2;stroke-linecap:round}
+.prh h3{margin:0;font-size:1.05rem}
+.prh span{margin-left:auto;font-size:.82rem;color:var(--muted);text-align:right}
+.prc p{margin:0}
+.prc>.btn{min-height:44px}
+.prl,.lb .prl{list-style:none;margin:0;padding:0;display:grid}
+.prl li{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--line);padding:6px 0}
+.prl li>div,.pru button{display:grid;gap:2px;min-width:0}
+.prl b{font-size:.92rem;overflow-wrap:anywhere}
+.prl small{font-size:.8rem;color:var(--muted)}
+.prl .lnk{flex:none;min-height:44px;padding:0 4px}
+.pru button{appearance:none;background:none;border:0;padding:4px 0;width:100%;min-height:44px;text-align:left;color:inherit;font:inherit;cursor:pointer;align-content:center}
+.prmb{justify-self:start;min-height:44px}
+.prfr{display:block;width:100%;height:min(46vh,340px);border:0;border-radius:14px;background:#0E1113}
+.prcod{display:grid;gap:6px}
+.prcod>div{display:flex;gap:8px}
+.prcod input,.prin input{background:var(--surface);border:1px solid var(--line2);border-radius:10px;color:var(--fg);font:500 1rem var(--body);padding:9px 11px;min-height:44px;width:100%;min-width:0;box-sizing:border-box}
+.lb .box>.lnk{justify-self:start;min-height:44px}
+#lbbox h4{margin:0;font-size:.95rem}
+#prerr:empty,#prt:empty{display:none}
+.prbus{padding:28px 0;text-align:center}
+.prn{display:grid;gap:2px}.prn b{font-size:1.1rem;overflow-wrap:anywhere}.prn small{color:var(--muted)}
+.prv{display:flex;flex-wrap:wrap;gap:4px 14px;margin:0;font-size:.9rem;color:var(--muted)}.prv b{color:var(--fg)}
+.prg{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prg label{display:grid;gap:4px;font-size:.86rem}
+.prg label:first-child{grid-column:1/-1}
+.prin{position:relative;display:block}
+.prin input{padding-right:46px}
+.prin i{position:absolute;right:12px;top:0;height:44px;display:flex;align-items:center;font-style:normal;font-size:.86rem;color:var(--muted);pointer-events:none}
+.prt{margin:0;font-size:1rem;background:var(--food-soft);border-radius:12px;padding:10px 12px}
+.prt small{display:block;color:var(--warn);font-size:.84rem;margin-top:2px}
+
+/* cuenta con respaldo (cuenta.js, 24 dic 2026) */
+#ctcard p{margin:0}
+.ctf{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.ctf .lgl.small{justify-self:start;min-height:44px}
+.ctojo{display:flex;gap:8px;align-items:center;min-height:32px}.ctojo input{width:20px;height:20px;margin:0;accent-color:var(--pri)}
+.ctamg{display:grid;gap:8px;justify-items:start}.ctamg h3,.ctamg p{margin:0}
+#ctcard .btn:disabled{opacity:.5}
+/* crear y entrar a pantalla completa */
+.ctl{z-index:59;background:radial-gradient(120% 46% at 50% -8%,color-mix(in srgb,var(--pri) 26%,transparent),transparent 70%),var(--bg)}
+.cttop{position:sticky;top:0;z-index:1;max-width:420px;margin:0 auto;padding-top:max(10px,env(safe-area-inset-top,0px))}
+.ctx{width:44px;height:44px;margin-left:-10px;display:grid;place-items:center;background:none;border:0;color:var(--fg);cursor:pointer}
+.ctln{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ctl .ctlb{max-width:420px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:0 4px max(28px,env(safe-area-inset-bottom,0px))}
+.ctl .ctlb p{margin:0}
+.cthd{display:grid;justify-items:center;text-align:center;gap:8px;margin:2px 0 6px}
+.cthd img{border-radius:17px;box-shadow:0 10px 28px color-mix(in srgb,var(--pri) 35%,transparent)}
+.cthd h2{margin:10px 0 0;font:700 1.75rem/1.15 var(--body);letter-spacing:-.02em;outline:0}
+.cthd p{color:var(--muted);font-size:1rem;line-height:1.45;max-width:32ch}
+.ctvias{display:grid;gap:10px}
+.ctb{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:10px 16px;border-radius:14px;border:1px solid transparent;font:600 1rem/1.25 var(--body);cursor:pointer;transition:transform .12s,opacity .15s}
+.ctb:active{transform:scale(.985)}.ctb:disabled{opacity:.55}.ctb svg{width:20px;height:20px;flex:none}
+.ctb:focus-visible,.ctx:focus-visible{outline:3px solid color-mix(in srgb,var(--pri) 55%,transparent);outline-offset:2px}
+.ctpk{background:var(--pri);color:#fff}.ctpk svg.ctln{width:24px;height:24px}
+.ct-google{background:#fff;border-color:#747775;color:#1f1f1f;font-family:Roboto,var(--body);font-weight:500}
+.ct-azure{background:#fff;border-color:#8c8c8c;color:#5e5e5e;font-family:"Segoe UI",var(--body)}
+:root[data-theme="dark"] .ct-google{background:#131314;border-color:#8e918f;color:#e3e3e3}
+:root[data-theme="dark"] .ct-azure{background:#2f2f2f;border-color:#2f2f2f;color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ct-google{background:#131314;border-color:#8e918f;color:#e3e3e3}:root:not([data-theme="light"]) .ct-azure{background:#2f2f2f;border-color:#2f2f2f;color:#fff}}
+.cto{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.88rem}.cto::before,.cto::after{content:"";flex:1;height:1px;background:var(--line2)}
+.cttag{font-size:.75rem;font-weight:600;background:rgba(255,255,255,.2);border-radius:999px;padding:2px 9px}
+.ctlnk{min-height:44px;font-weight:600;text-decoration:none}.ctlb>.ctlnk{justify-self:center}
+.ctsw{text-align:center;color:var(--muted);font-size:.95rem}
+.ctpie{display:flex;gap:10px;align-items:flex-start;color:var(--muted);font-size:.84rem;line-height:1.45;border-top:1px solid var(--line);padding-top:14px}.ctpie svg{width:18px;height:18px;margin-top:1px}
+.ctwait{text-align:center;font-weight:600;color:var(--pri)}
+.ctay{margin:0;padding-left:20px;display:grid;gap:12px;line-height:1.45}
+.ctprot{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}.ctprot p{margin:0}
+
 </style>
 
 <header class="top">
@@ -3062,6 +3143,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
     <div class="card ieplan" id="ieplan" hidden></div>
     <div class="sec-h"><h2 id="tlh">Tu día</h2><span class="r eyebrow" id="tlsub"></span></div>
     <div class="tl" id="tl"></div>
+    <div class="card prc" id="prc" hidden></div>
     <div class="card depc" id="depc" hidden></div>
     <div class="card habits" id="habits"></div>
   </section>
@@ -3519,7 +3601,7 @@ function pfReload(){var now="";try{now=localStorage.getItem("pvm:perfil")||"";}c
 var IMG=PD.img, GD=PD.days, FR=PD.frag;
 /* foto j (0 inicio, 1 final) de un ejercicio, sacada de nuestro modelo (src/modelo/fotos.js): ex/m-<id>-0.webp y -1.webp. build.py pone IM_V (la
    huella de todas las fotos) e IM_A (los que usan las fotos de otro). Sin build.py (el artefacto de Claude) salen las de data.json (img) */
-var IM_V="c65edb44d5",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
+var IM_V="5412302432",IM_A={"dp-sol":"co-caminar","dp-rab":"dp-cor","dp-pl0":"plancha","yo-plancha-ant":"plancha","dp-xla":"lagartijas","vj-pu1":"dp-pue","dp-jue":"dp-con","dp-pas":"dp-par","dp-ron":"dp-par","dp-pel":"dp-ant","dp-rec":"dp-ant","dp-rpe":"dp-rde","dp-rvp":"dp-rvo","dp-rpu":"dp-rsa","dp-xes":"dp-xde","dp-xma":"dp-xcc","na-lib":"na-cro","na-com":"na-cro","vj-lag":"lagartijas","vj-lagc":"lagartijas-cerradas","vj-pla":"plancha","vj-pll":"plancha-lateral","vj-bic":"bicho-muerto"};
 function mdFoto(id,j){return IM_V&&id?"ex/m-"+(IM_A[id]||id)+"-"+j+".webp?v="+IM_V:"";}
 function exImg(e,j){if(IM_V)return mdFoto(mdDe(e),j);var im=e&&e.img||[];return im.length?IMG[im[j]!=null?im[j]:im[0]]||"":"";}
 
@@ -4919,6 +5001,7 @@ function bwEx(){return bwU()==="lb"?"152.4":"69.2";}
 function sameDay(a,b){return ddiff(a,b)===0;}
 var ICON={book:'<path d="M4.5 19V5.5A2.5 2.5 0 0 1 7 3h12.5v14H7a2.5 2.5 0 0 0-2.5 2.5v0A2.5 2.5 0 0 0 7 22h12.5v-5"/>',
   ruler:'<path d="M3 16.5 16.5 3l4.5 4.5L7.5 21z"/><path d="M7 12.5l2 2M10 9.5l2 2M13 6.5l2 2"/>',
+  barras:'<path d="M4 5.5v13M7.5 5.5v13M10 5.5v13M13.5 5.5v13M17 5.5v13M20 5.5v13"/>',
   camera:'<path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.5a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13.5" r="3.5"/>',
   medal:'<circle cx="12" cy="15" r="5.5"/><path d="M8.5 10.5 6 3h4l2 5M15.5 10.5 18 3h-4l-2 5"/>',
   gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
@@ -4960,7 +5043,7 @@ var PWA=true;
 /* si alguien intenta meter la app instalable dentro de otra página (para engañarte con clics), se sale */
 if(PWA){try{if(window.top!==window.self){window.top.location=window.self.location.href;}}catch(e){document.documentElement.style.display="none";}}
 /* documentos que se guardan, respaldan y sincronizan */
-var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas|perfil|tomas|entrenador)$/;
+var DOCRE=/^(d-\d{4}-\d\d-\d\d|weights|best|last|shop|cfg|tanita|medidas|perfil|tomas|entrenador|prod)$/;
 var S={col:null,cache:{},timer:{},busy:{},again:{},dirty:{},mode:"local"};
 /* ===== seguridad: todo lo que se lee del equipo, de un respaldo o de GitHub pasa por aquí antes de usarse.
    Quita caracteres con los que se podría meter código (< > " ' ` \), llaves peligrosas (__proto__), tamaños absurdos y tipos raros. ===== */
@@ -4982,6 +5065,7 @@ function sanDoc(k,v){
   if(k==="perfil")return pfSan(v);
   if(k==="tomas"){var tmo={e:tmSan(v.e)};if(typeof v._t==="number")tmo._t=v._t;return tmo;}
   if(k==="entrenador"){var cco={e:cchSan(v.e)};if(typeof v._t==="number")cco._t=v._t;return cco;}   /* entrenador semanal (entrenador.js) */
+  if(k==="prod"){var pro={e:prSan(v.e)};if(typeof v._t==="number")pro._t=v._t;return pro;}   /* productos escaneados (escaner.js) */
   var o=sanV(v,0),obj=function(x){return x!=null&&typeof x==="object"&&!Array.isArray(x);};
   if(String(k).indexOf("d-")===0){
     /* menú elegido: aquí solo se revisa que sea un número; dayMenu() ignora el que no exista en el plan de ese día
@@ -5008,6 +5092,8 @@ function sanDoc(k,v){
     if(o.dp!=null){var dpx=depSanDia(o.dp);if(dpx)o.dp=dpx;else delete o.dp;}
     /* mis tomas (tomas.js): tm[toma] = hora en que se marcó */
     if(o.tm!=null){var tmx=tmSanDia(o.tm);if(tmx)o.tm=tmx;else delete o.tm;}
+    /* productos (escaner.js): pr[id] = lo que se comió, 0 = quitado */
+    if(o.pr!=null){var prx=prSanDia(o.pr);if(prx)o.pr=prx;else delete o.pr;}
     /* modo viaje (viaje.js): vj = series de la rutina de viaje, [[0|1,…],…] */
     if(o.vj!=null){var vjx=vjSanDia(o.vj);if(vjx)o.vj=vjx;else delete o.vj;}
     if(o.oc!=null){if(!obj(o.oc))delete o.oc;else Object.keys(o.oc).forEach(function(m){var v=o.oc[m];if(!/^[a-z]{2,4}$/.test(m)||!(v===0||v===1||v===2||v===3))delete o.oc[m];});}
@@ -5051,7 +5137,7 @@ function sanDoc(k,v){
 function lsGet(k){try{var v=localStorage.getItem("pvm:"+k);return v?sanDoc(k,JSON.parse(v)):null;}catch(e){return null;}}
 function lsSet(k,v){try{localStorage.setItem("pvm:"+k,JSON.stringify(v));}catch(e){}}
 function sget(k){if(!(k in S.cache))S.cache[k]=lsGet(k);return S.cache[k];}
-function sput(k,v){if(/^(d-|weights$|tanita$)/.test(k)&&typeof mdSoon==="function")mdSoon();v._t=Date.now();S.cache[k]=v;lsSet(k,v);S.dirty[k]=1;if(PWA){ghSoon();if(typeof avnSoon==="function")avnSoon();}if(S.col){clearTimeout(S.timer[k]);S.timer[k]=setTimeout(function(){flush(k);},700);}}
+function sput(k,v){if(/^(d-|weights$|tanita$)/.test(k)&&typeof mdSoon==="function")mdSoon();v._t=Date.now();S.cache[k]=v;lsSet(k,v);S.dirty[k]=1;if(PWA){ghSoon();if(typeof ctSoon==="function")ctSoon();if(typeof avnSoon==="function")avnSoon();}if(S.col){clearTimeout(S.timer[k]);S.timer[k]=setTimeout(function(){flush(k);},700);}}
 function flush(k){
   if(!S.col)return;
   if(S.busy[k]){S.again[k]=1;return;}
@@ -5108,6 +5194,7 @@ function mergeDay(a,b){
   if(ol.lt&&(!out.lt||ol.lt>out.lt))out.lt=ol.lt;
   if(!out.med&&ol.med)out.med=ol.med;if(!out.gc&&ol.gc)out.gc=ol.gc;if(out.rod==null&&ol.rod!=null)out.rod=ol.rod;if(out.zd==null&&ol.zd!=null)out.zd=ol.zd;if(out.fin==null&&ol.fin!=null)out.fin=ol.fin;if(out.og==null&&ol.og!=null)out.og=ol.og;
   if(ol.tm){if(!out.tm)out.tm={};Object.keys(ol.tm).forEach(function(q){if(out.tm[q]===undefined)out.tm[q]=ol.tm[q];});}   /* mis tomas (tomas.js) */
+  if(a.pr||b.pr)out.pr=prJuntaDia(nw.pr,ol.pr);   /* productos: se juntan; lo quitado no regresa */
   if(a.dp||b.dp)out.dp=depJunta(nw.dp,ol.dp);
   if(out.vj==null&&ol.vj!=null)out.vj=cp(ol.vj);   /* modo viaje: gana la copia nueva; si no trae, la otra */   /* deportes: se juntan por deporte, gana la copia más nueva */
   if(out.sw==null&&ol.sw!=null)out.sw=cp(ol.sw);   /* cambiar ejercicio solo hoy: gana la copia nueva ({} incluido) */
@@ -5128,6 +5215,7 @@ function mergeDocs(k,a,b){
   if(k==="tanita"){var o=cp(newerOf(a,b)[0]);o.e={};[a,b].forEach(function(x){Object.keys(x.e||{}).forEach(function(d){var v=x.e[d];if(!o.e[d]||(v&&(v._t||0)>(o.e[d]._t||0)))o.e[d]=cp(v);});});o._t=Math.max(a._t||0,b._t||0);return o;}
   if(k==="medidas"){var mo=cp(newerOf(a,b)[0]);mo.e={};[a,b].forEach(function(x){Object.keys(x.e||{}).forEach(function(d){var v=x.e[d];if(!mo.e[d]||(v&&(v._t||0)>(mo.e[d]._t||0)))mo.e[d]=cp(v);});});mo._t=Math.max(a._t||0,b._t||0);return mo;}
   if(k==="tomas")return {e:cp(tmJunta(a.e,b.e)),_t:Math.max(a._t||0,b._t||0)};
+  if(k==="prod")return {e:cp(prJunta(a.e,b.e)),_t:Math.max(a._t||0,b._t||0)};
   if(k==="entrenador")return {e:cp(cchJunta(a.e,b.e)),_t:Math.max(a._t||0,b._t||0)};
   if(k==="best")return mergeMap(a,b,function(n,o){if(!n)return o;if(!o)return n;
     if(!n.as!==!o.as)return n.as?n:o;   /* asistidas: gana el que ya se calculó con la ayuda en negativo */
@@ -5402,8 +5490,9 @@ function dayGoal(d){var k=0,p=0;DV(d).ORDER.forEach(function(m){var x=mealKP(d,m
    que tocaban en esa comida (estimado; no hay tabla SMAE para esto). Cuenta como comida hecha */
 var OCF=[0,0.5,1,1.5],OCN=["","chica","normal","grande"];
 function ocOf(dd,k){var v=dd&&dd.oc&&dd.oc[k];return v>=1&&v<=3?v:0;}
-function mealEat(d,k,dd){var x=mealKP(d,k),f=OCF[ocOf(dd||dayDoc(d),k)]||1;return {k:Math.round(x.k*f),p:Math.round(x.p*f)};}
-function mealsDone(d){var V=DV(d),dd=dayDoc(d),n=0,kc=0,p=0;V.ORDER.forEach(function(k){if(dd.m[k]){n++;var x=mealEat(d,k,dd);kc+=x.k;p+=x.p;}});if(V.bat&&dd.m.bat){kc+=BAT.kcal;p+=BAT.p;}return {n:n,kc:kc,p:p,of:V.ORDER.length};}
+/* con productos "en vez de" esa comida (escaner.js), valen ellos y no el plan */
+function mealEat(d,k,dd){dd=dd||dayDoc(d);if(prLista(dd,k).length)return prSuma(dd,k);var x=mealKP(d,k),f=OCF[ocOf(dd,k)]||1;return {k:Math.round(x.k*f),p:Math.round(x.p*f)};}
+function mealsDone(d){var V=DV(d),dd=dayDoc(d),n=0,kc=0,p=0;V.ORDER.forEach(function(k){if(dd.m[k]){n++;if(!prLista(dd,k).length){var x=mealEat(d,k,dd);kc+=x.k;p+=x.p;}}});var q=prSuma(dd);kc+=q.k;p+=q.p;if(V.bat&&dd.m.bat){kc+=BAT.kcal;p+=BAT.p;}return {n:n,kc:kc,p:p,of:V.ORDER.length};}
 
 /* ================= HOY ================= */
 function mealName(d,k){var h=hk(d),V=DV(d);return (V.HNAME[h]&&V.HNAME[h][k])||V.T[k].n;}
@@ -5633,14 +5722,14 @@ function batBlock(d){
     '<p class="tip">Es un extra sobre tus '+fmt.format(KCAL)+' kcal. Si lo tomas a diario y en 2 semanas subes más de 0.4 kg por semana, quita 1 porción de cereal de la cena (por ejemplo, 1 tortilla de maíz), o úsalo en vez del pollo o el atún de una comida (1 scoop = 3 equivalentes de carne muy baja en grasa). Si lo marcas, se suma a tus anillos de hoy.</p></div></div></article>';
 }
 function mealBlock(d,k){
-  var V=DV(d),dd=dayDoc(d),o=mealOpts(d,k),t=V.T[k],q=mealKP(d,k),DY=DAYS[d.getDay()],hn=(V.HNOTE[hk(d)]||{})[k]||"",fut=ddiff(d,TODAY)>0,id=iso(d)+k,op=!!openMeal[id],oc=ocOf(dd,k),qe=oc?mealEat(d,k,dd):q;
-  return '<article class="meal'+(dd.m[k]?' done':'')+'"><div class="meal-h"><button type="button" class="k" data-tog="'+id+'" aria-expanded="'+op+'"><span class="eyebrow">'+mealName(d,k)+'</span><b>'+(oc?'Otra cosa <em class="swt">'+OCN[oc]+'</em>':o[0].t+(o[2]?' <em class="swt">cambiada</em>':''))+'</b><span>'+(SN?'':oc?'≈'+qe.k+' kcal · ≈'+qe.p+' g prot.':q.k+' kcal · '+q.p+' g prot.')+'</span>'+'</button>'+
+  var V=DV(d),dd=dayDoc(d),o=mealOpts(d,k),t=V.T[k],q=mealKP(d,k),DY=DAYS[d.getDay()],hn=(V.HNOTE[hk(d)]||{})[k]||"",fut=ddiff(d,TODAY)>0,id=iso(d)+k,op=!!openMeal[id],pl=prLista(dd,k),oc=pl.length?2:ocOf(dd,k),qe=oc?mealEat(d,k,dd):q;
+  return '<article class="meal'+(dd.m[k]?' done':'')+'"><div class="meal-h"><button type="button" class="k" data-tog="'+id+'" aria-expanded="'+op+'"><span class="eyebrow">'+mealName(d,k)+'</span><b>'+(pl.length?esc(pl.map(function(q){return q.x.n;}).join(", ")):oc?'Otra cosa <em class="swt">'+OCN[oc]+'</em>':o[0].t+(o[2]?' <em class="swt">cambiada</em>':''))+'</b><span>'+(SN?'':pl.length?fmt.format(qe.k)+' kcal · '+qe.p+' g prot.':oc?'≈'+qe.k+' kcal · ≈'+qe.p+' g prot.':q.k+' kcal · '+q.p+' g prot.')+'</span>'+'</button>'+
     '<input type="checkbox" class="chk" data-meal="'+k+'"'+(dd.m[k]?' checked':'')+(fut?' disabled title="Aún no llega este día"':locked(d)?' disabled title="Semana pasada: solo para ver"':'')+' aria-label="Marcar '+mealName(d,k).toLowerCase()+' como comida"></div>'+
-    '<div class="meal-b"'+(op?'':' hidden')+'>'+(hn?'<p class="small muted">'+hn+'</p>':'')+(k==="com"?cchComH(d):'')+(t.eq?chips(t.eq):'')+'<div class="dish"><p>'+o[0].d+'</p>'+(o[0].tip?'<p class="tip">'+o[0].tip+'</p>':'')+'</div>'+
+    '<div class="meal-b"'+(op?'':' hidden')+'>'+(pl.length?'':(hn?'<p class="small muted">'+hn+'</p>':'')+(k==="com"?cchComH(d):'')+(t.eq?chips(t.eq):'')+'<div class="dish"><p>'+o[0].d+'</p>'+(o[0].tip?'<p class="tip">'+o[0].tip+'</p>':'')+'</div>'+
     (o[1]?'<details class="alt"><summary>'+(o[2]?'Lo que tocaba hoy':V.FAM?(V.FAM===o[0]?'Lo del menú, si cocinas tú':'Otra opción'):'Otra opción con los mismos equivalentes')+'</summary>'+dish(o[1])+'</details>':'')+
     '<button type="button" class="btn ghost sm swb" data-swo="'+id+'" aria-expanded="'+!!swOpen[id]+'">'+ic("swap")+(o[2]?'Cambiar otra vez':'Cambiar por otra '+mealName(d,k).toLowerCase())+'</button>'+
-    (swOpen[id]?'<div class="swl" role="list">'+allMeals(k,d).map(function(x){var on=x.o.t===o[0].t;return '<button type="button" role="listitem" data-sw="'+k+'" data-t="'+esc(x.o.t)+'" aria-pressed="'+on+'"><b>'+x.o.t+'</b><span>'+x.src+'</span></button>';}).join("")+'</div>':'')+
-    (fut?'':ocH(k,oc,q))+
+    (swOpen[id]?'<div class="swl" role="list">'+allMeals(k,d).map(function(x){var on=x.o.t===o[0].t;return '<button type="button" role="listitem" data-sw="'+k+'" data-t="'+esc(x.o.t)+'" aria-pressed="'+on+'"><b>'+x.o.t+'</b><span>'+x.src+'</span></button>';}).join("")+'</div>':''))+   /* con productos en vez de esta comida no se enseña el platillo del plan */
+    (fut||pl.length?'':ocH(k,oc,q))+prMealH(k,dd)+
     '</div></article>';
 }
 /* "Comí otra cosa": 3 tamaños contra lo que tocaba; tocar el mismo otra vez lo quita */
@@ -5893,7 +5982,7 @@ var TOUR=[["sun","Hoy te dice qué toca","Arriba está lo que sigue. Cuando coma
   ["gym","Entreno: anota y marca","Escribe el peso y las reps de cada serie y toca la palomita. La app te dice cuánto peso usar la próxima vez."],
   ["meal","Comida: qué cocinar y comprar","Tu menú de la semana, qué cocinar el domingo y el miércoles, y la lista del súper."],
   ["chart","Progreso y Amigos","Progreso: peso, fuerza y constancia. En Amigos ves los entrenos de tus amigos. El engrane de arriba abre tu horario, la guía, tu cuerpo, fotos y ajustes."]],tourI=-1;
-function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML()||horIntroHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
+function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML()||ctIntroHTML()||horIntroHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
   if(tourI<0){var off=false;try{off=localStorage.getItem("pvmui:tour")==="1";}catch(e){}if(off)return;tourI=0;}
   renderTour();}
 function renderTour(){var el=$("tour");if(tourI<0||tourI>=TOUR.length){el.hidden=true;el.innerHTML="";return;}
@@ -5905,7 +5994,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-tour
   if(a==="open"){tourI=0;renderTour();return;}
   if(a==="next"&&tourI<TOUR.length-1){tourI++;renderTour();return;}
   tourI=TOUR.length;try{localStorage.setItem("pvmui:tour","1");}catch(er){}renderTour();});
-function renderHoy(){var hb=$("habits");if(hb)hb.hidden=fwk(selDay);renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderCch();renderIe();renderNext();renderTimeline();renderVj();renderPz();renderDep();renderHabits();if(typeof jtHoy==="function")jtHoy();if(typeof orHoy==="function")orHoy();}
+function renderHoy(){var hb=$("habits");if(hb)hb.hidden=fwk(selDay);renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderCch();renderIe();renderNext();renderTimeline();renderPr();renderVj();renderPz();renderDep();renderHabits();if(typeof jtHoy==="function")jtHoy();if(typeof orHoy==="function")orHoy();}
 
 /* ===== F5 · planes si-entonces ===== */
 var IESUG=[["Si un día no me da el tiempo","hago la sesión corta de 30–40 min"],["Si falto un entreno","al día siguiente voy, aunque sea la sesión corta"],["Si tengo exámenes","el domingo elijo el modo Ocupada y no dejo de ir"]];
@@ -6001,7 +6090,7 @@ $("tl").addEventListener("change",function(e){
     var mAll=mealsDone(selDay);if(mAll.of&&mAll.n===mAll.of&&!/^(cre|bat)$/.test(c.dataset.meal)){sfx("logro");setTimeout(function(){fx($("dsum"),"fxall",900);},0);}else sfx("comida");
     if(c.dataset.meal==="cre"){var st=creStreak();toast(st>1?"Creatina: "+st+" días seguidos":"Creatina tomada");}
     else if(c.dataset.meal==="bat"){toast("Batido: +"+BAT.kcal+" kcal y ≈"+BAT.p+" g de proteína");}
-    else{var m=mealsDone(selDay);if(m.n===m.of&&SN)toast("Listas las "+m.of+" comidas del día.");else if(m.n===m.of){var gl=dayGoal(selDay);toast("Listas las "+m.of+" comidas del día: "+fmt.format(gl.k)+" kcal y "+gl.p+" g de proteína.");}}}
+    else{var m=mealsDone(selDay);if(m.n===m.of&&SN)toast("Listas las "+m.of+" comidas del día.");else if(m.n===m.of){toast("Listas las "+m.of+" comidas del día: "+fmt.format(m.kc)+" kcal y "+m.p+" g de proteína.");}}}
   updRings();renderWeek();renderNext();
 });
 $("habits").addEventListener("click",function(e){
@@ -6630,7 +6719,7 @@ function openLB(e){
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(mid?mdHTML(e.n):fotos)+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span>'+(e.rest?'<span>· descanso '+esc(e.rest)+'</span>':'')+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+(mid&&fotos?more("mdfo","Inicio y final",fotos):'');
   $("lb").hidden=false;if(mid)mdCorre(mid,mz?mz.p:[],mz?mz.s:[]);$("lbbox").querySelector("[data-close]").focus();
 }
-function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();}
+function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();if(typeof prCierra==="function")prCierra();}
 $("lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("lb").hidden)closeLB();});
 
@@ -7616,7 +7705,7 @@ function bkLast(){try{return +localStorage.getItem("pvmbk:last")||0;}catch(e){re
 function renderBackup(){if(view==="ajustes")renderAjustes();}
 function renderBackupCard(){var el=$("pgbk");if(!el)return;
   var L=bkLast(),n=Object.keys(allDocs()).filter(function(k){return k.indexOf("d-")===0;}).length,old=!L||Date.now()-L>7*864e5;
-  el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Respaldo</h3><span class="r eyebrow">'+n+' días guardados</span></div><p class="small muted">Guarda uno cada semana en Archivos o iCloud, por si cambias de celular. Las fotos van por la sincronización.</p>'+
+  el.innerHTML='<div class="sec-h"><h3 style="font-size:1.05rem">Respaldo</h3><span class="r eyebrow">'+n+' días guardados</span></div><p class="small muted">Guarda uno cada semana en Archivos o iCloud, por si cambias de celular. '+(ctOn()?'Las fotos no van ni aquí ni en tu cuenta: guarda las que quieras en tu galería.':'Las fotos van por la sincronización.')+'</p>'+
     (old?'<p class="note">'+(L?'Tu último respaldo fue el '+new Date(L).getDate()+' '+MES3[new Date(L).getMonth()]+'. Ya toca otro.':'Todavía no tienes respaldo.')+'</p>':'<p class="small" style="color:var(--ok)">Último respaldo: '+new Date(L).getDate()+' '+MES3[new Date(L).getMonth()]+'</p>')+
     '<div class="gbtns"><button class="btn pri" type="button" data-bk="exp">Guardar respaldo</button><label class="btn ghost" style="cursor:pointer">Cargar respaldo<input type="file" accept=".json,application/json" id="bkin" hidden></label></div>'+'';}
 function bkExport(){var D={app:"plan-volumen",v:1,at:new Date().toISOString(),docs:allDocs()},txt=JSON.stringify(D),nm="plan-volumen-respaldo-"+iso(TODAY)+".json";
@@ -8078,7 +8167,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.23-d05977";
+var APPV="2026.12.25-c002a4";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8140,7 +8229,8 @@ function renderAjustes(){
   if(PWA){
     if(grp("Avisos"))h+=ajRow("Avisos",avOn()?"Activos aquí":"",avCard()+more("avcats",'Qué avisos quieres <span class="ftag">'+nOn+' de '+avCats().length+'</span>','<p class="small muted">Vale para todos tus equipos.</p><div class="avcats">'+avCats().map(function(c){var on=avCatOn(c[0]);return '<button type="button" class="avcat" data-avc="'+c[0]+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+c[1]+'</b><small>'+c[2]+'</small></span></button>';}).join("")+'</div>',"ghs"));
     if(grp("Tus datos")){
-    h+=ajRow("Sincronización",ghOn()?"Conectada":"Apagada",ghCard(true));
+    h+=ctHTML();                                                                 // cuenta con respaldo (cuenta.js); con cuenta abierta no se ofrece GitHub
+    if(!ctOn())h+=ajRow("Sincronización",ghOn()?"Conectada":"Apagada",ghCard(true));
     h+='<div class="card" id="pgbk" style="display:grid;gap:10px"></div>';
     h+=lgAjHTML();                                                               // fase 3: aviso de privacidad y términos
     h+=brHTML();}                                                                // fase 3: borrar mis datos (solo perfiles de la bienvenida)
@@ -8333,7 +8423,7 @@ var MASL=[
   ["Tu progreso",[["pg:en","Tu entrenador","chart"],["pg:fot","Fotos","camera"],["pg:med","Medallas","medal"],["blk","Revisión del bloque","chart"],["tec","Cámara de técnica (prueba)","camera"]]],
   ["Aprende",[["guia","Guía para empezar","book"]]],
   ["Ajustes",[["aj:General","General","gear"],["aj:Avisos","Avisos","bell"],["aj:Tus datos","Tus datos y respaldo","cloud"],["aj:Acerca","Acerca de la app","info"]]]];
-function masVal(k){if(k==="pau")return pzMasVal();if(k==="zon")return zuMasVal();if(k==="tom")return tmMasVal();if(k==="dep")return depMasVal();if(k==="hor")return horMasVal();if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":"";return "";}
+function masVal(k){if(k==="pau")return pzMasVal();if(k==="zon")return zuMasVal();if(k==="tom")return tmMasVal();if(k==="dep")return depMasVal();if(k==="hor")return horMasVal();if(k==="aj:Avisos")return avOn()?"Activos":"";if(k==="aj:Tus datos")return ghOn()?"Sincronizada":ctOn()?"Con respaldo":"";return "";}
 function renderMas(){
   var md=mdNew();
   var bf=document.activeElement&&document.activeElement.id==="busq";
@@ -8514,62 +8604,78 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-22g (pedido de Marcos): Mis tomas (tomas.js): medicamentos y suplementos que anotas. Solo en el equipo; el aviso no dice el nombre.
    - 2026-12-22h (pedido de Marcos): Pausar mi plan (pausa.js): fechas y motivo; enfermedad o lesión es dato de salud.
    - 2026-12-22i (pedido de Marcos): metas de músculo y grasa (metas.js).
-   - 2026-12-23a (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql). ===== */
-var LEGAL_V="2026-12-23a",LGK="pvmui:lg";
+   - 2026-12-24a (pedido de Marcos): cuenta con respaldo cifrado en la nube (cuenta.js, supabase/sql/cuentas.sql). Se quedó APAGADA (CTA_ON) y sin publicarse.
+   - 2026-12-24b (Marcos: "de los términos revísalos tú"): revisión contra la LFPDPPP, su Reglamento, la LFPC (art. 90) y el contrato de datos
+     de Supabase: quién atiende, solicitud gratis y qué lleva, prórroga, 15 días para acudir a la Secretaría, qué proveedor es encargado y cuál no.
+   - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql). ===== */
+/* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
+   PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
+   aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
+var CTA_ON=false,LEGAL_F="24 de diciembre de 2026";
+function ctT(si,no){return CTA_ON?si:(no||"");}
+/* CTA_ID: entrar con Google y Microsoft (pedido por Marcos el 24 dic 2026; Apple no, porque cobra). Aquí va el Client ID de cada uno (es
+   público; pasos en supabase/LEEME.md). Vacío = no sale ni en la app ni en los textos. Poner o quitar uno también pide LEGAL_V y LEGAL_F
+   nuevas. OJO: no cambiarlo ni borrar ese proyecto después de prenderlo, o quien entra así pierde esa forma de entrar.
+   En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
+var CTA_ID={google:"",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
+function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
+var LEGAL_V="2026-12-24c",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
   'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades, medicamentos si los anotas, el motivo si pausas tu plan y cuestionarios de seguridad) '+
-  'solo para armar tu rutina y tu plan de comida, cuidarte y recordarte tus tomas. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo. Para dibujar el mapa se le piden a OpenStreetMap las imágenes de la zona que ves; puedes quitarlo con «Quitar calles». Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas, los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Si entras a un reto, todos los que participan ven tu nombre y cuántos días entrenas de los que te tocan cada semana, aunque no sean tus amigos. Eso se guarda en la nube. A la nube va solo un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
-  'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
+  'solo para armar tu rutina y tu plan de comida, cuidarte y recordarte tus tomas. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo.'+ctT(' Si creas una cuenta (es opcional), también se guarda en la nube una copia de todos tus registros, cifrada en tu celular antes de subir. Solo tú la puedes abrir, con tus formas de entrar; nosotros no. Te recomendamos mucho activar Face ID o huella.'+ctX(' Si entras con XN, tu llave se guarda en tu XD y no recibimos tu correo, tu nombre ni tu foto.')+'')+' Para dibujar el mapa se le piden a OpenStreetMap las imágenes de la zona que ves; puedes quitarlo con «Quitar calles». Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas, los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Si entras a un reto, todos los que participan ven tu nombre y cuántos días entrenas de los que te tocan cada semana, aunque no sean tus amigos. Eso se guarda en la nube. Además va a la nube un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
+  'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no '+ctT('creando una cuenta y no ')+'usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
-var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: 23 de diciembre de 2026</p>'+
-  '<h3>1. Quién es responsable de tus datos</h3><p>'+LEGAL_RESP+', persona física, con domicilio para recibir notificaciones en '+LEGAL_DOM+', es responsable del tratamiento de tus datos personales en la app Plan de Volumen. Contacto para todo lo de privacidad: '+lgMail()+'.</p>'+
-  '<h3>2. Qué datos usa la app y dónde se guardan</h3><p>La app funciona en tu equipo. Lo que capturas se guarda <b>solo en tu equipo</b> (almacenamiento del navegador) y el responsable no tiene acceso a ello.</p>'+
+var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: '+LEGAL_F+'</p>'+
+  '<h3>1. Quién es responsable de tus datos</h3><p>'+LEGAL_RESP+', persona física, con domicilio para recibir notificaciones en '+LEGAL_DOM+', es responsable del tratamiento de tus datos personales en la app Plan de Volumen. Él mismo atiende todo lo de tus datos personales (art. 29), en '+lgMail()+'.</p>'+
+  '<h3>2. Qué datos usa la app y dónde se guardan</h3><p>La app funciona en tu equipo. Lo que capturas se guarda <b>en tu equipo</b> (almacenamiento del navegador) y el responsable no tiene acceso a ello. Solo sale de ahí lo que se dice en esta lista.'+ctT(' <b>Si creas una cuenta</b>, además se guarda en la nube una copia cifrada de tus registros (ver «Cuenta con respaldo» abajo): donde esta lista dice «en tu equipo», cuenta también esa copia, menos las fotos.')+'</p>'+
   '<ul><li><b>Edad</b> (de tu fecha de nacimiento; solo se guarda la edad), sexo, peso y estatura. Peso y estatura son datos de salud (sensibles). En tu equipo.</li>'+
   '<li>Experiencia entrenando, objetivo, días y minutos, lugar, ejercicios y platillos que no quieres, gustos. No sensibles. En tu equipo.</li>'+
   '<li>Registros diarios: peso, entrenos, comidas, agua, café, medidas, composición corporal, tus metas de músculo y grasa, y fotos. Peso, medidas, composición corporal, metas y fotos son sensibles. En tu equipo.</li>'+
   '<li>Deportes que anotas: cuál, minutos, qué tan duro fue y, según el deporte, metros, kilómetros, si fue partido y su resultado; en yoga, tu nivel, lo que buscas y las posturas que haces; en los demás deportes con plan (como correr o nadar), tu nivel, lo que buscas, cómo entrenas y el tiempo y la distancia de cada tramo. No sensibles (las zonas del cuerpo que cuidas y el embarazo sí lo son y se usan para no darte posturas que las carguen). En tu equipo.</li>'+
-  '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno (correr o bici) y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; el recorrido no se manda a la nube del responsable ni a nadie más. Para mostrar el mapa, tu equipo le pide a OpenStreetMap las imágenes de la zona que se ve (punto 4).</li>'+
+  '<li><b>Ubicación (GPS)</b>, solo mientras grabas con el botón de GPS de Hoy → Deportes o de Entreno (correr o bici) y con el permiso que das en tu celular: se usa para medir distancia, tiempo y ritmo, y se guarda el recorrido simplificado con esa sesión. No es un dato sensible para la ley, pero muestra por dónde anduviste, incluido dónde empiezas y terminas (que puede ser tu casa). En tu equipo; '+ctT('el recorrido no se manda a nadie más y a la nube solo va dentro de tu respaldo cifrado, si creas una cuenta.','el recorrido no se manda a la nube del responsable ni a nadie más.')+' Para mostrar el mapa, tu equipo le pide a OpenStreetMap las imágenes de la zona que se ve (punto 4).</li>'+
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Medicamentos y suplementos que agregas en Mis tomas (opcional): el nombre que escribes, la hora, los días y cuándo los marcaste. Son datos de salud, sensibles. En tu equipo. Si pides aviso, el texto solo dice que tienes una toma, sin el nombre. No se publican en Amigos ni se mandan a la IA.</li>'+
   '<li>Pausas de tu plan (opcional): las fechas y el motivo que eliges. Si es enfermedad o lesión, es dato de salud, sensible. En tu equipo. No se publica en Amigos ni se manda a la IA.</li>'+
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
-  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Si <b>entrenas junto con un amigo</b>: la rutina de esa sesión, qué series llevas, si estás descansando y si ya terminaste y, si tienes encendido mostrar pesos, el peso y las reps de cada serie; solo lo ve esa persona. Si creas un <b>reto</b> o aceptas entrar a uno: qué reto es, quién participa y, por semana, cuántos días entrenaste y cuántos te tocaban. Si pausas tu plan, tus días de esa semana bajan o quedan en cero, sin decir el motivo. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud. En la nube (Supabase, EE. UU.).</li>'+
+  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Si <b>entrenas junto con un amigo</b>: la rutina de esa sesión, qué series llevas, si estás descansando y si ya terminaste y, si tienes encendido mostrar pesos, el peso y las reps de cada serie; solo lo ve esa persona. Si creas un <b>reto</b> o aceptas entrar a uno: qué reto es, quién participa y, por semana, cuántos días entrenaste y cuántos te tocaban. Si pausas tu plan, tus días de esa semana bajan o quedan en cero, sin decir el motivo. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud, salvo lo que tú muestres en una foto o escribas en una historia. En la nube (Supabase, EE. UU.).</li>'+
+  ctT('<li><b>Cuenta con respaldo (opcional)</b>: un usuario (inventado o al azar); una copia cifrada de tu plan, registros diarios, peso, medidas, composición corporal, metas, deportes con su recorrido, tomas, pausas y ajustes (incluye datos sensibles, sin fotos); la llave de esa copia, también cifrada; valores que sirven para comprobar tus formas de entrar (contraseña, llave de acceso de Face ID o huella'+ctX(', XN')+') sin conocerlas; la fecha y la versión del aviso que aceptaste; cuándo la usaste por última vez, qué equipos anónimos entraron y los intentos fallidos de entrar. Todo se cifra en tu equipo antes de subir. <b>Ni el responsable ni Supabase pueden abrir tu respaldo</b>: no tienen tu contraseña, tu llave de acceso'+ctX(' ni lo que se guarda en tu XD')+'. Lo que sí se puede ver en la nube es tu usuario, esas fechas, el tamaño de la copia y desde cuántos equipos entras. Tu cara y tu huella nunca salen de tu celular: la app no las recibe.'+ctX(' <b>Si entras con XN</b>, la app guarda en tu XD, en una carpeta propia, una llave al azar con la que entras. Va directo de tu equipo a tu nube: no pasa por el responsable ni por Supabase. Solo pedimos permiso para esa carpeta: la app no ve tus otros archivos y no recibimos tu correo, tu nombre ni tu foto.')+' En la nube (Supabase, EE. UU.).</li>')+
   '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
-  '<p>No pedimos tu nombre, correo ni teléfono para usar la app. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
+  '<p>No pedimos tu nombre, correo ni teléfono para usar la app'+ctT(' ni para crear una cuenta')+'. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
-  '<li>Mostrarte tu avance dentro de la app.</li><li>Recordarte los medicamentos y suplementos que agregas.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido en un mapa.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, decirte quién vio tus historias y llevar la cuenta de los retos en los que participas.</li></ol>'+
+  '<li>Mostrarte tu avance dentro de la app.</li><li>Recordarte los medicamentos y suplementos que agregas.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido en un mapa.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, decirte quién vio tus historias y llevar la cuenta de los retos en los que participas.</li>'+ctT('<li>Si creas una cuenta: guardar tu respaldo cifrado, para que recuperes tu avance al cambiar o perder tu celular y lo tengas igual en tus equipos, y proteger tu cuenta de quien intente entrar sin permiso.'+'</li>')+'</ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
-  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona. En un reto, tu nombre, tu @usuario y tus días por semana los ven <b>todos los que participan, aunque no sean tus amigos</b>; antes de aceptar ves quiénes son, y puedes salir cuando quieras. No se transfieren datos a terceros para sus propios fines. Para que la app funcione se usan estos proveedores (encargados), que tratan datos solo para dar su servicio:</p>'+
-  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio, tus me gusta y reacciones las sesiones en que entrenas junto con un amigo y tus retos.</li>'+
-  '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo la primera vez que usas la revisión con IA o los avisos (al crear tu identificador anónimo). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
+  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona. En un reto, tu nombre, tu @usuario y tus días por semana los ven <b>todos los que participan, aunque no sean tus amigos</b>; antes de aceptar ves quiénes son, y puedes salir cuando quieras.'+ctT(' Lo de Amigos no va cifrado como tu respaldo: quien administra la app podría verlo, y solo lo hace para atender un reporte, quitar algo que no cumpla los términos o cumplir la ley.')+' No se venden datos ni se dan a nadie para publicidad.</p><p>Para que la app funcione se usan estos proveedores. <b>Supabase</b> guarda datos por cuenta del responsable (es su encargado) y con un contrato de tratamiento de datos. <b>Los demás</b> reciben solo lo que dice cada punto y aplican su propia política de privacidad. GitHub hace falta para abrir la app; los otros, solo si usas su función: <b>al usarla aceptas que reciban esos datos</b>, y si no quieres, no la uses (punto 5).</p>'+
+  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio, tus me gusta y reacciones, las sesiones en que entrenas junto con un amigo y tus retos.'+ctT(' Si creas una cuenta, también tu usuario y tu respaldo cifrado, que no puede leer.')+'</li>'+
+  '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo cuando se crea tu identificador anónimo (la primera vez que usas la revisión con IA, '+ctT('los avisos, Amigos o una cuenta en ese equipo','los avisos o Amigos en ese equipo')+'). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
+  ctX('<li><b>XN (EE. UU.)</b>: solo si eliges entrar así. Sabe que usas la app y guarda en tu XD la llave con la que entras. <b>No recibe</b> nada de tu plan ni de tu salud.</li>')+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
   '<li><b>OpenStreetMap Foundation</b>: solo si ves el mapa del GPS o de un recorrido guardado. Recibe qué imágenes del mapa pide tu equipo, que muestran la zona aproximada donde estás o anduviste, tu IP, datos técnicos del navegador y la dirección de la página de la app. <b>No recibe</b> tu punto exacto, tu recorrido ni nada de tu plan o tu salud. Usa una red de servidores en varios países y aplica <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener noreferrer">su propia política de privacidad</a>.</li>'+
-  '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos.</li></ul>'+
+  '<li><b>Google, API de Gemini (EE. UU.)</b>: solo si pides "Revisar mi plan". Recibe tu objetivo, tus metas del día, tus menús (platillos y gramos) y los alimentos que no van, sin decir por qué. <b>No recibe nada que te identifique</b> (ni nombre, edad, peso ni salud). Se usa el plan gratuito, en el que Google puede usar lo enviado para mejorar sus productos y su personal puede leerlo.</li></ul>'+
   '<p>Si tú activas la sincronización con GitHub, tus registros viajan cifrados (AES-256) a un gist secreto <b>de tu propia cuenta</b>, con tu clave. El responsable no tiene acceso. Tus deportes y los recorridos del GPS son parte de esos registros y viajan igual de cifrados.</p>'+
   '<p>Lo que recibe Google no va asociado a ti: no lleva identificador, ni tu IP (lo envía el servidor), ni datos personales. Por eso no es una transferencia de tus datos personales (arts. 35 y 36).</p>'+
-  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así nada de tu plan sale de tu equipo y no se crea el usuario anónimo.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li><li>No entrar a Amigos, o publicar sin pesos y sin foto (lo eliges en Amigos → Perfil → Editar perfil y al publicar).</li><li>No usar el GPS (puedes anotar los kilómetros a mano) o quitarle a la app el permiso de ubicación en los ajustes de tu celular.</li><li>Tocar «Quitar calles» debajo del mapa del GPS: se ve tu recorrido sin mapa y no se le pide nada a OpenStreetMap.</li>'+
+  '<h3>5. Cómo limitar el uso de tus datos</h3><ul><li>No usar "Revisar mi plan": así no se manda ningún menú a la IA.</li><li>No activar los avisos al celular (o apagarlos en Ajustes).</li><li>No activar la sincronización con GitHub.</li>'+ctT('<li>No crear una cuenta, o borrarla cuando quieras en Ajustes → Tus datos → Tu cuenta: tus registros se quedan en tu equipo.</li><li><b>Si creas una cuenta, activar Face ID o huella. Es lo que más recomendamos</b>: es un toque y no hay contraseña que te puedan robar.</li>'+ctX('<li>No entrar con XN: puedes usar Face ID, huella o contraseña.</li>')+'')+'<li>No entrar a Amigos, o publicar sin pesos y sin foto (lo eliges en Amigos → Perfil → Editar perfil y al publicar).</li><li>No usar el GPS (puedes anotar los kilómetros a mano) o quitarle a la app el permiso de ubicación en los ajustes de tu celular.</li><li>Tocar «Quitar calles» debajo del mapa del GPS: se ve tu recorrido sin mapa y no se le pide nada a OpenStreetMap.</li>'+
   '<li>Dejar en blanco lo opcional (gustos, platillos y ejercicios que no quieres, zonas que te molestan).</li><li>Borrar tus datos cuando quieras (punto 8).</li></ul>'+
-  '<p>La app no manda publicidad ni comparte tus datos con nadie más, así que no hay listas de exclusión que llenar.</p>'+
-  '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo cuando quieras borrando tus datos (punto 8).</p>'+
+  '<p>La app no manda publicidad ni comparte tus datos con nadie fuera del punto 4, así que no hay listas de exclusión que llenar.</p>'+
+  '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo gratis cuando quieras borrando tus datos o por correo (punto 8).</p>'+ctT('<p>Si creas una cuenta, se te pide <b>otro consentimiento expreso</b>, aparte, para guardar en la nube la copia de tus registros. Es opcional: si no lo das, la app funciona igual. Lo retiras borrando la cuenta.</p>')+''+
   '<p>Para la ubicación, el permiso lo das tú en tu celular la primera vez que tocas Empezar en el GPS. Puedes quitarlo cuando quieras en los ajustes del celular, y borrar una sesión con su recorrido quitándole la palomita en Hoy → Deportes.</p>'+
-  '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
-  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li><li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias, y quién las vio, se borran a las 24 horas; las fotos de las publicaciones a los 30 días y las publicaciones a los 90. Las sesiones de entrenar juntos se borran a las 24 horas. Los retos, 30 días después de terminar; si sales de uno, tu avance se borra en ese momento. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
+  '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste'+ctT(' y, si tienes cuenta, también en ella')+'. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
+  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li>'+ctT('<li>Cuenta y respaldo: hasta que borres tu cuenta o pasen 12 meses sin que la uses.'+ctX(' La llave que se guarda en tu XD es tuya: se queda hasta que la borres desde ahí.')+' Los intentos fallidos de entrar, unas 24 horas, y se limpian cada día.</li>')+'<li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias, y quién las vio, se borran a las 24 horas; las fotos de las publicaciones a los 30 días y las publicaciones a los 90. Las sesiones de entrenar juntos se borran a las 24 horas. Los retos, 30 días después de terminar; si sales de uno, tu avance se borra en ese momento. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
   '<h3>8. Tus derechos ARCO y cómo borrar tus datos</h3><p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y a revocar tu consentimiento.</p>'+
-  '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube (cancelación y revocación). En Amigos → Perfil → Editar perfil puedes salir de Amigos y borrar solo eso.</li>'+
-  '<li><b>Por correo</b>: escribe a '+lgMail()+' con tu nombre, qué pides y, si usaste la revisión con IA, que lo hiciste. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.</li>'+
-  '<li>Plazos: respuesta en máximo 20 días hábiles y, si procede, se cumple en 15 días hábiles más (art. 31).</li></ul>'+
-  '<p>Si crees que no se respetan tus derechos, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno.</p>'+
-  '<h3>9. Seguridad</h3><p>Conexiones cifradas (HTTPS); la base de datos de la nube bloquea toda lectura desde la app (reglas RLS); las claves del servidor nunca están en la app; la sincronización va cifrada.</p>'+
+  '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube'+ctT(', también tu cuenta')+' (cancelación y revocación).'+ctT(' Con «Borrar cuenta» quitas solo la cuenta y su respaldo.')+' En Amigos → Perfil → Editar perfil puedes salir de Amigos y borrar solo eso.</li>'+
+  '<li><b>Por correo</b>: escribe a '+lgMail()+' con: tu nombre y un medio para responderte; qué derecho quieres ejercer y sobre qué datos; lo que nos ayude a encontrarlos (por ejemplo, tu @usuario de Amigos o si usaste la revisión con IA), y un documento que acredite que eres tú o que representas a esa persona. Solo se usa para responderte. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.'+ctT(' Si tienes cuenta, dinos tu usuario; nunca mandes tu contraseña. Podemos borrar tu respaldo, pero no leerlo ni corregirlo, porque está cifrado: eso se hace desde la app.')+'</li>'+
+  '<li><b>Es gratis</b> (art. 34).</li><li>Plazos: respuesta en máximo 20 días hábiles y, si procede, se cumple en 15 días hábiles más. Cada plazo se puede ampliar una sola vez, por el mismo tiempo, si hay una razón y te la decimos (art. 31).</li><li>Si la ley obliga a conservar algún dato un tiempo, se bloquea, no se usa para nada más y después se borra (art. 24).</li></ul>'+
+  '<p>Si crees que no se respetan tus derechos, o no te respondemos a tiempo, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno. Tienes 15 días hábiles desde que recibes la respuesta (art. 40).</p>'+
+  '<h3>9. Seguridad</h3><p>Conexiones cifradas (HTTPS); la base de datos de la nube bloquea toda lectura desde la app (reglas RLS); las claves del servidor nunca están en la app; la sincronización va cifrada.'+ctT(' El respaldo de tu cuenta se cifra en tu equipo (AES-256) y se frena a quien intenta adivinar la contraseña. La llave solo la abres tú. <b>Te recomendamos mucho activar Face ID o huella</b>: no se puede adivinar ni se te olvida, y no sirve en páginas falsas. Cuida también el código de tu celular: quien lo sepa podría usarla.'+ctX(' XN no tiene tu respaldo, pero quien entre a tu cuenta de XN podría entrar a la de la app: protégela con verificación en dos pasos.')+' Si usas contraseña, que no sea la de otro lado.')+' Ningún sistema es totalmente seguro.</p>'+
   '<p>Si hubiera una vulneración de seguridad que afecte de forma importante tus derechos, se te avisará de inmediato dentro de la app y por los medios disponibles, con lo que pasó y qué puedes hacer (art. 19).</p>'+
   '<h3>10. Menores de edad</h3><p>La app es solo para mayores de 18 años. Si la bienvenida detecta una edad menor, no deja continuar.</p>'+
   '<h3>11. Cambios a este aviso</h3><p>Cualquier cambio se avisa dentro de la app, con la fecha de actualización arriba, antes de que aplique.</p>'+
-  '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025).</p>';};
-var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: 22 de diciembre de 2026</p>'+
+  '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025, última reforma 14 de noviembre de 2025).</p>';};
+var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: '+LEGAL_F+'</p>'+
   '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma rutinas de gimnasio, de yoga y de otros deportes y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
   '<h3>2. Quién puede usarla</h3><p>Solo personas de 18 años o más. Al usarla declaras que eres mayor de edad y que todo lo que contestas es verdad. Si das datos falsos, el plan puede no ser seguro para ti.</p>'+
   '<h3>3. No es atención médica</h3><ul><li>La app es <b>educativa</b>. No sustituye a un médico, a un nutriólogo con cédula profesional ni a un entrenador. No diagnostica ni trata enfermedades.</li>'+
@@ -8584,11 +8690,12 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<h3>5. Tu responsabilidad</h3><ul><li>Contesta con la verdad: el plan depende de tus respuestas.</li><li>Entrena con buena técnica y detente si sientes dolor en el pecho, mareo, falta de aire fuera de lo normal o dolor fuerte, y busca atención médica.</li>'+
   '<li>Haces ejercicio y sigues el plan por tu cuenta y bajo tu responsabilidad.</li>'+
   '<li>Si usas el GPS en la calle, pon atención a tu alrededor y al tráfico: no veas la pantalla mientras corres o vas en bici. La distancia, el ritmo y la carga son aproximados.</li></ul>'+
-  '<p><b>Aceptas los riesgos.</b> Sabes que hacer ejercicio con pesas y cambiar tu alimentación tienen riesgos, como lesiones musculares o articulares, mareo, baja de azúcar, malestar o, en casos raros, eventos del corazón. Decides hacerlo por tu cuenta y asumes esos riesgos.</p>'+
+  '<p><b>Aceptas los riesgos.</b> Sabes que hacer ejercicio con pesas y cambiar tu alimentación tienen riesgos, como lesiones musculares o articulares, mareo, baja de azúcar, malestar o, en casos raros, eventos del corazón. Decides hacerlo por tu cuenta y asumes esos riesgos, sin perder los derechos que la ley te da.</p>'+
   '<p><b>Visto bueno médico.</b> Si contestaste "sí" en el PAR-Q+ y marcaste que tu médico te dio el visto bueno, declaras que es verdad.</p>'+
   '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas y tus historias los ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras, darle me gusta y copiar tu rutina a su app. Si entrenan juntos, esa persona ve tu avance de esa sesión. En un reto, todos los que participan ven tu nombre y tus días de entreno por semana. Los retos son por gusto, sin premios ni dinero: no entrenes enfermo, lesionado o de más por ganar. En tus historias ves quién las vio. Publica y sube a tus historias solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones, historias o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
-  '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar o terminar en cualquier momento, y la revisión con IA tiene un límite diario. Tus datos siguen en tu equipo aunque la app cambie; descarga tu respaldo en Ajustes.</p>'+
-  '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas o de no consultar a un profesional. Esto no limita la responsabilidad que la ley no permite excluir.</p>'+
+  ctT('<p><b>Tu cuenta.</b> Es opcional, gratuita y personal. Tú cuidas tus formas de entrar y tu celular, y respondes por lo que se haga con ellos, salvo que la falla sea del servicio. Si pierdes todas tus formas de entrar, <b>nadie puede recuperar tu respaldo</b>, tampoco el responsable. Si crees que alguien más puede entrar, cambia la contraseña. El responsable puede cerrar cuentas que se usen para dañar el servicio o a otras personas, y se borran las que pasan 12 meses sin uso.</p><p><b>Recomendación importante: activa Face ID o huella.</b> Te recomendamos mucho hacerlo al crear tu cuenta. Es un toque, no tienes que recordar una contraseña y no te la pueden robar con una página falsa. No es obligatorio: puedes usar una contraseña y activarla después en Ajustes → Tus datos → Tu cuenta. La llave de Face ID o huella vive en tu iCloud o en tu cuenta de Google, y no pasa de una marca a otra: agrega otra forma de entrar para no quedarte fuera.'+ctX(' Si entras con XN, no borres los datos de la app en tu XD: sin ellos, esa forma deja de servir.')+'</p>')+
+  '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar, pausarse o terminar en cualquier momento, y la revisión con IA tiene un límite diario. '+ctT('El respaldo de la cuenta es una ayuda, no una garantía: puede no estar disponible, atrasarse o perderse. ')+'Tus registros siguen en tu equipo aunque la nube falle; descarga tu respaldo en Ajustes de vez en cuando. Si el servicio va a terminar y es posible, se avisa antes en la app.</p>'+
+  '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas, de no consultar a un profesional'+ctT(', de perder tus formas de entrar a la cuenta, de compartirlas')+' o de fallas de los proveedores. Esto no quita la responsabilidad que la ley no permite excluir (por ejemplo, la de un daño hecho a propósito) ni los derechos que te dé la Ley Federal de Protección al Consumidor.</p>'+
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
   '<h3>10. Ley aplicable</h3><p>Estos términos se rigen por las leyes de México. Cualquier conflicto se resuelve ante los tribunales competentes de Puebla, sin quitarte los derechos que la ley te dé como usuario.</p>'+
   '<h3>11. Si una parte no vale</h3><p>Si una autoridad declara que una parte de estos términos no es válida, el resto sigue vigente.</p>';};
@@ -8615,7 +8722,7 @@ var lgRe={on:false,st:{t:false,p:false}};
 function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
   d.innerHTML='<div class="bvbox lgdoc">'+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
   d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
-function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if(!$("bv")||$("bv").hidden)document.documentElement.classList.remove("bvon");}
+function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */
 function lgPide(){var d=lgEl();lgRe.on=true;d.setAttribute("aria-label","Aviso de privacidad");
   d.innerHTML='<div class="bvbox"><p class="eyebrow">Aviso de privacidad</p><h2>Antes de seguir</h2><p>Actualizamos el aviso de privacidad y los términos. Léelos y acepta para seguir usando tu plan.</p>'+
@@ -8628,7 +8735,7 @@ function lgAjHTML(){if(!(typeof PF!=="undefined"&&PF.BV))return "";var o=lgGet()
     ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button></div>');}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
-if(typeof module!=="undefined")module.exports={LEGAL_V:LEGAL_V};
+if(typeof module!=="undefined")module.exports={LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};
 
 /* ===== gustos de comida en la bienvenida (18 dic 2026, pedido de Marcos: "muchas comidas y ellos seleccionan, y una parte
    donde lo puedan escribir")
@@ -8795,7 +8902,7 @@ function bvGateOn(){
   return true;}
 function bvGate(){document.documentElement.classList.add("gate");
   if(!$("gatec")){var d=document.createElement("div");d.id="gatec";d.className="card gatec";
-    d.innerHTML='<span class="eyebrow">Recupera tus datos</span><h2>Conecta tu sincronización o carga tu respaldo</h2>'+
+    d.innerHTML='<span class="eyebrow">Recupera tus datos</span><h2>'+ctT('Entra a tu cuenta, conecta','Conecta')+' tu sincronización o carga tu respaldo</h2>'+
       '<p class="small muted">Tu rutina y tu plan de comida aparecen cuando lleguen tus datos a este equipo.</p>'+
       '<div class="gbtns"><button type="button" class="btn ghost sm" data-bvnuevo="1">Soy nuevo: empezar desde el inicio</button></div>';
     var v=$("v-ajustes");if(v)v.insertBefore(d,$("ajbody"));
@@ -8909,7 +9016,7 @@ function bvHTML(){
     '<ol class="bvsteps"><li><span>'+bvIc("user")+'</span><div><b>Cuéntanos de ti</b><small>Edad, peso, estatura y qué quieres lograr</small></div></li>'+
     '<li><span>'+bvIc("gym")+'</span><div><b>Elige tu deporte</b><small>Arma tu rutina o pide que la app la haga</small></div></li>'+
     '<li><span>'+bvIc("star")+'</span><div><b>Recibe tu plan</b><small>Qué te toca y qué comer cada día para rendir</small></div></li></ol>'+
-    '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo. No hay publicidad.</span></p>'+
+    '<p class="bvpriv">'+bvIc("lock")+'<span>Tus respuestas se quedan en este equipo'+ctT(', a menos que crees una cuenta')+'. No hay publicidad.</span></p>'+
     '<div class="bvb col"><button type="button" class="btn pri" data-bvgo="1">Empezar</button>'+
     '<button type="button" class="btn ghost" data-bvya="1">Ya uso la app</button></div></div>';
   if(bvP===1){e=bvEsMenor();h=bvHd(1)+bvSec("",'<label class="bvf"><span>Fecha de nacimiento</span><input type="date" data-bvn="nac" value="'+esc(bvR.nac||"")+'"></label>')+
@@ -12342,7 +12449,7 @@ if(typeof module!=="undefined")module.exports={niaPayload:niaPayload,niaHuella:n
    Si la nube falla (sin internet), no se borra nada y se ofrece borrar solo el equipo: el usuario anónimo se borra solo
    en la nube a más tardar en 60 días (limpiar_viejos en supabase/sql/nutriologo.sql).
    La copia en GitHub (gist) y otros equipos no se tocan: el texto lo dice. ===== */
-var BR={paso:0,busy:false,err:"",soloEq:false};
+var BR={paso:0,busy:false,err:"",soloEq:false,sin:false};
 function brOn(){return PWA&&!!PF.BV;}
 function brClaves(st){var ks=[];try{for(var i=0;i<st.length;i++){var k=st.key(i);if(k&&k.slice(0,2)==="pv")ks.push(k);}}catch(e){}return ks;}
 function brLocal(){
@@ -12358,26 +12465,30 @@ function brToken(){var s=niaSes();if(!s)return Promise.resolve("");
   if(s.e-60000>Date.now())return Promise.resolve(s.a);
   if(!s.r)return Promise.resolve("");
   return niaAuth("token?grant_type=refresh_token",{refresh_token:s.r}).then(function(x){return x.st===200&&x.j&&typeof x.j.access_token==="string"?x.j.access_token:"";});}
+/* con cuenta (cuenta.js): primero se borra la cuenta con su respaldo; en "solo este equipo" nada más se cierra la sesión */
 function brNube(){if(!NUBE.url||!NUBE.pub)return Promise.resolve();
-  return brToken().then(function(a){if(!a)return;
+  return ctParaBorrar(true).then(brToken).then(function(a){if(!a)return;
     return niaPost(NUBE.url+"/functions/v1/borrar-datos",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},{v:1},30000)
       .then(function(x){if(x.st===200||x.st===401)return;throw new Error("nube");});});}
 function brHTML(){if(!brOn())return "";
-  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA, avisos y Amigos). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
+  var o='<p class="small muted">Borra tu perfil, registros, fotos y claves de este equipo, y lo que haya en la nube (nutriólogo IA, avisos'+ctT(', Amigos y tu cuenta con su respaldo',' y Amigos')+'). No se puede deshacer. Si quieres guardar algo, descarga antes tu respaldo.</p>'+
     more("brq","Qué no se borra",'<p class="small muted">Tus otros equipos (usa este botón en cada uno) y, si conectaste la sincronización, tu copia cifrada en tu cuenta de GitHub: bórrala en gist.github.com. Lo que ya revisó la IA no se guarda en la nube.</p>');
   if(BR.err)o+='<p class="small" role="status">'+esc(BR.err)+'</p>';
-  if(BR.paso===0)o+='<button type="button" class="btn ghost sm" data-br="1" style="justify-self:start">Borrar mis datos</button>';
+  var ct=!!ctGet();if(ct&&BR.paso===0)o+='<p class="small"><b>¿Cambiaste de celular?</b> En el viejo usa «Borrar solo este equipo»: tu cuenta y tu respaldo se quedan.</p>';
+  if(BR.paso===0)o+='<div class="gbtns">'+(ct?'<button type="button" class="btn ghost sm" data-br="eq">Borrar solo este equipo</button>':'')+'<button type="button" class="btn ghost sm" data-br="1">'+(ct?'Borrar todo, también mi cuenta':'Borrar mis datos')+'</button></div>';
   else o+='<label class="small" for="brTx">Escribe <b>BORRAR</b> para confirmar</label><input id="brTx" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" style="max-width:200px">'+
-    '<div class="gbtns"><button type="button" class="btn sm" data-br="ok" style="background:var(--warn);color:#fff"'+(BR.busy?' disabled':'')+'>'+(BR.busy?'Borrando…':BR.soloEq?'Borrar solo lo de este equipo':'Borrar todo')+'</button>'+
+    '<div class="gbtns"><button type="button" class="btn sm" data-br="ok" style="background:var(--warn);color:#fff"'+(BR.busy?' disabled':'')+'>'+(BR.busy?'Borrando…':BR.soloEq||BR.sin?'Borrar solo lo de este equipo':'Borrar todo')+'</button>'+
     '<button type="button" class="btn ghost sm" data-br="no"'+(BR.busy?' disabled':'')+'>Cancelar</button></div>';
   return ajRow("Borrar mis datos","",o);}
 function brPinta(){var v=$("v-ajustes");if(v&&!v.hidden)renderAjustes();}
 function brGo(){var t=$("brTx");if(!t||t.value.trim().toUpperCase()!=="BORRAR"){BR.err="Falta escribir BORRAR.";brPinta();return;}
   BR.busy=true;BR.err="";brPinta();
-  (BR.soloEq?Promise.resolve():brNube()).then(function(){return brLocal().then(function(){location.reload();});},
-    function(){BR.busy=false;BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola en 60 días como máximo.";brPinta();});}
+  (BR.sin?ctSync().then(function(ok){if(!ok)throw new Error("subir");return ctParaBorrar(false);}):BR.soloEq?Promise.resolve():brNube()).then(function(){return brLocal().then(function(){location.reload();});},
+    function(e){BR.busy=false;if(BR.sin){BR.err="No se pudo guardar tu último respaldo, así que no se borró nada. Revisa tu internet e intenta otra vez.";brPinta();return;}
+      if(e&&e.message==="cuenta-fuera"){BR.err="Para borrar tu cuenta entra otra vez en «Tu cuenta», arriba: la contraseña cambió. No se borró nada.";brPinta();return;}
+      BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola en 60 días como máximo"+(ctGet()?", pero tu cuenta se queda 12 meses":"")+".";brPinta();});}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes")||document;a.addEventListener("click",function(e){var b=e.target.closest("[data-br]");if(!b||BR.busy)return;
-  var k=b.dataset.br;if(k==="1"){BR.paso=1;BR.err="";brPinta();}else if(k==="no"){BR.paso=0;BR.err="";BR.soloEq=false;brPinta();}else if(k==="ok")brGo();});})();
+  var k=b.dataset.br;if(k==="1"||k==="eq"){BR.paso=1;BR.sin=k==="eq";BR.soloEq=false;BR.err="";brPinta();}else if(k==="no"){BR.paso=0;BR.err="";BR.soloEq=false;BR.sin=false;brPinta();}else if(k==="ok")brGo();});})();
 if(typeof module!=="undefined")module.exports={brClaves:brClaves};
 
 /* ===== Avisos al celular para todos (18 dic 2026; pedido de Marcos: que sirvan a cualquiera, también para él)
@@ -12684,7 +12795,7 @@ function amgPerfForm(y){var c=AMG.col==null?(y?y.color:0):+AMG.col;y=y||{};
   return '<label class="amgf"><span>Tu nombre (puede ser un apodo)</span><input id="amgnm" type="text" maxlength="30" autocomplete="nickname" value="'+esc(y.nombre||"")+'"></label>'+
     '<label class="amgf"><span>Tu usuario, para que te encuentren</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgal" type="text" maxlength="20" autocapitalize="off" autocorrect="off" spellcheck="false" value="'+esc(y.alias||"")+'"></span></label>'+
     '<div class="amgf"><span>Tu color</span><div class="amgcol" role="group" aria-label="Tu color">'+AMG_COL.map(function(x,i){return '<button type="button" data-amgcol="'+i+'" aria-pressed="'+(i===c)+'" aria-label="Color '+(i+1)+'" style="background:'+x+'"></button>';}).join("")+'</div></div>';}
-function amgAltaHTML(){return '<div class="card amgalta"><h3>Entra a Amigos</h3><p>Comparte tus entrenos con tus amigos, como en Instagram pero solo entre ustedes: tu rutina, tus series y pesos, tus fotos y tus historias.</p>'+
+function amgAltaHTML(){return ctAmgHTML()+'<div class="card amgalta"><h3>Entra a Amigos</h3><p>Comparte tus entrenos con tus amigos, como en Instagram pero solo entre ustedes: tu rutina, tus series y pesos, tus fotos y tus historias.</p>'+
   amgPrivHTML()+amgPerfForm(AMG.yo)+
   (typeof lgAbre==="function"?'<p class="small muted">Al entrar, tus amigos verán lo que publiques. <button type="button" class="lnk" data-amglg="p">Lee el aviso de privacidad</button>.</p>':'')+
   (AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'')+'<button type="button" class="btn pri" data-amg="alta"'+(AMG.busy?' disabled':'')+'>'+(AMG.busy==="alta"?'Entrando…':'Entrar a Amigos')+'</button></div>';}
@@ -12945,6 +13056,356 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if(e.key==="Enter"&&e.target&&e.target.id==="amgq"){e.preventDefault();amgSolicitar();}});
 })();
 if(typeof module!=="undefined")module.exports={amgSanD:amgSanD,amgSanP:amgSanP,amgSanA:amgSanA,amgSanH:amgSanH,amgSanF:amgSanF};
+
+/* ===== Cuenta con respaldo (pedido por Marcos el 24 dic 2026: "cuentas con respaldo", que nadie pierda su avance al cambiar de celular)
+   Ajustes → Tus datos → "Tu cuenta". Opcional. Para perfiles de la bienvenida (PF.BV) y para quien toca "Ya uso la app" en un equipo
+   nuevo. Marcos sigue con su sincronización de GitHub: con ghOn() la cuenta no aparece (no se mezclan dos sincronizaciones).
+   - Formas de entrar (Marcos, 24 dic: que sea fácil y que él no pueda ver los datos): passkey (Face ID o huella, la recomendada),
+     Google y Microsoft (CTA_ID en legal.js; Apple no, cobra) y usuario + contraseña. No hay clave de recuperación: "nadie la va a guardar".
+     Se recupera como en otras apps: la passkey se sincroniza en el llavero de iCloud o de Google (no entre los dos), el celular guarda la
+     contraseña, y con Google o Microsoft se entra desde cualquier equipo. Por eso se invita a tener dos formas (ctProtH).
+   - Todo se cifra AQUÍ antes de subir, con una llave al azar (k). Esa llave viaja cifrada una vez por cada forma de entrar. De cada
+     secreto salen con HKDF dos valores: "entrar" (se manda para probar que eres tú; el servidor guarda su sha256) y "llave" (nunca sale).
+       c contraseña → PBKDF2 (600 000) · p passkey → extensión PRF de WebAuthn (32 bytes que solo da la passkey) · g Google y m Microsoft →
+       32 bytes al azar que se guardan en la nube de la PERSONA (carpeta oculta de la app en su Drive, o carpeta de la app en su OneDrive).
+   - Nadie más puede abrir el respaldo, ni Marcos ni Supabase, ni recuperarlo si se pierden todas. Marcos (24 dic): "quítame la capacidad
+     de verlos". No agregar una forma que no cifre la llave, ni guardar el secreto de Google o Microsoft en nuestra nube.
+   - Google y Microsoft se hablan directo desde el equipo, sin Supabase: solo se pide permiso para esa carpeta. No se pide correo, nombre
+     ni foto. El permiso dura una hora y no se guarda.
+   - Qué lleva: los mismos documentos que el respaldo .json (DOCRE). Fotos no. Claves de GitHub/Gemini tampoco.
+   - Se junta con mergeDocs, igual que GitHub. Número de versión (rev): si otro equipo subió antes, se baja, se junta y se sube.
+   - Al ENTRAR en un equipo, el plan (perfil) y los ajustes (cfg) de la cuenta mandan sobre los del equipo: si alguien hizo la
+     bienvenida otra vez en el celular nuevo, ese plan más nuevo borraría el suyo.
+   - En el equipo: pvmct:s = {u usuario, k llave del respaldo, a valor de entrada, at de qué forma (c p g m), f formas que tiene la cuenta, rev, h huella de lo último subido, t, lv, am}.
+     Los registros ya están sin cifrar en el mismo lugar, así que guardarla aquí no abre nada nuevo. "Borrar mis datos" la quita.
+   Servidor: supabase/sql/cuentas.sql (funciones cta_*). Prueba: tests/cuenta.test.js. ===== */
+var CTK="pvmct:s",CT_IT=600000,CT_AB="0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+var CT={p:"",f:{},ver:false,busy:false,err:"",run:0,again:0,at:0,timer:null,dl:0,fin:null};
+var CTE={usuario:"El usuario lleva de 4 a 20 caracteres: letras sin acentos, números, punto o guion bajo.",ocupado:"Ese usuario ya existe. Prueba otro.",
+  corta:"La contraseña necesita al menos 10 caracteres. Tres palabras sueltas funcionan bien.",facil:"Esa contraseña es muy fácil de adivinar. Prueba con tres palabras sueltas.",
+  clave:"El usuario o la contraseña no coinciden.",espera:"Demasiados intentos. Espera una hora y prueba otra vez.",
+  acepto:"Marca la casilla para seguir.",limite:"Ya creaste varias cuentas hoy desde este equipo. Prueba mañana.",lleno:"Ya no hay espacio para cuentas nuevas. Tus registros siguen en este equipo; guarda un respaldo en archivo.",
+  ya:"Este equipo ya tiene una cuenta abierta.",grande:"Tu respaldo pasó del tamaño máximo. Guarda un respaldo en archivo y escríbenos.",datos:"Algo salió mal al preparar tu respaldo. Intenta otra vez.",
+  sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez.",
+  falta:"Las cuentas todavía no están disponibles. Intenta más tarde.",red:"Sin conexión con el servidor. Lo que anotes se queda aquí y se sube después.",
+  abrir:"No se pudo abrir tu respaldo: está dañado o es de otra versión. No se tocó nada.",viejo:"Este celular es muy viejo para abrir tu respaldo. Actualiza su sistema e intenta otra vez.",
+  fuera:"Cambió la forma de entrar desde otro equipo. Entra otra vez.",
+  pkno:"Este equipo no puede proteger tu respaldo con Face ID o huella. Actualiza su sistema o usa una contraseña.",pkx:"No se completó. Toca el botón para intentarlo otra vez.",
+  pkc:"Esa llave no abre ninguna cuenta. Prueba con otra forma de entrar.",ext:"No se completó. Intenta otra vez.",extno:"Todavía no hay una cuenta con ese acceso. Prueba con otro, o crea una cuenta nueva.",
+  extp:"Falta el permiso para guardar tu llave en tu nube. Intenta otra vez y acéptalo.",extred:"No se pudo hablar con tu nube. Revisa tu conexión e intenta otra vez.",otro:"Ese acceso ya abre otra cuenta de Plan de Volumen. Usa uno distinto.",nada:"No encontramos un perfil de Amigos en tus otros equipos."};
+
+/* ---------- cuentas puras (las usan las pruebas) ---------- */
+function ctUs(v){return String(v||"").trim().toLowerCase();}
+function ctUsOk(v){return /^[a-z0-9_.]{4,20}$/.test(v);}
+function ctPw(v){return String(v||"").normalize("NFKC");}
+/* "" = sirve; si no, la razón */
+function ctPwMal(pw,us){if(pw.length<10)return "corta";var b=pw.toLowerCase();
+  if(new Set(b).size<5||(us&&b.indexOf(us)>=0)||/^\d+$/.test(b)||/^(.{1,5})\1+$/.test(b)||/^(contrase|password|qwerty|abcdef|plandevolumen)/.test(b.replace(/[^a-z]/g,"")))return "facil";return "";}
+function ctB(s){return new TextEncoder().encode(s);}
+/* de un secreto salen dos valores separados: a = lo que se manda para entrar, k = lo que cifra la llave del respaldo */
+function ctDeriva(base,us,t){
+  return crypto.subtle.importKey("raw",base,"HKDF",false,["deriveBits","deriveKey"]).then(function(h){
+    var P=function(i){return {name:"HKDF",hash:"SHA-256",salt:ctB("plan-volumen/cuenta/v1/"+us),info:ctB(t+"/"+i)};};
+    return Promise.all([crypto.subtle.deriveBits(P("entrar"),h,256),crypto.subtle.deriveKey(P("llave"),h,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])]);})
+    .then(function(r){return {a:b64u(r[0]),k:r[1]};});}
+function ctDePw(pw,us){return crypto.subtle.importKey("raw",ctB(pw),"PBKDF2",false,["deriveBits"]).then(function(b){
+  return crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:ctB("plan-volumen/cuenta/v1/"+us),iterations:CT_IT},b,256);}).then(function(x){return ctDeriva(x,us,"c");});}
+function ctAAD(us,t){return "plan-volumen/cuenta/llave/"+us+"/"+t;}
+/* una forma de entrar para el servidor: [valor de entrada, llave del respaldo cifrada] */
+function ctForma(d,raw,us,t){return ctCifra(d.k,raw,ctAAD(us,t)).then(function(c){return [d.a,c];});}
+function ctUsAzar(){var b=crypto.getRandomValues(new Uint8Array(16)),s="k";for(var i=0;i<16;i++)s+=CT_AB[b[i]&31];return s.toLowerCase();}
+function ctCifra(k,bytes,aad){var iv=crypto.getRandomValues(new Uint8Array(12));
+  return crypto.subtle.encrypt({name:"AES-GCM",iv:iv,additionalData:ctB(aad)},k,bytes).then(function(c){return b64u(iv)+"."+b64u(c);});}
+function ctAbre(k,txt,aad){var p=String(txt||"").split(".");if(p.length!==2)return Promise.reject(new Error("abrir"));
+  return crypto.subtle.decrypt({name:"AES-GCM",iv:unb64u(p[0]),additionalData:ctB(aad)},k,unb64u(p[1])).then(function(b){return new Uint8Array(b);},function(){throw new Error("abrir");});}
+function ctLlave(raw){return crypto.subtle.importKey("raw",raw,"AES-GCM",false,["encrypt","decrypt"]);}
+function ctGz(bytes,abre){var C=abre?DecompressionStream:CompressionStream;return new Response(new Blob([bytes]).stream().pipeThrough(new C("gzip"))).arrayBuffer().then(function(b){return new Uint8Array(b);});}
+/* sobre del respaldo: 1.<0|1 comprimido>.<iv>.<cifrado> */
+function ctSella(raw,us,docs){var b=ctB(JSON.stringify({app:"plan-volumen",v:1,docs:docs})),z=typeof CompressionStream==="function";
+  return Promise.all([ctLlave(raw),z?ctGz(b,false):b]).then(function(r){return ctCifra(r[0],r[1],"plan-volumen/cuenta/datos/"+us+"/"+(z?1:0));}).then(function(c){return "1."+(z?1:0)+"."+c;});}
+function ctDestapa(raw,us,txt){var m=/^1\.([01])\.(.+)$/.exec(txt||"");if(!m)return Promise.reject(new Error("abrir"));
+  if(m[1]==="1"&&typeof DecompressionStream!=="function")return Promise.reject(new Error("viejo"));
+  return ctLlave(raw).then(function(k){return ctAbre(k,m[2],"plan-volumen/cuenta/datos/"+us+"/"+m[1]);}).then(function(b){return m[1]==="1"?ctGz(b,true):b;}).then(function(b){
+    var D;try{D=JSON.parse(new TextDecoder().decode(b));}catch(e){throw new Error("abrir");}
+    if(!D||D.app!=="plan-volumen"||!D.docs||typeof D.docs!=="object")throw new Error("abrir");return D.docs;});}
+/* texto igual para datos iguales, sin importar el orden de las claves: si no, dos equipos con lo mismo se la pasarían subiendo */
+function ctTx(v){if(v&&typeof v==="object"){if(Array.isArray(v))return "["+v.map(ctTx).join(",")+"]";
+  return "{"+Object.keys(v).sort().filter(function(k){return v[k]!==undefined;}).map(function(k){return JSON.stringify(k)+":"+ctTx(v[k]);}).join(",")+"}";}
+  return JSON.stringify(v===undefined?null:v);}
+function ctHuella(docs){return crypto.subtle.digest("SHA-256",ctB(ctTx(docs))).then(b64u);}
+/* junta la nube con el equipo. entra = primera vez en este equipo: perfil y cfg de la cuenta mandan.
+   Regresa {out: todo junto, cambio: [claves que cambian en el equipo], sube: la nube no tiene todo} */
+function ctJunta(loc,rem,entra,junta){var out={},cambio=[],sube=false,ks={};
+  Object.keys(loc).concat(Object.keys(rem)).forEach(function(k){ks[k]=1;});
+  Object.keys(ks).forEach(function(k){if(!DOCRE.test(k))return;var l=loc[k]||null,r=rem[k]||null,m=junta(k,entra&&r&&/^(perfil|cfg)$/.test(k)?null:l,r);if(!m)return;out[k]=m;
+    var s=ctTx(m);if(!l||s!==ctTx(l))cambio.push(k);if(!r||s!==ctTx(r))sube=true;});
+  return {out:out,cambio:cambio,sube:sube};}
+
+/* ---------- este equipo ---------- */
+function ctGet(){try{var s=JSON.parse(localStorage.getItem(CTK)||"null");return s&&typeof s.u==="string"&&ctUsOk(s.u)&&typeof s.k==="string"&&typeof s.a==="string"?s:null;}catch(e){return null;}}
+function ctSet(s){try{if(s)localStorage.setItem(CTK,JSON.stringify(s));else localStorage.removeItem(CTK);}catch(e){}}
+function ctPon(o){var s=ctGet();if(!s)return;Object.keys(o).forEach(function(k){s[k]=o[k];});ctSet(s);}
+function ctGate(){return typeof bvGateOn==="function"&&bvGateOn();}
+function ctExtL(){return typeof CTA_EXT!=="undefined"?CTA_EXT.filter(function(x){return CT_NB[x];}):[];}
+function ctPuede(){return !!(CTA_ON&&PWA&&NUBE.url&&NUBE.pub&&typeof niaToken==="function"&&!ghOn()&&window.crypto&&crypto.subtle&&(PF.BV||ctGate()));}
+function ctOn(){return ctPuede()&&!!ctGet();}
+
+/* ---------- nube ---------- */
+function ctRpc(fn,body,otra){
+  return amgTok(!!otra).then(function(a){return niaPost(NUBE.url+"/rest/v1/rpc/"+fn,{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},body||{},60000);},
+      function(e){var m=e&&e.message;throw new Error(m==="sesion"||m==="captcha"?m:"red");})
+    .then(function(x){if(x.st===401&&!otra)return ctRpc(fn,body,true);
+      if(x.st===404)throw new Error("falta");
+      if(x.st<200||x.st>=300)throw new Error("red");
+      if(x.j&&x.j.e)throw new Error(String(x.j.e));return x.j;},
+      function(e){var m=e&&e.message;throw new Error(CTE[m]?m:"red");});}
+/* la sesión anónima de este equipo pudo vencer (30 días sin abrir): se vuelve a entrar con lo guardado, sin pedir la contraseña */
+function ctRpcS(fn,body){return ctRpc(fn,body).catch(function(e){if(e.message!=="sin")throw e;var s=ctGet();if(!s||s.fuera)throw new Error("fuera");
+  return ctRpc("cta_entrar",{p_usuario:s.u,p_clave:s.a,p_tipo:s.at||"c"}).then(function(){return ctRpc(fn,body);},function(e2){if(e2.message==="clave"){ctPon({fuera:1});throw new Error("fuera");}throw e2;});});}
+function ctErr(e){var m=e&&e.message;return (CTE[m]||CTE.red)+(m==="captcha"&&typeof TS_ERR!=="undefined"&&TS_ERR?" (código "+TS_ERR+")":"");}
+
+/* ---------- sincronizar ----------
+   Se junta lo guardado (allDocs), no S.cache: ahí hay días en blanco que se crean solo por verlos. */
+function ctSoon(){if(!ctOn())return;clearTimeout(CT.timer);CT.timer=setTimeout(function(){ctSync();},Math.max(10000,60000-(Date.now()-CT.at)));}
+/* o.entra: primera bajada al entrar; o.man: la pidió la persona. Regresa promesa (true si se guardó bien) */
+function ctSync(o){o=o||{};var en=ctGet();if(en&&en.en)o.entra=1;   /* si la primera bajada falló, la siguiente sigue siendo la primera */
+  if(!ctOn()||(!o.entra&&!lgVigente())||(ctGet().fuera&&!o.entra))return Promise.resolve(false);
+  if(CT.run&&Date.now()-CT.run<120000){CT.again=1;return Promise.resolve(false);}
+  var yo=CT.run=Date.now(),vuelta=0;clearTimeout(CT.timer);
+  function una(){var s=ctGet();if(!s)throw new Error("fuera");var raw=unb64u(s.k);
+    return ctRpcS("cta_bajar",{p_rev:o.entra?-1:+s.rev||0}).then(function(j){
+      var rev=+j.rev||0;ctPon({am:j.amg?1:0,f:typeof j.f==="string"?j.f:""});
+      return (typeof j.datos==="string"?ctDestapa(raw,s.u,j.datos):Promise.resolve(null)).then(function(rem){
+        if(yo!==CT.run)return false;
+        var J=ctJunta(allDocs(),rem||{},!!o.entra,mergeDocs);
+        if(rem&&J.cambio.length){J.cambio.forEach(function(k){S.cache[k]=J.out[k];lsSet(k,J.out[k]);});CT.cam=1;}
+        ctPon({rev:rev,en:0});
+        return ctHuella(J.out).then(function(h){
+          if(!Object.keys(J.out).length||(rem?!J.sube:s.h===h&&rev>0)){ctPon({h:h,t:Date.now()});return true;}
+          return ctSella(raw,s.u,J.out).then(function(txt){if(yo!==CT.run)return false;CT.at=Date.now();return ctRpcS("cta_subir",{p_rev:rev,p_datos:txt});}).then(function(r){
+            if(!r)return false;ctPon({rev:+r.rev,h:h,t:Date.now()});return true;},
+            function(e){if(e.message==="cambio"&&vuelta++<3)return una();throw e;});});});});}
+  return Promise.resolve().then(una).then(function(ok){
+    var s=ctGet();if(ok&&s&&s.lv!==LEGAL_V&&lgVigente())ctRpcS("cta_acepta",{p_acepta:LEGAL_V}).then(function(){ctPon({lv:LEGAL_V});}).catch(function(){});
+    ctFin(yo,"");if(o.man)toast(ok?"Respaldo al día":"Todavía no termina. Intenta en un momento.");return ok;},
+    function(e){ctFin(yo,ctErr(e));if(o.man)toast(ctErr(e));return false;});}
+function ctFin(yo,err){if(yo!==CT.run)return;CT.run=0;CT.serr=err;
+  if(CT.cam){CT.cam=0;var a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))renderAll();}
+  if(!CT.p)ctPinta();
+  if(CT.again){CT.again=0;ctSoon();}}
+
+/* ---------- passkey (Face ID, huella) ----------
+   No hace falta revisar la firma en el servidor: el secreto PRF solo lo da la passkey con la cara, la huella o el código del equipo, y
+   de él sale el valor de entrada. userHandle = el usuario de la cuenta, así no se escribe nada. */
+var CT_PRF="plan-volumen/cuenta/passkey/v1";
+function ctPkPuede(){return typeof PublicKeyCredential==="function"&&!!(navigator.credentials&&navigator.credentials.create);}
+function ctPkRes(c){var r=c.getClientExtensionResults();r=r&&r.prf&&r.prf.results&&r.prf.results.first;return r?new Uint8Array(r):null;}
+function ctPkErr(e){throw new Error(CTE[e&&e.message]?e.message:e&&e.name==="NotSupportedError"?"pkno":"pkx");}
+function ctPkPide(id){var o={challenge:crypto.getRandomValues(new Uint8Array(32)),userVerification:"required",timeout:120000,extensions:{prf:{eval:{first:ctB(CT_PRF)}}}};
+  if(id)o.allowCredentials=[{type:"public-key",id:id}];
+  return navigator.credentials.get({publicKey:o}).then(function(c){var b=c&&ctPkRes(c);if(!b)throw new Error("pkno");
+    return {b:b,us:c.response.userHandle?new TextDecoder().decode(c.response.userHandle):""};}).catch(ctPkErr);}
+/* Se llama directo en el toque (Safari lo exige). Hay equipos que dan el secreto al crear y otros piden usarla otra vez. */
+function ctPkCrea(us){var n="Mi respaldo · "+new Date().getDate()+" "+MES3[new Date().getMonth()];
+  return navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:"Plan de Volumen"},user:{id:ctB(us),name:n,displayName:n},
+    pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],authenticatorSelection:{authenticatorAttachment:"platform",residentKey:"required",requireResidentKey:true,userVerification:"required"},
+    timeout:120000,extensions:{prf:{eval:{first:ctB(CT_PRF)}}}}}).then(function(c){return ctPkRes(c)||ctPkPide(c.rawId).then(function(x){return x.b;},function(e){
+      /* no sirvió: que no quede una llave que no abre nada */
+      try{if(PublicKeyCredential.signalUnknownCredential)PublicKeyCredential.signalUnknownCredential({rpId:location.hostname,credentialId:b64u(c.rawId)}).catch(function(){});}catch(x){}
+      throw e;});}).catch(ctPkErr).then(function(b){return ctDeriva(b,us,"p");});}
+
+/* ---------- crear, entrar, cambiar ---------- */
+function ctHaz(fn){if(CT.busy)return;CT.busy=true;CT.err="";var p=fn();ctPinta();   /* fn antes de pintar: la passkey se pide dentro del toque */
+  return p.then(function(){CT.busy=false;ctPinta();},function(e){CT.busy=false;CT.err=ctErr(e);ctPinta();});}
+function ctFalla(m){CT.err=CTE[m];ctPinta();}
+/* t: c contraseña · p passkey */
+function ctCrear(t){var us=t==="c"?ctUs(CT.f.u):ctUsAzar(),pw=ctPw(CT.f.p),mal;
+  if(!ctUsOk(us))return ctFalla("usuario");if(t==="c"&&(mal=ctPwMal(pw,us)))return ctFalla(mal);if(!CT.f.ok)return ctFalla("acepto");
+  ctHaz(function(){return (t==="p"?ctPkCrea(us):ctDePw(pw,us)).then(function(d){return ctNueva(us,d,t);});});}
+function ctNueva(us,d,t){var raw=crypto.getRandomValues(new Uint8Array(32)),l={};return ctForma(d,raw,us,t).then(function(w){l[t]=w;return ctRpc("cta_crear",{p_usuario:us,p_l:l,p_acepta:LEGAL_V});}).then(function(){
+  ctSet({u:us,k:b64u(raw),a:d.a,at:t,f:t,rev:0,h:"",t:0,lv:LEGAL_V,am:0});CT.f={};CT.p="";ghPersist();ctSync();});}
+/* ya hay llave: se guarda la sesión del equipo y se baja todo */
+function ctAbreAqui(us,raw,a,at,f){ctSet({u:us,k:b64u(raw),a:a,at:at,f:f||"",rev:-1,h:"",t:0,lv:"",am:0,en:1});CT.f={};CT.p="";ghPersist();
+  return ctSync({entra:1}).then(function(ok){if(!ok)return;toast("Listo: tu avance ya está en este equipo");pfReload();});}
+function ctEntraCon(d,us,t){return ctRpc("cta_entrar",{p_usuario:us,p_clave:d.a,p_tipo:t}).then(function(j){
+    return ctAbre(d.k,j.llave,ctAAD(j.usuario,t)).then(function(raw){return ctAbreAqui(j.usuario,raw,d.a,t,j.f);});},
+  function(e){throw new Error(e.message==="clave"?(t==="c"?"clave":t==="p"?"pkc":"extno"):e.message);});}
+function ctEntrar(t){var us=ctUs(CT.f.u),pw=ctPw(CT.f.p);
+  if(t==="c"){if(!ctUsOk(us))return ctFalla("usuario");if(!pw)return ctFalla("clave");}
+  ctHaz(function(){
+    if(t==="p")return ctPkPide().then(function(x){if(!ctUsOk(x.us))throw new Error("pkc");return ctDeriva(x.b,x.us,"p").then(function(d){return ctEntraCon(d,x.us,"p");});});
+    return ctDePw(pw,us).then(function(d){return ctEntraCon(d,us,"c");});});}
+/* agrega o cambia una forma de entrar: mismo respaldo, misma llave. Se prueba con la forma que este equipo ya tiene abierta */
+function ctPone(d,t){var s=ctGet(),l={};if(!s)throw new Error("fuera");return ctForma(d,unb64u(s.k),s.u,t).then(function(w){l[t]=w;return ctRpc("cta_clave",{p_usuario:s.u,p_clave:s.a,p_tipo:s.at||"c",p_l:l});},null)
+  .then(function(){var f=s.f||"",o={f:f.indexOf(t)<0?f+t:f};if(t===s.at||t==="c"){o.a=d.a;o.at=t;}ctPon(o);},function(e){throw new Error(e.message==="clave"?"fuera":e.message);});}
+/* contraseña nueva. No pide la de ahora: así, quien la olvidó la cambia desde cualquier equipo que siga abierto */
+function ctCambiar(){var s=ctGet(),pw=ctPw(CT.f.p),mal;if(!s)return;if((mal=ctPwMal(pw,s.u)))return ctFalla(mal);
+  ctHaz(function(){return ctDePw(pw,s.u).then(function(d){return ctPone(d,"c");}).then(function(){CT.f={};CT.p="";toast("Contraseña cambiada");});});}
+function ctPkAgrega(){var s=ctGet();if(!s)return;
+  ctHaz(function(){return ctPkCrea(s.u).then(function(d){return ctPone(d,"p");}).then(function(){toast("Listo: ya entras con Face ID o huella");});});}
+
+/* ---------- Google y Microsoft ----------
+   Como el respaldo de otras apps en tu Drive: el secreto que abre la cuenta vive en la nube de la persona, en un archivo cuyo NOMBRE lo trae
+   (no-borrar-<usuario>-<64 hex>.txt; así se lee con una sola lista y sin abrir más sitios en la CSP). Se sale a la página de Google o
+   Microsoft y se regresa con un permiso de una hora, solo para esa carpeta.
+   Google: carpeta oculta (drive.appdata); su PKCE para web pide un secreto de servidor, así que el permiso llega en el # de la dirección,
+   se revisa contra st y se quita al momento. Microsoft: PKCE; solo cuentas personales (OneDrive). */
+var CT_NB={
+  google:{n:"Google",l:"g",ve:function(o){return "https://accounts.google.com/o/oauth2/v2/auth?response_type=token&scope="+encodeURIComponent("https://www.googleapis.com/auth/drive.appdata")+ctNbQ("google",o);},
+    tok:function(q){return Promise.resolve(q.get("access_token")||"");},
+    lista:function(t){return ctNbVe("https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&pageSize=50&orderBy=createdTime%20desc&fields=files(name)",t).then(function(j){return (j.files||[]).map(function(f){return f.name;});});},
+    pon:function(t,n){return ctNbVe("https://www.googleapis.com/drive/v3/files",t,"POST","application/json",JSON.stringify({name:n,parents:["appDataFolder"]}));}},
+  azure:{n:"Microsoft",l:"m",ve:function(o){return "https://login.microsoftonline.com/consumers/oauth2/v2.0/authorize?response_type=code&response_mode=query&scope=Files.ReadWrite.AppFolder&code_challenge="+o.h+"&code_challenge_method=S256"+ctNbQ("azure",o);},
+    tok:function(q,o){return ctNbVe("https://login.microsoftonline.com/consumers/oauth2/v2.0/token","","POST","application/x-www-form-urlencoded","grant_type=authorization_code&scope=Files.ReadWrite.AppFolder&client_id="+encodeURIComponent(CTA_ID.azure)+
+      "&redirect_uri="+encodeURIComponent(ctNbUrl())+"&code_verifier="+o.v+"&code="+encodeURIComponent(q.get("code")||"")).then(function(j){return j.access_token||"";});},
+    lista:function(t){return ctNbVe("https://graph.microsoft.com/v1.0/me/drive/special/approot/children?$select=name,createdDateTime&$top=50",t).then(function(j){
+      return (j.value||[]).sort(function(a,b){return a.createdDateTime<b.createdDateTime?1:-1;}).map(function(f){return f.name;});});},
+    pon:function(t,n){return ctNbVe("https://graph.microsoft.com/v1.0/me/drive/special/approot:/"+n+":/content",t,"PUT","text/plain","Plan de Volumen: no borres ni compartas este archivo. Con él entras a tu cuenta.");}}};
+function ctNbUrl(){return location.origin+location.pathname.replace(/index\.html$/,"");}
+function ctNbQ(x,o){return "&client_id="+encodeURIComponent(CTA_ID[x])+"&redirect_uri="+encodeURIComponent(ctNbUrl())+"&state="+o.st+"&prompt=select_account";}
+function ctNbVe(u,t,m,ty,b){var h={};if(t)h.authorization="Bearer "+t;if(ty)h["content-type"]=ty;var ac=new AbortController(),to=setTimeout(function(){ac.abort();},30000);
+  return fetch(u,{method:m||"GET",headers:h,body:b,credentials:"omit",referrerPolicy:"no-referrer",signal:ac.signal}).then(function(r){return r.json().catch(function(){return {};}).then(function(j){clearTimeout(to);
+      if(r.ok)return j;throw new Error(r.status===404&&!m?"vacia":r.status===401||r.status===403?"extp":t?"extred":"ext");});},function(){clearTimeout(to);throw new Error("extred");})
+    .catch(function(e){if(e.message==="vacia")return {};throw e;});}
+function ctNbNom(us,hex){return "no-borrar-"+us+"-"+hex+".txt";}
+/* nombres → [{u usuario, s secreto en hex}], el más nuevo primero. Lo que no sea nuestro se ignora */
+function ctNbLee(L){return L.map(function(n){var m=/^no-borrar-([a-z0-9_.]{4,20})-([0-9a-f]{64})\.txt$/.exec(n||"");return m&&{u:m[1],s:m[2]};}).filter(Boolean);}
+function ctHex(b){return Array.from(b,function(x){return (x+256).toString(16).slice(1);}).join("");}
+function ctNbDe(a,l){return ctDeriva(new Uint8Array(a.s.match(/../g).map(function(h){return parseInt(h,16);})),a.u,l);}
+function ctNbNuevo(N,tok,us){var a={u:us,s:ctHex(crypto.getRandomValues(new Uint8Array(32)))};return N.pon(tok,ctNbNom(a.u,a.s)).then(function(){return a;});}
+/* prueba los archivos del más nuevo al más viejo (puede quedar alguno de una cuenta borrada) */
+function ctNbEntra(L,l,i){if(i>=Math.min(L.length,4))return Promise.reject(new Error("extno"));
+  return ctNbDe(L[i],l).then(function(d){return ctEntraCon(d,L[i].u,l);}).catch(function(e){if(e.message==="extno")return ctNbEntra(L,l,i+1);throw e;});}
+/* primero se guarda el secreto en su nube y luego se crea la cuenta: si algo falla a medias, el siguiente intento lo aprovecha */
+function ctNbCrea(N,tok,L){var hay=L[0];return (hay?Promise.resolve(hay):ctNbNuevo(N,tok,ctUsAzar())).then(function(a){return ctNbDe(a,N.l).then(function(d){return ctNueva(a.u,d,N.l);});})
+  .catch(function(e){if(hay&&e.message==="ocupado")return ctNbCrea(N,tok,[]);throw e;});}
+function ctNbAgrega(N,tok,L){var s=ctGet(),mio=L.filter(function(a){return a.u===s.u;})[0],otros=L.filter(function(a){return a.u!==s.u;}).slice(0,3);
+  return otros.reduce(function(p,a){return p.then(function(){return ctNbDe(a,N.l);}).then(function(d){return ctRpc("cta_prueba",{p_usuario:a.u,p_clave:d.a,p_tipo:N.l});})
+      .then(function(){throw new Error("otro");},function(e){if(e.message!=="clave")throw e;});},Promise.resolve())
+    .then(function(){return mio||ctNbNuevo(N,tok,s.u);}).then(function(a){return ctNbDe(a,N.l);}).then(function(d){return ctPone(d,N.l);}).then(function(){CT.p="";toast("Listo: ya entras también con "+N.n);});}
+/* m: crear, entrar o agrega */
+function ctExtVe(x,m){if(m==="crear"&&!CT.f.ok)return ctFalla("acepto");var o={x:x,m:m,t:Date.now(),v:b64u(crypto.getRandomValues(new Uint8Array(32))),st:b64u(crypto.getRandomValues(new Uint8Array(16)))};
+  ctHaz(function(){return crypto.subtle.digest("SHA-256",ctB(o.v)).then(function(h){o.h=b64u(h);localStorage.setItem("pvmct:o",JSON.stringify(o));location.href=CT_NB[x].ve(o);
+    return new Promise(function(ok){setTimeout(ok,8000);});});});}
+function ctExtVuelve(){var q=new URLSearchParams(location.hash.length>1?location.hash.slice(1):location.search),o=null;
+  try{o=JSON.parse(localStorage.getItem("pvmct:o")||"null");}catch(e){}
+  if(!o||!q.get("state"))return;
+  history.replaceState(null,"",location.pathname);localStorage.removeItem("pvmct:o");
+  var N=CT_NB[o.x],s=ctGet();if(q.get("state")!==o.st||!ctPuede()||Date.now()-o.t>900000||!N||(o.m==="agrega")!==!!(s&&!s.fuera))return;
+  show("ajustes",{aj:"Tus datos"});CT.p=o.m==="agrega"?"":o.m;CT.f=o.m==="crear"?{ok:true}:{};
+  if(q.get("error"))return ctFalla("ext");
+  ctHaz(function(){return N.tok(q,o).then(function(t){if(!t)throw new Error("ext");return N.lista(t).then(function(L){L=ctNbLee(L);
+    if(o.m==="agrega")return ctNbAgrega(N,t,L);
+    return ctNbEntra(L,N.l,0).catch(function(e){if(e.message!=="extno"||o.m!=="crear")throw e;return ctNbCrea(N,t,L);});});});});}
+function ctSalir(){ctHaz(function(){return ctSync().then(function(){return ctRpc("cta_salir",{});}).then(function(){ctSet(null);CT.p="";CT.serr="";toast("Sesión cerrada. Tus registros siguen en este equipo");});});}
+function ctBorrar(){if(ctUs(CT.f.b)!=="borrar"){CT.err="Falta escribir BORRAR.";return ctPinta();}
+  ctHaz(function(){return ctRpcS("cta_borrar",{}).then(function(){ctSet(null);CT.f={};CT.p="";CT.serr="";toast("Cuenta y respaldo borrados de la nube");});});}
+function ctAmigos(){ctHaz(function(){return ctRpcS("cta_traer_amigos",{}).then(function(){ctPon({am:0});toast("Tus amigos ya están en este equipo");setTimeout(function(){location.reload();},1200);});});}
+/* para "Borrar mis datos" (borrar.js): todo = borra también la cuenta; si no, solo cierra la sesión de este equipo */
+function ctParaBorrar(todo){if(!ctGet()||!NUBE.url)return Promise.resolve();
+  return todo?ctRpcS("cta_borrar",{}).then(function(){ctSet(null);}).catch(function(e){if(e.message==="fuera")throw new Error("cuenta-fuera");throw e;}):ctRpc("cta_salir",{});}
+
+/* ---------- pantalla ---------- */
+function ctIn(k,l,o){o=o||{};var pw=o.pw;return '<label class="bvf"><span>'+l+'</span><input id="ct-'+k+'" data-ctf="'+k+'" type="'+(pw&&!CT.ver?'password':'text')+'" value="'+esc(CT.f[k]||"")+'" autocomplete="'+(o.ac||'off')+'" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="128"'+(o.ph?' placeholder="'+o.ph+'"':'')+'></label>';}
+function ctOjo(){return '<label class="small ctojo"><input type="checkbox" data-ctver="1"'+(CT.ver?' checked':'')+'> <span>Mostrar lo que escribo</span></label>';}
+function ctBts(k,t){return (CT.err?'<p class="note" role="alert">'+esc(CT.err)+'</p>':'')+'<div class="gbtns"><button type="submit" class="btn pri"'+(CT.busy?' disabled':'')+'>'+(CT.busy?'Un momento…':t)+'</button><button type="button" class="btn ghost" data-ct="no"'+(CT.busy?' disabled':'')+'>Cancelar</button></div>';}
+function ctForm(k,h){return '<form class="ctf" data-ctform="'+k+'">'+h+'</form>';}
+function ctHTML(){if(!ctPuede())return "";
+  return '<div id="ctcard">'+ctCard()+'</div>';}
+function ctCard(){var s=ctGet(),h="",st="";
+  if(s&&CT.p==="clave"){st="Contraseña";
+    h=ctForm("clave",'<input type="text" value="'+esc(s.u)+'" autocomplete="username" readonly hidden>'+ctIn("p","Contraseña nueva (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+'<p class="small muted">Se cierra la sesión en tus otros equipos.</p>'+ctBts("clave","Cambiar"));}
+  else if(s&&CT.p==="borrar"){st="Borrar";
+    h=ctForm("borrar",'<p class="small">Se borran tu cuenta y tu respaldo de la nube. No se puede deshacer. Tus registros de este equipo se quedan.'+((s.f||"").indexOf("p")>=0?' Después borra la llave «Plan de Volumen» en las contraseñas de tu celular.':'')+(/[gm]/.test(s.f||'')?' Lo que la app guardó en tu nube ya no abre nada; lo puedes borrar desde ahí.':'')+'</p>'+ctIn("b","Escribe BORRAR para confirmar")+ctBts("borrar","Borrar cuenta"));}
+  else if(s){st=s.fuera?"Sin conectar":"Conectada";var d=s.t?new Date(s.t):null;
+    h=s.fuera?'<p class="note">'+CTE.fuera+'</p><div class="gbtns"><button type="button" class="btn pri" data-ct="entrar">Entrar</button><button type="button" class="btn ghost" data-ct="quita">Quitar de este equipo</button></div>':
+      '<p>Entras con <b>'+ctComo(s)+'</b>'+((s.f||"").indexOf("c")>=0?' · usuario <b>'+esc(s.u)+'</b>':'')+'</p>'+(CT.serr?'<p class="note">'+esc(CT.serr)+'</p>':'<p class="small" style="color:var(--ok)">'+(d?'Último respaldo: '+d.getDate()+' '+MES3[d.getMonth()]+', '+pad(d.getHours())+':'+pad(d.getMinutes()):'Guardando tu primer respaldo…')+'</p>')+
+      (s.am?'<div class="ctamg"><p class="small">Tu perfil de Amigos está en tu otro equipo.</p><button type="button" class="btn pri sm" data-ct="amigos"'+(CT.busy?' disabled':'')+'>Traer Amigos a este equipo</button></div>':'')+
+      '<p class="small muted">Se guarda solo. Las fotos no se incluyen.</p>'+ctProtH(s)+(CT.err?'<p class="note" role="alert">'+esc(CT.err)+'</p>':'')+
+      '<div class="gbtns"><button type="button" class="btn ghost" data-ct="ya"'+(CT.busy?' disabled':'')+'>Guardar ahora</button><button type="button" class="btn ghost" data-ct="salir"'+(CT.busy?' disabled':'')+'>Cerrar sesión</button></div>'+
+      more("ctmas","Más opciones",'<div class="gbtns">'+((s.f||"").indexOf("c")>=0?'<button type="button" class="btn ghost sm" data-ct="clave">Cambiar contraseña</button>':'')+'<button type="button" class="btn ghost sm" data-ct="borrar">Borrar cuenta</button></div>');}
+  else{var g=ctGate();h='<p class="small muted">'+(g?'Entra y tu plan, tus registros y tus récords aparecen aquí.':'Si cambias o pierdes tu celular, entras y sigues donde te quedaste. Es gratis y opcional.')+'</p>'+
+      '<div class="gbtns">'+(g?'':'<button type="button" class="btn pri" data-ct="crear">Crear cuenta</button>')+'<button type="button" class="btn '+(g?'pri':'ghost')+'" data-ct="entrar">'+(g?'Entrar a mi cuenta':'Ya tengo cuenta')+'</button></div>'+
+      more("ctq","Qué se guarda y quién lo ve",'<p class="small muted">Tu plan, registros, pesos, medidas y ajustes, sin fotos. Se cifran en tu celular antes de subir y solo tú los puedes abrir. Nosotros no podemos verlos.</p>');}
+  return ajRow("Tu cuenta",st,h);}
+/* ---------- crear y entrar: a pantalla completa, como en otras apps (Marcos, 24 dic: con logos; "así parece barato") ----------
+   Botones de Google y Microsoft con su logo, colores y texto oficiales: no cambiarles el color, el texto ni el dibujo.
+   https://developers.google.com/identity/branding-guidelines · https://learn.microsoft.com/entra/identity-platform/howto-add-branding-in-apps */
+var CT_SVG={google:'<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>',
+  azure:'<svg viewBox="0 0 21 21" aria-hidden="true"><path fill="#F25022" d="M1 1h9v9H1z"/><path fill="#7FBA00" d="M11 1h9v9h-9z"/><path fill="#00A4EF" d="M1 11h9v9H1z"/><path fill="#FFB900" d="M11 11h9v9h-9z"/></svg>',
+  pk:'<svg viewBox="0 0 24 24" class="ctln" aria-hidden="true"><path d="M4 8.5V6a2 2 0 0 1 2-2h2.5M15.5 4H18a2 2 0 0 1 2 2v2.5M20 15.5V18a2 2 0 0 1-2 2h-2.5M8.5 20H6a2 2 0 0 1-2-2v-2.5M9 9v1.5M15 9v1.5M12 9v3.5h-1M9 15.2c1.8 1.4 4.2 1.4 6 0"/></svg>',
+  lock:'<svg viewBox="0 0 24 24" class="ctln" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>',
+  x:'<svg viewBox="0 0 24 24" class="ctln" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',atras:'<svg viewBox="0 0 24 24" class="ctln" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>'};
+function ctErrH(){return CT.err?'<p class="note" role="alert">'+esc(CT.err)+'</p>':'';}
+function ctDis(){return CT.busy?' disabled':'';}
+function ctBPk(k,t,tag){return '<button type="button" class="ctb ctpk" data-ct="'+k+'"'+ctDis()+'>'+CT_SVG.pk+'<span>'+t+'</span>'+(tag?'<span class="cttag">'+tag+'</span>':'')+'</button>';}
+function ctBNb(x,m){return '<button type="button" class="ctb ct-'+x+'" data-ct="x-'+x+'" data-ctm="'+m+'"'+ctDis()+'>'+CT_SVG[x]+'<span>Iniciar sesión con '+CT_NB[x].n+'</span></button>';}
+function ctLnk(k,t){return '<button type="button" class="lgl ctlnk" data-ct="'+k+'"'+ctDis()+'>'+t+'</button>';}
+function ctOk(){return '<label class="bvc"><input type="checkbox" data-ctok="1"'+(CT.f.ok?' checked':'')+'> <span>Doy mi <b>consentimiento expreso</b> para guardar en la nube (Supabase, EE. UU.) una copia de mis registros, que incluye mis datos de salud, como dice el <button type="button" class="lgl" data-lg="p">Aviso de privacidad</button>.</span></label>';}
+function ctVias(m){var L=ctExtL(),pk=ctPkPuede(),c=m==="crear";
+  return '<div class="ctvias">'+(pk?ctBPk(c?"pk":"pke","Usar Face ID o huella",c?"Recomendado":""):'')+(pk&&L.length?'<div class="cto"><span>o</span></div>':'')+L.map(function(x){return ctBNb(x,m);}).join("")+
+    (pk||L.length?'':'<button type="button" class="ctb ctpk" data-ct="'+m+'c"><span>Usar usuario y contraseña</span></button>')+'</div>'+(pk||L.length?ctLnk(m+"c","Usar usuario y contraseña"):'');}
+function ctLogOn(){return /^(crear|entrar)c?$|^ayuda$/.test(CT.p);}
+function ctLogHTML(){var p=CT.p,g=ctGate(),c=p.indexOf("crear")===0,h,t=c?"Crea tu cuenta":"Entra a tu cuenta",
+    su=c?"Si cambias de celular, sigues donde te quedaste. Es gratis.":PF.BV?"Tus registros de este equipo se juntan con los de tu cuenta.":"Tu plan, tus registros y tus récords aparecen aquí.";
+  if(p==="crear")h=ctErrH()+ctOk()+ctVias("crear")+'<p class="ctsw">¿Ya tienes cuenta? '+ctLnk("entrar","Entra")+'</p>';
+  else if(p==="entrar")h=ctErrH()+ctVias("entrar")+'<p class="ctsw">'+(g?'':'¿Eres nuevo? '+ctLnk("crear","Crea tu cuenta")+' · ')+ctLnk("ayuda","No puedo entrar")+'</p>';
+  else if(p==="crearc"){su="Inventa un usuario que no diga quién eres. Cuando tu celular te ofrezca guardar la contraseña, acepta.";
+    h=ctForm("crear",ctIn("u","Usuario",{ac:"username"})+ctIn("p","Contraseña (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+ctOk()+ctErrH()+ctBt("Crear cuenta"));}
+  else if(p==="entrarc")h=ctForm("entrar",ctIn("u","Usuario",{ac:"username"})+ctIn("p","Contraseña",{pw:1,ac:"current-password"})+ctOjo()+ctErrH()+ctBt("Entrar"))+ctLnk("ayuda","Olvidé mi contraseña");
+  else{t="¿No puedes entrar?";su="Prueba en este orden:";h='<ol class="ctay">'+(ctExtL().length?'<li><b>Con '+ctExtN()+'.</b> Si lo agregaste a tu cuenta, entras con él desde cualquier celular.</li>':'')+
+    '<li><b>Con Face ID o huella.</b> En un celular nuevo de la misma marca, tu llave llega sola con tu iCloud o tu cuenta de Google.</li>'+
+    '<li><b>Con tu contraseña guardada.</b> Búscala en las contraseñas de tu celular.</li>'+
+    '<li><b>Desde otro equipo.</b> Si tu cuenta sigue abierta en alguno, ahí cambias la contraseña o agregas otra forma de entrar.</li></ol>'+
+    '<p class="small muted">Tu respaldo solo lo abres tú. Si ninguna funciona, nosotros no podemos abrirlo ni recuperarlo.</p><button type="button" class="ctb ctpk" data-ct="entrar"><span>Volver a intentar</span></button>';}
+  var at=/^(crear|entrar)c$/.test(p)?p.slice(0,-1):p==="ayuda"?"entrar":"";
+  return '<div class="cttop"><button type="button" class="ctx" data-ct="'+(at||"no")+'" aria-label="'+(at?'Atrás':'Cerrar')+'"'+ctDis()+'>'+CT_SVG[at?"atras":"x"]+'</button></div><div class="bvbox ctlb"><div class="cthd"><img src="icons/icon-192.png" alt="" width="72" height="72"><h2 id="cth" tabindex="-1">'+t+'</h2><p>'+su+'</p></div>'+
+    (CT.busy?'<p class="ctwait" role="status">Un momento…</p>':'')+h+(p==="ayuda"?'':'<p class="ctpie">'+CT_SVG.lock+'<span>Todo se cifra en tu celular. Solo tú puedes abrirlo: nosotros no. <button type="button" class="lgl" data-lg="p">Aviso de privacidad</button></span></p>')+'</div>';}
+function ctBt(t){return '<button type="submit" class="ctb ctpk"'+ctDis()+'><span>'+(CT.busy?'Un momento…':t)+'</span></button>';}
+function ctLogPinta(){var d=$("ctl"),on=ctLogOn()&&ctPuede();if(!on){if(d&&!d.hidden){d.hidden=true;d.innerHTML="";document.documentElement.classList.remove("bvon");}return;}
+  if(!d){d=document.createElement("div");d.id="ctl";d.className="bv ctl";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","cth");d.hidden=true;document.body.appendChild(d);
+    d.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();lgAbre(g.dataset.lg);}});}
+  var nu=d.hidden||d.dataset.p!==CT.p,y=d.scrollTop;d.dataset.p=CT.p;d.innerHTML=ctLogHTML();d.hidden=false;d.scrollTop=nu?0:y;document.documentElement.classList.add("bvon");
+  var er=d.querySelector('[role="alert"]');if(nu)$("cth").focus({preventScroll:true});else if(er)er.scrollIntoView({block:"nearest"});}
+function ctExtN(){return ctExtL().map(function(x){return CT_NB[x].n;}).join(" o ");}
+function ctComo(s){var N={g:"Google",m:"Microsoft",p:"Face ID o huella",c:"contraseña"},f=s.f||"";return ["p","g","m","c"].filter(function(k){return f.indexOf(k)>=0;}).map(function(k){return N[k];}).join(", ").replace(/, ([^,]*)$/," o $1")||"tu cuenta";}
+/* dos formas de entrar, para que nadie se quede fuera: Face ID o huella (la que más recomendamos) y una que sirva en cualquier marca */
+function ctProtH(s){var f=s.f||"",p=f.indexOf("p")>=0,nb=/[gm]/.test(f),L=nb?[]:ctExtL(),pk=!p&&ctPkPuede();if(!f||(!pk&&!L.length))return "";
+  return '<div class="ctprot"><p><b>Agrega otra forma de entrar</b></p><p class="small muted">'+(p?'Si cambias de iPhone a Android, o al revés, Face ID y la huella no pasan solos. Así entras desde cualquier celular.':nb?'Con Face ID o huella entras con un toque, aunque un día no puedas usar tu '+(f.indexOf("g")>=0?"Google":"Microsoft")+'.':'Si olvidas tu contraseña, nadie puede restablecerla, tampoco nosotros.')+'</p>'+
+    '<div class="ctvias">'+(pk?ctBPk("pka","Activar Face ID o huella","Recomendado"):'')+L.map(function(x){return ctBNb(x,"agrega");}).join("")+'</div></div>';}
+function ctPinta(){var c=$("ctcard");if(c)c.innerHTML=ctCard();ctLogPinta();}
+/* Hoy: invitación a crear cuenta cuando ya hay avance que perder (5 días con registros), y Amigos por traer */
+function ctIntroHTML(){if(!ctPuede()||ctGate())return "";var s=ctGet();
+  if(s)return s.am?ctAviso("Tus amigos están en tu otro equipo","Tráelos para seguir viendo sus entrenos aquí.","amigos","Traer Amigos"):"";
+  try{if(localStorage.getItem("pvmui:ctno"))return "";}catch(e){return "";}
+  if(Object.keys(allDocs()).filter(function(k){return k.indexOf("d-")===0;}).length<5)return "";
+  return ctAviso("No pierdas tu avance","Crea una cuenta gratis y, si cambias de celular, sigues donde te quedaste.","ver","Crear cuenta",1);}
+/* Amigos, pantalla de entrada: quien cambió de celular recupera su perfil en vez de hacer otro */
+function ctAmgHTML(){var s=ctOn()?ctGet():null;return s&&s.am?'<div class="card ctamg">'+ctAviso("Ya tienes un perfil de Amigos","Está en tu otro equipo. Tráelo con tus amigos y publicaciones en vez de hacer uno nuevo.","amigos","Traer Amigos a este equipo")+'</div>':"";}
+function ctAviso(t,p,k,b,no){return '<h3>'+t+'</h3><p class="small muted">'+p+'</p><div class="gbtns"><button type="button" class="btn pri sm" data-ct="'+k+'">'+b+'</button>'+(no?'<button type="button" class="btn ghost sm" data-ct="ahorano">Ahora no</button>':'')+'</div>';}
+if(typeof document!=="undefined"){(function(){
+  document.addEventListener("click",function(e){var b=e.target.closest("[data-ct]");if(!b||CT.busy)return;var k=b.dataset.ct;
+    if(/^((crear|entrar)c?|ayuda|clave|borrar)$/.test(k)){var u=CT.f.u||(k==="entrarc"&&ctGet()&&(ctGet().f||"").indexOf("c")>=0?ctGet().u:""),ok=/^crear/.test(k)&&CT.f.ok;CT.f=u?{u:u}:{};if(ok)CT.f.ok=true;CT.err="";CT.p=k;ctPinta();return;}
+    if(k==="pk")return ctCrear("p");if(k==="pke")return ctEntrar("p");if(k==="pka")return ctPkAgrega();
+    if(k.slice(0,2)==="x-")return ctExtVe(k.slice(2),b.dataset.ctm);
+    if(k==="no"){CT.p="";CT.f={};CT.err="";CT.ver=false;ctPinta();}
+    else if(k==="ver"){show("ajustes",{aj:"Tus datos"});var c=$("ctcard");if(c)c.scrollIntoView({block:"start"});if(!ctGet()){CT.p="crear";CT.err="";ctPinta();}}
+    else if(k==="ahorano"){try{localStorage.setItem("pvmui:ctno","1");}catch(er){}renderIntro();}
+    else if(k==="ya")ctSync({man:1});else if(k==="salir")ctSalir();else if(k==="amigos")ctAmigos();
+    else if(k==="quita"){ctSet(null);CT.serr="";ctPinta();}
+  });
+  document.addEventListener("submit",function(e){var f=e.target.closest("[data-ctform]");if(!f)return;e.preventDefault();var k=f.dataset.ctform;
+    if(k==="crear")ctCrear("c");else if(k==="entrar")ctEntrar("c");else if(k==="clave")ctCambiar();else if(k==="borrar")ctBorrar();});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ctLogOn()&&!CT.busy&&(!$("lg")||$("lg").hidden)){CT.p="";CT.f={};CT.err="";ctPinta();}});
+  document.addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.ctf;if(k)CT.f[k]=e.target.value;});
+  document.addEventListener("change",function(e){var d=e.target.dataset;if(!d)return;if(d.ctver){CT.ver=e.target.checked;ctPinta();}else if(d.ctok)CT.f.ok=e.target.checked;});
+  document.addEventListener("visibilitychange",function(){if(!ctOn())return;ctSync();});
+  window.addEventListener("online",function(){if(ctOn())ctSync();});
+  setInterval(function(){if(!document.hidden&&ctOn())ctSync();},300000);
+  setTimeout(function(){if(ctOn())ctSync();},1500);
+  if(CTA_ON&&/[?&#]state=/.test(location.search+location.hash))setTimeout(ctExtVuelve,0);
+})();}
+if(typeof module!=="undefined")module.exports={ctUs:ctUs,ctUsOk:ctUsOk,ctPwMal:ctPwMal,ctNbLee:ctNbLee,ctJunta:ctJunta};
 
 /* ===== Entrenar juntos.
    19 dic 2026 (Marcos): "una rutina compartida, tipo 2 amigos con la app que van a hacer la misma rutina al mismo tiempo entonces
@@ -13870,6 +14331,7 @@ function busL(){
   var L=[
     {t:"Tu horario",s:"A qué hora te levantas, duermes y estás ocupado",w:"Amigos",k:"hora horas levantarse despertar dormir sueño clases trabajo ocupado comidas a que hora comer",ic:"clock",go:"hor"},
     {t:"Tus deportes",s:"Natación, fútbol, tenis… y qué días los haces",w:"Más › Tu día",k:"deporte deportes natacion nadar alberca tenis padel basquet basketball baloncesto futbol soccer voleibol correr running bici ciclismo caminar yoga box artes marciales baile escalar actividad otro entrenamiento gps strava recorrido ruta",ic:"ball",go:"dep"},
+    {t:"Escanear producto",s:"Anota lo que comiste con su código de barras",w:"Hoy › Productos",k:"escanear escaner codigo barras producto etiqueta comida extra calorias registrar anotar snack antojo",ic:"barras",go:"pr",pr:1},
     {t:"Mis tomas",s:"Medicamentos y suplementos, con aviso",w:"Más › Tu día",k:"medicamento medicamentos medicina pastilla pastillas tratamiento vitamina vitaminas suplemento suplementos creatina omega hierro receta toma recordatorio salud",ic:"cre",go:"tom"},
     {t:"Pausar mi plan",s:"Exámenes, enfermedad o descanso, sin perder tu racha",w:"Más › Tu día",k:"pausa pausar examenes finales enfermo enferma enfermedad gripa lesion lesionado descanso descansar parar racha trabajo no puedo entrenar ya volvi",ic:"moon",go:"pau"},
     {t:"Zonas que cuido",s:"Lo que te duele o molesta al entrenar",w:"Más › Tu día",k:"dolor duele molestia rodilla hombro espalda baja codo muñeca lesion zona cuidar",ic:"heart",go:"zon",zu:1},
@@ -13894,8 +14356,9 @@ function busL(){
   if(pwa){
     L.push({t:"Avisos",s:"Activar, apagar o mandar uno de prueba",w:A,k:"notificaciones notificacion recordatorios alarmas activar apagar prueba no me llegan",ic:"bell",aj:"Avisos",card:"Avisos"});
     (typeof avCats==="function"?avCats():typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
-    L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"},
-      {t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
+    if(typeof ctPuede==="function"&&ctPuede())L.push({t:"Tu cuenta",s:"Respaldo en la nube para cambiar de celular",w:D,k:"cuenta usuario contraseña respaldo nube cambiar de celular entrar sesion recuperar clave perder",ic:"cloud",aj:"Tus datos",card:"Tu cuenta"});
+    if(!(typeof ctOn==="function"&&ctOn()))L.push({t:"Sincronización",s:"Ver lo mismo en tu celular y tu computadora",w:D,k:"sincronizar github clave iphone mac celular computadora otro equipo nube conectar desconectar",ic:"cloud",aj:"Tus datos",card:"Sincronización"});
+    L.push({t:"Respaldo",s:"Guardar o cargar una copia de tus registros",w:D,k:"copia seguridad guardar cargar archivo icloud exportar importar descargar cambiar de celular",ic:"cloud",aj:"Tus datos",sel:"#pgbk"});
     if(typeof amgOn==="function"&&amgOn())L.push({t:"Amigos",s:"Tu muro, tus amigos y qué publicas",w:"Pestaña Amigos",k:"amigos red social muro publicar compartir publicacion solicitud agregar quitar eliminar seguir foto reacciones historias historia me gusta like perfil copiar rutina instagram",ic:"users",go:"amg"});
     if(bv)L.push({t:"Aviso de privacidad y términos",s:"Lo que aceptaste",w:D,k:"privacidad terminos legal condiciones arco datos personales",ic:"cloud",aj:"Tus datos",card:"Aviso de privacidad y términos"});
     if(typeof brOn==="function"&&brOn())L.push({t:"Borrar mis datos",s:"Borra todo de este equipo y de la nube",w:D,k:"borrar eliminar cuenta todo datos",ic:"cloud",aj:"Tus datos",card:"Borrar mis datos"});
@@ -13909,7 +14372,7 @@ function busL(){
     {t:"Revisión del bloque",s:"Cómo te fue en el bloque",w:"Más › Tu progreso",k:"bloque resumen revision avance",ic:"chart",go:"blk"},
     {t:"Guía para empezar",s:"Lo básico del gym y de la app",w:"Más › Aprende",k:"ayuda aprender como usar basico series reps principiante",ic:"book",v:"guia"},
     {t:"Ver la bienvenida otra vez",s:"El recorrido de la app",w:"Más › Aprende › Guía",k:"tour recorrido inicio bienvenida tutorial ayuda",ic:"book",v:"guia",sel:'[data-tour="open"]'});
-  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.tc||(typeof tecOn==="function"&&typeof PF!=="undefined"&&tecOn()))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
+  return L.filter(function(x){return (!x.bv||bv)&&(!x.nb||!bv)&&(!x.gen||(typeof N2!=="undefined"&&!!N2.gen&&!N2.vacio))&&(!x.tc||(typeof tecOn==="function"&&typeof PF!=="undefined"&&tecOn()))&&(!x.pr||(typeof prOn==="function"&&typeof PF!=="undefined"&&prOn()))&&(!x.zu||(typeof PF!=="undefined"&&typeof zuOn==="function"&&zuOn()))&&(!x.yo||(typeof PF!=="undefined"&&typeof yoOn==="function"&&yoOn()))&&(!x.co||(typeof PF!=="undefined"&&typeof coOn==="function"&&coOn()))&&(!x.bi||(typeof PF!=="undefined"&&typeof depPlan==="function"&&!!depPlan().bic))&&(!x.na||(typeof PF!=="undefined"&&typeof naOn==="function"&&naOn()))&&(!x.eq||(typeof PF!=="undefined"&&typeof eqOn==="function"&&eqOn()));});}
 if(typeof ICON!=="undefined")ICON.search='<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>';
 function busHTML(){return '<div class="bus" role="search"><span class="busi" aria-hidden="true">'+ic("search")+'</span>'+
   '<input id="busq" type="search" placeholder="Buscar un ajuste" aria-label="Buscar un ajuste" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="'+esc(BUS.q)+'">'+
@@ -13938,6 +14401,7 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="cor"||o.go==="nat"||o.go==="bic"){YOT=o.go;show("entreno");return;}
   if(o.go==="yog"){YOT="yog";show("entreno");return;}
   if(o.go==="dep"){renderMas();depAbrir();return;}
+  if(o.go==="pr"){selDay=TODAY;show("hoy");prAbrir("");return;}
   if(o.go==="tom"){renderMas();tmAbrir();return;}
   if(o.go==="coc"){cmSeg="batch";show("comida");cocAbrir();return;}
   if(o.go==="pau"){renderMas();pzAbrir();return;}
@@ -14381,17 +14845,17 @@ $("pgtl").addEventListener("click",function(e){var b=e.target.closest("[data-ort
   if(!pgMore){pgMore=true;pgSegUI();renderProgreso();}var c=$(id);if(c&&c.scrollIntoView)c.scrollIntoView({block:"start",behavior:"smooth"});});
 
 /* ===== cámara de técnica: qué se mide en cada ejercicio de la biblioteca (mismos id que EJX en src/biblioteca.js).
-   CAM_M, un movimiento: j articulaciones (camLee), alto: solo qué tan arriba está la cadera en la imagen (al subir a un banco la rodilla se dobla dos veces por rep), baja: suma qué tan alta está la cadera (de frente los ángulos casi no cambian), torso: suma qué tan acostado está, uno: de los dos lados, el más doblado (si no, el promedio), fin: la rep termina con la señal alta (1) o baja (-1), min: lo mínimo que se
+   CAM_M, un movimiento: j articulaciones (camLee), alto: solo qué tan arriba está la cadera en la imagen (al subir a un banco la rodilla se dobla dos veces por rep), baja: suma qué tan alta está la cadera (de frente los ángulos casi no cambian), torso: suma qué tan acostado está, baj: al terminar bajas el peso o te levantas con un movimiento igual a una rep: la última no cuenta si acabaste en otra postura, emp: suma qué tan lejos están las manos de los hombros en vertical (press acostado y lagartijas), uno: de los dos lados, el más doblado (si no, el promedio), fin: la rep termina con la señal alta (1) o baja (-1), min: lo mínimo que se
    tiene que mover, a: punto que se queda en su lugar (11 hombro, 15 muñeca, 23 cadera, 27 tobillo),
    pz: es de pierna o abdomen (los brazos no importan), ve: qué tiene que verse, d: dónde va el celular, est: avisar si no estira el brazo,
    tx: qué decir de una rep corta [no llegó a la señal alta, a la baja]; sin él, subir y bajar. */
 var LADO="de lado a ti",DIAG="en diagonal, entre de frente y de lado",FRENTE="frente a ti";
 var CAM_M={
   curl:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,min:25,a:23,est:1,ve:"tu hombro, codo y muñeca",d:LADO},
-  triceps:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,min:15,a:23,ve:"tu hombro, codo y muñeca",d:LADO},
+  triceps:{baj:1,tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,min:15,a:23,ve:"tu hombro, codo y muñeca",d:LADO},
   press:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:-1,min:25,a:23,ve:"tu hombro, codo y muñeca",d:DIAG},
-  banca:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,min:20,a:11,ve:"tu hombro, codo y muñeca",d:DIAG},
-  lagartija:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,min:20,a:15,ve:"tu hombro, codo y muñeca",d:DIAG},
+  banca:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,emp:1,min:12,a:11,ve:"tu hombro, codo y muñeca",d:DIAG},
+  lagartija:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],uno:1,fin:1,emp:1,min:12,a:15,ve:"tu hombro, codo y muñeca",d:DIAG},
   fondos:{tx:["no estiraste igual","no doblaste igual"],j:["codo"],fin:1,min:20,a:15,ve:"tu hombro, codo y muñeca",d:DIAG},
   dominada:{tx:["no estiraste igual","no jalaste igual"],j:["hombro"],fin:1,min:15,a:15,ve:"tu cadera, hombro, codo y muñeca",d:DIAG},
   jalon:{tx:["no estiraste igual","no jalaste igual"],j:["hombro"],fin:1,min:15,a:23,ve:"tu cadera, hombro, codo y muñeca",d:DIAG},
@@ -14410,7 +14874,7 @@ var CAM_M={
   bisagra:{pz:1,j:["cadera"],fin:1,min:30,a:27,ve:"tu hombro, cadera y rodilla",d:LADO},
   puente:{pz:1,j:["cadera"],fin:1,min:15,a:11,ve:"tu hombro, cadera y rodilla",d:LADO},
   abdomen:{tx:["no estiraste igual","no cerraste igual"],pz:1,j:["cadera"],fin:-1,min:15,a:23,ve:"tu hombro, cadera y rodilla",d:LADO},
-  situp:{tx:["no bajaste igual","no subiste igual"],pz:1,j:["cadera"],torso:1,fin:-1,min:15,a:23,ve:"tu hombro, cadera y rodilla",d:LADO},
+  situp:{baj:1,tx:["no bajaste igual","no subiste igual"],pz:1,j:["cadera"],torso:1,fin:-1,min:15,a:23,ve:"tu hombro, cadera y rodilla",d:LADO},
   extrod:{tx:["no estiraste igual","no doblaste igual"],pz:1,j:["rodilla"],fin:1,min:20,a:23,ve:"tu cadera, rodilla y tobillo",d:LADO},
   femoral:{tx:["no estiraste igual","no doblaste igual"],pz:1,j:["rodilla"],fin:1,min:20,a:23,ve:"tu cadera, rodilla y tobillo",d:LADO},
   junta:{tx:["no abriste igual","no cerraste igual"],pz:1,dist:"rodillas",fin:1,min:15,a:23,ve:"tus dos rodillas y tu torso",d:FRENTE},
@@ -14450,21 +14914,29 @@ var CAM_G={
 /* un brazo o una pierna a la vez: se siguen los dos lados y cuenta el que trabaja */
 var CAM_UNI="remo-polea-sentado remo-maquina-palanca curl-concentrado curl-predicador-mancuerna curl-bayesiano martillo-cruzado ext-triceps-mancuerna-cabeza patada-triceps jalon-triceps-una-mano jalon-una-mano remo-polea-alta-una-mano remo-mancuerna-banco remo-mancuerna-apoyo remo-landmine remo-polea-baja-una-mano elevaciones-laterales-polea lateral-inclinado frontales-polea ext-cuadriceps-una curl-femoral-pie".split(" ");
 var CAM_X={pallof:{d:LADO},"rueda-barra":{a:27},"press-banca-neutro":{d:LADO},"aperturas-mancuernas":{d:DIAG},"aperturas-inclinado-mancuernas":{d:DIAG}};
+/* sentado o de pie las manos van al frente, no hacia arriba: solo el codo */
+"press-pecho-maquina press-inclinado-maquina press-declinado-maquina press-pecho-polea".split(" ").forEach(function(i){CAM_X[i]={emp:0,min:20};});
 var CHICO="Se mueve tan poco que la cámara no lo distingue de un temblor.",GIRO="Es un giro, y la cámara no mide bien los giros.",QUIETO="No tiene reps: es aguantar.";
 var CAM_NO={"curl-muneca":CHICO,"curl-muneca-barra":CHICO,"curl-muneca-inverso-barra":CHICO,"curl-muneca-polea":CHICO,"talones-pie":CHICO,"talones-sentado":CHICO,"talones-mancuerna":CHICO,"talones-prensa":CHICO,"talones-smith":CHICO,"talones-sentado-mancuerna":CHICO,
   "encogimientos-barra":CHICO,"encogimientos-mancuernas":CHICO,"encogimientos-polea":CHICO,"encogimientos-maquina":CHICO,crunch:CHICO,"crunch-maquina":CHICO,"patada-gluteo-polea":CHICO,"rotacion-externa-polea":GIRO,"lenador-polea":GIRO,"giro-ruso":GIRO,"bicho-muerto":"Brazos y piernas se mueven cruzados y se confunde.",plancha:QUIETO,"plancha-lateral":QUIETO};
-/* con cuántas series en video se midió cada movimiento: [series, % exactas, % con error de 1 o menos] (23 dic 2026, ver CONTEXTO.md).
+/* con cuántas series en video se midió cada movimiento: [series, % exactas, % con error de 1 o menos] (23 dic 2026, con la cámara completa y series que la red no vio al entrenar; ver CONTEXTO.md).
    El que no está aquí solo se revisó con las dos fotos del ejercicio: falta probarlo */
-var CAM_PR={curl:[59,92,95],triceps:[186,55,92],press:[60,93,100],banca:[53,60,79],lagartija:[174,74,90],dominada:[90,68,94],remo:[64,94,98],sube:[56,98,100],frontal:[119,76,92],sentadilla:[119,84,95],zancada:[170,82,91],situp:[153,56,89],bisagra:[18,72,94]};
+var CAM_PR={curl:[149,64,87],triceps:[234,55,96],press:[60,93,100],banca:[76,55,86],lagartija:[211,72,91],dominada:[127,61,92],remo:[64,94,98],sube:[56,98,100],frontal:[137,65,99],sentadilla:[145,77,98],zancada:[204,73,96],situp:[182,55,88],bisagra:[18,72,94]};
 /* movimiento de un ejercicio de la biblioteca, listo para camSerie; null si no se puede medir */
 /* Qué se revisa además de contar (camTec y camRep en contador.js): tr = grados que se puede mover el torso en una rep antes de avisar, inc = sentadilla
    más inclinada que las demás. Solo entra lo que un estudio respalda (regla de Marcos, 23 dic 2026; cuál respalda cada uno, en CONTEXTO.md). */
-var CAM_Q={curl:{tr:10},triceps:{tr:10},dominada:{tr:25},sentadilla:{inc:1}},
+var CAM_Q={curl:{tr:10},triceps:{tr:10},dominada:{tr:20},sentadilla:{inc:1}},
   CAM_QX={};
 /* la barra en la espalda tapa los hombros y en la hack el torso va recargado */
 "sentadilla-barra sentadilla-frontal sentadilla-smith sentadilla-cajon sentadilla-hack".split(" ").forEach(function(i){CAM_QX[i]=null;});
-function camMov(id){for(var g in CAM_G)if((" "+CAM_G[g]+" ").indexOf(" "+id+" ")>=0){var m={g:g},k,x=CAM_X[id]||{};for(k in CAM_M[g])m[k]=CAM_M[g][k];for(k in x)m[k]=x[k];if(CAM_UNI.indexOf(id)>=0){m.uni=1;delete m.uno;}m.q=CAM_QX[id]===undefined?CAM_Q[g]||null:CAM_QX[id];return m;}return null;}
-if(typeof module!=="undefined")module.exports={CAM_M:CAM_M,CAM_G:CAM_G,CAM_NO:CAM_NO,CAM_UNI:CAM_UNI,CAM_PR:CAM_PR,CAM_Q:CAM_Q,CAM_QX:CAM_QX,camMov:camMov};
+/* Con red (red.js) cuentan los movimientos en que acertó más que el ángulo solo, en series que no vio al entrenar. Quedan fuera los
+   ejercicios que no se parecen a los que vio (máquina y polea en que falló con el modelo 3D); en remo de un brazo es al revés */
+var CAM_CR="curl triceps banca lagartija dominada frontal sentadilla zancada situp".split(" "),
+  CAM_SR="frontales-polea press-pecho-maquina press-inclinado-maquina press-declinado-maquina press-pecho-polea press-banca-neutro ext-triceps-maquina".split(" "),
+  CAM_RE="remo-mancuerna-banco remo-mancuerna-apoyo remo-landmine".split(" ");
+function camUsaRed(id,g){return CAM_RE.indexOf(id)>=0||CAM_CR.indexOf(g)>=0&&CAM_SR.indexOf(id)<0?1:0;}
+function camMov(id){for(var g in CAM_G)if((" "+CAM_G[g]+" ").indexOf(" "+id+" ")>=0){var m={g:g},k,x=CAM_X[id]||{};for(k in CAM_M[g])m[k]=CAM_M[g][k];for(k in x)m[k]=x[k];if(CAM_UNI.indexOf(id)>=0){m.uni=1;delete m.uno;}m.red=camUsaRed(id,g);m.q=CAM_QX[id]===undefined?CAM_Q[g]||null:CAM_QX[id];return m;}return null;}
+if(typeof module!=="undefined")module.exports={CAM_M:CAM_M,CAM_G:CAM_G,CAM_NO:CAM_NO,CAM_UNI:CAM_UNI,CAM_PR:CAM_PR,CAM_Q:CAM_Q,CAM_QX:CAM_QX,camMov:camMov,camUsaRed:camUsaRed,CAM_CR:CAM_CR,CAM_SR:CAM_SR,CAM_RE:CAM_RE};
 
 /* ===== cámara de técnica (23 dic 2026, pedido de Marcos). Sale en cada ejercicio que se puede medir (camara/ejercicios.js). Aquí solo está la puerta: la cámara vive en su propia página
    (camara/, armada desde src/camara/) y no se descarga hasta abrirla, para no hacer más lenta la app. Solo la ve Marcos (sin PF.BV):
@@ -14614,18 +15086,34 @@ function mdCuadro(D,s){var z0;if(D.cic){z0=D.s.reduce(function(a,b){return a+b;}
 function mdB64(s,T){var b=atob(s),u=new Uint8Array(b.length),i;for(i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return new T(u.buffer);}
 /* datos del cuerpo listos para la tarjeta gráfica: puntos con mano abierta o cerrada, normales y colores según los músculos */
 function mdMalla(C){var p=mdB64(C.p,Int16Array),g=mdB64(C.g,Int16Array),n=C.n,A=new Float32Array(n*3),i;for(i=0;i<n*3;i++)A[i]=p[i]/10000;var G=new Float32Array(A);for(i=0;i<C.nh*3;i++)G[i]=g[i]/10000;
-  return {n:n,ab:A,ce:G,t:mdB64(C.t,Uint16Array),b:mdB64(C.b,Uint8Array),w:mdB64(C.w,Uint8Array),m:mdB64(C.m,Uint8Array),mw:mdB64(C.mw,Uint8Array),c:mdB64(C.c,Uint8Array)};}
+  return {n:n,ab:A,ce:G,t:mdB64(C.t,Uint16Array),b:mdB64(C.b,Uint8Array),w:mdB64(C.w,Uint8Array),m:mdB64(C.m,Uint8Array),mw:mdB64(C.mw,Uint8Array),c:mdB64(C.c,Uint8Array),fu:mdB64(C.fu,Int16Array),fv:mdB64(C.fv,Int16Array),fk:C.fk};}
 function mdNorm(P,T){var N=new Float32Array(P.length),i,k;for(i=0;i<T.length;i+=3){var a=T[i]*3,b=T[i+1]*3,c=T[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],
     x=uy*vz-uz*vy,y=uz*vx-ux*vz,z=ux*vy-uy*vx;[a,b,c].forEach(function(q){N[q]+=x;N[q+1]+=y;N[q+2]+=z;});}
   for(i=0;i<N.length;i+=3){k=Math.sqrt(N[i]*N[i]+N[i+1]*N[i+1]+N[i+2]*N[i+2])||1;N[i]/=k;N[i+1]/=k;N[i+2]/=k;}return N;}
 var MD_LUZ="vec3 vv=normalize(V);vec3 L=normalize(vec3(vv.x*.75+vv.z*.45,.85,vv.z*.75-vv.x*.45));vec3 n=normalize(N);float d=dot(n,L)*.5+.5;float r=pow(1.-max(dot(n,normalize(V)),0.),3.);";
-var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;varying vec3 N,V;varying vec4 C;"+
-  "void main(){vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;int j=int(i==0?b.x:i==1?b.y:i==2?b.z:b.w)*2;vec4 q=Q[j];if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
-  "float l=length(r);r/=l;d/=l;vec3 v=p+2.*cross(r.xyz,cross(r.xyz,p)+r.w*p)+2.*(r.w*d.xyz-d.w*r.xyz+cross(r.xyz,d.xyz));"+
+var MD_VC="attribute vec3 p,n;attribute vec4 b,w;attribute vec4 c;attribute vec4 f;uniform vec4 Q[56];uniform mat4 M;uniform vec3 E;uniform mediump float S;uniform float F;varying vec3 N,V;varying vec4 C;varying vec4 D;"+
+  "vec3 gi(vec4 q,vec4 t,vec3 p){return p+2.*cross(q.xyz,cross(q.xyz,p)+q.w*p)+2.*(q.w*t.xyz-t.w*q.xyz+cross(q.xyz,t.xyz));}"+
+  "void main(){D=f;vec3 h=p+n*smoothstep(.3,.9,c.x)*(-.001+.0055*F),li=vec3(0.);float ho=0.;  /* h: se hincha al hacer fuerza */ vec4 r=vec4(0.),d=vec4(0.),q0=Q[int(b.x)*2];for(int i=0;i<4;i++){float k=i==0?w.x:i==1?w.y:i==2?w.z:w.w;float bi=i==0?b.x:i==1?b.y:i==2?b.z:b.w;int j=int(bi)*2;vec4 q=Q[j];li+=gi(q,Q[j+1],h)*k;if(bi>5.5&&bi<8.5||bi>16.5&&bi<19.5)ho+=k;  /* hombro: huesos 6 a 8 y 17 a 19 */ if(dot(q,q0)<0.)k=-k;r+=q*k;d+=Q[j+1]*k;}"+
+  "float l=length(r);r/=l;d/=l;vec3 v=mix(gi(r,d,h),li,.65*min(1.,ho*5.));  /* en el hombro se mezcla con el promedio simple: solo con el otro, la axila se hacía bola */ "+
   "N=n+2.*cross(r.xyz,cross(r.xyz,n)+r.w*n);V=E-v;C=c;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
-var MD_FC="precision mediump float;varying vec3 N,V;varying vec4 C;uniform float S,F;uniform vec4 K;uniform vec3 P,G,O,Z;void main(){if(S>.5){gl_FragColor=K;return;}"+MD_LUZ+
-  "float o=smoothstep(.46,.54,C.z),t=smoothstep(.46,.54,C.w);vec3 a=G;float m=smoothstep(.30,.62,C.x),s=smoothstep(.30,.62,C.y);a=mix(a,mix(G,P,.42),s*(1.-m));a=mix(a,P*(.92+.16*F),m);a=mix(mix(a,mix(O,a,.12+.62*max(m,s*.55)),o),Z,t);"+
-  "vec3 c=a*(.36+.80*d*d)+vec3(.10)*r*(1.-.6*m);gl_FragColor=vec4(c,1.);}";
+/* músculo: D.x cruza las fibras y D.y las recorre; en cada entero hay un surco o un tendón, y D.z cuenta las fibras. De ahí salen el vientre
+   abultado, las estrías y la orilla. Sin OES_standard_derivatives se queda el color con sus surcos, sin relieve */
+var MD_LADO=["pec","dL","bic","ant","tri","obl","rom","lum","glu","adu","sol"];  /* vecinos con signo contrario, para que la unión salga pareja */
+var MD_FC="#extension GL_OES_standard_derivatives : enable\nprecision highp float;varying vec3 N,V;varying vec4 C;varying vec4 D;uniform mediump float S;uniform float F;uniform vec4 K;uniform vec3 P,G,O,Z;"+
+  "float az(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}float ru(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(az(i),az(i+vec2(1.,0.)),f.x),mix(az(i+vec2(0.,1.)),az(i+vec2(1.,1.)),f.x),f.y);}"+
+  "void main(){if(S>.5){gl_FragColor=K;return;}float ju=smoothstep(.0,.30,abs(D.w)),w1=1.,w2=1.;\n"+
+  /* cerca se ven las fibras finas; lejos, solo los haces: así no parpadea */
+  "#ifdef GL_OES_standard_derivatives\nfloat fw=fwidth(D.z);w1=1.-smoothstep(.30,.80,fw);w2=1.-smoothstep(.09,.24,fw);\n#endif\n"+
+  "w1*=ju;w2*=ju;float zz=D.z+.55*(ru(vec2(D.z*.35,D.y*5.))-.5)*2.,ha=ru(vec2(zz*1.15+7.,D.y*2.2)),fb=ru(vec2(zz*4.3,D.y*7.)),fa=abs(fract(zz)-.5)*2.;float pe=smoothstep(.72,1.,fa)*w1;"+
+  "float bo=(ru(vec2(D.z*1.1,D.y*9.))-.5)*.10*ju,o=smoothstep(.46,.54,C.z),t=smoothstep(.46,.54,C.w),m=smoothstep(.30,.44,C.x+bo),s=smoothstep(.30,.44,C.y+bo)*(1.-m),q=max(m,s);"+
+  "vec2 e=.5-abs(fract(D.xy)-.5);float su=mix(.75,smoothstep(-.02,.16,e.x),ju),ey=e.y+(ha-.5)*.12*w1,te=mix(.55,smoothstep(.05,.22,ey),ju),vi=mix(.55,sqrt(smoothstep(.0,.5,e.x)*smoothstep(-.06,.42,e.y)),ju),or=smoothstep(.30,.72,max(C.x,C.y));vec3 n0=normalize(N);\n"+
+  "#ifdef GL_OES_standard_derivatives\nfloat h=q*(or*.0022+vi*.0050*(.7+.5*F)+((1.-fa*fa)*.00022+(ha-.5)*.00030)*w1+(fb-.5)*.00012*w2);vec3 dx=-dFdx(V),dy=-dFdy(V),a1=cross(dy,n0),a2=cross(n0,dx);float dt=dot(dx,a1);n0=normalize(abs(dt)*n0-sign(dt)*(dFdx(h)*a1+dFdy(h)*a2));\n#endif\n"+
+  MD_LUZ.replace("normalize(N)","n0")+
+  /* carne: más oscura entre haces y en los surcos, con vetas claras de tejido y tendón marfil que entra entre las fibras */
+  "vec3 mu=mix(P*vec3(.50,.36,.38),P*vec3(1.12,1.25,1.22),vi*.75+.25*or);mu*=1.+((ha-.5)*.42)*w1+((fb-.5)*.30)*w2;mu=mix(mu,vec3(.80,.56,.50),pe*.22);mu*=mix(.58,1.,su)*(.62+.38*or);"+
+  "mu=mix(vec3(.88,.84,.78)*(.86+.16*fb*w2+.10*ha),mu,mix(.14,1.,te));mu*=.94+.12*F;"+
+  "vec3 a=mix(G,mu,m);a=mix(a,mix(G,mu,.45),s);a=mix(mix(a,mix(O,a,.10+.80*max(m,s*.6)),o),Z,t);"+
+  "float b=max(dot(n,normalize(L+vv)),0.),br=m*(1.-.6*o)*(.7+.6*(fb-.5)*w2);vec3 c=a*(.36+.80*d*d)+vec3(.10)*r*(1.-.4*m)+vec3(1.,.93,.90)*br*(.10*pow(b,12.)+.20*pow(b,60.));gl_FragColor=vec4(c,1.);}";
 var MD_VP="attribute vec3 p,n;uniform mat4 M;uniform vec3 A,X,Y,W,H,E;uniform float R;uniform mediump float S;varying vec3 N,V;void main(){vec3 q=R<0.?p*H:sign(p)*max(H-R,vec3(0.))+n*min(vec3(R),H);vec3 v=A+X*q.x+Y*q.y+W*q.z;"+
   "N=X*n.x+Y*n.y+W*n.z;V=E-v;if(S>.5){v.xz-=vec2(.30,.42)*max(v.y,0.);v.y=.004;}gl_Position=M*vec4(v,1.);}";
 var MD_FP="precision mediump float;varying vec3 N,V;uniform float S;uniform vec4 K;uniform vec3 G;void main(){if(S>.5){gl_FragColor=K;return;}"+MD_LUZ+"gl_FragColor=vec4(G*(.42+.72*d*d)+vec3(.12)*r+vec3(.16)*pow(max(dot(n,normalize(L+normalize(V))),0.),28.),1.);}";
@@ -14642,23 +15130,24 @@ function mdCil(){var P=[],N=[],T=[],k=20,i,s;for(i=0;i<=k;i++){var a=i/k*2*Math.
   [1,-1].forEach(function(q){var o=P.length/3;P.push(q,0,0);N.push(q,0,0);for(i=0;i<=k;i++){var a=i/k*2*Math.PI;P.push(q,Math.cos(a),Math.sin(a));N.push(q,0,0);if(i<k)T.push(o,o+1+i,o+2+i);}});return {p:P,n:N,t:T};}
 /* vista en un <canvas>: poner(def,músculos,colores), pinta(segundo). null si el equipo no tiene WebGL */
 function mdVista(cv,C,S){
-  var gl=null;try{gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});}catch(e){}if(!gl||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<70)return null;
+  var gl=null;try{gl=cv.getContext("webgl",{antialias:true,alpha:true,premultipliedAlpha:true});}catch(e){}if(gl)gl.getExtension("OES_standard_derivatives");if(!gl||gl.getParameter(gl.MAX_VERTEX_UNIFORM_VECTORS)<70)return null;
   function prog(v,f){var p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(function(x){var s=gl.createShader(x[0]);gl.shaderSource(s,x[1]);gl.compileShader(s);gl.attachShader(p,s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)&&typeof console!=="undefined")console.warn(gl.getShaderInfoLog(s));});
     gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS)){if(typeof console!=="undefined")console.warn(gl.getProgramInfoLog(p));return null;}var o={p:p,u:{},a:{}},i,n;n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(i=0;i<n;i++){var u=gl.getActiveUniform(p,i).name;o.u[u.replace("[0]","")]=gl.getUniformLocation(p,u);}
     n=gl.getProgramParameter(p,gl.ACTIVE_ATTRIBUTES);for(i=0;i<n;i++){var t=gl.getActiveAttrib(p,i).name;o.a[t]=gl.getAttribLocation(p,t);}return o;}
   var PC=prog(MD_VC,MD_FC),PP=prog(MD_VP,MD_FP),PS=prog(MD_VS,MD_FS);if(!PC||!PP||!PS)return null;
   function buf(d,t){var b=gl.createBuffer();gl.bindBuffer(t||gl.ARRAY_BUFFER,b);gl.bufferData(t||gl.ARRAY_BUFFER,d,gl.STATIC_DRAW);return b;}
   function at(p,n,b,k,t,nr){if(p.a[n]===undefined)return;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(p.a[n]);gl.vertexAttribPointer(p.a[n],k,t||gl.FLOAT,!!nr,0,0);}
-  var Y=mdMalla(C),bB=buf(Y.b),bW=buf(Y.w),bT=buf(Y.t,gl.ELEMENT_ARRAY_BUFFER),bP=null,bN=null,bC=null,
+  var Y=mdMalla(C),bB=buf(Y.b),bW=buf(Y.w),bT=buf(Y.t,gl.ELEMENT_ARRAY_BUFFER),bP=null,bN=null,bC=null,bF=null,
     G={x:mdCaja(),c:mdCil()};["x","c"].forEach(function(k){G[k]={p:buf(new Float32Array(G[k].p)),n:buf(new Float32Array(G[k].n)),t:buf(new Uint16Array(G[k].t),gl.ELEMENT_ARRAY_BUFFER),k:G[k].t.length};});
   var bS=buf(new Float32Array([-1,-1,1,-1,-1,1,1,1]));
-  var o={D:null,yaw:0,pit:.1,zoom:1,col:{mus:[.96,.65,.14],cuerpo:[.70,.73,.77],ropa:[.17,.20,.27],tenis:[.24,.27,.34],sombra:[0,0,0,.22],piso:[.5,.55,.6,.16]},perdido:false};
+  var o={D:null,yaw:0,pit:.1,zoom:1,col:{mus:[.66,.19,.16],cuerpo:[.70,.73,.77],ropa:[.17,.20,.27],tenis:[.24,.27,.34],sombra:[0,0,0,.22],piso:[.5,.55,.6,.16]},perdido:false};
   cv.addEventListener("webglcontextlost",function(e){e.preventDefault();o.perdido=true;});
-  o.poner=function(D,mp,ms){o.D=D;[bP,bN,bC].forEach(function(b){if(b)gl.deleteBuffer(b);});
-    var ab=D.ab,pts=ab?Y.ab:Y.ce,n=Y.n,c=new Float32Array(n*4),i,j,ip=mp.map(function(k){return C.mus.indexOf(k);}),is=ms.map(function(k){return C.mus.indexOf(k);});
+  o.poner=function(D,mp,ms){o.D=D;[bP,bN,bC,bF].forEach(function(b){if(b)gl.deleteBuffer(b);});
+    var ab=D.ab,pts=ab?Y.ab:Y.ce,n=Y.n,c=new Float32Array(n*4),f=new Float32Array(n*4),i,j,ip=mp.map(function(k){return C.mus.indexOf(k);}),is=ms.map(function(k){return C.mus.indexOf(k);});
     bP=buf(pts);bN=buf(mdNorm(pts,Y.t));
-    for(i=0;i<n;i++){for(j=0;j<2;j++){var m=Y.m[i*2+j],w=Y.mw[i*2+j]/255;if(ip.indexOf(m)>=0)c[i*4]=Math.max(c[i*4],w);else if(is.indexOf(m)>=0)c[i*4+1]=Math.max(c[i*4+1],w);}c[i*4+2]=Y.c[i*2]/255;c[i*4+3]=Y.c[i*2+1]/255;}
-    bC=buf(c);
+    for(i=0;i<n;i++){var g=-1,gw=-1,g2=0;for(j=0;j<2;j++){var m=Y.m[i*2+j],w=Y.mw[i*2+j]/255,a=ip.indexOf(m)>=0,b=!a&&is.indexOf(m)>=0;if(a)c[i*4]=Math.max(c[i*4],w);else if(b)c[i*4+1]=Math.max(c[i*4+1],w);if(a||b){if(/^(rom|lum|brq|pecS)$/.test(C.mus[m]))w*=.5;if(b)w*=.4;if(w>gw){g2=Math.max(gw,0);gw=w;g=j;}else g2=Math.max(g2,w);}}
+      j=Math.max(g,0);f[i*4]=Y.fu[i*2+j]/2000;f[i*4+1]=Y.fv[i*2+j]/2000;f[i*4+2]=f[i*4]*Y.fk[Y.m[i*2+j]];f[i*4+3]=(MD_LADO.indexOf(C.mus[Y.m[i*2+j]])<0?1:-1)*(g<0?1:(gw-g2)/(gw+g2+.001));  /* fibras del músculo que se ve en ese punto; la última pasa por 0 donde se juntan dos (los cuatro de arriba van debajo de su vecino, y el que ayuda, debajo del que trabaja) */c[i*4+2]=Y.c[i*2]/255;c[i*4+3]=Y.c[i*2+1]/255;}
+    bC=buf(c);bF=buf(f);
     /* encuadre: esfera que cubre el cuerpo y el equipo en todas las poses */
     var lo=[9,9,9],hi=[-9,-9,-9],fij=[];function mete(p,r){for(var q=0;q<3;q++){lo[q]=Math.min(lo[q],p[q]-r);hi[q]=Math.max(hi[q],p[q]+r);}}
     D.k.forEach(function(P){var X=mdPose(S,P),k;for(k in X.b)mete(X.b[k].p,k==="cabeza"?.2:.09);mete(X.m.L.c,.07);mete(X.m.R.c,.07);(D.eq||[]).forEach(function(e){var fijo=e.k==="x"||e.k==="c"||e.k==="bola";mdPiezas([e],X,P).forEach(function(z){if(z.c==="cable"||z.pl)return;var r=z.f==="c"?z.r:Math.min(z.w,z.h)/2;if(fijo)fij.push([z.a,r],[z.b,r]);else{mete(z.a,r);mete(z.b,r);}});});});
@@ -14671,11 +15160,11 @@ function mdVista(cv,C,S){
       dist=(Math.max(al/2,an/2/asp)/Math.tan(f/2)*1.02+fo*.26)/o.zoom,dir=[sy*Math.cos(o.pit),Math.sin(o.pit),cy*Math.cos(o.pit)],ojo=mV(o.cen,dir,dist);ojo[1]=Math.max(ojo[1],.06);var M=mdMat(ojo,o.cen,asp,f);
     var qs=new Float32Array(C.huesos.length*8);C.huesos.forEach(function(n,j){var b=X.b[n],r=b.q,J=C.j[n],t=mR(b.p,qV(r,J)),d=qM([t[0]*.5,t[1]*.5,t[2]*.5,0],r);for(k=0;k<4;k++){qs[j*8+k]=r[k];qs[j*8+4+k]=d[k];}});
     gl.viewport(0,0,W,H);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);
-    gl.useProgram(PS.p);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniformMatrix4fv(PS.u.M,false,M);gl.uniform3f(PS.u.A,o.cen[0],Math.max(o.tam[0],o.tam[2])*.5+.55,o.cen[2]);gl.uniform4fv(PS.u.K,o.col.piso);for(i=0;i<5;i++)gl.disableVertexAttribArray(i);at(PS,"p",bS,2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);gl.depthMask(true);
+    gl.useProgram(PS.p);gl.depthMask(false);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.uniformMatrix4fv(PS.u.M,false,M);gl.uniform3f(PS.u.A,o.cen[0],Math.max(o.tam[0],o.tam[2])*.5+.55,o.cen[2]);gl.uniform4fv(PS.u.K,o.col.piso);for(i=0;i<6;i++)gl.disableVertexAttribArray(i);at(PS,"p",bS,2);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.disable(gl.BLEND);gl.depthMask(true);
     var Z=mdPiezas(o.D.eq,X,q.P,q.f),s=o.col.sombra,ks=[s[0]*s[3],s[1]*s[3],s[2]*s[3],s[3]],pas;
     for(pas=1;pas>=0;pas--){
       gl.useProgram(PC.p);gl.uniformMatrix4fv(PC.u.M,false,M);gl.uniform3fv(PC.u.E,ojo);gl.uniform4fv(PC.u.Q,qs);gl.uniform1f(PC.u.S,pas);gl.uniform4fv(PC.u.K,ks);gl.uniform3fv(PC.u.P,o.col.mus);gl.uniform3fv(PC.u.G,o.col.cuerpo);gl.uniform3fv(PC.u.O,o.col.ropa);gl.uniform3fv(PC.u.Z,o.col.tenis);
-      gl.uniform1f(PC.u.F,q.i===0?q.x:1-q.x);at(PC,"p",bP,3);at(PC,"n",bN,3);at(PC,"c",bC,4);at(PC,"b",bB,4,gl.UNSIGNED_BYTE);at(PC,"w",bW,4,gl.UNSIGNED_BYTE,true);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bT);gl.drawElements(gl.TRIANGLES,Y.t.length,gl.UNSIGNED_SHORT,0);
+      gl.uniform1f(PC.u.F,q.i===0?q.x:1-q.x);at(PC,"p",bP,3);at(PC,"n",bN,3);at(PC,"c",bC,4);at(PC,"f",bF,4);at(PC,"b",bB,4,gl.UNSIGNED_BYTE);at(PC,"w",bW,4,gl.UNSIGNED_BYTE,true);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,bT);gl.drawElements(gl.TRIANGLES,Y.t.length,gl.UNSIGNED_SHORT,0);
       gl.useProgram(PP.p);gl.uniformMatrix4fv(PP.u.M,false,M);gl.uniform3fv(PP.u.E,ojo);gl.uniform1f(PP.u.S,pas);gl.uniform4fv(PP.u.K,ks);
       for(i=0;i<Z.length;i++){if(pas&&Z[i].pl)continue;var z=Z[i],g=G[z.f],d=mR(z.b,z.a),l=mL(d),x=l>1e-6?mN(d):[1,0,0],up=z.u||(Math.abs(x[1])<.9?[0,1,0]:[1,0,0]);if(Math.abs(mD(mN(up),x))>.98)up=Math.abs(x[2])<.9?[0,0,1]:[1,0,0];var y=mPerp(up,x),w=mX(x,y);
         gl.uniform3fv(PP.u.A,mV(z.a,d,.5));gl.uniform3fv(PP.u.X,x);gl.uniform3fv(PP.u.Y,y);gl.uniform3fv(PP.u.W,w);if(z.f==="c"){gl.uniform3f(PP.u.H,l/2,z.r,z.r);gl.uniform1f(PP.u.R,-1);}else{gl.uniform3f(PP.u.H,l/2,z.h/2,z.w/2);gl.uniform1f(PP.u.R,z.ro||Math.min(.022,z.h/2,z.w/2));}
@@ -14687,7 +15176,7 @@ return {huesos:mdHuesos,pose:mdPose,piezas:mdPiezas,cuadro:mdCuadro,abre:mdAbre,
 /* --- 3) la hoja «Cómo hacerlo» (en #lb) ---
    MD_V es la huella de los dos archivos (la pone build.py): si cambian, se piden con otro ?v= y no sale una copia vieja. Sin build.py
    (el artefacto de Claude, que no tiene la carpeta ex/) queda vacía y la hoja enseña las fotos de siempre. */
-var MD_V="0bc6d8be5b",MDX={d:null,no:0};
+var MD_V="0e0caddab7",MDX={d:null,no:0};
 /* qué modelo le toca a un ejercicio: el de la biblioteca que es ese mismo ejercicio. El cuádriceps "solo de 90° a 45°" tiene el suyo,
    porque ahí el recorrido corto es a propósito. Uno creado a mano no tiene. */
 function mdDe(e){if(!MD_V||!e)return null;var id=exId(e);if(id==="extension-de-cuadriceps-solo-de-90-a-45")return "ext-cuadriceps-45";var x=swOf(id);
@@ -14710,7 +15199,7 @@ function mdCorre(id,mp,ms){var turno=++MDX.no;
     if(D&&D.eq)D.eq.forEach(function(e){if(e.k==="raq")e.pad=MDX.pad?1:0;});  /* pádel: pala en vez de raqueta */
     if($("cmop"))$("cmop").innerHTML=mdPasosHTML(m&&m.t,R.E);if(!D){mdFalla("Este ejercicio todavía no tiene modelo.");return;}
     var V=MDL.vista(cv,R.C,R.S);if(!V){mdFalla("Este equipo no puede mostrar el modelo."+mdFo(" Abajo están las fotos."));return;}
-    V.poner(D,mp,ms);var cw=/^#([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(getComputedStyle(cv).getPropertyValue("--warn").trim());if(cw)V.col.mus=[1,2,3].map(function(k){return parseInt(cw[k],16)/255;});  /* el mismo color que el dibujo de músculos */
+    V.poner(D,mp,ms);
     var q=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches,t=0,ant=0,lento=false,alto=!!q,meta=null,sucio=true,w0=0,h0=0,bs=$("cmobs");
     function rotulo(){var b=bs.querySelector('[data-md="pausa"]');b.innerHTML=ic(alto?"play":"pausa")+"<span>"+(alto?"Reproducir":"Pausa")+"</span>";}
     function medida(){var k=Math.min(2,window.devicePixelRatio||1),w=Math.round(cv.clientWidth*k),h=Math.round(cv.clientHeight*k);if(w&&h&&(w!==w0||h!==h0)){cv.width=w0=w;cv.height=h0=h;sucio=true;}}
@@ -14779,6 +15268,189 @@ function mdVer(b){var id=b.dataset.mdv,x=swOf(id);if(!x)return;var box=$("lbbox"
 (function(){var l=typeof $==="function"&&$("lb");if(l)l.addEventListener("click",function(e){if(e.target.closest("[data-mdat]")&&MDX.at){var f=MDX.at;MDX.at=null;f();}});})();
 if(typeof module!=="undefined")module.exports=MDL;
 
+/* ===== Escáner de productos, etapa 1 (23 dic 2026, elegido por Marcos: registrar lo que come con el código de barras).
+   - Hoy › Productos: leer el código (o escribirlo), revisar los datos, poner cuánto y anotarlo como extra o en vez de una comida.
+   - La cámara vive en escaner/ (página aparte dentro de un marco, con su propia CSP, armada desde src/escaner/): lee el código en el
+     celular y solo le pasa los números a la app. De internet solo se pide el producto a Open Food Facts, con el código y nada más.
+   - Los datos de Open Food Facts los llenan voluntarios: nunca se anota nada sin que se vean, se pueden corregir y, si las kcal no
+     cuadran con los gramos, se avisa. Lo corregido queda guardado y es lo que sale la próxima vez, también sin internet.
+   - Sin internet (pedido por Marcos el mismo día): escaner/mx.txt trae los productos de México de Open Food Facts con todos los datos
+     (src/escaner/productos.js). Se busca primero ahí y solo si no está se pide a internet. sw.js guarda la copia y el lector (prArch).
+   - No cambia la dieta ni los menús: solo suma a lo comido del día.
+   - Documento "prod" = {e:{código:{n,b,k,p,h,l,f,u,po,g,o,us,_t} | {del:1,_t}}}, valores por 100 g o ml. En el día, dd.pr =
+     {id:{n,g,u,k,p,h,l,c,r,t} | 0 quitado}: lo que se comió, ya calculado (corregir el producto después no cambia días pasados);
+     r = comida que sustituye.
+   - Solo lo ve quien no pasó por la bienvenida (Marcos): antes de abrirlo a otros va en el aviso de privacidad (Open Food Facts).
+   Evidencia (PR_POR): Burke 2011, revisión de 22 estudios: registrar se asocia con bajar más de peso, evidencia débil. ===== */
+var PR_V="9c12775407",PR_DV="30ace5d727",PR_MAX=300,PR_DIA=40;
+/* ---------- cuentas puras (tests/escaner.test.js) ---------- */
+/* código escrito o leído → como lo guarda Open Food Facts (8 o 13 dígitos), "" si el dígito verificador no cuadra */
+function prCod(s){s=String(s==null?"":s).replace(/[\s-]/g,"");if(!/^\d{8}$|^\d{12,14}$/.test(s))return "";
+  function va(x){var t=0,n=x.length;for(var i=0;i<n-1;i++)t+=+x[i]*((n-1-i)%2?3:1);return (10-t%10)%10===+x[n-1];}
+  if(s.length===14){if(s[0]!=="0")return "";s=s.slice(1);}
+  if(!va(s))return "";return s.length===12?"0"+s:s;}
+/* códigos que pone la tienda (carnes, quesos y pan pesados ahí): llevan el peso o el precio y no están en ninguna base */
+function prTienda(c){return /^(2\d|02|04)\d{11}$/.test(c);}
+function prNum(v,mx){var n=typeof v==="number"?v:parseFloat(String(v==null?"":v).trim().replace(",","."));return isFinite(n)&&n>=0&&n<=mx?Math.round(n*100)/100:null;}
+function prTxt(s,n){return String(s==null?"":s).replace(/[<>"'`\\\u0000-\u001f\u007f\u2028\u2029]/g," ").replace(/\s+/g," ").trim().slice(0,n);}
+/* respuesta de Open Food Facts → producto por 100 g o ml; lo que falta queda en null para copiarlo de la etiqueta */
+function prOFF(j){var P=j&&j.product;if(!P||typeof P!=="object"||j.status===0)return null;var N=P.nutriments&&typeof P.nutriments==="object"?P.nutriments:{};
+  var g=function(k,mx){return N[k]==null||N[k]===""?null:prNum(N[k],mx);};
+  var k=g("energy-kcal_100g",950);if(k==null){var kj=g("energy-kj_100g",3980);if(kj==null&&N["energy-kcal"]==null)kj=g("energy_100g",3980);if(kj!=null)k=Math.round(kj/4.184);}
+  var q=String(P.serving_quantity_unit||P.product_quantity_unit||"")+" "+String(P.quantity||"")+" "+String(P.nutrition_data_per||"");
+  var o={n:prTxt(P.product_name_es||P.product_name,60),b:prTxt(String(P.brands||"").split(",")[0],40),k:k,p:g("proteins_100g",100),h:g("carbohydrates_100g",100),l:g("fat_100g",100),f:g("fiber_100g",100),
+    u:/(^|[\s\d])(ml|cl|l|lt|litros?|fl oz)\b/i.test(q)&&!/^k?g\b/i.test(q.trim())?"ml":"g"};
+  var po=prNum(P.serving_quantity,2000);if(po)o.po=po;return o;}
+/* renglón de la copia de México (escaner/mx.txt) → producto, o null */
+function prMx(t,c){if(!t||!c)return null;var i=t.indexOf("\n"+c+"\t");if(i<0)return null;var L=t.slice(i+1,t.indexOf("\n",i+1)).split("\t"),x={n:prTxt(L[1],60),b:prTxt(L[2],40),k:prNum(L[3],950),p:prNum(L[4],100),h:prNum(L[5],100),l:prNum(L[6],100),f:L[7]?prNum(L[7],100):null,u:L[8]==="m"?"ml":"g"};
+  var po=prNum(L[9],2000);if(po)x.po=po;return prFalta(x)?null:x;}
+/* ¿las kcal cuadran con los gramos? 4, 4 y 9 kcal por gramo (Atwater), 2 la fibra. Unas etiquetas suman la fibra a los carbohidratos y
+   otras no, por eso hay un rango; el margen es 20 % más 10 kcal. Si no cuadra puede ser un error o alcohol/edulcorantes: solo avisa */
+function prCuadra(x){if([x.k,x.p,x.h,x.l].some(function(v){return v==null;}))return true;
+  var b=4*x.p+4*x.h+9*x.l,f=x.f||0;return x.p+x.h+x.l<=105&&x.k>=(b-4*Math.min(f,x.h))*0.8-10&&x.k<=(b+2*f)*1.2+10;}
+function prFalta(x){return !x.n||[x.k,x.p,x.h,x.l].some(function(v){return v==null;});}
+function prDe(x,g){var q=function(v,d){var m=Math.pow(10,d);return Math.round((v||0)*g/100*m)/m;};return {k:q(x.k,0),p:q(x.p,1),h:q(x.h,1),l:q(x.l,1)};}
+/* limpieza de los dos documentos (sanDoc) */
+function prId(id){return /^\d{8}$|^\d{13}$|^m[a-z0-9]{6,14}$/.test(id);}
+function prSan(e){var out={};if(!e||typeof e!=="object"||Array.isArray(e))return out;
+  Object.keys(e).forEach(function(c){var v=e[c];if(!prId(c)||!v||typeof v!=="object")return;var t=typeof v._t==="number"&&isFinite(v._t)?v._t:0;
+    if(v.del===1){out[c]={del:1,_t:t};return;}
+    var o={n:prTxt(v.n,60),k:prNum(v.k,950),p:prNum(v.p,100),h:prNum(v.h,100),l:prNum(v.l,100)};if(prFalta(o))return;
+    var b=prTxt(v.b,40);if(b)o.b=b;var f=v.f==null?null:prNum(v.f,100);if(f!=null)o.f=f;o.u=v.u==="ml"?"ml":"g";
+    var po=v.po==null?null:prNum(v.po,2000),g=v.g==null?null:prNum(v.g,3000);if(po)o.po=po;if(g)o.g=g;
+    o.o=v.o==="off"?"off":"eti";o.us=typeof v.us==="number"&&isFinite(v.us)?v.us:0;o._t=t;out[c]=o;});
+  /* tope: se quedan los usados más recientes */
+  var L=Object.keys(out);if(L.length>PR_MAX){L.sort(function(a,b){return Math.max(out[b].us||0,out[b]._t)-Math.max(out[a].us||0,out[a]._t);});L.slice(PR_MAX).forEach(function(c){delete out[c];});}
+  return out;}
+function prSanDia(o){if(!o||typeof o!=="object"||Array.isArray(o))return null;var out={},n=0;
+  Object.keys(o).forEach(function(id){var v=o[id];if(!/^p[a-z0-9]{6,14}$/.test(id)||n>=PR_DIA*2)return;if(v===0){out[id]=0;n++;return;}
+    if(!v||typeof v!=="object")return;var x={n:prTxt(v.n,60),g:prNum(v.g,3000),u:v.u==="ml"?"ml":"g",k:prNum(v.k,28500),p:prNum(v.p,3000),h:prNum(v.h,3000),l:prNum(v.l,3000)};
+    if(prFalta(x)||!x.g)return;if(prId(String(v.c)))x.c=String(v.c);if(/^[a-z]{2,4}$/.test(String(v.r||"")))x.r=v.r;if(typeof v.t==="number"&&isFinite(v.t))x.t=v.t;out[id]=x;n++;});
+  return n?out:null;}
+/* sincronizar: por producto gana la copia más nueva; en el día se juntan todos y lo quitado (0) no regresa */
+function prJunta(a,b){var o={};[a||{},b||{}].forEach(function(e){Object.keys(e).forEach(function(c){if(!o[c]||(e[c]._t||0)>(o[c]._t||0))o[c]=e[c];});});return prSan(o);}
+function prJuntaDia(nw,ol){var o={};Object.keys(ol||{}).forEach(function(i){o[i]=ol[i];});Object.keys(nw||{}).forEach(function(i){if(o[i]!==0)o[i]=nw[i];});return Object.keys(o).length?o:undefined;}
+/* lo comido del día en productos: todo, o solo lo que va en vez de la comida m */
+function prLista(dd,m){var P=dd&&dd.pr||{};return Object.keys(P).filter(function(i){return P[i]&&(m==null||P[i].r===m);}).map(function(i){return {id:i,x:P[i]};}).sort(function(a,b){return (a.x.t||0)-(b.x.t||0);});}
+function prSuma(dd,m){var s={k:0,p:0};prLista(dd,m).forEach(function(q){s.k+=q.x.k;s.p+=q.x.p;});return {k:Math.round(s.k),p:Math.round(s.p)};}
+
+/* ---------- pantalla ---------- */
+function prOn(){return PWA&&!PF.BV&&!SN;}
+function prCam(){return navigator.maxTouchPoints>0&&!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia);}
+function prDoc(){return sget("prod")||{};}
+function prGuarda(c,o){var D=cp(prDoc());if(!D.e)D.e={};o=cp(o);o._t=Date.now();D.e[c]=o;D.e=prSan(D.e);sput("prod",D);}
+function prUsados(){var e=prDoc().e||{};return Object.keys(e).filter(function(c){return !e[c].del;}).sort(function(a,b){return (e[b].us||0)-(e[a].us||0);}).map(function(c){return {c:c,x:e[c]};});}
+function prNo(){return !prOn()||fwk(selDay)||locked(selDay)||ddiff(selDay,TODAY)>0;}
+function renderPr(){var el=$("prc");if(!el)return;var dd=dayDoc(selDay),L=prOn()?prLista(dd):[],no=prNo();el.hidden=!prOn()||(no&&!L.length);if(el.hidden){el.innerHTML="";return;}
+  var s=prSuma(dd);
+  el.innerHTML='<div class="prh">'+ic("barras")+'<h3>Productos</h3>'+(L.length?'<span>'+fmt.format(s.k)+' kcal · '+s.p+' g prot.</span>':'')+'</div>'+
+    (L.length?'<ul class="prl">'+L.map(function(q){var x=q.x;return '<li><div><b>'+esc(x.n)+'</b><small>'+fmt1.format(x.g)+' '+x.u+' · '+fmt.format(x.k)+' kcal · '+fmt1.format(x.p)+' g prot.'+(x.r?' · en vez de '+esc(prMeal(x.r)):'')+'</small></div>'+
+      (no?'':'<button type="button" class="lnk" data-prq="'+q.id+'" aria-label="Quitar '+esc(x.n)+'">Quitar</button>')+'</li>';}).join("")+'</ul>':'<p class="small muted">Para lo que comas fuera de tu plan.</p>')+
+    (no?'':'<button type="button" class="btn ghost" data-prab="">'+ic("barras")+(prCam()?'Escanear producto':'Agregar producto')+'</button>');}
+function prMeal(k){try{return mealName(selDay,k).toLowerCase();}catch(e){return "otra comida";}}
+/* dentro de cada comida de Hoy */
+function prMealH(k,dd){if(!prOn())return "";var L=prLista(dd,k);
+  if(L.length)return '<div class="ocb"><p class="small muted">Cuenta lo que anotaste en Productos, no lo del plan: '+L.map(function(q){return esc(q.x.n);}).join(", ")+'.</p>'+(prNo()?'':'<button type="button" class="lnk" data-prab="'+k+'">Agregar otro producto</button>')+'</div>';
+  return prNo()?'':'<button type="button" class="lnk prmb" data-prab="'+k+'">'+(prCam()?'Escanear lo que comiste':'Buscar el producto que comiste')+'</button>';}
+var PRZ=null,PR_N=0,PR_TX="",PR_TP=null;
+function prMxUrl(){return "escaner/mx.txt?v="+PR_DV;}
+/* lo que sw.js guarda para escanear sin internet (unos 2 MB, una vez; build.py lo manda al abrir la app) */
+function prArch(){return prOn()?[prMxUrl()].concat(prCam()?["escaner/?v="+PR_V,"escaner/zx-3.1.9/zxing.js","escaner/zx-3.1.9/zxing_reader.wasm"]:[]):[];}
+if(typeof window!=="undefined")window.pvEsc=prArch;
+/* la copia se lee al abrir la hoja; nunca falla: sin ella queda "" y se sigue con internet o la etiqueta */
+function prCarga(){if(PR_TX)return Promise.resolve(PR_TX);if(!PR_TP)PR_TP=fetch(prMxUrl()).then(function(r){return r.ok?r.text():"";}).then(function(t){PR_TP=null;return PR_TX=t.slice(0,2)==="# "?t:"";}).catch(function(){PR_TP=null;return "";});return PR_TP;}
+function prAbrir(m){if(prNo())return;PRZ={paso:"scan",r:m||"",d:selDay};lbFrom=document.activeElement;prPinta();prCarga();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+/* se llama al cerrar la hoja: quita el marco, y con él se apaga la cámara */
+function prCierra(){PRZ=null;PR_N++;var f=$("prfr");if(f)f.remove();}
+var PR_POR='<p class="small muted">En una revisión de 22 estudios, registrar la comida, el ejercicio o el peso se relacionó con bajar más de peso. Los autores llaman débil a esa evidencia, y no estudiaron subir músculo. Aquí sirve para saber cuánto comiste cuando te sales del plan. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3268700/" target="_blank" rel="noopener">Burke 2011</a>.</p>';
+function prPinta(foco){var box=$("lbbox"),Z=PRZ,h="";if(!Z)return;
+  if(Z.paso==="scan"){var U=prUsados();
+    h=(prCam()?'<iframe id="prfr" class="prfr" src="escaner/?v='+PR_V+'" title="Cámara para leer el código"></iframe>':'')+
+      '<form id="prf" class="prcod"><label class="small" for="prco">'+(prCam()?'¿No lo lee? Escribe los números':'Escribe los números del código de barras')+'</label><div><input id="prco" type="text" inputmode="numeric" autocomplete="off" maxlength="18" placeholder="750…"><button type="submit" class="btn ghost">Buscar</button></div></form>'+
+      '<p class="small bverr" id="prerr" role="alert"></p>'+
+      '<button type="button" class="lnk" data-pra="mano">No tiene código: copiar la etiqueta</button>'+
+      (U.length?'<h4>Los que ya usaste</h4><ul class="prl pru">'+U.slice(0,Z.mas?60:6).map(function(q){return '<li><button type="button" data-pru="'+q.c+'"><b>'+esc(q.x.n)+'</b><small>'+(q.x.b?esc(q.x.b)+' · ':'')+fmt.format(q.x.k)+' kcal en 100 '+q.x.u+'</small></button></li>';}).join("")+'</ul>'+(U.length>6&&!Z.mas?'<button type="button" class="lnk" data-pra="mas">Ver más</button>':''):'')+
+      more("prpor","¿Para qué sirve anotarlo?",PR_POR);}
+  else if(Z.paso==="busca")h='<p class="prbus" role="status">Buscando el producto…</p><button type="button" class="btn ghost" data-pra="otra">Cancelar</button>';
+  else h=prFormH(Z);
+  box.innerHTML='<div class="h"><h3 id="lbt">'+(Z.paso==="prod"?"Revisa y anota":"Producto")+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+h;
+  box.scrollTop=0;if(foco){var f=box.querySelector(foco);if(f)f.focus({preventScroll:true});}prTot();}
+function prFormH(Z){var F=Z.F,u=F.u,ab=Z.edit,V=DV(Z.d),ms=V.ORDER.filter(function(k){return k!=="col";});
+  var inp=function(k,t,un){return '<label><span>'+t+'</span><span class="prin"><input type="text" inputmode="decimal" autocomplete="off" maxlength="7" data-prf="'+k+'" value="'+esc(F[k]==null?"":F[k])+'"><i>'+un+'</i></span></label>';};
+  var h=Z.av?'<p class="note">'+Z.av+'</p>':'';
+  if(ab)h+='<section class="tmf"><input type="text" data-prf="n" maxlength="60" autocomplete="off" placeholder="Nombre del producto" aria-label="Nombre del producto" value="'+esc(F.n||"")+'">'+
+      '<p class="small muted">Copia la tabla de la etiqueta. Si viene por porción, cambia el 100 por lo que pesa la porción.</p>'+
+      '<div class="seg" role="group" aria-label="Sólido o líquido">'+[["g","Sólido (g)"],["ml","Líquido (ml)"]].map(function(x){return '<button type="button" data-pruu="'+x[0]+'" aria-pressed="'+(u===x[0])+'">'+x[1]+'</button>';}).join("")+'</div>'+
+      '<div class="prg">'+inp("por","Datos por cada",u)+inp("k","Calorías","kcal")+inp("p","Proteína","g")+inp("h","Carbohidratos","g")+inp("l","Grasa","g")+'</div></section>';
+  else h+='<div class="prn"><b>'+esc(F.n)+'</b>'+(F.b?'<small>'+esc(F.b)+'</small>':'')+'</div><p class="prv"><span><b>'+fmt.format(F.k)+'</b> kcal</span><span><b>'+fmt1.format(F.p)+' g</b> proteína</span><span><b>'+fmt1.format(F.h)+' g</b> carbs</span><span><b>'+fmt1.format(F.l)+' g</b> grasa</span></p>'+
+      '<p class="small muted">En 100 '+u+'. '+(F.o==="off"?'Lo llenaron voluntarios: compáralo con la etiqueta. ':'Datos que tú revisaste. ')+'<button type="button" class="lnk" data-pra="edit">Corregir</button></p>';
+  var ch=[];if(F.po)ch.push([F.po,"1 porción ("+fmt1.format(F.po)+" "+u+")"]);if(F.g&&F.g!==F.po)ch.push([F.g,"La última vez ("+fmt1.format(F.g)+" "+u+")"]);
+  h+='<section class="tmf"><h4>¿Cuánto comiste?</h4><span class="prin"><input type="text" inputmode="decimal" autocomplete="off" maxlength="7" id="prgr" aria-label="Cantidad en '+(u==="ml"?"mililitros":"gramos")+'" value="'+esc(Z.g)+'"><i>'+u+'</i></span>'+
+    (ch.length?'<div class="chips">'+ch.map(function(c){return '<button type="button" class="chip" data-prg="'+c[0]+'">'+c[1]+'</button>';}).join("")+'</div>':'')+'</section>'+
+    '<section class="tmf"><h4>¿En vez de una comida?</h4><div class="chips" role="group" aria-label="Qué sustituye">'+[["","No, es extra"]].concat(ms.map(function(k){return [k,mealName(Z.d,k)];})).map(function(x){return '<button type="button" class="chip" data-prr="'+x[0]+'" aria-pressed="'+(Z.r===x[0])+'">'+esc(x[1])+'</button>';}).join("")+'</div>'+
+    '<p class="small muted">Si es un ingrediente de tu menú no lo anotes: ya está contado.</p></section>'+
+    '<p class="prt" id="prt" aria-live="polite"></p><p class="small bverr" id="prerr" role="alert"></p>'+
+    '<div class="gbtns"><button type="button" class="btn pri" data-pra="ok">Anotar</button><button type="button" class="btn ghost" data-pra="otra">Otro producto</button></div>';
+  if(F.o==="off"||Z.off)h+='<p class="small muted">Datos: <a href="https://world.openfoodfacts.org/product/'+Z.c+'" target="_blank" rel="noopener">Open Food Facts</a>, licencia <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a>.</p>';
+  return h;}
+/* formulario → {x producto por 100, g cantidad} o el texto de lo que falta */
+function prLee(Z){var F=Z.F,x={n:prTxt(F.n,60),u:F.u==="ml"?"ml":"g"},por=100;if(!x.n)return "Escribe el nombre.";
+  if(Z.edit){por=prNum(F.por,2000);if(!por)return "Pon por cuántos "+x.u+" son los datos.";}
+  var N=[["k","las calorías",950],["p","la proteína",100],["h","los carbohidratos",100],["l","la grasa",100]];
+  for(var i=0;i<N.length;i++){var a=prNum(F[N[i][0]],20000);if(a==null)return "Falta "+N[i][1]+" (pon 0 si no tiene).";a=prNum(a*100/por,N[i][2]);if(a==null)return "Revisa "+N[i][1]+": es demasiado para 100 "+x.u+".";x[N[i][0]]=a;}
+  if(x.p+x.h+x.l>105)return "Proteína, carbohidratos y grasa suman más de 100 g en 100 "+x.u+". Revísalos.";
+  if(F.b)x.b=F.b;if(F.f!=null&&!Z.edit)x.f=F.f;if(F.po)x.po=F.po;
+  var g=prNum(Z.g,3000);if(!g)return {falta:"Escribe cuánto comiste.",x:x};return {x:x,g:g};}
+function prTot(){var t=$("prt");if(!t||!PRZ||PRZ.paso!=="prod")return;var r=prLee(PRZ);if(typeof r==="string"||r.falta){t.textContent="";return;}var q=prDe(r.x,r.g);
+  t.innerHTML='<b>'+fmt.format(q.k)+' kcal</b> · '+fmt1.format(q.p)+' g proteína'+(prCuadra(r.x)?'':'<small>Las calorías no cuadran con los gramos. Compáralas con la etiqueta.</small>');}
+function prVe(c,x,o){PRZ.paso="prod";PRZ.c=c;PRZ.av=o.av||"";PRZ.edit=!!o.edit;PRZ.off=!!o.off;PRZ.F=cp(x);PRZ.F.por="100";if(!PRZ.F.u)PRZ.F.u="g";PRZ.g=x.g?String(x.g):x.po?String(x.po):"";PR_N++;prPinta(o.edit?'[data-prf="n"]':"#prgr");}
+/* código → lo guardado, la copia de México, Open Food Facts por internet o copiar la etiqueta */
+function prBusca(s){if(!PRZ)return;var c=prCod(s),er=$("prerr");if(!c){if(er)er.textContent="Ese código no cuadra. Revisa los números.";return;}
+  var g=(prDoc().e||{})[c];if(g&&!g.del){prVe(c,g,{});return;}
+  if(prTienda(c)){prVe("",{},{edit:1,av:"Ese código lo pone la tienda al pesar el producto y no está en ninguna base. Copia la etiqueta."});return;}
+  PRZ.paso="busca";prPinta();var n=++PR_N;
+  Promise.race([prCarga(),new Promise(function(si){setTimeout(function(){si("");},6000);})]).then(function(t){if(n!==PR_N||!PRZ)return;var x=prMx(t,c);if(x){x.o="off";prVe(c,x,{off:1,av:prCuadra(x)?"":PR_OJO});}else prRed(c);});}
+var PR_OJO="Ojo: las calorías no cuadran con los gramos. Compáralas con la etiqueta antes de anotarlo.";
+function prRed(c){if(navigator.onLine===false){prVe(c,{},{edit:1,av:"No está en la copia que tienes guardada y no hay internet. Copia la etiqueta y la próxima vez ya sale solo."});return;}
+  var n=++PR_N,ac=typeof AbortController!=="undefined"?new AbortController():null,tm=setTimeout(function(){if(ac)ac.abort();},12000);
+  fetch("https://world.openfoodfacts.org/api/v2/product/"+c+".json?fields=code,product_name,product_name_es,brands,quantity,product_quantity_unit,serving_quantity,serving_quantity_unit,nutrition_data_per,nutriments",
+    {credentials:"omit",referrerPolicy:"no-referrer",signal:ac?ac.signal:undefined}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error("off "+r.status);return r.json();}).then(function(j){
+      clearTimeout(tm);if(n!==PR_N||!PRZ)return;var x=j&&prOFF(j);
+      if(!x||(!x.n&&x.k==null)){prVe(c,{},{edit:1,av:"No está en Open Food Facts. Copia la etiqueta y la próxima vez ya sale solo."});return;}
+      if(prFalta(x)){prVe(c,x,{edit:1,off:1,av:"Le faltan datos. Complétalos con la etiqueta."});return;}
+      x.o="off";prVe(c,x,{off:1,av:prCuadra(x)?"":PR_OJO});
+    }).catch(function(){clearTimeout(tm);if(n!==PR_N||!PRZ)return;prVe(c,{},{edit:1,av:"No pude conectarme con Open Food Facts. Copia la etiqueta o intenta más tarde."});});}
+function prAnota(){var Z=PRZ,r=prLee(Z),er=$("prerr");if(typeof r==="string"||r.falta){er.textContent=r.falta||r;return;}
+  var d=Z.d,dd=dayDoc(d);if(prLista(dd).length>=PR_DIA){er.textContent="Ya son "+PR_DIA+" productos en este día.";return;}
+  var c=Z.c||"m"+Date.now().toString(36),x=r.x,q=prDe(x,r.g),id="p"+Date.now().toString(36)+Math.floor(Math.random()*1296).toString(36);
+  x.g=r.g;x.us=Date.now();x.o=Z.edit||Z.F.o!=="off"?"eti":"off";prGuarda(c,x);
+  if(!dd.pr)dd.pr={};dd.pr[id]={n:x.n,g:r.g,u:x.u,k:q.k,p:q.p,h:q.h,l:q.l,c:c,t:Date.now()};
+  if(Z.r){dd.pr[id].r=Z.r;dd.m[Z.r]=true;if(dd.oc&&dd.oc[Z.r])dd.oc[Z.r]=0;}
+  saveDay(d);closeLB();sfx("comida");renderHoy();toast("Anotado: "+fmt.format(q.k)+" kcal y "+fmt1.format(q.p)+" g de proteína");}
+function prQuita(id){if(prNo())return;var dd=dayDoc(selDay),x=dd.pr&&dd.pr[id];if(!x)return;dd.pr[id]=0;
+  var ult=x.r&&!prLista(dd,x.r).length;if(ult)dd.m[x.r]=false;   /* sin productos, esa comida vuelve a lo del plan, sin marcar */
+  saveDay(selDay);renderHoy();toast(ult?"Quitado. "+mealName(selDay,x.r)+" queda sin marcar":"Quitado");}
+if(typeof document!=="undefined"&&document.getElementById("prc"))(function(){
+  $("v-hoy").addEventListener("click",function(e){var b=e.target.closest("[data-prab]");if(b){prAbrir(b.dataset.prab);return;}b=e.target.closest("[data-prq]");if(b)prQuita(b.dataset.prq);});
+  /* el marco de la cámara solo manda números; se acepta solo de nuestro marco */
+  window.addEventListener("message",function(e){var f=$("prfr");if(!f||!PRZ||PRZ.paso!=="scan"||e.origin!==location.origin||e.source!==f.contentWindow||!e.data||typeof e.data.pvcod!=="string")return;
+    if(prCod(e.data.pvcod)){if(navigator.vibrate)try{navigator.vibrate(30);}catch(x){}prBusca(e.data.pvcod);}});
+  var lb=$("lb");
+  lb.addEventListener("submit",function(e){if(e.target.id==="prf"){e.preventDefault();prBusca($("prco").value);}});
+  lb.addEventListener("click",function(e){if(!PRZ)return;var b=e.target.closest("button");if(!b)return;var D=b.dataset,Z=PRZ;
+    if(D.pru){var g=(prDoc().e||{})[D.pru];if(g&&!g.del)prVe(D.pru,g,{});return;}
+    if(D.prg){Z.g=D.prg;$("prgr").value=D.prg;prTot();return;}
+    if(D.prr!=null){Z.r=D.prr;lb.querySelectorAll("[data-prr]").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.prr===Z.r);});return;}
+    if(D.pruu){Z.F.u=D.pruu;prPinta('[data-pruu="'+D.pruu+'"]');return;}
+    if(D.pra==="mano")prVe("",{},{edit:1});
+    else if(D.pra==="mas"){Z.mas=1;var U=$("lbbox").scrollTop;prPinta();$("lbbox").scrollTop=U;}
+    else if(D.pra==="edit"){Z.edit=true;prPinta('[data-prf="k"]');}
+    else if(D.pra==="otra"){PR_N++;Z.paso="scan";prPinta("[data-close]");}
+    else if(D.pra==="ok")prAnota();});
+  lb.addEventListener("input",function(e){if(!PRZ||PRZ.paso!=="prod")return;var t=e.target;if(t.id==="prgr")PRZ.g=t.value;else if(t.dataset.prf)PRZ.F[t.dataset.prf]=t.value;else return;prTot();});
+})();
+if(typeof module!=="undefined")module.exports={prMx:prMx,prCod:prCod,prTienda:prTienda,prOFF:prOFF,prCuadra:prCuadra,prDe:prDe,prSan:prSan,prSanDia:prSanDia,prJunta:prJunta,prJuntaDia:prJuntaDia,prLista:prLista,prSuma:prSuma,prLee:prLee,PR_MAX:PR_MAX};
+
 /* arranque: si estabas a media sesión, abre Entreno */
 setSync("local");
 var lastSetAt=(function(){var dd=dayDoc(TODAY);return dd._t||0;})();
@@ -14817,7 +15489,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
   navigator.serviceWorker.addEventListener("controllerchange",nueva);
   /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
-  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[]});}).catch(function(){});},3000);}
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[]});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>

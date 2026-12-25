@@ -14,7 +14,7 @@ assert js.count('/*FASE2*/')==1
 # los datos y generadores van antes de diet.js (la dieta generada del perfil usa el banco de platillos); la bienvenida, al final
 assert js.count('/*DATOS2*/')==1
 js=js.replace('/*DATOS2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['biblioteca.js','platillos.js','gen-rutina.js','gen-dieta.js']))
-js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','juntos.js','retos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','entrenador.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js','modelo.js']))
+js=js.replace('/*FASE2*/','\n'.join(open(base+'src/'+f,encoding='utf-8').read() for f in ['legal.js','gustos.js','bienvenida.js','cambio.js','cambiar.js','horario.js','cocina.js','metas.js','tomas.js','pausa.js','zonas.js','deportes.js','yoga.js','series.js','correr.js','natacion.js','bici.js','equipo.js','rounds.js','armar.js','armar-dieta.js','viaje.js','mapa.js','gps.js','nube.js','nutriologo.js','borrar.js','avisos.js','amigos.js','cuenta.js','juntos.js','retos.js','efectos.js','comida.js','fuerza.js','cuerpo.js','resumen.js','entrenador.js','buscar.js','hevy.js','entreno.js','orden.js','camara/ejercicios.js','tecnica.js','modelo.js','escaner.js']))
 # nube (paso 8): el Project URL de Supabase de src/nube.js va a la CSP; vacío = sin nutriólogo IA
 import re
 _nube=re.search(r'var NUBE=\{url:"([^"]*)",pub:"([^"]*)",ts:"([^"]*)"\};',open(base+'src/nube.js',encoding='utf-8').read())
@@ -25,6 +25,11 @@ assert NUBE_URL=='' or re.fullmatch(r'https://[a-z0-9]+\.supabase\.co',NUBE_URL)
 NUBE_TS=_nube.group(3)
 assert NUBE_TS=='' or (NUBE_URL and re.fullmatch(r'[0-9]x[0-9A-Za-z_-]{20,}',NUBE_TS)), 'NUBE.ts debe ser la Site key de Turnstile'
 TS_HOST=' https://challenges.cloudflare.com' if NUBE_TS else ''
+# cuenta: con Client ID de Google o Microsoft (CTA_ID en src/legal.js) se puede hablar con el Drive o el OneDrive de la persona
+_cid=re.search(r'var CTA_ID=\{google:"([^"]*)",azure:"([^"]*)"\}',open(base+'src/legal.js',encoding='utf-8').read())
+assert _cid, 'src/legal.js sin CTA_ID'
+assert re.fullmatch(r'([0-9]+-[0-9a-z]+\.apps\.googleusercontent\.com)?',_cid.group(1)) and re.fullmatch(r'([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})?',_cid.group(2)), 'CTA_ID: solo el Client ID, nunca un secreto'
+NB_HOST=(' https://www.googleapis.com' if _cid.group(1) else '')+(' https://login.microsoftonline.com https://graph.microsoft.com' if _cid.group(2) else '')
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 data=json.load(open(base+'src/data.json',encoding='utf-8'))
@@ -42,6 +47,15 @@ js=js.replace('var IM_V="",IM_A={};','var IM_V="'+IMV+'",IM_A='+json.dumps(_de,s
 MODV=hashlib.sha1(b'\0'.join(open(out+'ex/'+f+'.json','rb').read() for f in ('cuerpo','modelos'))).hexdigest()[:10]
 assert js.count('var MD_V="",')==1
 js=js.replace('var MD_V="",','var MD_V="'+MODV+'",')
+# escáner de productos (escaner/): página aparte dentro de un marco, con su propia CSP (cámara y WebAssembly; solo habla con este mismo sitio).
+# escaner/zx-3.1.9/ trae zxing-wasm tal cual (no lo arma este script). Su huella va en el ?v= del marco.
+ej=open(base+'src/escaner/lector.js',encoding='utf-8').read();assert '</script' not in ej
+ecsp=("default-src 'none'; script-src 'self' 'wasm-unsafe-eval' 'sha256-"+base64.b64encode(hashlib.sha256(ej.encode('utf-8')).digest()).decode()+"'; "
+      "style-src 'unsafe-inline'; img-src 'none'; media-src 'self' blob:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'")
+eh=open(base+'src/escaner/escaner.html',encoding='utf-8').read().replace('/*JS*/',ej).replace('%%CSP%%',ecsp)
+open(out+'escaner/index.html','w',encoding='utf-8').write(eh)
+assert js.count('var PR_MAX=300,')==1
+js=js.replace('var PR_MAX=300,','var PR_V="'+hashlib.sha1(eh.encode()).hexdigest()[:10]+'",PR_DV="'+hashlib.sha1(open(out+'escaner/mx.txt','rb').read()).hexdigest()[:10]+'",PR_MAX=300,')
 dj=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 # versión = fecha + huella de todo el código. Si el código no cambió se conserva la fecha que ya tenía index.html:
 # así armar la app otro día (p. ej. la revisión automática) da exactamente el mismo archivo
@@ -103,7 +117,7 @@ if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").then(
   function nueva(){if(!teniaSW){teniaSW=true;return;}if(recargada)return;if(tocada){window.dispatchEvent(new Event("pv-nueva"));return;}recargada=true;location.reload();}
   navigator.serviceWorker.addEventListener("controllerchange",nueva);
   /* las imágenes de los ejercicios se guardan con la app ya abierta, para tenerlas sin internet */
-  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[]});}).catch(function(){});},3000);}
+  setTimeout(function(){navigator.serviceWorker.ready.then(function(r){if(r.active)r.active.postMessage({pvimg:1,fotos:window.pvFotos?window.pvFotos():[],esc:window.pvEsc?window.pvEsc():[]});}).catch(function(){});},3000);}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(function(){});
 </script>
 </body>
@@ -125,14 +139,14 @@ hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
     hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()+"'")
 csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com"+(" "+NUBE_URL if NUBE_URL else "")+"; "
-     "manifest-src 'self'; worker-src 'self'; frame-src "+(TS_HOST.strip() or "'none'")+"; object-src 'none'; base-uri 'none'; form-action 'none'")
+     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org"+(" "+NUBE_URL if NUBE_URL else "")+NB_HOST+"; "
+     "manifest-src 'self'; worker-src 'self'; frame-src 'self'"+TS_HOST+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
 ver=hashlib.sha1(html.encode()).hexdigest()[:10]  # incluye el <head>: cualquier cambio ahí también actualiza la app
 # cámara de técnica (23 dic 2026): página aparte en camara/, con su propia CSP (deja correr WebAssembly y la cámara, y solo habla con
 # este mismo sitio). La CSP de la app no cambia. camara/ia/ trae MediaPipe Pose tal cual (no lo arma este script).
-cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['ejercicios.js','contador.js','camara.js'])
+cj='\n'.join(re.sub(r'(?m)^if\(typeof module!==.*$','',open(base+'src/camara/'+f,encoding='utf-8').read()) for f in ['ejercicios.js','contador.js','pesos.js','red.js','camara.js'])
 # nombres de los ejercicios que la cámara puede medir (los de CAM_G), para el selector
 cg=re.search(r'(?s)var CAM_G=\{(.*?)\n\};',cj).group(1);cid=' '.join(re.findall(r'"([^"]*)"',cg)).split()
 cn=dict(re.findall(r'\{id:"([^"]+)",n:"([^"]+)"',open(base+'src/biblioteca.js',encoding='utf-8').read()))
@@ -165,6 +179,7 @@ self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(cache
     if(!ok(r)||t.indexOf("<!--pv-v:"+V+"-->")<0)throw new Error("no es esta versión");return c.put(INICIO,r);});}),
     c.addAll(FILES.map(function(f){return new Request(f,{cache:"no-cache"});}))]);}));});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==C&&k!==FONTS&&k!==IMGC&&k!==MODC&&k!==CAM;}).map(function(k){return caches.delete(k);}));}).then(function(){return self.clients.claim();}));});
+var ESC=new URL("escaner/",INICIO).href;
 var CAM="pvcam-0.10.35",CAMURL=new URL("camara/",INICIO).href;  /* sin "pv-" al inicio: verChk() guarda la app en todas las pv-* */
 /* cámara de técnica (camara/): página aparte. Su programa (camara/ia/, unos 20 MB) se guarda la primera vez que se abre, no antes, y
    no se borra con cada versión de la app; la página se pide a internet y, sin señal, sale la copia. */
@@ -195,13 +210,16 @@ function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\\\.webp\\\\?v="+I
   return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod));});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}));});
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
 function modelo(req){return caches.open(MODC).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return fetch(req).then(function(r){if(!ok(r))return r;var cp=r.clone();
     return c.delete(req,{ignoreSearch:true}).then(function(){return c.put(req,cp);}).catch(function(){}).then(function(){return r;});},
     function(){return c.match(req,{ignoreSearch:true}).then(function(v){return v||Response.error();});});});});}
 function bajaMod(){return MODS.reduce(function(p,f){return p.then(function(){return modelo(new Request(new URL(f,location.href).href));});},Promise.resolve()).catch(function(){});}
+/* escáner sin internet: la lista la manda la página (solo a quien ve el escáner); modelo() no vuelve a bajar lo que ya está */
+function bajaEsc(L){return (Array.isArray(L)?L:[]).filter(function(f){return typeof f==="string"&&/^escaner\\/(\\?v=[0-9a-f]{10}|mx\\.txt\\?v=[0-9a-f]{10}|zx-[0-9.]+\\/zxing(\\.js|_reader\\.wasm))$/.test(f);}).slice(0,6).reduce(function(p,f){
+  return p.then(function(){return modelo(new Request(new URL(f,location.href).href)).catch(function(){});});},Promise.resolve());}
 /* letras de Google: se guardan la primera vez y después salen de la copia (sin internet no bloquean la pantalla) */
 function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){if(h)return h;
   return Promise.race([fetch(req).then(function(r){if(r&&(r.ok||r.type==="opaque"))c.put(req,r.clone()).catch(function(){});return r;}),
@@ -211,6 +229,8 @@ self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
   if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
+    /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
+    if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
     if(/\\/ex\\/(cuerpo|modelos)\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
     e.respondWith(/\\/ex\\/[^\\/]+\\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
   if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});

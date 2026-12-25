@@ -49,6 +49,8 @@ function camLee(P,W,asp,m,lados){if(!P||P.length<33)return null;var tam=camTam(P
     if(!s.length)return null;v=m.uno?Math.min.apply(null,s):s.reduce(function(a,b){return a+b;},0)/s.length;
     if(m.baja){var h=[0,1].filter(function(d){return camV(P[23+d])>=CAM_VIS&&camV(P[27+d])>=CAM_VIS;}).map(function(d){return 100*(P[27+d].y-P[23+d].y)/tam;}); /* qué tan alta está la cadera: de frente los ángulos casi no cambian */
       if(!h.length||!tam)return null;v=(v+h.reduce(function(a,b){return a+b;},0)/h.length)/2;}
+    if(m.emp){if(!tam)return null;var e=[0,1].filter(function(d){return l.indexOf("id".charAt(d))>=0;}).map(function(d){return 100*Math.abs(P[15+d].y-P[11+d].y)/tam;}); /* qué tan lejos están las manos de los hombros, hacia arriba o abajo */
+      v=(v+e.reduce(function(a,b){return a+b;},0)/e.length)/2;}
     if(m.torso){var d=l==="d"?1:0;v=(v+Math.abs(Math.atan2((P[11+d].x-P[23+d].x)*asp,P[23+d].y-P[11+d].y))*180/Math.PI)/2;}}
   var A=m.a||23,k=camV(P[A])>=camV(P[A+1])?A:A+1,z=camV(P[k])>=CAM_VIS;
   var x=z?P[k].x*asp:null,y=z?P[k].y:null;return {v:v,l:l,vis:vis,tam:tam,x:x,y:y,k:k,p:camPose(P,asp,tam,x,y)};}
@@ -72,7 +74,7 @@ function camPaso(C,t,v,p){ /* regresa true si acaba de completarse una rep */
    En ejercicios de pierna y abdomen (m.pz) no se miran los brazos */
 var CAM_AJ=[15,3,0.2,40,0.4,1.3,1.4],  /* distancia mínima para ser ajena, cuántas veces la normal de la serie, peso de "cambió de lugar", distancia que siempre es ajena, cuánto más estricto tras una pausa,
      y si llega al mismo ritmo que las demás (hasta 1.3 veces), cuánto más tolerante */
-  CAM_PAUSA=1.8;
+  CAM_PAUSA=1.8,CAM_RL=2,CAM_RC=0.4,CAM_RF=60;
 function camSolo(R,m0){var n=R.length;if(n<4)return R;
   function mc(f){return camMed(R.map(f).filter(function(x){return x!=null;}));}
   var md=(R[0].p||[]).map(function(_,k){return mc(function(r){return r.p?r.p[k]:null;});}),ma=mc(function(r){return r.alto;}),mb=mc(function(r){return r.bajo;}),dt=[];
@@ -85,7 +87,10 @@ function camSolo(R,m0){var n=R.length;if(n<4)return R;
   for(i=1;i<n;i++)g.push(dif(i)>CAM_PAUSA*rt?++k:k); /* tramos separados por una pausa larga; el de más reps es tu serie */
   var c=g.map(function(x){return g.filter(function(y){return y===x;}).length;}),pr=g[c.indexOf(Math.max.apply(null,c))];
   function aj(i,v){return D[i]>(g[i]!==pr?lim*CAM_AJ[4]:dif(Math.max(i,v))<=CAM_AJ[5]*rt?lim*CAM_AJ[6]:lim);}
-  while(a<z&&aj(a,a+1))a++;while(z>a&&aj(z,z-1))z--;
+  var cor=camMed(R.map(function(r){return r.alto-r.bajo;}));
+  function fin(i){var o=R.filter(function(_,j){return j!==i;});return Math.max.apply(null,[1,2,3,4].map(function(k){var x=R[i].pf&&R[i].pf[k],y=camMed(o.map(function(r){return r.pf?r.pf[k]:null;}).filter(function(x){return x!=null;}));return x==null||y==null?0:Math.abs(x-y);}));}
+  function aj2(i,v){return m0&&m0.red?D[i]>lim*(g[i]!==pr?CAM_AJ[4]:CAM_RL)||m0.baj&&i===n-1&&fin(i)>CAM_RF||R[i].alto-R[i].bajo<CAM_RC*cor:aj(i,v);} /* la red ya distingue casi todo lo ajeno: se quita solo lo muy distinto o a medias */
+  while(a<z&&aj2(a,a+1))a++;while(z>a&&aj2(z,z-1))z--;
   return z-a>=2?R.slice(a,z+1):R;}
 /* resumen. Una rep se compara con tus mejores de esa misma serie, no contra un ángulo ideal. q: hasta dónde no llegó */
 function camResumen(S){var C=camC(S);var m=C.m,R=camSolo(C.reps,m).map(function(r){return {alto:Math.round(r.alto),bajo:Math.round(r.bajo)};}),n=R.length;
@@ -97,7 +102,7 @@ function camResumen(S){var C=camC(S);var m=C.m,R=camSolo(C.reps,m).map(function(
   return {n:n,cortas:cortas,estira:!m.est||camMed(R.map(function(r){return r.alto;}))>=CAM_ESTIRA,reps:R};}
 /* ----- la serie completa: esperar a que te veas completo, contar, y cerrar sola -----
    camCuadro regresa: falta (qué arreglar antes de empezar), espera, listo, rep, cuenta, perdido, fin. camN = reps que se enseñan */
-function camSerie(m){return {m:m,C:camCont(m),C2:m.uni?camCont(m):null,on:false,q:0,ult:0,fuera:0,lejos:0,lado:null,msj:"",H:[],av:null};}
+function camSerie(m){return {m:m,R:m.red&&typeof camRed==="function"?camRed(m.g):null,C:camCont(m),C2:m.uni?camCont(m):null,on:false,q:0,ult:0,fuera:0,lejos:0,lado:null,msj:"",H:[],av:null};}
 /* de un lado a la vez: el contador del lado que más se ha movido */
 function camC(S){function mv(C){return C.reps.reduce(function(a,r){return a+r.alto-r.bajo;},0);}return S.C2&&mv(S.C2)>mv(S.C)?S.C2:S.C||S;}
 function camN(S){return camSolo(camC(S).reps,S.m).length;}
@@ -105,7 +110,8 @@ function camFalta(m,P,r){if(!P||P.length<33)return "No te veo. Ponte frente al c
   if(!r.tam)return "Aléjate: tengo que verte de la cabeza a la cadera";if(r.tam<0.1)return "Acércate un poco";return "";}
 function camCuadro(S,P,W,asp,t){var m=S.m,r=camLee(P,W,asp,m,S.lado),C;
   if(m.uni){var a=camLee(P,W,asp,m,"i"),b=camLee(P,W,asp,m,"d");r=a||b;}
-  S.r=r;
+  S.r=r;var sr=S.R&&P&&P.length>=33?camRedPaso(S.R,P,W,asp,t):null; /* la red ve todos los cuadros, también antes de empezar */
+  function paso(c,x){return S.R?sr!=null&&camPasoRed(c,t,sr,x.v,x.p):camPaso(c,t,x.v,x.p);}
   if(!S.on){var f=camFalta(m,P,r);if(f){S.q=0;S.lado=null;S.msj=f;return "falta";}
     if(!S.q){S.q=t;S.lado=m.j&&!m.uni?r.l:null;}if(t-S.q<800)return "espera";S.on=true;S.ult=t;return "listo";}
   C=camC(S);var R=C.reps,n=R.length>2?camN(S):0;
@@ -114,8 +120,8 @@ function camCuadro(S,P,W,asp,t){var m=S.m,r=camLee(P,W,asp,m,S.lado),C;
     return t-S.fuera>1500?"perdido":"cuenta";}
   S.fuera=0;var h=false,ht=m.q?camTec(P,asp,t):null;if(ht){S.H.push(ht);while(S.H[0].t<t-20000)S.H.shift();}
   function mide(c){var l=c.reps,u=l[l.length-1];if(m.q)u.q=camRep(S.H,u,l.length>1?l[l.length-2].t:0,m);return c;}
-  if(m.uni){if(a)h=camPaso(S.C,t,a.v,a.p)&&mide(S.C);if(b)h=camPaso(S.C2,t,b.v,b.p)&&mide(S.C2)||h;C=camC(S);if(h!==C)h=false;R=C.reps;}
-  else h=camPaso(C,t,r.v,r.p)&&!!mide(C);
+  if(m.uni){if(a)h=paso(S.C,a)&&mide(S.C);if(b)h=paso(S.C2,b)&&mide(S.C2)||h;C=camC(S);if(h!==C)h=false;R=C.reps;}
+  else h=paso(C,r)&&!!mide(C);
   if(h){if(R.length>1&&n<3&&t-S.ult>8000)R.splice(0,R.length-1);S.ult=t;return "rep";}
   if(n>2&&t-S.ult>Math.max(6000,Math.min(15000,3*camRitmo(camSolo(R,m)))))return "fin";
   return "cuenta";}
