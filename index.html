@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-YEYq8RcyztBRz5CMD6F2Ee1p9BMWoH6MywqhxApNSYk=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-eAQNAS7boXmzB5kNNdYuVBkOH/GSpSvAti+0zOQYJo8=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:4d24857d97-->
+<!--pv-app--><!--pv-v:59d5825f57-->
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3017,6 +3017,24 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .cchl b{font-size:.9rem}
 .cchl .lnk{flex:none;min-height:44px}
 .cch>.lnk{justify-self:start;min-height:32px}
+
+/* ===== Retos con amigos (23 dic 2026). Ver src/retos.js ===== */
+.rt{display:grid;gap:12px}.rt header{display:grid;gap:2px}.rt h3{margin:0;font-size:1.1rem}.rt header small,.rtf small{color:var(--muted);font-size:.78rem}.rt p{margin:0}
+.rtin{border-color:var(--gym)}
+.rtg{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.rtf{display:flex;align-items:center;gap:10px;min-width:0}.rtf>div{flex:1;min-width:0;display:grid;gap:3px}.rtf>div b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rtf>em{font-style:normal;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;white-space:nowrap}.rtf>em small{font-family:var(--body);font-weight:700}
+.rtf.pend{opacity:.7}
+.rtl{flex:none;width:18px;text-align:center;font-family:var(--display);font-weight:800;font-size:1.3rem}
+.rtb{display:flex;gap:4px;margin-top:2px}.rtb i{flex:1;height:8px;border-radius:4px;background:var(--surface2);box-shadow:inset 0 0 0 1px var(--line2);overflow:hidden}
+.rtb i b,.rtt i{display:block;height:100%;background:var(--gym)}.rtb i.ok b{background:var(--ok)}.rtb i.cur{box-shadow:inset 0 0 0 1px var(--gym)}.rtb i.des{opacity:.45}
+.rteq{display:grid;gap:6px}.rteq>b{font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1}.rteq>b small{font-family:var(--body);font-size:.82rem;font-weight:600;color:var(--muted)}
+.rtt{display:block;height:10px;border-radius:5px;background:var(--surface2);overflow:hidden}
+.rtw{display:flex;align-items:center;gap:8px}.rtw .fi{width:28px;height:28px}
+.rtsal{justify-self:start;font-size:.82rem}
+.rtps{display:grid;gap:6px}.rtp{appearance:none;display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:8px 10px;border-radius:14px;border:1px solid var(--line2);background:var(--surface);color:var(--fg);font:inherit;cursor:pointer}
+.rtp>span:nth-child(2){flex:1;min-width:0;display:grid}.rtp small{color:var(--muted)}.rtp[aria-pressed="true"]{border-color:var(--gym);background:var(--gym-soft)}.rtp[disabled]{opacity:.5}.rtp>svg{width:20px;height:20px;stroke:var(--gym);stroke-width:2.5;fill:none}
+
 /* ===== escáner de productos (escaner.js, 23 dic 2026) ===== */
 .prc{display:grid;gap:10px}
 .prc[hidden]{display:none}
@@ -8309,7 +8327,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.25-b8c222";
+var APPV="2026.12.25-95d401";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8749,7 +8767,8 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-22i (pedido de Marcos): metas de músculo y grasa (metas.js).
    - 2026-12-24a (pedido de Marcos): cuenta con respaldo cifrado en la nube (cuenta.js, supabase/sql/cuentas.sql). Se quedó APAGADA (CTA_ON) y sin publicarse.
    - 2026-12-24b (Marcos: "de los términos revísalos tú"): revisión contra la LFPDPPP, su Reglamento, la LFPC (art. 90) y el contrato de datos
-     de Supabase: quién atiende, solicitud gratis y qué lleva, prórroga, 15 días para acudir a la Secretaría, qué proveedor es encargado y cuál no. ===== */
+     de Supabase: quién atiende, solicitud gratis y qué lleva, prórroga, 15 días para acudir a la Secretaría, qué proveedor es encargado y cuál no.
+   - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -8761,12 +8780,12 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-24b",LGK="pvmui:lg";
+var LEGAL_V="2026-12-24c",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
   'Usamos tu edad, sexo, peso, estatura, objetivos, gustos y datos de salud (sensibles: peso, medidas, alergias, molestias, embarazo, enfermedades, medicamentos si los anotas, el motivo si pausas tu plan y cuestionarios de seguridad) '+
-  'solo para armar tu rutina y tu plan de comida, cuidarte y recordarte tus tomas. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo.'+ctT(' Si creas una cuenta (es opcional), también se guarda en la nube una copia de todos tus registros, cifrada en tu celular antes de subir. Solo tú la puedes abrir, con tus formas de entrar; nosotros no. Te recomendamos mucho activar Face ID o huella.'+ctX(' Si entras con XN, tu llave se guarda en tu XD y no recibimos tu correo, tu nombre ni tu foto.')+'')+' Para dibujar el mapa se le piden a OpenStreetMap las imágenes de la zona que ves; puedes quitarlo con «Quitar calles». Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas, los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Eso se guarda en la nube. Además va a la nube un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
+  'solo para armar tu rutina y tu plan de comida, cuidarte y recordarte tus tomas. También los deportes que anotas y, solo si usas el GPS, tu ubicación mientras grabas, para medir distancia, ritmo y recorrido. Se guardan en este equipo.'+ctT(' Si creas una cuenta (es opcional), también se guarda en la nube una copia de todos tus registros, cifrada en tu celular antes de subir. Solo tú la puedes abrir, con tus formas de entrar; nosotros no. Te recomendamos mucho activar Face ID o huella.'+ctX(' Si entras con XN, tu llave se guarda en tu XD y no recibimos tu correo, tu nombre ni tu foto.')+'')+' Para dibujar el mapa se le piden a OpenStreetMap las imágenes de la zona que ves; puedes quitarlo con «Quitar calles». Si entras a Amigos, las personas que aceptes como amigos ven el nombre y el @usuario que elijas, los entrenos que publiques (rutina, series, pesos y la foto si la incluyes) y tus historias, que duran 24 horas; pueden darles me gusta y copiar tu rutina. Si entrenas junto con un amigo, los dos ven en vivo qué series lleva cada quien. Si entras a un reto, todos los que participan ven tu nombre y cuántos días entrenas de los que te tocan cada semana, aunque no sean tus amigos. Eso se guarda en la nube. Además va a la nube un identificador anónimo para limitar las revisiones con IA y, si activas los avisos, la hora de cada aviso (sin su texto), '+
   'y a la IA de Google solo tus menús, sin nada que te identifique. No hay publicidad ni venta de datos. Puedes limitar su uso no '+ctT('creando una cuenta y no ')+'usando la revisión con IA, los avisos, Amigos ni la sincronización, '+
   'y ver, corregir o borrar todo en Ajustes → Tus datos o en '+lgMail()+'. <button type="button" class="lgl" data-lg="p">Lee el aviso completo</button>.</p>';};
 var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small muted">Plan de Volumen · Última actualización: '+LEGAL_F+'</p>'+
@@ -8783,16 +8802,16 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
-  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Si <b>entrenas junto con un amigo</b>: la rutina de esa sesión, qué series llevas, si estás descansando y si ya terminaste y, si tienes encendido mostrar pesos, el peso y las reps de cada serie; solo lo ve esa persona. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud, salvo lo que tú muestres en una foto o escribas en una historia. En la nube (Supabase, EE. UU.).</li>'+
+  '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Si <b>entrenas junto con un amigo</b>: la rutina de esa sesión, qué series llevas, si estás descansando y si ya terminaste y, si tienes encendido mostrar pesos, el peso y las reps de cada serie; solo lo ve esa persona. Si creas un <b>reto</b> o aceptas entrar a uno: qué reto es, quién participa y, por semana, cuántos días entrenaste y cuántos te tocaban. Si pausas tu plan, tus días de esa semana bajan o quedan en cero, sin decir el motivo. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud, salvo lo que tú muestres en una foto o escribas en una historia. En la nube (Supabase, EE. UU.).</li>'+
   ctT('<li><b>Cuenta con respaldo (opcional)</b>: un usuario (inventado o al azar); una copia cifrada de tu plan, registros diarios, peso, medidas, composición corporal, metas, deportes con su recorrido, tomas, pausas y ajustes (incluye datos sensibles, sin fotos); la llave de esa copia, también cifrada; valores que sirven para comprobar tus formas de entrar (contraseña, llave de acceso de Face ID o huella'+ctX(', XN')+') sin conocerlas; la fecha y la versión del aviso que aceptaste; cuándo la usaste por última vez, qué equipos anónimos entraron y los intentos fallidos de entrar. Todo se cifra en tu equipo antes de subir. <b>Ni el responsable ni Supabase pueden abrir tu respaldo</b>: no tienen tu contraseña, tu llave de acceso'+ctX(' ni lo que se guarda en tu XD')+'. Lo que sí se puede ver en la nube es tu usuario, esas fechas, el tamaño de la copia y desde cuántos equipos entras. Tu cara y tu huella nunca salen de tu celular: la app no las recibe.'+ctX(' <b>Si entras con XN</b>, la app guarda en tu XD, en una carpeta propia, una llave al azar con la que entras. Va directo de tu equipo a tu nube: no pasa por el responsable ni por Supabase. Solo pedimos permiso para esa carpeta: la app no ve tus otros archivos y no recibimos tu correo, tu nombre ni tu foto.')+' En la nube (Supabase, EE. UU.).</li>')+
   '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app'+ctT(' ni para crear una cuenta')+'. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
   '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
-  '<li>Mostrarte tu avance dentro de la app.</li><li>Recordarte los medicamentos y suplementos que agregas.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido en un mapa.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, y decirte quién vio tus historias.</li>'+ctT('<li>Si creas una cuenta: guardar tu respaldo cifrado, para que recuperes tu avance al cambiar o perder tu celular y lo tengas igual en tus equipos, y proteger tu cuenta de quien intente entrar sin permiso.'+'</li>')+'</ol>'+
+  '<li>Mostrarte tu avance dentro de la app.</li><li>Recordarte los medicamentos y suplementos que agregas.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido en un mapa.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, decirte quién vio tus historias y llevar la cuenta de los retos en los que participas.</li>'+ctT('<li>Si creas una cuenta: guardar tu respaldo cifrado, para que recuperes tu avance al cambiar o perder tu celular y lo tengas igual en tus equipos, y proteger tu cuenta de quien intente entrar sin permiso.'+'</li>')+'</ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
-  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona.'+ctT(' Lo de Amigos no va cifrado como tu respaldo: quien administra la app podría verlo, y solo lo hace para atender un reporte, quitar algo que no cumpla los términos o cumplir la ley.')+' No se venden datos ni se dan a nadie para publicidad.</p><p>Para que la app funcione se usan estos proveedores. <b>Supabase</b> guarda datos por cuenta del responsable (es su encargado) y con un contrato de tratamiento de datos. <b>Los demás</b> reciben solo lo que dice cada punto y aplican su propia política de privacidad. GitHub hace falta para abrir la app; los otros, solo si usas su función: <b>al usarla aceptas que reciban esos datos</b>, y si no quieres, no la uses (punto 5).</p>'+
-  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio, tus me gusta y reacciones y las sesiones en que entrenas junto con un amigo.'+ctT(' Si creas una cuenta, también tu usuario y tu respaldo cifrado, que no puede leer.')+'</li>'+
+  '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona. En un reto, tu nombre, tu @usuario y tus días por semana los ven <b>todos los que participan, aunque no sean tus amigos</b>; antes de aceptar ves quiénes son, y puedes salir cuando quieras.'+ctT(' Lo de Amigos no va cifrado como tu respaldo: quien administra la app podría verlo, y solo lo hace para atender un reporte, quitar algo que no cumpla los términos o cumplir la ley.')+' No se venden datos ni se dan a nadie para publicidad.</p><p>Para que la app funcione se usan estos proveedores. <b>Supabase</b> guarda datos por cuenta del responsable (es su encargado) y con un contrato de tratamiento de datos. <b>Los demás</b> reciben solo lo que dice cada punto y aplican su propia política de privacidad. GitHub hace falta para abrir la app; los otros, solo si usas su función: <b>al usarla aceptas que reciban esos datos</b>, y si no quieres, no la uses (punto 5).</p>'+
+  '<ul><li><b>GitHub (EE. UU.)</b>: aloja la app; recibe tu IP al abrirla.</li><li><b>Supabase (EE. UU., región US-East-1)</b>: guarda el identificador anónimo, el conteo de revisiones y, si activas los avisos, tu suscripción y las horas de tus avisos y, si entras a Amigos, tu perfil, tus amigos, tus publicaciones con su foto, tus historias, quién las vio, tus me gusta y reacciones, las sesiones en que entrenas junto con un amigo y tus retos.'+ctT(' Si creas una cuenta, también tu usuario y tu respaldo cifrado, que no puede leer.')+'</li>'+
   '<li><b>Cloudflare Turnstile (EE. UU.)</b>: solo cuando se crea tu identificador anónimo (la primera vez que usas la revisión con IA, '+ctT('los avisos, Amigos o una cuenta en ese equipo','los avisos o Amigos en ese equipo')+'). Revisa que seas una persona y no un programa; para eso recibe tu IP y datos técnicos del navegador y del equipo. No recibe nada de tu plan ni de tu salud. Casi siempre no ves nada; a veces sale una casilla.</li>'+
   ctX('<li><b>XN (EE. UU.)</b>: solo si eliges entrar así. Sabe que usas la app y guarda en tu XD la llave con la que entras. <b>No recibe</b> nada de tu plan ni de tu salud.</li>')+
   '<li><b>Servicio de notificaciones de Apple o Google (EE. UU.)</b>: solo si activas los avisos. Recibe un mensaje cifrado con un código, sin el texto del aviso.</li>'+
@@ -8806,7 +8825,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla en la bienvenida (art. 8). Sin él no se arma tu plan. Puedes retirarlo gratis cuando quieras borrando tus datos o por correo (punto 8).</p>'+ctT('<p>Si creas una cuenta, se te pide <b>otro consentimiento expreso</b>, aparte, para guardar en la nube la copia de tus registros. Es opcional: si no lo das, la app funciona igual. Lo retiras borrando la cuenta.</p>')+''+
   '<p>Para la ubicación, el permiso lo das tú en tu celular la primera vez que tocas Empezar en el GPS. Puedes quitarlo cuando quieras en los ajustes del celular, y borrar una sesión con su recorrido quitándole la palomita en Hoy → Deportes.</p>'+
   '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste'+ctT(' y, si tienes cuenta, también en ella')+'. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
-  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li>'+ctT('<li>Cuenta y respaldo: hasta que borres tu cuenta o pasen 12 meses sin que la uses.'+ctX(' La llave que se guarda en tu XD es tuya: se queda hasta que la borres desde ahí.')+' Los intentos fallidos de entrar, unas 24 horas, y se limpian cada día.</li>')+'<li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias, y quién las vio, se borran a las 24 horas; las fotos de las publicaciones a los 30 días y las publicaciones a los 90. Las sesiones de entrenar juntos se borran a las 24 horas. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
+  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li>'+ctT('<li>Cuenta y respaldo: hasta que borres tu cuenta o pasen 12 meses sin que la uses.'+ctX(' La llave que se guarda en tu XD es tuya: se queda hasta que la borres desde ahí.')+' Los intentos fallidos de entrar, unas 24 horas, y se limpian cada día.</li>')+'<li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias, y quién las vio, se borran a las 24 horas; las fotos de las publicaciones a los 30 días y las publicaciones a los 90. Las sesiones de entrenar juntos se borran a las 24 horas. Los retos, 30 días después de terminar; si sales de uno, tu avance se borra en ese momento. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
   '<h3>8. Tus derechos ARCO y cómo borrar tus datos</h3><p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y a revocar tu consentimiento.</p>'+
   '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube'+ctT(', también tu cuenta')+' (cancelación y revocación).'+ctT(' Con «Borrar cuenta» quitas solo la cuenta y su respaldo.')+' En Amigos → Perfil → Editar perfil puedes salir de Amigos y borrar solo eso.</li>'+
   '<li><b>Por correo</b>: escribe a '+lgMail()+' con: tu nombre y un medio para responderte; qué derecho quieres ejercer y sobre qué datos; lo que nos ayude a encontrarlos (por ejemplo, tu @usuario de Amigos o si usaste la revisión con IA), y un documento que acredite que eres tú o que representas a esa persona. Solo se usa para responderte. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.'+ctT(' Si tienes cuenta, dinos tu usuario; nunca mandes tu contraseña. Podemos borrar tu respaldo, pero no leerlo ni corregirlo, porque está cifrado: eso se hace desde la app.')+'</li>'+
@@ -8834,7 +8853,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<li>Si usas el GPS en la calle, pon atención a tu alrededor y al tráfico: no veas la pantalla mientras corres o vas en bici. La distancia, el ritmo y la carga son aproximados.</li></ul>'+
   '<p><b>Aceptas los riesgos.</b> Sabes que hacer ejercicio con pesas y cambiar tu alimentación tienen riesgos, como lesiones musculares o articulares, mareo, baja de azúcar, malestar o, en casos raros, eventos del corazón. Decides hacerlo por tu cuenta y asumes esos riesgos, sin perder los derechos que la ley te da.</p>'+
   '<p><b>Visto bueno médico.</b> Si contestaste "sí" en el PAR-Q+ y marcaste que tu médico te dio el visto bueno, declaras que es verdad.</p>'+
-  '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas y tus historias los ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras, darle me gusta y copiar tu rutina a su app. Si entrenan juntos, esa persona ve tu avance de esa sesión. En tus historias ves quién las vio. Publica y sube a tus historias solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones, historias o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
+  '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas y tus historias los ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras, darle me gusta y copiar tu rutina a su app. Si entrenan juntos, esa persona ve tu avance de esa sesión. En un reto, todos los que participan ven tu nombre y tus días de entreno por semana. Los retos son por gusto, sin premios ni dinero: no entrenes enfermo, lesionado o de más por ganar. En tus historias ves quién las vio. Publica y sube a tus historias solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones, historias o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
   ctT('<p><b>Tu cuenta.</b> Es opcional, gratuita y personal. Tú cuidas tus formas de entrar y tu celular, y respondes por lo que se haga con ellos, salvo que la falla sea del servicio. Si pierdes todas tus formas de entrar, <b>nadie puede recuperar tu respaldo</b>, tampoco el responsable. Si crees que alguien más puede entrar, cambia la contraseña. El responsable puede cerrar cuentas que se usen para dañar el servicio o a otras personas, y se borran las que pasan 12 meses sin uso.</p><p><b>Recomendación importante: activa Face ID o huella.</b> Te recomendamos mucho hacerlo al crear tu cuenta. Es un toque, no tienes que recordar una contraseña y no te la pueden robar con una página falsa. No es obligatorio: puedes usar una contraseña y activarla después en Ajustes → Tus datos → Tu cuenta. La llave de Face ID o huella vive en tu iCloud o en tu cuenta de Google, y no pasa de una marca a otra: agrega otra forma de entrar para no quedarte fuera.'+ctX(' Si entras con XN, no borres los datos de la app en tu XD: sin ellos, esa forma deja de servir.')+'</p>')+
   '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar, pausarse o terminar en cualquier momento, y la revisión con IA tiene un límite diario. '+ctT('El respaldo de la cuenta es una ayuda, no una garantía: puede no estar disponible, atrasarse o perderse. ')+'Tus registros siguen en tu equipo aunque la nube falle; descarga tu respaldo en Ajustes de vez en cuando. Si el servicio va a terminar y es posible, se avisa antes en la app.</p>'+
   '<h3>8. Responsabilidad</h3><p>La app se ofrece gratis y "tal cual", sin garantía de resultados. Hasta donde la ley lo permita, el responsable no responde por lesiones, daños a la salud, resultados distintos a los esperados ni pérdida de datos que vengan del uso de la app, de respuestas falsas, de no consultar a un profesional'+ctT(', de perder tus formas de entrar a la cuenta, de compartirlas')+' o de fallas de los proveedores. Esto no quita la responsabilidad que la ley no permite excluir (por ejemplo, la de un daño hecho a propósito) ni los derechos que te dé la Ley Federal de Protección al Consumidor.</p>'+
@@ -12948,10 +12967,12 @@ function amgFotos(L){(L||AMG.posts.concat(AMG.pp)).forEach(function(p){if(!p.fot
       var im=el.querySelector("img");if(!im){var sp=el.querySelector("span.small");if(sp)sp.remove();im=document.createElement("img");im.alt="Foto del entreno de "+p.nombre;el.insertBefore(im,el.firstChild);}im.src=u;});});});}
 
 function amgTabs(){var n=AMG.amigos.filter(function(a){return a.estado==="recibida";}).length;
-  return '<div class="seg amgtabs" role="tablist">'+[["muro","Muro"],["perfil","Perfil"],["amigos","Amigos"+(n?' <i class="amgn">'+n+'</i>':'')]].map(function(t){
+  return '<div class="seg amgtabs" role="tablist">'+[["muro","Muro"]].concat(amgRt()?[["retos","Retos"+(rtInv()?' <i class="amgn">'+rtInv()+'</i>':'')]]:[]).concat([["perfil","Perfil"],["amigos","Amigos"+(n?' <i class="amgn">'+n+'</i>':'')]]).map(function(t){
     var on=AMG.tab===t[0]&&(t[0]!=="perfil"||!AMG.ver);
     return '<button type="button" role="tab" data-amgtab="'+t[0]+'" aria-selected="'+on+'" aria-pressed="'+on+'">'+t[1]+'</button>';}).join("")+'</div>';}
-function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li><li>Los entrenos que publiques: rutina, series y pesos</li><li>Tus fotos e historias, solo si las subes</li></ul></div>'+
+/* ¿la nube ya tiene los retos? (retos.js) Sin su SQL no se mencionan en ninguna pantalla */
+function amgRt(){return typeof RT!=="undefined"&&RT.on;}
+function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li><li>Los entrenos que publiques: rutina, series y pesos</li><li>Tus fotos e historias, solo si las subes</li>'+(amgRt()?'<li>En un reto: cuántos días entrenas de los que te tocan cada semana</li>':'')+'</ul></div>'+
   '<div><b>Nunca se publica</b><ul><li>Peso corporal, medidas y Tanita</li><li>Comidas y dieta</li><li>Horario y clases</li><li>Notas de salud o lesiones</li></ul></div></div>';}
 function amgPerfForm(y){var c=AMG.col==null?(y?y.color:0):+AMG.col;y=y||{};
   return '<label class="amgf"><span>Tu nombre (puede ser un apodo)</span><input id="amgnm" type="text" maxlength="30" autocomplete="nickname" value="'+esc(y.nombre||"")+'"></label>'+
@@ -12983,7 +13004,7 @@ function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){retu
     '<p class="small muted">Tu usuario es <b>@'+esc(y.alias)+'</b>. <button type="button" class="lnk" data-amg="compartir">Pásaselo a tus amigos</button></p></div>';
   if(rec.length)h+='<h4 class="amgh">Solicitudes ('+rec.length+')</h4><ul class="card amgl">'+rec.map(function(a){return fila(a,'<button type="button" class="btn pri sm" data-amgsi="'+a.id+'">Aceptar</button><button type="button" class="btn ghost sm" data-amgno="'+a.id+'">No</button>');}).join("")+'</ul>';
   h+='<h4 class="amgh">Amigos ('+ok.length+')</h4>'+(ok.length?'<ul class="card amgl">'+ok.map(function(a){var c=AMG.conf==="q"+a.id;
-    return fila(a,c?'<button type="button" class="btn ghost sm amgwarn" data-amgq="'+a.id+'">Sí, quitar</button>':'<button type="button" class="btn ghost sm" data-amgqq="'+a.id+'">Quitar</button>',true);}).join("")+'</ul><p class="small muted">Si quitas a alguien, deja de ver tus entrenos y tus historias, y tú los suyos. No le llega aviso.</p>':'<p class="small muted">Todavía no tienes amigos aquí.</p>');
+    return fila(a,c?'<button type="button" class="btn ghost sm amgwarn" data-amgq="'+a.id+'">Sí, quitar</button>':'<button type="button" class="btn ghost sm" data-amgqq="'+a.id+'">Quitar</button>',true);}).join("")+'</ul><p class="small muted">Si quitas a alguien, deja de ver tus entrenos y tus historias, y tú los suyos. '+(amgRt()?'También sales de los retos que comparten. ':'')+'No le llega aviso.</p>':'<p class="small muted">Todavía no tienes amigos aquí.</p>');
   if(env.length)h+='<h4 class="amgh">Enviadas</h4><ul class="card amgl">'+env.map(function(a){return fila(a,'<button type="button" class="btn ghost sm" data-amgq="'+a.id+'">Cancelar</button>');}).join("")+'</ul>';
   return h;}
 function amgAjHTML(){var c=amgCfg();
@@ -12991,7 +13012,7 @@ function amgAjHTML(){var c=amgCfg();
   return '<div class="card amgedit"><h4 class="amgh">Editar perfil</h4>'+amgPerfForm(AMG.yo)+'<button type="button" class="btn ghost" data-amg="alta">Guardar perfil</button></div>'+
     '<div class="card amgedit"><h4 class="amgh">Qué publicas</h4><p class="small muted">Solo tus amigos lo ven. La foto te la pregunto cada vez que publicas.</p><div class="avcats">'+
     sw("p","Mostrar pesos y reps","Apagado: solo ejercicios y reps",c.p)+sw("r","Mostrar récords nuevos","Por ejemplo, press de banca 155 lb × 6",c.r)+sw("m","Mostrar minutos de la sesión","Lo que marcó el cronómetro",c.m)+'</div>'+amgPrivHTML()+'</div>'+
-    (AMG.conf==="salir"?'<button type="button" class="btn amgwarn amgsal" data-amg="salir">Sí, salir y borrar todo lo mío</button><p class="small muted">Se borran tu perfil, tus amigos, tus publicaciones con sus fotos, tus historias y tus reacciones. No se puede deshacer.</p>':
+    (AMG.conf==="salir"?'<button type="button" class="btn amgwarn amgsal" data-amg="salir">Sí, salir y borrar todo lo mío</button><p class="small muted">Se borran tu perfil, tus amigos, tus publicaciones con sus fotos, tus historias'+(amgRt()?', tus reacciones y tus retos':' y tus reacciones')+'. No se puede deshacer.</p>':
       '<button type="button" class="btn ghost amgwarn amgsal" data-amg="salirq">Salir de Amigos y borrar lo mío</button>');}
 function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nombre:y.nombre,color:y.color,yo:true,posts:AMG.pp.length,amigos:AMG.amigos.filter(function(a){return a.estado==="ok";}).length});
   if(!F)return AMG.busy==="perfil"?'<p class="small muted">Cargando…</p>':'<p class="small muted">No puedes ver este perfil.</p>';
@@ -13015,10 +13036,10 @@ function amgPinta(){var el=$("v-amigos");if(!el)return;
   else if(!AMG.ok)h+=AMG.err?'<p class="small amgmsg">'+esc(AMG.err)+'</p><button type="button" class="btn ghost" data-amg="otra">Intentar otra vez</button>':'<p class="small muted">Cargando…</p>';
   else if(!AMG.yo)h+=amgAltaHTML();
   else{h+=amgTabs()+(AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'');
-    h+=AMG.tab==="amigos"?amgAmigosHTML():AMG.tab==="perfil"?amgPerfilHTML():amgMuroHTML();}
+    h+=AMG.tab==="amigos"?amgAmigosHTML():AMG.tab==="perfil"?amgPerfilHTML():AMG.tab==="retos"&&RT.on?rtHTML():amgMuroHTML();}
   el.innerHTML=h+'</div>';
   if(AMG.yo)amgFotos();amgDot();}
-function amgDot(){var d=$("amgdot");if(!d)return;var n=AMG.ok?AMG.amigos.filter(function(a){return a.estado==="recibida";}).length:amgPend(),hn=AMG.hist.some(function(g){return !g.mio&&g.items.some(function(x){return !x.visto;});});d.hidden=!(n||hn);}
+function amgDot(){var d=$("amgdot");if(!d)return;var n=AMG.ok?AMG.amigos.filter(function(a){return a.estado==="recibida";}).length:amgPend(),hn=AMG.hist.some(function(g){return !g.mio&&g.items.some(function(x){return !x.visto;});});d.hidden=!(n||hn||(typeof rtInv==="function"&&rtInv()));}
 function amgEnVista(){return typeof view!=="undefined"&&view==="amigos";}
 function renderAmigos(){amgPinta();if(amgOn()&&Date.now()-AMG.t0>15000)amgCarga();}
 
@@ -13027,7 +13048,7 @@ function amgCarga(){var n=++AMG.carga;AMG.err="";AMG.t0=Date.now();
   return amgRpc("amg_yo",{}).then(function(y){if(n!==AMG.carga)return;
     AMG.yo=y&&typeof y.alias==="string"?{alias:amgTxt(y.alias,20),nombre:amgTxt(y.nombre,30),color:Math.max(0,Math.min(7,parseInt(y.color,10)||0)),pend:+y.pend||0}:null;
     amgLSet("yo",AMG.yo);AMG.ok=true;if(!AMG.yo)return;
-    return Promise.all([amgRpc("amg_muro",{p_antes:null,p_n:10}),amgRpc("amg_lista",{}),amgRpc("amg_h_lista",{}).catch(function(){return [];})]).then(function(r){if(n!==AMG.carga)return;
+    return Promise.all([amgRpc("amg_muro",{p_antes:null,p_n:10}),amgRpc("amg_lista",{}),amgRpc("amg_h_lista",{}).catch(function(){return [];}),typeof rtCarga==="function"?rtCarga():null]).then(function(r){if(n!==AMG.carga)return;
       AMG.posts=(Array.isArray(r[0])?r[0]:[]).map(amgSanP).filter(Boolean);AMG.fin=AMG.posts.length<10;
       AMG.amigos=(Array.isArray(r[1])?r[1]:[]).map(amgSanA).filter(Boolean);
       AMG.hist=(Array.isArray(r[2])?r[2]:[]).map(amgSanH).filter(Boolean);
@@ -13209,7 +13230,7 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if(a==="pmas"){var lp=AMG.pp[AMG.pp.length-1],al=AMG.ver||(AMG.yo&&AMG.yo.alias);if(!lp||!al)return;
       amgRpc("amg_de_usuario",{p_alias:al,p_antes:lp.t,p_n:18}).then(function(r){var L=(Array.isArray(r)?r:[]).map(amgSanP).filter(Boolean);AMG.pp=AMG.pp.concat(L);AMG.pfin=L.length<18;amgPinta();},function(e){AMG.err=amgErr(e);amgPinta();});return;}
     if(a==="salirq"){AMG.conf="salir";amgPinta();return;}
-    if(a==="salir"){amgHaz(amgRpc("amg_salir",{}),"Saliste de Amigos").then(function(){AMG.yo=null;AMG.posts=[];AMG.amigos=[];AMG.hist=[];AMG.pp=[];AMG.fi=null;AMG.conf="";AMG.tab="muro";AMG.edit=false;amgLSet("yo",null);amgLSet("pub",null);amgPinta();},function(){});return;}});
+    if(a==="salir"){amgHaz(amgRpc("amg_salir",{}),"Saliste de Amigos").then(function(){AMG.yo=null;AMG.posts=[];AMG.amigos=[];AMG.hist=[];AMG.pp=[];AMG.fi=null;AMG.conf="";if(typeof RT!=="undefined")RT.L=[];AMG.tab="muro";AMG.edit=false;amgLSet("yo",null);amgLSet("pub",null);amgPinta();},function(){});return;}});
   document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.amghf||!AMG.hn)return;var f=t.files&&t.files[0];if(!f)return;
     if(f.size>40*1048576){AMG.hn.err="Esa foto es demasiado grande";amgHPinta();return;}
     ftShrink(f).then(amgHUsa,function(){AMG.hn.err="No pude leer esa foto. Prueba con otra (JPG o PNG)";amgHPinta();});});
@@ -13743,6 +13764,130 @@ function jtPintaTodo(){if(typeof view==="undefined")return;if(view==="hoy")jtHoy
   setInterval(function(){if(!jtActiva()&&typeof view!=="undefined"&&(view==="hoy"||view==="entreno")&&!document.hidden)jtCheck(false);},15000);
 })();
 if(typeof module!=="undefined")module.exports={jtSanE:jtSanE,jtSanR:jtSanR,jtSanS:jtSanS};
+
+/* ===== Retos con amigos.
+   23 dic 2026 (Marcos eligió "Retos con amigos": compartir constancia, sin costo, por etapas). Etapa 1.
+   - Amigos → pestaña Retos: invitaciones, retos en curso, terminados y "Nuevo reto" (hoja #lb): 1 a 5 amigos, en equipo o
+     competencia, 2, 4 o 6 semanas, desde esta semana o el lunes que sigue.
+   - Qué se cuenta: los días que entrenaste de los que TE tocaban esa semana (rtSem: los mismos números que "Semanas ganadas":
+     dcount + wkGoal, o ngSemana sin gym). Cada quien contra su propia meta, así un principiante y alguien de 6 días compiten
+     parejo. Los días de más no suman: descansar es parte del plan. Con pausa, la meta baja o queda en 0 y esa semana no cuenta.
+   - Sin castigos ni regaños: nadie pierde puntos y no se avisa a nadie de tus faltas.
+   - Qué sube (rtAv): por semana, [días que entrenaste, días que te tocaban]. Nada de pesos, medidas, comida, horario, salud ni
+     el motivo de una pausa.
+   - Nube: supabase/sql/retos.sql (tablas cerradas; funciones amg_r_*). Si ese SQL no está puesto, RT.on queda en false y la
+     pestaña no sale: el resto de Amigos sigue igual.
+   - Evidencia (rtPorque): Harkin 2016 y Patel 2019 (STEP UP). Lo que llega se limpia con rtSan. Prueba: tests/retos.test.js ===== */
+var RT={on:false,L:[],n:null,busy:"",conf:"",err:"",chk:0,mal:{}};
+var RT_E={amigo:"Solo puedes invitar a amigos que ya aceptaste.",retos:"Puedes tener hasta 3 retos a la vez. Sal de uno o espera a que termine.",reto:"No se pudo guardar el reto. Revisa los datos e intenta otra vez.",yano:"Ese reto ya no está."};
+if(typeof AMG_E!=="undefined")Object.keys(RT_E).forEach(function(k){AMG_E[k]=RT_E[k];});
+var RT_T={eq:"En equipo",co:"Competencia"};
+/* ---------- limpiar lo que llega ---------- */
+function rtTxt(v,n){return typeof v==="string"?v.replace(/[\u0000-\u001f<>]/g,"").slice(0,n):"";}
+function rtSanAv(a){return Array.isArray(a)?a.slice(0,6).map(function(x){var g=Array.isArray(x)&&x[0]===Math.floor(x[0])&&x[1]===Math.floor(x[1])&&x[0]>=0&&x[1]>=x[0]&&x[1]<=7;return g?[x[0],x[1]]:[0,0];}):[];}
+function rtSan(r){if(!r||typeof r!=="object"||!(+r.id>0)||[2,4,6].indexOf(r.sem)<0||!/^\d{4}-\d{2}-\d{2}$/.test(r.ini)||!Array.isArray(r.gente))return null;
+  var G=r.gente.slice(0,6).map(function(p){return p&&typeof p==="object"?{alias:rtTxt(p.alias,20),nombre:rtTxt(p.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(p.color,10)||0)),
+    yo:p.yo===true,ok:p.ok===true,av:rtSanAv(p.av)}:null;}).filter(Boolean);
+  return G.some(function(p){return p.yo;})?{id:+r.id,tipo:r.tipo==="co"?"co":"eq",sem:r.sem,ini:r.ini,ok:r.ok===true,de:rtTxt(r.de,30),gente:G}:null;}
+/* ---------- cuentas ---------- */
+function rtSuma(av){return av.reduce(function(a,x){return [a[0]+x[0],a[1]+x[1]];},[0,0]);}
+function rtPc(av){var s=rtSuma(av);return s[1]?s[0]/s[1]:null;}
+/* lugares por % de su propia meta; los empates comparten lugar; sin días planeados todavía = sin lugar */
+function rtLugares(G){var P=G.filter(function(p){return p.ok;}).map(function(p){return {p:p,v:rtPc(p.av)};});
+  P.sort(function(a,b){return (b.v==null?-1:b.v)-(a.v==null?-1:a.v);});
+  var hay=P.some(function(x){return x.v>0;});   /* mientras todos van en 0 no hay lugares */
+  P.forEach(function(x){x.l=x.v==null||!hay?0:1+P.filter(function(y){return y.v!=null&&y.v>x.v+1e-9;}).length;});return P;}
+function rtFase(r,hoy){var d=Math.round((Date.UTC.apply(null,rtYmd(hoy))-Date.UTC.apply(null,rtYmd(r.ini)))/864e5),n=Math.floor(d/7);
+  return d<0?{k:"pre",d:-d}:d>=r.sem*7?{k:"fin"}:{k:"on",i:n,d:r.sem*7-d};}
+function rtYmd(s){var p=s.split("-");return [+p[0],+p[1]-1,+p[2]];}
+/* ---------- mi avance ---------- */
+function rtSem(mon){var goal,g;if(ddiff(addD(mon,6),START)<0)return [0,0];
+  if(NOGYM){var w=ngSemana(mon);g=w.g;goal=w.goal;}else if(NORUT)return [0,0];
+  else{var sun=addD(mon,6);g=dcount(mon,ddiff(sun,TODAY)>0?TODAY:sun).g;goal=wkGoal(mon).goal;}
+  goal=Math.max(0,Math.min(7,Math.round(goal)||0));return [Math.max(0,Math.min(goal,g||0)),goal];}
+function rtAv(r){var o=[],m=fromIso(r.ini);for(var i=0;i<r.sem&&ddiff(m,TODAY)<=0;i++,m=addD(m,7))o.push(rtSem(m));return o;}
+function rtYo(r){return r.gente.filter(function(p){return p.yo;})[0];}
+function rtToma(j){RT.L=(Array.isArray(j)?j:[]).map(rtSan).filter(Boolean);RT.on=true;RT.chk=Date.now();}
+function rtInv(){return RT.L.filter(function(r){return !r.ok;}).length;}
+function rtCarga(){return amgRpc("amg_r_mios",{}).then(function(j){rtToma(j);return rtSube();},function(){RT.chk=Date.now();}).then(rtPinta);}
+/* sube mi avance solo si cambió; 7 días después de terminar ya no */
+function rtSube(){if(RT.busy)return Promise.resolve();var hoy=iso(TODAY),p=Promise.resolve();
+  RT.L.forEach(function(r){if(!r.ok||rtFase(r,hoy).k==="pre"||ddiff(TODAY,addD(fromIso(r.ini),r.sem*7+7))>0)return;
+    var av=rtAv(r),s=JSON.stringify(av);if(s===JSON.stringify(rtYo(r).av)||RT.mal[r.id]===s)return;
+    p=p.then(function(){return amgRpc("amg_r_avance",{p_id:r.id,p_av:av}).then(rtToma,function(e){if(e&&e.message==="reto")RT.mal[r.id]=s;});});});
+  return p;}
+function rtPinta(){if(typeof amgEnVista==="function"&&amgEnVista()&&AMG.tab==="retos"&&AMG.yo)amgPinta();else if(typeof amgDot==="function")amgDot();}
+/* ---------- pintar ---------- */
+function rtFecha(s,n){var d=addD(fromIso(s),n||0);return d.getDate()+" "+MES3[d.getMonth()];}
+function rtNoms(L){L=L.map(function(p){return esc(p.nombre);});return L.length<2?L.join(""):L.slice(0,-1).join(", ")+" y "+L[L.length-1];}
+function rtBarras(r,p,F){var h="";for(var i=0;i<r.sem;i++){var a=p.av[i],st=!a?"":!a[1]?" des":a[0]>=a[1]?" ok":"",pc=a&&a[1]?a[0]/a[1]*100:0;
+    h+='<i class="'+(F.k==="on"&&F.i===i?'cur':'')+st+'"><b style="width:'+pc.toFixed(0)+'%"></b></i>';}
+  return '<span class="rtb" aria-hidden="true">'+h+'</span>';}
+function rtFila(r,p,F,l){var s=rtSuma(p.av),a=F.k==="on"?p.av[F.i]:null,ganadas=p.av.filter(function(x){return x[1]&&x[0]>=x[1];}).length,
+    tx=!p.ok?'Todavía no contesta':F.k==="pre"?'Listo para empezar':F.k==="fin"?ganadas+(ganadas===1?' semana completa':' semanas completas')+' de '+r.sem:!a?'Sin datos de esta semana todavía':!a[1]?'Sin entrenos planeados esta semana':a[0]>=a[1]?'Esta semana: completa':'Esta semana: '+a[0]+' de '+a[1];
+  return '<li class="rtf'+(p.yo?' yo':'')+(p.ok?'':' pend')+'">'+(l?'<span class="rtl" aria-label="Lugar '+l+'">'+l+'</span>':'')+amgAv(p.nombre,p.color)+
+    '<div>'+(p.yo?'<b>Tú':'<b translate="no">'+esc(p.nombre))+'</b><small>'+tx+'</small>'+(p.ok&&F.k!=="pre"?rtBarras(r,p,F):'')+'</div>'+
+    (p.ok&&F.k!=="pre"&&s[1]?'<em>'+(r.tipo==="co"?Math.round(s[0]/s[1]*100)+'<small> %</small>':s[0]+'<small> de '+s[1]+'</small>')+'</em>':'')+'</li>';}
+function rtCard(r){var F=rtFase(r,iso(TODAY)),co=r.tipo==="co",ok=r.gente.filter(function(p){return p.ok;}),pend=r.gente.filter(function(p){return !p.ok;}),P=rtLugares(r.gente),h='<article class="card rt">';
+  h+='<header><h3>'+RT_T[r.tipo]+', '+r.sem+' semanas</h3><small>'+(F.k==="pre"?'Empieza el lunes '+rtFecha(r.ini):F.k==="fin"?'Terminó el '+rtFecha(r.ini,r.sem*7-1):'Semana '+(F.i+1)+' de '+r.sem+' · termina el '+rtFecha(r.ini,r.sem*7-1))+'</small></header>';
+  if(F.k!=="pre"&&ok.length>1){
+    if(co){if(F.k==="fin"){var g=P.filter(function(x){return x.l===1;}).map(function(x){return x.p;});if(g.length)h+='<p class="rtw">'+cmI("trofeo")+'<b>'+(g.length>1?'Empate en primer lugar: '+rtNoms(g.map(function(p){return p.yo?{nombre:"tú"}:p;})):g[0].yo?'Ganaste el reto':'Ganó <span translate="no">'+esc(g[0].nombre)+'</span>')+'</b></p>';}}
+    else{var t=ok.reduce(function(a,p){var s=rtSuma(p.av);return [a[0]+s[0],a[1]+s[1]];},[0,0]);
+      if(t[1])h+='<div class="rteq"><b>'+t[0]+'<small> de '+t[1]+' entrenos '+(F.k==="fin"?'entre todos':'hasta esta semana')+'</small></b><span class="rtt" aria-hidden="true"><i style="width:'+(t[0]/t[1]*100).toFixed(0)+'%"></i></span></div>';}}
+  h+='<ul class="rtg">'+(co&&F.k!=="pre"?P.map(function(x){return rtFila(r,x.p,F,x.l);}):ok.map(function(p){return rtFila(r,p,F,0);})).join("")+(F.k==="fin"?'':pend.map(function(p){return rtFila(r,p,F,0);}).join(""))+'</ul>';
+  h+=RT.conf==="s"+r.id?'<div class="gbtns"><button type="button" class="btn ghost sm amgwarn" data-rtsal="'+r.id+'">'+(F.k==="fin"?'Sí, quitar':'Sí, salir')+'</button><button type="button" class="btn ghost sm" data-rt="noconf">Cancelar</button></div><p class="small muted">Se borra tu avance de este reto. Los demás siguen.</p>':
+    '<button type="button" class="lnk rtsal" data-rtq="'+r.id+'">'+(F.k==="fin"?'Quitar de mi lista':'Salir del reto')+'</button>';
+  return h+'</article>';}
+function rtInvCard(r){var F=rtFase(r,iso(TODAY)),otros=r.gente.filter(function(p){return !p.yo;});
+  return '<article class="card rt rtin"><header><h3>'+(r.de?esc(r.de)+' te invita a un reto':'Te invitaron a un reto')+'</h3><small>'+RT_T[r.tipo]+' · '+r.sem+' semanas · '+(F.k==="pre"?'empieza':'empezó')+' el lunes '+rtFecha(r.ini)+'</small></header>'+
+    '<p class="small">Participan '+rtNoms(otros)+'. '+(r.tipo==="co"?'Gana quien cumpla más de su propia meta.':'Suman los entrenos de todos.')+'</p>'+
+    '<p class="small muted">Si aceptas, todos los del reto ven tu nombre y cuántos días entrenas de los que te tocan cada semana, aunque no sean tus amigos.</p>'+
+    '<div class="gbtns"><button type="button" class="btn pri" data-rtsi="'+r.id+'"'+(RT.busy?' disabled':'')+'>Aceptar</button><button type="button" class="btn ghost" data-rtno="'+r.id+'"'+(RT.busy?' disabled':'')+'>No, gracias</button></div></article>';}
+function rtPorque(){return more("rtpq","¿Cómo se cuenta y por qué?",'<p class="small muted">Cuenta cada día que marcas al menos la mitad de tu entreno, contra los días que te tocan esa semana. Si usas el modo Ocupada o Supervivencia, tu meta de esa semana baja. Si pausas tu plan, esos días no cuentan, y tus amigos no ven el motivo. Los días de más no suman, porque descansar es parte del plan.</p>'+
+  '<p class="small muted">Registrar el avance ayuda a cumplir metas, y el efecto fue mayor cuando se compartía con otros: 138 estudios con 19 951 personas (<a href="https://eprints.whiterose.ac.uk/id/eprint/87431/" target="_blank" rel="noopener noreferrer">Harkin y cols., 2016</a>).</p>'+
+  '<p class="small muted">En un estudio de 24 semanas con 602 adultos con sobrepeso, los grupos de 3 caminaron más que quienes solo llevaban su conteo: 920 pasos más al día compitiendo y 637 en equipo. A las 12 semanas de terminar, solo la ventaja de competir seguía clara entre esos dos (<a href="https://pubmed.ncbi.nlm.nih.gov/31498375/" target="_blank" rel="noopener noreferrer">Patel y cols., 2019</a>). Midió pasos, no gym, así que aquí es una idea razonable, no una garantía.</p>');}
+function rtHTML(){var hoy=iso(TODAY),I=RT.L.filter(function(r){return !r.ok;}),A=RT.L.filter(function(r){return r.ok&&rtFase(r,hoy).k!=="fin";}),Z=RT.L.filter(function(r){return r.ok&&rtFase(r,hoy).k==="fin";}),am=AMG.amigos.some(function(a){return a.estado==="ok";});
+  var h=I.map(rtInvCard).join("")+A.map(rtCard).join("");
+  if(!I.length&&!A.length)h+='<div class="card amgvac"><b>Reta a tus amigos a no faltar</b><p class="small muted">Cada quien va contra su propia meta de días, así que no importa quién levanta más. '+(am?'':'Primero agrega a un amigo en la pestaña Amigos.')+'</p></div>';
+  h+=am?(A.length<3?'<button type="button" class="btn '+(A.length||I.length?'ghost':'pri')+'" data-rt="nuevo">Nuevo reto</button>':''):'<button type="button" class="btn pri" data-amgtab="amigos">Agregar amigos</button>';
+  h+=rtPorque();
+  if(Z.length)h+='<h4 class="amgh">Terminados</h4>'+Z.map(rtCard).join("")+'<p class="small muted">Se borran 30 días después de terminar.</p>';
+  return h;}
+/* ---------- nuevo reto ---------- */
+function rtNuevo(){RT.n={q:{},tipo:"eq",sem:4,ini:((TODAY.getDay()+6)%7)<2?0:1};RT.err="";lbFrom=document.activeElement;AMG.lbp=null;rtNPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
+function rtNPinta(){var N=RT.n;if(!N)return;var L=AMG.amigos.filter(function(a){return a.estado==="ok";}),n=Object.keys(N.q).length,m0=mondayOf(TODAY);
+  function seg(k,O,lab){return '<div class="amgf"><span>'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+O.map(function(o){return '<button type="button" data-rto="'+k+':'+o[0]+'" aria-pressed="'+(String(N[k])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</div></div>';}
+  $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Nuevo reto</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg rtn">'+
+    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color)+'<span translate="no"><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
+    seg("tipo",[["eq","En equipo"],["co","Competencia"]],"Tipo de reto")+'<p class="small muted">'+(N.tipo==="eq"?'Suman los entrenos de todos. No hay lugares.':'Gana quien cumpla más de su propia meta de días.')+'</p>'+
+    seg("sem",[[2,"2 semanas"],[4,"4 semanas"],[6,"6 semanas"]],"Duración")+
+    seg("ini",[[0,"Esta semana"],[1,"Lunes "+rtFecha(iso(m0),7)]],"Empieza")+(N.ini===0?'<p class="small muted">Cuenta lo que ya entrenaste desde el lunes '+rtFecha(iso(m0))+'.</p>':'')+
+    (RT.err?'<p class="small amgmsg" role="alert">'+esc(RT.err)+'</p>':'')+
+    '<div class="gbtns"><button type="button" class="btn pri" data-rt="crear"'+(!n||RT.busy?' disabled':'')+'>'+(RT.busy==="crear"?'Creando…':'Crear e invitar')+'</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>'+
+    '<p class="small muted">Todos los del reto ven tu nombre y cuántos días entrenas de los que te tocan cada semana. Tus pesos, medidas y comidas no.</p></div>';}
+function rtCrear(){var N=RT.n;if(!N||RT.busy)return;var ids=Object.keys(N.q);if(!ids.length)return;RT.busy="crear";RT.err="";rtNPinta();
+  amgRpc("amg_r_crear",{p_tipo:N.tipo,p_sem:N.sem,p_ini:iso(addD(mondayOf(TODAY),N.ini*7)),p_otros:ids}).then(function(j){RT.busy="";RT.n=null;rtToma(j);closeLB();toast("Reto creado. Tus amigos ven la invitación en Amigos › Retos.");if(typeof sfx==="function")sfx("logro");return rtSube().then(rtPinta);},
+    function(e){RT.busy="";RT.err=amgErr(e);if(!$("lb").hidden)rtNPinta();});}
+function rtHaz(fn,b,msg){if(RT.busy)return;RT.busy=fn;RT.conf="";AMG.err="";amgPinta();
+  amgRpc(fn,b).then(function(j){RT.busy="";rtToma(j);if(msg)toast(msg);return rtSube();},function(e){RT.busy="";AMG.err=amgErr(e);}).then(rtPinta);}
+/* ---------- eventos ---------- */
+(function(){if(typeof document==="undefined")return;
+  document.addEventListener("click",function(e){var t=e.target,b;if(!t.closest)return;
+    if((b=t.closest("[data-rtp]"))){if(!RT.n||RT.busy)return;var id=b.dataset.rtp;if(RT.n.q[id])delete RT.n.q[id];else RT.n.q[id]=1;rtNPinta();var q=$("lbbox").querySelector('[data-rtp="'+id+'"]');if(q)q.focus();return;}
+    if((b=t.closest("[data-rto]"))){if(!RT.n||RT.busy)return;var o=b.dataset.rto.split(":");RT.n[o[0]]=o[0]==="tipo"?o[1]:+o[1];rtNPinta();var q2=$("lbbox").querySelector('[data-rto="'+b.dataset.rto+'"]');if(q2)q2.focus();return;}
+    if((b=t.closest("[data-rtsi]"))){rtHaz("amg_r_responder",{p_id:+b.dataset.rtsi,p_si:true},"Ya estás en el reto");return;}
+    if((b=t.closest("[data-rtno]"))){rtHaz("amg_r_responder",{p_id:+b.dataset.rtno,p_si:false},"");return;}
+    if((b=t.closest("[data-rtq]"))){RT.conf="s"+b.dataset.rtq;amgPinta();return;}
+    if((b=t.closest("[data-rtsal]"))){rtHaz("amg_r_salir",{p_id:+b.dataset.rtsal},"Listo");return;}
+    b=t.closest("[data-rt]");if(!b)return;
+    if(b.dataset.rt==="nuevo")rtNuevo();else if(b.dataset.rt==="crear")rtCrear();else if(b.dataset.rt==="noconf"){RT.conf="";amgPinta();}});
+  function vivo(){return typeof amgOn==="function"&&amgOn()&&!!amgYoLocal()&&!document.hidden;}
+  /* al abrir (y al volver, máx. cada 5 min) revisa invitaciones; cada minuto sube mi avance si cambió */
+  setTimeout(function(){if(vivo()&&!RT.chk)rtCarga();},4000);
+  document.addEventListener("visibilitychange",function(){if(vivo()&&Date.now()-RT.chk>300000)rtCarga();});
+  setInterval(function(){if(vivo()&&RT.on&&RT.L.some(function(r){return r.ok;}))rtSube().then(rtPinta);},60000);
+})();
+if(typeof module!=="undefined")module.exports={rtSan:rtSan,rtSanAv:rtSanAv,rtLugares:rtLugares,rtFase:rtFase,rtSuma:rtSuma};
 
 /* ===== efectos: animaciones y sonidos sutiles (18 dic 2026, pedido de Marcos) =====
    Sonidos hechos con Web Audio en el momento (sin archivos de audio, sin librerías).

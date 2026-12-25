@@ -71,6 +71,6 @@ await ok("Google y Microsoft: solo salen en los textos si están prendidos, y di
 await ok("apagada no se ofrece ni se sincroniza nada; no se prende sin subir LEGAL_V (hay que volver a pedir aceptar)",()=>{
   Object.assign(cx,{PWA:true,ghOn:()=>false,niaToken(){},PF:{BV:{}}});cx.window=cx;cx.CTA_ON=false;
   assert(!cx.ctPuede()&&!cx.ctOn()&&cx.ctHTML()===""&&cx.ctIntroHTML()===""&&cx.ctAmgHTML()==="");cx.CTA_ON=true;assert(cx.ctPuede());
-  const L=require("../src/legal.js");assert(!L.CTA_ON&&!L.CTA_EXT.length||L.LEGAL_V>"2026-12-24b","sube LEGAL_V y LEGAL_F al prender la cuenta");});
+  const L=require("../src/legal.js");assert(!L.CTA_ON&&!L.CTA_EXT.length||L.LEGAL_V>"2026-12-24c","sube LEGAL_V y LEGAL_F al prender la cuenta");});
 console.log("\n"+n+" pruebas, 0 fallas");
 })().catch(e=>{console.error(e);process.exit(1);});
