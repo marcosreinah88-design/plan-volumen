@@ -39,6 +39,8 @@ function lgMotor(id,dic){
     if(a.some(function(t,i){return nh(t)!==nh(b[i]);}))return;
     a.forEach(function(t,i){var c=lgParte(lgParte(lgLimpia(t))[1].replace(/\.$/,""))[1],v=lgParte(lgParte(b[i])[1].replace(/\.$/,""))[1];if(c.length<3||!v)return;
       if(nh(t)){if(!LK[c]&&c.replace(/[^A-Za-zÁÉÍÓÚÑáéíóúñ]/g,"").length>8){LK[c]=1;L.push([c,v]);}}else if(!(c in X)&&!(c+"." in X))X[c]=v;});});
+  /* "… (cancelación)." a media frase llega sin el ").": también se sabe así */
+  Object.keys(X).forEach(function(k){var c=k.slice(0,-2);if(/\)\.$/.test(k)&&/\)\.$/.test(X[k])&&!(c in X))X[c]=X[k].slice(0,-2);});
   /* "Elote (granos)" también se escribe "elote" */
   Object.keys(X).forEach(function(k){var i=k.indexOf(" ("),b=i>2?k.slice(0,i):"",j=b?X[k].indexOf(" ("):0;if(b&&k.length<70&&j>0&&!(b in X))X[b]=X[k].slice(0,j);});
   var XM=Object.create(null);Object.keys(X).forEach(function(k){if(k.length<70)XM[k.toLowerCase()]=X[k];});
@@ -76,7 +78,10 @@ function lgMotor(id,dic){
     .replace(/(^|[^\d.,\w\/-])(\d+)\.(\d{1,2})(?![\d.\w])/g,"$1$2,$3");}
   var SEP=[/( · )/,/(\. )/,/( › )/,/(; |: )/,/( \+ )/,/( \| )/,/(, )/,/( \()/,/( [\/–—] )/];
   /* null = no se pudo */
-  function centro(c,h){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(c))return c;
+  /* M recuerda cada pedazo durante una traducción: sin esto, un texto largo sin traducir se probaba miles de veces y congelaba la app */
+  var M=new Map();
+  function centro(c,h){var k=h+c,v=M.get(k);if(v===undefined){v=busca(c,h);M.set(k,v);}return v;}
+  function busca(c,h){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(c))return c;
     if(LG_UN.test(c))return c;
     var v=fechas(c);if(v!=null)return v;v=exacto(c);if(v!=null)return v;if(h>6)return null;
     /* el título que sigue ya puede estar traducido (se leyó de la pantalla) */
@@ -91,8 +96,8 @@ function lgMotor(id,dic){
     if(/[^.]\.$/.test(c)&&(v=lgT(c.slice(0,-1),h+1,true))!=null)return v+".";
     if((v=/^([\d.,:×x%\/–\-½¼¾⅓⅔≈<>+ ]+)(\s*)(\D[^]*)$/.exec(c))&&v[1]){var r=lgT(v[3],h+1,true);if(r!=null)return v[1]+v[2]+r;}
     /* por partes. Un texto largo se traduce completo o se queda en español: nunca una frase a medias */
-    for(i=0;i<SEP.length;i++){var q=c.split(SEP[i]);if(q.length<3)continue;var hubo=false,falta=false;
-      for(k=0;k<q.length;k+=2){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(q[k]))continue;var u=lgT(q[k],h+1,true);if(u!=null){hubo=true;q[k]=u;}else falta=true;}
+    for(i=0;i<SEP.length;i++){var q=(i===1?c.replace(/\b(n[úu]m|art)\. /g,"$1.\u0002"):c).split(SEP[i]);if(q.length<3)continue;if(i===1)q=q.map(function(x){return x.replace(/\u0002/g," ");});var hubo=false,falta=false;
+      for(k=0;k<q.length;k+=2){if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(q[k]))continue;var u=lgT(q[k],h+1,true);if(u!=null){hubo=true;q[k]=u;}else{falta=true;if(c.length>45)break;}}
       if(hubo&&(!falta||c.length<=45))return q.join("");}
     /* "A y B": en el " y " donde las dos partes se entienden */
     for(i=c.indexOf(" y ");i>0;i=c.indexOf(" y ",i+1)){var ya1=lgT(c.slice(0,i),h+1,true),yb=ya1!=null?lgT(c.slice(i+3),h+1,true):null;if(yb!=null)return ya1+" "+LG_CJ[id][0]+" "+yb;}
@@ -103,7 +108,7 @@ function lgMotor(id,dic){
   return function(s){s=String(s);var cj=/^(\s+)([yeou])(\s+)$/.exec(s);if(cj)return cj[1]+LG_CJ[id][/[ye]/.test(cj[2])?0:1]+cj[3];
     if(!/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(s))return /\d[.,]\d/.test(s)?numero(s):s;
     var r=C.get(s);if(r!==undefined)return r;var a=/^\s*/.exec(s)[0],z=/\s*$/.exec(s.slice(a.length))[0],m=lgLimpia(s.slice(a.length,z?-z.length:undefined));
-    r=lgT(m,0,true);if(r==null){r=numero(s);if(T_FALTA)T_FALTA(m);return s.length>8000?s:r;}else r=a+numero(r)+z;
+    r=lgT(m,0,true);M.clear();if(r==null){r=numero(s);if(T_FALTA)T_FALTA(m);}else r=a+numero(r)+z;
     if(C.size>8000)C.clear();C.set(s,r);return r;};}
 var T_FALTA=null;
 

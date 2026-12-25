@@ -63,6 +63,15 @@ ok(C.camSan([{t:1,c:2,r:3,a:"tr-inc",b:1},{t:1,c:2,r:3,a:"<i>"},{t:1,c:2,r:3,b:7
 /* subir a un banco: la rodilla se dobla dos veces por rep, la cadera sube una */
 q=tecnica("subidas-banco",rep(8,{}),function(k){var L=lado(0,{});L.forEach(function(p,i){if(i>10&&i!==27&&i!==28)p.y-=0.15*k;});return L;});ok(q.n===8,"subidas al banco: "+q.n);
 /* criterio para decidir */
+/* la red (red.js + pesos.js): series de nuestro modelo 3D vistas por MediaPipe (tests/camara-red.json, sin personas) */
+(function(){var fs=require("fs"),vm=require("vm"),d=__dirname+"/",x=vm.createContext({atob:atob}),F=JSON.parse(fs.readFileSync(d+"camara-red.json","utf8")),J=[0,11,12,13,14,15,16,23,24,25,26,27,28];
+  vm.runInContext(["ejercicios.js","contador.js","pesos.js","red.js"].map(function(a){return fs.readFileSync(d+"../src/camara/"+a,"utf8").replace(/^if\(typeof module.*$/mg,"").replace('"use strict";',"");}).join("\n"),x);
+  function puntos(p,z){if(!p)return null;var o=[];for(var i=0;i<33;i++)o.push({x:0.5,y:0.5,z:0,visibility:0});J.forEach(function(i,k){var q=p[k];o[i]=z?{x:q[0],y:q[1],z:q[2]}:{x:q[0],y:q[1],visibility:q[2]};});return o;}
+  Object.keys(F).forEach(function(id){var D=F[id],m=x.camMov(id),S=x.camSerie(m);ok(!!S.R,"usa la red: "+id);D.P.forEach(function(p,i){x.camCuadro(S,puntos(p),D.W?puntos(D.W[i],1):null,1,i*1000/D.fps);});ok(x.camN(S)===D.n,"red "+id+": "+x.camN(S)+" de "+D.n);
+    var R=x.camResumen(S);ok(R.reps.every(function(r){return r.alto>r.bajo;}),"recorrido de cada rep: "+id);});
+  var S=x.camSerie(x.camMov("curl-mancuernas")),q=puntos(F["curl-mancuernas"].P[0]);for(var i=0;i<300;i++)x.camCuadro(S,q,null,1,i*33);ok(x.camN(S)===0,"parado no cuenta con la red");
+  ok(x.camSerie(x.camMov("jalon-pecho")).R===null&&x.camSerie(x.camMov("press-pecho-maquina")).R===null,"sin red donde no aprendió");})();
+E.CAM_SR.concat(E.CAM_RE).forEach(function(i){ok(!!E.camMov(i),"no se mide: "+i);});E.CAM_CR.forEach(function(g){ok(!!E.CAM_M[g],"movimiento que no existe: "+g);});
 function L(k,e,d){return rep(k-e,{t:1,c:10,r:10}).concat(rep(e,{t:1,c:10,r:10+d}));}
 ok(C.camConf(L(9,0,0)).pasa===null,"menos de 10 no decide");ok(C.camConf(L(10,2,1)).pasa===true,"8 de 10 pasa");
 ok(C.camConf(L(10,3,1)).pasa===false,"7 de 10 no");ok(C.camConf(L(10,1,2)).pasa===false,"un error de 2 no");
