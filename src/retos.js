@@ -42,7 +42,7 @@ function rtAv(r){var o=[],m=fromIso(r.ini);for(var i=0;i<r.sem&&ddiff(m,TODAY)<=
 function rtYo(r){return r.gente.filter(function(p){return p.yo;})[0];}
 function rtToma(j){RT.L=(Array.isArray(j)?j:[]).map(rtSan).filter(Boolean);RT.on=true;RT.chk=Date.now();}
 function rtInv(){return RT.L.filter(function(r){return !r.ok;}).length;}
-function rtCarga(){return amgRpc("amg_r_mios",{}).then(function(j){rtToma(j);return rtSube();},function(){}).then(rtPinta);}
+function rtCarga(){return amgRpc("amg_r_mios",{}).then(function(j){rtToma(j);return rtSube();},function(){RT.chk=Date.now();}).then(rtPinta);}
 /* sube mi avance solo si cambió; 7 días después de terminar ya no */
 function rtSube(){if(RT.busy)return Promise.resolve();var hoy=iso(TODAY),p=Promise.resolve();
   RT.L.forEach(function(r){if(!r.ok||rtFase(r,hoy).k==="pre"||ddiff(TODAY,addD(fromIso(r.ini),r.sem*7+7))>0)return;

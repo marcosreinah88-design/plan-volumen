@@ -176,10 +176,12 @@ function amgFotos(L){(L||AMG.posts.concat(AMG.pp)).forEach(function(p){if(!p.fot
       var im=el.querySelector("img");if(!im){var sp=el.querySelector("span.small");if(sp)sp.remove();im=document.createElement("img");im.alt="Foto del entreno de "+p.nombre;el.insertBefore(im,el.firstChild);}im.src=u;});});});}
 
 function amgTabs(){var n=AMG.amigos.filter(function(a){return a.estado==="recibida";}).length;
-  return '<div class="seg amgtabs" role="tablist">'+[["muro","Muro"]].concat(typeof RT!=="undefined"&&RT.on?[["retos","Retos"+(rtInv()?' <i class="amgn">'+rtInv()+'</i>':'')]]:[]).concat([["perfil","Perfil"],["amigos","Amigos"+(n?' <i class="amgn">'+n+'</i>':'')]]).map(function(t){
+  return '<div class="seg amgtabs" role="tablist">'+[["muro","Muro"]].concat(amgRt()?[["retos","Retos"+(rtInv()?' <i class="amgn">'+rtInv()+'</i>':'')]]:[]).concat([["perfil","Perfil"],["amigos","Amigos"+(n?' <i class="amgn">'+n+'</i>':'')]]).map(function(t){
     var on=AMG.tab===t[0]&&(t[0]!=="perfil"||!AMG.ver);
     return '<button type="button" role="tab" data-amgtab="'+t[0]+'" aria-selected="'+on+'" aria-pressed="'+on+'">'+t[1]+'</button>';}).join("")+'</div>';}
-function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li><li>Los entrenos que publiques: rutina, series y pesos</li><li>Tus fotos e historias, solo si las subes</li><li>En un reto: cuántos días entrenas de los que te tocan cada semana</li></ul></div>'+
+/* ¿la nube ya tiene los retos? (retos.js) Sin su SQL no se mencionan en ninguna pantalla */
+function amgRt(){return typeof RT!=="undefined"&&RT.on;}
+function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li><li>Los entrenos que publiques: rutina, series y pesos</li><li>Tus fotos e historias, solo si las subes</li>'+(amgRt()?'<li>En un reto: cuántos días entrenas de los que te tocan cada semana</li>':'')+'</ul></div>'+
   '<div><b>Nunca se publica</b><ul><li>Peso corporal, medidas y Tanita</li><li>Comidas y dieta</li><li>Horario y clases</li><li>Notas de salud o lesiones</li></ul></div></div>';}
 function amgPerfForm(y){var c=AMG.col==null?(y?y.color:0):+AMG.col;y=y||{};
   return '<label class="amgf"><span>Tu nombre (puede ser un apodo)</span><input id="amgnm" type="text" maxlength="30" autocomplete="nickname" value="'+esc(y.nombre||"")+'"></label>'+
@@ -211,7 +213,7 @@ function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){retu
     '<p class="small muted">Tu usuario es <b>@'+esc(y.alias)+'</b>. <button type="button" class="lnk" data-amg="compartir">Pásaselo a tus amigos</button></p></div>';
   if(rec.length)h+='<h4 class="amgh">Solicitudes ('+rec.length+')</h4><ul class="card amgl">'+rec.map(function(a){return fila(a,'<button type="button" class="btn pri sm" data-amgsi="'+a.id+'">Aceptar</button><button type="button" class="btn ghost sm" data-amgno="'+a.id+'">No</button>');}).join("")+'</ul>';
   h+='<h4 class="amgh">Amigos ('+ok.length+')</h4>'+(ok.length?'<ul class="card amgl">'+ok.map(function(a){var c=AMG.conf==="q"+a.id;
-    return fila(a,c?'<button type="button" class="btn ghost sm amgwarn" data-amgq="'+a.id+'">Sí, quitar</button>':'<button type="button" class="btn ghost sm" data-amgqq="'+a.id+'">Quitar</button>',true);}).join("")+'</ul><p class="small muted">Si quitas a alguien, deja de ver tus entrenos y tus historias, y tú los suyos. También sales de los retos que comparten. No le llega aviso.</p>':'<p class="small muted">Todavía no tienes amigos aquí.</p>');
+    return fila(a,c?'<button type="button" class="btn ghost sm amgwarn" data-amgq="'+a.id+'">Sí, quitar</button>':'<button type="button" class="btn ghost sm" data-amgqq="'+a.id+'">Quitar</button>',true);}).join("")+'</ul><p class="small muted">Si quitas a alguien, deja de ver tus entrenos y tus historias, y tú los suyos. '+(amgRt()?'También sales de los retos que comparten. ':'')+'No le llega aviso.</p>':'<p class="small muted">Todavía no tienes amigos aquí.</p>');
   if(env.length)h+='<h4 class="amgh">Enviadas</h4><ul class="card amgl">'+env.map(function(a){return fila(a,'<button type="button" class="btn ghost sm" data-amgq="'+a.id+'">Cancelar</button>');}).join("")+'</ul>';
   return h;}
 function amgAjHTML(){var c=amgCfg();
@@ -219,7 +221,7 @@ function amgAjHTML(){var c=amgCfg();
   return '<div class="card amgedit"><h4 class="amgh">Editar perfil</h4>'+amgPerfForm(AMG.yo)+'<button type="button" class="btn ghost" data-amg="alta">Guardar perfil</button></div>'+
     '<div class="card amgedit"><h4 class="amgh">Qué publicas</h4><p class="small muted">Solo tus amigos lo ven. La foto te la pregunto cada vez que publicas.</p><div class="avcats">'+
     sw("p","Mostrar pesos y reps","Apagado: solo ejercicios y reps",c.p)+sw("r","Mostrar récords nuevos","Por ejemplo, press de banca 155 lb × 6",c.r)+sw("m","Mostrar minutos de la sesión","Lo que marcó el cronómetro",c.m)+'</div>'+amgPrivHTML()+'</div>'+
-    (AMG.conf==="salir"?'<button type="button" class="btn amgwarn amgsal" data-amg="salir">Sí, salir y borrar todo lo mío</button><p class="small muted">Se borran tu perfil, tus amigos, tus publicaciones con sus fotos, tus historias, tus reacciones y tus retos. No se puede deshacer.</p>':
+    (AMG.conf==="salir"?'<button type="button" class="btn amgwarn amgsal" data-amg="salir">Sí, salir y borrar todo lo mío</button><p class="small muted">Se borran tu perfil, tus amigos, tus publicaciones con sus fotos, tus historias'+(amgRt()?', tus reacciones y tus retos':' y tus reacciones')+'. No se puede deshacer.</p>':
       '<button type="button" class="btn ghost amgwarn amgsal" data-amg="salirq">Salir de Amigos y borrar lo mío</button>');}
 function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nombre:y.nombre,color:y.color,yo:true,posts:AMG.pp.length,amigos:AMG.amigos.filter(function(a){return a.estado==="ok";}).length});
   if(!F)return AMG.busy==="perfil"?'<p class="small muted">Cargando…</p>':'<p class="small muted">No puedes ver este perfil.</p>';
