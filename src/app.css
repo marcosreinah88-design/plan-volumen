@@ -2210,7 +2210,7 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .rsdb i.g b{background:var(--gym)}.rsdb i.f b{background:var(--diet)}
 .rsd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase}
 .rsd.hoy{border-color:var(--gym)}.rsd.hoy span{color:var(--gym)}
-.rsd.fut{opacity:.5}
+.rsd.fut{border-style:dashed}.rsd.fut em,.rsd.fut .rsdb{opacity:.5}
 .rsd[aria-pressed="true"]{background:var(--gym-soft);transform:translateY(-2px)}
 .rsd[aria-pressed="true"] span{color:var(--fg)}
 .rsd:active{transform:scale(.95)}
@@ -3063,7 +3063,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .crx b{font-size:1rem;line-height:1.2}
 .crx small{color:var(--muted);font-size:.8rem;line-height:1.3}
 .crx.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-.crx.pri small{color:rgba(255,255,255,.88)}
+.crx.pri small{color:#fff}
 .crx:active{transform:scale(.98)}
 .crno,.crdep,.crotra{justify-self:center;min-height:44px}
 .crotra{display:block;margin:0 auto}

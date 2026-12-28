@@ -26,6 +26,7 @@ var AMG_E={sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No
   ocupado:"Ese usuario ya lo tiene alguien más. Prueba otro.",alias:"El usuario lleva de 3 a 20 caracteres: letras sin acentos, números, punto o guion bajo.",
   nombre:"Escribe un nombre de hasta 30 letras, sin comillas ni < >.",perfil:"Primero entra a Amigos.",dia:"Solo puedes publicar entrenos de la última semana.",
   datos:"El entreno es muy largo para publicarlo.",foto:"La foto no se pudo subir. Prueba con otra.",post:"Eso ya no está.",texto:"El texto va sin < > y hasta 80 letras.",
+  muchos:"Vas muy rápido. Espera unos segundos e intenta otra vez.",espacio:"Ya no caben más fotos por ahora. Publica sin foto o intenta otro día.",
   limite:"Ya subiste 10 historias hoy. Espera a que se borren las de ayer.",red:"Sin conexión con el servidor. Intenta más tarde."};
 function amgOn(){return !!(typeof PWA!=="undefined"&&PWA&&typeof NUBE!=="undefined"&&NUBE.url&&NUBE.pub&&typeof niaToken==="function");}
 function amgLS(k,d){try{var v=JSON.parse(localStorage.getItem("pvmamg:"+k)||"null");return v==null?d:v;}catch(e){return d;}}

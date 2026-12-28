@@ -28,7 +28,8 @@ var CTE={usuario:"El usuario lleva de 4 a 20 caracteres: letras sin acentos, nú
   corta:"La contraseña necesita al menos 10 caracteres. Tres palabras sueltas funcionan bien.",facil:"Esa contraseña es muy fácil de adivinar. Prueba con tres palabras sueltas.",
   clave:"El usuario o la contraseña no coinciden.",espera:"Demasiados intentos. Espera una hora y prueba otra vez.",
   acepto:"Marca la casilla para seguir.",limite:"Ya creaste varias cuentas hoy desde este equipo. Prueba mañana.",lleno:"Ya no hay espacio para cuentas nuevas. Tus registros siguen en este equipo; guarda un respaldo en archivo.",
-  ya:"Este equipo ya tiene una cuenta abierta.",grande:"Tu respaldo pasó del tamaño máximo. Guarda un respaldo en archivo y escríbenos.",datos:"Algo salió mal al preparar tu respaldo. Intenta otra vez.",
+  ya:"Este equipo ya tiene una cuenta abierta.",espacio:"La nube está llena por ahora. Tus registros siguen en este equipo; guarda un respaldo en archivo.",muchos:"Vas muy rápido. Espera unos segundos e intenta otra vez.",
+  grande:"Tu respaldo pasó del tamaño máximo. Guarda un respaldo en archivo y escríbenos.",datos:"Algo salió mal al preparar tu respaldo. Intenta otra vez.",
   sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez.",
   falta:"Las cuentas todavía no están disponibles. Intenta más tarde.",red:"Sin conexión con el servidor. Lo que anotes se queda aquí y se sube después.",
   abrir:"No se pudo abrir tu respaldo: está dañado o es de otra versión. No se tocó nada.",viejo:"Este celular es muy viejo para abrir tu respaldo. Actualiza su sistema e intenta otra vez.",
@@ -105,7 +106,7 @@ function ctRpc(fn,body,otra){
       function(e){var m=e&&e.message;throw new Error(m==="sesion"||m==="captcha"?m:"red");})
     .then(function(x){if(x.st===401&&!otra)return ctRpc(fn,body,true);
       if(x.st===404)throw new Error("falta");
-      if(x.st<200||x.st>=300)throw new Error("red");
+      if(x.st<200||x.st>=300){var m=x.j&&x.j.message;throw new Error(m==="muchos"||m==="espacio"?m:"red");}   /* topes: supabase/sql/limites.sql */
       if(x.j&&x.j.e)throw new Error(String(x.j.e));return x.j;},
       function(e){var m=e&&e.message;throw new Error(CTE[m]?m:"red");});}
 /* la sesión anónima de este equipo pudo vencer (30 días sin abrir): se vuelve a entrar con lo guardado, sin pedir la contraseña */
@@ -137,7 +138,8 @@ function ctSync(o){o=o||{};var en=ctGet();if(en&&en.en)o.entra=1;   /* si la pri
   return Promise.resolve().then(una).then(function(ok){
     var s=ctGet();if(ok&&s&&s.lv!==LEGAL_V&&lgVigente())ctRpcS("cta_acepta",{p_acepta:LEGAL_V}).then(function(){ctPon({lv:LEGAL_V});}).catch(function(){});
     ctFin(yo,"");if(o.man)toast(ok?"Respaldo al día":"Todavía no termina. Intenta en un momento.");return ok;},
-    function(e){ctFin(yo,ctErr(e));if(o.man)toast(ctErr(e));return false;});}
+    function(e){if(e&&e.message==="muchos"){ctFin(yo,"");ctSoon();if(o.man)toast(CTE.muchos);return false;}   /* otro equipo acaba de subir: se intenta solo en un rato */
+      ctFin(yo,ctErr(e));if(o.man)toast(ctErr(e));return false;});}
 function ctFin(yo,err){if(yo!==CT.run)return;CT.run=0;CT.serr=err;
   if(CT.cam){CT.cam=0;var a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))renderAll();}
   if(!CT.p)ctPinta();
