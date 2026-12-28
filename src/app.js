@@ -2000,7 +2000,8 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
     crDie()?'<div class="card crc">'+crBloque("die")+'</div>':
     '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'La app todavía no tiene menús sin todo lo que no puedes comer. Pide un plan a un nutriólogo.')+'</p></div>'+ardBtnHTML();
   else if(cmSeg==="semana")h+=ardBtnHTML();
-  $("cmbody").innerHTML=h;$("cmseg").hidden=!!V.vacio;if(V.vacio)$("menus").hidden=true;
+  $("cmseg").hidden=!!V.vacio;if(V.vacio)$("menus").hidden=true;
+  $("cmbody").innerHTML=h;
 }
 $("menus").addEventListener("click",function(e){if(e.target.closest("[data-mwo]")){cmWkOpen=!cmWkOpen;renderComida();return;}var b=e.target.closest("[data-m]");if(!b)return;cmWkOpen=false;cmWk=+b.dataset.m;cmDay=null;cmCk=null;renderComida();});
 $("cmseg").addEventListener("click",function(e){var b=e.target.closest("[data-s]");if(!b)return;cmSeg=b.dataset.s;renderComida();});

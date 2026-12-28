@@ -1,5 +1,5 @@
-/* versión ede7dfa2a8: cada build cambia este número y el teléfono baja la app nueva */
-var V="ede7dfa2a8",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión bea860dd69: cada build cambia este número y el teléfono baja la app nueva */
+var V="bea860dd69",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
 var IMGC="pvimg",IMGV="5412302432";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
