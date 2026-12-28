@@ -374,3 +374,8 @@ Hoy ya cenas así ¦ Tonight you already have this for dinner ¦ Stasera ceni gi
 Si no te cabe la leche, cámbiala por 1 yogur griego natural chico ¦ If the milk is too much, swap it for 1 small plain Greek yogurt ¦ Se il latte è troppo, sostituiscilo con 1 yogurt greco bianco piccolo ¦ Wenn dir die Milch zu viel ist, nimm stattdessen 1 kleinen griechischen Naturjoghurt ¦ Si le lait est de trop, remplace-le par 1 petit yaourt grec nature
 Un plato con la mitad de verduras, un cuarto de proteína (carne, pollo o pescado) y un cuarto de cereal (arroz, pasta, tortilla o papa). ¦ A plate with half vegetables, a quarter protein (meat, chicken or fish) and a quarter grains (rice, pasta, tortilla or potato). ¦ Un piatto con metà verdure, un quarto di proteine (carne, pollo o pesce) e un quarto di cereali (riso, pasta, tortilla o patate). ¦ Ein Teller mit zur Hälfte Gemüse, einem Viertel Eiweiß (Fleisch, Hähnchen oder Fisch) und einem Viertel Getreide (Reis, Nudeln, Tortilla oder Kartoffeln). ¦ Une assiette avec une moitié de légumes, un quart de protéines (viande, poulet ou poisson) et un quart de céréales (riz, pâtes, tortilla ou pomme de terre).
 comida@tab ¦ food ¦ cibo ¦ Essen ¦ repas
+¿Qué deporte hiciste? ¦ What sport did you do? ¦ Che sport hai fatto? ¦ Welchen Sport hast du gemacht? ¦ Quel sport as-tu fait ?
+Agua: más opciones ¦ Water: more options ¦ Acqua: altre opzioni ¦ Wasser: weitere Optionen ¦ Eau : plus d'options
+Deportes: anotar o ver detalles ¦ Sports: log or see details ¦ Sport: annota o vedi i dettagli ¦ Sport: eintragen oder Details ansehen ¦ Sports : noter ou voir les détails
+Escanear ¦ Scan ¦ Scansiona ¦ Scannen ¦ Scanner
+Grabando ¦ Recording ¦ Registrazione ¦ Aufnahme läuft ¦ Enregistrement

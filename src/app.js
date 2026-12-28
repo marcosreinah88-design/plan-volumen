@@ -916,7 +916,7 @@ var tlPast=false;
 document.addEventListener("click",function(e){if(e.target.closest("[data-tlpast]")){tlPast=!tlPast;renderTimeline();}});
 function addWater(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(10000,waterMl(dd)+v));dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)sfx("agua");if(v>0)toast("+"+fmt.format(v)+" ml · llevas "+fmt.format(n)+" ml");}
 /* jarra: se llena hacia la meta y se derrama cuando la pasas */
-function jugSVG(ml){
+function jugSVG(ml,sf){sf=sf||"";/* sf: sufijo de los id cuando hay dos jarras en pantalla (mosaico y panel) */
   var f=Math.min(1,ml/agE()),over=!!agM()&&ml>agM(),top=26,bot=138,y=bot-f*(bot-top),extra=ml-agE();
   var body='M11 13 C17 17 23 23 24 31 C20 44 18 54 18 70 C18 104 22 124 30 133 Q35 138 46 138 H74 Q85 138 90 133 C98 124 102 104 102 70 C102 46 96 34 92 20 Q60 15 35 17 C27 16 18 13.5 11 13 Z';
   var wave='M-80 0 Q-70 -4 -60 0 T-40 0 T-20 0 T0 0 T20 0 T40 0 T60 0 T80 0 T100 0 T120 0 T140 0 T160 0 V130 H-80 Z';
@@ -941,14 +941,14 @@ function jugSVG(ml){
     '</g>';
   return '<div class="jug'+(over?' over':'')+(mega?' mega':'')+(f>=1&&agM()?' full':'')+'" role="img" aria-label="Jarra de agua: '+fmt.format(ml)+(agM()?' de '+fmt.format(agE()):'')+' ml'+(over?', te pasaste '+fmt.format(extra)+' ml':'')+'">'+
     '<svg viewBox="-10 0 140 156" aria-hidden="true"><defs>'+
-      '<clipPath id="jugclip"><path d="'+body+'"/></clipPath>'+
+      '<clipPath id="jugclip'+sf+'"><path d="'+body+'"/></clipPath>'+
       '<linearGradient id="jwg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="wg0"/><stop offset="1" class="wg1"/></linearGradient>'+
       '<linearGradient id="jglass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" class="gl0"/><stop offset=".5" class="gl1"/><stop offset="1" class="gl2"/></linearGradient>'+
     '</defs>'+
-    '<clipPath id="jhclip"><rect x="90" y="'+(over?0:y)+'" width="40" height="160"/></clipPath>'+
-    '<path class="jh2" d="M97 40 C124 40 126 104 98 106"/><path class="jh" d="M97 40 C124 40 126 104 98 106"/><path class="jhw" clip-path="url(#jhclip)" d="M97 40 C124 40 126 104 98 106"/><path class="jhs" d="M108 50 C116 58 117 86 110 96"/>'+
+    '<clipPath id="jhclip'+sf+'"><rect x="90" y="'+(over?0:y)+'" width="40" height="160"/></clipPath>'+
+    '<path class="jh2" d="M97 40 C124 40 126 104 98 106"/><path class="jh" d="M97 40 C124 40 126 104 98 106"/><path class="jhw" clip-path="url(#jhclip'+sf+')" d="M97 40 C124 40 126 104 98 106"/><path class="jhs" d="M108 50 C116 58 117 86 110 96"/>'+
     '<path class="jglass" d="'+body+'"/>'+
-    '<g clip-path="url(#jugclip)"><g class="jw" style="transform:translateY('+(over?top-6:y)+'px)"><path class="w2" d="'+wave+'"/><path class="w1" d="'+wave+'" fill="url(#jwg)"/>'+bub.replace(/cy="(\d+)"/g,function(m,v){return 'cy="'+(+v*0.8)+'"';})+'</g>'+ticks+'</g>'+
+    '<g clip-path="url(#jugclip'+sf+')"><g class="jw" style="transform:translateY('+(over?top-6:y)+'px)"><path class="w2" d="'+wave+'"/><path class="w1" d="'+wave+'" fill="url(#jwg)"/>'+bub.replace(/cy="(\d+)"/g,function(m,v){return 'cy="'+(+v*0.8)+'"';})+'</g>'+ticks+'</g>'+
     '<path class="jo" d="'+body+'"/><path class="jin" d="'+body+'" transform="translate(60 80) scale(.955) translate(-60 -80)"/><path class="jbase" d="M33 134 Q36 137 46 137 H74 Q84 137 87 134"/><path class="jrim" d="M92 20 Q60 15 35 17 C27 16 18 13.5 11 13 C18 15.5 25 19 31 22 Q60 26.5 92 20"/><path class="jlip" d="M35 17 C27 16 18 13.5 11 13 C17 17 23 23 24 31"/>'+
     '<path class="jshine" d="M30 42 C25 62 25 98 31 122"/><path class="jshine s2" d="M38 34 C36 40 35 46 35 52"/>'+
     spill+'</svg><span class="jl"><b>'+(over?'+'+fmt.format(extra):fmt.format(ml))+'</b> '+(over?'ml de más':'ml')+'</span></div>';
@@ -964,7 +964,6 @@ function addCaf(v){var dd=dayDoc(selDay),n=Math.max(0,Math.min(20,cafN(dd)+v));d
    agM() = la meta (0 si no hay); agE() = hasta dónde llega la barra y la jarra */
 function agM(){var v=(sget("cfg")||{}).ag;return typeof v==="number"?v:PF.BV&&PF.BV.salud?0:3000;}
 function agE(){return agM()||3000;}
-function agTx(ml){return fmt.format(ml)+(agM()?' / '+fmt.format(agM()):'')+' ml';}
 function waterMl(dd){return dd.ml!=null?dd.ml:(dd.w||0)*375;}
 /* agua deslizando la barra (pedido por Marcos el 21 dic 2026: "que también se pueda agregar deslizando la barra para aumentar o reducir").
    La barra de Agua tiene una bolita: arrástrala (o toca la barra) y sube o baja de 50 en 50 ml; la jarra y el total cambian en vivo y al soltar se guarda en dd.ml
@@ -978,17 +977,18 @@ function wsdHTML(ml){var pc=Math.min(100,ml/agE()*100),tk="";
     '<div class="wsdl" aria-hidden="true">'+tk+'</div></div>';}
 /* valor según dónde está el dedo; al final de la barra respeta lo que ya llevabas si pasaste la meta */
 function wsdVal(x,from){var t=document.querySelector("#wsd .wsdt");if(!t)return from;var r=t.getBoundingClientRect(),f=r.width?Math.max(0,Math.min(1,(x-r.left)/r.width)):0,v=Math.round(f*agE()/WSTEP)*WSTEP;return v>=agE()&&from>agE()?from:v;}
-/* pinta en vivo sin guardar: barra, bolita, globito, total de arriba y jarra */
-function wsdShow(n){var el=$("wsd");if(!el)return;var pc=Math.min(100,n/agE()*100),i=el.querySelector(".wbar i"),k=el.querySelector(".wsdk"),b=el.querySelector(".wsdb"),t=document.querySelector("#habits .wmlt"),j=document.querySelector("#habits .jug");
+/* pinta en vivo sin guardar: barra, bolita, globito, total y jarra del panel de Agua */
+function wsdShow(n){var el=$("wsd");if(!el)return;var pc=Math.min(100,n/agE()*100),i=el.querySelector(".wbar i"),k=el.querySelector(".wsdk"),b=el.querySelector(".wsdb"),t=document.querySelector("#lbbox .wmlt"),j=document.querySelector("#lbbox .jug");
   if(i)i.style.width=pc+"%";if(k)k.style.left=pc+"%";if(b)b.textContent=fmt.format(n)+" ml";
   el.setAttribute("aria-valuenow",n);el.setAttribute("aria-valuetext",fmt.format(n)+" ml");
-  if(t){var ok=!!agM()&&n>=agM();t.textContent=agTx(n);t.classList.toggle("ok",ok);t.classList.toggle("muted",!ok);}
-  if(j&&j._ml!==n){var w=document.createElement("div");w.innerHTML=jugSVG(n);var nj=w.firstChild;nj._ml=n;j.parentNode.replaceChild(nj,j);}}
+  if(t){var ok=!!agM()&&n>=agM();t.textContent=fmt.format(n);t.classList.toggle("ok",ok);}
+  if(j&&j._ml!==n){var w=document.createElement("div");w.innerHTML=jugSVG(n,"p");var nj=w.firstChild;nj._ml=n;j.parentNode.replaceChild(nj,j);}}
 /* guarda el total nuevo (como addWater) y avisa cuánto cambió */
 function setWater(n,from){var dd=dayDoc(selDay),v;n=Math.max(0,Math.min(10000,Math.round(n)));v=n-from;if(!v){renderHabits();return;}
   dd.ml=n;dd._auth=Date.now();saveDay(selDay);renderHabits();if(v>0)sfx("agua");toast((v>0?"+":"−")+fmt.format(Math.abs(v))+" ml · llevas "+fmt.format(n)+" ml");}
-function wsdEnd(ok){var s=wsd;wsd=null;if(!s)return;if(s.raf)cancelAnimationFrame(s.raf);if(ok&&s.n!=null)setWater(s.n,s.from);else renderHabits();}
-$("habits").addEventListener("pointerdown",function(e){var el=e.target.closest("#wsd");if(!el||(e.button!=null&&e.button>0))return;
+var wsdFin=0;/* cuándo soltaste la bolita: ese toque no debe cerrar el panel */
+function wsdEnd(ok){var s=wsd;wsd=null;if(!s)return;wsdFin=Date.now();if(s.raf)cancelAnimationFrame(s.raf);if(ok&&s.n!=null)setWater(s.n,s.from);else renderHabits();}
+$("lbbox").addEventListener("pointerdown",function(e){var el=e.target.closest("#wsd");if(!el||(e.button!=null&&e.button>0))return;
   wsd={id:e.pointerId,from:waterMl(dayDoc(selDay)),n:null,raf:0};try{el.setPointerCapture(e.pointerId);}catch(_){}el.classList.add("drag");
   wsd.n=wsdVal(e.clientX,wsd.from);wsdShow(wsd.n);});
 document.addEventListener("pointermove",function(e){if(!wsd||e.pointerId!==wsd.id)return;var n=wsdVal(e.clientX,wsd.from);if(n===wsd.n)return;wsd.n=n;
@@ -996,7 +996,7 @@ document.addEventListener("pointermove",function(e){if(!wsd||e.pointerId!==wsd.i
 document.addEventListener("pointerup",function(e){if(wsd&&e.pointerId===wsd.id)wsdEnd(true);});
 /* si el teléfono decide que era scroll, no se guarda nada */
 document.addEventListener("pointercancel",function(e){if(wsd&&e.pointerId===wsd.id)wsdEnd(false);});
-$("habits").addEventListener("keydown",function(e){if(!e.target||e.target.id!=="wsd")return;var from=waterMl(dayDoc(selDay)),d={ArrowRight:WSTEP,ArrowUp:WSTEP,ArrowLeft:-WSTEP,ArrowDown:-WSTEP,PageUp:250,PageDown:-250}[e.key],n;
+$("lbbox").addEventListener("keydown",function(e){if(!e.target||e.target.id!=="wsd")return;var from=waterMl(dayDoc(selDay)),d={ArrowRight:WSTEP,ArrowUp:WSTEP,ArrowLeft:-WSTEP,ArrowDown:-WSTEP,PageUp:250,PageDown:-250}[e.key],n;
   if(d!=null)n=from+d;else if(e.key==="Home")n=0;else if(e.key==="End")n=Math.max(from,agE());else return;
   e.preventDefault();setWater(n,from);var s=$("wsd");if(s)s.focus();});
 /* medicamentos y suplementos de Hoy: renderMed() está en tomas.js */
@@ -1058,28 +1058,24 @@ function faltaAv(d,add){
 
 var agOpen=false;
 function agPon(v){var C=cp(sget("cfg")||{});C.ag=v;sput("cfg",C);agOpen=false;renderHabits();toast(v?"Tu meta: "+fmt.format(v)+" ml al día":"Sin meta de agua");}
+/* Hoy › Agua y Café son mosaicos (27 dic 2026, elegido por Marcos): el de Agua suma 250 de un toque y se abre en un panel (mosaicos.js)
+   con la barra, los otros botones, otra cantidad y la meta */
+function agSolo(){return ddiff(selDay,TODAY)>0||locked(selDay);}
+function agNum(ml){return '<div class="agn"><b class="wmlt'+(agM()&&ml>=agM()?' ok':'')+'">'+fmt.format(ml)+'</b><span>'+(agM()?'de '+fmt.format(agM())+' ml':'ml')+'</span></div>';}
+function agMed(){return PF.BV&&PF.BV.salud?'<p class="small muted">Toma la que te indicó tu médico: con algunas enfermedades hay que limitarla.</p>':'';}
+function agPanel(){var ml=waterMl(dayDoc(selDay));
+  return '<div class="agt">'+jugSVG(ml,"p")+agNum(ml)+'</div>'+agMed()+wsdHTML(ml)+
+    '<div class="wadd">'+[250,500,1000].map(function(v){return '<button type="button" class="btn ghost" data-ml="'+v+'">+'+fmt.format(v)+'</button>';}).join("")+'</div>'+
+    '<div class="pnll"><details class="wmore"><summary>Otra cantidad</summary><form class="wcus" id="wcus"><input type="number" inputmode="numeric" step="1" min="1" max="5000" id="wmli" placeholder="Otra" aria-label="Mililitros de agua"><span>ml</span><button class="btn ghost sm" type="submit">Sumar</button><button class="btn ghost sm" type="button" data-ml="-250"'+(ml?'':' disabled')+' aria-label="Quitar 250 ml">−250</button></form></details>'+
+    '<details class="wmore" id="agd"'+(agOpen?' open':'')+'><summary>'+(agM()?'Cambiar mi meta':'Poner una meta')+'</summary><form class="wcus" id="agf"><input type="number" inputmode="numeric" step="50" min="500" max="6000" id="agi" value="'+(agM()||'')+'" placeholder="ml al día" aria-label="Meta de agua en mililitros al día"><span>ml</span><button class="btn ghost sm" type="submit">Guardar</button>'+(agM()?'<button class="btn ghost sm" type="button" data-ml="meta0">Sin meta</button>':'')+'</form></details></div>';}
 function renderHabits(){
-  var d=selDay,dd=dayDoc(d),w=dd.w||0,k=KEYS[d.getDay()],fut=ddiff(d,TODAY)>0,isT=sameDay(d,TODAY);
-  var ml=waterMl(dd),pc=Math.min(100,ml/agE()*100),dis=fut||locked(d)?' disabled':'';
-  var hb='<div class="sec-h" style="gap:8px"><h3 style="font-size:1rem">Agua</h3><span class="r mono small wmlt'+(agM()&&ml>=agM()?' ok':' muted')+'">'+agTx(ml)+'</span></div>'+
-    (PF.BV&&PF.BV.salud?'<p class="small muted">Toma la que te indicó tu médico: con algunas enfermedades hay que limitarla.</p>':'')+
-    '<div class="wrow"><div class="wctl">'+(dis?'<div class="wbar" role="progressbar" aria-label="Agua" aria-valuemin="0" aria-valuemax="'+agE()+'" aria-valuenow="'+ml+'"><i style="width:'+pc+'%"></i></div>':wsdHTML(ml))+
-    '<div class="wadd">'+[250,500,1000].map(function(v){return '<button type="button" class="btn ghost sm" data-ml="'+v+'"'+dis+'>+'+fmt.format(v)+'</button>';}).join("")+'</div>'+
-    '<details class="wmore"><summary>Otra cantidad</summary><form class="wcus" id="wcus"><input type="number" inputmode="numeric" step="1" min="1" max="5000" id="wmli" placeholder="Otra" aria-label="Mililitros de agua"'+dis+'><span>ml</span><button class="btn ghost sm" type="submit"'+dis+'>Sumar</button><button class="btn ghost sm" type="button" data-ml="-250"'+(dis||!ml?' disabled':'')+' aria-label="Quitar 250 ml">−250</button></form></details></div>'+jugSVG(ml)+'</div>'+
-    '<details class="wmore" id="agd"'+(agOpen?' open':'')+'><summary>'+(agM()?'Cambiar mi meta':'Poner una meta')+'</summary><form class="wcus" id="agf"><input type="number" inputmode="numeric" step="50" min="500" max="6000" id="agi" value="'+(agM()||'')+'" placeholder="ml al día" aria-label="Meta de agua en mililitros al día"><span>ml</span><button class="btn ghost sm" type="submit">Guardar</button>'+(agM()?'<button class="btn ghost sm" type="button" data-ml="meta0">Sin meta</button>':'')+'</form></details>';
-  var cf=cafN(dd),slots=Math.max(4,cf+1),cups="";
-  for(var i=0;i<slots;i++){
-    if(i<cf)cups+='<span class="cup on'+(i===cf-1&&cafPop?' pop':'')+'">'+mugSVG(true)+'</span>';
-    else if(i===cf)cups+='<button type="button" class="cup add" data-cf="1"'+(dis||cf>=20?' disabled':'')+' aria-label="Sumar una taza de café">'+mugSVG(false)+'<b aria-hidden="true">+</b></button>';
-    else cups+='<span class="cup off" aria-hidden="true">'+mugSVG(false)+'</span>';
-  }
-  cafPop=false;
-  hb+='<div class="cafe"><div class="cfh"><div><h3>Café</h3></div>'+
-    '<div class="cfn"><b>'+cf+'</b><span>'+(cf===1?'taza':'tazas')+'</span></div></div>'+
-    '<div class="cfcups" role="group" aria-label="'+cf+' '+(cf===1?'taza':'tazas')+' de café hoy">'+cups+'</div>'+
-    '<div class="cff"><p></p>'+
-    '<button type="button" class="btn ghost sm" data-cf="-1"'+(dis||!cf?' disabled':'')+' aria-label="Quitar una taza">−1</button></div></div>';
-  $("habits").innerHTML=hb;
+  var dd=dayDoc(selDay),ml=waterMl(dd),ro=agSolo(),dis=ro?' disabled':'',cf=cafN(dd);
+  $("habits").innerHTML='<div class="mosh"><h3>Agua</h3>'+(ro?'':pnlBtn("ag","Agua: más opciones"))+'</div>'+jugSVG(ml)+agNum(ml)+agMed()+
+    (ro?'':'<button type="button" class="btn pri" data-ml="250">+250 ml</button>');
+  $("cafc").innerHTML='<div class="mosh"><h3>Café</h3><span class="mug'+(cafPop?' pop':'')+'">'+mugSVG(cf>0)+'</span></div>'+
+    '<div class="cfs" role="group" aria-label="'+cf+' '+(cf===1?'taza':'tazas')+' de café hoy"><button type="button" class="cfb" data-cf="-1"'+(dis||!cf?' disabled':'')+' aria-label="Quitar una taza">−</button><b>'+cf+'</b>'+
+    '<button type="button" class="cfb mas" data-cf="1"'+(dis||cf>=20?' disabled':'')+' aria-label="Sumar una taza de café">+</button></div>';
+  cafPop=false;pnlPinta("ag");
 }
 /* ===== resumen de la semana: domingo (esta semana) y lunes (la que acaba de pasar) ===== */
 function wsumData(mon){
@@ -1130,7 +1126,7 @@ document.addEventListener("click",function(e){var b=e.target.closest("[data-tour
   if(a==="open"){tourI=0;renderTour();return;}
   if(a==="next"&&tourI<TOUR.length-1){tourI++;renderTour();return;}
   tourI=TOUR.length;try{localStorage.setItem("pvmui:tour","1");}catch(er){}renderTour();});
-function renderHoy(){var hb=$("habits");if(hb)hb.hidden=fwk(selDay);renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderCch();renderIe();renderNext();renderTimeline();renderPr();renderVj();renderPz();renderDep();renderHabits();if(typeof jtHoy==="function")jtHoy();if(typeof orHoy==="function")orHoy();}
+function renderHoy(){var hb=$("habits");if(hb)hb.hidden=$("cafc").hidden=fwk(selDay);renderIntro();renderHero();renderWeek();renderMed();renderFalta();renderWq();renderWsum();renderCch();renderIe();renderNext();renderTimeline();renderPr();renderVj();renderPz();renderDep();renderHabits();if(typeof jtHoy==="function")jtHoy();if(typeof orHoy==="function")orHoy();}
 
 /* ===== F5 · planes si-entonces ===== */
 var IESUG=[["Si un día no me da el tiempo","hago la sesión corta de 30–40 min"],["Si falto un entreno","al día siguiente voy, aunque sea la sesión corta"],["Si tengo exámenes","el domingo elijo el modo Ocupada y no dejo de ir"]];
@@ -1229,11 +1225,13 @@ $("tl").addEventListener("change",function(e){
     else{var m=mealsDone(selDay);if(m.n===m.of&&SN)toast("Listas las "+m.of+" comidas del día.");else if(m.n===m.of){toast("Listas las "+m.of+" comidas del día: "+fmt.format(m.kc)+" kcal y "+m.p+" g de proteína.");}}}
   updRings();renderWeek();renderNext();
 });
-$("habits").addEventListener("click",function(e){
+/* los mismos botones viven en los mosaicos y en el panel de Agua */
+["habits","cafc","lbbox"].forEach(function(id){$(id).addEventListener("click",function(e){
   var c=e.target.closest("[data-cf]");if(c){addCaf(+c.dataset.cf);return;}
   var b=e.target.closest("[data-ml]");if(!b)return;if(b.dataset.ml==="meta0"){agPon(0);return;}addWater(+b.dataset.ml);
-});
-$("habits").addEventListener("submit",function(e){
+});});
+$("lbbox").addEventListener("submit",function(e){
+  if(e.target.id!=="agf"&&e.target.id!=="wcus")return;
   e.preventDefault();if(e.target.id==="agf"){var q=parseInt($("agi").value,10);if(!(q>=500&&q<=6000)){toast("Escribe una meta de 500 a 6,000 ml");return;}agPon(q);return;}
   if(e.target.id==="wcus"){var m=parseInt($("wmli").value,10);if(!(m>0&&m<=5000)){toast("Escribe cuántos ml tomaste, por ejemplo 600");return;}addWater(m);return;}
 });
@@ -1855,8 +1853,8 @@ function openLB(e){
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">'+esc(e.n)+'</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+(mid?mdHTML(e.n):fotos)+(musOf(e)?'<div class="mbig">'+musSVG(musOf(e),true)+'<p class="small"><span class="mkey p"></span>Trabaja: <b>'+musOf(e).p.map(function(k){return esc(MUSN[k]);}).join(", ")+'</b>'+(musOf(e).s.length?'<br><span class="mkey s"></span>Ayudan: '+musOf(e).s.map(function(k){return esc(MUSN[k]);}).join(", "):'')+'</p></div>':'')+'<div class="ex-meta"><span>'+esc(e.sr)+'</span>'+(e.rest?'<span>· descanso '+esc(e.rest)+'</span>':'')+(e.ss?'<span class="ss">'+esc(e.ss)+'</span>':'')+'</div>'+(e.note?'<p class="small">'+esc(e.note)+'</p>':'')+(mid&&fotos?more("mdfo","Inicio y final",fotos):'');
   $("lb").hidden=false;if(mid)mdCorre(mid,mz?mz.p:[],mz?mz.s:[]);$("lbbox").querySelector("[data-close]").focus();
 }
-function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();if(typeof prCierra==="function")prCierra();}
-$("lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
+function closeLB(){$("lb").hidden=true;pnlFuera();if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();if(typeof prCierra==="function")prCierra();}
+$("lb").addEventListener("click",function(e){if(e.target.id==="lb"&&Date.now()-wsdFin<350)return;if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("lb").hidden)closeLB();});
 /* teclado: con una ventana abierta, Tab da la vuelta dentro de ella y no se va a lo que quedó detrás */
 function dlgTop(){var t=null,mz=-1;[].forEach.call(document.querySelectorAll('[role="dialog"][aria-modal="true"]'),function(d){
