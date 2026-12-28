@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-aS3hN9rk8xU0r8nF6GCspYKN0VLvHiscVMdYzFewEhw=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-jzO4N4iPRs9SNPlf/TJTdm05wGTTkS/hbSFF5Z5os+s=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:7085af7429-->
+<!--pv-app--><!--pv-v:0224a623e2-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -122,7 +122,7 @@ body{color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.5;-web
 /* iPhone con notch o Dynamic Island (app de inicio, barra de estado translúcida): la página empieza debajo de la hora y la batería.
    Sin este espacio la barra de arriba, que se pega a esa altura, tapaba la parte de arriba de la tarjeta de Hoy (18 dic 2026). */
 body{padding-top:env(safe-area-inset-top,0px)}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+body::before{content:"";position:fixed;inset:var(--vvtop,0px) 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
 button{font:inherit;color:inherit}
 a{color:var(--gym)}
 :focus-visible{outline:2px solid var(--gym);outline-offset:2px}
@@ -137,7 +137,7 @@ body{font-variant-numeric:tabular-nums}
 .disp{font-family:var(--display);font-weight:800;letter-spacing:.01em;line-height:.9}
 
 /* ---------- barra superior ---------- */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--vvtop,0px));z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 .brand{font-family:var(--display);font-weight:900;font-size:1.35rem;letter-spacing:.04em;display:flex;align-items:center;gap:8px}
 .brand i{width:22px;height:22px;border-radius:50%;background:conic-gradient(var(--gym) 0 50%,var(--food) 0 100%);display:block;box-shadow:inset 0 0 0 5px var(--bg)}
@@ -356,7 +356,7 @@ html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-padding
 .timer.end .r .val{stroke:var(--ok)}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:40;background:rgba(5,8,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lb{position:fixed;inset:var(--vvtop,0px) 0 calc(0px - var(--vvfix,0px));z-index:40;background:rgba(5,8,10,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .lb[hidden]{display:none}
 /* con la ventana abierta no se pinta ni se mueve lo de atrás: en iPhone una tarjeta animada podía quedar encima de la ventana */
 body:has(>.lb:not([hidden]))>:is(main,.top,.nav,.timer){visibility:hidden}
@@ -525,7 +525,7 @@ td small{color:var(--muted);font-size:.8rem}
 .dayrow.today{border-color:var(--wc)}
 .fixed{display:grid;gap:10px}
 .ex-head{display:flex;gap:8px;align-items:center}
-.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px);transform:translateX(-50%) translateY(-20px);opacity:0;z-index:45;background:var(--fg);color:var(--bg);font-weight:600;font-size:.86rem;padding:9px 14px;border-radius:999px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 64px + var(--vvtop,0px));transform:translateX(-50%) translateY(-20px);opacity:0;z-index:45;background:var(--fg);color:var(--bg);font-weight:600;font-size:.86rem;padding:9px 14px;border-radius:999px;box-shadow:var(--shadow);transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 .wo-done{display:grid;gap:6px;justify-items:center;text-align:center;padding:18px;border-radius:18px;border:1px solid color-mix(in srgb,var(--ok) 50%,var(--line));background:var(--ok-soft)}
 .wo-tap{width:100%;font:inherit;color:inherit;cursor:pointer}
@@ -1254,7 +1254,7 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 .pgsubm #pgfot>.sec-h:first-child h3{visibility:hidden;width:0;margin:0}
 .topback[hidden],.brand[hidden],#pgseg[hidden]{display:none}
 .bk-ch{width:10px;height:10px;border-left:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);margin:0 2px 0 4px;border-radius:1px}
-.tour{position:fixed;inset:0;z-index:60;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
+.tour{position:fixed;inset:var(--vvtop,0px) 0 calc(0px - var(--vvfix,0px));z-index:60;background:color-mix(in srgb,var(--bg) 70%,transparent);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:20px}
 .tour[hidden]{display:none}
 .tbox{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 22px;max-width:360px;width:100%;display:grid;gap:12px;justify-items:center;text-align:center;box-shadow:var(--shadow)}
 .tbox .tic{width:84px;height:84px;border-radius:24px;background:var(--gym-soft);color:var(--gym);display:grid;place-items:center}
@@ -1307,7 +1307,7 @@ details.fold.sect>summary{color:var(--fg);font-weight:700;font-size:1.05rem}
 
 /* bienvenida (fase 2, paso 6): pantalla completa encima de todo, una idea por pantalla.
    Rediseño 18 dic 2026: barra de avance arriba, tarjetas por grupo, mosaicos/chips con palomita, Sí/No compactos y botones fijos abajo. */
-.bv{position:fixed;inset:0;z-index:60;background:var(--bg);overflow:auto;padding:0 16px}
+.bv{position:fixed;inset:var(--vvtop,0px) 0 calc(0px - var(--vvfix,0px));z-index:60;background:var(--bg);overflow:auto;padding:0 16px}
 .bv[hidden]{display:none}
 html.bvon{overflow:hidden}
 .bvbox{max-width:560px;margin:0 auto;display:grid;gap:14px}
@@ -2351,7 +2351,7 @@ details.fzmas>summary .fi{width:20px;height:20px}
 @media (prefers-reduced-motion: reduce){.cumb i{transition:none}}
 
 /* aviso "Versión nueva lista" (22 dic 2026): franja fija arriba, debajo de la barra de Volumen */
-.upbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px);z-index:40;display:flex;align-items:center;gap:12px;
+.upbar{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 62px + var(--vvtop,0px));z-index:40;display:flex;align-items:center;gap:12px;
   width:min(520px,calc(100% - 24px));padding:10px 10px 10px 16px;border-radius:16px;background:var(--surface2);border:1px solid color-mix(in srgb,var(--gym) 55%,var(--line));box-shadow:var(--shadow);animation:upin .35s cubic-bezier(.2,.8,.2,1)}
 .upbar span{flex:1;font-size:.92rem}
 .upbar .btn{min-height:40px;padding-inline:18px}
@@ -8426,7 +8426,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.28-b03597";
+var APPV="2026.12.28-ddc325";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8756,7 +8756,10 @@ function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R
 /* iPhone (iOS 26): con el teclado abierto la barra de abajo se desacomoda y se queda a media página, y al cerrarlo la página brinca.
    Mientras escribes se esconde la barra (clase kb en <html>). Al cerrar el teclado se espera a que termine de bajar (la altura
    de la pantalla deja de cambiar) y entonces se reacomoda: Safari a veces se queda con la altura "con teclado" y deja la barra
-   y el cronómetro flotando a media pantalla. Se le obliga a volver a medir; si aun así no se corrige, se bajan a mano (--vvfix). */
+   y el cronómetro flotando a media pantalla. Se le obliga a volver a medir; si aun así no se corrige, se bajan a mano (--vvfix).
+   Segunda forma del mismo error (28 dic 2026, WebKit 297779): la altura sí regresa, pero la pantalla se queda recorrida
+   (visualViewport.offsetTop no vuelve a 0) y todo lo fijo queda más arriba: las pestañas a media página y la barra de arriba
+   fuera de la vista. Ese tanto se suma a --vvfix y también baja lo de arriba (--vvtop). */
 (function(){
   var root=document.documentElement,kbT=0,kbEl=null,fixT=0,vv=window.visualViewport,best={},lastHeal=0;
   function isTxt(el){return !!el&&(el.tagName==="TEXTAREA"||el.tagName==="SELECT"||(el.tagName==="INPUT"&&!/^(checkbox|radio|button|submit|file|range|color|hidden)$/.test(el.type)));}
@@ -8768,7 +8771,12 @@ function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R
   /* lo fijo (barra, cronómetro) se acomoda según innerHeight, así que esa es la altura que se compara */
   function curH(){return window.innerHeight;}
   function note(){if(!typing()){var w=window.innerWidth;best[w]=Math.max(best[w]||0,window.innerHeight);}}
-  function setFix(px){px=Math.max(0,Math.round(px));var c=root.style.getPropertyValue("--vvfix");if(c!==(px?px+"px":""))px?root.style.setProperty("--vvfix",px+"px"):root.style.removeProperty("--vvfix");}
+  /* cuánto se quedó recorrida la pantalla (sin teclado ni zoom debe ser 0) */
+  function shift(){var o=vv&&!zoomed()&&standalone()?Math.round(vv.offsetTop):0;return o>4?o:0;}
+  function setVar(k,px){var c=root.style.getPropertyValue(k),v=px>0?Math.round(px)+"px":"";if(c!==v)v?root.style.setProperty(k,v):root.style.removeProperty(k);}
+  function setFix(px,top){setVar("--vvfix",px);setVar("--vvtop",top||0);}
+  /* diferencia grande de altura = la de "con teclado", no la franja de ~60 px del otro error */
+  function fixNow(){var gap=fullH()-curH(),o=shift();setFix((gap>100?gap:0)+o,o);}
   /* obliga a Safari a recolocar lo fijo: empujón de 1 px al scroll y, si la altura sigue chica, ocultar y mostrar la barra */
   function heal(){
     if(typing()||zoomed()){setFix(0);return;}
@@ -8779,10 +8787,11 @@ function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R
     if(!standalone()){note();return;}
     ["nav","timer"].forEach(function(id){var n=$(id);if(n){var d=n.style.display;n.style.display="none";void n.offsetHeight;n.style.display=d;}});
     var gap=fullH()-curH();
-    if(gap>4){var b=document.body,bd=b.style.display;b.style.display="none";void b.offsetHeight;b.style.display=bd;window.scrollTo(0,y);gap=fullH()-curH();}
+    /* si ya está acomodada a mano no se vuelve a ocultar la página en cada desplazamiento */
+    if(gap>4||(shift()&&!root.style.getPropertyValue("--vvtop"))){var b=document.body,bd=b.style.display;b.style.display="none";void b.offsetHeight;b.style.display=bd;window.scrollTo(0,y);}
     note();
-    /* si Safari sigue con la altura "con teclado" (diferencia grande, no la franja de ~60 px del otro error), se baja a mano */
-    setFix(gap>100?gap:0);
+    /* si Safari sigue mal, se baja a mano */
+    fixNow();
   }
   /* espera a que la pantalla deje de cambiar de alto (el teclado tarda ~0.3 s en bajar) y entonces reacomoda */
   function healSoon(ms){clearTimeout(fixT);fixT=setTimeout(heal,ms==null?350:ms);}
@@ -8804,13 +8813,14 @@ function renderAll(){if(pfReload())return;var y=window.scrollY;sessAutoClose();R
     if(!on){if(!kbUp)vh0=Math.max(vh0,h);healSoon();return;}
     if(h<vh0-120){kbUp=true;return;}
     if(kbUp&&h>vh0-40){kbUp=false;clearTimeout(kbT);kbT=setTimeout(function(){if(typing())document.activeElement.blur();else settle();},150);}});
-    vv.addEventListener("scroll",function(){if(!root.classList.contains("kb"))healSoon(250);});}
+    vv.addEventListener("scroll",function(){if(root.style.getPropertyValue("--vvtop")&&!typing())fixNow(); /* si Safari se corrige solo, se quita al momento */
+      if(!root.classList.contains("kb"))healSoon(250);});}
   window.addEventListener("resize",function(){if(!typing())healSoon();});
   window.addEventListener("orientationchange",function(){healSoon(500);});
   window.addEventListener("pageshow",function(){healSoon(100);});
   document.addEventListener("visibilitychange",function(){if(!document.hidden)healSoon(300);});
   /* al terminar de desplazar la página también se revisa (Safari corrige o descompone lo fijo al hacer scroll) */
-  var scT=0;window.addEventListener("scroll",function(){if(root.classList.contains("kb"))return;clearTimeout(scT);scT=setTimeout(function(){if(Date.now()-lastHeal<500||!standalone())return;if(fullH()-curH()>4||root.style.getPropertyValue("--vvfix"))heal();},200);},{passive:true});
+  var scT=0;window.addEventListener("scroll",function(){if(root.classList.contains("kb"))return;clearTimeout(scT);scT=setTimeout(function(){if(Date.now()-lastHeal<500||!standalone())return;if(fullH()-curH()>4||shift()||root.style.getPropertyValue("--vvfix"))heal();},200);},{passive:true});
 })();
 $("blkpill").addEventListener("click",function(){show("entreno");});
 /* en el iPhone no hay "hover": al tocar el punto de sincronización se explica qué significa */
