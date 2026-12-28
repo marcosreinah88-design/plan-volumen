@@ -2497,7 +2497,8 @@ html.hvsto,html.hvsto body{overflow:hidden}
 .bvdph{margin:10px 0 0;font-size:1.05rem}
 .bvf select{font:inherit;font-size:17px;font-weight:600;color:var(--fg);padding:11px 12px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);width:100%;min-width:0}
 /* armar la rutina a mano (armar.js, 22 dic 2026) */
-.arm{z-index:61}
+/* .bv.arm y no .arm: las tarjetas de brazo de Entreno son .ex.arm y se subían encima del descanso y de las pestañas */
+.bv.arm{z-index:61}
 .arm .bvbox{padding-bottom:max(28px,env(safe-area-inset-bottom,0px))}
 .armtop{grid-template-columns:auto 1fr auto;align-items:center}
 .armtop>b{text-align:center}
