@@ -21,4 +21,12 @@ ok(J(M)==='{"mar":[["gato-vaca",45,1],["savasana",900,5]]}',"yoga limpia: "+J(M)
 /* ids de la rutina del código (mx) = el mismo ejercicio de la biblioteca: conserva su id y entra en supervivencia */
 var mx=A.armRUT({lun:{t:"Empuje",ex:[{id:"press-inclinado-con-mancuernas-30",n:"Press inclinado con mancuernas (30°)",s:3,a:6,b:10,d:"2–3 min"}]}},{});
 ok(mx.dias.lun.ex[0].id==="press-inclinado-con-mancuernas-30"&&mx.dias.lun.ex[0].img.length===2&&mx.sup.length===1,"id de la rutina del código");
+/* pegar una rutina: solo entra completa */
+global.GR_MUS=global.GR_MUS||G.GR_MUS;
+var pg=A.armPega("Hola, tu rutina:\n\n*LUNES: Glúteo*\nSumo en step = sentadilla sumo con mancuerna | 4x12 | Sobre <step>\nPropio raro = Glúteos | 3 × 8–10 | | 60 s\r\nMiércoles\nPlancha | 3x30-60 s").D;
+ok(pg.lun.t==="Glúteo"&&pg.lun.ex[0].id==="sentadilla-sumo-mancuerna"&&pg.lun.ex[0].n==="Sumo en step"&&pg.lun.ex[0].no==="Sobre step","pega con otro nombre y nota: "+J(pg));
+ok(pg.lun.ex[1].id==="mio-propio-raro"&&pg.lun.ex[1].m[0]==="glu"&&pg.lun.ex[1].b===10&&pg.lun.ex[1].d==="60 s","pega ejercicio propio");
+ok(pg.mie.ex[0].u===" s"&&pg.mie.ex[0].b===60,"pega segundos");
+[["LUNES\nNo existe | 3x10","No existe | 3x10"],["LUNES\nPlancha | muchas","Plancha | muchas"],["LUNES\nPlancha | 3x10\nPlancha | 3x10","Plancha | 3x10"],["DOMINGO\nPlancha | 3x10","Plancha | 3x10"],["LUNES\nPlancha | 99x10","Plancha | 99x10"],["LUNES\nPlancha | 3x10\nLUNES","LUNES"],["hola",""],["",""]]
+  .forEach(function(x){var r=A.armPega(x[0]);ok(r.D===null&&r.mal===x[1],"pegar rechaza: "+J(x[0])+" "+J(r));});
 if(f.length){console.log("FALLAS",f.length,f.slice(0,10));process.exit(1);}console.log("armar: "+n+" pruebas bien");

@@ -2530,6 +2530,8 @@ html.hvsto,html.hvsto body{overflow:hidden}
 .armab input,.armf select,.armno{font:inherit;font-size:16px;color:var(--fg);background:var(--surface2);border:1px solid var(--line2);border-radius:10px;height:40px;padding:0 6px;width:100%;min-width:0}
 .armab input{text-align:center;padding:0 2px}
 .armno{padding:0 10px}
+.armpt{font:inherit;font-size:16px;line-height:1.4;color:var(--fg);background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:12px;width:100%;resize:vertical}
+#armerl{font-weight:400;overflow-wrap:anywhere}
 .arm .bvf input[type=text]{font:inherit;font-size:17px;color:var(--fg);background:var(--surface2);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;width:100%}
 .armadd{min-height:48px;justify-content:center}
 .armvac{justify-self:center;min-height:40px}

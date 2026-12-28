@@ -480,3 +480,13 @@ Agua: más opciones ¦ Water: more options ¦ Acqua: altre opzioni ¦ Wasser: we
 Deportes: anotar o ver detalles ¦ Sports: log or see details ¦ Sport: annota o vedi i dettagli ¦ Sport: eintragen oder Details ansehen ¦ Sports : noter ou voir les détails
 Escanear ¦ Scan ¦ Scansiona ¦ Scannen ¦ Scanner
 Grabando ¦ Recording ¦ Registrazione ¦ Aufnahme läuft ¦ Enregistrement
+Pegar rutina ¦ Paste workout ¦ Incolla scheda ¦ Plan einfügen ¦ Coller le programme
+Pegar una rutina que te pasaron ¦ Paste a workout someone sent you ¦ Incolla una scheda che ti hanno mandato ¦ Einen zugeschickten Plan einfügen ¦ Coller un programme qu'on t'a envoyé
+Pega la rutina que te pasaron ¦ Paste the workout someone sent you ¦ Incolla la scheda che ti hanno mandato ¦ Füge den zugeschickten Plan ein ¦ Colle le programme qu'on t'a envoyé
+Copia el mensaje completo y pégalo aquí. Podrás revisarla antes de guardar. ¦ Copy the whole message and paste it here. You can check it before saving. ¦ Copia tutto il messaggio e incollalo qui. Potrai controllarla prima di salvare. ¦ Kopiere die ganze Nachricht und füge sie hier ein. Du kannst den Plan vor dem Speichern prüfen. ¦ Copie tout le message et colle-le ici. Tu pourras le vérifier avant d'enregistrer.
+Rutina en texto ¦ Workout as text ¦ Scheda in formato testo ¦ Plan als Text ¦ Programme en texte
+Los días que vengan en el texto reemplazan a los tuyos. Los demás se quedan igual. ¦ The days in the text replace yours. The rest stay the same. ¦ I giorni presenti nel testo sostituiscono i tuoi. Gli altri restano uguali. ¦ Die Tage im Text ersetzen deine. Die übrigen bleiben gleich. ¦ Les jours présents dans le texte remplacent les tiens. Les autres ne changent pas.
+Ver la rutina ¦ See the workout ¦ Vedi la scheda ¦ Plan ansehen ¦ Voir le programme
+No entendí este renglón. Revísalo o pide que te manden la rutina otra vez: ¦ I couldn't read this line. Check it or ask them to send the workout again: ¦ Non ho capito questa riga. Controllala o chiedi di rimandarti la scheda: ¦ Diese Zeile wurde nicht verstanden. Prüfe sie oder lass dir den Plan noch einmal schicken: ¦ Je n'ai pas compris cette ligne. Vérifie-la ou demande qu'on te renvoie le programme :
+Aquí no hay una rutina. Copia el mensaje completo. ¦ There's no workout here. Copy the whole message. ¦ Qui non c'è una scheda. Copia tutto il messaggio. ¦ Hier ist kein Plan. Kopiere die ganze Nachricht. ¦ Il n'y a pas de programme ici. Copie tout le message.
+Revísala y toca Guardar ¦ Check it and tap Save ¦ Controllala e tocca Salva ¦ Prüfe ihn und tippe auf Speichern ¦ Vérifie-le et touche Enregistrer
