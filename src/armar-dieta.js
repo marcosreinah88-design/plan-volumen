@@ -4,8 +4,10 @@
    Formato de trabajo: {n4:true con pre-entreno, A:{des,pre,com,cen}, B:{…} (vacío = igual que A), alim:{alimentos propios}};
    cada comida {id,n,ing:[[alimento,gramos]],pos}. ardDIETA() lo pasa a la forma PF.DIETA (la del generador, con mia:1).
    Alimento propio: id "mio-…", macros por 100 g de su etiqueta; vive en PF.DIETA.alim y ardAlim() lo suma a ALIM al arrancar.
-   Con enfermedad que pide dieta médica (salud) no hay dieta, tampoco a mano. Con SCOFF ≥ 2 no se enseñan números. ===== */
-var ARDK=["des","pre","com","cen"],ARDN={des:"Desayuno",pre:"Pre-entreno",com:"Comida",cen:"Cena"};
+   Con enfermedad que pide dieta médica (salud) no hay dieta, tampoco a mano. Con SCOFF ≥ 2 no se enseñan números.
+   28 dic 2026 (Marcos: fácil e intuitivo): una sola lista de comidas para toda la semana; el segundo menú se pide. Cada comida es un renglón
+   que se toca. Si la guarda incompleta queda como borrador en BV.r.dieM y Comida dice qué falta (crear.js). ===== */
+var ARDK=["des","pre","com","cen"],ARDN={des:"Desayuno",pre:"Pre-entreno",com:"Comida",cen:"Cena"},ARDE={des:"🍳",pre:"🍌",com:"🍽️",cen:"🌙"};
 function ardTx(v,n){return typeof v==="string"?v.replace(/[<>"'`\\\u0000-\u001f]/g,"").slice(0,n).trim():"";}
 /* alimentos propios limpios: kcal y macros por 100 g */
 function ardSanAlim(L){var o={},n=0;if(!L||typeof L!=="object"||Array.isArray(L))return o;
@@ -26,7 +28,7 @@ function ardKs(M){return M.n4?ARDK:["des","com","cen"];}
 function ardTot(M,q){var t={k:0,p:0,l:0,h:0,fi:0,fv:0,n:0};ardKs(M).forEach(function(k){var c=M[q][k];if(!c)return;t.n++;var m=ardMac(M,c);["k","p","l","h","fi","fv"].forEach(function(z){t[z]+=m[z];});});return t;}
 /* qué falta para poder usarla ("" = lista). El menú B puede quedar vacío: se usa el A toda la semana */
 function ardFalta(M){var f="";["A","B"].forEach(function(q){if(f||(q==="B"&&!Object.keys(M.B).length))return;var L=ardKs(M).filter(function(k){return !M[q][k];});
-    if(L.length)f="Al menú "+q+" le falta: "+L.map(function(k){return ARDN[k].toLowerCase();}).join(", ")+".";});return f;}
+    if(L.length)f=(Object.keys(M.B).length?"Al menú "+q+" le falta: ":"Te falta: ")+L.map(function(k){return ARDN[k].toLowerCase();}).join(", ")+".";});return f;}
 /* lo que choca con sus alergias, o crudo en embarazo */
 function ardChoca(M,al,emb){var o=[];["A","B"].forEach(function(q){ARDK.forEach(function(k){var c=M[q][k];if(!c||(k==="pre"&&!M.n4))return;
     var a=c.ing.filter(function(y){var A=ardA(M,y[0]);return A&&A.al.some(function(z){return al.indexOf(z)>=0;});}).map(function(y){return ardA(M,y[0]).n;});
@@ -57,38 +59,43 @@ var ARDG={res:"Res",cdo:"Cerdo",ave:"Pollo y pavo",pes:"Pescado y mariscos",hue:
 function ardEl(){var d=$("ard");if(d)return d;d=document.createElement("div");d.id="ard";d.className="bv arm";d.hidden=true;d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Armar mi dieta");
   document.body.appendChild(d);d.addEventListener("click",ardClic);d.addEventListener("change",ardCambio);d.addEventListener("input",ardEscribe);return d;}
 /* o = {M, al:[alergias], fuera, emb, sn, meta:genDieta o null, sug:function()→dieta sugerida o null, fin:function(M)} */
-function ardAbrir(o){var M=ardSan(o.M);ARD={M:M,ini:JSON.stringify(M),al:o.al||[],fuera:o.fuera||[],emb:!!o.emb,sn:!!o.sn,meta:o.meta||null,sug:o.sug||null,fin:o.fin,m:"A",v:"menu",k:null,q:"",g:"",sel:[],prop:null,sale:false,bvon:document.documentElement.classList.contains("bvon")};
+function ardAbrir(o){var M=ardSan(o.M);ARD={M:M,ini:ardHue(M,o.al||[]),al:o.al||[],fuera:o.fuera||[],emb:!!o.emb,sn:!!o.sn,meta:o.meta||null,sug:o.sug||null,gen:!!o.gen,borr:o.borr||null,dos:Object.keys(M.B).length>0,ab:"",fin:o.fin,m:"A",v:"menu",k:null,q:"",g:"",sel:[],prop:null,sale:false,bvon:document.documentElement.classList.contains("bvon")};
   var d=ardEl();d.hidden=false;document.documentElement.classList.add("bvon");ardPinta(true);}
+function ardHue(M,al){return JSON.stringify(M)+al.join();}
 function ardCierra(){var A=ARD,d=ardEl();ARD=null;d.hidden=true;d.innerHTML="";if(A&&!A.bvon)document.documentElement.classList.remove("bvon");}
 function ardPinta(arriba){var d=ardEl(),y=arriba?0:d.scrollTop;d.innerHTML='<div class="bvbox">'+(ARD.v==="plat"?ardPlatHTML():ARD.v==="ali"?ardAliHTML():ardMenuHTML())+'</div>';d.scrollTop=y;}
-function ardTotHTML(){var A=ARD,t=ardTot(A.M,A.m),G=A.meta;if(A.sn)return '<p class="bvsub">'+t.n+' de '+ardKs(A.M).length+' comidas listas</p>';
+function ardTotHTML(){var A=ARD,t=ardTot(A.M,A.m),G=A.meta;if(!t.n)return "";if(A.sn)return '<p class="bvsub">'+t.n+' de '+ardKs(A.M).length+' comidas listas</p>';
   function b(n,v,m,u){var d=m?v-m:0;return '<div><b>'+v.toLocaleString("es-MX")+(u||'')+'</b><span>'+n+(m?' de '+m.toLocaleString("es-MX"):'')+'</span></div>';}
   return '<div class="bvstats ardt">'+b("kcal",t.k,G&&G.kcal)+b("proteína",t.p,G&&G.p," g")+b("carbos",t.h,0," g")+b("grasa",t.l,0," g")+'</div>'+
     (G&&t.n===ardKs(A.M).length?'<p class="small '+(t.k<G.bmr?'alert':'muted')+'">'+(t.k<G.bmr?'Es menos de lo que tu cuerpo gasta en reposo ('+G.bmr.toLocaleString("es-MX")+' kcal). Agrega comida.':Math.abs(t.k-G.kcal)/G.kcal<=.05?'Llegas a tu meta de calorías.':t.k<G.kcal?'Te faltan '+(G.kcal-t.k).toLocaleString("es-MX")+' kcal para tu meta.':'Te pasas '+(t.k-G.kcal).toLocaleString("es-MX")+' kcal de tu meta.')+(t.p<G.p*.9?' Te faltan '+(G.p-t.p)+' g de proteína.':'')+'</p>':'');}
 function ardMenuHTML(){var A=ARD,M=A.M,q=A.m,K=ardKs(M),vac=!Object.keys(M.A).length&&!Object.keys(M.B).length,o=q==="A"?"B":"A";
-  return '<div class="bvtop armtop"><button type="button" class="lnk" data-ard="cancelar">'+(A.sale?'Salir sin guardar':'Cancelar')+'</button><b>Mi dieta</b><button type="button" class="btn pri sm" data-ard="guardar">Guardar</button></div>'+
+  return '<div class="bvtop armtop"><button type="button" class="lnk" data-ard="cancelar">'+(A.sale?'Salir sin guardar':'Cancelar')+'</button><b>Mi dieta</b>'+(vac?'<span></span>':'<button type="button" class="btn pri sm" data-ard="guardar">Guardar</button>')+'</div>'+
     (A.sale?'<p class="alert">Tienes cambios sin guardar. Toca «Salir sin guardar» para perderlos o «Guardar».</p>':'')+'<p class="small bverr" id="arderr" role="alert"></p>'+
-    '<div class="seg" role="group" aria-label="Menú"><button type="button" data-ardm="A" aria-pressed="'+(q==="A")+'">Menú A</button><button type="button" data-ardm="B" aria-pressed="'+(q==="B")+'">Menú B</button></div>'+
-    '<div class="armh"><h2>'+(q==="A"?'Lunes a miércoles':'Jueves a sábado')+'</h2><div id="ardtot">'+ardTotHTML()+'</div></div>'+
-    (vac&&A.sug?bvSec("Empieza con una sugerida",'<p class="bvhint">La app arma los dos menús con tus datos y tú les cambias lo que quieras.</p><button type="button" class="btn ghost" data-ard="sug">Usar una sugerida</button>'):'')+
-    (q==="B"&&!Object.keys(M.B).length?'<p class="small muted">Si lo dejas vacío, comes el menú A toda la semana.</p>':'')+
-    (Object.keys(M[o]).length&&!Object.keys(M[q]).length?'<button type="button" class="btn ghost" data-ard="copiar">Copiar el menú '+o+' aquí</button>':'')+
-    K.map(ardComHTML).join("")+
-    '<label class="bvc"><input type="checkbox" data-ardn4="1"'+(M.n4?' checked':'')+'> <span>Quiero una comida antes de entrenar (pre-entreno).</span></label>'+
-    '<p class="small muted">El domingo la comida es libre, en familia. Los gramos de arroz, pasta, carne y pescado son en crudo.</p>';}
+    (A.dos?'<div class="seg" role="group" aria-label="Menú"><button type="button" data-ardm="A" aria-pressed="'+(q==="A")+'">Lunes a miércoles</button><button type="button" data-ardm="B" aria-pressed="'+(q==="B")+'">Jueves a sábado</button></div>':'')+
+    '<div class="armh"><h2>¿Qué comes?</h2><p class="bvsub">'+(vac?'Toca cada comida y elige un platillo.':A.dos?'El domingo la comida es libre.':'Lo mismo de lunes a sábado. El domingo la comida es libre.')+'</p><div id="ardtot">'+ardTotHTML()+'</div></div>'+
+    (A.dos&&Object.keys(M[o]).length&&!Object.keys(M[q]).length?'<button type="button" class="btn ghost" data-ard="copiar">Copiar el menú de '+(o==="A"?'lunes a miércoles':'jueves a sábado')+'</button>':'')+
+    '<div class="armls">'+K.map(ardComHTML).join("")+'</div>'+
+    (vac?'':'<button type="button" class="btn pri armadd" data-ard="guardar">Guardar mi dieta</button>')+
+    (vac&&A.gen?'<button type="button" class="lnk armvac" data-crg="die">Mejor que la app la genere</button>':'')+
+    (vac&&A.sug?bvSec("O parte de una sugerida",'<button type="button" class="btn ghost" data-ard="sug">Usar una sugerida</button>'):'')+
+    '<label class="bvc"><input type="checkbox" data-ardn4="1"'+(M.n4?' checked':'')+'> <span>Como algo antes de entrenar.</span></label>'+
+    (vac?'':'<label class="bvc"><input type="checkbox" data-arddos="1"'+(A.dos?' checked':'')+'> <span>Quiero otro menú de jueves a sábado.</span></label>')+
+    (A.gen||A.borr?more("ardal","Tengo alergias"+(A.al.length?" ("+A.al.length+")":""),'<div class="bvopts">'+Object.keys(ALG).map(function(a){return '<button type="button" class="chip" data-ardalg="'+a+'" aria-pressed="'+(A.al.indexOf(a)>=0)+'">'+esc(ALG[a])+'</button>';}).join("")+'</div><p class="small muted">Lo que lleve esto no se puede elegir.</p>'):'')+
+    '<p class="small muted armav">Los gramos de arroz, pasta, carne y pescado son en crudo. '+CRAV.die+'</p>';}
 function ardU(M,id){return ardA(M,id).n;}
 function ardComHTML(k){var A=ARD,M=A.M,c=M[A.m][k];
-  if(!c)return bvSec(ARDN[k],'<div class="ardb"><button type="button" class="btn ghost sm" data-ardp="'+k+'">Escoger platillo</button><button type="button" class="btn ghost sm" data-arda="'+k+'">Crear con alimentos</button></div>');
-  var m=ardMac(M,c);
-  return '<section class="bvsec" data-k="'+k+'"><div class="ardc"><h3 class="bvst">'+ARDN[k]+'</h3>'+(A.sn?'':'<span class="small muted" data-ardmac="'+k+'">'+m.k+' kcal · '+m.p+' g prot.</span>')+'</div>'+
+  if(!c)return '<button type="button" class="armdr lib" data-ardp="'+k+'"><span class="armdd em" aria-hidden="true">'+ARDE[k]+'</span><span class="armdx"><b>'+ARDN[k]+'</b><small>Elegir platillo</small></span><i class="armgo" aria-hidden="true">+</i></button>';
+  var m=ardMac(M,c),on=A.ab===k,cab='<button type="button" class="armtg ardtg" data-ardab="'+k+'" aria-expanded="'+on+'"><span class="armdd em" aria-hidden="true">'+ARDE[k]+'</span><span><small>'+ARDN[k]+'</small><b>'+esc(c.n)+'</b>'+(A.sn?'':'<small data-ardmac="'+k+'">'+m.k+' kcal · '+m.p+' g prot.</small>')+'</span><i class="chv" aria-hidden="true"></i></button>';
+  if(!on)return '<section class="bvsec armc" data-k="'+k+'">'+cab+'</section>';
+  return '<section class="bvsec armc on" data-k="'+k+'">'+cab+
     '<input type="text" class="armno ardn" maxlength="60" data-ardn="'+k+'" value="'+esc(c.n)+'" aria-label="Nombre del platillo">'+
     '<ul class="ardi">'+c.ing.map(function(y,i){return '<li><span>'+esc(ardU(M,y[0]))+'</span><input type="number" inputmode="numeric" min="1" max="2000" data-ardg="'+i+'" value="'+y[1]+'" aria-label="Gramos de '+esc(ardU(M,y[0]))+'"><i>g</i><button type="button" data-ardx="'+i+'" aria-label="Quitar '+esc(ardU(M,y[0]))+'">×</button></li>';}).join("")+'</ul>'+
-    '<div class="ardb"><span class="ardpo"><button type="button" data-ardpo="0.9" aria-label="Porción más chica">−</button><span>Porción</span><button type="button" data-ardpo="1.1" aria-label="Porción más grande">+</button></span><button type="button" class="btn ghost sm" data-arda="'+k+'">+ Alimento</button><button type="button" class="btn ghost sm" data-ardp="'+k+'">Otro platillo</button></div></section>';}
+    '<div class="ardb"><span class="ardpo"><button type="button" data-ardpo="0.9" aria-label="Porción más chica">−</button><span>Porción</span><button type="button" data-ardpo="1.1" aria-label="Porción más grande">+</button></span><button type="button" class="btn ghost sm" data-arda="'+k+'">+ Alimento</button><button type="button" class="btn ghost sm" data-ardp="'+k+'">Otro platillo</button><button type="button" class="btn ghost sm" data-ardq="'+k+'">Quitar</button></div></section>';}
 /* platillos del banco: primero los de ese tiempo; los que llevan sus alergias salen apagados */
 function ardPlatL(){var A=ARD,q=swNorm(A.q).trim(),t=A.k==="des"?"des":A.k==="pre"?"pre":"fuerte";
   return PLAT.filter(function(p){return (A.g==="*"||q||p.t===t)&&(!q||swNorm(LB(p.n)).indexOf(q)>=0);});}
-function ardTop(t,ch){return '<div class="bvtop armtop bib"><button type="button" class="lnk" data-ard="volver">← Menú '+ARD.m+'</button><b>'+t+'</b><span></span><input type="search" class="swq" id="ardq" placeholder="Buscar" aria-label="Buscar" value="'+esc(ARD.q)+'"><div class="chips">'+ch+'</div></div>';}
-function ardPlatHTML(){var A=ARD;return ardTop(ARDN[A.k],[["","Para "+ARDN[A.k].toLowerCase()],["*","Todos"]].map(function(x){return '<button type="button" class="chip" data-ardgr="'+x[0]+'" aria-pressed="'+(A.g===x[0])+'">'+x[1]+'</button>';}).join(""))+'<div class="arml" id="ardl">'+ardPlatLHTML()+'</div>';}
+function ardTop(t,ch){return '<div class="bvtop armtop bib"><button type="button" class="lnk" data-ard="volver">← Mi dieta</button><b>'+t+'</b><span></span><input type="search" class="swq" id="ardq" placeholder="Buscar" aria-label="Buscar" value="'+esc(ARD.q)+'"><div class="chips">'+ch+'</div></div>';}
+function ardPlatHTML(){var A=ARD;return ardTop(ARDN[A.k],[["","Para "+ARDN[A.k].toLowerCase()],["*","Todos"]].map(function(x){return '<button type="button" class="chip" data-ardgr="'+x[0]+'" aria-pressed="'+(A.g===x[0])+'">'+x[1]+'</button>';}).join(""))+(A.M[A.m][A.k]?'':'<button type="button" class="btn ghost armadd" data-arda="'+A.k+'">Crear el mío con alimentos</button>')+'<div class="arml" id="ardl">'+ardPlatLHTML()+'</div>';}
 function ardPlatLHTML(){var A=ARD;return ardPlatL().map(function(p){var al=platAl(p).filter(function(a){return A.al.indexOf(a)>=0;}),cr=A.emb&&p.crudo,no=!al.length&&!platOk(p,[],A.fuera),m=platMac(p);
     return '<button type="button" class="armo ardo" data-ardsel="'+p.id+'"'+(al.length||cr?' disabled':'')+'><span class="armim em">'+gusPlatIc(p,ALIM)+'</span><span><b>'+esc(p.n)+'</b><small>'+(A.sn?'':m.k+' kcal · '+m.p+' g de proteína')+'</small><small>'+p.ing.slice(0,5).map(function(y){return esc(ALIM[y[0]].n.replace(/ \(.*\)/,"").toLowerCase());}).join(", ")+(p.ing.length>5?"…":"")+'</small>'+
       (al.length?'<small class="armz">Lleva '+al.map(function(a){return ALG[a].replace(/ \(.*\)/,"");}).join(" y ")+': tienes alergia</small>':cr?'<small class="armz">Va crudo: no lo comas en el embarazo</small>':no?'<small class="armz">Lleva algo que marcaste que no comes</small>':'')+'</span></button>';}).join("")||'<p class="small muted">No encontré un platillo con eso. Puedes crearlo con alimentos.</p>';}
@@ -107,25 +114,32 @@ var ARDP={res:120,cdo:120,ave:120,pes:120,hue:100,leg:90,lac:100,cer:60,ver:100,
 function ardFin(){ardEl().querySelector("#ardtot").innerHTML=ardTotHTML();var A=ARD;ardKs(A.M).forEach(function(k){var s=ardEl().querySelector('[data-ardmac="'+k+'"]'),m=ardMac(A.M,A.M[A.m][k]);if(s)s.textContent=m.k+" kcal · "+m.p+" g prot.";});}
 function ardClic(ev){var t=ev.target,b,A=ARD;if(!A)return;var M=A.M,q=A.m,sc=t.closest("[data-k]"),c=sc?M[q][sc.dataset.k]:null;
   if((b=t.closest("[data-ardm]"))){A.m=b.dataset.ardm;ardPinta(true);return;}
+  if((b=t.closest("[data-ardab]"))){A.ab=A.ab===b.dataset.ardab?"":b.dataset.ardab;ardPinta();return;}
+  if((b=t.closest("[data-ardq]"))){delete M[q][b.dataset.ardq];ardPinta();return;}
+  if((b=t.closest("[data-ardalg]"))){var ag=b.dataset.ardalg,ia=A.al.indexOf(ag);if(ia>=0)A.al.splice(ia,1);else A.al.push(ag);MORE.ardal=true;ardPinta();return;}
   if((b=t.closest("[data-ardp]"))){A.v="plat";A.k=b.dataset.ardp;A.q="";A.g="";ardPinta(true);return;}
   if((b=t.closest("[data-arda]"))){A.v="ali";A.k=b.dataset.arda;A.q="";A.g="";A.sel=[];A.prop=null;ardPinta(true);return;}
   if((b=t.closest("[data-ardx]"))&&c){c.ing.splice(+b.dataset.ardx,1);if(!c.ing.length)delete M[q][sc.dataset.k];ardPinta();return;}
   if((b=t.closest("[data-ardpo]"))&&c){var f=+b.dataset.ardpo;c.ing.forEach(function(y){var g=y[1]*f;g=g>=50?Math.round(g/5)*5:Math.round(g);if(g===y[1])g+=f>1?1:-1;y[1]=Math.max(1,Math.min(2000,g));});ardPinta();return;}
   if((b=t.closest("[data-ardgr]"))){A.g=b.dataset.ardgr;var sx=b.parentNode.scrollLeft;ardPinta(true);var ch=ardEl().querySelector(".chips");if(ch)ch.scrollLeft=sx;return;}
-  if((b=t.closest("[data-ardsel]"))){var p=PLAT.filter(function(x){return x.id===b.dataset.ardsel;})[0];if(!p)return;var r={id:p.id,n:p.n,ing:p.ing.map(function(y){return y.slice();})};if(p.pos)r.pos=p.pos;M[q][A.k]=r;A.v="menu";ardPinta(true);return;}
+  if((b=t.closest("[data-ardsel]"))){var p=PLAT.filter(function(x){return x.id===b.dataset.ardsel;})[0];if(!p)return;var r={id:p.id,n:p.n,ing:p.ing.map(function(y){return y.slice();})};if(p.pos)r.pos=p.pos;M[q][A.k]=r;A.v="menu";A.ab="";ardPinta(true);return;}
   if((b=t.closest("[data-ardal]"))){var id=b.dataset.ardal,i=A.sel.indexOf(id);if(i>=0)A.sel.splice(i,1);else if(A.sel.length+(M[q][A.k]?M[q][A.k].ing.length:0)<20)A.sel.push(id);$("ardl").innerHTML=ardAliLHTML();var g=ardEl().querySelector('[data-ard="agregar"]');g.disabled=!A.sel.length;g.textContent=A.sel.length?"Agregar "+A.sel.length:"Toca los que quieras";return;}
   if(!(b=t.closest("[data-ard]")))return;var a=b.dataset.ard;
-  if(a==="cancelar"){if(A.sale||JSON.stringify(M)===A.ini){ardCierra();return;}A.sale=true;ardPinta(true);return;}
+  if(a==="cancelar"){if(A.sale||ardHue(M,A.al)===A.ini){ardCierra();return;}A.sale=true;ardPinta(true);return;}
   if(a==="volver"){A.v="menu";ardPinta(true);return;}
   if(a==="copiar"){M[q]=JSON.parse(JSON.stringify(M[q==="A"?"B":"A"]));ardPinta(true);return;}
-  if(a==="sug"){var D=A.sug();if(D&&D.menus.length){A.M=ardDe(D);ardPinta(true);}else $("arderr").textContent="Sin lo que no puedes comer, no alcanzan los platillos de la app. Créalos con alimentos.";return;}
-  if(a==="agregar"){var x=M[q][A.k]||(M[q][A.k]={id:"mio",n:"Mi "+ARDN[A.k].toLowerCase(),ing:[]});A.sel.forEach(function(k){x.ing.push([k,ARDP[ardA(M,k).g]||100]);});A.sel=[];A.v="menu";ardPinta(true);return;}
+  if(a==="sug"){var D=A.sug();if(D&&D.menus.length){A.M=ardDe(D);A.dos=Object.keys(A.M.B).length>0;ardPinta(true);}else $("arderr").textContent="Sin lo que no puedes comer, no alcanzan los platillos de la app. Créalos con alimentos.";return;}
+  if(a==="agregar"){var x=M[q][A.k]||(M[q][A.k]={id:"mio",n:"Mi "+ARDN[A.k].toLowerCase(),ing:[]});A.sel.forEach(function(k){x.ing.push([k,ARDP[ardA(M,k).g]||100]);});A.sel=[];A.v="menu";A.ab=A.k;ardPinta(true);return;}
   if(a==="propio"){A.prop={n:A.q.trim()};$("ardl").innerHTML=ardAliLHTML();$("ardpn").focus();return;}
   if(a==="crear"){var n=ardTx($("ardpn").value,50),v={n:n,g:"mio"},err=n.length<2?"Escribe el nombre.":"";["k","p","h","l","fi"].forEach(function(z){var s=$("ardp-"+z).value;if(!err&&s===""&&z!=="fi")err="Llena calorías, proteína, carbohidratos y grasa.";v[z]=+s||0;});
     var nid=("mio-"+slug(n)).slice(0,40).replace(/-+$/,""),L={};L[nid]=v;if(!err&&!ardSanAlim(L)[nid])err="Revisa los números: son por cada 100 g.";if(!err&&M.alim[nid])err="Ya tienes un alimento con ese nombre.";if(err){$("ardperr").textContent=err;return;}
     M.alim[nid]=ardSanAlim(L)[nid];A.sel.push(nid);A.prop=null;A.q="";A.g="mio";ardPinta(true);return;}
-  if(a==="guardar"){var f2=ardFalta(M);if(f2){$("arderr").textContent=f2;ardEl().scrollTop=0;return;}var fin=A.fin;ardCierra();fin(ardSan(M));}}
+  if(a==="guardar"){var f2=ardFalta(M),ch2=ardChoca(M,A.al,A.emb),al=A.al.slice();
+    if(ch2.length)f2="Cambia esto por tus alergias"+(A.emb?" o tu embarazo":"")+": "+ch2[0]+".";
+    else if(f2&&A.borr){var bo=A.borr;ardCierra();bo(ardSan(M),al,f2);return;}
+    if(f2){$("arderr").textContent=f2;ardEl().scrollTop=0;return;}var fin=A.fin;ardCierra();fin(ardSan(M),al);}}
 function ardCambio(ev){var t=ev.target,A=ARD;if(!A)return;if(t.dataset.ardn4){A.M.n4=t.checked;ardPinta();return;}
+  if(t.dataset.arddos){A.dos=t.checked;if(!A.dos){if(!Object.keys(A.M.A).length)A.M.A=A.M.B;A.M.B={};}A.m=A.dos?"B":"A";A.ab="";ardPinta(true);return;}
   var sc=t.closest("[data-k]"),c=sc&&A.M[A.m][sc.dataset.k];if(c&&t.dataset.ardg){t.value=c.ing[+t.dataset.ardg][1];}}
 function ardEscribe(ev){var t=ev.target,A=ARD;if(!A)return;if(t.id==="ardq"){A.q=t.value.slice(0,40);$("ardl").innerHTML=A.v==="plat"?ardPlatLHTML():ardAliLHTML();return;}
   var sc=t.closest("[data-k]"),c=sc&&A.M[A.m][sc.dataset.k];if(!c)return;if(t.dataset.ardn){c.n=ardTx(t.value,60)||"Mi platillo";return;}
@@ -142,16 +156,19 @@ function ardAjusta(p){var D=p.DIETA,r=p.BV&&p.BV.r;if(!D||!r||typeof r!=="object
   if(!r.sexo||!r.objetivo||!(r.peso>=35&&r.peso<=250)||!(r.estatura>=130&&r.estatura<=220)||typeof r.edad!=="number")return false;
   function L(v){return Array.isArray(v)?v:[];}
   var G0=L(r.gusta).slice();L(r.gustaA).forEach(function(x){var a=ALIM[x];if(a&&/^(res|cdo|ave|pes|hue|lac|leg)$/.test(a.g)&&G0.indexOf(a.g)<0&&L(r.fuera).indexOf(a.g)<0)G0.push(a.g);});
-  var sn=p.BV.sn===1,G=genDieta({sexo:r.sexo==="m"?"m":"h",edad:r.edad,peso:r.peso,estatura:r.estatura,nivel:r.nivel||0,dias:p.RUT&&p.RUT.dias?Object.keys(p.RUT.dias).length:0,deps:depPlan(),sinGym:p.BV.ng===1,objetivo:r.objetivo,comidas:r.comidas,
-    polvo:r.polvo,alergias:L(r.alergias),fuera:L(r.fuera),embarazo:r.sexo!=="h"&&!!r.emb,scoff:sn?2:0,gusta:G0,gustaA:L(r.gustaA),siPlat:L(r.siPlat),noPlat:L(r.noPlat),semilla:r.sem});
+  var sn=p.BV.sn===1,G=genDieta({sexo:r.sexo==="m"?"m":"h",edad:r.edad,peso:r.peso,estatura:r.estatura,nivel:r.nivel||0,dias:p.RUT&&p.RUT.dias?Object.keys(p.RUT.dias).length:p.BV.ng===1?0:+r.dieD||0,deps:depPlan(),sinGym:p.BV.ng===1||!(p.RUT&&p.RUT.dias)&&r.dieD===0,objetivo:r.objetivo,comidas:r.comidas,
+    polvo:r.polvo,alergias:L(r.alergias),fuera:L(r.fuera),embarazo:r.sexo!=="h"&&!!r.emb,scoff:sn?2:0,gusta:G0,gustaA:L(r.gustaA),siPlat:L(r.siPlat),noPlat:L(r.noPlat),semilla:typeof r.semD==="number"?r.semD:r.sem});
   var o={meta:G,sn:sn,emb:!!r.emb},N=!D.mia?G:D.porArmar?ardLuego(o):ardDIETA(ardDe(D),o);if(!N||(!D.mia&&!N.menus.length))return false;
   if(!D.mia)L(D.notas).forEach(function(x){if(/^Escribiste alergias/.test(x))N.notas.unshift(x);});
   ardPon(p,N);return true;}
 function ardOn(){return !!(PF.BV&&!PF.BV.salud&&!PF.BV.pend&&PF.DIETA&&!PF.DIETA.porSalud);}
-function ardBtnHTML(){return ardOn()?'<button type="button" class="btn ghost armed" data-armard="1">'+(PF.DIETA.menus&&PF.DIETA.menus.length?'Editar mi dieta':'Armar mi dieta')+'</button>':'';}
+function ardBtnHTML(){return ardOn()?'<button type="button" class="btn ghost armed" data-armard="1">'+(PF.DIETA.menus&&PF.DIETA.menus.length?'Editar mi dieta':'Armar mi dieta')+'</button>'+crOtra("die"):'';}
 function ardEdita(){if(!ardOn())return;var D=PF.DIETA,r=PF.BV.r&&typeof PF.BV.r==="object"?PF.BV.r:{},L=function(v){return Array.isArray(v)?v:[];},G=D.mia&&!D.meta?null:{bmr:D.bmr,get:D.get,kcal:D.kcal,p:D.p,l:D.l,h:D.h,ritmo:D.ritmo,sinNumeros:!!D.sinNumeros,objetivo:D.objetivo,notas:L(D.notas)};
-  ardAbrir({M:ardDe(D),al:L(r.alergias),fuera:L(r.fuera),emb:!!r.emb,sn:SN,meta:G,fin:function(M){
-    var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.BV)return;var N=ardDIETA(M,{meta:G,sn:SN,emb:!!r.emb});if(!N)return;
-    ardPon(p,N);if(p.BV.r&&typeof p.BV.r==="object")p.BV.r.come="mia";sput("perfil",{p:p});toast("Dieta guardada");setTimeout(function(){location.reload();},500);}});}
+  var hay=!!(D.menus&&D.menus.length),M0=hay?ardDe(D):crBorr()||{n4:false};
+  function guarda(al,fn,t){var old=sget("perfil"),p=old&&old.p?JSON.parse(JSON.stringify(old.p)):null;if(!p||!p.BV)return;
+    if(!p.BV.r||typeof p.BV.r!=="object")p.BV.r={};p.BV.r.alergias=al;if(fn(p)===false)return;sput("perfil",{p:p});toast(t);setTimeout(function(){location.reload();},700);}
+  ardAbrir({M:M0,al:L(r.alergias).slice(),fuera:L(r.fuera),emb:!!r.emb,sn:SN,meta:G,gen:true,
+    borr:hay?null:function(M,al,f){guarda(al,function(p){p.BV.r.dieM=M;},"Guardado. "+f);},
+    fin:function(M,al){guarda(al,function(p){var N=ardDIETA(M,{meta:G,sn:SN,emb:!!r.emb});if(!N)return false;ardPon(p,N);p.BV.r.come="mia";delete p.BV.r.dieM;},"Dieta guardada");}});}
 if(typeof document!=="undefined")document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest("[data-armard]"))ardEdita();});
 if(typeof module!=="undefined")module.exports={ardSan:ardSan,ardSanAlim:ardSanAlim,ardMac:ardMac,ardTot:ardTot,ardFalta:ardFalta,ardChoca:ardChoca,ardDIETA:ardDIETA,ardDe:ardDe,ardLuego:ardLuego};

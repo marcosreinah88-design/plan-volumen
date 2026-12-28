@@ -711,9 +711,9 @@ function renderHero(){
   else if(pzd)av='<span class="hzav" style="--tc:var(--muted)"><i></i>Pausa</span>';
   else if(vacOn(d))av='<span class="hzav" style="--tc:var(--ok)"><i></i>Vacaciones</span>';
   var tile=function(attr,open,ring,t,sub,id){return '<button type="button" class="hzt"'+attr+' aria-expanded="'+open+'">'+ring+'<span class="hztx"><b>'+esc(t)+'</b><span id="'+id+'">'+esc(sub)+'</span></span>'+HZI.flecha+'</button>';};
-  var gTile=NORUT?'<div class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+esc(gt)+'</b><span id="hzgs">'+esc(gs)+'</span></span></div>':
+  var gTile=NORUT?'<'+(crRut()?'button type="button" data-crv="entreno"':'div')+' class="hzt">'+hzRing(0,gc,gi)+'<span class="hztx"><b>'+esc(gt)+'</b><span id="hzgs">'+esc(gs)+'</span></span>'+(crRut()?HZI.flecha+'</button>':'</div>'):
     tile(' data-rpick'+(rk?' data-chg':''),rpick,hzRing(0,gc,gi),gt,gs,"hzgs");
-  var fTile=tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),V.arm?'Sin dieta':'Menú '+V.lab(mi),'','hzfs');
+  var fTile=V.arm?tile(' data-crv="comida"',false,hzRing(0,"var(--ok)",HZI.plato),'Sin dieta','','hzfs'):tile(' data-mpick'+(chg?' data-chg':''),mpick,hzRing(0,"var(--ok)",HZI.plato),'Menú '+V.lab(mi),'','hzfs');
   $("hero").style.setProperty("--dc",dcol(k));
   $("hero").innerHTML='<div class="hzh"><b>'+esc(DY.n+' '+d.getDate())+'</b><span>'+esc(rel||MES3[d.getMonth()])+'</span>'+av+'</div>'+
     '<div class="hzg" id="dsum" data-rest="'+rest+'">'+gTile+fTile+'</div>'+
@@ -1118,7 +1118,7 @@ var TOUR=[["sun","Hoy te dice qué toca","Arriba está lo que sigue. Cuando coma
   ["gym","Entreno: anota y marca","Escribe el peso y las reps de cada serie y toca la palomita. La app te dice cuánto peso usar la próxima vez."],
   ["meal","Comida: qué cocinar y comprar","Tu menú de la semana, qué cocinar el domingo y el miércoles, y la lista del súper."],
   ["chart","Progreso y Amigos","Progreso: peso, fuerza y constancia. En Amigos ves los entrenos de tus amigos. El engrane de arriba abre tu horario, la guía, tu cuerpo, fotos y ajustes."]],tourI=-1;
-function renderIntro(){var el=$("intro");if(el){var pd=bvPendHTML()||actHTML()||ctIntroHTML()||horIntroHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
+function renderIntro(){var el=$("intro");if(el){crVac();var pd=bvPendHTML()||crIntroHTML()||actHTML()||ctIntroHTML()||horIntroHTML();el.hidden=!pd;el.innerHTML=pd;}               // "Terminar de configurar" (bienvenida.js)
   if(tourI<0){var off=false;try{off=localStorage.getItem("pvmui:tour")==="1";}catch(e){}if(off)return;tourI=0;}
   renderTour();}
 function renderTour(){var el=$("tour");if(tourI<0||tourI>=TOUR.length){el.hidden=true;el.innerHTML="";return;}
@@ -1388,11 +1388,10 @@ function rodCard(){var d=woDate(),v=dayDoc(d).rod,L=rodList().filter(function(x)
   var b='';for(var i=0;i<=10;i++)b+='<button type="button" data-rod="'+i+'"'+(roWo()?' disabled':'')+' aria-pressed="'+(v===i)+'" class="'+(i<=1?'g':i<=3?'w':'r')+'">'+i+'</button>';
   return '<article class="card rod"><div class="sec-h"><h3 style="font-size:1rem">¿Cómo quedó la rodilla?</h3><span class="r small muted">0 nada · 10 mucho</span></div><div class="rodb" role="group" aria-label="Dolor de rodilla de 0 a 10">'+b+'</div><p class="small muted">'+rodMsg(v)+'</p>'+(L.length?'<p class="small muted">Antes: '+L.map(function(x){return fmtD(x[0])+' <b style="color:var(--fg)">'+x[1]+'</b>';}).join(' · ')+'</p>':'')+'</article>';}
 function norutHTML(){
-  /* sin rutina por elección (la quiso armar a mano y la dejó para después), no por salud */
-  if(PF.BV&&PF.BV.parq!==1)return '<div class="card norut"><h2>Arma tu rutina</h2><p>Elige tus días, tus ejercicios, series y descansos. También puedes partir de una sugerida.</p><button type="button" class="btn pri" data-armar="gym">Armar mi rutina</button></div>';
+  if(PF.BV&&PF.BV.parq!==1)return crEntHTML();   /* todavía no la hace: a mano o generada (crear.js) */
   return '<div class="card norut"><span class="eyebrow">Rutina en pausa</span><h2>Primero, el visto bueno de tu médico</h2>'+
   '<p>Contestaste "sí" en alguna pregunta de salud. Antes de hacer ejercicio, pregúntale a tu médico si puedes y qué cuidar.</p>'+
-  '<p class="small muted">Tu plan de comida sí está listo. Tu rutina sale cuando lo tengas.</p>'+
+  '<p class="small muted">Tu rutina sale cuando lo tengas.</p>'+
   '<label class="bvc"><input type="checkbox" id="norutck"> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>'+
   '<button type="button" class="btn pri" data-norut="1" disabled>Armar mi rutina</button></div>';}
 function renderEntreno(){
@@ -1998,9 +1997,10 @@ function renderComida(){var VT=vacOn(TODAY),V=N2,early=+TODAY<+N2.cut;
   if(axt.length&&!V.vacio)h='<p class="alert">Escribiste alergias que la app no reconoce: '+esc(axt.join(", "))+'. Revisa los ingredientes de cada platillo o pide un plan a un nutriólogo.</p>'+h;
   /* dieta generada sin menús (alergias sin platillos todavía) */
   if(V.vacio)h=V.pend?'<div class="card" style="display:grid;gap:10px"><p>Tu plan de comida sale cuando termines de configurar.</p><button type="button" class="btn pri sm" data-bvsig="1" style="justify-self:start">Terminar de configurar</button></div>':
-    V.arm?'<div class="card norut"><h2>Arma tu dieta</h2><p>Escoge platillos o créalos con tus alimentos y gramos.</p><button type="button" class="btn pri" data-armard="1">Armar mi dieta</button></div>':
+    crDie()?'<div class="card crc">'+crBloque("die")+'</div>':
     '<div class="card"><p>'+(V.salud?esc(GDI_SALUD):'La app todavía no tiene menús sin todo lo que no puedes comer. Pide un plan a un nutriólogo.')+'</p></div>'+ardBtnHTML();
   else if(cmSeg==="semana")h+=ardBtnHTML();
+  $("cmseg").hidden=!!V.vacio;if(V.vacio)$("menus").hidden=true;
   $("cmbody").innerHTML=h;
 }
 $("menus").addEventListener("click",function(e){if(e.target.closest("[data-mwo]")){cmWkOpen=!cmWkOpen;renderComida();return;}var b=e.target.closest("[data-m]");if(!b)return;cmWkOpen=false;cmWk=+b.dataset.m;cmDay=null;cmCk=null;renderComida();});

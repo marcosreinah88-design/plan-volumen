@@ -1,5 +1,7 @@
 /* ===== Cuenta con respaldo (pedido por Marcos el 24 dic 2026: "cuentas con respaldo", que nadie pierda su avance al cambiar de celular)
-   Ajustes → Tus datos → "Tu cuenta". Opcional. Para perfiles de la bienvenida (PF.BV) y para quien toca "Ya uso la app" en un equipo
+   Obligatoria para usar la app desde el 28 dic 2026 (Marcos en tarjeta: "Obligatoria para todos"): ctDebe/ctExige la piden al abrir, después de los
+   avisos, sin X ni Escape. Quien ya tenía plan o registros y no logra crearla por una falla de red entra esa vez con «Ahora no puedo».
+   También en Ajustes → Tus datos → "Tu cuenta". Para perfiles de la bienvenida (PF.BV) y para quien toca "Ya uso la app" en un equipo
    nuevo. Marcos sigue con su sincronización de GitHub: con ghOn() la cuenta no aparece (no se mezclan dos sincronizaciones).
    - Formas de entrar (Marcos, 24 dic: que sea fácil y que él no pueda ver los datos): passkey (Face ID o huella, la recomendada),
      Google y Microsoft (CTA_ID en legal.js; Apple no, cobra) y usuario + contraseña. No hay clave de recuperación: "nadie la va a guardar".
@@ -90,6 +92,12 @@ function ctGate(){return typeof bvGateOn==="function"&&bvGateOn();}
 function ctExtL(){return typeof CTA_EXT!=="undefined"?CTA_EXT.filter(function(x){return CT_NB[x];}):[];}
 function ctPuede(){return !!(CTA_ON&&PWA&&NUBE.url&&NUBE.pub&&typeof niaToken==="function"&&!ghOn()&&window.crypto&&crypto.subtle&&(PF.BV||ctGate()));}
 function ctOn(){return ctPuede()&&!!ctGet();}
+/* ¿hay que pedir la cuenta? Nunca con GitHub, en el artefacto, con CTA_ON=false ni para Marcos (sin PF.BV): ahí ctPuede() es false */
+function ctDebe(){return !CT.luego&&ctPuede()&&!!PF.BV&&lgVigente()&&!ctGet();}
+function ctExige(p){if(ctDebe()&&!ctLogOn()){CT.p=p||"crear";CT.f={};ctPinta();}}
+/* ya tenía algo suyo en este equipo: no se le puede dejar fuera de sus datos si falla la red */
+function ctTiene(){return !!(PF.RUT||PF.DIETA&&PF.DIETA.menus&&PF.DIETA.menus.length)||Object.keys(allDocs()).some(function(k){return /^(d-|weights$|tanita$|medidas$)/.test(k);});}
+function ctSinRed(){return !navigator.onLine||CT.red;}
 
 /* ---------- nube ---------- */
 function ctRpc(fn,body,otra){
@@ -157,7 +165,7 @@ function ctPkCrea(us){var n="Mi respaldo · "+new Date().getDate()+" "+MES3[new 
 
 /* ---------- crear, entrar, cambiar ---------- */
 function ctHaz(fn){if(CT.busy)return;CT.busy=true;CT.err="";var p=fn();ctPinta();   /* fn antes de pintar: la passkey se pide dentro del toque */
-  return p.then(function(){CT.busy=false;ctPinta();},function(e){CT.busy=false;CT.err=ctErr(e);ctPinta();});}
+  return p.then(function(){CT.busy=false;ctPinta();},function(e){CT.busy=false;CT.err=ctErr(e);if(/^(red|falta|sesion|captcha|limite|lleno|extred|pkno)$/.test(e&&e.message)||!CTE[e&&e.message])CT.red=1;ctPinta();});}
 function ctFalla(m){CT.err=CTE[m];ctPinta();}
 /* t: c contraseña · p passkey */
 function ctCrear(t){var us=t==="c"?ctUs(CT.f.u):ctUsAzar(),pw=ctPw(CT.f.p),mal;
@@ -233,12 +241,12 @@ function ctExtVuelve(){var q=new URLSearchParams(location.hash.length>1?location
   if(!o||!q.get("state"))return;
   history.replaceState(null,"",location.pathname);localStorage.removeItem("pvmct:o");
   var N=CT_NB[o.x],s=ctGet();if(q.get("state")!==o.st||!ctPuede()||Date.now()-o.t>900000||!N||(o.m==="agrega")!==!!(s&&!s.fuera))return;
-  show("ajustes",{aj:"Tus datos"});CT.p=o.m==="agrega"?"":o.m;CT.f=o.m==="crear"?{ok:true}:{};
+  if(o.m==="agrega"||ctGate())show("ajustes",{aj:"Tus datos"});CT.p=o.m==="agrega"?"":o.m;CT.f=o.m==="crear"?{ok:true}:{};
   if(q.get("error"))return ctFalla("ext");
   ctHaz(function(){return N.tok(q,o).then(function(t){if(!t)throw new Error("ext");return N.lista(t).then(function(L){L=ctNbLee(L);
     if(o.m==="agrega")return ctNbAgrega(N,t,L);
     return ctNbEntra(L,N.l,0).catch(function(e){if(e.message!=="extno"||o.m!=="crear")throw e;return ctNbCrea(N,t,L);});});});});}
-function ctSalir(){ctHaz(function(){return ctSync().then(function(){return ctRpc("cta_salir",{});}).then(function(){ctSet(null);CT.p="";CT.serr="";toast("Sesión cerrada. Tus registros siguen en este equipo");});});}
+function ctSalir(){ctHaz(function(){return ctSync().then(function(){return ctRpc("cta_salir",{});}).then(function(){ctSet(null);CT.p=PF.BV?"entrar":"";CT.serr="";toast("Sesión cerrada. Tus registros siguen en este equipo");});});}
 function ctBorrar(){if(ctUs(CT.f.b)!=="borrar"){CT.err="Falta escribir BORRAR.";return ctPinta();}
   ctHaz(function(){return ctRpcS("cta_borrar",{}).then(function(){ctSet(null);CT.f={};CT.p="";CT.serr="";toast("Cuenta y respaldo borrados de la nube");});});}
 function ctAmigos(){ctHaz(function(){return ctRpcS("cta_traer_amigos",{}).then(function(){ctPon({am:0});toast("Tus amigos ya están en este equipo");setTimeout(function(){location.reload();},1200);});});}
@@ -265,7 +273,7 @@ function ctCard(){var s=ctGet(),h="",st="";
       '<p class="small muted">Se guarda solo. Las fotos no se incluyen.</p>'+ctProtH(s)+(CT.err?'<p class="note" role="alert">'+esc(CT.err)+'</p>':'')+
       '<div class="gbtns"><button type="button" class="btn ghost" data-ct="ya"'+(CT.busy?' disabled':'')+'>Guardar ahora</button><button type="button" class="btn ghost" data-ct="salir"'+(CT.busy?' disabled':'')+'>Cerrar sesión</button></div>'+
       more("ctmas","Más opciones",'<div class="gbtns">'+((s.f||"").indexOf("c")>=0?'<button type="button" class="btn ghost sm" data-ct="clave">Cambiar contraseña</button>':'')+'<button type="button" class="btn ghost sm" data-ct="borrar">Borrar cuenta</button></div>');}
-  else{var g=ctGate();h='<p class="small muted">'+(g?'Entra y tu plan, tus registros y tus récords aparecen aquí.':'Si cambias o pierdes tu celular, entras y sigues donde te quedaste. Es gratis y opcional.')+'</p>'+
+  else{var g=ctGate();h='<p class="small muted">'+(g?'Entra y tu plan, tus registros y tus récords aparecen aquí.':'Si cambias o pierdes tu celular, entras y sigues donde te quedaste. Es gratis.')+'</p>'+
       '<div class="gbtns">'+(g?'':'<button type="button" class="btn pri" data-ct="crear">Crear cuenta</button>')+'<button type="button" class="btn '+(g?'pri':'ghost')+'" data-ct="entrar">'+(g?'Entrar a mi cuenta':'Ya tengo cuenta')+'</button></div>'+
       more("ctq","Qué se guarda y quién lo ve",'<p class="small muted">Tu plan, registros, pesos, medidas y ajustes, sin fotos. Se cifran en tu celular antes de subir y solo tú los puedes abrir. Nosotros no podemos verlos.</p>');}
   return ajRow("Tu cuenta",st,h);}
@@ -288,9 +296,9 @@ function ctVias(m){var L=ctExtL(),pk=ctPkPuede(),c=m==="crear";
     (pk||L.length?'':'<button type="button" class="ctb ctpk" data-ct="'+m+'c"><span>Usar usuario y contraseña</span></button>')+'</div>'+(pk||L.length?ctLnk(m+"c","Usar usuario y contraseña"):'');}
 function ctLogOn(){return /^(crear|entrar)c?$|^ayuda$/.test(CT.p);}
 function ctLogHTML(){var p=CT.p,g=ctGate(),c=p.indexOf("crear")===0,h,t=c?"Crea tu cuenta":"Entra a tu cuenta",
-    su=c?"Si cambias de celular, sigues donde te quedaste. Es gratis.":PF.BV?"Tus registros de este equipo se juntan con los de tu cuenta.":"Tu plan, tus registros y tus récords aparecen aquí.";
-  if(p==="crear")h=ctErrH()+ctOk()+ctVias("crear")+'<p class="ctsw">¿Ya tienes cuenta? '+ctLnk("entrar","Entra")+'</p>';
-  else if(p==="entrar")h=ctErrH()+ctVias("entrar")+'<p class="ctsw">'+(g?'':'¿Eres nuevo? '+ctLnk("crear","Crea tu cuenta")+' · ')+ctLnk("ayuda","No puedo entrar")+'</p>';
+    de=ctDebe(),ti=PF.BV&&ctTiene(),su=c?(ti&&de?"Ahora hace falta para usar la app. Tus registros se quedan y además se respaldan. Es gratis.":de?"Último paso. Si cambias de celular, sigues donde te quedaste. Es gratis.":"Si cambias de celular, sigues donde te quedaste. Es gratis."):ti?"Tus registros de este equipo se juntan con los de tu cuenta.":"Tu plan, tus registros y tus récords aparecen aquí.";
+  if(p==="crear")h=ctErrH()+ctOk()+ctVias("crear")+'<p class="ctsw">¿Ya tienes cuenta? '+ctLnk("entrar","Entra")+'</p>'+ctSale(de,ti);
+  else if(p==="entrar")h=ctErrH()+ctVias("entrar")+'<p class="ctsw">'+(g?'':'¿Eres nuevo? '+ctLnk("crear","Crea tu cuenta")+' · ')+ctLnk("ayuda","No puedo entrar")+'</p>'+ctSale(de,ti);
   else if(p==="crearc"){su="Inventa un usuario que no diga quién eres. Cuando tu celular te ofrezca guardar la contraseña, acepta.";
     h=ctForm("crear",ctIn("u","Usuario",{ac:"username"})+ctIn("p","Contraseña (10 caracteres o más)",{pw:1,ac:"new-password"})+ctOjo()+ctOk()+ctErrH()+ctBt("Crear cuenta"));}
   else if(p==="entrarc")h=ctForm("entrar",ctIn("u","Usuario",{ac:"username"})+ctIn("p","Contraseña",{pw:1,ac:"current-password"})+ctOjo()+ctErrH()+ctBt("Entrar"))+ctLnk("ayuda","Olvidé mi contraseña");
@@ -300,8 +308,10 @@ function ctLogHTML(){var p=CT.p,g=ctGate(),c=p.indexOf("crear")===0,h,t=c?"Crea 
     '<li><b>Desde otro equipo.</b> Si tu cuenta sigue abierta en alguno, ahí cambias la contraseña o agregas otra forma de entrar.</li></ol>'+
     '<p class="small muted">Tu respaldo solo lo abres tú. Si ninguna funciona, nosotros no podemos abrirlo ni recuperarlo.</p><button type="button" class="ctb ctpk" data-ct="entrar"><span>Volver a intentar</span></button>';}
   var at=/^(crear|entrar)c$/.test(p)?p.slice(0,-1):p==="ayuda"?"entrar":"";
-  return '<div class="cttop"><button type="button" class="ctx" data-ct="'+(at||"no")+'" aria-label="'+(at?'Atrás':'Cerrar')+'"'+ctDis()+'>'+CT_SVG[at?"atras":"x"]+'</button></div><div class="bvbox ctlb"><div class="cthd"><img src="icons/icon-192.png" alt="" width="72" height="72"><h2 id="cth" tabindex="-1">'+t+'</h2><p>'+su+'</p></div>'+
+  return '<div class="cttop">'+(at||!de?'<button type="button" class="ctx" data-ct="'+(at||"no")+'" aria-label="'+(at?'Atrás':'Cerrar')+'"'+ctDis()+'>'+CT_SVG[at?"atras":"x"]+'</button>':'')+'</div><div class="bvbox ctlb"><div class="cthd"><img src="icons/icon-192.png" alt="" width="72" height="72"><h2 id="cth" tabindex="-1">'+t+'</h2><p>'+su+'</p></div>'+
     (CT.busy?'<p class="ctwait" role="status">Un momento…</p>':'')+h+(p==="ayuda"?'':'<p class="ctpie">'+CT_SVG.lock+'<span>Todo se cifra en tu celular. Solo tú puedes abrirlo: nosotros no. <button type="button" class="lgl" data-lg="p">Aviso de privacidad</button></span></p>')+'</div>';}
+/* cuenta obligatoria: quien no la quiere puede borrar lo suyo; quien ya tenía registros y no puede crearla por una falla, entra esta vez */
+function ctSale(de,ti){return !de?'':(ti&&ctSinRed()?'<button type="button" class="ctb ctpk" data-ct="luego"'+ctDis()+'><span>Ahora no puedo: entrar esta vez</span></button>':'')+'<p class="ctsw">'+ctLnk("nocta","No quiero cuenta: borrar mis datos")+'</p>';}
 function ctBt(t){return '<button type="submit" class="ctb ctpk"'+ctDis()+'><span>'+(CT.busy?'Un momento…':t)+'</span></button>';}
 function ctLogPinta(){var d=$("ctl"),on=ctLogOn()&&ctPuede();if(!on){if(d&&!d.hidden){d.hidden=true;d.innerHTML="";document.documentElement.classList.remove("bvon");}return;}
   if(!d){d=document.createElement("div");d.id="ctl";d.className="bv ctl";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-labelledby","cth");d.hidden=true;document.body.appendChild(d);
@@ -314,30 +324,28 @@ function ctComo(s){var N={g:"Google",m:"Microsoft",p:"Face ID o huella",c:"contr
 function ctProtH(s){var f=s.f||"",p=f.indexOf("p")>=0,nb=/[gm]/.test(f),L=nb?[]:ctExtL(),pk=!p&&ctPkPuede();if(!f||(!pk&&!L.length))return "";
   return '<div class="ctprot"><p><b>Agrega otra forma de entrar</b></p><p class="small muted">'+(p?'Si cambias de iPhone a Android, o al revés, Face ID y la huella no pasan solos. Así entras desde cualquier celular.':nb?'Con Face ID o huella entras con un toque, aunque un día no puedas usar tu '+(f.indexOf("g")>=0?"Google":"Microsoft")+'.':'Si olvidas tu contraseña, nadie puede restablecerla, tampoco nosotros.')+'</p>'+
     '<div class="ctvias">'+(pk?ctBPk("pka","Activar Face ID o huella","Recomendado"):'')+L.map(function(x){return ctBNb(x,"agrega");}).join("")+'</div></div>';}
-function ctPinta(){var c=$("ctcard");if(c)c.innerHTML=ctCard();ctLogPinta();}
-/* Hoy: invitación a crear cuenta cuando ya hay avance que perder (5 días con registros), y Amigos por traer */
+function ctPinta(){if(!ctLogOn()&&ctDebe())CT.p="crear";var c=$("ctcard");if(c)c.innerHTML=ctCard();ctLogPinta();}
+/* Hoy: Amigos por traer, y la cuenta por crear si entró esta vez sin ella */
 function ctIntroHTML(){if(!ctPuede()||ctGate())return "";var s=ctGet();
   if(s)return s.am?ctAviso("Tus amigos están en tu otro equipo","Tráelos para seguir viendo sus entrenos aquí.","amigos","Traer Amigos"):"";
-  try{if(localStorage.getItem("pvmui:ctno"))return "";}catch(e){return "";}
-  if(Object.keys(allDocs()).filter(function(k){return k.indexOf("d-")===0;}).length<5)return "";
-  return ctAviso("No pierdas tu avance","Crea una cuenta gratis y, si cambias de celular, sigues donde te quedaste.","ver","Crear cuenta",1);}
+  return CT.luego?ctAviso("No pierdas tu avance","Crea una cuenta gratis y, si cambias de celular, sigues donde te quedaste.","ver","Crear cuenta"):"";}
 /* Amigos, pantalla de entrada: quien cambió de celular recupera su perfil en vez de hacer otro */
 function ctAmgHTML(){var s=ctOn()?ctGet():null;return s&&s.am?'<div class="card ctamg">'+ctAviso("Ya tienes un perfil de Amigos","Está en tu otro equipo. Tráelo con tus amigos y publicaciones en vez de hacer uno nuevo.","amigos","Traer Amigos a este equipo")+'</div>':"";}
-function ctAviso(t,p,k,b,no){return '<h3>'+t+'</h3><p class="small muted">'+p+'</p><div class="gbtns"><button type="button" class="btn pri sm" data-ct="'+k+'">'+b+'</button>'+(no?'<button type="button" class="btn ghost sm" data-ct="ahorano">Ahora no</button>':'')+'</div>';}
+function ctAviso(t,p,k,b){return '<h3>'+t+'</h3><p class="small muted">'+p+'</p><div class="gbtns"><button type="button" class="btn pri sm" data-ct="'+k+'">'+b+'</button></div>';}
 if(typeof document!=="undefined"){(function(){
   document.addEventListener("click",function(e){var b=e.target.closest("[data-ct]");if(!b||CT.busy)return;var k=b.dataset.ct;
     if(/^((crear|entrar)c?|ayuda|clave|borrar)$/.test(k)){var u=CT.f.u||(k==="entrarc"&&ctGet()&&(ctGet().f||"").indexOf("c")>=0?ctGet().u:""),ok=/^crear/.test(k)&&CT.f.ok;CT.f=u?{u:u}:{};if(ok)CT.f.ok=true;CT.err="";CT.p=k;ctPinta();return;}
     if(k==="pk")return ctCrear("p");if(k==="pke")return ctEntrar("p");if(k==="pka")return ctPkAgrega();
     if(k.slice(0,2)==="x-")return ctExtVe(k.slice(2),b.dataset.ctm);
-    if(k==="no"){CT.p="";CT.f={};CT.err="";CT.ver=false;ctPinta();}
+    if(k==="no"){if(ctDebe()&&ctLogOn())return;CT.p="";CT.f={};CT.err="";CT.ver=false;ctPinta();}
     else if(k==="ver"){show("ajustes",{aj:"Tus datos"});var c=$("ctcard");if(c)c.scrollIntoView({block:"start"});if(!ctGet()){CT.p="crear";CT.err="";ctPinta();}}
-    else if(k==="ahorano"){try{localStorage.setItem("pvmui:ctno","1");}catch(er){}renderIntro();}
+    else if(k==="luego"||k==="nocta"){CT.luego=1;CT.p="";CT.f={};CT.err="";ctPinta();renderIntro();if(k==="nocta")show("ajustes",{aj:"Tus datos"});}
     else if(k==="ya")ctSync({man:1});else if(k==="salir")ctSalir();else if(k==="amigos")ctAmigos();
-    else if(k==="quita"){ctSet(null);CT.serr="";ctPinta();}
+    else if(k==="quita"){ctSet(null);CT.serr="";CT.p=PF.BV?"entrar":"";ctPinta();}
   });
   document.addEventListener("submit",function(e){var f=e.target.closest("[data-ctform]");if(!f)return;e.preventDefault();var k=f.dataset.ctform;
     if(k==="crear")ctCrear("c");else if(k==="entrar")ctEntrar("c");else if(k==="clave")ctCambiar();else if(k==="borrar")ctBorrar();});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ctLogOn()&&!CT.busy&&(!$("lg")||$("lg").hidden)){CT.p="";CT.f={};CT.err="";ctPinta();}});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ctLogOn()&&!ctDebe()&&!CT.busy&&(!$("lg")||$("lg").hidden)){CT.p="";CT.f={};CT.err="";ctPinta();}});
   document.addEventListener("input",function(e){var k=e.target.dataset&&e.target.dataset.ctf;if(k)CT.f[k]=e.target.value;});
   document.addEventListener("change",function(e){var d=e.target.dataset;if(!d)return;if(d.ctver){CT.ver=e.target.checked;ctPinta();}else if(d.ctok)CT.f.ok=e.target.checked;});
   document.addEventListener("visibilitychange",function(){if(!ctOn())return;ctSync();});

@@ -45,10 +45,10 @@ function lgMotor(id,dic){
   Object.keys(X).forEach(function(k){var i=k.indexOf(" ("),b=i>2?k.slice(0,i):"",j=b?X[k].indexOf(" ("):0;if(b&&k.length<70&&j>0&&!(b in X))X[b]=X[k].slice(0,j);});
   var XM=Object.create(null);Object.keys(X).forEach(function(k){if(k.length<70)XM[k.toLowerCase()]=X[k];});
   L.forEach(function(x){lgPals(x[0]).forEach(function(w){fre[w]=(fre[w]||0)+1;});});
-  /* cada frase con huecos se busca por su palabra más rara */
+  /* cada frase con huecos se busca por su palabra más rara; el punto final es opcional, para que gane la frase completa y no una corta como «{} de {}» */
   L.forEach(function(x){var ps=lgPals(x[0]).sort(function(a,b){return fre[a]-fre[b]||b.length-a.length;}),w=ps[0];if(!w)return;
     var fijo=x[0].replace(/\{\}/g,"").replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,"").length;
-    var re=new RegExp("^"+x[0].split("{}").map(function(p){return p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("([^]*?)")+"$");
+    var re=new RegExp("^"+x[0].split("{}").map(function(p){return p.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");}).join("([^]*?)")+(x[0].split("(").length>x[0].split(")").length?"(\\)?\\.?)$":"(\\.?)$"));
     (P[w]=P[w]||[]).push({re:re,t:x[1],f:fijo});});
   Object.keys(P).forEach(function(w){P[w].sort(function(a,b){return b.f-a.f;});});
   function mayus(s,o){return /^[A-ZÁÉÍÓÚÑ]/.test(o)?s.charAt(0).toUpperCase()+s.slice(1):s;}
@@ -89,10 +89,12 @@ function lgMotor(id,dic){
     var ps=lgPals(c),ya={},best=null,i,j,k;
     for(i=0;i<ps.length;i++){if(ya[ps[i]])continue;ya[ps[i]]=1;var B=P[ps[i]];if(!B)continue;
       for(j=0;j<B.length;j++){if(best&&B[j].f<=best.f)break;var m=B[j].re.exec(c);if(!m)continue;
-        var hs=[],mal=false;for(k=1;k<m.length;k++){var t=lgT(m[k],h+1,true);if(t==null){if(B[j].f<5&&/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(m[k])||(B[j].f<40&&m[k].split(" ").length>3)){mal=true;break;}t=m[k];}hs.push(t);}
-        if(!mal){best={f:B[j].f,t:B[j].t,h:hs};break;}}}
+        var hs=[],mal=false;for(k=1;k<m.length-1;k++){var t=lgT(m[k],h+1,true);if(t==null){if(B[j].f<5&&/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(m[k])||(B[j].f<40&&m[k].split(" ").length>3)){mal=true;break;}t=m[k];}hs.push(t);}
+        if(!mal){best={f:B[j].f,t:B[j].t,h:hs,p:m[m.length-1]};break;}}}
     if((!best||best.f<12)&&c.indexOf(" · ")>0){var ok=true,pt=c.split(" · ").map(function(x){var y=/[A-Za-zÁÉÍÓÚÑáéíóúñ]{2}/.test(x)?lgT(x,h+1,true):x;if(y==null)ok=false;return y;});if(ok)return pt.join(" · ");}
-    if(best){var n=0;return best.t.replace(/\{(\d?)\}/g,function(_,q){return best.h[q?q-1:n++]||"";});}
+    /* una lista ("glúteos, parte de atrás del muslo") va por partes antes que una frase muy corta como «{} de {}» */
+    if(best&&best.f<12)for(i=0;i<2;i++){var sp=["; ",", "][i];if(c.indexOf(sp)<0)continue;var okl=true,pl=c.split(sp).map(function(x){var y=lgT(x,h+1,true);if(y==null)okl=false;return y;});if(okl)return pl.join((id==="fr"&&!i?" ":"")+sp);}
+    if(best){var n=0;return best.t.replace(/\{(\d?)\}/g,function(_,q){return best.h[q?q-1:n++]||"";})+best.p;}
     if(/[^.]\.$/.test(c)&&(v=lgT(c.slice(0,-1),h+1,true))!=null)return v+".";
     if((v=/^([\d.,:×x%\/–\-½¼¾⅓⅔≈<>+ ]+)(\s*)(\D[^]*)$/.exec(c))&&v[1]){var r=lgT(v[3],h+1,true);if(r!=null)return v[1]+v[2]+r;}
     /* por partes. Un texto largo se traduce completo o se queda en español: nunca una frase a medias */

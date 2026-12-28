@@ -125,7 +125,7 @@ function horIni(){var H=horGet();if(H)return JSON.parse(JSON.stringify(H));
   HOR_DIAS.forEach(function(k){var d=addD(TODAY,(KEYS.indexOf(k)-TODAY.getDay()+7)%7),su=sueOf(d);
     o.d[k]={w:su[0],s:su[1],b:clsOf(d).map(function(c){return [c[0],c[1],c[2]||"Ocupado",c[3]?1:0];})};o.m[k]={};});
   return horVal(o);}
-function horIntroHTML(){if(!PF.BV||horGet()||(typeof bvPendOn==="function"&&bvPendOn())||(sget("cfg")||{}).horNo)return "";
+function horIntroHTML(){if(!PF.BV||horGet()||(typeof bvPendOn==="function"&&bvPendOn())||(sget("cfg")||{}).horNo||crRut()&&crDie())return "";
   return '<div class="card horin" style="display:grid;gap:10px"><div class="sec-h"><h3 style="font-size:1.05rem">¿A qué hora comer y entrenar?</h3></div>'+
     '<p class="small muted">Dime a qué hora te levantas y te duermes, y te lo acomodo. Toma un minuto.</p>'+
     '<div class="gbtns"><button type="button" class="btn pri sm" data-hor="abrir">Poner mi horario</button><button type="button" class="btn ghost sm" data-hor="no">Ahora no</button></div></div>';}
