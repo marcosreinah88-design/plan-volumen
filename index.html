@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-4+jRcjJyjBcgv9WqrT6FNAnhfYCOtArQDgm3VTeXh4g=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-DVuimJCoddZm57Bz2NwT10pztFrMtdjgX6/Qmh1GU3g=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:bea860dd69-->
+<!--pv-app--><!--pv-v:2c89230bae-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -2284,7 +2284,7 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .rsdb i.g b{background:var(--gym)}.rsdb i.f b{background:var(--diet)}
 .rsd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase}
 .rsd.hoy{border-color:var(--gym)}.rsd.hoy span{color:var(--gym)}
-.rsd.fut{opacity:.5}
+.rsd.fut{border-style:dashed}.rsd.fut em,.rsd.fut .rsdb{opacity:.5}
 .rsd[aria-pressed="true"]{background:var(--gym-soft);transform:translateY(-2px)}
 .rsd[aria-pressed="true"] span{color:var(--fg)}
 .rsd:active{transform:scale(.95)}
@@ -3137,7 +3137,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .crx b{font-size:1rem;line-height:1.2}
 .crx small{color:var(--muted);font-size:.8rem;line-height:1.3}
 .crx.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-.crx.pri small{color:rgba(255,255,255,.88)}
+.crx.pri small{color:#fff}
 .crx:active{transform:scale(.98)}
 .crno,.crdep,.crotra{justify-self:center;min-height:44px}
 .crotra{display:block;margin:0 auto}
@@ -3230,7 +3230,7 @@ html.vac #hero,html.vac #hwnav,html.vac #week,html.vac #next,html.vac #falta,htm
     <div class="view" id="yogav" style="gap:12px" hidden></div>
     <div class="card depc" id="depent" hidden></div>
     <div class="wnav" id="ewnav"></div>
-    <div class="chips" id="wdays" aria-label="Día de entreno"></div>
+    <div class="chips" id="wdays" role="group" aria-label="Día de entreno"></div>
     <div id="wohead"></div>
     <div class="card" id="woreco" hidden></div>
     <div id="jtbar" hidden></div>
@@ -3326,7 +3326,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
    - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
    - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
    ===== */
-var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"29fa023265","it":"036b718468","de":"79434ac87a","fr":"0343181aae"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"d34a3ae5fb","it":"4e5e5c55b4","de":"185bc10822","fr":"604c6f86f7"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
 var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
   it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
   de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
@@ -8415,7 +8415,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.28-48dbe0";
+var APPV="2026.12.28-e3541f";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -13013,6 +13013,7 @@ var AMG_E={sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No
   ocupado:"Ese usuario ya lo tiene alguien más. Prueba otro.",alias:"El usuario lleva de 3 a 20 caracteres: letras sin acentos, números, punto o guion bajo.",
   nombre:"Escribe un nombre de hasta 30 letras, sin comillas ni < >.",perfil:"Primero entra a Amigos.",dia:"Solo puedes publicar entrenos de la última semana.",
   datos:"El entreno es muy largo para publicarlo.",foto:"La foto no se pudo subir. Prueba con otra.",post:"Eso ya no está.",texto:"El texto va sin < > y hasta 80 letras.",
+  muchos:"Vas muy rápido. Espera unos segundos e intenta otra vez.",espacio:"Ya no caben más fotos por ahora. Publica sin foto o intenta otro día.",
   limite:"Ya subiste 10 historias hoy. Espera a que se borren las de ayer.",red:"Sin conexión con el servidor. Intenta más tarde."};
 function amgOn(){return !!(typeof PWA!=="undefined"&&PWA&&typeof NUBE!=="undefined"&&NUBE.url&&NUBE.pub&&typeof niaToken==="function");}
 function amgLS(k,d){try{var v=JSON.parse(localStorage.getItem("pvmamg:"+k)||"null");return v==null?d:v;}catch(e){return d;}}
@@ -13467,7 +13468,8 @@ var CTE={usuario:"El usuario lleva de 4 a 20 caracteres: letras sin acentos, nú
   corta:"La contraseña necesita al menos 10 caracteres. Tres palabras sueltas funcionan bien.",facil:"Esa contraseña es muy fácil de adivinar. Prueba con tres palabras sueltas.",
   clave:"El usuario o la contraseña no coinciden.",espera:"Demasiados intentos. Espera una hora y prueba otra vez.",
   acepto:"Marca la casilla para seguir.",limite:"Ya creaste varias cuentas hoy desde este equipo. Prueba mañana.",lleno:"Ya no hay espacio para cuentas nuevas. Tus registros siguen en este equipo; guarda un respaldo en archivo.",
-  ya:"Este equipo ya tiene una cuenta abierta.",grande:"Tu respaldo pasó del tamaño máximo. Guarda un respaldo en archivo y escríbenos.",datos:"Algo salió mal al preparar tu respaldo. Intenta otra vez.",
+  ya:"Este equipo ya tiene una cuenta abierta.",espacio:"La nube está llena por ahora. Tus registros siguen en este equipo; guarda un respaldo en archivo.",muchos:"Vas muy rápido. Espera unos segundos e intenta otra vez.",
+  grande:"Tu respaldo pasó del tamaño máximo. Guarda un respaldo en archivo y escríbenos.",datos:"Algo salió mal al preparar tu respaldo. Intenta otra vez.",
   sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez.",
   falta:"Las cuentas todavía no están disponibles. Intenta más tarde.",red:"Sin conexión con el servidor. Lo que anotes se queda aquí y se sube después.",
   abrir:"No se pudo abrir tu respaldo: está dañado o es de otra versión. No se tocó nada.",viejo:"Este celular es muy viejo para abrir tu respaldo. Actualiza su sistema e intenta otra vez.",
@@ -13544,7 +13546,7 @@ function ctRpc(fn,body,otra){
       function(e){var m=e&&e.message;throw new Error(m==="sesion"||m==="captcha"?m:"red");})
     .then(function(x){if(x.st===401&&!otra)return ctRpc(fn,body,true);
       if(x.st===404)throw new Error("falta");
-      if(x.st<200||x.st>=300)throw new Error("red");
+      if(x.st<200||x.st>=300){var m=x.j&&x.j.message;throw new Error(m==="muchos"||m==="espacio"?m:"red");}   /* topes: supabase/sql/limites.sql */
       if(x.j&&x.j.e)throw new Error(String(x.j.e));return x.j;},
       function(e){var m=e&&e.message;throw new Error(CTE[m]?m:"red");});}
 /* la sesión anónima de este equipo pudo vencer (30 días sin abrir): se vuelve a entrar con lo guardado, sin pedir la contraseña */
@@ -13576,7 +13578,8 @@ function ctSync(o){o=o||{};var en=ctGet();if(en&&en.en)o.entra=1;   /* si la pri
   return Promise.resolve().then(una).then(function(ok){
     var s=ctGet();if(ok&&s&&s.lv!==LEGAL_V&&lgVigente())ctRpcS("cta_acepta",{p_acepta:LEGAL_V}).then(function(){ctPon({lv:LEGAL_V});}).catch(function(){});
     ctFin(yo,"");if(o.man)toast(ok?"Respaldo al día":"Todavía no termina. Intenta en un momento.");return ok;},
-    function(e){ctFin(yo,ctErr(e));if(o.man)toast(ctErr(e));return false;});}
+    function(e){if(e&&e.message==="muchos"){ctFin(yo,"");ctSoon();if(o.man)toast(CTE.muchos);return false;}   /* otro equipo acaba de subir: se intenta solo en un rato */
+      ctFin(yo,ctErr(e));if(o.man)toast(ctErr(e));return false;});}
 function ctFin(yo,err){if(yo!==CT.run)return;CT.run=0;CT.serr=err;
   if(CT.cam){CT.cam=0;var a=document.activeElement;if(!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)))renderAll();}
   if(!CT.p)ctPinta();

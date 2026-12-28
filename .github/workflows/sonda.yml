@@ -1,0 +1,24 @@
+# Sonda semanal (28 dic 2026, pedido de Marcos: que no nos pase lo de las apps hechas con IA). Mira desde fuera la app publicada y la
+# nube real: tablas cerradas, CAPTCHA, funciones con sesión, archivos que no deben verse. Solo lee y no ve ningún secreto.
+# Si algo se abrió, falla y GitHub manda un correo. Gratis en repos públicos.
+name: Sonda de seguridad
+
+on:
+  schedule:
+    - cron: "41 14 * * 1"   # lunes 8:41 a. m. en México
+  pull_request:
+    paths: ["tests/sonda.js", ".github/workflows/sonda.yml", "supabase/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sonda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - run: node tests/sonda.js
