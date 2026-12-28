@@ -374,6 +374,107 @@ Hoy ya cenas así ¦ Tonight you already have this for dinner ¦ Stasera ceni gi
 Si no te cabe la leche, cámbiala por 1 yogur griego natural chico ¦ If the milk is too much, swap it for 1 small plain Greek yogurt ¦ Se il latte è troppo, sostituiscilo con 1 yogurt greco bianco piccolo ¦ Wenn dir die Milch zu viel ist, nimm stattdessen 1 kleinen griechischen Naturjoghurt ¦ Si le lait est de trop, remplace-le par 1 petit yaourt grec nature
 Un plato con la mitad de verduras, un cuarto de proteína (carne, pollo o pescado) y un cuarto de cereal (arroz, pasta, tortilla o papa). ¦ A plate with half vegetables, a quarter protein (meat, chicken or fish) and a quarter grains (rice, pasta, tortilla or potato). ¦ Un piatto con metà verdure, un quarto di proteine (carne, pollo o pesce) e un quarto di cereali (riso, pasta, tortilla o patate). ¦ Ein Teller mit zur Hälfte Gemüse, einem Viertel Eiweiß (Fleisch, Hähnchen oder Fisch) und einem Viertel Getreide (Reis, Nudeln, Tortilla oder Kartoffeln). ¦ Une assiette avec une moitié de légumes, un quart de protéines (viande, poulet ou poisson) et un quart de céréales (riz, pâtes, tortilla ou pomme de terre).
 comida@tab ¦ food ¦ cibo ¦ Essen ¦ repas
+# 28 dic 2026: entrada corta, hacer o generar, y armado a mano por renglones
+¿Por dónde empiezas? ¦ Where do you want to start? ¦ Da dove inizi? ¦ Womit fängst du an? ¦ Par où commences-tu ?
+Tu entreno y tu comida en un solo lugar ¦ Your workout and your food in one place ¦ Allenamento e cibo in un solo posto ¦ Dein Training und dein Essen an einem Ort ¦ Ton entraînement et tes repas au même endroit
+Hazlos a tu gusto o deja que la app los haga. ¦ Make them your way or let the app make them. ¦ Falli a modo tuo o lascia che li faccia l'app. ¦ Stell alles selbst zusammen oder lass die App es machen. ¦ Fais-les à ton goût ou laisse l'app les faire.
+Antes de entrar ¦ Before you start ¦ Prima di entrare ¦ Bevor du startest ¦ Avant d'entrer
+Aceptar y seguir ¦ Accept and continue ¦ Accetta e continua ¦ Akzeptieren und weiter ¦ Accepter et continuer
+Ya tengo cuenta ¦ I already have an account ¦ Ho già un account ¦ Ich habe schon ein Konto ¦ J'ai déjà un compte
+Tu rutina ¦ Your routine ¦ La tua routine ¦ Dein Trainingsplan ¦ Ta routine
+Tu dieta ¦ Your diet ¦ La tua dieta ¦ Dein Ernährungsplan ¦ Ton régime
+Hacerla yo ¦ Do it myself ¦ La faccio io ¦ Selbst machen ¦ La faire moi-même
+Seguir la mía ¦ Continue mine ¦ Continua la mia ¦ Meinen fortsetzen ¦ Continuer le mien
+Tus días, tus ejercicios y tus series. ¦ Your days, your exercises and your sets. ¦ I tuoi giorni, i tuoi esercizi e le tue serie. ¦ Deine Tage, deine Übungen und deine Sätze. ¦ Tes jours, tes exercices et tes séries.
+Qué comes en el desayuno, la comida y la cena. ¦ What you eat for breakfast, lunch and dinner. ¦ Cosa mangi a colazione, pranzo e cena. ¦ Was du zum Frühstück, Mittag- und Abendessen isst. ¦ Ce que tu manges au petit-déjeuner, au déjeuner et au dîner.
+Tú eliges cada ejercicio ¦ You choose every exercise ¦ Scegli tu ogni esercizio ¦ Du wählst jede Übung ¦ Tu choisis chaque exercice
+Tú eliges cada platillo ¦ You choose every dish ¦ Scegli tu ogni piatto ¦ Du wählst jedes Gericht ¦ Tu choisis chaque plat
+Generar rutina ¦ Generate routine ¦ Genera routine ¦ Trainingsplan erstellen ¦ Générer la routine
+Generar dieta ¦ Generate diet ¦ Genera dieta ¦ Ernährungsplan erstellen ¦ Générer le régime
+Generar otra rutina ¦ Generate another routine ¦ Genera un'altra routine ¦ Neuen Trainingsplan erstellen ¦ Générer une autre routine
+Generar otra dieta ¦ Generate another diet ¦ Genera un'altra dieta ¦ Neuen Ernährungsplan erstellen ¦ Générer un autre régime
+Contestas unas preguntas ¦ You answer a few questions ¦ Rispondi ad alcune domande ¦ Du beantwortest ein paar Fragen ¦ Tu réponds à quelques questions
+Hago otro deporte ¦ I do another sport ¦ Faccio un altro sport ¦ Ich mache einen anderen Sport ¦ Je fais un autre sport
+¿También quieres rutina de gym? ¦ Do you also want a gym routine? ¦ Vuoi anche una routine di palestra? ¦ Willst du auch einen Gym-Plan? ¦ Tu veux aussi une routine de salle ?
+La encuentras en Entreno ¦ You'll find it in Workout ¦ La trovi in Allenamento ¦ Du findest ihn unter Training ¦ Tu la trouves dans Entraînement
+La encuentras en Comida ¦ You'll find it in Food ¦ La trovi in Cibo ¦ Du findest ihn unter Essen ¦ Tu le trouves dans Repas
+Ya casi: revísala y guárdala. ¦ Almost there: check it and save it. ¦ Ci sei quasi: controllala e salvala. ¦ Fast fertig: prüfe ihn und speichere ihn. ¦ Presque fini : vérifie-le et enregistre-le.
+Si tienes una enfermedad, una lesión o estás embarazada, pregúntale antes a tu médico. ¦ If you have an illness or an injury, or you're pregnant, ask your doctor first. ¦ Se hai una malattia o un infortunio, o sei incinta, chiedi prima al tuo medico. ¦ Wenn du eine Krankheit oder Verletzung hast oder schwanger bist, frag vorher deinen Arzt. ¦ Si tu as une maladie ou une blessure, ou si tu es enceinte, demande d'abord à ton médecin.
+Los gramos de arroz, pasta, carne y pescado son en crudo. ¦ Grams of rice, pasta, meat and fish are raw weight. ¦ I grammi di riso, pasta, carne e pesce sono a crudo. ¦ Die Grammzahlen für Reis, Nudeln, Fleisch und Fisch gelten roh. ¦ Les grammes de riz, pâtes, viande et poisson sont à cru.
+Si tienes una enfermedad, estás embarazada o lactando, pregúntale antes a tu médico o nutriólogo. ¦ If you have an illness, are pregnant or breastfeeding, ask your doctor or nutritionist first. ¦ Se hai una malattia, sei incinta o allatti, chiedi prima al tuo medico o nutrizionista. ¦ Wenn du eine Krankheit hast, schwanger bist oder stillst, frag vorher deinen Arzt oder Ernährungsberater. ¦ Si tu as une maladie, es enceinte ou allaites, demande d'abord à ton médecin ou nutritionniste.
+¿Qué quieres entrenar? ¦ What do you want to train? ¦ Cosa vuoi allenare? ¦ Was willst du trainieren? ¦ Que veux-tu entraîner ?
+Puedes marcar varios. ¦ You can pick several. ¦ Puoi sceglierne più di uno. ¦ Du kannst mehrere wählen. ¦ Tu peux en choisir plusieurs.
+Días y tiempo ¦ Days and time ¦ Giorni e tempo ¦ Tage und Zeit ¦ Jours et temps
+Lo que puedas cumplir, no lo ideal. ¦ What you can stick to, not the ideal. ¦ Quello che riesci a mantenere, non l'ideale. ¦ Was du schaffst, nicht das Ideal. ¦ Ce que tu peux tenir, pas l'idéal.
+Tu salud y la comida ¦ Your health and food ¦ La tua salute e il cibo ¦ Deine Gesundheit und das Essen ¦ Ta santé et la nourriture
+Dos preguntas para cuidarte. ¦ Two questions to look after you. ¦ Due domande per prenderci cura di te. ¦ Zwei Fragen zu deinem Schutz. ¦ Deux questions pour prendre soin de toi.
+Lo que comes ¦ What you eat ¦ Quello che mangi ¦ Was du isst ¦ Ce que tu manges
+Tus alergias. Lo demás es opcional. ¦ Your allergies. The rest is optional. ¦ Le tue allergie. Il resto è facoltativo. ¦ Deine Allergien. Der Rest ist freiwillig. ¦ Tes allergies. Le reste est facultatif.
+Puedes cambiarla cuando quieras. ¦ You can change it whenever you want. ¦ Puoi cambiarla quando vuoi. ¦ Du kannst ihn jederzeit ändern. ¦ Tu peux la changer quand tu veux.
+¿Cuántos días a la semana haces pesas? ¦ How many days a week do you lift weights? ¦ Quanti giorni a settimana fai pesi? ¦ An wie vielen Tagen pro Woche machst du Krafttraining? ¦ Combien de jours par semaine fais-tu de la musculation ?
+Elige cuántos días haces pesas. ¦ Choose how many days you lift weights. ¦ Scegli quanti giorni fai pesi. ¦ Wähle, an wie vielen Tagen du Krafttraining machst. ¦ Choisis combien de jours tu fais de la musculation.
+Elige cuánto has entrenado con pesas. ¦ Choose how long you've trained with weights. ¦ Scegli da quanto ti alleni con i pesi. ¦ Wähle, wie viel Erfahrung du mit Krafttraining hast. ¦ Choisis ton expérience en musculation.
+Elige al menos un deporte. ¦ Choose at least one sport. ¦ Scegli almeno uno sport. ¦ Wähle mindestens einen Sport. ¦ Choisis au moins un sport.
+Se queda como la armaste. ¦ It stays the way you built it. ¦ Resta come l'hai creata. ¦ Sie bleibt, wie du sie erstellt hast. ¦ Elle reste comme tu l'as faite.
+Tu plan nuevo ¦ Your new plan ¦ Il tuo nuovo piano ¦ Dein neuer Plan ¦ Ton nouveau programme
+Tus registros no se borran y los días pasados conservan su plan. ¦ Your records aren't deleted and past days keep their plan. ¦ I tuoi dati non si cancellano e i giorni passati mantengono il loro piano. ¦ Deine Einträge werden nicht gelöscht und vergangene Tage behalten ihren Plan. ¦ Tes données ne sont pas supprimées et les jours passés gardent leur programme.
+Ver otros ejercicios ¦ See other exercises ¦ Vedi altri esercizi ¦ Andere Übungen zeigen ¦ Voir d'autres exercices
+Ver otros platillos ¦ See other dishes ¦ Vedi altri piatti ¦ Andere Gerichte zeigen ¦ Voir d'autres plats
+Guardar mi rutina ¦ Save my routine ¦ Salva la mia routine ¦ Meinen Trainingsplan speichern ¦ Enregistrer ma routine
+Guardar mi dieta ¦ Save my diet ¦ Salva la mia dieta ¦ Meinen Ernährungsplan speichern ¦ Enregistrer mon régime
+Tu rutina sale cuando lo tengas. ¦ Your routine comes when you have it. ¦ La tua routine arriva quando ce l'hai. ¦ Dein Trainingsplan kommt, sobald du sie hast. ¦ Ta routine arrive quand tu l'as.
+Tu semana ¦ Your week ¦ La tua settimana ¦ Deine Woche ¦ Ta semaine
+Toca un día y elige qué entrenas. ¦ Tap a day and choose what you train. ¦ Tocca un giorno e scegli cosa allenare. ¦ Tippe auf einen Tag und wähle, was du trainierst. ¦ Touche un jour et choisis ce que tu entraînes.
+{} día de entreno. Toca un día para cambiarlo. ¦ {} training day. Tap a day to change it. ¦ {} giorno di allenamento. Tocca un giorno per cambiarlo. ¦ {} Trainingstag. Tippe auf einen Tag, um ihn zu ändern. ¦ {} jour d'entraînement. Touche un jour pour le changer.
+{} días de entreno. Toca un día para cambiarlo. ¦ {} training days. Tap a day to change it. ¦ {} giorni di allenamento. Tocca un giorno per cambiarlo. ¦ {} Trainingstage. Tippe auf einen Tag, um ihn zu ändern. ¦ {} jours d'entraînement. Touche un jour pour le changer.
+Mejor que la app la genere ¦ Let the app generate it instead ¦ Meglio che la generi l'app ¦ Lieber von der App erstellen lassen ¦ Laisser plutôt l'app la générer
+O parte de una sugerida ¦ Or start from a suggested one ¦ O parti da una suggerita ¦ Oder starte mit einem Vorschlag ¦ Ou pars d'une suggestion
+¿Qué entrenas el {}? ¦ What do you train on {}? ¦ Cosa alleni {}? ¦ Was trainierst du am {}? ¦ Qu'entraînes-tu {} ?
+Pecho y tríceps ¦ Chest and triceps ¦ Petto e tricipiti ¦ Brust und Trizeps ¦ Pectoraux et triceps
+Espalda y bíceps ¦ Back and biceps ¦ Schiena e bicipiti ¦ Rücken und Bizeps ¦ Dos et biceps
+Pierna ¦ Legs ¦ Gambe ¦ Beine ¦ Jambes
+Hombro y brazo ¦ Shoulders and arms ¦ Spalle e braccia ¦ Schultern und Arme ¦ Épaules et bras
+Cuerpo completo ¦ Full body ¦ Corpo intero ¦ Ganzkörper ¦ Corps entier
+Cuerpo completo {} ¦ Full body {} ¦ Corpo intero {} ¦ Ganzkörper {} ¦ Corps entier {}
+Elegir yo ¦ I'll choose ¦ Scelgo io ¦ Selbst wählen ¦ Je choisis
+O copia otro día ¦ Or copy another day ¦ O copia un altro giorno ¦ Oder einen anderen Tag kopieren ¦ Ou copie un autre jour
+Copiar otro día aquí (reemplaza este) ¦ Copy another day here (replaces this one) ¦ Copia qui un altro giorno (sostituisce questo) ¦ Anderen Tag hierher kopieren (ersetzt diesen) ¦ Copier un autre jour ici (remplace celui-ci)
+¿A qué hora? ¦ What time? ¦ A che ora? ¦ Um wie viel Uhr? ¦ À quelle heure ?
+Toca los que quieras hacer. ¦ Tap the ones you want to do. ¦ Tocca quelli che vuoi fare. ¦ Tippe auf die, die du machen willst. ¦ Touche ceux que tu veux faire.
+Ver más de {} ¦ See more for {} ¦ Vedi altro per {} ¦ Mehr für {} ¦ Voir plus pour {}
+Listo ¦ Done ¦ Fatto ¦ Fertig ¦ Terminé
+Más opciones ¦ More options ¦ Altre opzioni ¦ Weitere Optionen ¦ Plus d'options
+{} × {} reps · descanso {} ¦ {} × {} reps · rest {} ¦ {} × {} rip. · riposo {} ¦ {} × {} Wdh. · Pause {} ¦ {} × {} reps · repos {}
+{} × {} s · descanso {} ¦ {} × {} s · rest {} ¦ {} × {} s · riposo {} ¦ {} × {} s · Pause {} ¦ {} × {} s · repos {}
+¿Qué comes? ¦ What do you eat? ¦ Cosa mangi? ¦ Was isst du? ¦ Que manges-tu ?
+Toca cada comida y elige un platillo. ¦ Tap each meal and choose a dish. ¦ Tocca ogni pasto e scegli un piatto. ¦ Tippe auf jede Mahlzeit und wähle ein Gericht. ¦ Touche chaque repas et choisis un plat.
+El domingo la comida es libre. ¦ On Sunday lunch is free. ¦ La domenica il pranzo è libero. ¦ Sonntags ist das Mittagessen frei. ¦ Le dimanche, le déjeuner est libre.
+Lo mismo de lunes a sábado. El domingo la comida es libre. ¦ The same from Monday to Saturday. On Sunday lunch is free. ¦ Lo stesso dal lunedì al sabato. La domenica il pranzo è libero. ¦ Das Gleiche von Montag bis Samstag. Sonntags ist das Mittagessen frei. ¦ La même chose du lundi au samedi. Le dimanche, le déjeuner est libre.
+Elegir platillo ¦ Choose a dish ¦ Scegli un piatto ¦ Gericht wählen ¦ Choisir un plat
+Crear el mío con alimentos ¦ Create my own from foods ¦ Creo il mio con gli alimenti ¦ Eigenes aus Lebensmitteln erstellen ¦ Créer le mien avec des aliments
+Como algo antes de entrenar. ¦ I eat something before training. ¦ Mangio qualcosa prima di allenarmi. ¦ Ich esse etwas vor dem Training. ¦ Je mange quelque chose avant de m'entraîner.
+Quiero otro menú de jueves a sábado. ¦ I want another menu from Thursday to Saturday. ¦ Voglio un altro menù da giovedì a sabato. ¦ Ich will von Donnerstag bis Samstag ein anderes Menü. ¦ Je veux un autre menu du jeudi au samedi.
+Lunes a miércoles ¦ Monday to Wednesday ¦ Da lunedì a mercoledì ¦ Montag bis Mittwoch ¦ Lundi à mercredi
+Jueves a sábado ¦ Thursday to Saturday ¦ Da giovedì a sabato ¦ Donnerstag bis Samstag ¦ Jeudi à samedi
+Copiar el menú de lunes a miércoles ¦ Copy the Monday to Wednesday menu ¦ Copia il menù da lunedì a mercoledì ¦ Menü von Montag bis Mittwoch kopieren ¦ Copier le menu du lundi au mercredi
+Copiar el menú de jueves a sábado ¦ Copy the Thursday to Saturday menu ¦ Copia il menù da giovedì a sabato ¦ Menü von Donnerstag bis Samstag kopieren ¦ Copier le menu du jeudi au samedi
+Tengo alergias ¦ I have allergies ¦ Ho allergie ¦ Ich habe Allergien ¦ J'ai des allergies
+Tengo alergias ({}) ¦ I have allergies ({}) ¦ Ho allergie ({}) ¦ Ich habe Allergien ({}) ¦ J'ai des allergies ({})
+Lo que lleve esto no se puede elegir. ¦ Anything containing this can't be chosen. ¦ Ciò che contiene questo non si può scegliere. ¦ Was das enthält, kann nicht gewählt werden. ¦ Ce qui en contient ne peut pas être choisi.
+Te falta: {}. ¦ Still missing: {}. ¦ Ti manca: {}. ¦ Es fehlt noch: {}. ¦ Il te manque : {}.
+Guardado. Te falta: {}. ¦ Saved. Still missing: {}. ¦ Salvato. Ti manca: {}. ¦ Gespeichert. Es fehlt noch: {}. ¦ Enregistré. Il te manque : {}.
+Cambia esto por tus alergias: {}. ¦ Change this because of your allergies: {}. ¦ Cambia questo per le tue allergie: {}. ¦ Ändere das wegen deiner Allergien: {}. ¦ Change ceci à cause de tes allergies : {}.
+Cambia esto por tus alergias o tu embarazo: {}. ¦ Change this because of your allergies or pregnancy: {}. ¦ Cambia questo per le tue allergie o la gravidanza: {}. ¦ Ändere das wegen deiner Allergien oder Schwangerschaft: {}. ¦ Change ceci à cause de tes allergies ou de ta grossesse : {}.
+La app la arma con tus respuestas ¦ The app builds it from your answers ¦ L'app la crea con le tue risposte ¦ Die App erstellt ihn aus deinen Antworten ¦ L'app la crée avec tes réponses
+Hacer mi rutina ¦ Make my routine ¦ Creare la mia routine ¦ Meinen Trainingsplan machen ¦ Faire ma routine
+Tú eliges días y ejercicios ¦ You choose days and exercises ¦ Scegli tu giorni ed esercizi ¦ Du wählst Tage und Übungen ¦ Tu choisis les jours et les exercices
+La app la arma con tus datos ¦ The app builds it from your data ¦ L'app la crea con i tuoi dati ¦ Die App erstellt ihn aus deinen Daten ¦ L'app le crée avec tes données
+Hacer mi dieta ¦ Make my diet ¦ Creare la mia dieta ¦ Meinen Ernährungsplan machen ¦ Faire mon régime
+Toca un día para cambiarlo. ¦ Tap a day to change it. ¦ Tocca un giorno per cambiarlo. ¦ Tippe auf einen Tag, um ihn zu ändern. ¦ Touche un jour pour le changer.
+{} día de entreno. ¦ {} training day. ¦ {} giorno di allenamento. ¦ {} Trainingstag. ¦ {} jour d'entraînement.
+{} días de entreno. ¦ {} training days. ¦ {} giorni di allenamento. ¦ {} Trainingstage. ¦ {} jours d'entraînement.
++ Agregar ejercicios ¦ + Add exercises ¦ + Aggiungi esercizi ¦ + Übungen hinzufügen ¦ + Ajouter des exercices
+Hombro de atrás ¦ Rear of shoulder ¦ Spalla posteriore ¦ Hintere Schulter ¦ Arrière de l'épaule
 ¿Qué deporte hiciste? ¦ What sport did you do? ¦ Che sport hai fatto? ¦ Welchen Sport hast du gemacht? ¦ Quel sport as-tu fait ?
 Agua: más opciones ¦ Water: more options ¦ Acqua: altre opzioni ¦ Wasser: weitere Optionen ¦ Eau : plus d'options
 Deportes: anotar o ver detalles ¦ Sports: log or see details ¦ Sport: annota o vedi i dettagli ¦ Sport: eintragen oder Details ansehen ¦ Sports : noter ou voir les détails

@@ -138,10 +138,11 @@ function yoEntreno(){var v=$("v-entreno"),sw=$("entsw"),bx=$("yogav"),de=$("depe
   if(t==="gym"){bx.innerHTML="";return false;}
   $("wohead").innerHTML="";
   if(PF.BV&&PF.BV.parq===1){bx.innerHTML=norutHTML();de.hidden=true;return true;}
+  if(t==="dep"&&crRut()){bx.innerHTML=crEntHTML();de.hidden=true;return true;}
   if(t==="dep"){if(!sameDay(selDay,TODAY))selDay=TODAY;
     var n=Object.keys(depPlan()).length;
     bx.innerHTML='<div class="sec-h"><h2>'+(n?"Tu deporte de hoy":"Tus deportes")+'</h2></div>'+(n?'':'<p class="small muted">Todavía no eliges deporte. Ponlo en el engrane de abajo, o toca el que hiciste para anotarlo.</p>')+
-      (NOGYM&&!bvPendOn()?'<p class="small muted">¿También quieres rutina de gym? <button type="button" class="lnk" data-bvre="1">Actualizar mi plan</button></p>':'');
+      (NOGYM&&!bvPendOn()?'<p class="small muted">¿También quieres rutina de gym? <button type="button" class="lnk" data-armar="gym">Hacerla yo</button> · <button type="button" class="lnk" data-crg="rut">Generar rutina</button></p>':'');
     renderDep();return true;}
   if(t!=="yog"){bx.innerHTML=t==="cor"?coHTML():t==="nat"?naHTML():t==="bic"?biHTML():eqHTML(t);return true;}
   bx.innerHTML=yoHTML();yoTick();return true;}

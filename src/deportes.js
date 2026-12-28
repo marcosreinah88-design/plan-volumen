@@ -184,7 +184,7 @@ var DZ=null;
 function depAbrir(){DZ={P:JSON.parse(JSON.stringify(depPlan()))};lbFrom=document.activeElement;depPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}
 function depPinta(){var P=DZ.P,box=$("lbbox"),sc=box.scrollTop,L=DEPL();
   var h='<div class="h"><h3 id="lbt">Tus deportes</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div>'+
-    '<p class="small muted">'+(NOGYM?'Elige los que haces.':'Elige los que haces además del gym.')+' Si tienen días fijos, te los recuerdo en Hoy y ahí los marcas.</p>'+
+    '<p class="small muted">'+(NORUT?'Elige los que haces.':'Elige los que haces además del gym.')+' Si tienen días fijos, te los recuerdo en Hoy y ahí los marcas.</p>'+
     '<div class="depgrid" role="group" aria-label="Deportes">'+L.map(function(x){return '<button type="button" class="dept1" data-dps="'+x[0]+'" aria-pressed="'+(!!P[x[0]])+'"><span aria-hidden="true">'+x[2]+'</span>'+esc(x[1])+'</button>';}).join("")+'</div>';
   var ks=L.map(function(x){return x[0];}).filter(function(k){return P[k];});
   if(ks.length>=8)h+='<p class="small muted">Puedes tener hasta 8.</p>';
@@ -197,6 +197,7 @@ function depPinta(){var P=DZ.P,box=$("lbbox"),sc=box.scrollTop,L=DEPL();
   h+='<div class="row" style="gap:8px;flex-wrap:wrap;margin-top:6px"><button type="button" class="btn pri" data-dpg="save">Guardar</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>';
   box.innerHTML=h;box.scrollTop=sc;}
 function depGuarda(){var C=JSON.parse(JSON.stringify(sget("cfg")||{})),P=depSanPlan(DZ.P)||{};if(Object.keys(P).length)C.dep=P;else delete C.dep;sput("cfg",C);
+  if(typeof crDepNg==="function"&&crDepNg()){closeLB();DZ=null;toast("Deportes guardados");return;}
   closeLB();DZ=null;toast(Object.keys(P).length?"Deportes guardados":"Sin deportes");
   if(typeof renderHoy==="function")renderHoy();if(typeof view!=="undefined"&&view==="entreno")renderEntreno();if(typeof view!=="undefined"&&view==="mas"&&typeof renderMas==="function")renderMas();}
 (function(){if(typeof document==="undefined")return;

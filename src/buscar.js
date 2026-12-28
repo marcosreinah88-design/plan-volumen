@@ -42,7 +42,9 @@ function busL(){
     {t:"Tu plan",s:"Calorías, proteína y bloque actual",w:G,k:"calorias kcal proteina meta dieta bloque semana",ic:"gear",aj:"General",card:"Tu plan"},
     {t:"Horario del gym",s:"Qué entrenas cada día",w:G,k:"gym entrenar entreno dias rutina hora",ic:"gear",aj:"General",sel:'[data-mk="ajgym"]'}];
   if(pend)L.push({t:"Terminar de configurar",s:"Las preguntas que te faltan para tu plan",w:G,k:"preguntas bienvenida configurar plan pendiente",ic:"gear",aj:"General",sel:"[data-bvsig]"});
-  else if(bv)L.push({t:"Actualizar mi plan",s:"Rehacer tu rutina y tu dieta",w:G,k:"rehacer cambiar rutina dieta plan nuevo preguntas otra vez",ic:"gear",aj:"General",sel:"[data-bvre]"});
+  else if(bv&&(typeof actModo!=="function"||actModo()))L.push({t:"Actualizar mi plan",s:"Rehacer tu rutina y tu dieta",w:G,k:"rehacer cambiar rutina dieta plan nuevo preguntas otra vez",ic:"gear",aj:"General",sel:"[data-bvre]"});
+  if(bv&&!pend){if(PF.BV.parq!==1)L.push({t:"Generar rutina",s:"La app la arma con tus respuestas",w:"Entreno",k:"generar crear hacer armar rutina nueva ejercicios gym automatica",ic:"gym",go:"crr"},{t:"Hacer mi rutina",s:"Tú eliges días y ejercicios",w:"Entreno",k:"editar crear armar rutina manual propia ejercicios dias",ic:"gym",go:"arr"});
+    if(PF.BV.salud!==1)L.push({t:"Generar dieta",s:"La app la arma con tus datos",w:"Comida",k:"generar crear hacer armar dieta nueva menu comida calorias automatica",ic:"meal",go:"crd"},{t:"Hacer mi dieta",s:"Tú eliges cada platillo",w:"Comida",k:"editar crear armar dieta manual propia platillos menu",ic:"meal",go:"ard"});}
   if(pwa){
     L.push({t:"Avisos",s:"Activar, apagar o mandar uno de prueba",w:A,k:"notificaciones notificacion recordatorios alarmas activar apagar prueba no me llegan",ic:"bell",aj:"Avisos",card:"Avisos"});
     (typeof avCats==="function"?avCats():typeof AVCAT!=="undefined"?AVCAT:[]).forEach(function(c){L.push({t:"Aviso: "+c[1],s:c[2],w:A,k:"aviso avisos notificacion recordatorio "+c[1],ic:"bell",aj:"Avisos",sel:'[data-avc="'+c[0]+'"]'});});
@@ -99,6 +101,9 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="zon"){renderMas();zuAbrir();return;}
   if(o.go==="agu"){selDay=TODAY;show("hoy");agOpen=true;pnlAbre("ag");setTimeout(function(){var a=$("agd");if(a){a.scrollIntoView({block:"center"});fx(a,"bushl",2000);}},60);return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}
+  if(o.go==="crr"||o.go==="crd"){bvGen(o.go==="crr"?"rut":"die");return;}
+  if(o.go==="arr"){armEditaGym();return;}
+  if(o.go==="ard"){ardEdita();return;}
   if(o.go==="amg"){amgAbrir();return;}
   if(o.go==="blk"){goBlk();return;}
   if(o.aj)show("ajustes",{aj:o.aj});else if(o.v==="progreso")show("progreso",{sub:o.sub});else if(o.v)show(o.v);
