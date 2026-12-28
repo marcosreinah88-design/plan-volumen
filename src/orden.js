@@ -13,7 +13,7 @@ var ORTIP={entreno:"Abre un ejercicio, anota peso y reps, y toca la palomita al 
   progreso:"Aquí ves tus avances. Con los botones de arriba cambias de sección."};
 function orTipOn(v){try{return !!ORTIP[v]&&!localStorage.getItem("pvmui:tip-"+v)&&!!localStorage.getItem("pvmui:tour");}catch(e){return false;}}
 function orTip(v){var sec=$("v-"+v);if(!sec)return;var old=sec.querySelector(".ortip");
-  if(!orTipOn(v)){if(old)old.remove();return;}if(old)return;
+  if(!orTipOn(v)||v==="comida"&&N2.vacio||v==="entreno"&&NORUT){if(old)old.remove();return;}if(old)return;
   var d=document.createElement("div");d.className="ortip";d.setAttribute("role","note");
   d.innerHTML='<span>'+esc(ORTIP[v])+'</span><button type="button" data-ortip="'+v+'">Entendido</button>';
   var at=v==="entreno"?$("wohead"):v==="comida"?$("cmbody"):$("pgseg");
