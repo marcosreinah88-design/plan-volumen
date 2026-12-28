@@ -27,7 +27,9 @@
    - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql).
    - 2026-12-24d (pedido de Marcos): las traducciones pueden tener errores; vale el español y se limita la responsabilidad (términos, punto 8).
    - 2026-12-27a (pedido de Marcos): se prenden las cuentas con respaldo, con Google. El aviso y los términos también quedan en páginas
-     sueltas (aviso.html y terminos.html, src/legal-paginas.js). ===== */
+     sueltas (aviso.html y terminos.html, src/legal-paginas.js).
+   - 2026-12-27b (pedido de Marcos: lista de 20 puntos legales): cookies y almacenamiento (aviso, punto 12), datos de menores (aviso, punto 10),
+     costo (términos, punto 1) y «Licencias y créditos» (LEGAL_LIC, licencias.html). Las letras ya no se piden a Google (src/letras.css). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -39,7 +41,7 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"364292045493-vkvrl0268a2i8o1ioph8ghnvd20s0pol.apps.googleusercontent.com",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-27a",LGK="pvmui:lg";
+var LEGAL_V="2026-12-27b",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -92,11 +94,14 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<p>Si crees que no se respetan tus derechos, o no te respondemos a tiempo, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno. Tienes 15 días hábiles desde que recibes la respuesta (art. 40).</p>'+
   '<h3>9. Seguridad</h3><p>Conexiones cifradas (HTTPS); la base de datos de la nube bloquea toda lectura desde la app (reglas RLS); las claves del servidor nunca están en la app; la sincronización va cifrada.'+ctT(' El respaldo de tu cuenta se cifra en tu equipo (AES-256) y se frena a quien intenta adivinar la contraseña. La llave solo la abres tú. <b>Te recomendamos mucho activar Face ID o huella</b>: no se puede adivinar ni se te olvida, y no sirve en páginas falsas. Cuida también el código de tu celular: quien lo sepa podría usarla.'+ctX(' XN no tiene tu respaldo, pero quien entre a tu cuenta de XN podría entrar a la de la app: protégela con verificación en dos pasos.')+' Si usas contraseña, que no sea la de otro lado.')+' Ningún sistema es totalmente seguro.</p>'+
   '<p>Si hubiera una vulneración de seguridad que afecte de forma importante tus derechos, se te avisará de inmediato dentro de la app y por los medios disponibles, con lo que pasó y qué puedes hacer (art. 19).</p>'+
-  '<h3>10. Menores de edad</h3><p>La app es solo para mayores de 18 años. Si la bienvenida detecta una edad menor, no deja continuar.</p>'+
+  '<h3>10. Menores de edad</h3><p>La app es solo para mayores de 18 años. Si la bienvenida detecta una edad menor, no deja continuar. No pedimos a sabiendas datos de menores. Si eres madre, padre o tutor y crees que un menor nos dio sus datos, escribe a '+lgMail()+' y los borramos.</p>'+
   '<h3>11. Cambios a este aviso</h3><p>Cualquier cambio se avisa dentro de la app, con la fecha de actualización arriba, antes de que aplique.</p>'+
+  '<h3>12. Cookies y almacenamiento del navegador</h3><p>La app <b>no usa cookies propias</b>, ni de publicidad, ni programas que midan lo que haces. Tus registros y ajustes se guardan en el almacenamiento de tu navegador, que hace falta para que la app funcione y abra sin internet. Por eso no sale un aviso para aceptar cookies: no hay ninguna opcional.</p>'+
+  '<p>Algunos servicios (Cloudflare'+ctX(' y XN')+') pueden usar sus propias cookies cuando usas su función (punto 4), según sus políticas. Para quitar lo guardado, usa <b>Borrar mis datos</b> o borra los datos de este sitio en tu navegador.</p>'+
   '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025, última reforma 14 de noviembre de 2025).</p>';};
 var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: '+LEGAL_F+'</p>'+
   '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma rutinas de gimnasio, de yoga y de otros deportes y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
+  '<p><b>Costo.</b> La app no cobra nada: no pide tarjeta, no tiene compras, suscripciones ni anuncios. Como no hay pagos, no hay nada que reembolsar. Si algún día se cobra algo, antes verás el precio total y la política de reembolso, y solo se cobra si lo aceptas.</p>'+
   '<h3>2. Quién puede usarla</h3><p>Solo personas de 18 años o más. Al usarla declaras que eres mayor de edad y que todo lo que contestas es verdad. Si das datos falsos, el plan puede no ser seguro para ti.</p>'+
   '<h3>3. No es atención médica</h3><ul><li>La app es <b>educativa</b>. No sustituye a un médico, a un nutriólogo con cédula profesional ni a un entrenador. No diagnostica ni trata enfermedades.</li>'+
   '<li>Mis tomas solo te recuerda lo que tú escribes: no recomienda medicamentos, dosis ni combinaciones, y no revisa si una combinación es segura. Un aviso puede fallar o llegar tarde: no dependas solo de la app para un medicamento importante. No cambies ni dejes un tratamiento sin tu médico.</li>'+
@@ -120,6 +125,17 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
   '<h3>10. Ley aplicable</h3><p>Estos términos se rigen por las leyes de México. Cualquier conflicto se resuelve ante los tribunales competentes de Puebla, sin quitarte los derechos que la ley te dé como usuario.</p>'+
   '<h3>11. Si una parte no vale</h3><p>Si una autoridad declara que una parte de estos términos no es válida, el resto sigue vigente.</p>';};
+/* Licencias y créditos: lo de otros que usa la app. Algo nuevo de terceros (letra, imagen, programa, datos) = renglón aquí. No pide aceptarse */
+var LEGAL_LIC=function(){function a(u,t){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';}
+  return '<h2>Licencias y créditos</h2><p>La app usa este trabajo de otras personas, con su licencia:</p>'+
+  '<ul><li><b>Letras</b>: Big Shoulders Display (The Big Shoulders Project Authors) e Instrument Sans (The Instrument Sans Project Authors), '+a("https://openfontlicense.org/","SIL Open Font License 1.1")+'.</li>'+
+  '<li><b>Modelo de los ejercicios</b>: el cuerpo sale de MakeHuman (CC0). Los movimientos y las fotos son propios.</li>'+
+  '<li><b>Mapas</b>: © '+a("https://www.openstreetmap.org/copyright","OpenStreetMap")+' y sus colaboradores (ODbL).</li>'+
+  '<li><b>Productos con código de barras</b>: '+a("https://world.openfoodfacts.org","Open Food Facts")+' ('+a("https://opendatacommons.org/licenses/odbl/1-0/","ODbL")+').</li>'+
+  '<li><b>Datos de alimentos</b>: USDA FoodData Central (dominio público) y valores del Sistema Mexicano de Alimentos Equivalentes.</li>'+
+  '<li><b>Programas</b>: MediaPipe (Apache 2.0) para la cámara de técnica y ZXing (MIT y Apache 2.0) para leer códigos de barras.</li>'+
+  '<li><b>Cuestionarios</b>: las preguntas de salud son una traducción propia, no oficial, de las preguntas generales del PAR-Q+ (© PAR-Q+ Collaboration). Las de relación con la comida son el SCOFF (Morgan, 1999).</li></ul>'+
+  '<p>Los demás nombres y logotipos son de sus dueños. La app no está afiliada a ellos ni recomendada por ellos.</p>';};
 
 /* constancia del consentimiento */
 function lgGet(){try{var o=JSON.parse(localStorage.getItem(LGK)||"null");return o&&typeof o.v==="string"&&typeof o.t==="string"?o:null;}catch(e){return null;}}
@@ -139,11 +155,11 @@ function lgEl(){var d=$("lg");if(d)return d;d=document.createElement("div");d.id
     if(t.closest("[data-lgbr]")){lgRe.on=false;d.hidden=true;document.documentElement.classList.remove("bvon");if(typeof show==="function")show("ajustes");return;}});
   d.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lgre){lgRe.st[t.dataset.lgre]=t.checked;}});
   return d;}
-var lgRe={on:false,st:{t:false,p:false}};
-function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
-  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía y puede tener errores. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
-  d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
-function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");}
+var lgDe=null,lgRe={on:false,st:{t:false,p:false}};
+function lgAbre(k){var d=lgEl();if(d.hidden)lgDe=document.activeElement;d.setAttribute("aria-label",k==="t"?"Términos de uso":k==="c"?"Licencias y créditos":"Aviso de privacidad");
+  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía y puede tener errores. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():k==="c"?LEGAL_LIC():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
+  d.tabIndex=-1;d.hidden=false;d.scrollTop=0;d.focus({preventScroll:true});document.documentElement.classList.add("bvon");}
+function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");if(lgDe&&lgDe.isConnected)lgDe.focus({preventScroll:true});lgDe=null;}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */
 function lgPide(){var d=lgEl();lgRe.on=true;d.setAttribute("aria-label","Aviso de privacidad");
   d.innerHTML='<div class="bvbox"><p class="eyebrow">Aviso de privacidad</p><h2>Antes de seguir</h2><p>Actualizamos el aviso de privacidad y los términos. Léelos y acepta para seguir usando tu plan.</p>'+
@@ -153,7 +169,8 @@ function lgRevisa(){if(typeof PF!=="undefined"&&PF.BV&&!lgVigente())lgPide();}
 /* Ajustes → Tus datos */
 function lgAjHTML(){if(!(typeof PF!=="undefined"&&PF.BV))return "";var o=lgGet();
   return ajRow("Aviso de privacidad y términos",o?"Aceptados":"",'<p class="small muted">'+(o?'Los aceptaste el '+esc(new Date(o.t).toLocaleString(lgLoc(),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))+' (versión '+esc(o.v)+').':'Todavía no los aceptas en este equipo.')+
-    ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button></div>');}
-if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
+    ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button><button type="button" class="btn ghost sm" data-lg="c">Licencias y créditos</button></div>');}
+if(typeof document!=="undefined")(function(){document.addEventListener("keydown",function(e){var d=$("lg");if(e.key==="Escape"&&d&&!d.hidden&&d.querySelector("[data-lgx]")){e.preventDefault();e.stopImmediatePropagation();lgCierra();}},true);
+  var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
-if(typeof module!=="undefined")module.exports={LEGAL_AVISO:LEGAL_AVISO,LEGAL_TERM:LEGAL_TERM,LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};
+if(typeof module!=="undefined")module.exports={LEGAL_AVISO:LEGAL_AVISO,LEGAL_TERM:LEGAL_TERM,LEGAL_LIC:LEGAL_LIC,LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};

@@ -32,7 +32,7 @@ _cid=re.search(r'var CTA_ID=\{google:"([^"]*)",azure:"([^"]*)"\}',open(base+'src
 assert _cid, 'src/legal.js sin CTA_ID'
 assert re.fullmatch(r'([0-9]+-[0-9a-z]+\.apps\.googleusercontent\.com)?',_cid.group(1)) and re.fullmatch(r'([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})?',_cid.group(2)), 'CTA_ID: solo el Client ID, nunca un secreto'
 NB_HOST=(' https://www.googleapis.com' if _cid.group(1) else '')+(' https://login.microsoftonline.com https://graph.microsoft.com' if _cid.group(2) else '')
-# aviso.html y terminos.html: los textos de src/legal.js en páginas sueltas (necesita Node)
+# aviso.html, terminos.html y licencias.html: los textos de src/legal.js en páginas sueltas (necesita Node)
 import subprocess
 subprocess.run(['node',base+'src/legal-paginas.js'],check=True)
 assert js.count('var PWA=false;')==1
@@ -86,6 +86,14 @@ _h=hashlib.sha1('\0'.join([t,css,js,dj]).encode()).hexdigest()[:6]
 _old=re.search(r'var APPV="(\d{4}\.\d\d\.\d\d)-'+_h+'";',open(out+'index.html',encoding='utf-8').read()) if os.path.exists(out+'index.html') else None
 APPV=(_old.group(1) if _old else datetime.date.today().strftime('%Y.%m.%d'))+'-'+_h
 js=js.replace('var APPV="dev";','var APPV="'+APPV+'";')
+# letras propias (src/letras.css, fuentes/) en lugar de Google Fonts
+_gf=re.compile(r'(?:<link rel="preconnect"[^>]*>\n)+<link href="https://fonts\.googleapis\.com[^>]*>\n')
+assert len(_gf.findall(t))==1,'app.html cambió la liga de Google Fonts'
+t=_gf.sub('',t)
+_let=open(base+'src/letras.css',encoding='utf-8').read()
+LETRAS=re.findall(r'url\((fuentes/[a-z-]+\.woff2)\)',_let)
+assert LETRAS and all(os.path.exists(out+f) for f in LETRAS),'faltan letras en fuentes/'
+css=_let+css
 body=t.replace('/*CSS*/',css).replace('/*APP*/',js).replace('/*DATA*/',dj)
 ver=hashlib.sha1(body.encode()).hexdigest()[:10]
 head='''<!doctype html>
@@ -93,7 +101,7 @@ head='''<!doctype html>
 <head>
 <meta charset="utf-8">
 <!--pv-app-->
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -104,7 +112,9 @@ head='''<!doctype html>
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#EEF1F3">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0E1113">
 %%SPLASHLINKS%%
-<script>try{var pvt=localStorage.getItem("pvm:theme");if(pvt==="light"||pvt==="dark")document.documentElement.setAttribute("data-theme",pvt);}catch(e){}</script>
+<script>/* iPhone: sin esto se acerca solo al tocar un campo, y ahí igual se puede ampliar con los dedos. En los demás impediría ampliar */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)document.querySelector("meta[name=viewport]").content+=",maximum-scale=1";
+try{var pvt=localStorage.getItem("pvm:theme");if(pvt==="light"||pvt==="dark")document.documentElement.setAttribute("data-theme",pvt);}catch(e){}</script>
 <style>html,body{margin:0}
 /* pantalla de carga: se ve mientras la app se arma y se quita sola al terminar */
 :root{--sp-bg:#0E1113;--sp-fg:#8C969E;--sp-tr:rgba(140,150,158,.22);--sp-ac:#6B93FF}
@@ -162,8 +172,8 @@ html=head+body+tail
 hashes=[]
 for m in re.finditer(r'<script(?![^>]*type="application/json")[^>]*>(.*?)</script>',html,re.S):
     hashes.append("'sha256-"+base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()+"'")
-csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; "
-     "font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org"+(" "+NUBE_URL if NUBE_URL else "")+NB_HOST+"; "
+csp=("default-src 'none'; script-src "+" ".join(hashes)+TS_HOST+"; style-src 'self' 'unsafe-inline'; "
+     "font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org"+(" "+NUBE_URL if NUBE_URL else "")+NB_HOST+"; "
      "manifest-src 'self'; worker-src 'self'; frame-src 'self'"+TS_HOST+"; object-src 'none'; base-uri 'none'; form-action 'none'")
 html=html.replace('<meta charset="utf-8">','<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="'+csp+'">\n<meta name="referrer" content="no-referrer">',1)
 assert html.count('Content-Security-Policy')==1 and len(hashes)==3,len(hashes)
@@ -195,7 +205,8 @@ var V="%s",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/i
 var IMGC="pvimg",IMGV="%s";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
 var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=%s";});
-var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
+/* letras (fuentes/): en su caché, que no se borra con cada versión. Sin "pv-" al inicio, como CAM */
+var WAIT=3000,FONTS="pvletra-1",LETRAS=%s,INICIO=new URL("./",location.href).href;
 /* la app nueva se baja sin pasar por la caché del navegador y solo se acepta si trae la huella de esta versión;
    si no (servidor a medias, wifi del gym), la instalación falla, sigue la versión de antes y se reintenta después */
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
@@ -234,7 +245,7 @@ function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\\\.webp\\\\?v="+I
   return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}).then(function(){return bajaLang(e.data.lang);}));});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}).then(function(){return bajaLang(e.data.lang);}).then(function(){return Promise.all(LETRAS.map(function(f){return letras(new Request(new URL(f,INICIO).href)).catch(function(){});}));}));});
 /* idioma: el diccionario que usa la página, para tenerlo sin internet desde la primera vez */
 function bajaLang(f){return typeof f==="string"&&/^ex\\/lang-[a-z]{2}\\.json\\?v=[0-9a-f]{10}$/.test(f)?modelo(new Request(new URL(f,location.href).href)).catch(function(){}):null;}
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
@@ -246,20 +257,18 @@ function bajaMod(){return MODS.reduce(function(p,f){return p.then(function(){ret
 /* escáner sin internet: la lista la manda la página (solo a quien ve el escáner); modelo() no vuelve a bajar lo que ya está */
 function bajaEsc(L){return (Array.isArray(L)?L:[]).filter(function(f){return typeof f==="string"&&/^escaner\\/(\\?v=[0-9a-f]{10}|mx\\.txt\\?v=[0-9a-f]{10}|zx-[0-9.]+\\/zxing(\\.js|_reader\\.wasm))$/.test(f);}).slice(0,6).reduce(function(p,f){
   return p.then(function(){return modelo(new Request(new URL(f,location.href).href)).catch(function(){});});},Promise.resolve());}
-/* letras de Google: se guardan la primera vez y después salen de la copia (sin internet no bloquean la pantalla) */
-function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){if(h)return h;
-  return Promise.race([fetch(req).then(function(r){if(r&&(r.ok||r.type==="opaque"))c.put(req,r.clone()).catch(function(){});return r;}),
-    new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(function(){
-      return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
+/* letras: salen de la copia; si no está, internet y se guarda */
+function letras(req){return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){return h||
+  fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh")||/\\/(aviso|terminos)\\.html$/.test(u.pathname))return;
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh")||/\\/(aviso|terminos|licencias)\\.html$/.test(u.pathname))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
     if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
     if(/\\/ex\\/(cuerpo|modelos|lang-[a-z]{2})\\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
-    e.respondWith(/\\/ex\\/[^\\/]+\\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
-  if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
+    if(/\\/fuentes\\/[a-z-]+\\.woff2$/.test(u.pathname)){e.respondWith(letras(e.request));return;}
+    e.respondWith(/\\/ex\\/[^\\/]+\\.webp$/.test(u.pathname)?imagen(e):app(e));}});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
    Safari exige mostrar SIEMPRE un aviso por cada push: si el texto no aparece en 3 s, sale uno genérico. */
@@ -271,7 +280,7 @@ self.addEventListener("push",function(e){var d={};try{d=e.data?e.data.json():{};
   var p=d&&typeof d.k==="string"?avTexto(d.k).then(function(x){return x&&x.t?{t:x.t,b:x.b,tag:x.g||d.k}:{t:"Plan de Volumen",b:"Tienes un pendiente. Toca para verlo.",tag:d.k};}):Promise.resolve(d);
   e.waitUntil(p.then(function(d){return self.registration.showNotification(String(d.t||"Plan de Volumen").slice(0,80),{body:String(d.b||"").slice(0,200),tag:d.tag?String(d.tag).slice(0,40):undefined,icon:"icons/icon-192.png",badge:"icons/icon-192.png",data:{url:"./"}});}));});
 self.addEventListener("notificationclick",function(e){e.notification.close();e.waitUntil(self.clients.matchAll({type:"window",includeUncontrolled:true}).then(function(cs){for(var i=0;i<cs.length;i++){if("focus" in cs[i])return cs[i].focus();}return self.clients.openWindow("./");}));});
-'''%(ver,ver,IMV,MODV))
+'''%(ver,ver,IMV,MODV,json.dumps([f for f in LETRAS if f.endswith('-latin.woff2')])))
 # la versión de esta build también va en el manifest ("version", el navegador lo ignora): la app lo revisa con datos y, si
 # cambió, baja la app nueva mientras está abierta. Va en el manifest y no en un archivo aparte porque la copia de Vercel solo
 # publica index.html, manifest.webmanifest, sw.js, icons y ex.

@@ -1,4 +1,4 @@
-/* aviso.html y terminos.html: los mismos textos de src/legal.js en páginas sueltas, para leerlos sin abrir la app y para los enlaces
+/* aviso.html, terminos.html y licencias.html: los mismos textos de src/legal.js en páginas sueltas, para leerlos sin abrir la app y para los enlaces
    que pide Google al registrar la app (27 dic 2026). Los llama build.py; no editar las páginas a mano. Uso: node src/legal-paginas.js */
 "use strict";
 const fs=require("fs"),path=require("path"),L=require("./legal.js"),R=path.join(__dirname,"..");
@@ -32,5 +32,8 @@ ${h}
 </body>
 </html>
 `;}
-fs.writeFileSync(path.join(R,"aviso.html"),pag("Aviso de privacidad","Qué datos usa la app Plan de Volumen, para qué, dónde se guardan y cómo borrarlos.",L.LEGAL_AVISO(),'<a href="terminos.html">Términos de uso</a>'));
-fs.writeFileSync(path.join(R,"terminos.html"),pag("Términos de uso","Reglas y límites de la app Plan de Volumen.",L.LEGAL_TERM(),'<a href="aviso.html">Aviso de privacidad</a>'));
+const LI={aviso:'<a href="aviso.html">Aviso de privacidad</a>',terminos:'<a href="terminos.html">Términos de uso</a>',licencias:'<a href="licencias.html">Licencias y créditos</a>'};
+[["aviso","Aviso de privacidad","Qué datos usa la app Plan de Volumen, para qué, dónde se guardan y cómo borrarlos.",L.LEGAL_AVISO],
+ ["terminos","Términos de uso","Reglas y límites de la app Plan de Volumen.",L.LEGAL_TERM],
+ ["licencias","Licencias y créditos","Letras, datos y programas de otros que usa la app Plan de Volumen, con su licencia.",L.LEGAL_LIC]].forEach(function(p){
+  fs.writeFileSync(path.join(R,p[0]+".html"),pag(p[1],p[2],p[3](),Object.keys(LI).filter(k=>k!==p[0]).map(k=>LI[k]).join("")));});

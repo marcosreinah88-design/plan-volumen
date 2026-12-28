@@ -31,7 +31,7 @@ const nav={request:{method:'GET',mode:'navigate',url:B+'?a=1'}};
   let s=arma(html);await s.manda('install');await s.manda('activate');s.limpia();
   let r=await s.manda('fetch',nav);ok((await r.text())===html&&s.red().length===0,'abre de la copia sin pedir nada a internet');
   s.cach.pvimg={[B+'ex/r-0123456789.jpg']:{},[B+'ex/m-plancha-0.webp?v=0000000000']:{}};
-  await s.manda('message',{data:{pvimg:1,fotos:fotos.concat('https://otro.test/x.webp','index.html',7,'ex/m-plancha-0.webp?v=1')}});ok(s.red().length===fotos.length+2,'baja las fotos de la rutina y el modelo una vez, y nada más');
+  await s.manda('message',{data:{pvimg:1,fotos:fotos.concat('https://otro.test/x.webp','index.html',7,'ex/m-plancha-0.webp?v=1')}});ok(s.red().length===fotos.length+4&&Object.keys(s.cach['pvletra-1']).length===2,'baja las fotos de la rutina, el modelo y las 2 letras una vez, y nada más');
   ok(Object.keys(s.cach.pvimg).sort().join()===fotos.map(f=>B+f).sort().join(),'quita las fotos de antes');
   const mu=s.red().filter(u=>/json/.test(u));ok(mu.length===2&&mu.every(u=>/\?v=[0-9a-f]{10}$/.test(u)),'el modelo se pide con su huella');
   s.limpia();r=await s.manda('fetch',{request:{method:'GET',mode:'cors',url:mu[0]}});ok(r&&s.red().length===0,'modelo desde la copia');
