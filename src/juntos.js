@@ -87,12 +87,12 @@ function jtAvisos(before){var S=JT.s;if(!S||!before||before.id!==S.id)return;
     else toast(S.nombre+" terminó "+jtCorto(S.rut.ex[j].n).toLowerCase());return;}}
   if(S.su&&S.su.f===1&&!P.f)toast(S.nombre+" terminó todo");}
 /* ---------- acciones ---------- */
-function jtElegir(){var was=$("lb").hidden;if(was)lbFrom=document.activeElement;JT.lista=null;JT.err="";jtElegirPinta();$("lb").hidden=false;
+function jtElegir(){var was=$("lb").hidden;if(was)lbFrom=document.activeElement;JT.lista=AMG.ok&&AMG.yo?AMG.amigos.filter(function(a){return a.estado==="ok";}):null;JT.err="";jtElegirPinta();$("lb").hidden=false;
   amgRpc("amg_lista",{}).then(function(r){JT.lista=(Array.isArray(r)?r:[]).map(amgSanA).filter(function(a){return a&&a.estado==="ok";});},function(e){JT.lista=[];JT.err=jtErr(e);}).then(jtElegirPinta);}
 function jtElegirPinta(){var b=$("lbbox");if($("lb").hidden&&JT.lista)return;var L=JT.lista,G=WG()[wsel];
   b.innerHTML='<div class="h"><h3 id="lbt">¿Con quién entrenas hoy?</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="jtsh">'+
     (L==null?'<p class="small muted">Cargando tus amigos…</p>':!L.length?'<p class="small muted">'+(JT.err?esc(JT.err):'Todavía no tienes amigos en Amigos. Agrégalos por su @usuario.')+'</p>'+(JT.err?'':'<button type="button" class="btn ghost" data-amg="abrir">Ir a Amigos</button>'):
-      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color)+'<div><b translate="no">'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
+      L.map(function(a){return '<div class="jtr2">'+amgAv(a.nombre,a.color,'',a.alias)+'<div><b translate="no">'+esc(a.nombre)+'</b><span>@'+esc(a.alias)+'</span></div><button type="button" class="btn ghost sm" data-jtinv="'+esc(a.id)+'"'+(JT.busy?' disabled':'')+'>Invitar</button></div>';}).join(""))+
     '<p class="small muted">Le llega en su app: '+esc(G?G.t:"tu rutina")+', '+(G?G.ex.length:0)+' ejercicios. Cada quien anota sus pesos.</p></div>';}
 function jtInvitar(id){var rut=jtRutina();if(!rut||JT.busy)return;JT.busy="inv";jtElegirPinta();
   amgRpc("amg_j_invitar",{p_otro:id,p_rut:rut}).then(function(j){var S=jtTomar(j);JT.busy="";if(!S)return;JT.k=wsel;amgLSet("jt",{id:S.id,k:wsel,mia:1,d:iso(TODAY)});
@@ -113,34 +113,34 @@ function jtGuardaRut(S){var L=amgRuts(),used={};L.forEach(function(r){used[r.k]=
 function jtSalir(){var S=JT.s;if(!S)return;JT.conf="";var id=S.id;
   amgRpc("amg_j_salir",{p_id:id}).then(function(){},function(){});JT.s=null;amgLSet("jt",null);jtPintaTodo();jtLoop();}
 /* ---------- pintar ---------- */
-function jtAv(n,c,cls){return amgAv(n,c,cls);}
-function jtInvHTML(S){return '<div class="card jtin"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<h3>'+esc(S.nombre)+' te invita a entrenar juntos</h3></div>'+
+function jtAv(n,c,al){return amgAv(n,c,"",al);}
+function jtInvHTML(S){return '<div class="card jtin"><div class="jtrow">'+jtAv(S.nombre,S.color,S.alias)+'<h3>'+esc(S.nombre)+' te invita a entrenar juntos</h3></div>'+
   '<div class="jtchips"><span>'+esc(S.rut.t)+'</span><span>'+S.rut.ex.length+' ejercicios</span><span>'+jtTot()+' series</span></div>'+
   '<div class="gbtns"><button class="btn pri" type="button" data-jt="si"'+(JT.busy?' disabled':'')+'>'+(JT.busy==="resp"?'Uniéndote…':'Unirme')+'</button><button class="btn ghost" type="button" data-jt="no"'+(JT.busy?' disabled':'')+'>Ahora no</button></div>'+
   '<p class="small muted">Su rutina queda como tu rutina de hoy. Cada quien anota sus pesos.</p></div>';}
 function jtHoy(){var el=$("jtin");if(!el)return;var S=jtActiva(),h="";
   if(S&&!S.mia&&S.estado==="inv")h=jtInvHTML(S);
-  else if(S&&S.estado==="on")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">'+esc(S.rut.t)+' · tú '+jtCnt(S.yo)+', '+esc(S.nombre)+' '+jtCnt(S.su)+' de '+jtTot()+'</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';
+  else if(S&&S.estado==="on")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color,S.alias)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">'+esc(S.rut.t)+' · tú '+jtCnt(S.yo)+', '+esc(S.nombre)+' '+jtCnt(S.su)+' de '+jtTot()+'</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';
   el.innerHTML=h;el.hidden=!h;}
 function jtBarHTML(S){var T=jtTot(),cy=jtCnt(S.yo),cs=jtCnt(S.su),y=amgYoLocal()||{nombre:"Tú",color:0},w=jtDonde(S.su),st,now=Date.now()/1000;
   if(!S.su||!cs)st=esc(S.nombre)+' todavía no marca series';
   else if(!w||S.su.f===1)st=esc(S.nombre)+' ya terminó todo';
   else if(S.su.d>now&&S.su.d-now<900){var left=Math.round(S.su.d-now);st='<span class="jtrest">'+esc(S.nombre)+' descansa · '+Math.floor(left/60)+':'+pad(left%60)+'</span>';}
   else st=esc(S.nombre)+' va en '+esc(jtCorto(S.rut.ex[w.j].n).toLowerCase())+' · serie '+(w.q+1);
-  return '<div class="jt" role="group" aria-label="Entrenando con '+esc(S.nombre)+'"><div class="jtav"><span class="jtring" style="--c:'+AMG_COL[y.color||0]+';--p:'+(T?cy/T*100:0)+'">'+jtAv(y.nombre,y.color)+'</span><span class="jtring" style="--c:'+AMG_COL[S.color]+';--p:'+(T?cs/T*100:0)+'">'+jtAv(S.nombre,S.color)+'</span></div>'+
+  return '<div class="jt" role="group" aria-label="Entrenando con '+esc(S.nombre)+'"><div class="jtav"><span class="jtring" style="--c:'+AMG_COL[y.color||0]+';--p:'+(T?cy/T*100:0)+'">'+jtAv(y.nombre,y.color,y.alias)+'</span><span class="jtring" style="--c:'+AMG_COL[S.color]+';--p:'+(T?cs/T*100:0)+'">'+jtAv(S.nombre,S.color,S.alias)+'</span></div>'+
     '<div class="jtt"><b>Tú '+cy+' · '+esc(S.nombre)+' '+cs+' <span>de '+T+'</span></b><span aria-live="polite">'+st+'</span></div>'+
     '<div class="jtend"><span class="jtl"><i></i>En vivo</span>'+(JT.conf==="salir"?'<button type="button" class="lnk" data-jt="salir">Sí, salir</button>':'<button type="button" class="lnk" data-jt="salirq">Salir</button>')+'</div></div>';}
 function jtFinHTML(S){var y=amgYoLocal()||{nombre:"Tú",color:0},pub=amgLS("pub",{})[iso(TODAY)];
-  function col(n,c,E,yo){return '<div class="jtcol">'+jtAv(n,c)+'<b'+(yo?'':' translate="no"')+'>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
-  return '<div class="card jtfin"><h3>Terminaron juntos</h3><div class="jtcols">'+col(y.nombre,y.color,S.yo,1)+col(S.nombre,S.color,S.su,0)+'</div>'+
+  function col(n,c,E,yo,al){return '<div class="jtcol">'+jtAv(n,c,al)+'<b'+(yo?'':' translate="no"')+'>'+(yo?'Tú':esc(n))+'</b><span class="jtn">'+jtCnt(E)+'<small>series</small></span>'+(E&&E.m?'<span class="jtn">'+E.m+'<small>minutos</small></span>':'')+(E&&E.r?'<span class="jtn">'+E.r+'<small>'+(E.r===1?'récord':'récords')+'</small></span>':'')+'</div>';}
+  return '<div class="card jtfin"><h3>Terminaron juntos</h3><div class="jtcols">'+col(y.nombre,y.color,S.yo,1,y.alias)+col(S.nombre,S.color,S.su,0,S.alias)+'</div>'+
     '<div class="gbtns">'+(pub?'':'<button class="btn pri" type="button" data-jt="pub">Publicar juntos</button>')+'<button class="btn ghost" type="button" data-jt="listo">Listo</button></div>'+
     (pub?'<p class="small muted">Ya publicaste el entreno de hoy.</p>':'<p class="small muted">La publicación dice "entrenó con @'+esc(S.alias)+'". Solo la ven tus amigos.</p>')+'</div>';}
 function jtEntreno(){var el=$("jtbar");if(!el)return;var h="",S=jtActiva(),todayK=dayRK(TODAY)||KEYS[TODAY.getDay()],hoy=!roWo()&&!wfor&&!wtoday;
   [].forEach.call(document.querySelectorAll("#exlist .jtx"),function(x){x.remove();});
   if(!jtOn()||!hoy||NORUT){el.innerHTML="";el.hidden=true;return;}
   if(S&&S.estado==="inv"&&!S.mia)h=jtInvHTML(S);
-  else if(S&&S.estado==="inv")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Esperando a '+esc(S.nombre)+'…</b><span class="small muted">Le llegó tu invitación en su app.</span></div><button class="btn ghost sm" type="button" data-jt="cancelar">Cancelar</button></div></div>';
-  else if(S&&S.estado==="on"&&JT.k&&wsel!==JT.k)h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">Están haciendo '+esc(S.rut.t)+'.</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';
+  else if(S&&S.estado==="inv")h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color,S.alias)+'<div><b>Esperando a '+esc(S.nombre)+'…</b><span class="small muted">Le llegó tu invitación en su app.</span></div><button class="btn ghost sm" type="button" data-jt="cancelar">Cancelar</button></div></div>';
+  else if(S&&S.estado==="on"&&JT.k&&wsel!==JT.k)h='<div class="card jtmini"><div class="jtrow">'+jtAv(S.nombre,S.color,S.alias)+'<div><b>Entrenas con '+esc(S.nombre)+'</b><span class="small muted">Están haciendo '+esc(S.rut.t)+'.</span></div><button class="btn pri sm" type="button" data-jt="ir">Ir</button></div></div>';
   else if(S&&S.estado==="on"&&JT.k&&wsel===JT.k){
     if(S.yo&&S.yo.f===1&&S.su&&S.su.f===1)h=jtFinHTML(S);else h=jtBarHTML(S);
     [].forEach.call(document.querySelectorAll("#exlist .ex"),function(a){var j=jtIx(+a.dataset.i);if(j<0)return;var r=document.createElement("div");
@@ -148,7 +148,7 @@ function jtEntreno(){var el=$("jtbar");if(!el)return;var h="",S=jtActiva(),today
       else{var a2=S.su&&S.su.s[j]?S.su.s[j]:[],n=jtNs(j),dn=a2.filter(function(z){return z!==0;}),lw=dn[dn.length-1],dots="";
         for(var q=0;q<n;q++)dots+='<i class="'+(a2[q]?'on':'')+'"></i>';
         r.className="jtx";r.style.setProperty("--c",AMG_COL[S.color]);
-        r.innerHTML=jtAv(S.nombre,S.color)+'<span class="who" translate="no">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
+        r.innerHTML=jtAv(S.nombre,S.color,S.alias)+'<span class="who" translate="no">'+esc(S.nombre)+'</span><span class="w">'+(lw?(lw[0]!=null?kgs(lw[0])+' lb × ':'')+lw[1]+(lw[0]!=null?'':' reps'):'no ha empezado')+'</span><span class="dots" aria-label="'+esc(S.nombre)+' lleva '+dn.length+' de '+n+' series">'+dots+'</span>';}
       a.appendChild(r);});}
   else if(!S&&wsel===todayK&&!(dayDoc(TODAY).fin===1)&&WG()[wsel]&&WG()[wsel].ex.length&&wsel!=="sup")
     h='<div class="card jtmini jtinv"><div class="jtrow"><span class="jtico">'+ic("users")+'</span><div><b>Entrena con un amigo</b><span class="small muted">Hacen esta rutina y cada uno ve cómo va el otro.</span></div><button class="btn ghost sm" type="button" data-jt="elegir">Invitar</button></div></div>';
