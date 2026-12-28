@@ -18,6 +18,8 @@ if(m){const csp={};m[1].split(';').map(s=>s.trim()).filter(Boolean).forEach(d=>{
   const TS=/,ts:"([^"]+)"\}/.test(rd('src/nube.js')),CF='https://challenges.cloudflare.com';
   ok(csp['script-src']&&csp['script-src'].length&&csp['script-src'].every(x=>/^'sha256-[A-Za-z0-9+/=]+'$/.test(x)||(TS&&x===CF)),'script-src solo con huellas sha256 (y Turnstile)');
   ok(csp['frame-src']&&csp['frame-src'].join(' ')==="'self'"+(TS?' '+CF:''),"frame-src: solo este sitio (lector de códigos) y Turnstile");
+  // las letras van en fuentes/: pedirlas a Google le daba la IP de cada persona, y el aviso no lo decía
+  ok((csp['font-src']||[]).join(' ')==="'self'"&&(csp['style-src']||[]).join(' ')==="'self' 'unsafe-inline'",'font-src y style-src: solo este sitio');
   ['object-src','base-uri','form-action'].forEach(k=>ok(csp[k]&&csp[k].join(' ')==="'none'",k+" debe ser 'none'"));
   const CON=["'self'",'https://api.github.com','https://gist.githubusercontent.com','https://generativelanguage.googleapis.com','https://world.openfoodfacts.org'];
   // Drive de la persona (entrar con Google): solo si hay Client ID en src/legal.js. Revisado el 27 dic 2026: el permiso es drive.appdata

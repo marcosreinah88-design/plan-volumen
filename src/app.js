@@ -1858,6 +1858,14 @@ function openLB(e){
 function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();if(typeof prCierra==="function")prCierra();}
 $("lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("lb").hidden)closeLB();});
+/* teclado: con una ventana abierta, Tab da la vuelta dentro de ella y no se va a lo que quedó detrás */
+function dlgTop(){var t=null,mz=-1;[].forEach.call(document.querySelectorAll('[role="dialog"][aria-modal="true"]'),function(d){
+  if(!d.getClientRects().length)return;var z=0;for(var x=d;x&&x!==document.body;x=x.parentElement)z=Math.max(z,parseInt(getComputedStyle(x).zIndex,10)||0);
+  if(z>=mz){mz=z;t=d;}});return t;}
+document.addEventListener("keydown",function(e){if(e.key!=="Tab"||e.defaultPrevented)return;var d=dlgTop();if(!d)return;
+  var L=[].filter.call(d.querySelectorAll('a[href],button,input,select,textarea,summary,iframe,[tabindex]:not([tabindex="-1"])'),function(x){return !x.disabled&&x.tabIndex>=0&&x.getClientRects().length;});
+  if(!L.length)return;var a=document.activeElement,f=L[0],u=L[L.length-1];
+  if(!d.contains(a)||a===(e.shiftKey?f:u)){e.preventDefault();(e.shiftKey?u:f).focus();}});
 
 /* ================= COMIDA ================= */
 /* la pestaña Comida enseña el plan vigente (plan 2), también antes del 13 dic para poder comprar y cocinar el batch */

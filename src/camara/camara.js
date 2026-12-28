@@ -8,6 +8,8 @@ var S={lm:null,cam:null,cara:"user",on:false,Q:null,n:0,t:-1,ini:0,vista:0,lock:
 function lee(k){try{return localStorage.getItem(k);}catch(e){return null;}}
 function pon(k,v){try{localStorage.setItem(k,v);}catch(e){}}
 function log(){try{return camSan(JSON.parse(lee(LOG)||"[]"));}catch(e){return [];}}
+/* igual que la app: solo en iPhone, para que no se acerque solo al tocar un campo */
+if(/iP(hone|ad|od)/.test(navigator.userAgent))document.querySelector("meta[name=viewport]").content+=",maximum-scale=1";
 try{var th=lee("pvm:theme");if(th==="light"||th==="dark")document.documentElement.setAttribute("data-theme",th);}catch(e){}
 function vozOn(){return typeof speechSynthesis!=="undefined"&&lee("pvmui:voz")!=="0";}
 function di(t){if(!vozOn())return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-MX";u.rate=1.1;speechSynthesis.speak(u);}catch(e){}}

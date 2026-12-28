@@ -1,10 +1,11 @@
-/* versión fb6d57f8a0: cada build cambia este número y el teléfono baja la app nueva */
-var V="fb6d57f8a0",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión ff14876856: cada build cambia este número y el teléfono baja la app nueva */
+var V="ff14876856",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
 var IMGC="pvimg",IMGV="5412302432";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
 var MODC="pvmod",MODS=["cuerpo","modelos"].map(function(f){return "ex/"+f+".json?v=0e0caddab7";});
-var WAIT=3000,FONTS="pv-fonts",INICIO=new URL("./",location.href).href;
+/* letras (fuentes/): en su caché, que no se borra con cada versión. Sin "pv-" al inicio, como CAM */
+var WAIT=3000,FONTS="pvletra-1",LETRAS=["fuentes/big-shoulders-display-latin.woff2", "fuentes/instrument-sans-latin.woff2"],INICIO=new URL("./",location.href).href;
 /* la app nueva se baja sin pasar por la caché del navegador y solo se acepta si trae la huella de esta versión;
    si no (servidor a medias, wifi del gym), la instalación falla, sigue la versión de antes y se reintenta después */
 self.addEventListener("install",function(e){self.skipWaiting();e.waitUntil(caches.open(C).then(function(c){
@@ -43,7 +44,7 @@ function bajaImgs(L){var re=new RegExp("^ex/m-[a-z0-9-]+-[01]\\.webp\\?v="+IMGV+
   return caches.open(IMGC).then(function(c){return c.keys().then(function(ks){var ya={},mal=false;ks.forEach(function(k){ya[k.url]=1;});L=L.filter(function(u){return !ya[u];});
   function una(){var u=L.shift();if(!u)return Promise.resolve();return fetch(u).then(function(r){if(!ok(r))throw 0;return c.put(u,r);}).catch(function(){mal=true;L=[];}).then(una);}
   return Promise.all([una(),una(),una(),una()]).then(function(){return mal?null:Promise.all(ks.filter(function(k){return k.url.slice(-IMGV.length-3)!=="?v="+IMGV;}).map(function(k){return c.delete(k);}));});});});}
-self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}).then(function(){return bajaLang(e.data.lang);}));});
+self.addEventListener("message",function(e){if(e.data&&e.data.pvimg)e.waitUntil(bajaImgs(e.data.fotos).catch(function(){}).then(bajaMod).then(function(){return bajaEsc(e.data.esc);}).then(function(){return bajaLang(e.data.lang);}).then(function(){return Promise.all(LETRAS.map(function(f){return letras(new Request(new URL(f,INICIO).href)).catch(function(){});}));}));});
 /* idioma: el diccionario que usa la página, para tenerlo sin internet desde la primera vez */
 function bajaLang(f){return typeof f==="string"&&/^ex\/lang-[a-z]{2}\.json\?v=[0-9a-f]{10}$/.test(f)?modelo(new Request(new URL(f,location.href).href)).catch(function(){}):null;}
 /* modelo: la copia guardada con ese mismo ?v=; si no está, internet (y se borra la anterior); sin señal, la anterior */
@@ -55,20 +56,18 @@ function bajaMod(){return MODS.reduce(function(p,f){return p.then(function(){ret
 /* escáner sin internet: la lista la manda la página (solo a quien ve el escáner); modelo() no vuelve a bajar lo que ya está */
 function bajaEsc(L){return (Array.isArray(L)?L:[]).filter(function(f){return typeof f==="string"&&/^escaner\/(\?v=[0-9a-f]{10}|mx\.txt\?v=[0-9a-f]{10}|zx-[0-9.]+\/zxing(\.js|_reader\.wasm))$/.test(f);}).slice(0,6).reduce(function(p,f){
   return p.then(function(){return modelo(new Request(new URL(f,location.href).href)).catch(function(){});});},Promise.resolve());}
-/* letras de Google: se guardan la primera vez y después salen de la copia (sin internet no bloquean la pantalla) */
-function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){if(h)return h;
-  return Promise.race([fetch(req).then(function(r){if(r&&(r.ok||r.type==="opaque"))c.put(req,r.clone()).catch(function(){});return r;}),
-    new Promise(function(_,no){setTimeout(no,WAIT);})]).catch(function(){
-      return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
+/* letras: salen de la copia; si no está, internet y se guarda */
+function letras(req){return caches.open(FONTS).then(function(c){return c.match(req).then(function(h){return h||
+  fetch(req).then(function(r){if(ok(r))c.put(req,r.clone()).catch(function(){});return r;});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh")||/\/(aviso|terminos)\.html$/.test(u.pathname))return;
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh")||/\/(aviso|terminos|licencias)\.html$/.test(u.pathname))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
     if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
     if(/\/ex\/(cuerpo|modelos|lang-[a-z]{2})\.json$/.test(u.pathname)){e.respondWith(modelo(e.request));return;}
-    e.respondWith(/\/ex\/[^\/]+\.webp$/.test(u.pathname)?imagen(e):app(e));return;}
-  if(u.hostname==="fonts.googleapis.com"||u.hostname==="fonts.gstatic.com")e.respondWith(letras(e));});
+    if(/\/fuentes\/[a-z-]+\.woff2$/.test(u.pathname)){e.respondWith(letras(e.request));return;}
+    e.respondWith(/\/ex\/[^\/]+\.webp$/.test(u.pathname)?imagen(e):app(e));}});
 /* avisos: los manda la nube (función "avisos" de Supabase) con solo un código {k}; el texto vive en este celular
    (IndexedDB "pv-avisos", lo guarda src/avisos.js). El sistema viejo (GitHub Actions) mandaba {t,b,tag} y sigue sirviendo.
    Safari exige mostrar SIEMPRE un aviso por cada push: si el texto no aparece en 3 s, sale uno genérico. */

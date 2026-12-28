@@ -2,10 +2,10 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lYBpo101GvbNYv6FMQ2Tus5QIJm5rJESURQBiybjzqI=' 'sha256-0vKu6axOYUHRdM61jOGxfO8r1nEPqSH1dFJnRgfTYx8=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-s+UILCkuiCxW10mGv+eUfzejzrFbdqjKurjAc6QNFWg=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:fb6d57f8a0-->
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<!--pv-app--><!--pv-v:ff14876856-->
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="icon" href="icons/icon-192.png">
@@ -39,7 +39,9 @@
 <link rel="apple-touch-startup-image" media="screen and (device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/light-1242x2208.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="icons/splash/dark-750x1334.png">
 <link rel="apple-touch-startup-image" media="screen and (device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="icons/splash/light-750x1334.png">
-<script>try{var pvt=localStorage.getItem("pvm:theme");if(pvt==="light"||pvt==="dark")document.documentElement.setAttribute("data-theme",pvt);}catch(e){}</script>
+<script>/* iPhone: sin esto se acerca solo al tocar un campo, y ahí igual se puede ampliar con los dedos. En los demás impediría ampliar */
+if(/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)document.querySelector("meta[name=viewport]").content+=",maximum-scale=1";
+try{var pvt=localStorage.getItem("pvm:theme");if(pvt==="light"||pvt==="dark")document.documentElement.setAttribute("data-theme",pvt);}catch(e){}</script>
 <style>html,body{margin:0}
 /* pantalla de carga: se ve mientras la app se arma y se quita sola al terminar */
 :root{--sp-bg:#0E1113;--sp-fg:#8C969E;--sp-tr:rgba(140,150,158,.22);--sp-ac:#6B93FF}
@@ -60,15 +62,21 @@ html{background:var(--sp-bg)}
 <div id="pvsp" role="status" aria-live="polite"><img src="icons/icon-512.png" alt="" width="112" height="112"><div class="sb" aria-hidden="true"><i></i></div><p>Cargando…</p></div>
 <title>Plan de Volumen</title>
 <meta name="theme-color" content="#0E1113">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* Letras de la app (28 dic 2026): van en fuentes/ y no se piden a Google, que recibía la IP de cada persona al abrir la app
+   (LG München I, 20 ene 2022, 3 O 17493/20). Licencia SIL OFL 1.1 en fuentes/OFL-*.txt; archivos de Fontsource, sin cambios.
+   build.py las pone en lugar de la liga a Google Fonts de app.html, que solo usa el artefacto de Claude. */
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-display:swap;font-weight:700 900;src:url(fuentes/big-shoulders-display-latin-ext.woff2) format("woff2");unicode-range:U+20,U+A0,U+100-130,U+134-148,U+14A-151,U+154-17E,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1C4-1DD,U+1E6-1E7,U+1EA-1EB,U+1FA-21B,U+22A-22D,U+230-233,U+237,U+259,U+2B9-2BA,U+2BC,U+2BE-2BF,U+2C7-2CC,U+2DD,U+300-301,U+303-304,U+308-309,U+323,U+1E08-1E09,U+1E0C-1E0F,U+1E14-1E17,U+1E1C-1E1D,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E2E-1E2F,U+1E36-1E37,U+1E3A-1E3B,U+1E42-1E49,U+1E4C-1E53,U+1E5A-1E5B,U+1E5E-1E69,U+1E6C-1E6F,U+1E78-1E7B,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A1,U+20A3-20A4,U+20A6-20A7,U+20A9,U+20AB,U+20AD,U+20B1-20B2,U+20B5,U+20B9-20BA,U+20BC-20BD,U+2113}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-display:swap;font-weight:700 900;src:url(fuentes/big-shoulders-display-latin.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+1D5-1D8,U+1DB-1DC,U+1FA-1FB,U+22A-22D,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-304,U+308-30A,U+323,U+327,U+1E08-1E09,U+1E2E-1E2F,U+1E4C-1E4F,U+1EA0-1EA1,U+1EA4-1EAD,U+1EB8-1EB9,U+1EBE-1EC7,U+1ECC-1ECD,U+1ED0-1ED9,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-display:swap;font-weight:700 900;src:url(fuentes/big-shoulders-display-extra.woff2) format("woff2");unicode-range:U+2D8-2D9,U+2DB,U+307,U+30B-30C,U+30F,U+311-312,U+324,U+326,U+328,U+32E,U+331,U+335,U+3C0,U+2007-2008,U+200A,U+2010,U+2012,U+2015,U+2021,U+2030,U+2052,U+2070,U+2074-2079,U+2080-2089,U+2116,U+2126,U+212E,U+2153-2154,U+215B-215E,U+2190,U+2192,U+2194-2199,U+2202,U+2205-2206,U+220F,U+2211,U+2219-221A,U+221E,U+222B,U+2248,U+2260,U+2264-2265,U+25A0-25A1,U+25AC,U+25B2-25B3,U+25B6-25B7,U+25BC-25BD,U+25C0-25C1,U+25C6-25C7,U+25CA,U+2736,U+27E8-27E9,U+FB01-FB02}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(fuentes/instrument-sans-latin-ext.woff2) format("woff2");unicode-range:U+20,U+A0,U+100-107,U+10A-113,U+116-11B,U+11E-123,U+126-127,U+12A-12B,U+12E-130,U+132-133,U+136-137,U+139-13E,U+141-148,U+14A-14D,U+150-151,U+154-15B,U+15E-161,U+164-165,U+16A-17E,U+1CD-1CE,U+218-21B,U+237,U+2C7,U+2DD,U+300-301,U+303-304,U+308,U+1E80-1E85,U+1E9E,U+1EF2-1EF3}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(fuentes/instrument-sans-latin.woff2) format("woff2");unicode-range:U+20-7E,U+A0-A3,U+A5,U+A7-AB,U+AE-B0,U+B4,U+B6-B8,U+BA-BB,U+BF-FF,U+131,U+152-153,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2039-203A,U+20AC,U+2122,U+2191,U+2193,U+2212}
+@font-face{font-family:"Instrument Sans";font-style:normal;font-display:swap;font-weight:400 700;src:url(fuentes/instrument-sans-extra.woff2) format("woff2");unicode-range:U+2D8-2D9,U+2DB,U+302,U+306-307,U+30A-30C,U+312,U+326-328,U+2030,U+2190,U+2192,U+2194-2199}
 /* Layout: app de bolsillo. Barra superior fina, vistas por pestaña (Hoy · Entreno · Comida · Progreso · Guía) y barra inferior fija.
    Oscuro primero; tipografía condensada de cartel deportivo para los números grandes; azul disco para el gym, azafrán para la comida. */
 :root{
   --bg:#0E1113; --bg2:#121619; --surface:#171C20; --surface2:#1E2429; --line:#283037; --line2:#343D45;
-  --fg:#ECEFF1; --muted:#8C969E; --faint:#7A848C;
+  --fg:#ECEFF1; --muted:#8C969E; --faint:#7A848C; --pri-t:#8FB0FF;
   --gym:#6B93FF; --gym-soft:rgba(107,147,255,.14); --food:var(--gym); --food-soft:var(--gym-soft); --diet:#F5A524; --diet-soft:rgba(245,165,36,.16);
   --ok:#3DDC97; --ok-soft:rgba(61,220,151,.14); --warn:#FF8A65; --warn-soft:rgba(255,138,101,.13);
   --d-lun:var(--gym); --d-mar:var(--gym); --d-mie:var(--gym); --d-jue:var(--gym); --d-vie:var(--gym); --d-sab:var(--gym); --d-dom:var(--gym);
@@ -82,7 +90,7 @@ html{background:var(--sp-bg)}
 }
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){
   --bg:#EEF1F3; --bg2:#E7EBEE; --surface:#FFFFFF; --surface2:#F4F6F8; --line:#D6DCE0; --line2:#C5CDD3;
-  --fg:#12171B; --muted:#55606A; --faint:#68727B;
+  --fg:#12171B; --muted:#55606A; --faint:#5D6770; --pri-t:var(--pri);
   --gym:#2C5BE0; --gym-soft:rgba(44,91,224,.10); --food:var(--gym); --food-soft:var(--gym-soft); --diet:#9A5B00; --diet-soft:rgba(154,91,0,.12);
   --ok:#08805A; --ok-soft:rgba(8,128,90,.11); --warn:#C2410C; --warn-soft:rgba(194,65,12,.10);
   --d-lun:var(--gym); --d-mar:var(--gym); --d-mie:var(--gym); --d-jue:var(--gym); --d-vie:var(--gym); --d-sab:var(--gym); --d-dom:var(--gym);
@@ -91,7 +99,7 @@ html{background:var(--sp-bg)}
   color-scheme:light}}
 :root[data-theme="light"]{
   --bg:#EEF1F3; --bg2:#E7EBEE; --surface:#FFFFFF; --surface2:#F4F6F8; --line:#D6DCE0; --line2:#C5CDD3;
-  --fg:#12171B; --muted:#55606A; --faint:#68727B;
+  --fg:#12171B; --muted:#55606A; --faint:#5D6770; --pri-t:var(--pri);
   --gym:#2C5BE0; --gym-soft:rgba(44,91,224,.10); --food:var(--gym); --food-soft:var(--gym-soft); --diet:#9A5B00; --diet-soft:rgba(154,91,0,.12);
   --ok:#08805A; --ok-soft:rgba(8,128,90,.11); --warn:#C2410C; --warn-soft:rgba(194,65,12,.10);
   --d-lun:var(--gym); --d-mar:var(--gym); --d-mie:var(--gym); --d-jue:var(--gym); --d-vie:var(--gym); --d-sab:var(--gym); --d-dom:var(--gym);
@@ -1503,7 +1511,7 @@ html:not(.gate) .gatec{display:none}
 .lg .bvb{position:sticky;bottom:0;padding:12px 0 max(14px,env(safe-area-inset-bottom,0px));background:linear-gradient(to bottom,transparent,var(--bg) 18px)}
 .lg .bvb .btn.ghost{flex:1}
 .lgdoc h2{font-size:1.9rem}
-.lgl{display:inline;background:none;border:0;padding:0;font:inherit;color:var(--pri);text-decoration:underline;cursor:pointer}
+.lgl{display:inline;background:none;border:0;padding:0;font:inherit;color:var(--pri-t);text-decoration:underline;cursor:pointer}
 .lgdoc ul,.lgdoc ol{margin:0;padding-left:20px;display:grid;gap:4px}
 .lgdoc h3{margin-top:12px}
 
@@ -1538,7 +1546,7 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 .hosug .lnk{font-size:.78rem}
 .howarn{color:var(--warn,#d97706)!important}
 /* bienvenida más corta (18 dic 2026): cuestionarios como lista con "Ninguna me aplica" */
-.bvnone{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;border:1.5px solid var(--pri);background:transparent;color:var(--pri);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .12s ease,background-color .15s,color .15s}
+.bvnone{appearance:none;display:flex;align-items:center;justify-content:center;gap:8px;min-height:50px;border-radius:14px;border:1.5px solid var(--pri);background:transparent;color:var(--pri-t);font:inherit;font-weight:700;font-size:1rem;cursor:pointer;transition:transform .12s ease,background-color .15s,color .15s}
 .bvnone:active,.bvt:active{transform:scale(.98)}
 .bvnone[aria-pressed="true"]{background:var(--pri);color:#fff}
 .bvnone .bvck,.bvt .bvck{display:none;width:18px;height:18px}
@@ -1853,7 +1861,7 @@ html.gpson{overflow:hidden}
 .cmd b{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1}
 .cmd i{display:block;margin-top:2px}
 .cmd i .fi{width:24px;height:24px}
-.cmd.hoy span{color:var(--food)}
+.cmd.hoy span{color:color-mix(in srgb,var(--food) 85%,var(--fg))}
 .cmd[aria-pressed="true"]{border-color:var(--food);background:var(--food-soft);transform:translateY(-2px)}
 .cmd:active{transform:scale(.95)}
 .cmdia{display:grid;gap:8px}
@@ -1868,7 +1876,7 @@ details.cmm>summary::-webkit-details-marker{display:none}
 .cmic{width:50px;height:50px;border-radius:15px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
 .cmic .fi{width:36px;height:36px}
 .cmtx{display:grid;gap:1px;min-width:0}
-.cmtx em{font-style:normal;font-size:.72rem;font-weight:700;color:var(--mc,var(--muted));text-transform:uppercase;letter-spacing:.05em}
+.cmtx em{font-style:normal;font-size:.72rem;font-weight:700;color:color-mix(in srgb,var(--mc,var(--muted)) 75%,var(--fg));text-transform:uppercase;letter-spacing:.05em}
 .cmtx b{font-size:.98rem;line-height:1.25;font-weight:700}
 .cmk{display:grid;justify-items:end;font-size:.66rem;color:var(--muted);line-height:1.05}
 .cmk b{font-family:var(--display);font-weight:800;font-size:1.3rem;color:var(--fg)}
@@ -3257,7 +3265,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
    - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
    - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
    ===== */
-var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"b2a213efc1","it":"aa371814b1","de":"9a65acafac","fr":"3a21f383c9"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"ffe08e1643","it":"c7f66c4c13","de":"cd7d29019e","fr":"66109c1a76"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
 var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
   it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
   de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
@@ -6891,6 +6899,14 @@ function openLB(e){
 function closeLB(){$("lb").hidden=true;if(lbFrom&&lbFrom.focus)lbFrom.focus();if(typeof mdCierra==="function")mdCierra();if(typeof prCierra==="function")prCierra();}
 $("lb").addEventListener("click",function(e){if(e.target.id==="lb"||e.target.closest("[data-close]"))closeLB();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$("lb").hidden)closeLB();});
+/* teclado: con una ventana abierta, Tab da la vuelta dentro de ella y no se va a lo que quedó detrás */
+function dlgTop(){var t=null,mz=-1;[].forEach.call(document.querySelectorAll('[role="dialog"][aria-modal="true"]'),function(d){
+  if(!d.getClientRects().length)return;var z=0;for(var x=d;x&&x!==document.body;x=x.parentElement)z=Math.max(z,parseInt(getComputedStyle(x).zIndex,10)||0);
+  if(z>=mz){mz=z;t=d;}});return t;}
+document.addEventListener("keydown",function(e){if(e.key!=="Tab"||e.defaultPrevented)return;var d=dlgTop();if(!d)return;
+  var L=[].filter.call(d.querySelectorAll('a[href],button,input,select,textarea,summary,iframe,[tabindex]:not([tabindex="-1"])'),function(x){return !x.disabled&&x.tabIndex>=0&&x.getClientRects().length;});
+  if(!L.length)return;var a=document.activeElement,f=L[0],u=L[L.length-1];
+  if(!d.contains(a)||a===(e.shiftKey?f:u)){e.preventDefault();(e.shiftKey?u:f).focus();}});
 
 /* ================= COMIDA ================= */
 /* la pestaña Comida enseña el plan vigente (plan 2), también antes del 13 dic para poder comprar y cocinar el batch */
@@ -8336,7 +8352,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.28-f8546b";
+var APPV="2026.12.28-46c8ae";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8780,7 +8796,9 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql).
    - 2026-12-24d (pedido de Marcos): las traducciones pueden tener errores; vale el español y se limita la responsabilidad (términos, punto 8).
    - 2026-12-27a (pedido de Marcos): se prenden las cuentas con respaldo, con Google. El aviso y los términos también quedan en páginas
-     sueltas (aviso.html y terminos.html, src/legal-paginas.js). ===== */
+     sueltas (aviso.html y terminos.html, src/legal-paginas.js).
+   - 2026-12-27b (pedido de Marcos: lista de 20 puntos legales): cookies y almacenamiento (aviso, punto 12), datos de menores (aviso, punto 10),
+     costo (términos, punto 1) y «Licencias y créditos» (LEGAL_LIC, licencias.html). Las letras ya no se piden a Google (src/letras.css). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -8792,7 +8810,7 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"364292045493-vkvrl0268a2i8o1ioph8ghnvd20s0pol.apps.googleusercontent.com",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-27a",LGK="pvmui:lg";
+var LEGAL_V="2026-12-27b",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -8845,11 +8863,14 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<p>Si crees que no se respetan tus derechos, o no te respondemos a tiempo, puedes acudir a la Secretaría Anticorrupción y Buen Gobierno. Tienes 15 días hábiles desde que recibes la respuesta (art. 40).</p>'+
   '<h3>9. Seguridad</h3><p>Conexiones cifradas (HTTPS); la base de datos de la nube bloquea toda lectura desde la app (reglas RLS); las claves del servidor nunca están en la app; la sincronización va cifrada.'+ctT(' El respaldo de tu cuenta se cifra en tu equipo (AES-256) y se frena a quien intenta adivinar la contraseña. La llave solo la abres tú. <b>Te recomendamos mucho activar Face ID o huella</b>: no se puede adivinar ni se te olvida, y no sirve en páginas falsas. Cuida también el código de tu celular: quien lo sepa podría usarla.'+ctX(' XN no tiene tu respaldo, pero quien entre a tu cuenta de XN podría entrar a la de la app: protégela con verificación en dos pasos.')+' Si usas contraseña, que no sea la de otro lado.')+' Ningún sistema es totalmente seguro.</p>'+
   '<p>Si hubiera una vulneración de seguridad que afecte de forma importante tus derechos, se te avisará de inmediato dentro de la app y por los medios disponibles, con lo que pasó y qué puedes hacer (art. 19).</p>'+
-  '<h3>10. Menores de edad</h3><p>La app es solo para mayores de 18 años. Si la bienvenida detecta una edad menor, no deja continuar.</p>'+
+  '<h3>10. Menores de edad</h3><p>La app es solo para mayores de 18 años. Si la bienvenida detecta una edad menor, no deja continuar. No pedimos a sabiendas datos de menores. Si eres madre, padre o tutor y crees que un menor nos dio sus datos, escribe a '+lgMail()+' y los borramos.</p>'+
   '<h3>11. Cambios a este aviso</h3><p>Cualquier cambio se avisa dentro de la app, con la fecha de actualización arriba, antes de que aplique.</p>'+
+  '<h3>12. Cookies y almacenamiento del navegador</h3><p>La app <b>no usa cookies propias</b>, ni de publicidad, ni programas que midan lo que haces. Tus registros y ajustes se guardan en el almacenamiento de tu navegador, que hace falta para que la app funcione y abra sin internet. Por eso no sale un aviso para aceptar cookies: no hay ninguna opcional.</p>'+
+  '<p>Algunos servicios (Cloudflare'+ctX(' y XN')+') pueden usar sus propias cookies cuando usas su función (punto 4), según sus políticas. Para quitar lo guardado, usa <b>Borrar mis datos</b> o borra los datos de este sitio en tu navegador.</p>'+
   '<p class="small muted">Ley Federal de Protección de Datos Personales en Posesión de los Particulares (DOF 20 de marzo de 2025, última reforma 14 de noviembre de 2025).</p>';};
 var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted">Plan de Volumen · Última actualización: '+LEGAL_F+'</p>'+
   '<h3>1. Qué es la app</h3><p>Plan de Volumen es una app gratuita, en prueba cerrada, que arma rutinas de gimnasio, de yoga y de otros deportes y un plan de comida con reglas tomadas de estudios publicados, y te deja llevar otros deportes, con GPS para correr, caminar o andar en bici, y compartir tus entrenos con tus amigos. La ofrece '+LEGAL_RESP+' (contacto: '+lgMail()+'). Al usarla aceptas estos términos y el aviso de privacidad.</p>'+
+  '<p><b>Costo.</b> La app no cobra nada: no pide tarjeta, no tiene compras, suscripciones ni anuncios. Como no hay pagos, no hay nada que reembolsar. Si algún día se cobra algo, antes verás el precio total y la política de reembolso, y solo se cobra si lo aceptas.</p>'+
   '<h3>2. Quién puede usarla</h3><p>Solo personas de 18 años o más. Al usarla declaras que eres mayor de edad y que todo lo que contestas es verdad. Si das datos falsos, el plan puede no ser seguro para ti.</p>'+
   '<h3>3. No es atención médica</h3><ul><li>La app es <b>educativa</b>. No sustituye a un médico, a un nutriólogo con cédula profesional ni a un entrenador. No diagnostica ni trata enfermedades.</li>'+
   '<li>Mis tomas solo te recuerda lo que tú escribes: no recomienda medicamentos, dosis ni combinaciones, y no revisa si una combinación es segura. Un aviso puede fallar o llegar tarde: no dependas solo de la app para un medicamento importante. No cambies ni dejes un tratamiento sin tu médico.</li>'+
@@ -8873,6 +8894,17 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<h3>9. Cambios</h3><p>Si estos términos cambian, se avisa dentro de la app con la nueva fecha antes de que apliquen y se te pide aceptarlos otra vez. Si no estás de acuerdo, puedes dejar de usar la app y borrar tus datos.</p>'+
   '<h3>10. Ley aplicable</h3><p>Estos términos se rigen por las leyes de México. Cualquier conflicto se resuelve ante los tribunales competentes de Puebla, sin quitarte los derechos que la ley te dé como usuario.</p>'+
   '<h3>11. Si una parte no vale</h3><p>Si una autoridad declara que una parte de estos términos no es válida, el resto sigue vigente.</p>';};
+/* Licencias y créditos: lo de otros que usa la app. Algo nuevo de terceros (letra, imagen, programa, datos) = renglón aquí. No pide aceptarse */
+var LEGAL_LIC=function(){function a(u,t){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+'</a>';}
+  return '<h2>Licencias y créditos</h2><p>La app usa este trabajo de otras personas, con su licencia:</p>'+
+  '<ul><li><b>Letras</b>: Big Shoulders Display (The Big Shoulders Project Authors) e Instrument Sans (The Instrument Sans Project Authors), '+a("https://openfontlicense.org/","SIL Open Font License 1.1")+'.</li>'+
+  '<li><b>Modelo de los ejercicios</b>: el cuerpo sale de MakeHuman (CC0). Los movimientos y las fotos son propios.</li>'+
+  '<li><b>Mapas</b>: © '+a("https://www.openstreetmap.org/copyright","OpenStreetMap")+' y sus colaboradores (ODbL).</li>'+
+  '<li><b>Productos con código de barras</b>: '+a("https://world.openfoodfacts.org","Open Food Facts")+' ('+a("https://opendatacommons.org/licenses/odbl/1-0/","ODbL")+').</li>'+
+  '<li><b>Datos de alimentos</b>: USDA FoodData Central (dominio público) y valores del Sistema Mexicano de Alimentos Equivalentes.</li>'+
+  '<li><b>Programas</b>: MediaPipe (Apache 2.0) para la cámara de técnica y ZXing (MIT y Apache 2.0) para leer códigos de barras.</li>'+
+  '<li><b>Cuestionarios</b>: las preguntas de salud son una traducción propia, no oficial, de las preguntas generales del PAR-Q+ (© PAR-Q+ Collaboration). Las de relación con la comida son el SCOFF (Morgan, 1999).</li></ul>'+
+  '<p>Los demás nombres y logotipos son de sus dueños. La app no está afiliada a ellos ni recomendada por ellos.</p>';};
 
 /* constancia del consentimiento */
 function lgGet(){try{var o=JSON.parse(localStorage.getItem(LGK)||"null");return o&&typeof o.v==="string"&&typeof o.t==="string"?o:null;}catch(e){return null;}}
@@ -8892,11 +8924,11 @@ function lgEl(){var d=$("lg");if(d)return d;d=document.createElement("div");d.id
     if(t.closest("[data-lgbr]")){lgRe.on=false;d.hidden=true;document.documentElement.classList.remove("bvon");if(typeof show==="function")show("ajustes");return;}});
   d.addEventListener("change",function(e){var t=e.target;if(t.dataset&&t.dataset.lgre){lgRe.st[t.dataset.lgre]=t.checked;}});
   return d;}
-var lgRe={on:false,st:{t:false,p:false}};
-function lgAbre(k){var d=lgEl();d.setAttribute("aria-label",k==="t"?"Términos de uso":"Aviso de privacidad");
-  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía y puede tener errores. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
-  d.hidden=false;d.scrollTop=0;document.documentElement.classList.add("bvon");}
-function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");}
+var lgDe=null,lgRe={on:false,st:{t:false,p:false}};
+function lgAbre(k){var d=lgEl();if(d.hidden)lgDe=document.activeElement;d.setAttribute("aria-label",k==="t"?"Términos de uso":k==="c"?"Licencias y créditos":"Aviso de privacidad");
+  d.innerHTML='<div class="bvbox lgdoc">'+(LG!=="es"?'<p class="note info">Esta es una traducción de cortesía y puede tener errores. Si algo no coincide, vale la versión en español.</p>':'')+(k==="t"?LEGAL_TERM():k==="c"?LEGAL_LIC():LEGAL_AVISO())+'<div class="bvb"><button type="button" class="btn pri" data-lgx="1">'+(lgRe.on?'Regresar':'Cerrar')+'</button></div></div>';
+  d.tabIndex=-1;d.hidden=false;d.scrollTop=0;d.focus({preventScroll:true});document.documentElement.classList.add("bvon");}
+function lgCierra(){var d=$("lg");if(!d)return;if(lgRe.on){lgPide();return;}d.hidden=true;if((!$("bv")||$("bv").hidden)&&(!$("ctl")||$("ctl").hidden))document.documentElement.classList.remove("bvon");if(lgDe&&lgDe.isConnected)lgDe.focus({preventScroll:true});lgDe=null;}
 /* si el aviso cambió (o el plan es de antes de este aviso): pedir las casillas otra vez */
 function lgPide(){var d=lgEl();lgRe.on=true;d.setAttribute("aria-label","Aviso de privacidad");
   d.innerHTML='<div class="bvbox"><p class="eyebrow">Aviso de privacidad</p><h2>Antes de seguir</h2><p>Actualizamos el aviso de privacidad y los términos. Léelos y acepta para seguir usando tu plan.</p>'+
@@ -8906,10 +8938,11 @@ function lgRevisa(){if(typeof PF!=="undefined"&&PF.BV&&!lgVigente())lgPide();}
 /* Ajustes → Tus datos */
 function lgAjHTML(){if(!(typeof PF!=="undefined"&&PF.BV))return "";var o=lgGet();
   return ajRow("Aviso de privacidad y términos",o?"Aceptados":"",'<p class="small muted">'+(o?'Los aceptaste el '+esc(new Date(o.t).toLocaleString(lgLoc(),{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"}))+' (versión '+esc(o.v)+').':'Todavía no los aceptas en este equipo.')+
-    ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button></div>');}
-if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
+    ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button><button type="button" class="btn ghost sm" data-lg="c">Licencias y créditos</button></div>');}
+if(typeof document!=="undefined")(function(){document.addEventListener("keydown",function(e){var d=$("lg");if(e.key==="Escape"&&d&&!d.hidden&&d.querySelector("[data-lgx]")){e.preventDefault();e.stopImmediatePropagation();lgCierra();}},true);
+  var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
-if(typeof module!=="undefined")module.exports={LEGAL_AVISO:LEGAL_AVISO,LEGAL_TERM:LEGAL_TERM,LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};
+if(typeof module!=="undefined")module.exports={LEGAL_AVISO:LEGAL_AVISO,LEGAL_TERM:LEGAL_TERM,LEGAL_LIC:LEGAL_LIC,LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};
 
 /* ===== gustos de comida en la bienvenida (18 dic 2026, pedido de Marcos: "muchas comidas y ellos seleccionan, y una parte
    donde lo puedan escribir")
