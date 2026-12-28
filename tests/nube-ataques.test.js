@@ -27,7 +27,7 @@ try{
     create function cron.schedule(a text,b text,c text) returns bigint language sql as $$select 1::bigint$$;
     grant usage on schema public,auth to anon,authenticated,service_role; alter default privileges in schema public grant all on tables to anon,authenticated,service_role;
     alter default privileges in schema public grant all on functions to anon,authenticated,service_role; alter default privileges in schema public grant all on sequences to anon,authenticated,service_role;`);
-  const O=['nutriologo','avisos','amigos','amigos2','juntos','retos','cuentas','limites'],S=f=>fs.readFileSync(path.join(R,'supabase/sql',f+'.sql'),'utf8').replace(/^create extension.*$/gm,'');
+  const O=['nutriologo','avisos','amigos','amigos2','amigos3','juntos','retos','cuentas','limites'],S=f=>fs.readFileSync(path.join(R,'supabase/sql',f+'.sql'),'utf8').replace(/^create extension.*$/gm,'');
   ok(fs.readdirSync(path.join(R,'supabase/sql')).every(f=>O.includes(f.replace('.sql',''))),'hay un .sql nuevo: agrégalo a la lista O de esta prueba');
   O.forEach(f=>debe(S(f)));O.forEach(f=>debe(S(f)));   // dos veces: correrlo otra vez no rompe nada
   debe(`insert into auth.users(id) select ('00000000-0000-4000-8000-00000000000'||i)::uuid from generate_series(1,9) i`);
@@ -53,6 +53,10 @@ try{
   ok(!como(malo,`select public.amg_marcar(${post},0)`).ok&&!como(malo,`select public.amg_h_reac(${hist},0)`).ok,'un desconocido reacciona');
   como(malo,`select public.amg_borrar_post(${post}); select public.amg_h_borrar(${hist})`);ok(debe(`select (select count(*) from public.amg_post)+(select count(*) from public.amg_story)`)==='2','un desconocido borra lo de otra persona');
   como(malo,`select public.amg_solicitar('ana')`);como(malo,`select public.amg_responder('${ana}',true)`);ok(!/SECRETO/.test(como(malo,`select public.amg_muro(null,10)`).o),'aceptarse solo una solicitud');
+  // foto de perfil
+  ok(como(ana,`select public.amg_fp_poner(${F})`).ok,'poner foto de perfil');ok(/"alias": "ana"/.test(como(beto,`select public.amg_fp_lista('{}')`).o),'su amigo ve su foto de perfil');
+  ok(como(malo,`select public.amg_fp_lista('{}')`).o==='[]','un desconocido (o quien mandó solicitud) ve la foto de perfil');
+  como(malo,`select public.amg_fp_poner(null)`);ok(debe(`select count(*) from public.amg_avatar`)==='1','un desconocido quita la foto de otra persona');ok(!como(malo,`select public.amg_fp_poner(encode('<svg>'::bytea,'base64'))`).ok,'subir algo que no es foto');
   // entreno juntos
   const j=/"id": (\d+)/.exec(como(ana,`select public.amg_j_invitar('${beto}','{"ex":[1]}')`).o)[1];como(beto,`select public.amg_j_responder(${j},true)`);
   ok(!como(malo,`select public.amg_j_estado(${j},null)`).ok,'un desconocido entra a su entreno');ok(/"on"/.test(como(ana,`select public.amg_j_estado(${j},'{"s":1}')`).o),'entrenar juntos');
@@ -62,7 +66,7 @@ try{
   const r1=como(ana,`select public.amg_r_crear('eq',2,'${lun}',array['${beto}'::uuid])`);ok(r1.ok,'crear reto: '+r1.e);const rid=(/"id": (\d+)/.exec(r1.o)||[])[1];
   ok(!como(malo,`select public.amg_r_avance(${rid},'[]')`).ok&&!como(malo,`select public.amg_r_responder(${rid},true)`).ok,'un desconocido entra a su reto');
   // al quitar a un amigo se cierra todo
-  como(ana,`select public.amg_quitar('${beto}')`);ok(!/SECRETO/.test(como(beto,`select public.amg_muro(null,10)`).o),'quien ya no es amigo ve el muro');
+  como(ana,`select public.amg_quitar('${beto}')`);ok(!/SECRETO/.test(como(beto,`select public.amg_muro(null,10)`).o)&&como(beto,`select public.amg_fp_lista('{}')`).o==='[]','quien ya no es amigo ve el muro o la foto');
   ok(/"fin"/.test(como(beto,`select public.amg_j_estado(${j},null)`).o),'quien ya no es amigo sigue en el entreno');
 
   // 4. cuentas

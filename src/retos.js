@@ -58,7 +58,7 @@ function rtBarras(r,p,F){var h="";for(var i=0;i<r.sem;i++){var a=p.av[i],st=!a?"
   return '<span class="rtb" aria-hidden="true">'+h+'</span>';}
 function rtFila(r,p,F,l){var s=rtSuma(p.av),a=F.k==="on"?p.av[F.i]:null,ganadas=p.av.filter(function(x){return x[1]&&x[0]>=x[1];}).length,
     tx=!p.ok?'Todavía no contesta':F.k==="pre"?'Listo para empezar':F.k==="fin"?ganadas+(ganadas===1?' semana completa':' semanas completas')+' de '+r.sem:!a?'Sin datos de esta semana todavía':!a[1]?'Sin entrenos planeados esta semana':a[0]>=a[1]?'Esta semana: completa':'Esta semana: '+a[0]+' de '+a[1];
-  return '<li class="rtf'+(p.yo?' yo':'')+(p.ok?'':' pend')+'">'+(l?'<span class="rtl" aria-label="Lugar '+l+'">'+l+'</span>':'')+amgAv(p.nombre,p.color)+
+  return '<li class="rtf'+(p.yo?' yo':'')+(p.ok?'':' pend')+'">'+(l?'<span class="rtl" aria-label="Lugar '+l+'">'+l+'</span>':'')+amgAv(p.nombre,p.color,'',p.alias)+
     '<div>'+(p.yo?'<b>Tú':'<b translate="no">'+esc(p.nombre))+'</b><small>'+tx+'</small>'+(p.ok&&F.k!=="pre"?rtBarras(r,p,F):'')+'</div>'+
     (p.ok&&F.k!=="pre"&&s[1]?'<em>'+(r.tipo==="co"?Math.round(s[0]/s[1]*100)+'<small> %</small>':s[0]+'<small> de '+s[1]+'</small>')+'</em>':'')+'</li>';}
 function rtCard(r){var F=rtFase(r,iso(TODAY)),co=r.tipo==="co",ok=r.gente.filter(function(p){return p.ok;}),pend=r.gente.filter(function(p){return !p.ok;}),P=rtLugares(r.gente),h='<article class="card rt">';
@@ -91,7 +91,7 @@ function rtNuevo(){RT.n={q:{},tipo:"eq",sem:4,ini:((TODAY.getDay()+6)%7)<2?0:1};
 function rtNPinta(){var N=RT.n;if(!N)return;var L=AMG.amigos.filter(function(a){return a.estado==="ok";}),n=Object.keys(N.q).length,m0=mondayOf(TODAY);
   function seg(k,O,lab){return '<div class="amgf"><span>'+lab+'</span><div class="seg" role="group" aria-label="'+lab+'">'+O.map(function(o){return '<button type="button" data-rto="'+k+':'+o[0]+'" aria-pressed="'+(String(N[k])===String(o[0]))+'">'+o[1]+'</button>';}).join("")+'</div></div>';}
   $("lbbox").innerHTML='<div class="h"><h3 id="lbt">Nuevo reto</h3><button class="x" type="button" data-close aria-label="Cerrar">'+ic("x")+'</button></div><div class="amg rtn">'+
-    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color)+'<span translate="no"><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
+    '<div class="amgf"><span>¿Con quién? (hasta 5)</span><div class="rtps">'+L.map(function(a){return '<button type="button" class="rtp" data-rtp="'+a.id+'" aria-pressed="'+!!N.q[a.id]+'"'+(!N.q[a.id]&&n>=5?' disabled':'')+'>'+amgAv(a.nombre,a.color,'',a.alias)+'<span translate="no"><b>'+esc(a.nombre)+'</b><small>@'+esc(a.alias)+'</small></span>'+(N.q[a.id]?ic("check"):'')+'</button>';}).join("")+'</div></div>'+
     seg("tipo",[["eq","En equipo"],["co","Competencia"]],"Tipo de reto")+'<p class="small muted">'+(N.tipo==="eq"?'Suman los entrenos de todos. No hay lugares.':'Gana quien cumpla más de su propia meta de días.')+'</p>'+
     seg("sem",[[2,"2 semanas"],[4,"4 semanas"],[6,"6 semanas"]],"Duración")+
     seg("ini",[[0,"Esta semana"],[1,"Lunes "+rtFecha(iso(m0),7)]],"Empieza")+(N.ini===0?'<p class="small muted">Cuenta lo que ya entrenaste desde el lunes '+rtFecha(iso(m0))+'.</p>':'')+
@@ -115,9 +115,7 @@ function rtHaz(fn,b,msg){if(RT.busy)return;RT.busy=fn;RT.conf="";AMG.err="";amgP
     b=t.closest("[data-rt]");if(!b)return;
     if(b.dataset.rt==="nuevo")rtNuevo();else if(b.dataset.rt==="crear")rtCrear();else if(b.dataset.rt==="noconf"){RT.conf="";amgPinta();}});
   function vivo(){return typeof amgOn==="function"&&amgOn()&&!!amgYoLocal()&&!document.hidden;}
-  /* al abrir (y al volver, máx. cada 5 min) revisa invitaciones; cada minuto sube mi avance si cambió */
-  setTimeout(function(){if(vivo()&&!RT.chk)rtCarga();},4000);
-  document.addEventListener("visibilitychange",function(){if(vivo()&&Date.now()-RT.chk>300000)rtCarga();});
+  /* al abrir y al volver, amgCarga() (amigos-foto.js) trae también los retos; cada minuto sube mi avance si cambió */
   setInterval(function(){if(vivo()&&RT.on&&RT.L.some(function(r){return r.ok;}))rtSube().then(rtPinta);},60000);
 })();
 if(typeof module!=="undefined")module.exports={rtSan:rtSan,rtSanAv:rtSanAv,rtLugares:rtLugares,rtFase:rtFase,rtSuma:rtSuma};

@@ -8,9 +8,11 @@ async function pide(u,o){for(let i=0;;i++){try{const r=await fetch(u,{...o,redir
 const J={apikey:K,'content-type':'application/json'},SQL=fs.readdirSync(path.join(R,'supabase/sql')).map(f=>rd('supabase/sql/'+f)).join('\n');
 (async()=>{
   // tablas: leer y escribir deben dar "permission denied" (42501). Una lista vacía ya sería una tabla abierta.
+  // PGRST205 = todavía no existe (falta correr su SQL): tampoco se puede abrir, solo se avisa.
   const T=[...new Set([...SQL.matchAll(/create table if not exists public\.(\w+)/g)].map(m=>m[1]))];
   await Promise.all(T.map(async t=>{const a=await pide(`${U}/rest/v1/${t}?select=*&limit=1`,{headers:J}),b=await pide(`${U}/rest/v1/${t}`,{method:'POST',headers:J,body:'{}'});
-    ok(a.s>=400&&/42501/.test(a.t),`tabla ${t}: se puede leer (${a.s})`);ok(b.s>=400&&/42501/.test(b.t),`tabla ${t}: se puede escribir (${b.s})`);}));
+    if(/PGRST205/.test(a.t))console.log(`aviso: la tabla ${t} aún no existe en la nube`);
+    ok(a.s>=400&&/42501|PGRST205/.test(a.t),`tabla ${t}: se puede leer (${a.s})`);ok(b.s>=400&&/42501|PGRST205/.test(b.t),`tabla ${t}: se puede escribir (${b.s})`);}));
   // funciones sin sesión (solo las que no llevan datos, para no cambiar nada)
   for(const f of ['amg_yo','amg_lista','amg_h_lista','amg_j_mia','amg_r_mios']){const a=await pide(`${U}/rest/v1/rpc/${f}`,{method:'POST',headers:J,body:'{}'});ok(a.s>=400&&/42501/.test(a.t),`función ${f} abierta sin sesión (${a.s})`);}
   for(const e of ['auth','vault','cron','storage']){const a=await pide(`${U}/rest/v1/x`,{headers:{...J,'accept-profile':e}});ok(a.s===406,`el esquema ${e} se ve desde fuera (${a.s})`);}

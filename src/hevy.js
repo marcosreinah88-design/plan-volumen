@@ -287,7 +287,7 @@ function hvRankHTML(id,H){if(typeof amgOn!=="function"||!amgOn()||!amgYoLocal()|
   var h='<div class="fzsec">'+cmI("trofeo")+'<b>Tú y tus amigos</b></div>';
   if(!L.length)return h+'<p class="cmnote">'+cmI("trofeo")+'<span>'+(HV.rk.busy?'Buscando lo que publicaron tus amigos…':'Ninguno de tus amigos ha publicado este ejercicio con pesos todavía.')+'</span></p>';
   if(me)L.push(me);L.sort(function(a,b){return b.v-a.v;});
-  function av(q){var t=String(q.yo?(yo.nombre||"T"):(q.n||"?")).trim().charAt(0).toUpperCase();return '<span class="hvav" style="background:'+AMG_COL[Math.max(0,Math.min(7,q.c|0))]+'">'+esc(t)+'</span>';}
+  function av(q){var t=String(q.yo?(yo.nombre||"T"):(q.n||"?")).trim().charAt(0).toUpperCase();var u=avUrl(q.yo?yo.alias:q.a);return '<span class="hvav" style="background:'+AMG_COL[Math.max(0,Math.min(7,q.c|0))]+'">'+(u?'<img src="'+u+'" alt="">':esc(t))+'</span>';}
   var pod=[1,0,2].filter(function(i){return L[i];}).map(function(i){var q=L[i];return '<div class="hvpod p'+i+(q.yo?' yo':'')+'">'+av(q)+'<b>'+esc(q.yo?'Tú':q.n)+'</b><em>'+kgs(q.s[0])+' × '+q.s[1]+'</em><span class="hvpb">'+(i+1)+'</span></div>';}).join("");
   var rest=L.slice(3,6),mi=L.indexOf(me);if(mi>=6)rest.push(me);
   return h+'<div class="hvpods">'+pod+'</div>'+(rest.length?'<ol class="hvrk">'+rest.map(function(q){var i=L.indexOf(q);return '<li class="'+(q.yo?'yo':'')+'"><span class="hvmd">'+(i+1)+'</span>'+av(q)+'<b>'+esc(q.yo?'Tú':q.n)+'</b><em>'+kgs(q.s[0])+' lb × '+q.s[1]+'</em></li>';}).join("")+'</ol>':'')+

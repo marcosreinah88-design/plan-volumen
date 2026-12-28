@@ -17,7 +17,8 @@ function brLocal(){
   /* avisos (src/avisos.js): quita la suscripción push de este celular y sus textos; en la nube ya se borraron con el usuario */
   var sw=typeof navigator!=="undefined"&&navigator.serviceWorker&&typeof avnSub==="function"?avnSub().then(function(x){return x&&x.unsubscribe();}).catch(function(){}).then(avnBorraTextos):Promise.resolve();
   var p=typeof FT!=="undefined"&&FT.dbP?FT.dbP.then(function(db){try{db.close();}catch(e){}},function(){}):Promise.resolve();
-  return Promise.all([p,sw]).then(function(){return new Promise(function(ok){
+  var am=typeof amgDbBorra==="function"?amgDbBorra():null;   /* fotos de Amigos guardadas aquí (amigos-foto.js) */
+  return Promise.all([p,sw,am]).then(function(){return new Promise(function(ok){
     try{if(typeof indexedDB==="undefined"){ok();return;}var r=indexedDB.deleteDatabase("pv-fotos");r.onsuccess=r.onerror=r.onblocked=function(){ok();};}catch(e){ok();}});});}
 /* token de la sesión anónima que ya existe; nunca crea un usuario nuevo solo para borrarlo */
 function brToken(){var s=niaSes();if(!s)return Promise.resolve("");

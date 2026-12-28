@@ -271,6 +271,9 @@ begin
   if to_regclass('public.amg_junto') is not null then
     execute 'update public.amg_junto set a = case when a = $2 then $1 else a end, b = case when b = $2 then $1 else b end where a = $2 or b = $2' using u, o;
   end if;
+  if to_regclass('public.amg_avatar') is not null then
+    execute 'update public.amg_avatar set usuario = $1 where usuario = $2' using u, o;
+  end if;
   if to_regclass('public.amg_reto_p') is not null then
     execute 'update public.amg_reto set de = $1 where de = $2' using u, o;
     execute 'update public.amg_reto_p set usuario = $1 where usuario = $2' using u, o;
