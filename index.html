@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-aS3hN9rk8xU0r8nF6GCspYKN0VLvHiscVMdYzFewEhw=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-KNBhY5P4WF2c7tU3dMYOXI8E53LPICAfBnQ3SHprbLQ=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:7085af7429-->
+<!--pv-app--><!--pv-v:a812115da8-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -3337,7 +3337,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
    - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
    - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
    ===== */
-var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"65d6fceba8","it":"1ae47f8724","de":"e9cfbd7909","fr":"18a0bb4e0d"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"83cfcf857a","it":"3c50fa48ad","de":"b3f6180ff8","fr":"c7e3a084e9"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
 var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
   it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
   de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
@@ -8426,7 +8426,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.28-b03597";
+var APPV="2026.12.28-24617e";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8880,7 +8880,9 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-28c (pedido de Marcos: "actualiza el aviso de privacidad y todo eso"): revisión contra el código. Topes de la nube (limites.sql) y la
      hora de la última subida; al entrar solo se pide la fecha de nacimiento y lo demás al generar; «Borrar mis datos» es por equipo; y los
      plazos de Amigos como son: se borra al vencer Y en la siguiente limpieza, que solo corre cuando alguien usa esa función (amigos.sql,
-     amigos2.sql, juntos.sql, retos.sql no tienen reloj). Si se les pone reloj, cambiar esa frase. ===== */
+     amigos2.sql, juntos.sql, retos.sql no tienen reloj). Si se les pone reloj, cambiar esa frase.
+   - 2026-12-28d (Marcos: "no deberían de caducar, solo las historias como ig"): publicaciones, fotos y retos ya no caducan. Historias y
+     sesiones juntos se borran con un reloj cada hora (amg_limpiar). Perfil de Amigos: 12 meses sin uso, como la cuenta. ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -8892,7 +8894,7 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"364292045493-vkvrl0268a2i8o1ioph8ghnvd20s0pol.apps.googleusercontent.com",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-28c",LGK="pvmui:lg";
+var LEGAL_V="2026-12-28d",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -8939,7 +8941,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<h3>6. Tu consentimiento</h3><p>Los datos de salud son datos sensibles (art. 2, fr. VI). Antes de usarlos la app te pide tu <b>consentimiento expreso</b>, marcando una casilla al entrar por primera vez (art. 8). Sin él no puedes usar la app. Puedes retirarlo gratis cuando quieras borrando tus datos o por correo (punto 8).</p>'+ctT('<p>Al crear tu cuenta se te pide <b>otro consentimiento expreso</b>, aparte, para guardar en la nube la copia de tus registros. Hace falta para usar la app: si no lo das, no puedes entrar. Lo retiras borrando la cuenta.</p>')+''+
   '<p>Para la ubicación, el permiso lo das tú en tu celular la primera vez que tocas Empezar en el GPS. Puedes quitarlo cuando quieras en los ajustes del celular, y borrar una sesión con su recorrido quitándole la palomita en Hoy → Deportes.</p>'+
   '<p>Como constancia, la app guarda en tu equipo la fecha, la hora y la versión del aviso que aceptaste'+ctT(' y, si tienes cuenta, también en ella')+'. Si el aviso cambia, te vuelve a pedir el consentimiento.</p>'+
-  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li>'+ctT('<li>Cuenta y respaldo: hasta que borres tu cuenta o pasen 12 meses sin que la uses.'+ctX(' La llave que se guarda en tu XD es tuya: se queda hasta que la borres desde ahí.')+' Los intentos fallidos de entrar y el conteo de cuentas creadas, unas 24 horas, y se limpian cada día.</li>')+'<li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias dejan de verse a las 24 horas. Las historias y quién las vio duran 24 horas; las fotos de las publicaciones, 30 días; las publicaciones, 90 días; las sesiones de entrenar juntos, 24 horas; y los retos, 30 días después de terminar. Al vencer su plazo se borran de la nube en la siguiente limpieza, que corre cuando alguien usa esa función. Si no quieres esperar, puedes borrar tus publicaciones y tus historias al momento. Si sales de un reto, tu avance se borra en ese momento. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pasen 180 días sin abrir Amigos. Tu foto de perfil, hasta que la quites o se borre tu perfil.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
+  '<h3>7. Cuánto tiempo se guardan</h3><ul><li>En tu equipo: hasta que los borres.</li>'+ctT('<li>Cuenta y respaldo: hasta que borres tu cuenta o pasen 12 meses sin que la uses.'+ctX(' La llave que se guarda en tu XD es tuya: se queda hasta que la borres desde ahí.')+' Los intentos fallidos de entrar y el conteo de cuentas creadas, unas 24 horas, y se limpian cada día.</li>')+'<li>En la nube: el conteo de revisiones, 30 días como máximo; el usuario anónimo se borra solo tras 30 días sin uso.</li><li>Avisos: cada aviso se borra de la nube al mandarse; tu suscripción, al apagar los avisos o tras 30 días sin abrir la app.</li><li>Amigos: las historias dejan de verse a las 24 horas. Las historias, quién las vio y las sesiones de entrenar juntos se borran de la nube a las 24 horas; la limpieza corre cada hora. Las publicaciones, sus fotos y los retos no caducan: se quedan hasta que los borres. Si sales de un reto, tu avance se borra en ese momento. Tu perfil y tus amigos, hasta que salgas de Amigos, borres tus datos o pase un año sin que abras la app; entonces se borra todo lo tuyo de Amigos. Tu foto de perfil, hasta que la quites o se borre tu perfil.</li><li>Registros técnicos de los proveedores: según sus políticas.</li></ul>'+
   '<h3>8. Tus derechos ARCO y cómo borrar tus datos</h3><p>Tienes derecho a <b>acceder</b> a tus datos, <b>rectificarlos</b>, <b>cancelarlos</b> u <b>oponerte</b> a su uso, y a revocar tu consentimiento.</p>'+
   '<ul><li><b>Desde la app</b>: Ajustes → Tus datos. Ahí descargas tu respaldo (acceso), corriges cualquier dato (rectificación) y con <b>Borrar mis datos</b> eliminas todo lo de tu equipo y de la nube'+ctT(', también tu cuenta')+' (cancelación y revocación). Si usaste la app en varios equipos, hazlo en cada uno.'+ctT(' Con «Borrar cuenta» quitas solo la cuenta y su respaldo; Amigos se queda.')+' En Amigos → Perfil → Editar perfil puedes salir de Amigos y borrar solo eso.</li>'+
   '<li><b>Por correo</b>: escribe a '+lgMail()+' con: tu nombre y un medio para responderte; qué derecho quieres ejercer y sobre qué datos; lo que nos ayude a encontrarlos (por ejemplo, tu @usuario de Amigos o si usaste la revisión con IA), y un documento que acredite que eres tú o que representas a esa persona. Solo se usa para responderte. Como la nube no guarda tu nombre, el borrado más seguro es el botón de la app.'+ctT(' Si tienes cuenta, dinos tu usuario; nunca mandes tu contraseña. Podemos borrar tu respaldo, pero no leerlo ni corregirlo, porque está cifrado: eso se hace desde la app.')+'</li>'+
@@ -12845,7 +12847,7 @@ if(typeof module!=="undefined")module.exports={niaPayload:niaPayload,niaHuella:n
       claves de GitHub y Gemini, sesión de IA) y la base de fotos "pv-fotos". No toca otras apps del mismo dominio.
    3) Recarga: la app arranca vacía, con la bienvenida.
    Si la nube falla (sin internet), no se borra nada y se ofrece borrar solo el equipo: el usuario anónimo se borra solo
-   en la nube tras 30 días sin uso, o 180 si está en Amigos (limpiar_viejos en supabase/sql/nutriologo.sql, cada día).
+   en la nube tras 30 días sin uso, o 12 meses si está en Amigos (limpiar_viejos en supabase/sql/nutriologo.sql, cada día).
    La copia en GitHub (gist) y otros equipos no se tocan: el texto lo dice. ===== */
 var BR={paso:0,busy:false,err:"",soloEq:false,sin:false};
 function brOn(){return PWA&&!!PF.BV;}
@@ -12885,7 +12887,7 @@ function brGo(){var t=$("brTx");if(!t||t.value.trim().toUpperCase()!=="BORRAR"){
   (BR.sin?ctSync().then(function(ok){if(!ok)throw new Error("subir");return ctParaBorrar(false);}):BR.soloEq?Promise.resolve():brNube()).then(function(){return brLocal().then(function(){location.reload();});},
     function(e){BR.busy=false;if(BR.sin){BR.err="No se pudo guardar tu último respaldo, así que no se borró nada. Revisa tu internet e intenta otra vez.";brPinta();return;}
       if(e&&e.message==="cuenta-fuera"){BR.err="Para borrar tu cuenta entra otra vez en «Tu cuenta», arriba: la contraseña cambió. No se borró nada.";brPinta();return;}
-      BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola tras 30 días sin uso, o 180 si usas Amigos"+(ctGet()?", pero tu cuenta se queda 12 meses":"")+".";brPinta();});}
+      BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola tras 30 días sin uso, o 12 meses si usas Amigos"+(ctGet()?", pero tu cuenta se queda 12 meses":"")+".";brPinta();});}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes")||document;a.addEventListener("click",function(e){var b=e.target.closest("[data-br]");if(!b||BR.busy)return;
   var k=b.dataset.br;if(k==="1"||k==="eq"){BR.paso=1;BR.sin=k==="eq";BR.soloEq=false;BR.err="";brPinta();}else if(k==="no"){BR.paso=0;BR.err="";BR.soloEq=false;BR.sin=false;brPinta();}else if(k==="ok")brGo();});})();
 if(typeof module!=="undefined")module.exports={brClaves:brClaves};
@@ -14240,7 +14242,7 @@ function rtHTML(){var hoy=iso(TODAY),I=RT.L.filter(function(r){return !r.ok;}),A
   if(!I.length&&!A.length)h+='<div class="card amgvac"><b>Reta a tus amigos a no faltar</b><p class="small muted">Cada quien va contra su propia meta de días, así que no importa quién levanta más. '+(am?'':'Primero agrega a un amigo en la pestaña Amigos.')+'</p></div>';
   h+=am?(A.length<3?'<button type="button" class="btn '+(A.length||I.length?'ghost':'pri')+'" data-rt="nuevo">Nuevo reto</button>':''):'<button type="button" class="btn pri" data-amgtab="amigos">Agregar amigos</button>';
   h+=rtPorque();
-  if(Z.length)h+='<h4 class="amgh">Terminados</h4>'+Z.map(rtCard).join("")+'<p class="small muted">Se borran 30 días después de terminar.</p>';
+  if(Z.length)h+='<h4 class="amgh">Terminados</h4>'+Z.slice(0,3).map(rtCard).join("")+(Z.length>3?more("rtfin","Ver retos anteriores",Z.slice(3).map(rtCard).join("")):'');
   return h;}
 /* ---------- nuevo reto ---------- */
 function rtNuevo(){RT.n={q:{},tipo:"eq",sem:4,ini:((TODAY.getDay()+6)%7)<2?0:1};RT.err="";lbFrom=document.activeElement;AMG.lbp=null;rtNPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}

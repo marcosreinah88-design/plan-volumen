@@ -10,7 +10,8 @@
 --   amg_reac   : me gusta y las reacciones fijas (¡Bien!, ¡Vamos!, Fuerte). No hay comentarios ni chat.
 -- Historias, perfiles y me gusta: amigos2.sql (correrlo después de este).
 -- Quién lo ve: cada publicación solo la ven sus amigos aceptados (y ella). Nadie más.
--- Cuánto dura: las fotos 30 días, las publicaciones 90 días. "Salir de Amigos" o "Borrar mis datos" borra todo (cascada).
+-- Cuánto dura: las publicaciones y sus fotos no caducan (Marcos, 28 dic 2026: "solo las historias, como ig"); se borran cuando la
+-- persona las borra o tras 12 meses sin abrir la app (limpiar_viejos). "Salir de Amigos" o "Borrar mis datos" borra todo (cascada).
 --
 -- Quién lee/escribe: nadie directo. RLS encendido sin reglas; la app solo llama las funciones amg_* con su sesión anónima
 -- (cada quien lo suyo, por auth.uid()), igual que avisos.sql.
@@ -160,9 +161,6 @@ begin
     f := decode(p_foto, 'base64');
     if octet_length(f) > 307200 or substring(f from 1 for 3) <> '\xffd8ff'::bytea then raise exception 'foto'; end if;
   end if;
-  -- limpieza: fotos de más de 30 días y publicaciones de más de 90
-  update public.amg_post x set foto = null where x.foto is not null and x.t < now() - interval '30 days';
-  delete from public.amg_post x where x.t < now() - interval '90 days';
   insert into public.amg_post as p (usuario, dia, datos, foto) values (u, p_dia, p_datos, f)
     on conflict (usuario, dia) do update set datos = excluded.datos, foto = excluded.foto, t = now()
     returning p.id into nid;

@@ -6,7 +6,7 @@
 -- Qué hace:
 --   1. Respaldo de la cuenta: una subida cada 5 segundos por cuenta, y 250 MB entre todas.
 --   2. Fotos de Amigos: una publicación o historia cada 4 segundos por persona, 100 MB de fotos y 40 MB de historias entre todos.
---      Con las fotos llenas se puede publicar sin foto; se libera solo (fotos 30 días, historias 24 horas).
+--      Con las fotos llenas se puede publicar sin foto; las historias se liberan solas a las 24 horas; las publicaciones no caducan.
 --   3. Al quitar a un amigo se cierra también el entreno que hacían juntos: antes seguía viendo tus series hasta 6 horas.
 --   4. Le quita a la app el permiso directo sobre uso_ia (ya estaba cerrada con RLS; así queda cerrada dos veces, como las demás).
 -- Son disparadores: no cambian las funciones cta_* ni amg_*. Errores que manda: 'muchos' (espera) y 'espacio' (lleno).

@@ -6,7 +6,7 @@
 --   amg_reto_p : quién participa, si ya aceptó y, por semana, dos números: días que entrenó y días que le tocaban (su meta).
 --                Nunca pesos, peso corporal, medidas, comida, horario, salud ni el motivo de una pausa.
 -- Quién lo ve: solo quienes están en ese reto. Quien está invitado ve los nombres, no el avance, hasta que acepta.
--- Cuánto dura: se borra 30 días después de terminar. Salir del reto borra tu avance de ese reto; "Salir de Amigos" o "Borrar mis
+-- Cuánto dura: no caduca (Marcos, 28 dic 2026); los terminados se quedan hasta que cada quien los quita. Salir del reto borra tu avance de ese reto; "Salir de Amigos" o "Borrar mis
 --              datos" borra todo (cascada desde amg_perfil). Quitar a un amigo te saca de los retos que compartían.
 -- Quién lee/escribe: nadie directo. RLS encendido sin reglas; la app solo llama las funciones amg_r_* con su sesión anónima.
 
@@ -76,7 +76,6 @@ language plpgsql security definer set search_path = '' as $$
 declare u uuid := auth.uid(); hoy date := public.amg_r_hoy();
 begin
   if u is null then raise exception 'sesion'; end if;
-  delete from public.amg_reto r where r.ini + r.sem * 7 + 30 < hoy;
   -- una invitación que nadie contestó se quita cuando el reto termina
   delete from public.amg_reto_p p using public.amg_reto r where r.id = p.reto and p.usuario = u and not p.ok and r.ini + r.sem * 7 <= hoy;
   return public.amg_r_lista(u);
