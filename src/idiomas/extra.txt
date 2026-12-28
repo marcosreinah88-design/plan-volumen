@@ -475,3 +475,8 @@ Toca un día para cambiarlo. ¦ Tap a day to change it. ¦ Tocca un giorno per c
 {} días de entreno. ¦ {} training days. ¦ {} giorni di allenamento. ¦ {} Trainingstage. ¦ {} jours d'entraînement.
 + Agregar ejercicios ¦ + Add exercises ¦ + Aggiungi esercizi ¦ + Übungen hinzufügen ¦ + Ajouter des exercices
 Hombro de atrás ¦ Rear of shoulder ¦ Spalla posteriore ¦ Hintere Schulter ¦ Arrière de l'épaule
+¿Qué deporte hiciste? ¦ What sport did you do? ¦ Che sport hai fatto? ¦ Welchen Sport hast du gemacht? ¦ Quel sport as-tu fait ?
+Agua: más opciones ¦ Water: more options ¦ Acqua: altre opzioni ¦ Wasser: weitere Optionen ¦ Eau : plus d'options
+Deportes: anotar o ver detalles ¦ Sports: log or see details ¦ Sport: annota o vedi i dettagli ¦ Sport: eintragen oder Details ansehen ¦ Sports : noter ou voir les détails
+Escanear ¦ Scan ¦ Scansiona ¦ Scannen ¦ Scanner
+Grabando ¦ Recording ¦ Registrazione ¦ Aufnahme läuft ¦ Enregistrement

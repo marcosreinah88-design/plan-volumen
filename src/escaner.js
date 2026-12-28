@@ -73,10 +73,10 @@ function prUsados(){var e=prDoc().e||{};return Object.keys(e).filter(function(c)
 function prNo(){return !prOn()||fwk(selDay)||locked(selDay)||ddiff(selDay,TODAY)>0;}
 function renderPr(){var el=$("prc");if(!el)return;var dd=dayDoc(selDay),L=prOn()?prLista(dd):[],no=prNo();el.hidden=!prOn()||(no&&!L.length);if(el.hidden){el.innerHTML="";return;}
   var s=prSuma(dd);
-  el.innerHTML='<div class="prh">'+ic("barras")+'<h3>Productos</h3>'+(L.length?'<span>'+fmt.format(s.k)+' kcal · '+s.p+' g prot.</span>':'')+'</div>'+
+  el.innerHTML='<div class="prh">'+ic("barras")+'<div><h3>Productos</h3>'+(L.length?'<span>'+fmt.format(s.k)+' kcal · '+s.p+' g prot.</span>':'')+'</div>'+
+    (no?'':'<button type="button" class="btn ghost" data-prab="" aria-label="'+(prCam()?'Escanear producto':'Agregar producto')+'">'+(prCam()?'Escanear':'Agregar')+'</button>')+'</div>'+
     (L.length?'<ul class="prl">'+L.map(function(q){var x=q.x;return '<li><div><b>'+esc(x.n)+'</b><small>'+fmt1.format(x.g)+' '+x.u+' · '+fmt.format(x.k)+' kcal · '+fmt1.format(x.p)+' g prot.'+(x.r?' · en vez de '+esc(prMeal(x.r)):'')+'</small></div>'+
-      (no?'':'<button type="button" class="lnk" data-prq="'+q.id+'" aria-label="Quitar '+esc(x.n)+'">Quitar</button>')+'</li>';}).join("")+'</ul>':'<p class="small muted">Para lo que comas fuera de tu plan.</p>')+
-    (no?'':'<button type="button" class="btn ghost" data-prab="">'+ic("barras")+(prCam()?'Escanear producto':'Agregar producto')+'</button>');}
+      (no?'':'<button type="button" class="lnk" data-prq="'+q.id+'" aria-label="Quitar '+esc(x.n)+'">Quitar</button>')+'</li>';}).join("")+'</ul>':'');}
 function prMeal(k){try{return mealName(selDay,k).toLowerCase();}catch(e){return "otra comida";}}
 /* dentro de cada comida de Hoy */
 function prMealH(k,dd){if(!prOn())return "";var L=prLista(dd,k);
