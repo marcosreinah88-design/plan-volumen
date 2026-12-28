@@ -1,5 +1,5 @@
 """Arma la app instalable para GitHub Pages: lee src/ y escribe index.html, manifest, sw.js e íconos en la raíz.
-Uso: python3 build.py  (necesita Pillow para los íconos)"""
+Uso: python3 build.py  (necesita Pillow para los íconos y Node para aviso.html y terminos.html)"""
 import json,os,io,hashlib
 from PIL import Image,ImageDraw
 base=os.path.dirname(os.path.abspath(__file__))+'/'
@@ -32,6 +32,9 @@ _cid=re.search(r'var CTA_ID=\{google:"([^"]*)",azure:"([^"]*)"\}',open(base+'src
 assert _cid, 'src/legal.js sin CTA_ID'
 assert re.fullmatch(r'([0-9]+-[0-9a-z]+\.apps\.googleusercontent\.com)?',_cid.group(1)) and re.fullmatch(r'([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12})?',_cid.group(2)), 'CTA_ID: solo el Client ID, nunca un secreto'
 NB_HOST=(' https://www.googleapis.com' if _cid.group(1) else '')+(' https://login.microsoftonline.com https://graph.microsoft.com' if _cid.group(2) else '')
+# aviso.html y terminos.html: los textos de src/legal.js en páginas sueltas (necesita Node)
+import subprocess
+subprocess.run(['node',base+'src/legal-paginas.js'],check=True)
 assert js.count('var PWA=false;')==1
 js=js.replace('var PWA=false;','var PWA=true;')
 data=json.load(open(base+'src/data.json',encoding='utf-8'))
@@ -250,7 +253,7 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh")||/\\/(aviso|terminos)\\.html$/.test(u.pathname))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
     if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}

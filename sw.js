@@ -1,5 +1,5 @@
-/* versión adb3e89128: cada build cambia este número y el teléfono baja la app nueva */
-var V="adb3e89128",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
+/* versión fb6d57f8a0: cada build cambia este número y el teléfono baja la app nueva */
+var V="fb6d57f8a0",C="pv-"+V,FILES=["manifest.webmanifest","icons/icon-180.png","icons/icon-192.png","icons/icon-512.png"];
 /* fotos de ejercicios: en su propia caché, que no se borra al cambiar de versión; el ?v= cambia cuando cambian las fotos */
 var IMGC="pvimg",IMGV="5412302432";
 /* modelo de «Cómo hacerlo»: también en su caché; el ?v= cambia cuando cambian los datos */
@@ -62,7 +62,7 @@ function letras(e){var req=e.request;return caches.open(FONTS).then(function(c){
       return /googleapis/.test(req.url)?new Response("",{headers:{"Content-Type":"text/css"}}):Response.error();});});});}
 self.addEventListener("fetch",function(e){if(e.request.method!=="GET")return;var u=new URL(e.request.url);
   /* ?pvfresh: la página misma busca la versión nueva (src/app.js, verChk); va directo a internet, sin copia */
-  if(u.origin===location.origin){if(u.searchParams.has("pvfresh"))return;
+  if(u.origin===location.origin){if(u.searchParams.has("pvfresh")||/\/(aviso|terminos)\.html$/.test(u.pathname))return;
     if(u.href.indexOf(CAMURL)===0){e.respondWith(camara(e,u.href.indexOf(CAMURL+"ia/")===0));return;}
     /* escáner: se guarda la primera vez que se abre, para leer códigos sin internet */
     if(u.href.indexOf(ESC)===0){e.respondWith(modelo(new Request(u.href)));return;}
