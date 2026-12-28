@@ -99,7 +99,7 @@ function busGo(o){if(!o)return;BUS.q="";var q=$("busq");if(q)q.blur();
   if(o.go==="pau"){renderMas();pzAbrir();return;}
   if(o.go==="tec"){tecAbrir();return;}
   if(o.go==="zon"){renderMas();zuAbrir();return;}
-  if(o.go==="agu"){agOpen=true;selDay=TODAY;show("hoy");setTimeout(function(){var a=$("agd");if(a){a.scrollIntoView({block:"center"});fx(a,"bushl",2000);}},60);return;}
+  if(o.go==="agu"){selDay=TODAY;show("hoy");agOpen=true;pnlAbre("ag");setTimeout(function(){var a=$("agd");if(a){a.scrollIntoView({block:"center"});fx(a,"bushl",2000);}},60);return;}
   if(o.go==="vj"){show("hoy");vjAbrir();return;}
   if(o.go==="crr"||o.go==="crd"){bvGen(o.go==="crr"?"rut":"die");return;}
   if(o.go==="arr"){armEditaGym();return;}
