@@ -563,7 +563,7 @@ function applyAlt(d){if(d)SWD=d;d=SWD||TODAY;var A=(sget("cfg")||{}).alt||{};[GD
   if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}
 setRoutine();
-/* ===== sin rutina (18 dic 2026, falla de seguridad): un perfil de la bienvenida sin rutina válida (PAR-Q+ con "sí" y sin visto
+/* ===== sin rutina (18 dic 2026, falla de seguridad): un perfil de la bienvenida sin rutina válida (preguntas de salud con "sí" y sin visto
    bueno de su médico) caía en GD0/GD9/GD14, o sea la rutina de 6 días de Marcos. Ahora su rutina queda vacía en todas las fechas
    (solo "sup" sin ejercicios, todos los días son descanso), Entreno enseña el aviso de ir con su médico (norutHTML) y
    "Ya tengo el visto bueno" arma la rutina con sus respuestas guardadas (norutVb en bienvenida.js). Sin PF.BV (Marcos) no cambia nada. ===== */
@@ -1391,7 +1391,7 @@ function norutHTML(){
   /* sin rutina por elección (la quiso armar a mano y la dejó para después), no por salud */
   if(PF.BV&&PF.BV.parq!==1)return '<div class="card norut"><h2>Arma tu rutina</h2><p>Elige tus días, tus ejercicios, series y descansos. También puedes partir de una sugerida.</p><button type="button" class="btn pri" data-armar="gym">Armar mi rutina</button></div>';
   return '<div class="card norut"><span class="eyebrow">Rutina en pausa</span><h2>Primero, el visto bueno de tu médico</h2>'+
-  '<p>Contestaste "sí" en alguna pregunta de salud (PAR-Q+). Antes de hacer ejercicio, pregúntale a tu médico si puedes y qué cuidar.</p>'+
+  '<p>Contestaste "sí" en alguna pregunta de salud. Antes de hacer ejercicio, pregúntale a tu médico si puedes y qué cuidar.</p>'+
   '<p class="small muted">Tu plan de comida sí está listo. Tu rutina sale cuando lo tengas.</p>'+
   '<label class="bvc"><input type="checkbox" id="norutck"> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>'+
   '<button type="button" class="btn pri" data-norut="1" disabled>Armar mi rutina</button></div>';}

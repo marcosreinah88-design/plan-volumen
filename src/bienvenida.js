@@ -1,21 +1,21 @@
 /* ===== bienvenida (fase 2 de la app pública, paso 6, 15 dic 2026)
    Sale solo en un equipo sin perfil, sin registros y que no la haya cerrado: el equipo de Marcos nunca la ve
    (su perfil y sus registros ya están ahí). 9 pantallas (diseño aprobado por Marcos el 15 dic 2026):
-   0 inicio (Empezar / Ya uso la app) · 1 edad 18+ y aviso · 2 PAR-Q+ · 3 tú · 4 objetivo · 5 entreno · 6 comida · 7 SCOFF · 8 tu plan.
+   0 inicio (Empezar / Ya uso la app) · 1 edad 18+ y aviso · 2 preguntas de salud · 3 tú · 4 objetivo · 5 entreno · 6 comida · 7 SCOFF · 8 tu plan.
    Gustos (17 dic 2026, aprobado por Marcos): en "comida" proteínas que prefiere (gusta) y platillos que no quiere (noPlat);
    en "tu plan", "Ver otras opciones" cambia la semilla (sem) de los dos generadores: otros ejercicios y platillos, mismas reglas.
-   Reglas: menor de 18 no entra. PAR-Q+ con algún "sí" = sin rutina hasta marcar el visto bueno del médico (la dieta sí sale;
+   Reglas: menor de 18 no entra. preguntas de salud con algún "sí" = sin rutina hasta marcar el visto bueno del médico (la dieta sí sale;
    decidido por Marcos). SCOFF con 2 o más "sí" = plan sin números (sinNumeros) y dónde pedir ayuda. IMC < 18.5 no deja
    "bajar grasa". Al terminar se guarda el perfil (RUT de genRutina, DIETA de genDieta y BV con las respuestas, sin las
    respuestas de salud: solo si hubo "sí") y la app se recarga para leerlo. Nada sale del equipo salvo la sincronización cifrada.
    "Configurar después" (18 dic 2026, pedido por Marcos): de la pantalla 3 a la 7 se puede salir y terminar luego. La edad, los
-   términos y el PAR-Q+ (pantallas 1 y 2) no se saltan. Al salir en la pantalla k: rutina con lo que haya (nivel "Nunca" si no
-   llegó a contestarlo; el PAR-Q+ con "sí" la sigue bloqueando), plan de comida solo si ya contestó la pantalla 6 (enfermedad y
+   términos y el preguntas de salud (pantallas 1 y 2) no se saltan. Al salir en la pantalla k: rutina con lo que haya (nivel "Nunca" si no
+   llegó a contestarlo; el preguntas de salud con "sí" la sigue bloqueando), plan de comida solo si ya contestó la pantalla 6 (enfermedad y
    alergias); el SCOFF queda sin contestar, así que todo va sin números (sinNumeros) hasta terminar. BV.pend guarda la pantalla
-   donde se quedó; Hoy y Ajustes muestran "Terminar de configurar", que retoma ahí (sin volver a pedir edad, términos ni PAR-Q+).
+   donde se quedó; Hoy y Ajustes muestran "Terminar de configurar", que retoma ahí (sin volver a pedir edad, términos ni preguntas de salud).
    Más corta (18 dic 2026, pedido de Marcos: "que no dé hueva contestar tantas preguntas"): 6 pasos en vez de 8 (BVSEQ). El
    objetivo va en la pantalla 3 y el SCOFF en la 6; las pantallas 4 y 7 ya no se muestran (un BV.pend viejo de 4 o 7 retoma en 3
-   o 6). PAR-Q+ y SCOFF se contestan como lista: "Ninguna me aplica" de un toque, o marcar las que sí (las demás quedan en no).
+   o 6). preguntas de salud y SCOFF se contestan como lista: "Ninguna me aplica" de un toque, o marcar las que sí (las demás quedan en no).
    Lo opcional (zonas, músculo a priorizar, ejercicios que no quiere, gustos, comidas al día) va plegado en "Más opciones".
    Cualquier deporte (22 dic 2026, pedido de Marcos: "no se enfoca en el gym, es para cualquier tipo de deporte y dieta para el
    deporte"): la portada habla de tu deporte y la pantalla 5 pregunta primero qué haces (bvR.gym y bvR.deps). Solo si elige gym salen
@@ -28,14 +28,21 @@ function bvStep(p){var i=BVSEQ.indexOf(p);return i<0?BVSEQ.indexOf(p===4?3:6):i;
 function bvMove(dir){var i=bvStep(bvP)+dir;i=Math.max(0,Math.min(BVSEQ.length-1,i));return BVSEQ[i];}
 var BVK="pvmui:bv",bvP=0,bvR={come:null,dieM:null,modo:null,rutM:null,gym:null,ning:false,deps:{},dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],gustaA:[],alerA:[],siPlat:[],alerTxt:[],gmode:"no",gtab:"ali",gcat:"res",gq:"",gres:null,gnote:"",sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false,act:false,sem0:null};
 var BVN=["Inicio","Edad","Salud","Tú","Objetivo","Tu deporte","Comida","Comida","Tu plan","Cómo empezar"];
-/* PAR-Q+ 2025, preguntas generales (traducción propia; el original está en eparmedx.com) */
-var BVPARQ=["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?",
- "¿Sientes dolor en el pecho en reposo, en tus actividades diarias o al hacer ejercicio?",
- "¿En los últimos 12 meses has perdido el equilibrio por mareo o has perdido el conocimiento? (Contesta no si el mareo fue por respirar muy rápido, incluso en ejercicio fuerte.)",
- "¿Te han diagnosticado otra enfermedad crónica (además de corazón o presión alta)?",
- "¿Tomas medicamentos recetados para una enfermedad crónica?",
- "¿Tienes (o tuviste en los últimos 12 meses) un problema de huesos, articulaciones o músculos que podría empeorar con más actividad física? (Contesta no si fue antes y hoy no te limita.)",
- "¿Algún médico te ha dicho que solo hagas actividad física con supervisión médica?"];
+/* Preguntas de salud propias (27 dic 2026). Antes eran las generales del PAR-Q+, que tiene derechos de autor y pide usarse completo y
+   sin cambios: no volver a copiarlas ni traducirlas sin permiso escrito de sus autores. Estas salen de los criterios publicados, con
+   redacción nuestra: enfermedades y síntomas de ACSM 2015 (Riebe; lista en Whitfield 2017, PMC7059860) y precauciones para pesas de
+   AHA 2023 (Paluch, PMC11209834). Más cautas que ACSM: un "sí" pide visto bueno médico aunque la persona ya entrene, y se agregan
+   presión alta, cirugía reciente y otra enfermedad o medicina. No es un cuestionario validado y la pantalla lo dice.
+   En los datos guardados la clave sigue siendo "parq" (BV.parq) para no perder la pausa de quien ya la tiene. */
+var BVSALUD=["¿Tienes o tuviste un problema del corazón o de las arterias, un soplo o un derrame cerebral?",
+ "¿Tienes presión alta, aunque esté controlada con medicina?",
+ "¿Tienes diabetes o una enfermedad de los riñones?",
+ "¿Te da dolor o presión en el pecho, el cuello, la mandíbula o los brazos, en reposo o al moverte?",
+ "¿Te falta el aire en reposo, al acostarte o con un esfuerzo ligero?",
+ "¿Te has desmayado o mareado en el último año, o sientes que el corazón se te acelera o late raro sin motivo?",
+ "¿Se te hinchan los tobillos, te duelen las piernas al caminar o te cansas de más con cosas sencillas?",
+ "¿Te operaron hace poco, o tienes una lesión o un problema de huesos, articulaciones o espalda que hoy te limita?",
+ "¿Tienes otra enfermedad de largo plazo, tomas medicina diaria por una, o un médico te pidió cuidarte al hacer ejercicio?"];
 /* SCOFF (Morgan 1999), versión en español */
 var BVSCOFF=["¿Te provocas el vómito porque te sientes incómodamente lleno o llena?","¿Te preocupa haber perdido el control sobre cuánto comes?",
  "¿Has perdido más de 6 kg en los últimos 3 meses?","¿Crees que estás gordo o gorda aunque otras personas digan que estás muy delgado o delgada?",
@@ -49,7 +56,7 @@ function bvNeed(){
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^pvm:(d-|weights$|tanita$|medidas$)/.test(k))return false;}}catch(e){return false;}
   return true;}
 /* ===== "Ya uso la app" sin datos (seguridad, 18 dic 2026). Antes ese botón dejaba entrar sin edad (18+), sin aceptar el aviso
-   y sin PAR-Q+, y enseñaba la rutina y la dieta de Marcos. Ahora, mientras el equipo no tenga perfil ni registros, solo se ve
+   y sin preguntas de salud, y enseñaba la rutina y la dieta de Marcos. Ahora, mientras el equipo no tenga perfil ni registros, solo se ve
    Más → Tus datos (sincronización y respaldo) con un botón para volver a la bienvenida. Al llegar el perfil por sincronización
    o respaldo la app se recarga sola (pfReload) y todo sigue normal. Los equipos de Marcos ya tienen perfil: no cambian. ===== */
 function bvGateOn(){
@@ -98,15 +105,15 @@ function bvOpts(k,L,multi,cls){return '<div class="bvopts'+(cls?' '+cls:'')+'">'
   return '<button type="button" class="chip" data-bvk="'+k+'" data-bvv="'+esc(o[0])+'"'+(multi?' data-bvm="1"':'')+' aria-pressed="'+on+'">'+(multi?'<span class="bvck">'+bvIc("ok")+'</span>':'')+(o[2]?'<span class="bvoi" aria-hidden="true">'+o[2]+'</span>':'')+'<span class="bvot">'+esc(o[1])+(o[3]?'<small>'+esc(o[3])+'</small>':'')+'</span></button>';}).join("")+'</div>';}
 function bvSN(attr,v){return '<div class="bvsn" role="group">'+
   '<button type="button" '+attr+' data-v="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" '+attr+' data-v="0" aria-pressed="'+(v===0)+'">No</button></div>';}
-function bvYN(k,i){var v=bvR[k][i],L=k==="parq"?BVPARQ:BVSCOFF;return '<div class="bvyn'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+(i+1)+'</span><p>'+esc(L[i])+'</p></div>'+
+function bvYN(k,i){var v=bvR[k][i],L=k==="parq"?BVSALUD:BVSCOFF;return '<div class="bvyn'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+(i+1)+'</span><p>'+esc(L[i])+'</p></div>'+
   bvSN('data-bvyn="'+k+'" data-i="'+i+'"',v)+'</div>';}
 function bvNum(k,lab,min,max,step,u){return '<label class="bvf"><span>'+lab+'</span><span class="bvin"><input type="number" inputmode="decimal" data-bvn="'+k+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+(bvR[k]!=null?bvR[k]:"")+'">'+(u?'<i>'+u+'</i>':'')+'</span></label>';}
 /* cuestionario como lista (18 dic 2026): "Ninguna" pone todas en no; tocar una la marca (sí) y las que no contestó quedan en no */
-function bvLista(k,txtNo){var L=k==="parq"?BVPARQ:BVSCOFF,A=bvR[k],none=A.length===L.length&&A.every(function(x){return x===0;});
+function bvLista(k,txtNo){var L=k==="parq"?BVSALUD:BVSCOFF,A=bvR[k],none=A.length===L.length&&A.every(function(x){return x===0;});
   return '<button type="button" class="bvnone" data-bvnone="'+k+'" aria-pressed="'+none+'"><span class="bvck">'+bvIc("ok")+'</span>'+txtNo+'</button>'+
     '<p class="bvhint">Si alguna sí te pasa, tócala:</p><div class="bvqs bvchk">'+L.map(function(q,i){var on=A[i]===1;
       return '<button type="button" class="bvyn bvt'+(on?' on':'')+'" data-bvt="'+k+'" data-i="'+i+'" aria-pressed="'+on+'"><span class="bvck">'+bvIc("ok")+'</span><p>'+esc(q)+'</p></button>';}).join("")+'</div>';}
-function bvListo(k){var n=k==="parq"?BVPARQ.length:BVSCOFF.length;return bvR[k].length===n&&bvR[k].every(function(x){return x===0||x===1;});}
+function bvListo(k){var n=k==="parq"?BVSALUD.length:BVSCOFF.length;return bvR[k].length===n&&bvR[k].every(function(x){return x===0||x===1;});}
 /* cuántas de un cuestionario ya se contestaron */
 function bvCta(k,n){var c=bvR[k].filter(function(x){return x!=null;}).length;return '<p class="bvcta"><b>'+c+'</b> de '+n+' contestadas</p>';}
 /* barra de abajo: aviso de lo que falta + Atrás / Siguiente (o lo que toque) */
@@ -179,6 +186,7 @@ function bvHTML(){
     '<p class="alert" id="bvmenor" role="alert"'+(e?'':' hidden')+'>'+BVMENOR+'</p><div id="bvdatos"'+(e?' hidden':'')+'>'+
     bvSec("Tus datos",'<div class="bvlg">'+lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg")+'</div>')+'</div>';}
   if(bvP===2){h=bvHd(2)+bvSec("",bvLista("parq","Ninguna me aplica"))+
+    '<p class="bvhint">Son preguntas nuestras, basadas en guías médicas (ACSM 2015 y AHA 2023). No son un cuestionario validado ni un diagnóstico. Si tienes dudas, pregúntale a tu médico antes de empezar.</p>'+
     (bvSi(bvR.parq)?'<p class="alert">Contestaste sí a alguna: tu rutina sale cuando marques que ya tienes el visto bueno de tu médico. Tu plan de comida sí sale.</p>'+
       '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>':'');}
   if(bvP===9)h=bvHd(9)+bvSec("Tu rutina",bvOpts("modo",[["mia","La armo yo","✍️","Escoges ejercicios, series, reps y descansos"],["app","Que la app la haga","✨","Contestas unas preguntas y sale lista"]],0,"tiles big"),"En gym, yoga y correr puedes armar todo. En los demás deportes pones tus días y tu tiempo.")+
@@ -261,7 +269,7 @@ function bvDepClic(t){var b=t.closest("[data-bvdep]"),k,D=bvR.deps;
   if((b=t.closest("[data-bvcov]"))){var nq=b.dataset.bvcov.split("|");if(D[nq[0]])coNivel(D[nq[0]],+nq[1]);bvKeep();return true;}
   if((b=t.closest("[data-bvyn2]"))){if(D.yog)D.yog.nv=+b.dataset.bvyn2;bvKeep();return true;}
   return false;}
-/* en "Tu plan": cada deporte con sus días. Con PAR-Q+ en "sí" no se enseña hasta el visto bueno */
+/* en "Tu plan": cada deporte con sus días. Con alguna pregunta de salud en "sí" no se enseña hasta el visto bueno */
 function bvDepPlan(){var K=Object.keys(bvR.deps);if(!K.length||((bvSi(bvR.parq)>0||bvR.parqG)&&!bvR.vb))return "";
   return bvSec('<span class="bvsi">'+bvIc("star")+'</span>'+(K.length>1?'Tus deportes':'Tu deporte'),'<ul class="bvdays">'+K.map(function(k){var p=bvR.deps[k],x=depDe(k);
     return '<li><span class="bvdd">'+x[2]+'</span><span class="bvdx"><b>'+esc(x[1])+'</b><small>'+(bvYoLuego(k)?'La armas después en Entreno':p.d.map(function(q){return DEP_COR[q];}).join(", ")+' · '+depMinTx(p.min)+(depRut(k)&&!bvR.emb&&!(k==="nat"&&p.nv===0&&!p.mia)?k==="yog"?' · con rutina guiada':k==="box"?' · con rounds y reloj':eqEs(k)?' · con calentamiento y práctica':' · con plan y guía':''))+'</small></span></li>';}).join("")+'</ul>');}
@@ -354,7 +362,7 @@ function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT,lg:LG});b
   if(bvR.gmode==="al")R.forEach(function(r){if(!r.al.length&&!r.ids.length){var t=r.t.replace(/[<>"'`\\]/g,"").slice(0,40);if(t&&bvR.alerTxt.indexOf(t)<0&&bvR.alerTxt.length<10)bvR.alerTxt.push(t);}});}
 
 /* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).
-   Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como PAR-Q+ y SCOFF. Al rehacer el plan se pregunta otra vez. */
+   Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como las preguntas de salud y el SCOFF. Al rehacer el plan se pregunta otra vez. */
 function bvSaludHTML(){var v=bvR.salud;
   return '<div class="bvyn solo'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+bvIc("heart")+'</span><p>¿Tienes alguna enfermedad que necesite una dieta indicada por tu médico? Por ejemplo: del riñón, diabetes, presión alta, del hígado o del corazón.</p></div>'+
     '<div class="bvsn" role="group"><button type="button" data-bvsal="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" data-bvsal="0" aria-pressed="'+(v===0)+'">No</button></div></div>'+
@@ -498,8 +506,8 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
     var gr=t.closest("[data-gr]");if(gr){var R=bvR.gres&&bvR.gres[+gr.dataset.gr];if(R)bvGAplica(R);bvR.gres.splice(+gr.dataset.gr,1);bvKeep();return;}
     var gx=t.closest("[data-gx]");if(gx){bvR.alerTxt.splice(+gx.dataset.gx,1);bvKeep();return;}
     var sl=t.closest("[data-bvsal]");if(sl){bvR.salud=+sl.dataset.bvsal;var y3=b.scrollTop;bvRender();b.scrollTop=y3;return;}
-    var bn=t.closest("[data-bvnone]");if(bn){var kq=bn.dataset.bvnone,nq=kq==="parq"?BVPARQ.length:BVSCOFF.length;bvR[kq]=[];for(var q=0;q<nq;q++)bvR[kq].push(0);if(kq==="parq")bvR.vb=false;bvKeep();return;}
-    var bt=t.closest("[data-bvt]");if(bt){var kt=bt.dataset.bvt,it2=+bt.dataset.i,Lq=kt==="parq"?BVPARQ:BVSCOFF,A2=bvR[kt];
+    var bn=t.closest("[data-bvnone]");if(bn){var kq=bn.dataset.bvnone,nq=kq==="parq"?BVSALUD.length:BVSCOFF.length;bvR[kq]=[];for(var q=0;q<nq;q++)bvR[kq].push(0);if(kq==="parq")bvR.vb=false;bvKeep();return;}
+    var bt=t.closest("[data-bvt]");if(bt){var kt=bt.dataset.bvt,it2=+bt.dataset.i,Lq=kt==="parq"?BVSALUD:BVSCOFF,A2=bvR[kt];
       for(var q2=0;q2<Lq.length;q2++)if(A2[q2]!==1)A2[q2]=0;A2[it2]=A2[it2]===1?0:1;bvKeep();return;}
     var yn=t.closest("[data-bvyn]");if(yn){bvR[yn.dataset.bvyn][+yn.dataset.i]=+yn.dataset.v;var y2=b.scrollTop;bvRender();b.scrollTop=y2;return;}});
   b.addEventListener("change",function(e){var t=e.target;
@@ -512,7 +520,7 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
   b.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.gq){e.preventDefault();bvR.gq=e.target.value;bvGBusca();bvKeep();}});
   b.addEventListener("input",function(e){var t=e.target;if(t.dataset.gq){bvR.gq=t.value;return;}if(t.dataset.bvn)bvR[t.dataset.bvn]=t.dataset.bvn==="nac"?t.value:(t.value===""?null:+t.value);});
 })();
-/* Rutina en pausa por el PAR-Q+ (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
+/* Rutina en pausa por las preguntas de salud (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
    respuestas guardadas (BV.r), desde el lunes de esta semana, y BV.parq pasa a 0. La dieta y lo demás no cambian. */
 function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function(v){return Array.isArray(v)?v.filter(function(x){return typeof x==="string";}):[];};
   var rut=B&&B.ng===1?null:o.modo==="mia"?armRUT(o.rutM,{desde:iso(mondayOf(TODAY)),zonas:A(o.zonas),no:A(o.no)}):genRutina({dias:o.dias||3,min:o.min||60,nivel:o.nivel==null?0:o.nivel,lugar:o.lugar||"gym",extra:A(o.extra),zonas:A(o.zonas),no:A(o.no),enfasis:o.enfasis||null,

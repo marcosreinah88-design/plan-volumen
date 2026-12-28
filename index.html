@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-s+UILCkuiCxW10mGv+eUfzejzrFbdqjKurjAc6QNFWg=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mxFi3MDFU2RQW7vP+3IGfBKz19SEjAuHKNukjIVVbxE=' 'sha256-zEeoxc9c6Rqy0JY5r/Rstmq19bQWEXDUx8UfHSzNs28=' 'sha256-jwd8zqo3rLgBEGixj6tIDd1mpnExmfvGMorpc/nsC0g=' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https://tile.openstreetmap.org; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://generativelanguage.googleapis.com https://world.openfoodfacts.org https://vdfcqfgnxuphcpaesizf.supabase.co https://www.googleapis.com; manifest-src 'self'; worker-src 'self'; frame-src 'self' https://challenges.cloudflare.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<!--pv-app--><!--pv-v:ff14876856-->
+<!--pv-app--><!--pv-v:4140222221-->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
@@ -1598,7 +1598,7 @@ html.sn #cmseg [data-s="num"],html.sn #pgseg [data-pg="cu"]{display:none}
 /* resaltar el ajuste al llegar desde la búsqueda (con movimiento reducido queda solo el contorno, sin latido) */
 .bushl{outline:2px solid var(--gym);outline-offset:3px;border-radius:12px;animation:bushl 1s ease-out 2}
 @keyframes bushl{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--gym) 45%,transparent)}100%{box-shadow:0 0 0 12px color-mix(in srgb,var(--gym) 0%,transparent)}}
-/* rutina en pausa por el PAR-Q+ (Entreno, norutHTML) */
+/* rutina en pausa por las preguntas de salud (Entreno, norutHTML) */
 .norut{display:grid;gap:12px}
 .norut h2{margin:0;font-size:1.15rem}
 .norut p{margin:0}
@@ -3265,7 +3265,7 @@ var PD=JSON.parse(document.getElementById("pvdata").textContent);
    - LT(s) traduce a mano lo que no pasa por la página: imagen para compartir, voz, avisos y búsquedas.
    - translate="no" en un elemento = no tocar lo de adentro (lo que escriben las personas).
    ===== */
-var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"ffe08e1643","it":"c7f66c4c13","de":"cd7d29019e","fr":"66109c1a76"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
+var LGS=[["es","Español"],["en","English"],["it","Italiano"],["de","Deutsch"],["fr","Français"]],LG_V={"en":"d069ff204c","it":"5d44f8eb18","de":"8bb2599190","fr":"bf93ed22bc"},LG_LOC={es:"es-MX",en:"en-US",it:"it-IT",de:"de-DE",fr:"fr-FR"};
 var LGF={en:{d:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],D:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],m:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],M:["January","February","March","April","May","June","July","August","September","October","November","December"]},
   it:{d:["dom","lun","mar","mer","gio","ven","sab"],D:["domenica","lunedì","martedì","mercoledì","giovedì","venerdì","sabato"],m:["gen","feb","mar","apr","mag","giu","lug","ago","set","ott","nov","dic"],M:["gennaio","febbraio","marzo","aprile","maggio","giugno","luglio","agosto","settembre","ottobre","novembre","dicembre"]},
   de:{d:["So","Mo","Di","Mi","Do","Fr","Sa"],D:["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"],m:["Jan.","Feb.","März","Apr.","Mai","Juni","Juli","Aug.","Sept.","Okt.","Nov.","Dez."],M:["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"]},
@@ -5604,7 +5604,7 @@ function applyAlt(d){if(d)SWD=d;d=SWD||TODAY;var A=(sget("cfg")||{}).alt||{};[GD
   if(w!==e){if(w!==b)w._base=b;G[k].ex[i]=w;}});});});}
 function setRoutine(){GD=GDat(TODAY);GMIN=GMat(TODAY);applyAlt();}
 setRoutine();
-/* ===== sin rutina (18 dic 2026, falla de seguridad): un perfil de la bienvenida sin rutina válida (PAR-Q+ con "sí" y sin visto
+/* ===== sin rutina (18 dic 2026, falla de seguridad): un perfil de la bienvenida sin rutina válida (preguntas de salud con "sí" y sin visto
    bueno de su médico) caía en GD0/GD9/GD14, o sea la rutina de 6 días de Marcos. Ahora su rutina queda vacía en todas las fechas
    (solo "sup" sin ejercicios, todos los días son descanso), Entreno enseña el aviso de ir con su médico (norutHTML) y
    "Ya tengo el visto bueno" arma la rutina con sus respuestas guardadas (norutVb en bienvenida.js). Sin PF.BV (Marcos) no cambia nada. ===== */
@@ -6432,7 +6432,7 @@ function norutHTML(){
   /* sin rutina por elección (la quiso armar a mano y la dejó para después), no por salud */
   if(PF.BV&&PF.BV.parq!==1)return '<div class="card norut"><h2>Arma tu rutina</h2><p>Elige tus días, tus ejercicios, series y descansos. También puedes partir de una sugerida.</p><button type="button" class="btn pri" data-armar="gym">Armar mi rutina</button></div>';
   return '<div class="card norut"><span class="eyebrow">Rutina en pausa</span><h2>Primero, el visto bueno de tu médico</h2>'+
-  '<p>Contestaste "sí" en alguna pregunta de salud (PAR-Q+). Antes de hacer ejercicio, pregúntale a tu médico si puedes y qué cuidar.</p>'+
+  '<p>Contestaste "sí" en alguna pregunta de salud. Antes de hacer ejercicio, pregúntale a tu médico si puedes y qué cuidar.</p>'+
   '<p class="small muted">Tu plan de comida sí está listo. Tu rutina sale cuando lo tengas.</p>'+
   '<label class="bvc"><input type="checkbox" id="norutck"> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>'+
   '<button type="button" class="btn pri" data-norut="1" disabled>Armar mi rutina</button></div>';}
@@ -8352,7 +8352,7 @@ function renderGuia(){
 
 /* ================= navegación ================= */
 /* ================= AJUSTES ================= */
-var APPV="2026.12.28-46c8ae";
+var APPV="2026.12.28-08324e";
 /* ===== versión nueva (22 dic 2026): el iPhone se quedaba días con la app vieja. sw.js abre siempre
    la copia guardada; la nueva se bajaba "por detrás" y iOS la cortaba al cerrar la app.
    Ahora la página misma revisa el "version" de manifest.webmanifest (unos bytes) al abrir, al volver a la app y cada 30 min. Si cambió, baja la app
@@ -8798,7 +8798,8 @@ $("acct").addEventListener("click",function(e){
    - 2026-12-27a (pedido de Marcos): se prenden las cuentas con respaldo, con Google. El aviso y los términos también quedan en páginas
      sueltas (aviso.html y terminos.html, src/legal-paginas.js).
    - 2026-12-27b (pedido de Marcos: lista de 20 puntos legales): cookies y almacenamiento (aviso, punto 12), datos de menores (aviso, punto 10),
-     costo (términos, punto 1) y «Licencias y créditos» (LEGAL_LIC, licencias.html). Las letras ya no se piden a Google (src/letras.css). ===== */
+     costo (términos, punto 1) y «Licencias y créditos» (LEGAL_LIC, licencias.html). Las letras ya no se piden a Google (src/letras.css).
+   - 2026-12-27c (pedido de Marcos): preguntas de salud propias en lugar del PAR-Q+ (aviso, términos 4 y 5, créditos). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
@@ -8810,7 +8811,7 @@ function ctT(si,no){return CTA_ON?si:(no||"");}
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
 var CTA_ID={google:"364292045493-vkvrl0268a2i8o1ioph8ghnvd20s0pol.apps.googleusercontent.com",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-27b",LGK="pvmui:lg";
+var LEGAL_V="2026-12-27c",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -8829,7 +8830,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Zonas que te molestan, alergias, embarazo o lactancia. Sensibles. En tu equipo.</li>'+
   '<li>Medicamentos y suplementos que agregas en Mis tomas (opcional): el nombre que escribes, la hora, los días y cuándo los marcaste. Son datos de salud, sensibles. En tu equipo. Si pides aviso, el texto solo dice que tienes una toma, sin el nombre. No se publican en Amigos ni se mandan a la IA.</li>'+
   '<li>Pausas de tu plan (opcional): las fechas y el motivo que eliges. Si es enfermedad o lesión, es dato de salud, sensible. En tu equipo. No se publica en Amigos ni se manda a la IA.</li>'+
-  '<li>Cuestionarios de seguridad (PAR-Q+), de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
+  '<li>Preguntas de salud antes de entrenar, cuestionario de relación con la comida (SCOFF) y si tienes una enfermedad que requiere dieta. Sensibles. Solo se guarda si contestaste "sí" a alguno, no las respuestas. En tu equipo.</li>'+
   '<li>Identificador anónimo, fecha y número de revisiones con IA. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li>Si activas los avisos: la suscripción de tu celular (dirección del servicio de notificaciones de Apple o Google y sus llaves públicas) y la hora de cada aviso con un código al azar. El texto del aviso no sale de tu equipo. No sensibles. En la nube (Supabase, EE. UU.).</li>'+
   '<li><b>Si entras a Amigos</b>: el nombre (puede ser un apodo) y el @usuario que eliges, tu color, a quién aceptas como amigo, los me gusta y reacciones que das y quién vio tus historias, las historias que subes (una foto y un texto corto) y los entrenos que <b>tú decides publicar</b>: nombre de la rutina, ejercicios, series y, si lo dejas encendido, pesos, repeticiones, récords y minutos; y la foto del entreno solo si marcas "Incluir la foto". Tus amigos pueden copiar la rutina de una publicación a su app (ejercicios y series, sin tus pesos). La foto puede mostrar tu cuerpo, por eso es sensible y se publica solo cuando tú la incluyes. Si <b>entrenas junto con un amigo</b>: la rutina de esa sesión, qué series llevas, si estás descansando y si ya terminaste y, si tienes encendido mostrar pesos, el peso y las reps de cada serie; solo lo ve esa persona. Si creas un <b>reto</b> o aceptas entrar a uno: qué reto es, quién participa y, por semana, cuántos días entrenaste y cuántos te tocaban. Si pausas tu plan, tus días de esa semana bajan o quedan en cero, sin decir el motivo. Nunca se publican tu peso corporal, medidas, composición corporal, comidas, horario ni datos de salud, salvo lo que tú muestres en una foto o escribas en una historia. En la nube (Supabase, EE. UU.).</li>'+
@@ -8837,7 +8838,7 @@ var LEGAL_AVISO=function(){return '<h2>Aviso de privacidad</h2><p class="small m
   '<li>Dirección IP y datos técnicos del navegador. En los registros técnicos de GitHub Pages y Supabase, y de Cloudflare cuando se revisa que eres una persona (punto 4).</li></ul>'+
   '<p>No pedimos tu nombre, correo ni teléfono para usar la app'+ctT(' ni para crear una cuenta')+'. En Amigos eliges cómo te ven (puede ser un apodo).</p>'+
   '<h3>3. Para qué se usan</h3><p>Finalidades necesarias para darte el servicio:</p><ol><li>Armar tu rutina y tu plan de comida con reglas basadas en estudios publicados.</li>'+
-  '<li>Cuidarte: no dar rutina sin visto bueno médico si el PAR-Q+ lo pide, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
+  '<li>Cuidarte: no dar rutina sin visto bueno médico si contestas "sí" a una pregunta de salud, no dar plan de comida con ciertas enfermedades y quitar números si el SCOFF lo indica.</li>'+
   '<li>Mostrarte tu avance dentro de la app.</li><li>Recordarte los medicamentos y suplementos que agregas.</li><li>Llevar tus deportes y, si usas el GPS, medir distancia, tiempo y ritmo y dibujar tu recorrido en un mapa.</li><li>Revisar tu plan con IA (si tú lo pides) y limitar cuántas revisiones haces al día.</li><li>Mandarte los avisos al celular que activaste (comidas, gym, fin del descanso y otros).</li><li>Si entras a Amigos: mostrar lo que publicas y tus historias a las personas que aceptaste como amigos, mostrarte lo que ellas publican, contar los me gusta y reacciones, decirte quién vio tus historias y llevar la cuenta de los retos en los que participas.</li>'+ctT('<li>Si creas una cuenta: guardar tu respaldo cifrado, para que recuperes tu avance al cambiar o perder tu celular y lo tengas igual en tus equipos, y proteger tu cuenta de quien intente entrar sin permiso.'+'</li>')+'</ol>'+
   '<p>No hay finalidades secundarias: no hay publicidad, no se venden datos y no se hacen perfiles de marketing.</p>'+
   '<h3>4. Con quién se comparten</h3><p>En Amigos, lo que publicas y tus historias los ven <b>solo las personas que tú aceptas como amigos</b>, que también ven cuántos me gusta y reacciones tiene cada publicación; esa comunicación la decides tú cada vez que publicas, y puedes borrar una publicación o una historia, quitar a un amigo o salir de Amigos cuando quieras. Cuando entrenas junto con un amigo, tu avance de esa sesión lo ve solo esa persona. En un reto, tu nombre, tu @usuario y tus días por semana los ven <b>todos los que participan, aunque no sean tus amigos</b>; antes de aceptar ves quiénes son, y puedes salir cuando quieras.'+ctT(' Lo de Amigos no va cifrado como tu respaldo: quien administra la app podría verlo, y solo lo hace para atender un reporte, quitar algo que no cumpla los términos o cumplir la ley.')+' No se venden datos ni se dan a nadie para publicidad.</p><p>Para que la app funcione se usan estos proveedores. <b>Supabase</b> guarda datos por cuenta del responsable (es su encargado) y con un contrato de tratamiento de datos. <b>Los demás</b> reciben solo lo que dice cada punto y aplican su propia política de privacidad. GitHub hace falta para abrir la app; los otros, solo si usas su función: <b>al usarla aceptas que reciban esos datos</b>, y si no quieres, no la uses (punto 5).</p>'+
@@ -8876,7 +8877,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<li>Mis tomas solo te recuerda lo que tú escribes: no recomienda medicamentos, dosis ni combinaciones, y no revisa si una combinación es segura. Un aviso puede fallar o llegar tarde: no dependas solo de la app para un medicamento importante. No cambies ni dejes un tratamiento sin tu médico.</li>'+
   '<li>La revisión con IA solo comenta el plan que ya armó la app, citando una fuente. No cambia tus números ni tus elecciones y puede equivocarse.</li><li>Consulta a un profesional antes de empezar si tienes dudas sobre tu salud.</li></ul>'+
   '<p>Usar la app no crea una relación médico-paciente, nutriólogo-paciente ni entrenador-cliente entre tú y el responsable.</p>'+
-  '<h3>4. Cuándo la app no te da un plan, o lo limita</h3><ul><li><b>PAR-Q+</b>: si contestas "sí" a alguna pregunta, no hay rutina hasta que marques que tu médico te dio el visto bueno.</li>'+
+  '<h3>4. Cuándo la app no te da un plan, o lo limita</h3><ul><li><b>Preguntas de salud</b>: si contestas "sí" a alguna, no hay rutina hasta que marques que tu médico te dio el visto bueno. Son preguntas propias basadas en guías médicas, no un cuestionario validado: contestar "no" a todas no garantiza que el ejercicio sea seguro para ti.</li>'+
   '<li><b>Enfermedad que requiere dieta</b> (riñón, diabetes, presión alta, hígado, corazón u otra): no hay plan de comida; lo debe hacer tu médico o un nutriólogo.</li>'+
   '<li><b>Embarazo o lactancia</b>: el plan queda sin déficit y debes revisarlo con tu médico.</li>'+
   '<li><b>Relación con la comida (SCOFF)</b>: si el cuestionario lo indica, el plan va sin calorías ni peso y te damos dónde pedir ayuda (Línea de la Vida, 800 911 2000, gratis, 24 h).</li>'+
@@ -8885,7 +8886,7 @@ var LEGAL_TERM=function(){return '<h2>Términos de uso</h2><p class="small muted
   '<li>Haces ejercicio y sigues el plan por tu cuenta y bajo tu responsabilidad.</li>'+
   '<li>Si usas el GPS en la calle, pon atención a tu alrededor y al tráfico: no veas la pantalla mientras corres o vas en bici. La distancia, el ritmo y la carga son aproximados.</li></ul>'+
   '<p><b>Aceptas los riesgos.</b> Sabes que hacer ejercicio con pesas y cambiar tu alimentación tienen riesgos, como lesiones musculares o articulares, mareo, baja de azúcar, malestar o, en casos raros, eventos del corazón. Decides hacerlo por tu cuenta y asumes esos riesgos, sin perder los derechos que la ley te da.</p>'+
-  '<p><b>Visto bueno médico.</b> Si contestaste "sí" en el PAR-Q+ y marcaste que tu médico te dio el visto bueno, declaras que es verdad.</p>'+
+  '<p><b>Visto bueno médico.</b> Si contestaste "sí" en una pregunta de salud y marcaste que tu médico te dio el visto bueno, declaras que es verdad.</p>'+
   '<h3>6. Uso permitido</h3><p>No intentes dañar la app ni sus servidores, saltarte los límites de uso de la IA ni usarla para algo distinto de tu propio plan.</p><p><b>Amigos.</b> Lo que publicas y tus historias los ven las personas que aceptas como amigos, y ellas pueden ver o guardar lo que les muestras, darle me gusta y copiar tu rutina a su app. Si entrenan juntos, esa persona ve tu avance de esa sesión. En un reto, todos los que participan ven tu nombre y tus días de entreno por semana. Los retos son por gusto, sin premios ni dinero: no entrenes enfermo, lesionado o de más por ganar. En tus historias ves quién las vio. Publica y sube a tus historias solo tus propios entrenos y fotos tuyas: no subas fotos de otras personas sin su permiso, ni desnudos, ni nada ofensivo, violento o ilegal. No uses el nombre o el @usuario de otra persona para hacerte pasar por ella. El responsable puede borrar publicaciones, historias o perfiles que no cumplan esto. Si alguien te molesta, quítalo de tus amigos y escribe a '+lgMail()+'.</p>'+
   ctT('<p><b>Tu cuenta.</b> Es opcional, gratuita y personal. Tú cuidas tus formas de entrar y tu celular, y respondes por lo que se haga con ellos, salvo que la falla sea del servicio. Si pierdes todas tus formas de entrar, <b>nadie puede recuperar tu respaldo</b>, tampoco el responsable. Si crees que alguien más puede entrar, cambia la contraseña. El responsable puede cerrar cuentas que se usen para dañar el servicio o a otras personas, y se borran las que pasan 12 meses sin uso.</p><p><b>Recomendación importante: activa Face ID o huella.</b> Te recomendamos mucho hacerlo al crear tu cuenta. Es un toque, no tienes que recordar una contraseña y no te la pueden robar con una página falsa. No es obligatorio: puedes usar una contraseña y activarla después en Ajustes → Tus datos → Tu cuenta. La llave de Face ID o huella vive en tu iCloud o en tu cuenta de Google, y no pasa de una marca a otra: agrega otra forma de entrar para no quedarte fuera.'+ctX(' Si entras con XN, no borres los datos de la app en tu XD: sin ellos, esa forma deja de servir.')+'</p>')+
   '<h3>7. Disponibilidad</h3><p>Es una prueba gratuita: puede fallar, cambiar, pausarse o terminar en cualquier momento, y la revisión con IA tiene un límite diario. '+ctT('El respaldo de la cuenta es una ayuda, no una garantía: puede no estar disponible, atrasarse o perderse. ')+'Tus registros siguen en tu equipo aunque la nube falle; descarga tu respaldo en Ajustes de vez en cuando. Si el servicio va a terminar y es posible, se avisa antes en la app.</p>'+
@@ -8903,7 +8904,7 @@ var LEGAL_LIC=function(){function a(u,t){return '<a href="'+u+'" target="_blank"
   '<li><b>Productos con código de barras</b>: '+a("https://world.openfoodfacts.org","Open Food Facts")+' ('+a("https://opendatacommons.org/licenses/odbl/1-0/","ODbL")+').</li>'+
   '<li><b>Datos de alimentos</b>: USDA FoodData Central (dominio público) y valores del Sistema Mexicano de Alimentos Equivalentes.</li>'+
   '<li><b>Programas</b>: MediaPipe (Apache 2.0) para la cámara de técnica y ZXing (MIT y Apache 2.0) para leer códigos de barras.</li>'+
-  '<li><b>Cuestionarios</b>: las preguntas de salud son una traducción propia, no oficial, de las preguntas generales del PAR-Q+ (© PAR-Q+ Collaboration). Las de relación con la comida son el SCOFF (Morgan, 1999).</li></ul>'+
+  '<li><b>Cuestionarios</b>: las preguntas de salud son propias, basadas en los criterios publicados por el American College of Sports Medicine (Riebe, 2015) y la American Heart Association (Paluch, 2023). Las de relación con la comida son el SCOFF (Morgan, 1999).</li></ul>'+
   '<p>Los demás nombres y logotipos son de sus dueños. La app no está afiliada a ellos ni recomendada por ellos.</p>';};
 
 /* constancia del consentimiento */
@@ -9072,21 +9073,21 @@ if(typeof module!=="undefined")module.exports={GUS_CAT:GUS_CAT,GUS_IT:GUS_IT,GUS
 /* ===== bienvenida (fase 2 de la app pública, paso 6, 15 dic 2026)
    Sale solo en un equipo sin perfil, sin registros y que no la haya cerrado: el equipo de Marcos nunca la ve
    (su perfil y sus registros ya están ahí). 9 pantallas (diseño aprobado por Marcos el 15 dic 2026):
-   0 inicio (Empezar / Ya uso la app) · 1 edad 18+ y aviso · 2 PAR-Q+ · 3 tú · 4 objetivo · 5 entreno · 6 comida · 7 SCOFF · 8 tu plan.
+   0 inicio (Empezar / Ya uso la app) · 1 edad 18+ y aviso · 2 preguntas de salud · 3 tú · 4 objetivo · 5 entreno · 6 comida · 7 SCOFF · 8 tu plan.
    Gustos (17 dic 2026, aprobado por Marcos): en "comida" proteínas que prefiere (gusta) y platillos que no quiere (noPlat);
    en "tu plan", "Ver otras opciones" cambia la semilla (sem) de los dos generadores: otros ejercicios y platillos, mismas reglas.
-   Reglas: menor de 18 no entra. PAR-Q+ con algún "sí" = sin rutina hasta marcar el visto bueno del médico (la dieta sí sale;
+   Reglas: menor de 18 no entra. preguntas de salud con algún "sí" = sin rutina hasta marcar el visto bueno del médico (la dieta sí sale;
    decidido por Marcos). SCOFF con 2 o más "sí" = plan sin números (sinNumeros) y dónde pedir ayuda. IMC < 18.5 no deja
    "bajar grasa". Al terminar se guarda el perfil (RUT de genRutina, DIETA de genDieta y BV con las respuestas, sin las
    respuestas de salud: solo si hubo "sí") y la app se recarga para leerlo. Nada sale del equipo salvo la sincronización cifrada.
    "Configurar después" (18 dic 2026, pedido por Marcos): de la pantalla 3 a la 7 se puede salir y terminar luego. La edad, los
-   términos y el PAR-Q+ (pantallas 1 y 2) no se saltan. Al salir en la pantalla k: rutina con lo que haya (nivel "Nunca" si no
-   llegó a contestarlo; el PAR-Q+ con "sí" la sigue bloqueando), plan de comida solo si ya contestó la pantalla 6 (enfermedad y
+   términos y el preguntas de salud (pantallas 1 y 2) no se saltan. Al salir en la pantalla k: rutina con lo que haya (nivel "Nunca" si no
+   llegó a contestarlo; el preguntas de salud con "sí" la sigue bloqueando), plan de comida solo si ya contestó la pantalla 6 (enfermedad y
    alergias); el SCOFF queda sin contestar, así que todo va sin números (sinNumeros) hasta terminar. BV.pend guarda la pantalla
-   donde se quedó; Hoy y Ajustes muestran "Terminar de configurar", que retoma ahí (sin volver a pedir edad, términos ni PAR-Q+).
+   donde se quedó; Hoy y Ajustes muestran "Terminar de configurar", que retoma ahí (sin volver a pedir edad, términos ni preguntas de salud).
    Más corta (18 dic 2026, pedido de Marcos: "que no dé hueva contestar tantas preguntas"): 6 pasos en vez de 8 (BVSEQ). El
    objetivo va en la pantalla 3 y el SCOFF en la 6; las pantallas 4 y 7 ya no se muestran (un BV.pend viejo de 4 o 7 retoma en 3
-   o 6). PAR-Q+ y SCOFF se contestan como lista: "Ninguna me aplica" de un toque, o marcar las que sí (las demás quedan en no).
+   o 6). preguntas de salud y SCOFF se contestan como lista: "Ninguna me aplica" de un toque, o marcar las que sí (las demás quedan en no).
    Lo opcional (zonas, músculo a priorizar, ejercicios que no quiere, gustos, comidas al día) va plegado en "Más opciones".
    Cualquier deporte (22 dic 2026, pedido de Marcos: "no se enfoca en el gym, es para cualquier tipo de deporte y dieta para el
    deporte"): la portada habla de tu deporte y la pantalla 5 pregunta primero qué haces (bvR.gym y bvR.deps). Solo si elige gym salen
@@ -9099,14 +9100,21 @@ function bvStep(p){var i=BVSEQ.indexOf(p);return i<0?BVSEQ.indexOf(p===4?3:6):i;
 function bvMove(dir){var i=bvStep(bvP)+dir;i=Math.max(0,Math.min(BVSEQ.length-1,i));return BVSEQ[i];}
 var BVK="pvmui:bv",bvP=0,bvR={come:null,dieM:null,modo:null,rutM:null,gym:null,ning:false,deps:{},dias:3,min:60,lugar:"gym",extra:[],zonas:[],no:[],enfasis:"",comidas:4,polvo:true,alergias:[],fuera:[],gusta:[],noPlat:[],gustaA:[],alerA:[],siPlat:[],alerTxt:[],gmode:"no",gtab:"ali",gcat:"res",gq:"",gres:null,gnote:"",sem:Math.floor(Math.random()*1e6),parq:[],scoff:[],vb:false,salud:null,lgT:false,lgP:false,act:false,sem0:null};
 var BVN=["Inicio","Edad","Salud","Tú","Objetivo","Tu deporte","Comida","Comida","Tu plan","Cómo empezar"];
-/* PAR-Q+ 2025, preguntas generales (traducción propia; el original está en eparmedx.com) */
-var BVPARQ=["¿Algún médico te ha dicho que tienes un problema del corazón o presión alta?",
- "¿Sientes dolor en el pecho en reposo, en tus actividades diarias o al hacer ejercicio?",
- "¿En los últimos 12 meses has perdido el equilibrio por mareo o has perdido el conocimiento? (Contesta no si el mareo fue por respirar muy rápido, incluso en ejercicio fuerte.)",
- "¿Te han diagnosticado otra enfermedad crónica (además de corazón o presión alta)?",
- "¿Tomas medicamentos recetados para una enfermedad crónica?",
- "¿Tienes (o tuviste en los últimos 12 meses) un problema de huesos, articulaciones o músculos que podría empeorar con más actividad física? (Contesta no si fue antes y hoy no te limita.)",
- "¿Algún médico te ha dicho que solo hagas actividad física con supervisión médica?"];
+/* Preguntas de salud propias (27 dic 2026). Antes eran las generales del PAR-Q+, que tiene derechos de autor y pide usarse completo y
+   sin cambios: no volver a copiarlas ni traducirlas sin permiso escrito de sus autores. Estas salen de los criterios publicados, con
+   redacción nuestra: enfermedades y síntomas de ACSM 2015 (Riebe; lista en Whitfield 2017, PMC7059860) y precauciones para pesas de
+   AHA 2023 (Paluch, PMC11209834). Más cautas que ACSM: un "sí" pide visto bueno médico aunque la persona ya entrene, y se agregan
+   presión alta, cirugía reciente y otra enfermedad o medicina. No es un cuestionario validado y la pantalla lo dice.
+   En los datos guardados la clave sigue siendo "parq" (BV.parq) para no perder la pausa de quien ya la tiene. */
+var BVSALUD=["¿Tienes o tuviste un problema del corazón o de las arterias, un soplo o un derrame cerebral?",
+ "¿Tienes presión alta, aunque esté controlada con medicina?",
+ "¿Tienes diabetes o una enfermedad de los riñones?",
+ "¿Te da dolor o presión en el pecho, el cuello, la mandíbula o los brazos, en reposo o al moverte?",
+ "¿Te falta el aire en reposo, al acostarte o con un esfuerzo ligero?",
+ "¿Te has desmayado o mareado en el último año, o sientes que el corazón se te acelera o late raro sin motivo?",
+ "¿Se te hinchan los tobillos, te duelen las piernas al caminar o te cansas de más con cosas sencillas?",
+ "¿Te operaron hace poco, o tienes una lesión o un problema de huesos, articulaciones o espalda que hoy te limita?",
+ "¿Tienes otra enfermedad de largo plazo, tomas medicina diaria por una, o un médico te pidió cuidarte al hacer ejercicio?"];
 /* SCOFF (Morgan 1999), versión en español */
 var BVSCOFF=["¿Te provocas el vómito porque te sientes incómodamente lleno o llena?","¿Te preocupa haber perdido el control sobre cuánto comes?",
  "¿Has perdido más de 6 kg en los últimos 3 meses?","¿Crees que estás gordo o gorda aunque otras personas digan que estás muy delgado o delgada?",
@@ -9120,7 +9128,7 @@ function bvNeed(){
     for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&/^pvm:(d-|weights$|tanita$|medidas$)/.test(k))return false;}}catch(e){return false;}
   return true;}
 /* ===== "Ya uso la app" sin datos (seguridad, 18 dic 2026). Antes ese botón dejaba entrar sin edad (18+), sin aceptar el aviso
-   y sin PAR-Q+, y enseñaba la rutina y la dieta de Marcos. Ahora, mientras el equipo no tenga perfil ni registros, solo se ve
+   y sin preguntas de salud, y enseñaba la rutina y la dieta de Marcos. Ahora, mientras el equipo no tenga perfil ni registros, solo se ve
    Más → Tus datos (sincronización y respaldo) con un botón para volver a la bienvenida. Al llegar el perfil por sincronización
    o respaldo la app se recarga sola (pfReload) y todo sigue normal. Los equipos de Marcos ya tienen perfil: no cambian. ===== */
 function bvGateOn(){
@@ -9169,15 +9177,15 @@ function bvOpts(k,L,multi,cls){return '<div class="bvopts'+(cls?' '+cls:'')+'">'
   return '<button type="button" class="chip" data-bvk="'+k+'" data-bvv="'+esc(o[0])+'"'+(multi?' data-bvm="1"':'')+' aria-pressed="'+on+'">'+(multi?'<span class="bvck">'+bvIc("ok")+'</span>':'')+(o[2]?'<span class="bvoi" aria-hidden="true">'+o[2]+'</span>':'')+'<span class="bvot">'+esc(o[1])+(o[3]?'<small>'+esc(o[3])+'</small>':'')+'</span></button>';}).join("")+'</div>';}
 function bvSN(attr,v){return '<div class="bvsn" role="group">'+
   '<button type="button" '+attr+' data-v="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" '+attr+' data-v="0" aria-pressed="'+(v===0)+'">No</button></div>';}
-function bvYN(k,i){var v=bvR[k][i],L=k==="parq"?BVPARQ:BVSCOFF;return '<div class="bvyn'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+(i+1)+'</span><p>'+esc(L[i])+'</p></div>'+
+function bvYN(k,i){var v=bvR[k][i],L=k==="parq"?BVSALUD:BVSCOFF;return '<div class="bvyn'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+(i+1)+'</span><p>'+esc(L[i])+'</p></div>'+
   bvSN('data-bvyn="'+k+'" data-i="'+i+'"',v)+'</div>';}
 function bvNum(k,lab,min,max,step,u){return '<label class="bvf"><span>'+lab+'</span><span class="bvin"><input type="number" inputmode="decimal" data-bvn="'+k+'" min="'+min+'" max="'+max+'" step="'+(step||1)+'" value="'+(bvR[k]!=null?bvR[k]:"")+'">'+(u?'<i>'+u+'</i>':'')+'</span></label>';}
 /* cuestionario como lista (18 dic 2026): "Ninguna" pone todas en no; tocar una la marca (sí) y las que no contestó quedan en no */
-function bvLista(k,txtNo){var L=k==="parq"?BVPARQ:BVSCOFF,A=bvR[k],none=A.length===L.length&&A.every(function(x){return x===0;});
+function bvLista(k,txtNo){var L=k==="parq"?BVSALUD:BVSCOFF,A=bvR[k],none=A.length===L.length&&A.every(function(x){return x===0;});
   return '<button type="button" class="bvnone" data-bvnone="'+k+'" aria-pressed="'+none+'"><span class="bvck">'+bvIc("ok")+'</span>'+txtNo+'</button>'+
     '<p class="bvhint">Si alguna sí te pasa, tócala:</p><div class="bvqs bvchk">'+L.map(function(q,i){var on=A[i]===1;
       return '<button type="button" class="bvyn bvt'+(on?' on':'')+'" data-bvt="'+k+'" data-i="'+i+'" aria-pressed="'+on+'"><span class="bvck">'+bvIc("ok")+'</span><p>'+esc(q)+'</p></button>';}).join("")+'</div>';}
-function bvListo(k){var n=k==="parq"?BVPARQ.length:BVSCOFF.length;return bvR[k].length===n&&bvR[k].every(function(x){return x===0||x===1;});}
+function bvListo(k){var n=k==="parq"?BVSALUD.length:BVSCOFF.length;return bvR[k].length===n&&bvR[k].every(function(x){return x===0||x===1;});}
 /* cuántas de un cuestionario ya se contestaron */
 function bvCta(k,n){var c=bvR[k].filter(function(x){return x!=null;}).length;return '<p class="bvcta"><b>'+c+'</b> de '+n+' contestadas</p>';}
 /* barra de abajo: aviso de lo que falta + Atrás / Siguiente (o lo que toque) */
@@ -9250,6 +9258,7 @@ function bvHTML(){
     '<p class="alert" id="bvmenor" role="alert"'+(e?'':' hidden')+'>'+BVMENOR+'</p><div id="bvdatos"'+(e?' hidden':'')+'>'+
     bvSec("Tus datos",'<div class="bvlg">'+lgCasillas({t:bvR.lgT,p:bvR.lgP},"data-bvlg")+'</div>')+'</div>';}
   if(bvP===2){h=bvHd(2)+bvSec("",bvLista("parq","Ninguna me aplica"))+
+    '<p class="bvhint">Son preguntas nuestras, basadas en guías médicas (ACSM 2015 y AHA 2023). No son un cuestionario validado ni un diagnóstico. Si tienes dudas, pregúntale a tu médico antes de empezar.</p>'+
     (bvSi(bvR.parq)?'<p class="alert">Contestaste sí a alguna: tu rutina sale cuando marques que ya tienes el visto bueno de tu médico. Tu plan de comida sí sale.</p>'+
       '<label class="bvc"><input type="checkbox" data-bvck="vb"'+(bvR.vb?' checked':'')+'> <span>Ya tengo el visto bueno de mi médico para hacer ejercicio.</span></label>':'');}
   if(bvP===9)h=bvHd(9)+bvSec("Tu rutina",bvOpts("modo",[["mia","La armo yo","✍️","Escoges ejercicios, series, reps y descansos"],["app","Que la app la haga","✨","Contestas unas preguntas y sale lista"]],0,"tiles big"),"En gym, yoga y correr puedes armar todo. En los demás deportes pones tus días y tu tiempo.")+
@@ -9332,7 +9341,7 @@ function bvDepClic(t){var b=t.closest("[data-bvdep]"),k,D=bvR.deps;
   if((b=t.closest("[data-bvcov]"))){var nq=b.dataset.bvcov.split("|");if(D[nq[0]])coNivel(D[nq[0]],+nq[1]);bvKeep();return true;}
   if((b=t.closest("[data-bvyn2]"))){if(D.yog)D.yog.nv=+b.dataset.bvyn2;bvKeep();return true;}
   return false;}
-/* en "Tu plan": cada deporte con sus días. Con PAR-Q+ en "sí" no se enseña hasta el visto bueno */
+/* en "Tu plan": cada deporte con sus días. Con alguna pregunta de salud en "sí" no se enseña hasta el visto bueno */
 function bvDepPlan(){var K=Object.keys(bvR.deps);if(!K.length||((bvSi(bvR.parq)>0||bvR.parqG)&&!bvR.vb))return "";
   return bvSec('<span class="bvsi">'+bvIc("star")+'</span>'+(K.length>1?'Tus deportes':'Tu deporte'),'<ul class="bvdays">'+K.map(function(k){var p=bvR.deps[k],x=depDe(k);
     return '<li><span class="bvdd">'+x[2]+'</span><span class="bvdx"><b>'+esc(x[1])+'</b><small>'+(bvYoLuego(k)?'La armas después en Entreno':p.d.map(function(q){return DEP_COR[q];}).join(", ")+' · '+depMinTx(p.min)+(depRut(k)&&!bvR.emb&&!(k==="nat"&&p.nv===0&&!p.mia)?k==="yog"?' · con rutina guiada':k==="box"?' · con rounds y reloj':eqEs(k)?' · con calentamiento y práctica':' · con plan y guía':''))+'</small></span></li>';}).join("")+'</ul>');}
@@ -9425,7 +9434,7 @@ function bvGBusca(){var R=gusBusca(bvR.gq,{ALIM:ALIM,ALG:ALG,PLAT:PLAT,lg:LG});b
   if(bvR.gmode==="al")R.forEach(function(r){if(!r.al.length&&!r.ids.length){var t=r.t.replace(/[<>"'`\\]/g,"").slice(0,40);if(t&&bvR.alerTxt.indexOf(t)<0&&bvR.alerTxt.length<10)bvR.alerTxt.push(t);}});}
 
 /* Fase 3 (18 dic 2026): enfermedades que necesitan dieta indicada por un profesional → sin plan de comida (gen-dieta.js).
-   Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como PAR-Q+ y SCOFF. Al rehacer el plan se pregunta otra vez. */
+   Solo se pregunta sí/no (no cuál) y solo se guarda si fue sí (BV.salud), como las preguntas de salud y el SCOFF. Al rehacer el plan se pregunta otra vez. */
 function bvSaludHTML(){var v=bvR.salud;
   return '<div class="bvyn solo'+(v!=null?' done':'')+'"><div class="bvq"><span class="bvqn">'+bvIc("heart")+'</span><p>¿Tienes alguna enfermedad que necesite una dieta indicada por tu médico? Por ejemplo: del riñón, diabetes, presión alta, del hígado o del corazón.</p></div>'+
     '<div class="bvsn" role="group"><button type="button" data-bvsal="1" aria-pressed="'+(v===1)+'">Sí</button><button type="button" data-bvsal="0" aria-pressed="'+(v===0)+'">No</button></div></div>'+
@@ -9569,8 +9578,8 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
     var gr=t.closest("[data-gr]");if(gr){var R=bvR.gres&&bvR.gres[+gr.dataset.gr];if(R)bvGAplica(R);bvR.gres.splice(+gr.dataset.gr,1);bvKeep();return;}
     var gx=t.closest("[data-gx]");if(gx){bvR.alerTxt.splice(+gx.dataset.gx,1);bvKeep();return;}
     var sl=t.closest("[data-bvsal]");if(sl){bvR.salud=+sl.dataset.bvsal;var y3=b.scrollTop;bvRender();b.scrollTop=y3;return;}
-    var bn=t.closest("[data-bvnone]");if(bn){var kq=bn.dataset.bvnone,nq=kq==="parq"?BVPARQ.length:BVSCOFF.length;bvR[kq]=[];for(var q=0;q<nq;q++)bvR[kq].push(0);if(kq==="parq")bvR.vb=false;bvKeep();return;}
-    var bt=t.closest("[data-bvt]");if(bt){var kt=bt.dataset.bvt,it2=+bt.dataset.i,Lq=kt==="parq"?BVPARQ:BVSCOFF,A2=bvR[kt];
+    var bn=t.closest("[data-bvnone]");if(bn){var kq=bn.dataset.bvnone,nq=kq==="parq"?BVSALUD.length:BVSCOFF.length;bvR[kq]=[];for(var q=0;q<nq;q++)bvR[kq].push(0);if(kq==="parq")bvR.vb=false;bvKeep();return;}
+    var bt=t.closest("[data-bvt]");if(bt){var kt=bt.dataset.bvt,it2=+bt.dataset.i,Lq=kt==="parq"?BVSALUD:BVSCOFF,A2=bvR[kt];
       for(var q2=0;q2<Lq.length;q2++)if(A2[q2]!==1)A2[q2]=0;A2[it2]=A2[it2]===1?0:1;bvKeep();return;}
     var yn=t.closest("[data-bvyn]");if(yn){bvR[yn.dataset.bvyn][+yn.dataset.i]=+yn.dataset.v;var y2=b.scrollTop;bvRender();b.scrollTop=y2;return;}});
   b.addEventListener("change",function(e){var t=e.target;
@@ -9583,7 +9592,7 @@ function actAjHTML(){var x=actProx(),f=PF.BV&&PF.BV.fecha?fromIso(PF.BV.fecha):n
   b.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.dataset&&e.target.dataset.gq){e.preventDefault();bvR.gq=e.target.value;bvGBusca();bvKeep();}});
   b.addEventListener("input",function(e){var t=e.target;if(t.dataset.gq){bvR.gq=t.value;return;}if(t.dataset.bvn)bvR[t.dataset.bvn]=t.dataset.bvn==="nac"?t.value:(t.value===""?null:+t.value);});
 })();
-/* Rutina en pausa por el PAR-Q+ (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
+/* Rutina en pausa por las preguntas de salud (Entreno, norutHTML en app.js): al marcar el visto bueno del médico se arma la rutina con las
    respuestas guardadas (BV.r), desde el lunes de esta semana, y BV.parq pasa a 0. La dieta y lo demás no cambian. */
 function norutVb(){var B=PF.BV,o=B&&B.r&&typeof B.r==="object"?B.r:{},A=function(v){return Array.isArray(v)?v.filter(function(x){return typeof x==="string";}):[];};
   var rut=B&&B.ng===1?null:o.modo==="mia"?armRUT(o.rutM,{desde:iso(mondayOf(TODAY)),zonas:A(o.zonas),no:A(o.no)}):genRutina({dias:o.dias||3,min:o.min||60,nivel:o.nivel==null?0:o.nivel,lugar:o.lugar||"gym",extra:A(o.extra),zonas:A(o.zonas),no:A(o.no),enfasis:o.enfasis||null,
