@@ -2176,7 +2176,7 @@ details.fzmas>summary .fi{width:20px;height:20px}
 .rsdb i.g b{background:var(--gym)}.rsdb i.f b{background:var(--diet)}
 .rsd span{font-size:.66rem;font-weight:700;color:var(--muted);text-transform:uppercase}
 .rsd.hoy{border-color:var(--gym)}.rsd.hoy span{color:var(--gym)}
-.rsd.fut{opacity:.5}
+.rsd.fut{border-style:dashed}.rsd.fut em,.rsd.fut .rsdb{opacity:.5}
 .rsd[aria-pressed="true"]{background:var(--gym-soft);transform:translateY(-2px)}
 .rsd[aria-pressed="true"] span{color:var(--fg)}
 .rsd:active{transform:scale(.95)}
@@ -3028,7 +3028,7 @@ details.fold.wopt>summary .fi{width:20px;height:20px}
 .crx b{font-size:1rem;line-height:1.2}
 .crx small{color:var(--muted);font-size:.8rem;line-height:1.3}
 .crx.pri{background:var(--pri);border-color:var(--pri);color:#fff}
-.crx.pri small{color:rgba(255,255,255,.88)}
+.crx.pri small{color:#fff}
 .crx:active{transform:scale(.98)}
 .crno,.crdep,.crotra{justify-self:center;min-height:44px}
 .crotra{display:block;margin:0 auto}
@@ -3074,6 +3074,17 @@ html.vac #hero,html.vac #hwnav,html.vac #week,html.vac #next,html.vac #falta,htm
 .armgh{margin:8px 0 0!important;font-size:1.02rem}
 #wohead>.crdep{display:block;margin:6px auto}
 .bvtl{display:flex;justify-content:space-between;align-items:center;gap:12px}.bvtl p{margin:0}.bvtl .lnk{min-height:32px}
+/* Amigos: foto de perfil y foto del entreno con su lugar apartado (28 dic 2026) */
+.amgav,.hvav{position:relative;overflow:hidden}
+.amgav img,.hvav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.amgp>.amgft:not(.amgft0){aspect-ratio:4/5}
+.avbt{appearance:none;background:none;border:0;padding:0;position:relative;border-radius:50%;cursor:pointer;color:inherit}
+.avbt>i{position:absolute;right:-2px;bottom:-2px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;border:2px solid var(--bg)}
+.avbt>i svg{width:16px;height:16px;stroke:currentColor;stroke-width:2;fill:none}
+.avn{display:grid;gap:12px}.avn p{margin:0}
+.avya{display:grid;place-items:center}.avya .amgav{width:128px;height:128px;font-size:2.4rem}
+#avcv{width:min(256px,70vw);height:auto;aspect-ratio:1;border-radius:50%;justify-self:center;touch-action:none;cursor:grab;background:var(--surface2)}
+.avn input[type=range]{padding:0;border:0;background:none;accent-color:var(--pri)}
 
 /* ===== mosaicos de Hoy (mosaicos.js, 27 dic 2026) ===== */
 .mos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}

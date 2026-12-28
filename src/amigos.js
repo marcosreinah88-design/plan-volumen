@@ -16,15 +16,17 @@
    - Qué sube: lo que la persona publica (rutina, ejercicios, series y su formato; si quiere: pesos, récords, minutos), la foto
      si la incluye y sus historias. NUNCA peso corporal, medidas, Tanita, comida, horario ni salud: amgDatos() no los lee.
    - Este equipo guarda: pvmamg:yo, pvmamg:cfg, pvmamg:pub, pvmamg:no y pvmamg:rut (rutinas copiadas). No se sincronizan.
+   - Copia de lo último que se vio (para abrir al momento) y foto de perfil: amigos-foto.js.
    - Lo que llega de la nube se limpia con amgSanD/amgSanP/amgSanA/amgSanH y se pinta con esc(). Sin comentarios ni chat. ===== */
 var AMG={xo:{},yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",col:null,pub:null,carga:0,t0:0,
-  ver:null,fi:null,pp:[],pfin:true,edit:false,hist:[],hf:{},sv:null,abre:{},lbp:null,hn:null,tap:{}};
+  ver:null,fi:null,pp:[],pfin:true,edit:false,hist:[],hf:{},sv:null,abre:{},lbp:null,hn:null,tap:{},pc:{},fk:{},leida:false,pdt:false};
 var AMG_COL=["#6B93FF","#F5A524","#3DDC97","#B597E0","#EE85AD","#F07468","#62C276","#7DA9EC"];
 var AMG_R=["Me gusta","¡Bien!","¡Vamos!","Fuerte"];
 var AMG_E={sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No se pudo comprobar que eres una persona. Revisa tu conexión e intenta otra vez.",
   ocupado:"Ese usuario ya lo tiene alguien más. Prueba otro.",alias:"El usuario lleva de 3 a 20 caracteres: letras sin acentos, números, punto o guion bajo.",
   nombre:"Escribe un nombre de hasta 30 letras, sin comillas ni < >.",perfil:"Primero entra a Amigos.",dia:"Solo puedes publicar entrenos de la última semana.",
   datos:"El entreno es muy largo para publicarlo.",foto:"La foto no se pudo subir. Prueba con otra.",post:"Eso ya no está.",texto:"El texto va sin < > y hasta 80 letras.",
+  muchos:"Vas muy rápido. Espera unos segundos e intenta otra vez.",espacio:"Ya no caben más fotos por ahora. Publica sin foto o intenta otro día.",
   limite:"Ya subiste 10 historias hoy. Espera a que se borren las de ayer.",red:"Sin conexión con el servidor. Intenta más tarde."};
 function amgOn(){return !!(typeof PWA!=="undefined"&&PWA&&typeof NUBE!=="undefined"&&NUBE.url&&NUBE.pub&&typeof niaToken==="function");}
 function amgLS(k,d){try{var v=JSON.parse(localStorage.getItem("pvmamg:"+k)||"null");return v==null?d:v;}catch(e){return d;}}
@@ -74,6 +76,11 @@ function amgSanH(g){if(!g||typeof g!=="object"||!Array.isArray(g.items))return n
   return {alias:amgTxt(g.alias,20),nombre:amgTxt(g.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(g.color,10)||0)),mio:g.mio===true,items:it};}
 function amgSanF(f){if(!f||typeof f!=="object"||typeof f.alias!=="string")return null;
   return {alias:amgTxt(f.alias,20),nombre:amgTxt(f.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(f.color,10)||0)),yo:f.yo===true,posts:Math.max(0,parseInt(f.posts,10)||0),amigos:Math.max(0,parseInt(f.amigos,10)||0)};}
+/* mientras llega el perfil se enseña lo que ya se sabe de esa persona (posts/amigos en null = todavía no se sabe) */
+function amgPerfYa(al){var c=AMG.pc[al],y=AMG.yo;if(c){AMG.fi=c.fi;AMG.pp=c.pp;AMG.pfin=c.pfin;return;}
+  var q=y&&al===y.alias?y:AMG.amigos.filter(function(a){return a.alias===al;})[0]||AMG.posts.filter(function(p){return p.alias===al;})[0];
+  AMG.fi=q?{alias:al,nombre:q.nombre,color:q.color,yo:q===y,posts:null,amigos:q===y?AMG.amigos.filter(function(a){return a.estado==="ok";}).length:null}:null;
+  AMG.pp=AMG.posts.filter(function(p){return p.alias===al;});AMG.pfin=true;}
 
 /* ---------- lo que se publica: SOLO el entreno ---------- */
 function amgDatos(d,o){
@@ -122,7 +129,7 @@ function amgEntrenar(k){amgRutReg();if(!GD[k])return;setRK(TODAY,k);wsel=k;wtoda
 
 /* ---------- pintar ---------- */
 function amgIni(n){var p=String(n||"?").trim().split(/\s+/);return ((p[0]||"?").charAt(0)+(p[1]?p[1].charAt(0):"")).toUpperCase();}
-function amgAv(n,c,cls){return '<span class="amgav'+(cls?' '+cls:'')+'" style="background:'+AMG_COL[c||0]+'" aria-hidden="true">'+esc(amgIni(n))+'</span>';}
+function amgAv(n,c,cls,al){var u=typeof avUrl==="function"?avUrl(al):"";return '<span class="amgav'+(cls?' '+cls:'')+'" style="background:'+AMG_COL[c||0]+'" aria-hidden="true">'+(u?'<img src="'+u+'" alt="">':esc(amgIni(n)))+'</span>';}
 function amgCuando(t,dia){var x=t?new Date(t):null;if(!x||isNaN(x))return dia||"";
   var hm=x.toLocaleTimeString("es-MX",{hour:"numeric",minute:"2-digit"}),df=ddiff(fromIso(iso(x)),TODAY);
   if(df===0)return "Hoy, "+hm;if(df===-1)return "Ayer, "+hm;return DAYS[x.getDay()].n.toLowerCase().slice(0,3)+" "+x.getDate()+" "+MES3[x.getMonth()]+", "+hm;}
@@ -153,7 +160,7 @@ function amgExHTML(e,key){var S=e.s,bi=-1,mx=-1;S.forEach(function(s,i){var v=s[
     amgCambio(e)+bars+'</button>'+
     '<div class="fzsp amgxd"'+(ab?'':' hidden')+'>'+S.map(function(s,i){return '<span'+(i===bi&&S.length>1?' class="best"':'')+'><i>'+(i+1)+'</i>'+(s[0]==null?'<b>'+s[1]+'</b> reps':'<b>'+kgs(s[0])+'</b> lb × '+s[1])+'</span>';}).join("")+'</div></li>';}
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
-  h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color)+'</button>')+
+  h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color,'',p.alias):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color,'',p.alias)+'</button>')+
     '<div class="amgpw">'+(prev?'<b translate="no">'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'" translate="no">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
     (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
   if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgdbl="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i></div>';}
@@ -169,10 +176,12 @@ function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entr
   h+='<ul class="amgxs">'+L.map(function(e,i){return amgExHTML(e,p.id+":"+i);}).join("")+'</ul>';
   if(!all)h+='<button type="button" class="amgvr" data-amgab="'+p.id+'">'+cmI("pesa")+'<span>Ver los '+D.ex.length+' ejercicios</span></button>';
   return h+'</article>';}
-function amgFotos(L){(L||AMG.posts.concat(AMG.pp)).forEach(function(p){if(!p.foto||AMG.foto[p.id])return;AMG.foto[p.id]="…";
-  amgRpc("amg_foto",{p_id:p.id}).then(function(b){AMG.foto[p.id]=typeof b==="string"&&/^[A-Za-z0-9+/=\s]+$/.test(b)&&b.length<420000?"data:image/jpeg;base64,"+b.replace(/\s/g,""):"x";},function(){AMG.foto[p.id]="x";})
-    .then(function(){var u=AMG.foto[p.id];[].forEach.call(document.querySelectorAll('[data-amgdbl="'+p.id+'"],[data-amgpost="'+p.id+'"] .amgth'),function(el){
-      if(u.indexOf("data:")!==0){el.querySelector("span")&&(el.querySelector("span").textContent="No se pudo cargar la foto");return;}
+function amgFotos(L){(L||(AMG.tab==="perfil"?AMG.pp.concat(AMG.posts):AMG.posts.concat(AMG.pp))).forEach(function(p){if(!p.foto)return;
+  if(AMG.fk[p.id]!==p.t){AMG.fk[p.id]=p.t;delete AMG.foto[p.id];}   /* la volvió a publicar: es otra foto */
+  if(AMG.foto[p.id])return;AMG.foto[p.id]="…";
+  amgFotoPide(p).then(function(b){if(AMG.fk[p.id]!==p.t)return;var u=AMG.foto[p.id]=b?"data:image/jpeg;base64,"+b:"x";
+    [].forEach.call(document.querySelectorAll('[data-amgdbl="'+p.id+'"],[data-amgpost="'+p.id+'"] .amgth'),function(el){
+      if(u==="x"){el.querySelector("span")&&(el.querySelector("span").textContent="No se pudo cargar la foto");return;}
       var im=el.querySelector("img");if(!im){var sp=el.querySelector("span.small");if(sp)sp.remove();im=document.createElement("img");im.alt="Foto del entreno de "+p.nombre;el.insertBefore(im,el.firstChild);}im.src=u;});});});}
 
 function amgTabs(){var n=AMG.amigos.filter(function(a){return a.estado==="recibida";}).length;
@@ -181,7 +190,7 @@ function amgTabs(){var n=AMG.amigos.filter(function(a){return a.estado==="recibi
     return '<button type="button" role="tab" data-amgtab="'+t[0]+'" aria-selected="'+on+'" aria-pressed="'+on+'">'+t[1]+'</button>';}).join("")+'</div>';}
 /* ¿la nube ya tiene los retos? (retos.js) Sin su SQL no se mencionan en ninguna pantalla */
 function amgRt(){return typeof RT!=="undefined"&&RT.on;}
-function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li><li>Los entrenos que publiques: rutina, series y pesos</li><li>Tus fotos e historias, solo si las subes</li>'+(amgRt()?'<li>En un reto: cuántos días entrenas de los que te tocan cada semana</li>':'')+'</ul></div>'+
+function amgPrivHTML(){return '<div class="amgpriv"><div><b>Tus amigos ven</b><ul><li>Tu nombre y tu @usuario</li>'+(AV.on?'<li>Tu foto de perfil, si la pones</li>':'')+'<li>Los entrenos que publiques: rutina, series y pesos</li><li>Tus fotos e historias, solo si las subes</li>'+(amgRt()?'<li>En un reto: cuántos días entrenas de los que te tocan cada semana</li>':'')+'</ul></div>'+
   '<div><b>Nunca se publica</b><ul><li>Peso corporal, medidas y Tanita</li><li>Comidas y dieta</li><li>Horario y clases</li><li>Notas de salud o lesiones</li></ul></div></div>';}
 function amgPerfForm(y){var c=AMG.col==null?(y?y.color:0):+AMG.col;y=y||{};
   return '<label class="amgf"><span>Tu nombre (puede ser un apodo)</span><input id="amgnm" type="text" maxlength="30" autocomplete="nickname" value="'+esc(y.nombre||"")+'"></label>'+
@@ -193,10 +202,10 @@ function amgAltaHTML(){return ctAmgHTML()+'<div class="card amgalta"><h3>Entra a
   (AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'')+'<button type="button" class="btn pri" data-amg="alta"'+(AMG.busy?' disabled':'')+'>'+(AMG.busy==="alta"?'Entrando…':'Entrar a Amigos')+'</button></div>';}
 function amgHistRow(){var H=AMG.hist,mio=H.filter(function(g){return g.mio;})[0],y=AMG.yo;
   var h='<div class="amgring" role="list" aria-label="Historias">';
-  h+='<div class="amgri amgme" role="listitem">'+(mio?'<button type="button" class="amgrb" data-amgh="'+esc(y.alias)+'" aria-label="Ver tu historia">'+amgAv(y.nombre,y.color,"on")+'</button>':'<button type="button" class="amgrb" data-amg="hnueva" aria-label="Subir una historia">'+amgAv(y.nombre,y.color)+'</button>')+
+  h+='<div class="amgri amgme" role="listitem">'+(mio?'<button type="button" class="amgrb" data-amgh="'+esc(y.alias)+'" aria-label="Ver tu historia">'+amgAv(y.nombre,y.color,"on",y.alias)+'</button>':'<button type="button" class="amgrb" data-amg="hnueva" aria-label="Subir una historia">'+amgAv(y.nombre,y.color,'',y.alias)+'</button>')+
     '<button type="button" class="amgplus" data-amg="hnueva" aria-label="Subir una historia">'+ic("plus")+'</button><small>Tu historia</small></div>';
   H.filter(function(g){return !g.mio;}).forEach(function(g){var nuevo=g.items.some(function(x){return !x.visto;});
-    h+='<div class="amgri" role="listitem"><button type="button" class="amgrb" data-amgh="'+esc(g.alias)+'" aria-label="Ver la historia de '+esc(g.nombre)+(nuevo?', nueva':', ya vista')+'">'+amgAv(g.nombre,g.color,nuevo?"on":"seen")+'</button><small>'+esc(g.nombre.split(" ")[0])+'</small></div>';});
+    h+='<div class="amgri" role="listitem"><button type="button" class="amgrb" data-amgh="'+esc(g.alias)+'" aria-label="Ver la historia de '+esc(g.nombre)+(nuevo?', nueva':', ya vista')+'">'+amgAv(g.nombre,g.color,nuevo?"on":"seen",g.alias)+'</button><small>'+esc(g.nombre.split(" ")[0])+'</small></div>';});
   return h+'</div>';}
 function amgMuroHTML(){var ok=AMG.amigos.filter(function(a){return a.estado==="ok";});
   var h=amgHistRow();
@@ -205,7 +214,7 @@ function amgMuroHTML(){var ok=AMG.amigos.filter(function(a){return a.estado==="o
   if(!AMG.fin)h+='<button type="button" class="btn ghost amgmas" data-amg="mas">'+(AMG.busy==="mas"?'Cargando…':'Ver más')+'</button>';
   return h;}
 function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){return a.estado==="recibida";}),env=A.filter(function(a){return a.estado==="enviada";}),ok=A.filter(function(a){return a.estado==="ok";});
-  function fila(a,btns,link){return '<li class="amgfi">'+(link?'<button type="button" class="amgu" data-amgu="'+esc(a.alias)+'" aria-label="Ver el perfil de '+esc(a.nombre)+'">'+amgAv(a.nombre,a.color)+'</button>':amgAv(a.nombre,a.color))+
+  function fila(a,btns,link){return '<li class="amgfi">'+(link?'<button type="button" class="amgu" data-amgu="'+esc(a.alias)+'" aria-label="Ver el perfil de '+esc(a.nombre)+'">'+amgAv(a.nombre,a.color,'',a.alias)+'</button>':amgAv(a.nombre,a.color,'',a.alias))+
     '<span>'+(link?'<button type="button" class="amgu amgun" data-amgu="'+esc(a.alias)+'" translate="no">'+esc(a.nombre)+'</button>':'<b translate="no">'+esc(a.nombre)+'</b>')+'<small>@'+esc(a.alias)+'</small></span><span class="amgfb">'+btns+'</span></li>';}
   var h='<div class="card amgbus"><label class="amgf"><span>Busca a alguien por su usuario</span><span class="amgat"><b aria-hidden="true">@</b><input id="amgq" type="text" maxlength="21" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="usuario"></span></label>'+
     '<button type="button" class="btn pri" data-amg="sol"'+(AMG.busy==="sol"?' disabled':'')+'>Enviar solicitud</button>'+
@@ -223,14 +232,15 @@ function amgAjHTML(){var c=amgCfg();
     sw("p","Mostrar pesos y reps","Apagado: solo ejercicios y reps",c.p)+sw("r","Mostrar récords nuevos","Por ejemplo, press de banca 155 lb × 6",c.r)+sw("m","Mostrar minutos de la sesión","Lo que marcó el cronómetro",c.m)+'</div>'+amgPrivHTML()+'</div>'+
     (AMG.conf==="salir"?'<button type="button" class="btn amgwarn amgsal" data-amg="salir">Sí, salir y borrar todo lo mío</button><p class="small muted">Se borran tu perfil, tus amigos, tus publicaciones con sus fotos, tus historias'+(amgRt()?', tus reacciones y tus retos':' y tus reacciones')+'. No se puede deshacer.</p>':
       '<button type="button" class="btn ghost amgwarn amgsal" data-amg="salirq">Salir de Amigos y borrar lo mío</button>');}
-function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nombre:y.nombre,color:y.color,yo:true,posts:AMG.pp.length,amigos:AMG.amigos.filter(function(a){return a.estado==="ok";}).length});
+function amgPerfilHTML(){if(!AMG.fi&&!AMG.ver)amgPerfYa(AMG.yo.alias);var F=AMG.fi;
   if(!F)return AMG.busy==="perfil"?'<p class="small muted">Cargando…</p>':'<p class="small muted">No puedes ver este perfil.</p>';
   var h=(AMG.ver?'<button type="button" class="lnk amgbk" data-amgtab="muro">‹ Regresar</button>':'')+
-    '<div class="amgpf">'+amgAv(F.nombre,F.color,"xl")+'<div class="amgpfd"><h3 translate="no">'+esc(F.nombre)+'</h3><small>@'+esc(F.alias)+'</small>'+
-    '<div class="amgpfn"><span><b>'+F.posts+'</b> publicaciones</span><span><b>'+F.amigos+'</b> amigos</span></div></div></div>';
-  if(F.yo)h+='<div class="gbtns"><button type="button" class="btn ghost sm" data-amg="editar" aria-pressed="'+AMG.edit+'">'+(AMG.edit?'Listo':'Editar perfil')+'</button><button type="button" class="btn ghost sm" data-amg="compartir">Compartir mi usuario</button><button type="button" class="btn ghost sm" data-amg="hnueva">Subir historia</button></div>';
+    '<div class="amgpf">'+(F.yo&&AV.on?'<button type="button" class="avbt" data-av="abrir" aria-label="'+(avUrl(F.alias)?'Cambiar foto de perfil':'Agregar foto de perfil')+'">'+amgAv(F.nombre,F.color,"xl",F.alias)+'<i aria-hidden="true">'+ic("cam")+'</i></button>':amgAv(F.nombre,F.color,"xl",F.alias))+'<div class="amgpfd"><h3 translate="no">'+esc(F.nombre)+'</h3><small>@'+esc(F.alias)+'</small>'+
+    '<div class="amgpfn"><span><b>'+(F.posts==null?'–':F.posts)+'</b> publicaciones</span><span><b>'+(F.amigos==null?'–':F.amigos)+'</b> amigos</span></div></div></div>';
+  if(F.yo)h+='<div class="gbtns">'+(AV.on&&!avUrl(F.alias)?'<button type="button" class="btn pri sm" data-av="abrir">Agregar foto de perfil</button>':'')+'<button type="button" class="btn ghost sm" data-amg="editar" aria-pressed="'+AMG.edit+'">'+(AMG.edit?'Listo':'Editar perfil')+'</button><button type="button" class="btn ghost sm" data-amg="compartir">Compartir mi usuario</button><button type="button" class="btn ghost sm" data-amg="hnueva">Subir historia</button></div>';
   if(F.yo&&AMG.edit)h+=amgAjHTML();
-  if(!AMG.pp.length)h+='<div class="card amgvac"><b>'+(F.yo?'Todavía no publicas nada':'Todavía no publica nada')+'</b><p class="small muted">'+(F.yo?'Al terminar un entreno toca «Publicar» y sale aquí.':'Cuando publique un entreno, sale aquí.')+'</p></div>';
+  if(!AMG.pp.length&&AMG.busy==="perfil")h+='<p class="small muted">Cargando…</p>';
+  else if(!AMG.pp.length)h+='<div class="card amgvac"><b>'+(F.yo?'Todavía no publicas nada':'Todavía no publica nada')+'</b><p class="small muted">'+(F.yo?'Al terminar un entreno toca «Publicar» y sale aquí.':'Cuando publique un entreno, sale aquí.')+'</p></div>';
   else h+='<div class="amggrid">'+AMG.pp.map(function(p){var u=AMG.foto[p.id];return '<button type="button" class="amgti" data-amgpost="'+p.id+'" aria-label="'+esc(p.d.t)+', '+esc(amgCuando(p.t,p.dia))+'">'+
       (p.foto?'<span class="amgth">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="">':'<span class="small">…</span>')+'</span>':'<span class="amgth amgth0"><b>'+esc(p.d.t)+'</b><small>'+p.d.ns+' series</small></span>')+
       (p.reac[0]?'<i class="amgtl">'+ic("heart")+p.reac[0]+'</i>':'')+'</button>';}).join("")+'</div>';
@@ -239,55 +249,75 @@ function amgPerfilHTML(){var y=AMG.yo,F=AMG.fi||(AMG.ver?null:{alias:y.alias,nom
       return '<li class="amgfi"><span><b>'+esc(r.t)+'</b><small>De '+esc(r.de)+' · '+r.ex.length+' ejercicios</small></span><span class="amgfb"><button type="button" class="btn pri sm" data-amgent="'+r.k+'">Entrenar hoy</button><button type="button" class="btn ghost sm" data-amgrq="'+r.k+'">Quitar</button></span></li>';}).join("")+'</ul>':
       '<p class="small muted">Cuando veas una rutina que te guste en el muro, toca «Copiar rutina» y sale aquí.</p>');}
   return h;}
-function amgPinta(){var el=$("v-amigos");if(!el)return;
+/* repintado por detrás (llegó algo de la nube): si estás escribiendo aquí, espera a que termines */
+function amgSuave(){if(!amgEnVista())return;var a=document.activeElement,el=$("v-amigos");if(a&&a.tagName==="INPUT"&&el&&el.contains(a)){AMG.pdt=true;return;}amgPinta();}
+/* lo que se ve en pantalla sale de aquí: si no cambió, no se repinta */
+function amgSig(){return JSON.stringify([AMG.ok,AMG.yo&&[AMG.yo.alias,AMG.yo.nombre,AMG.yo.color],AMG.posts,AMG.fin,AMG.amigos,AMG.hist,AMG.err,typeof RT!=="undefined"&&RT.on]);}
+function amgPinta(){var el=$("v-amigos");if(!el)return;AMG.pdt=false;
+  var escr={};["amgnm","amgal","amgq"].forEach(function(id){var i=$(id);if(i)escr[id]=i.value;});
   var h='<div class="sec-h"><h2>Amigos</h2></div><div class="amg">';
   if(!amgOn())h+='<div class="card"><p class="small muted">Amigos funciona en la app del celular con internet.</p></div>';
   else if(!AMG.ok)h+=AMG.err?'<p class="small amgmsg">'+esc(AMG.err)+'</p><button type="button" class="btn ghost" data-amg="otra">Intentar otra vez</button>':'<p class="small muted">Cargando…</p>';
   else if(!AMG.yo)h+=amgAltaHTML();
   else{h+=amgTabs()+(AMG.err?'<p class="small amgmsg" role="alert">'+esc(AMG.err)+'</p>':'');
     h+=AMG.tab==="amigos"?amgAmigosHTML():AMG.tab==="perfil"?amgPerfilHTML():AMG.tab==="retos"&&RT.on?rtHTML():amgMuroHTML();}
-  el.innerHTML=h+'</div>';
+  el.innerHTML=h+'</div>';Object.keys(escr).forEach(function(id){var i=$(id);if(i)i.value=escr[id];});
   if(AMG.yo)amgFotos();amgDot();}
 function amgDot(){var d=$("amgdot");if(!d)return;var n=AMG.ok?AMG.amigos.filter(function(a){return a.estado==="recibida";}).length:amgPend(),hn=AMG.hist.some(function(g){return !g.mio&&g.items.some(function(x){return !x.visto;});});d.hidden=!(n||hn||(typeof rtInv==="function"&&rtInv()));}
 function amgEnVista(){return typeof view!=="undefined"&&view==="amigos";}
-function renderAmigos(){amgPinta();if(amgOn()&&Date.now()-AMG.t0>15000)amgCarga();}
+function amgFresco(){if(amgOn()&&Date.now()-AMG.t0>15000)amgCarga();}
+function renderAmigos(){amgLeeCache();
+  if(!AMG.ok&&amgOn()&&!amgYoLocal()&&(!niaSes()||amgLS("sin",0)))AMG.ok=true;   /* todavía no entra a Amigos: la entrada sale sin esperar */
+  amgPinta();if(niaSes()||amgYoLocal())amgFresco();}
 
 /* ---------- cargar y acciones ---------- */
-function amgCarga(){var n=++AMG.carga;AMG.err="";AMG.t0=Date.now();
-  return amgRpc("amg_yo",{}).then(function(y){if(n!==AMG.carga)return;
+/* todo sale al mismo tiempo (antes era en fila: sesión, perfil y luego lo demás) y se repinta solo si algo cambió */
+function amgCarga(){var n=++AMG.carga,s0=amgSig(),hay=!!amgYoLocal();AMG.err="";AMG.t0=Date.now();
+  function resto(){
+    if(typeof rtCarga==="function"){var on=RT.on;rtCarga().then(function(){if(n!==AMG.carga||!AMG.yo)return;amgGuarda();if(RT.on!==on)amgSuave();});}
+    avCarga();
+    return Promise.all([amgRpc("amg_muro",{p_antes:null,p_n:10}),amgRpc("amg_lista",{}),amgRpc("amg_h_lista",{}).catch(function(){return null;})]);}
+  var yo=amgRpc("amg_yo",{}),r0=hay?resto():null;if(r0)r0.catch(function(){});
+  return yo.then(function(y){if(n!==AMG.carga)return;
     AMG.yo=y&&typeof y.alias==="string"?{alias:amgTxt(y.alias,20),nombre:amgTxt(y.nombre,30),color:Math.max(0,Math.min(7,parseInt(y.color,10)||0)),pend:+y.pend||0}:null;
-    amgLSet("yo",AMG.yo);AMG.ok=true;if(!AMG.yo)return;
-    return Promise.all([amgRpc("amg_muro",{p_antes:null,p_n:10}),amgRpc("amg_lista",{}),amgRpc("amg_h_lista",{}).catch(function(){return [];}),typeof rtCarga==="function"?rtCarga():null]).then(function(r){if(n!==AMG.carga)return;
-      AMG.posts=(Array.isArray(r[0])?r[0]:[]).map(amgSanP).filter(Boolean);AMG.fin=AMG.posts.length<10;
-      AMG.amigos=(Array.isArray(r[1])?r[1]:[]).map(amgSanA).filter(Boolean);
-      AMG.hist=(Array.isArray(r[2])?r[2]:[]).map(amgSanH).filter(Boolean);
-      if(AMG.tab==="perfil")return amgPerfCarga();});})
+    amgLSet("yo",AMG.yo);amgLSet("sin",AMG.yo?null:1);
+    if(!AMG.yo){AMG.posts=[];AMG.amigos=[];AMG.hist=[];AMG.ok=true;if(hay)amgOlvida();return;}
+    return (r0||resto()).then(function(r){if(n!==AMG.carga)return;
+      var P=(Array.isArray(r[0])?r[0]:[]).map(amgSanP).filter(Boolean),A=(Array.isArray(r[1])?r[1]:[]).map(amgSanA).filter(Boolean),al={};
+      A.forEach(function(a){if(a.estado==="ok")al[a.alias]=1;});
+      /* si ya había tocado «Ver más», lo de abajo se queda */
+      if(P.length===10&&AMG.posts.length>10){var u=+new Date(P[9].t);P=P.concat(AMG.posts.filter(function(p){return +new Date(p.t)<u&&(p.mio||al[p.alias]);}));}else AMG.fin=P.length<10;
+      AMG.posts=P;AMG.amigos=A;AMG.ok=true;
+      if(AMG.sv)AMG.t0=0;else if(r[2])AMG.hist=(Array.isArray(r[2])?r[2]:[]).map(amgSanH).filter(Boolean);   /* con una historia abierta no se cambia la lista */
+      Object.keys(AMG.foto).forEach(function(k){if(AMG.foto[k]==="x")delete AMG.foto[k];});
+      amgGuarda();amgPoda();if(AMG.tab==="perfil"&&amgEnVista())amgPerfCarga();});})
   .catch(function(e){if(n===AMG.carga){AMG.err=amgErr(e);AMG.t0=0;}})
-  .then(function(){if(n===AMG.carga&&amgEnVista())amgPinta();amgDot();if(typeof view!=="undefined"&&view==="mas"&&typeof renderMas==="function")renderMas();});}
-function amgPerfCarga(){var al=AMG.ver||(AMG.yo&&AMG.yo.alias);if(!al)return Promise.resolve();AMG.busy="perfil";
+  .then(function(){if(n!==AMG.carga)return;if(amgSig()!==s0)amgSuave();amgDot();if(typeof view!=="undefined"&&view==="mas"&&typeof renderMas==="function")renderMas();});}
+function amgPerfCarga(){var al=AMG.ver||(AMG.yo&&AMG.yo.alias);if(!al)return Promise.resolve();AMG.busy="perfil";if(!AMG.fi)amgPerfYa(al);
   return Promise.all([amgRpc("amg_ficha",{p_alias:al}),amgRpc("amg_de_usuario",{p_alias:al,p_antes:null,p_n:18})]).then(function(r){
-    if((AMG.ver||(AMG.yo&&AMG.yo.alias))!==al)return;AMG.fi=amgSanF(r[0]);AMG.pp=(Array.isArray(r[1])?r[1]:[]).map(amgSanP).filter(Boolean);AMG.pfin=AMG.pp.length<18;},
-    function(e){AMG.err=amgErr(e);}).then(function(){AMG.busy="";if(amgEnVista())amgPinta();});}
+    if((AMG.ver||(AMG.yo&&AMG.yo.alias))!==al)return;AMG.fi=amgSanF(r[0]);AMG.pp=(Array.isArray(r[1])?r[1]:[]).map(amgSanP).filter(Boolean);AMG.pfin=AMG.pp.length<18;
+    if(AMG.fi)AMG.pc[al]={fi:AMG.fi,pp:AMG.pp,pfin:AMG.pfin};else delete AMG.pc[al];if(AMG.yo&&al===AMG.yo.alias)amgGuarda();},
+    function(e){AMG.err=amgErr(e);}).then(function(){if(AMG.busy==="perfil")AMG.busy="";amgSuave();});}
 function amgAbrir(tab){AMG.tab=tab||"muro";AMG.ver=null;AMG.msg="";AMG.conf="";if(typeof show==="function")show("amigos");}
-function amgVerPerfil(al){if(!al)return;var mi=AMG.yo&&al===AMG.yo.alias;AMG.tab="perfil";AMG.ver=mi?null:al;AMG.fi=null;AMG.pp=[];AMG.edit=false;AMG.conf="";if(!$("lb").hidden)closeLB();
+function amgVerPerfil(al){if(!al)return;var mi=AMG.yo&&al===AMG.yo.alias;AMG.tab="perfil";AMG.ver=mi?null:al;amgPerfYa(al);AMG.busy="perfil";AMG.edit=false;AMG.conf="";if(!$("lb").hidden)closeLB();
   if(!amgEnVista())show("amigos");else amgPinta();window.scrollTo(0,0);amgPerfCarga();}
 function amgHaz(p,okMsg){AMG.err="";return p.then(function(r){if(okMsg)toast(okMsg);return r;},function(e){AMG.err=amgErr(e);if(amgEnVista())amgPinta();throw e;});}
 function amgAlta(){var nm=($("amgnm")||{}).value||"",al=String(($("amgal")||{}).value||"").trim().replace(/^@/,"").toLowerCase(),c=AMG.col==null?(AMG.yo?AMG.yo.color:0):+AMG.col;
   if(!/^[a-z0-9_.]{3,20}$/.test(al)){AMG.err=AMG_E.alias;amgPinta();return;}
   if(!nm.trim()||/[<>"'`\\]/.test(nm)){AMG.err=AMG_E.nombre;amgPinta();return;}
   var nuevo=!AMG.yo;AMG.busy="alta";amgPinta();
-  amgHaz(amgRpc("amg_guardar_perfil",{p_alias:al,p_nombre:nm.trim(),p_color:c}),nuevo?"Ya estás en Amigos":"Perfil guardado").then(function(){AMG.busy="";AMG.col=null;AMG.edit=false;if(nuevo)AMG.tab="amigos";return amgCarga();},function(){AMG.busy="";amgPinta();});}
+  amgHaz(amgRpc("amg_guardar_perfil",{p_alias:al,p_nombre:nm.trim(),p_color:c}),nuevo?"Ya estás en Amigos":"Perfil guardado").then(function(y){AMG.busy="";AMG.col=null;AMG.edit=false;AMG.pc={};AMG.fi=null;if(nuevo)AMG.tab="amigos";if(y&&y.alias)amgLSet("yo",y);return amgCarga();},function(){AMG.busy="";amgPinta();});}
 function amgSolicitar(){var q=String(($("amgq")||{}).value||"").trim().replace(/^@/,"").toLowerCase();if(!q)return;
   if(!/^[a-z0-9_.]{3,20}$/.test(q)){AMG.msg="Ese usuario no existe. Revisa cómo se escribe.";amgPinta();return;}
   AMG.busy="sol";AMG.msg="";amgPinta();
   amgRpc("amg_solicitar",{p_alias:q}).then(function(r){AMG.msg={enviada:"Listo: le mandaste solicitud a @"+q+".",ok:"Ahora tú y @"+q+" son amigos.",ya:"Ya son amigos.",tu:"Ese eres tú.","no-existe":"Nadie usa @"+q+". Revisa cómo se escribe.",limite:"Mandaste muchas solicitudes que aún no te contestan. Espera a que te acepten."}[r]||AMG_E.red;
-    return r==="ok"||r==="enviada"?amgCarga():null;},function(e){AMG.msg=amgErr(e);}).then(function(){AMG.busy="";if(amgEnVista())amgPinta();});}
+    if(r==="ok"||r==="enviada"){if($("amgq"))$("amgq").value="";return amgCarga();}return null;},function(e){AMG.msg=amgErr(e);}).then(function(){AMG.busy="";if(amgEnVista())amgPinta();});}
 function amgCompartir(){var t=LT("Agrégame en Plan de Volumen, en la pestaña Amigos: @"+(AMG.yo?AMG.yo.alias:""));
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){toast("Copiado");},function(){toast(t);});else toast(t);}
 function amgRepinta(){if(amgEnVista())amgPinta();if(AMG.lbp&&!$("lb").hidden&&$("lbbox").querySelector(".amglbp"))amgLbPost(AMG.lbp);}
 function amgReac(id,r,solo){var p=amgFindP(id);if(!p)return;var nr=p.yo===r&&!solo?-1:r;if(nr===p.yo)return;
   var all=AMG.posts.concat(AMG.pp).filter(function(x){return x.id===id;}),was=p.yo;
-  all.forEach(function(x){if(x.yo>=0)x.reac[x.yo]=Math.max(0,x.reac[x.yo]-1);if(nr>=0)x.reac[nr]++;x.yo=nr;});amgRepinta();if(nr>=0&&typeof sfx==="function")sfx("comida");
+  all.forEach(function(x){if(x.yo>=0)x.reac[x.yo]=Math.max(0,x.reac[x.yo]-1);if(nr>=0)x.reac[nr]++;x.yo=nr;});AMG.carga++;AMG.t0=0;amgRepinta();if(nr>=0&&typeof sfx==="function")sfx("comida");
   amgRpc("amg_marcar",{p_post:id,p_r:nr}).catch(function(e){all.forEach(function(x){if(nr>=0)x.reac[nr]--;if(was>=0)x.reac[was]++;x.yo=was;});AMG.err=amgErr(e);amgRepinta();});}
 function amgBurst(el){if(!el)return;var b=el.querySelector(".amgbur");if(!b)return;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");setTimeout(function(){b.classList.remove("on");},800);}
 function amgLbPost(id){var p=amgFindP(id);if(!p)return;AMG.lbp=id;var was=$("lb").hidden;if(was)lbFrom=document.activeElement;
@@ -308,18 +338,18 @@ function amgSvEl(){var d=$("amgsv");if(d)return d;d=document.createElement("div"
 function amgSvAbre(al){var g=-1;AMG.hist.forEach(function(x,i){if(x.alias===al)g=i;});if(g<0)return;var G=AMG.hist[g],i=0;
   for(var k=0;k<G.items.length;k++)if(!G.items[k].visto){i=k;break;}
   AMG.sv={g:g,i:i,from:document.activeElement,vis:null};amgSvEl().hidden=false;document.documentElement.classList.add("bvon");amgSvPinta();}
-function amgSvCierra(){var S=AMG.sv;clearTimeout(AMG.svT);AMG.sv=null;var d=$("amgsv");if(d){d.hidden=true;d.innerHTML="";}document.documentElement.classList.remove("bvon");if(amgEnVista())amgPinta();if(S&&S.from&&S.from.focus)try{S.from.focus();}catch(e){}}
+function amgSvCierra(){var S=AMG.sv;clearTimeout(AMG.svT);AMG.sv=null;var d=$("amgsv");if(d){d.hidden=true;d.innerHTML="";}document.documentElement.classList.remove("bvon");amgGuarda();if(amgEnVista())amgPinta();if(S&&S.from&&S.from.focus)try{S.from.focus();}catch(e){}}
 function amgSvMueve(st){var S=AMG.sv;if(!S)return;var G=AMG.hist[S.g];S.vis=null;S.pausa=false;AMG.conf="";
   if(st>0){if(S.i<G.items.length-1)S.i++;else if(S.g<AMG.hist.length-1){S.g++;S.i=0;}else{amgSvCierra();return;}}
   else{if(S.i>0)S.i--;else if(S.g>0){S.g--;S.i=AMG.hist[S.g].items.length-1;}}
   amgSvPinta();}
 function amgSvPinta(){var S=AMG.sv,d=amgSvEl();if(!S)return;var G=AMG.hist[S.g],it=G.items[S.i],u=AMG.hf[it.id];clearTimeout(AMG.svT);
   var h='<div class="amgsvb'+(S.pausa||S.vis?' pau':'')+'">'+G.items.map(function(x,i){return '<i class="'+(i<S.i?'done':i===S.i?'cur':'')+'"><b></b></i>';}).join("")+'</div>'+
-    '<div class="amgsvh">'+amgAv(G.nombre,G.color)+'<span><b'+(G.mio?'':' translate="no"')+'>'+esc(G.mio?"Tu historia":G.nombre)+'</b><small>'+esc(amgHace(it.t))+'</small></span><button type="button" class="amgsvx" data-amgsv="x" aria-label="Cerrar">'+ic("x")+'</button></div>'+
+    '<div class="amgsvh">'+amgAv(G.nombre,G.color,'',G.alias)+'<span><b'+(G.mio?'':' translate="no"')+'>'+esc(G.mio?"Tu historia":G.nombre)+'</b><small>'+esc(amgHace(it.t))+'</small></span><button type="button" class="amgsvx" data-amgsv="x" aria-label="Cerrar">'+ic("x")+'</button></div>'+
     '<div class="amgsvi">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Historia de '+esc(G.nombre)+'">':'<span class="small">'+(u==="x"?'No se pudo cargar la historia':'Cargando…')+'</span>')+
     (it.texto?'<p class="amgsvt" translate="no">'+esc(it.texto)+'</p>':'')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i>'+
     '<button type="button" class="amgsvp" data-amgsv="prev" aria-label="Anterior"></button><button type="button" class="amgsvn" data-amgsv="next" aria-label="Siguiente"></button></div>';
-  if(G.mio){h+='<div class="amgsvf">'+(S.vis?'<div class="amgsvl"><b>Vistas</b>'+(S.vis.length?'<ul>'+S.vis.map(function(v){return '<li>'+amgAv(v.nombre,v.color)+'<span translate="no">'+esc(v.nombre)+'</span><small>'+(v.r>=0?AMG_R[v.r]:'')+'</small></li>';}).join("")+'</ul>':'<p class="small">Nadie la ha visto todavía.</p>')+'</div>':'')+
+  if(G.mio){h+='<div class="amgsvf">'+(S.vis?'<div class="amgsvl"><b>Vistas</b>'+(S.vis.length?'<ul>'+S.vis.map(function(v){return '<li>'+amgAv(v.nombre,v.color,'',v.alias)+'<span translate="no">'+esc(v.nombre)+'</span><small>'+(v.r>=0?AMG_R[v.r]:'')+'</small></li>';}).join("")+'</ul>':'<p class="small">Nadie la ha visto todavía.</p>')+'</div>':'')+
       '<button type="button" class="btn ghost sm" data-amgsv="vistas">'+ic("eye")+(it.vistas!=null?it.vistas+' ':'')+'vistas</button>'+
       (AMG.conf==="hdel"+it.id?'<button type="button" class="btn ghost sm amgwarn" data-amgsv="borrar">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgsv="borrarq">Borrar</button>')+'</div>';}
   else h+='<div class="amgsvf" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgsr="0" aria-pressed="'+(it.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
@@ -394,7 +424,7 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if((b=t.closest("[data-amgent]"))){amgEntrenar(b.dataset.amgent);return;}
     if((b=t.closest("[data-amgrq]"))){amgRutQuita(b.dataset.amgrq);toast("Rutina quitada");amgPinta();return;}
     if((b=t.closest("[data-amgu]"))){amgVerPerfil(b.dataset.amgu);return;}
-    if((b=t.closest("[data-amgtab]"))){AMG.tab=b.dataset.amgtab;AMG.ver=null;AMG.msg="";AMG.conf="";AMG.err="";AMG.edit=false;if(AMG.tab==="perfil"){AMG.fi=null;}amgPinta();window.scrollTo(0,0);if(AMG.tab==="perfil")amgPerfCarga();else amgCarga();return;}
+    if((b=t.closest("[data-amgtab]"))){AMG.tab=b.dataset.amgtab;AMG.ver=null;AMG.msg="";AMG.conf="";AMG.err="";AMG.edit=false;if(AMG.tab==="perfil"&&AMG.yo){amgPerfYa(AMG.yo.alias);AMG.busy="perfil";}amgPinta();window.scrollTo(0,0);if(AMG.tab==="perfil")amgPerfCarga();else amgFresco();return;}
     if((b=t.closest("[data-amgcol]"))){AMG.col=+b.dataset.amgcol;[].forEach.call(document.querySelectorAll("[data-amgcol]"),function(x){x.setAttribute("aria-pressed",String(+x.dataset.amgcol===AMG.col));});return;}
     if((b=t.closest("[data-amgr]"))){var q=b.dataset.amgr.split(":");amgReac(+q[0],+q[1]);if(+q[1]===0&&AMG.yo&&amgFindP(+q[0])&&amgFindP(+q[0]).yo===0)amgBurst(document.querySelector('[data-amgdbl="'+q[0]+'"]'));return;}
     if((b=t.closest("[data-amgdbl]"))){var id0=+b.dataset.amgdbl,now=Date.now();if(AMG.tap[id0]&&now-AMG.tap[id0]<350){AMG.tap[id0]=0;amgReac(id0,0,true);amgBurst(document.querySelector('[data-amgdbl="'+id0+'"]'));}else AMG.tap[id0]=now;return;}
@@ -406,7 +436,7 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if((b=t.closest("[data-amgsv]"))){var a2=b.dataset.amgsv,S=AMG.sv;if(!S)return;
       if(a2==="x"){amgSvCierra();return;}if(a2==="next"){amgSvMueve(1);return;}if(a2==="prev"){amgSvMueve(-1);return;}
       var it=AMG.hist[S.g].items[S.i];
-      if(a2==="vistas"){clearTimeout(AMG.svT);S.pausa=true;amgRpc("amg_h_vistas",{p_id:it.id}).then(function(r){S.vis=(Array.isArray(r)?r:[]).map(function(v){return v&&{nombre:amgTxt(v.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(v.color,10)||0)),r:v.r===0||v.r===1||v.r===2||v.r===3?v.r:-1};}).filter(Boolean);if(AMG.sv===S)amgSvPinta();},function(er){toast(amgErr(er));});return;}
+      if(a2==="vistas"){clearTimeout(AMG.svT);S.pausa=true;amgRpc("amg_h_vistas",{p_id:it.id}).then(function(r){S.vis=(Array.isArray(r)?r:[]).map(function(v){return v&&{alias:amgTxt(v.alias,20),nombre:amgTxt(v.nombre,30)||"Alguien",color:Math.max(0,Math.min(7,parseInt(v.color,10)||0)),r:v.r===0||v.r===1||v.r===2||v.r===3?v.r:-1};}).filter(Boolean);if(AMG.sv===S)amgSvPinta();},function(er){toast(amgErr(er));});return;}
       if(a2==="borrarq"){clearTimeout(AMG.svT);S.pausa=true;AMG.conf="hdel"+it.id;amgSvPinta();return;}
       if(a2==="borrar"){AMG.conf="";amgRpc("amg_h_borrar",{p_id:it.id}).then(function(){var G=AMG.hist[S.g];G.items.splice(S.i,1);if(!G.items.length){AMG.hist.splice(S.g,1);amgSvCierra();}else{S.i=Math.min(S.i,G.items.length-1);amgSvPinta();}toast("Historia borrada");},function(er){toast(amgErr(er));});return;}
       return;}
@@ -415,7 +445,7 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if((b=t.closest("[data-amgc]"))){var C=amgLS("cfg",{}),c=amgCfg(),kk=b.dataset.amgc;C[kk]=c[kk]?0:1;amgLSet("cfg",C);amgPinta();return;}
     if((b=t.closest("[data-amgdq]"))){AMG.conf="del"+b.dataset.amgdq;amgRepinta();return;}
     if((b=t.closest("[data-amgdel]"))){var id=+b.dataset.amgdel;amgHaz(amgRpc("amg_borrar_post",{p_id:id}),"Publicación borrada").then(function(){var p=amgFindP(id);
-        AMG.posts=AMG.posts.filter(function(x){return x.id!==id;});AMG.pp=AMG.pp.filter(function(x){return x.id!==id;});AMG.conf="";if(p&&p.dia){var M=amgLS("pub",{});delete M[p.dia];amgLSet("pub",M);}
+        AMG.posts=AMG.posts.filter(function(x){return x.id!==id;});AMG.pp=AMG.pp.filter(function(x){return x.id!==id;});AMG.pc={};amgGuarda();AMG.conf="";if(p&&p.dia){var M=amgLS("pub",{});delete M[p.dia];amgLSet("pub",M);}
         if(AMG.lbp===id&&!$("lb").hidden)closeLB();AMG.lbp=null;amgPinta();},function(){});return;}
     if((b=t.closest("[data-amgsi]"))){amgHaz(amgRpc("amg_responder",{p_otro:b.dataset.amgsi,p_si:true}),"Ahora son amigos").then(amgCarga,function(){});return;}
     if((b=t.closest("[data-amgno]"))){amgHaz(amgRpc("amg_responder",{p_otro:b.dataset.amgno,p_si:false}),"").then(amgCarga,function(){});return;}
@@ -439,10 +469,11 @@ function amgPublicar(){var P=AMG.pub;if(!P||P.busy)return;var c=amgCfg(),o={p:P.
     if(a==="pmas"){var lp=AMG.pp[AMG.pp.length-1],al=AMG.ver||(AMG.yo&&AMG.yo.alias);if(!lp||!al)return;
       amgRpc("amg_de_usuario",{p_alias:al,p_antes:lp.t,p_n:18}).then(function(r){var L=(Array.isArray(r)?r:[]).map(amgSanP).filter(Boolean);AMG.pp=AMG.pp.concat(L);AMG.pfin=L.length<18;amgPinta();},function(e){AMG.err=amgErr(e);amgPinta();});return;}
     if(a==="salirq"){AMG.conf="salir";amgPinta();return;}
-    if(a==="salir"){amgHaz(amgRpc("amg_salir",{}),"Saliste de Amigos").then(function(){AMG.yo=null;AMG.posts=[];AMG.amigos=[];AMG.hist=[];AMG.pp=[];AMG.fi=null;AMG.conf="";if(typeof RT!=="undefined")RT.L=[];AMG.tab="muro";AMG.edit=false;amgLSet("yo",null);amgLSet("pub",null);amgPinta();},function(){});return;}});
+    if(a==="salir"){amgHaz(amgRpc("amg_salir",{}),"Saliste de Amigos").then(function(){AMG.carga++;AMG.yo=null;AMG.posts=[];AMG.amigos=[];AMG.hist=[];AMG.pp=[];AMG.fi=null;AMG.conf="";amgLSet("sin",1);amgOlvida();if(typeof RT!=="undefined")RT.L=[];AMG.tab="muro";AMG.edit=false;amgLSet("yo",null);amgLSet("pub",null);amgPinta();},function(){});return;}});
   document.addEventListener("change",function(e){var t=e.target;if(!t||!t.dataset||!t.dataset.amghf||!AMG.hn)return;var f=t.files&&t.files[0];if(!f)return;
     if(f.size>40*1048576){AMG.hn.err="Esa foto es demasiado grande";amgHPinta();return;}
     ftShrink(f).then(amgHUsa,function(){AMG.hn.err="No pude leer esa foto. Prueba con otra (JPG o PNG)";amgHPinta();});});
+  document.addEventListener("focusout",function(){if(AMG.pdt)setTimeout(function(){if(AMG.pdt)amgSuave();},400);});
   document.addEventListener("keydown",function(e){
     if(AMG.sv){if(e.key==="Escape"){amgSvCierra();e.preventDefault();}else if(e.key==="ArrowRight"){amgSvMueve(1);e.preventDefault();}else if(e.key==="ArrowLeft"){amgSvMueve(-1);e.preventDefault();}return;}
     if(e.key==="Enter"&&e.target&&e.target.id==="amgq"){e.preventDefault();amgSolicitar();}});

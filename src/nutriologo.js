@@ -82,10 +82,12 @@ function tsToken(){if(!NUBE.ts)return Promise.resolve("");
 function niaAlta(){return tsToken().then(function(t){
   return niaAuth("signup",t?{data:{},gotrue_meta_security:{captcha_token:t}}:{});}).then(function(x){if(x.st!==200)throw new Error("sesion");return niaGuarda(x.j);});}
 /* token de la sesión anónima: el guardado si sirve, si no se renueva, si no se crea otro usuario anónimo (con CAPTCHA) */
+/* varias llamadas a la vez comparten la misma renovación (o el mismo CAPTCHA): sin esto se crearían varios usuarios */
+var NIA_T=null;
 function niaToken(nuevo){var s=niaSes();
-  if(!nuevo&&s&&s.e-60000>Date.now())return Promise.resolve(s.a);
+  if(!nuevo&&s&&s.e-60000>Date.now())return Promise.resolve(s.a);if(NIA_T)return NIA_T;
   var p=!nuevo&&s&&s.r?niaAuth("token?grant_type=refresh_token",{refresh_token:s.r}).then(function(x){return x.st===200?niaGuarda(x.j):null;}):Promise.resolve(null);
-  return p.then(function(a){return a||niaAlta();});}
+  function ya(){NIA_T=null;}NIA_T=p.then(function(a){return a||niaAlta();});NIA_T.then(ya,ya);return NIA_T;}
 function niaPide(env,otra){
   return niaToken(otra).then(function(a){return niaPost(NUBE.url+"/functions/v1/nutriologo",{"authorization":"Bearer "+a,"apikey":NUBE.pub,"content-type":"application/json"},env,70000);})
     .then(function(x){if(x.st===401&&!otra)return niaPide(env,true);return x;});}

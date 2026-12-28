@@ -11,6 +11,7 @@ create table if not exists public.uso_ia (
 );
 -- RLS encendido y sin reglas: nadie la lee ni la escribe desde la app; solo la función del servidor (secret key).
 alter table public.uso_ia enable row level security;
+revoke all on table public.uso_ia from anon, authenticated;
 
 -- Limpieza (fase 3, 18 dic 2026). Si falla (p. ej. permisos en auth), no rompe la revisión: solo no limpia.
 create or replace function public.limpiar_viejos() returns void

@@ -6,7 +6,7 @@
       claves de GitHub y Gemini, sesión de IA) y la base de fotos "pv-fotos". No toca otras apps del mismo dominio.
    3) Recarga: la app arranca vacía, con la bienvenida.
    Si la nube falla (sin internet), no se borra nada y se ofrece borrar solo el equipo: el usuario anónimo se borra solo
-   en la nube a más tardar en 60 días (limpiar_viejos en supabase/sql/nutriologo.sql).
+   en la nube tras 30 días sin uso, o 180 si está en Amigos (limpiar_viejos en supabase/sql/nutriologo.sql, cada día).
    La copia en GitHub (gist) y otros equipos no se tocan: el texto lo dice. ===== */
 var BR={paso:0,busy:false,err:"",soloEq:false,sin:false};
 function brOn(){return PWA&&!!PF.BV;}
@@ -17,7 +17,8 @@ function brLocal(){
   /* avisos (src/avisos.js): quita la suscripción push de este celular y sus textos; en la nube ya se borraron con el usuario */
   var sw=typeof navigator!=="undefined"&&navigator.serviceWorker&&typeof avnSub==="function"?avnSub().then(function(x){return x&&x.unsubscribe();}).catch(function(){}).then(avnBorraTextos):Promise.resolve();
   var p=typeof FT!=="undefined"&&FT.dbP?FT.dbP.then(function(db){try{db.close();}catch(e){}},function(){}):Promise.resolve();
-  return Promise.all([p,sw]).then(function(){return new Promise(function(ok){
+  var am=typeof amgDbBorra==="function"?amgDbBorra():null;   /* fotos de Amigos guardadas aquí (amigos-foto.js) */
+  return Promise.all([p,sw,am]).then(function(){return new Promise(function(ok){
     try{if(typeof indexedDB==="undefined"){ok();return;}var r=indexedDB.deleteDatabase("pv-fotos");r.onsuccess=r.onerror=r.onblocked=function(){ok();};}catch(e){ok();}});});}
 /* token de la sesión anónima que ya existe; nunca crea un usuario nuevo solo para borrarlo */
 function brToken(){var s=niaSes();if(!s)return Promise.resolve("");
@@ -45,7 +46,7 @@ function brGo(){var t=$("brTx");if(!t||t.value.trim().toUpperCase()!=="BORRAR"){
   (BR.sin?ctSync().then(function(ok){if(!ok)throw new Error("subir");return ctParaBorrar(false);}):BR.soloEq?Promise.resolve():brNube()).then(function(){return brLocal().then(function(){location.reload();});},
     function(e){BR.busy=false;if(BR.sin){BR.err="No se pudo guardar tu último respaldo, así que no se borró nada. Revisa tu internet e intenta otra vez.";brPinta();return;}
       if(e&&e.message==="cuenta-fuera"){BR.err="Para borrar tu cuenta entra otra vez en «Tu cuenta», arriba: la contraseña cambió. No se borró nada.";brPinta();return;}
-      BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola en 60 días como máximo"+(ctGet()?", pero tu cuenta se queda 12 meses":"")+".";brPinta();});}
+      BR.soloEq=true;BR.err="No se pudo borrar en la nube (¿sin internet?). Intenta otra vez más tarde, o borra solo lo de este equipo: la nube se limpia sola tras 30 días sin uso, o 180 si usas Amigos"+(ctGet()?", pero tu cuenta se queda 12 meses":"")+".";brPinta();});}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes")||document;a.addEventListener("click",function(e){var b=e.target.closest("[data-br]");if(!b||BR.busy)return;
   var k=b.dataset.br;if(k==="1"||k==="eq"){BR.paso=1;BR.sin=k==="eq";BR.soloEq=false;BR.err="";brPinta();}else if(k==="no"){BR.paso=0;BR.err="";BR.soloEq=false;BR.sin=false;brPinta();}else if(k==="ok")brGo();});})();
 if(typeof module!=="undefined")module.exports={brClaves:brClaves};
