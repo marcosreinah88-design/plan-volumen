@@ -84,7 +84,7 @@ function rtHTML(){var hoy=iso(TODAY),I=RT.L.filter(function(r){return !r.ok;}),A
   if(!I.length&&!A.length)h+='<div class="card amgvac"><b>Reta a tus amigos a no faltar</b><p class="small muted">Cada quien va contra su propia meta de días, así que no importa quién levanta más. '+(am?'':'Primero agrega a un amigo en la pestaña Amigos.')+'</p></div>';
   h+=am?(A.length<3?'<button type="button" class="btn '+(A.length||I.length?'ghost':'pri')+'" data-rt="nuevo">Nuevo reto</button>':''):'<button type="button" class="btn pri" data-amgtab="amigos">Agregar amigos</button>';
   h+=rtPorque();
-  if(Z.length)h+='<h4 class="amgh">Terminados</h4>'+Z.map(rtCard).join("")+'<p class="small muted">Se borran 30 días después de terminar.</p>';
+  if(Z.length)h+='<h4 class="amgh">Terminados</h4>'+Z.slice(0,3).map(rtCard).join("")+(Z.length>3?more("rtfin","Ver retos anteriores",Z.slice(3).map(rtCard).join("")):'');
   return h;}
 /* ---------- nuevo reto ---------- */
 function rtNuevo(){RT.n={q:{},tipo:"eq",sem:4,ini:((TODAY.getDay()+6)%7)<2?0:1};RT.err="";lbFrom=document.activeElement;AMG.lbp=null;rtNPinta();$("lb").hidden=false;var x=$("lbbox").querySelector("[data-close]");if(x)x.focus();}

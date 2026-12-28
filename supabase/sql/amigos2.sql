@@ -192,6 +192,23 @@ begin
   delete from public.amg_perfil where usuario = u;
 end $$;
 
+-- Lo único que caduca: historias y sesiones de entrenar juntos, a las 24 horas. La corre el reloj cada hora (28 dic 2026).
+create or replace function public.amg_limpiar() returns void
+language plpgsql security definer set search_path = '' as $$
+begin
+  delete from public.amg_story where t < now() - interval '24 hours';
+  if to_regclass('public.amg_junto') is not null then
+    execute 'delete from public.amg_junto where t < now() - interval ''24 hours''';
+  end if;
+end $$;
+revoke all on function public.amg_limpiar() from public, anon, authenticated;
+do $$
+begin
+  if exists (select 1 from pg_extension where extname = 'pg_cron') then
+    execute $q$select cron.schedule('amigos-limpieza', '7 * * * *', 'select public.amg_limpiar()')$q$;
+  end if;
+end $$;
+
 revoke all on function public.amg_marcar(bigint, int) from public, anon, authenticated;
 revoke all on function public.amg_json(bigint) from public, anon, authenticated;
 revoke all on function public.amg_muro(timestamptz, int) from public, anon, authenticated;
