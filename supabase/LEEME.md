@@ -59,7 +59,7 @@ con "Apagar avisos", con "Borrar mis datos" o tras 30 días sin abrir la app.
 Gasto: el reloj solo llama a la función cuando toca algún aviso (plan gratis: 500 000 llamadas al mes).
 
 ## Cuentas con respaldo (24 dic 2026)
-**Están apagadas** hasta que se corra este SQL. Orden para prenderlas: 1) correr el SQL, 2) en `src/legal.js` poner `CTA_ON=true`,
+**Prendidas el 27 dic 2026 con Google** (SQL ya corrido). Orden para prenderlas: 1) correr el SQL, 2) en `src/legal.js` poner `CTA_ON=true`,
 `LEGAL_V` nueva y `LEGAL_F` con la fecha, 3) `python3 build.py` y PR.
 Una sola vez: SQL Editor → correr `sql/cuentas.sql`. Con eso ya sirven Face ID o huella y usuario + contraseña. No hay función nueva.
 Qué guarda la nube: usuario (inventado o al azar), respaldo cifrado en el equipo (AES-256), sus llaves, huellas para comprobar cada forma
@@ -74,6 +74,8 @@ OneDrive de cada persona, y no nos llega su correo, su nombre ni su foto. No hay
    y luego **Publish app**. Data Access: agregar solo `https://www.googleapis.com/auth/drive.appdata` (Google lo clasifica como no sensible).
 3. Clients → Create client → Web application. Authorized redirect URIs: `https://marcosreinah88-design.github.io/plan-volumen/` (igual, con la
    diagonal final). El Client **secret** no se usa: no copiarlo a ningún lado.
+   Para poder publicar, Branding pide los enlaces: página principal `https://marcosreinah88-design.github.io/plan-volumen/`, privacidad
+   `…/plan-volumen/aviso.html` y términos `…/plan-volumen/terminos.html` (los arma `build.py`). Sin logo: con logo pide revisión.
 4. El Client ID (termina en `.apps.googleusercontent.com`; es público) va en `CTA_ID.google` de `src/legal.js`, con `LEGAL_V` y `LEGAL_F`
    nuevas, build y PR.
 

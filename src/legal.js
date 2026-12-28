@@ -25,19 +25,21 @@
    - 2026-12-24b (Marcos: "de los términos revísalos tú"): revisión contra la LFPDPPP, su Reglamento, la LFPC (art. 90) y el contrato de datos
      de Supabase: quién atiende, solicitud gratis y qué lleva, prórroga, 15 días para acudir a la Secretaría, qué proveedor es encargado y cuál no.
    - 2026-12-24c (pedido de Marcos): Retos con amigos (retos.js, supabase/sql/retos.sql).
-   - 2026-12-24d (pedido de Marcos): las traducciones pueden tener errores; vale el español y se limita la responsabilidad (términos, punto 8). ===== */
+   - 2026-12-24d (pedido de Marcos): las traducciones pueden tener errores; vale el español y se limita la responsabilidad (términos, punto 8).
+   - 2026-12-27a (pedido de Marcos): se prenden las cuentas con respaldo, con Google. El aviso y los términos también quedan en páginas
+     sueltas (aviso.html y terminos.html, src/legal-paginas.js). ===== */
 /* CTA_ON: cuenta con respaldo (cuenta.js). En false no se ve en ninguna pantalla y el aviso y los términos no la mencionan.
    PARA PRENDERLA, en este orden: 1) correr supabase/sql/cuentas.sql; 2) aquí poner CTA_ON=true, LEGAL_V nueva (se vuelve a pedir
    aceptar) y LEGAL_F con la fecha; 3) python3 build.py y PR. tests/cuenta.test.js revisa que no se prenda sin subir LEGAL_V. */
-var CTA_ON=false,LEGAL_F="24 de diciembre de 2026";
+var CTA_ON=true,LEGAL_F="27 de diciembre de 2026";
 function ctT(si,no){return CTA_ON?si:(no||"");}
 /* CTA_ID: entrar con Google y Microsoft (pedido por Marcos el 24 dic 2026; Apple no, porque cobra). Aquí va el Client ID de cada uno (es
    público; pasos en supabase/LEEME.md). Vacío = no sale ni en la app ni en los textos. Poner o quitar uno también pide LEGAL_V y LEGAL_F
    nuevas. OJO: no cambiarlo ni borrar ese proyecto después de prenderlo, o quien entra así pierde esa forma de entrar.
    En los textos, XN = "Google o Microsoft" y XD = "Google Drive o tu OneDrive", según lo que esté prendido. */
-var CTA_ID={google:"",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
+var CTA_ID={google:"364292045493-vkvrl0268a2i8o1ioph8ghnvd20s0pol.apps.googleusercontent.com",azure:""},CTA_EXT=["google","azure"].filter(function(x){return CTA_ID[x];});
 function ctX(si,no){return CTA_ON&&CTA_EXT.length?si.replace(/XN/g,CTA_EXT.map(function(x){return x==="azure"?"Microsoft":"Google";}).join(" o ")).replace(/XD/g,CTA_EXT.map(function(x){return x==="azure"?"OneDrive":"Google Drive";}).join(" o tu ")):(no||"");}
-var LEGAL_V="2026-12-24d",LGK="pvmui:lg";
+var LEGAL_V="2026-12-27a",LGK="pvmui:lg";
 var LEGAL_RESP="Marcos David Reinah Guzmán",LEGAL_DOM="Acceso a Periférico núm. 23, edificio 1224, San Andrés Cholula, Puebla, México",LEGAL_MAIL="campamentohippie@gmail.com";
 function lgMail(){return '<a href="mailto:'+LEGAL_MAIL+'">'+LEGAL_MAIL+'</a>';}
 var LEGAL_CORTO=function(){return '<p class="small">'+LEGAL_RESP+', con domicilio para notificaciones en '+LEGAL_DOM+', es responsable de tus datos en Plan de Volumen. '+
@@ -154,4 +156,4 @@ function lgAjHTML(){if(!(typeof PF!=="undefined"&&PF.BV))return "";var o=lgGet()
     ' Dudas o derechos ARCO: '+lgMail()+'.</p><div class="gbtns"><button type="button" class="btn ghost sm" data-lg="p">Aviso de privacidad</button><button type="button" class="btn ghost sm" data-lg="t">Términos de uso</button></div>');}
 if(typeof document!=="undefined")(function(){var a=$("v-ajustes");if(a)a.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g)lgAbre(g.dataset.lg);});
   var b=$("bv");if(b)b.addEventListener("click",function(e){var g=e.target.closest("[data-lg]");if(g){e.preventDefault();e.stopPropagation();lgAbre(g.dataset.lg);}},true);})();
-if(typeof module!=="undefined")module.exports={LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};
+if(typeof module!=="undefined")module.exports={LEGAL_AVISO:LEGAL_AVISO,LEGAL_TERM:LEGAL_TERM,LEGAL_V:LEGAL_V,CTA_ON:CTA_ON,CTA_EXT:CTA_EXT};
