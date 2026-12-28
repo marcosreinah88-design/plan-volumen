@@ -21,7 +21,7 @@ begin
   delete from public.uso_ia where dia < d - 30;
   begin
     -- no se borra quien tiene avisos activos (supabase/sql/avisos.sql: su suscripción se quita sola tras 30 días sin abrir
-    -- la app) ni quien está en Amigos (supabase/sql/amigos.sql) y la abrió en los últimos 180 días: perdería a sus amigos.
+    -- la app) ni quien está en Amigos (supabase/sql/amigos.sql) y la abrió en los últimos 12 meses, igual que la cuenta: perdería a sus amigos.
     q := 'delete from auth.users au
        where au.is_anonymous
          and greatest(au.created_at, coalesce(au.last_sign_in_at, au.created_at), coalesce(au.updated_at, au.created_at)) < now() - interval ''30 days''
@@ -30,7 +30,7 @@ begin
       q := q || ' and not exists (select 1 from public.avisos_sub s where s.usuario = au.id)';
     end if;
     if to_regclass('public.amg_perfil') is not null then
-      q := q || ' and not exists (select 1 from public.amg_perfil g where g.usuario = au.id and g.visto > now() - interval ''180 days'')';
+      q := q || ' and not exists (select 1 from public.amg_perfil g where g.usuario = au.id and g.visto > now() - interval ''12 months'')';
     end if;
     execute q;
   exception when others then

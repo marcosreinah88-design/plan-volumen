@@ -42,11 +42,12 @@ Supabase no guarda versiones: la del repo es la buena.
 Una sola vez: SQL Editor → correr otra vez `sql/nutriologo.sql` (la limpieza ya respeta a quien está en Amigos) y luego
 `sql/amigos.sql`. No hay función nueva que desplegar: la app llama las funciones SQL `amg_*` con su sesión anónima.
 Qué guarda la nube: perfil (nombre, @usuario, color), amistades, publicaciones que la persona decide hacer (entreno y foto si la
-incluye) y reacciones. Fotos 30 días, publicaciones 90.
+incluye) y reacciones. No caducan: solo las historias (24 horas).
 
 19 dic 2026: correr `sql/amigos2.sql` una vez (después de `amigos.sql`). Agrega el me gusta (las reacciones viejas se recorren +1),
 historias de 24 h con quién las vio, y ver el perfil de un amigo. Si se corre otra vez no cambia nada. Se borra con "Salir de Amigos" o con "Borrar mis datos".
-Espacio: plan gratis (500 MB de base). Una foto pesa ≤ 300 KB y se borra a los 30 días.
+Espacio: plan gratis (500 MB de base). Una foto pesa ≤ 300 KB y no caduca: con el tope de 100 MB caben al menos 340 entre todos. Lleno, se publica sin foto.
+28 dic 2026: para que solo caduquen las historias hay que volver a correr `nutriologo.sql`, `amigos.sql`, `amigos2.sql` y `retos.sql`, en ese orden.
 
 ## Avisos al celular para todos (18 dic 2026)
 Una sola vez, en este orden:

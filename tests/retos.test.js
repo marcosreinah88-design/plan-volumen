@@ -1,6 +1,6 @@
 /* Pruebas de Retos con amigos (src/retos.js): lo que llega de la nube se limpia, los lugares y las fechas. Correr: node tests/retos.test.js
    La nube (supabase/sql/retos.sql) se probó aparte en un Postgres local: solo amigos aceptados, quien está invitado no ve el
-   avance, tope de 3, quitar amigo, salir y borrado a los 30 días. */
+   avance, tope de 3, quitar amigo, y salir. */
 var T=require("../src/retos.js"),n=0,f=[];function ok(c,m){n++;if(!c)f.push(m);}
 function g(nombre,av,o){return Object.assign({alias:nombre.toLowerCase(),nombre:nombre,color:1,yo:false,ok:true,av:av},o||{});}
 var base={id:4,tipo:"co",sem:4,ini:"2026-12-21",ok:true,de:"Ana<b>",gente:[g("Yo",[[2,4]],{yo:true,peso:80}),g("Ana<script>",[[9,4],[1,2],"x",[1.5,3],[3,2]])]};

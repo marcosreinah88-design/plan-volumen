@@ -90,6 +90,15 @@ try{
     alter table public.amg_post enable trigger lim_post; alter table public.cta_cuenta enable trigger lim_cuenta; update public.amg_perfil set subio=null; update public.cta_cuenta set subio=null;`);
   ok(como(beto,`select public.amg_publicar(current_date,'{}',${F})`).e==='espacio','fotos sin tope entre todos');ok(como(beto,`select public.amg_publicar(current_date,'{}',null)`).ok,'lleno: sin foto sí se publica');
   ok(como(ana,`select public.cta_subir(2,${resp(400)})`).e==='espacio','respaldos sin tope entre todos');ok(/"ok"/.test(como(ana,`select public.cta_subir(2,${resp(250)})`).o),'lleno: quien no crece sí sube');
+  // solo caducan las historias y las sesiones juntos (Marcos, 28 dic 2026)
+  debe(`set session_replication_role=replica; insert into public.amg_post(usuario,dia,datos,foto) values('${beto}','2020-01-01','{}','\\xffd8ff00'); update public.amg_post set t=now()-interval '2 years' where usuario='${beto}' and dia='2020-01-01';
+    insert into public.amg_story(usuario,foto,texto,t) values('${beto}','\\xffd8ff00','vieja',now()-interval '25 hours'),('${beto}','\\xffd8ff00','nueva',now()-interval '23 hours'); update public.amg_junto set t=now()-interval '25 hours';`);
+  debe(`update public.amg_perfil set subio=null`);ok(como(beto,`select public.amg_publicar(current_date,'{}',null)`).ok,'publicar con cosas viejas');debe(`select public.amg_limpiar()`);
+  ok(debe(`select count(foto) from public.amg_post where usuario='${beto}' and dia='2020-01-01'`)==='1','caducó una publicación o su foto');
+  ok(debe(`select string_agg(texto,',') from public.amg_story where usuario='${beto}'`)==='nueva'&&debe(`select count(*) from public.amg_junto`)==='0','no caducó la historia o la sesión juntos');
+  const rv=debe(`insert into public.amg_reto(tipo,sem,ini,de) values('eq',2,'${lun}'::date-700,'${beto}') returning id`);debe(`insert into public.amg_reto_p(reto,usuario,ok) values(${rv},'${beto}',true)`);ok(como(beto,`select public.amg_r_mios()`).o.includes('"id": '+rv+','),'caducó un reto terminado');
+  debe(`update auth.users set created_at=now()-interval '3 years',updated_at=null; update public.amg_perfil set visto=now()-case when alias='beto' then interval '11 months' else interval '13 months' end where alias in('beto','malo'); select public.limpiar_viejos()`);
+  ok(debe(`select string_agg(alias,',') from public.amg_perfil where alias in('beto','malo')`)==='beto','el perfil sin uso se borra a los 12 meses, no antes');
   // 6. borrar a la persona borra lo suyo
   debe(`delete from auth.users where id='${ana}'`);ok(debe(`select (select count(*) from public.amg_perfil where alias='ana')+(select count(*) from public.amg_post where usuario='${ana}')`)==='0','quedan datos al borrar a la persona');
 }catch(e){mal.push('no terminó: '+e.message);}
