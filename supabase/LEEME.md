@@ -11,6 +11,7 @@ revisiones usó. Amigos, avisos y cuentas guardan lo que dice su sección de aba
 | `sql/amigos.sql` | SQL Editor → correr DESPUÉS de `nutriologo.sql` (Amigos: perfiles, amistades, publicaciones, fotos, reacciones) |
 | `sql/amigos2.sql` | SQL Editor → correr DESPUÉS de `amigos.sql` (19 dic: historias de 24 h, me gusta, perfiles de amigos). Se puede correr más de una vez |
 | `sql/amigos3.sql` | SQL Editor → correr DESPUÉS de `amigos2.sql` y luego otra vez `cuentas.sql` (28 dic: foto de perfil). Se puede correr más de una vez, antes o después de publicar la app. Sin este paso la foto no se ofrece |
+| `sql/amigos4.sql` | SQL Editor → correr DESPUÉS de `amigos.sql`, `amigos2.sql`, `juntos.sql` y `retos.sql`, y luego otra vez `cuentas.sql` (1 ene 2027: bloquear y reportar). Se puede correr más de una vez. Sin este paso no se ofrece en la app |
 | `sql/juntos.sql` | SQL Editor → correr DESPUÉS de `amigos2.sql` (19 dic: Entrenar juntos, dos amigos con la misma rutina en vivo). Se puede correr más de una vez |
 | `sql/retos.sql` | SQL Editor → correr DESPUÉS de `juntos.sql` (24 dic: Retos con amigos). Se puede correr más de una vez, antes o después de `cuentas.sql`. Sin este paso la pestaña Retos no sale |
 | `sql/cuentas.sql` | SQL Editor → correr DESPUÉS de `juntos.sql` (24 dic: cuentas con respaldo cifrado). Se puede correr más de una vez. Correrlo ANTES de prender la cuenta (`CTA_ON` en `src/legal.js`) |
@@ -48,6 +49,16 @@ incluye) y reacciones. No caducan: solo las historias (24 horas).
 historias de 24 h con quién las vio, y ver el perfil de un amigo. Si se corre otra vez no cambia nada. Se borra con "Salir de Amigos" o con "Borrar mis datos".
 Espacio: plan gratis (500 MB de base). Una foto pesa ≤ 300 KB y no caduca: con el tope de 100 MB caben al menos 340 entre todos. Lleno, se publica sin foto.
 28 dic 2026: para que solo caduquen las historias hay que volver a correr `nutriologo.sql`, `amigos.sql`, `amigos2.sql` y `retos.sql`, en ese orden.
+
+### Reportes de Amigos (1 ene 2027)
+Revisarlos una vez al día si hay gente nueva, y mínimo una vez por semana. No llega aviso: hay que entrar. SQL Editor:
+```sql
+-- pendientes. motivo: 0 acoso · 1 desnudos · 2 violencia u odio · 3 se hace pasar por alguien · 4 otra cosa
+select id, t, alias, tipo, ref, motivo, copia from public.amg_reporte where not atendido order by t;
+```
+Si no cumple los términos, se borra lo reportado (cambiar el número por el de `ref`): una publicación con
+`delete from public.amg_post where id = 123;`, una historia con `delete from public.amg_story where id = 123;`. Después se marca como
+visto (número de `id`): `update public.amg_reporte set atendido = true where id = 1;`. Borrar no se puede deshacer.
 
 ## Avisos al celular para todos (18 dic 2026)
 Una sola vez, en este orden:

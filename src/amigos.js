@@ -17,6 +17,7 @@
      si la incluye y sus historias. NUNCA peso corporal, medidas, Tanita, comida, horario ni salud: amgDatos() no los lee.
    - Este equipo guarda: pvmamg:yo, pvmamg:cfg, pvmamg:pub, pvmamg:no y pvmamg:rut (rutinas copiadas). No se sincronizan.
    - Copia de lo último que se vio (para abrir al momento) y foto de perfil: amigos-foto.js.
+   - Bloquear y reportar: amigos-seguro.js + amigos4.sql.
    - Lo que llega de la nube se limpia con amgSanD/amgSanP/amgSanA/amgSanH y se pinta con esc(). Sin comentarios ni chat. ===== */
 var AMG={xo:{},yo:null,ok:false,tab:"muro",posts:[],fin:false,amigos:[],busy:"",err:"",msg:"",foto:{},conf:"",col:null,pub:null,carga:0,t0:0,
   ver:null,fi:null,pp:[],pfin:true,edit:false,hist:[],hf:{},sv:null,abre:{},lbp:null,hn:null,tap:{},pc:{},fk:{},leida:false,pdt:false};
@@ -27,7 +28,8 @@ var AMG_E={sesion:"No se pudo abrir la sesión. Intenta más tarde.",captcha:"No
   nombre:"Escribe un nombre de hasta 30 letras, sin comillas ni < >.",perfil:"Primero entra a Amigos.",dia:"Solo puedes publicar entrenos de la última semana.",
   datos:"El entreno es muy largo para publicarlo.",foto:"La foto no se pudo subir. Prueba con otra.",post:"Eso ya no está.",texto:"El texto va sin < > y hasta 80 letras.",
   muchos:"Vas muy rápido. Espera unos segundos e intenta otra vez.",espacio:"Ya no caben más fotos por ahora. Publica sin foto o intenta otro día.",
-  limite:"Ya subiste 10 historias hoy. Espera a que se borren las de ayer.",red:"Sin conexión con el servidor. Intenta más tarde."};
+  limite:"Ya subiste 10 historias hoy. Espera a que se borren las de ayer.",
+  bloqueaste:"Bloqueaste a esa persona. Desbloquéala abajo para mandarle solicitud.",noexiste:"Ese usuario no existe. Revisa cómo se escribe.",insiste:"Ya lo hiciste varias veces. Espera unos días e intenta otra vez.",red:"Sin conexión con el servidor. Intenta más tarde."};
 function amgOn(){return !!(typeof PWA!=="undefined"&&PWA&&typeof NUBE!=="undefined"&&NUBE.url&&NUBE.pub&&typeof niaToken==="function");}
 function amgLS(k,d){try{var v=JSON.parse(localStorage.getItem("pvmamg:"+k)||"null");return v==null?d:v;}catch(e){return d;}}
 function amgLSet(k,v){try{if(v==null)localStorage.removeItem("pvmamg:"+k);else localStorage.setItem("pvmamg:"+k,JSON.stringify(v));}catch(e){}}
@@ -162,7 +164,7 @@ function amgExHTML(e,key){var S=e.s,bi=-1,mx=-1;S.forEach(function(s,i){var v=s[
 function amgPostHTML(p,prev){var D=p.d,h='<article class="amgp" aria-label="Entreno de '+esc(p.nombre)+'">';
   h+='<header class="amgph">'+(prev?amgAv(p.nombre,p.color,'',p.alias):'<button type="button" class="amgu" data-amgu="'+esc(p.alias)+'" aria-label="Ver el perfil de '+esc(p.nombre)+'">'+amgAv(p.nombre,p.color,'',p.alias)+'</button>')+
     '<div class="amgpw">'+(prev?'<b translate="no">'+esc(p.nombre)+'</b>':'<button type="button" class="amgu amgun" data-amgu="'+esc(p.alias)+'" translate="no">'+esc(p.nombre)+'</button>')+'<small>'+(p.alias?'@'+esc(p.alias)+' · ':'')+esc(prev?"Vista previa":amgCuando(p.t,p.dia))+(D.con?' · entrenó con @'+esc(D.con):'')+'</small></div>'+
-    (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):'')+'</header>';
+    (p.mio&&!prev?(AMG.conf==="del"+p.id?'<button type="button" class="btn ghost sm amgwarn" data-amgdel="'+p.id+'">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgdq="'+p.id+'" aria-label="Borrar publicación">Borrar</button>'):prev||p.mio?'':segBt("post",p.id,p.alias,p.nombre))+'</header>';
   if(p.foto){var u=AMG.foto[p.id];h+='<div class="amgft" data-amgdbl="'+p.id+'">'+(u&&u.indexOf("data:")===0?'<img src="'+u+'" alt="Foto del entreno de '+esc(p.nombre)+'">':'<span class="small muted">'+(u==="x"?'No se pudo cargar la foto':'Cargando foto…')+'</span>')+'<i class="amgbur" aria-hidden="true">'+ic("heart")+'</i></div>';}
   else if(prev&&prev.foto)h+='<div class="amgft amgft0"><span class="small muted">Aquí va tu foto del día</span></div>';
   if(!prev){h+='<div class="amgact" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgr="'+p.id+':0" aria-pressed="'+(p.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
@@ -220,11 +222,11 @@ function amgAmigosHTML(){var y=AMG.yo,A=AMG.amigos,rec=A.filter(function(a){retu
     '<button type="button" class="btn pri" data-amg="sol"'+(AMG.busy==="sol"?' disabled':'')+'>Enviar solicitud</button>'+
     (AMG.msg?'<p class="small amgmsg" role="status">'+esc(AMG.msg)+'</p>':'')+
     '<p class="small muted">Tu usuario es <b>@'+esc(y.alias)+'</b>. <button type="button" class="lnk" data-amg="compartir">Pásaselo a tus amigos</button></p></div>';
-  if(rec.length)h+='<h4 class="amgh">Solicitudes ('+rec.length+')</h4><ul class="card amgl">'+rec.map(function(a){return fila(a,'<button type="button" class="btn pri sm" data-amgsi="'+a.id+'">Aceptar</button><button type="button" class="btn ghost sm" data-amgno="'+a.id+'">No</button>');}).join("")+'</ul>';
+  if(rec.length)h+='<h4 class="amgh">Solicitudes ('+rec.length+')</h4><ul class="card amgl">'+rec.map(function(a){return fila(a,'<button type="button" class="btn pri sm" data-amgsi="'+a.id+'">Aceptar</button><button type="button" class="btn ghost sm" data-amgno="'+a.id+'">No</button>'+segBloqBt(a.alias));}).join("")+'</ul>';
   h+='<h4 class="amgh">Amigos ('+ok.length+')</h4>'+(ok.length?'<ul class="card amgl">'+ok.map(function(a){var c=AMG.conf==="q"+a.id;
     return fila(a,c?'<button type="button" class="btn ghost sm amgwarn" data-amgq="'+a.id+'">Sí, quitar</button>':'<button type="button" class="btn ghost sm" data-amgqq="'+a.id+'">Quitar</button>',true);}).join("")+'</ul><p class="small muted">Si quitas a alguien, deja de ver tus entrenos y tus historias, y tú los suyos. '+(amgRt()?'También sales de los retos que comparten. ':'')+'No le llega aviso.</p>':'<p class="small muted">Todavía no tienes amigos aquí.</p>');
   if(env.length)h+='<h4 class="amgh">Enviadas</h4><ul class="card amgl">'+env.map(function(a){return fila(a,'<button type="button" class="btn ghost sm" data-amgq="'+a.id+'">Cancelar</button>');}).join("")+'</ul>';
-  return h;}
+  return h+segListaHTML();}
 function amgAjHTML(){var c=amgCfg();
   function sw(k,t,s,on){return '<button type="button" class="avcat" data-amgc="'+k+'" aria-pressed="'+on+'"><span class="sw" aria-hidden="true"><i></i></span><span><b>'+t+'</b><small>'+s+'</small></span></button>';}
   return '<div class="card amgedit"><h4 class="amgh">Editar perfil</h4>'+amgPerfForm(AMG.yo)+'<button type="button" class="btn ghost" data-amg="alta">Guardar perfil</button></div>'+
@@ -239,6 +241,7 @@ function amgPerfilHTML(){if(!AMG.fi&&!AMG.ver)amgPerfYa(AMG.yo.alias);var F=AMG.
     '<div class="amgpfn"><span><b>'+(F.posts==null?'–':F.posts)+'</b> publicaciones</span><span><b>'+(F.amigos==null?'–':F.amigos)+'</b> amigos</span></div></div></div>';
   if(F.yo)h+='<div class="gbtns">'+(AV.on&&!avUrl(F.alias)?'<button type="button" class="btn pri sm" data-av="abrir">Agregar foto de perfil</button>':'')+'<button type="button" class="btn ghost sm" data-amg="editar" aria-pressed="'+AMG.edit+'">'+(AMG.edit?'Listo':'Editar perfil')+'</button><button type="button" class="btn ghost sm" data-amg="compartir">Compartir mi usuario</button><button type="button" class="btn ghost sm" data-amg="hnueva">Subir historia</button></div>';
   if(F.yo&&AMG.edit)h+=amgAjHTML();
+  h+=segPerfilHTML(F);
   if(!AMG.pp.length&&AMG.busy==="perfil")h+='<p class="small muted">Cargando…</p>';
   else if(!AMG.pp.length)h+='<div class="card amgvac"><b>'+(F.yo?'Todavía no publicas nada':'Todavía no publica nada')+'</b><p class="small muted">'+(F.yo?'Al terminar un entreno toca «Publicar» y sale aquí.':'Cuando publique un entreno, sale aquí.')+'</p></div>';
   else h+='<div class="amggrid">'+AMG.pp.map(function(p){var u=AMG.foto[p.id];return '<button type="button" class="amgti" data-amgpost="'+p.id+'" aria-label="'+esc(p.d.t)+', '+esc(amgCuando(p.t,p.dia))+'">'+
@@ -275,7 +278,7 @@ function renderAmigos(){amgLeeCache();
 function amgCarga(){var n=++AMG.carga,s0=amgSig(),hay=!!amgYoLocal();AMG.err="";AMG.t0=Date.now();
   function resto(){
     if(typeof rtCarga==="function"){var on=RT.on;rtCarga().then(function(){if(n!==AMG.carga||!AMG.yo)return;amgGuarda();if(RT.on!==on)amgSuave();});}
-    avCarga();
+    avCarga();segCarga().then(function(c){if(c&&n===AMG.carga&&AMG.yo)amgSuave();});
     return Promise.all([amgRpc("amg_muro",{p_antes:null,p_n:10}),amgRpc("amg_lista",{}),amgRpc("amg_h_lista",{}).catch(function(){return null;})]);}
   var yo=amgRpc("amg_yo",{}),r0=hay?resto():null;if(r0)r0.catch(function(){});
   return yo.then(function(y){if(n!==AMG.carga)return;
@@ -353,7 +356,7 @@ function amgSvPinta(){var S=AMG.sv,d=amgSvEl();if(!S)return;var G=AMG.hist[S.g],
       '<button type="button" class="btn ghost sm" data-amgsv="vistas">'+ic("eye")+(it.vistas!=null?it.vistas+' ':'')+'vistas</button>'+
       (AMG.conf==="hdel"+it.id?'<button type="button" class="btn ghost sm amgwarn" data-amgsv="borrar">Sí, borrar</button>':'<button type="button" class="btn ghost sm" data-amgsv="borrarq">Borrar</button>')+'</div>';}
   else h+='<div class="amgsvf" role="group" aria-label="Me gusta y reacciones"><button type="button" class="amghe" data-amgsr="0" aria-pressed="'+(it.yo===0)+'" aria-label="Me gusta">'+ic("heart")+'</button>'+
-    [1,2,3].map(function(i){return '<button type="button" class="amgrx" data-amgsr="'+i+'" aria-pressed="'+(it.yo===i)+'">'+AMG_R[i]+'</button>';}).join("")+'</div>';
+    [1,2,3].map(function(i){return '<button type="button" class="amgrx" data-amgsr="'+i+'" aria-pressed="'+(it.yo===i)+'">'+AMG_R[i]+'</button>';}).join("")+segBt("historia",it.id,G.alias,G.nombre)+'</div>';
   d.innerHTML=h;var x=d.querySelector("[data-amgsv=x]");if(x&&document.activeElement===document.body)x.focus();
   if(!u){amgHFoto(it.id).then(function(){it.visto=true;if(AMG.sv===S&&AMG.hist[S.g]&&AMG.hist[S.g].items[S.i]===it)amgSvPinta();});return;}
   it.visto=true;

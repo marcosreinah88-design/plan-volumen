@@ -27,7 +27,7 @@ try{
     create function cron.schedule(a text,b text,c text) returns bigint language sql as $$select 1::bigint$$;
     grant usage on schema public,auth to anon,authenticated,service_role; alter default privileges in schema public grant all on tables to anon,authenticated,service_role;
     alter default privileges in schema public grant all on functions to anon,authenticated,service_role; alter default privileges in schema public grant all on sequences to anon,authenticated,service_role;`);
-  const O=['nutriologo','avisos','amigos','amigos2','amigos3','juntos','retos','cuentas','limites'],S=f=>fs.readFileSync(path.join(R,'supabase/sql',f+'.sql'),'utf8').replace(/^create extension.*$/gm,'');
+  const O=['nutriologo','avisos','amigos','amigos2','amigos3','juntos','retos','amigos4','cuentas','limites'],S=f=>fs.readFileSync(path.join(R,'supabase/sql',f+'.sql'),'utf8').replace(/^create extension.*$/gm,'');
   ok(fs.readdirSync(path.join(R,'supabase/sql')).every(f=>O.includes(f.replace('.sql',''))),'hay un .sql nuevo: agrégalo a la lista O de esta prueba');
   O.forEach(f=>debe(S(f)));O.forEach(f=>debe(S(f)));   // dos veces: correrlo otra vez no rompe nada
   debe(`insert into auth.users(id) select ('00000000-0000-4000-8000-00000000000'||i)::uuid from generate_series(1,9) i`);
@@ -68,6 +68,23 @@ try{
   // al quitar a un amigo se cierra todo
   como(ana,`select public.amg_quitar('${beto}')`);ok(!/SECRETO/.test(como(beto,`select public.amg_muro(null,10)`).o)&&como(beto,`select public.amg_fp_lista('{}')`).o==='[]','quien ya no es amigo ve el muro o la foto');
   ok(/"fin"/.test(como(beto,`select public.amg_j_estado(${j},null)`).o),'quien ya no es amigo sigue en el entreno');
+
+  // 3b. bloquear, reportar y frenar a quien insiste (amigos4.sql, 31 dic 2026)
+  const p4=(u,a)=>como(u,`select public.amg_guardar_perfil('${a}','${a}',1)`),sol=(u,a)=>como(u,`select public.amg_solicitar('${a}')`);p4(U(4),'dani');p4(U(5),'eva');p4(U(6),'fer');
+  let rep=0;for(let i=0;i<5;i++){if(sol(U(4),'eva').ok)rep++;como(U(5),`select public.amg_responder('${U(4)}',false)`);}ok(rep===3,'rechazado, puede insistir sin freno: '+rep+' de 5');
+  sol(U(6),'eva');sol(U(5),'fer');const pe=como(U(5),`select public.amg_publicar(current_date,'{"t":"DEEVA"}',null)`).o.split('\n').pop();
+  ok(como(U(6),`select public.amg_reportar('post',${pe},null,0)`).ok&&como(U(6),`select public.amg_reportar('post',${pe},null,1)`).ok&&debe(`select count(*)||max(copia) from public.amg_reporte`)==='1{"t": "DEEVA"}','reportar guarda una sola vez');
+  ok(!como(U(4),`select public.amg_reportar('post',${pe},null,0)`).ok,'reportar algo que no puede ver (sirve para adivinar)');
+  ok(como(U(4),`select public.amg_reportar('perfil',0,'eva',3)`).ok&&!como(U(5),`select public.amg_reportar('perfil',0,'eva',3)`).ok,'reportar un perfil, no el propio');
+  debe(`insert into public.amg_reporte(de,contra,alias,tipo,ref,motivo) select '${U(4)}','${U(5)}','eva','post',i,0 from generate_series(1000,1008) i`);ok(como(U(4),`select public.amg_reportar('perfil',0,'fer',0)`).e==='insiste','reportar sin tope');
+  const rf=(/"id": (\d+)/.exec(como(U(5),`select public.amg_r_crear('eq',2,'${lun}',array['${U(6)}'::uuid])`).o)||[])[1];ok(+rf>0,'reto de eva');
+  ok(/"fer"/.test(como(U(5),`select public.amg_b_poner('fer',true)`).o)&&como(U(6),`select public.amg_b_lista()`).o==='[]','bloquear; a la otra persona no se le dice');
+  ok(!/DEEVA/.test(como(U(6),`select public.amg_muro(null,10)`).o)&&debe(`select count(*) from public.amg_reto_p where reto=${rf} and usuario='${U(5)}'`)==='0','a quien bloqueas sigue viendo lo tuyo');
+  ok(sol(U(6),'eva').e==='noexiste'&&sol(U(5),'fer').e==='bloqueaste','bloqueado, todavía puede mandar solicitud');
+  // cambiar de equipo no se salta el bloqueo, ni de un lado ni del otro
+  const muda=(de,a,n,c)=>{como(de,`select public.cta_crear('${n}',${L(c)},'v')`);como(a,`select public.cta_entrar('${n}','${h(c)}','c')`);return /"ok"/.test(como(a,`select public.cta_traer_amigos()`).o);};
+  ok(muda(U(6),U(7),'cuenta.fer','F')&&sol(U(7),'eva').e==='noexiste','el bloqueado cambió de equipo y ya puede');ok(muda(U(5),U(8),'cuenta.eva','E')&&/"fer"/.test(como(U(8),`select public.amg_b_lista()`).o)&&sol(U(7),'eva').e==='noexiste','quien bloqueó cambió de equipo y perdió su bloqueo');
+  ok(como(U(8),`select public.amg_b_poner('fer',false)`).o==='[]'&&sol(U(7),'eva').ok,'desbloquear');
 
   // 4. cuentas
   ok(/"ok"/.test(como(ana,`select public.cta_crear('ana.cuenta',${L('A')},'v')`).o),'crear cuenta');

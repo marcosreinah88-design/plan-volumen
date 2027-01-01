@@ -1743,6 +1743,9 @@ html.gpson{overflow:hidden}
 .amgsvl ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.amgsvl li{display:flex;align-items:center;gap:10px}.amgsvl li span{flex:1}.amgsvl .amgav{width:30px;height:30px;font-size:.7rem}
 @media (prefers-reduced-motion: reduce){.amgsvb i.cur b{animation:none;width:100%}.amgbur.on{animation:none;opacity:0}.amghe svg{transition:none}}
 
+.amgmo{display:grid;gap:8px}.amgmo p{margin:0}.amgmo .btn{justify-content:flex-start;text-align:left}.amgmo .btn[aria-pressed="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.amgfi .amgfb{flex-wrap:wrap;justify-content:flex-end}
+
 /* ===== Comida visual (19 dic 2026, pedido por Marcos: menos texto, más de un vistazo). Ver src/comida.js y renderComida ===== */
 #cmbody{gap:14px}
 .menus .cmwk{justify-items:center;text-align:center;padding:9px 6px;gap:3px}

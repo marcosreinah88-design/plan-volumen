@@ -271,6 +271,11 @@ begin
   if to_regclass('public.amg_junto') is not null then
     execute 'update public.amg_junto set a = case when a = $2 then $1 else a end, b = case when b = $2 then $1 else b end where a = $2 or b = $2' using u, o;
   end if;
+  if to_regclass('public.amg_bloqueo') is not null then   -- los bloqueos se mudan en los dos sentidos: si no, bastaría cambiar de equipo para saltarlos
+    execute 'insert into public.amg_bloqueo (yo, otro, t) select case when yo = $2 then $1 else yo end, case when otro = $2 then $1 else otro end, t from public.amg_bloqueo where (yo = $2 and otro <> $1) or (otro = $2 and yo <> $1) on conflict do nothing' using u, o;
+    execute 'delete from public.amg_bloqueo where yo = $1 or otro = $1' using o;
+    execute 'update public.amg_reporte set contra = $1 where contra = $2' using u, o;
+  end if;
   if to_regclass('public.amg_avatar') is not null then
     execute 'update public.amg_avatar set usuario = $1 where usuario = $2' using u, o;
   end if;
